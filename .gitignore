@@ -8,3 +8,6 @@ AGENTS.md
 CLAUDE.md
 HANDOFF.md
 *_HANDOFF.md
+.scene-assets/
+dist-scene/
+artifacts/

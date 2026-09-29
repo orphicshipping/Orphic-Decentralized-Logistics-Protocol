@@ -23,6 +23,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Install attributed models and build scene entry
+        run: |
+          if test -f scene.html; then
+            npm run scene:assets
+            npm run build:scene
+          fi
       - name: Browser acceptance when present
         run: |
           if test -f scripts/test-scene-browser.mjs; then
@@ -39,6 +45,7 @@ jobs:
           git rev-parse HEAD^{tree} > /tmp/scene-evidence/tree.txt
           test ! -d node_modules || tar -czf /tmp/scene-evidence/dependencies.tar.gz node_modules
           test ! -d artifacts || cp -r artifacts /tmp/scene-evidence/
+          test ! -d dist-scene || tar -czf /tmp/scene-evidence/scene-build.tar.gz dist-scene
           sha256sum /tmp/scene-evidence/*.tar.gz > /tmp/scene-evidence/sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

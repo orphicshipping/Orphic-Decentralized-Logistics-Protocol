@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import type { Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 export type FrameCallback = (dt: number, elapsed: number) => void;
@@ -68,8 +69,15 @@ export class Engine {
     this.camera.updateProjectionMatrix();
   }
 
-  onFrame(cb: FrameCallback): void {
+  onFrame(cb: FrameCallback): () => void {
     this.callbacks.push(cb);
+    return () => { this.callbacks = this.callbacks.filter(value => value !== cb); };
+  }
+
+  /** Optional presentation-only pass, before output encoding. No data authority. */
+  addViewPass(pass: Pass): () => void {
+    this.composer.insertPass(pass, this.composer.passes.length - 1);
+    return () => { this.composer.removePass(pass); };
   }
 
   start(): void {
