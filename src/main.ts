@@ -5,6 +5,7 @@
 
 import './ui/theme.css';
 import './ui/inspect.css';
+import './ui/responsive.css';
 import { App } from './app/app';
 import { buildToolSurface } from './app/toolSurface';
 import { createCommandBar } from './ui/commandBar';
