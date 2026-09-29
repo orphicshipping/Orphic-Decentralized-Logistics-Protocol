@@ -11,3 +11,5 @@ HANDOFF.md
 .scene-assets/
 dist-scene/
 artifacts/
+.industrial-data/
+dist-industrial/
