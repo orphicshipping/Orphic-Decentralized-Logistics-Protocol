@@ -148,7 +148,7 @@ Layers are grouped as declared in `src/app/api.ts` (`LayerDef` / `LayerId`):
 | WORLD | `world.countries` · `world.cities` · `world.terrain` · `world.nightlights` |
 | TRANSPORT | `transport.road` · `transport.rail` · `transport.maritime` · `transport.air` |
 | INFRASTRUCTURE | `infra.ports` · `infra.airports` · `infra.rail_terminals` · `infra.warehouses` · `infra.industrial` |
-| ECONOMY | `economy.production` · `economy.demand` · `economy.demand` · `economy.inventory` · `economy.flows` |
+| ECONOMY | `economy.production` · `economy.demand` · `economy.inventory` · `economy.flows` |
 | INTELLIGENCE | `intel.bottlenecks` · `intel.constraints` · `intel.anomalies` · `intel.dependencies` · `intel.risk` |
 
 ## Command reference
@@ -159,7 +159,7 @@ Main verbs:
 | Command | Effect |
 |---|---|
 | `find <name>` / `goto <name>` | Search entities and cinematically focus the best match. Bare text falls through to search. |
-| `show <layer>` / `hide <layer>` | Toggle a layer by alias (`maritime`, `ports`, `...`). `show everything`, `show corridors` toggle groups. |
+| `show <layer>` / `hide <layer>` | Toggle a layer by alias (`maritime`, `ports`, `bottlenecks`, ...). `show everything`, `show corridors` toggle groups. |
 | `show <commodity> flows` | Match flows by commodity (e.g. `show copper flows`), enable flow mode, focus the first match. |
 | `flows on` / `flows off` | Toggle flow-particle mode. |
 | `play` / `pause` / `now` | Simulation clock control; `now` jumps to the dataset's regime boundary. |
