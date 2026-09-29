@@ -2,3 +2,13 @@
 @media(max-width:700px){header{top:8px;left:8px;right:8px;padding:10px}h1{font-size:17px}#authority{font-size:9px}.panel{top:auto;bottom:130px;left:8px;right:8px;width:auto;height:31vh;padding:12px}footer{left:8px;right:8px;bottom:8px;font-size:9px;line-height:1.4;padding:10px;max-height:115px;overflow:auto}#water-value{font-size:21px}.panel h2{font-size:12px}}
 
 .station-marker{position:fixed;left:0;top:0;z-index:0;pointer-events:none;font:10px ui-monospace,monospace;color:#efce91;max-width:210px;background:#081627ba;padding:4px;margin:10px}.station-marker[hidden]{display:none}@media(max-width:700px){.station-marker{font-size:8px;max-width:140px}}
+
+/* Verification remains outside the data container during denied or pending reads. */
+.access-panel{border-bottom:1px solid #35515c;margin-bottom:16px;padding-bottom:14px}
+.access-panel h2{color:#c7e7e9}.access-panel button{width:100%;text-align:center}
+.access-panel button:disabled{opacity:.55;cursor:progress}.access-panel>p{font-size:11px}
+#review-access{color:#e0c594;overflow-wrap:anywhere}
+.access-panel[data-state=UNAVAILABLE] #review-access{color:#ffb5a5}
+.verification-clocks{font:10px/1.5 ui-monospace,monospace;margin-bottom:0}
+.verification-clocks dt{color:#8ab7bc;margin-top:10px}.verification-clocks dd{margin:2px 0;overflow-wrap:anywhere;color:#d4e0e7}
+#review-data[hidden]{display:none!important}.panel summary{font-size:12px}
