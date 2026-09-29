@@ -44,6 +44,27 @@ presentation; there is no canonical-state write or evidence-admission path.
 The screenshots retain the earlier display branding; they illustrate the same
 synthetic client.
 
+## Notation Systems and Cartesian Graphics
+
+**Notation Systems is the parent organization of Cartesian Graphics.** Notation
+Systems focuses on industrial tooling, computational instrumentation and scientific
+computing. **Cartesian Graphics** is its games, graphics and simulation studio/label,
+with historical-biographical worlds and supporting physics/simulation research.
+That relationship does not turn GSV into the studio's game engine or expand this
+client's implemented capabilities.
+
+**Shared primitives; separate state authority.** Geometry, numerical methods and
+explicitly bound tools can be reused through the existing NET workbench and
+specialist repositories. GSV remains a read-only projection client; ESM retains
+industrial evidence, admission and release authority. Games retain their own live
+state, clocks and release decisions. Evidence, operation, execution and verification
+identities remain separate; simulated output does not become admitted industrial
+evidence merely because the parent organization is shared.
+
+The public organization-site boundary remains a thin, read-only shell with GSV
+as its only interactive globe, visibly labelled `synthetic:demo`. This README
+update changes no site deployment, provider, runtime, licence or attribution.
+
 ## Responsibility in the stack
 
 | Component | Responsibility |
@@ -127,7 +148,7 @@ Layers are grouped as declared in `src/app/api.ts` (`LayerDef` / `LayerId`):
 | WORLD | `world.countries` · `world.cities` · `world.terrain` · `world.nightlights` |
 | TRANSPORT | `transport.road` · `transport.rail` · `transport.maritime` · `transport.air` |
 | INFRASTRUCTURE | `infra.ports` · `infra.airports` · `infra.rail_terminals` · `infra.warehouses` · `infra.industrial` |
-| ECONOMY | `economy.production` · `economy.demand` · `economy.inventory` · `economy.flows` |
+| ECONOMY | `economy.production` · `economy.demand` · `economy.demand` · `economy.inventory` · `economy.flows` |
 | INTELLIGENCE | `intel.bottlenecks` · `intel.constraints` · `intel.anomalies` · `intel.dependencies` · `intel.risk` |
 
 ## Command reference
@@ -138,7 +159,7 @@ Main verbs:
 | Command | Effect |
 |---|---|
 | `find <name>` / `goto <name>` | Search entities and cinematically focus the best match. Bare text falls through to search. |
-| `show <layer>` / `hide <layer>` | Toggle a layer by alias (`maritime`, `ports`, `bottlenecks`, ...). `show everything`, `show corridors` toggle groups. |
+| `show <layer>` / `hide <layer>` | Toggle a layer by alias (`maritime`, `ports`, `...`). `show everything`, `show corridors` toggle groups. |
 | `show <commodity> flows` | Match flows by commodity (e.g. `show copper flows`), enable flow mode, focus the first match. |
 | `flows on` / `flows off` | Toggle flow-particle mode. |
 | `play` / `pause` / `now` | Simulation clock control; `now` jumps to the dataset's regime boundary. |
