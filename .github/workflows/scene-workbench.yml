@@ -1,0 +1,49 @@
+name: Scene workbench
+on:
+  push:
+    branches: [feat/scene-workbench-v1-20260928]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scene-workbench-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Browser acceptance when present
+        run: |
+          if test -f scripts/test-scene-browser.mjs; then
+            npm install --no-save --package-lock=false playwright@1.56.1
+            npx playwright install --with-deps chromium
+            node scripts/test-scene-browser.mjs
+          fi
+      - name: Retain source and qualification evidence
+        if: always()
+        run: |
+          mkdir -p /tmp/scene-evidence
+          git archive --format=tar.gz HEAD > /tmp/scene-evidence/source.tar.gz
+          git rev-parse HEAD > /tmp/scene-evidence/commit.txt
+          git rev-parse HEAD^{tree} > /tmp/scene-evidence/tree.txt
+          test ! -d node_modules || tar -czf /tmp/scene-evidence/dependencies.tar.gz node_modules
+          test ! -d artifacts || cp -r artifacts /tmp/scene-evidence/
+          sha256sum /tmp/scene-evidence/*.tar.gz > /tmp/scene-evidence/sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: scene-workbench-${{ github.sha }}
+          path: /tmp/scene-evidence/
+          retention-days: 7
+          if-no-files-found: error
