@@ -2,7 +2,7 @@
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
-[Diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+[Diagram atlas](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md) · [Stack map](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 **Read-only visualization of geographic entities, routes, flows, and temporal state.**
 
@@ -17,8 +17,9 @@ rendering engine.
 Facilities, four transport modes (road, rail, maritime, air), commodity-flow
 particles, a timeline, entity inspectors, search, and view commands are present.
 No live data provider, scientific runtime adapter, or workbench session/replay
-integration is implemented in this repository. Historical, current, and forecast
-labels describe positions within the synthetic dataset's time range.
+integration is implemented in this checkout. Historical, current, and forecast
+labels describe positions within the synthetic dataset's time range. Work on
+other branches must not be assumed merged by this documentation update.
 
 ```mermaid
 flowchart TD
@@ -46,11 +47,26 @@ synthetic client.
 
 ## Notation Systems and Cartesian Graphics
 
-**Notation Systems is the parent organization of Cartesian Graphics.** Notation
-Systems focuses on industrial tooling, computational instrumentation and scientific
-computing. **Cartesian Graphics** is its games, graphics and simulation studio/label,
-with historical-biographical worlds and supporting physics/simulation research.
-That relationship does not turn GSV into the studio's game engine or expand this
+**Notation Systems develops evidence-backed industrial intelligence,
+computational instrumentation and tooling for physical systems.** Its purpose is
+to connect domain expertise, observations and declared models to inspectable
+computation, justified decisions and bounded production work. The service
+direction remains **verify → refresh → reconstruct** for a defined scope.
+
+| Identity | Responsibility |
+| --- | --- |
+| **PAYLOAD** | Physical-economy and operational context: organizations, facilities, materials, shipments/custody and network dependencies, including Caravan movement/logistics interfaces. |
+| **LANDSHARK** | Land, parcels, sites, ownership/use, access, development and spatial constraints. |
+| **TRADEWIND** | Contracts, prices, commitments, exposure and physical-economic/market analysis. |
+| **PayloadOS / ESM** | Governed industrial evidence, identity, state, admission and release responsibilities. |
+| **Dossier Services** | Scoped service delivery and permitted customer-facing outputs. |
+| **NET** | The existing shared programmable workbench/control plane, retaining NET / `net` / `ciw` interfaces. |
+| **Cartesian Graphics** | Notation Systems' games, graphics, physics and simulation studio/label; 1792 primary, Garibaldi secondary, Geronimo on hold. |
+
+Manufacturing, robotics, materials/chemistry, GIS/remote sensing, DSP, scientific
+computing and analytics are engineering workload families, not extra public
+product rooms or claims of completed adapters. The studio relationship does not
+assert a separate incorporation, turn GSV into a game engine, or expand this
 client's implemented capabilities.
 
 **Shared primitives; separate state authority.** Geometry, numerical methods and
@@ -62,17 +78,41 @@ identities remain separate; simulated output does not become admitted industrial
 evidence merely because the parent organization is shared.
 
 The public organization-site boundary remains a thin, read-only shell with GSV
-as its only interactive globe, visibly labelled `synthetic:demo`. This README
-update changes no site deployment, provider, runtime, licence or attribution.
+as its only interactive globe, visibly labelled `synthetic:demo`. GSC remains a
+repository link; PAYLOAD, LANDSHARK and TRADEWIND are text identities, not live
+operational launchers. Credentials, NET execution, live providers and industrial
+admission do not belong in that public bundle. This README update changes no
+site deployment, provider, runtime, licence or attribution.
+
+### Role in expertise amplification
+
+GSV makes supplied results inspectable within the intended **expert input →
+reviewed specification → bounded execution → observations → verification →
+authorized integration/release** workflow. It presents evidence references,
+uncertainty, time and geometry basis; it does not convert an expert statement,
+a map, or an attractive simulation into verified physical state.
+
+Cross-domain work should compose through explicit versioned provider contracts,
+not shared mutable state. NET coordinates investigations; GSC owns declared
+representations; specialist tools retain mathematical implementations and ESM
+retains industrial admission. General expertise capture, dependency-aware rebuilds
+and agent workers remain development targets, not new GSV features. Logical
+containers or MCP interfaces do not by themselves provide OS isolation. The shared
+Python–Julia–Rust–C++ direction uses optional adapters and does not replace this
+TypeScript client or require every project to run four languages.
+
+Evaluate the broader workflow by accepted, integrated useful work, human review,
+cost, rework and domain-specific quality. A successful display is inspection
+support, not release approval or evidence of cross-domain productivity gains.
 
 ## Responsibility in the stack
 
 | Component | Responsibility |
 | --- | --- |
 | [Provenance-Preserving Data Acquisition](https://github.com/giasonpooni/Provenance-Preserving-Data-Acquisition) | Acquire source material and retain observation lineage. |
-| [Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, and release. |
+| [Evidence and State Ledger (ESM)](https://github.com/giasonpooni/Evidence-and-State-Ledger) | Retain and govern evidence, versioned state, admission, and release. |
 | [Scientific Computation Runtime](https://github.com/giasonpooni/Scientific-Computation-Runtime) | Specify, dispatch, and record declared scientific computations. |
-| [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) | Operate and inspect instruments through the existing CIW sessions and adapters. |
+| [Notations Systems Terminal (NET / CIW)](https://github.com/giasonpooni/Notations-Systems-Terminal) | Operate and inspect instruments through the existing CIW sessions and adapters. |
 | [Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler) | Browser presentation and representation-compilation project, formerly Payload Terminal V0; integration of this client's globe and provider boundary is a development target. |
 | **Geospatial State Visualization** | Project geographic state through a provider interface for read-only inspection. |
 
@@ -185,10 +225,10 @@ operation IDs, and source values such as `payload:spatial` remain compatible.
 A repository rename does not rewrite schema identity, evidence, execution
 records, or retained runtime pins.
 
-The surrounding workbench's current project title is **Notations Engineering
-Terminal**, with `ciw` retained as its package, command, and contract namespace.
-**Geospatial Systems Compiler** is the current title of the former **Payload
-Terminal V0**. These title updates do not reclassify a view as authoritative state.
+The surrounding workbench's current repository title is **Notations Systems
+Terminal**, with NET / `net` / `ciw` identities retained. **Geospatial Systems
+Compiler** is the current title of the former **Payload Terminal V0**. These title
+updates do not reclassify a view as authoritative state.
 
 ## License
 
