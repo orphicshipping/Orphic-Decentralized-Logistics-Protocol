@@ -40,9 +40,25 @@ try{
   const rejected=await page.evaluate(()=>{const before=window.sceneWorkbench.capture();try{window.sceneWorkbench.applyScene(JSON.stringify({schema:'gsv.scene.v1',providerUrl:'https://example.invalid'}));return false;}catch{return JSON.stringify(before)===JSON.stringify(window.sceneWorkbench.capture());}});assert(rejected);
   results.push('typed/voice command path creates polygon; scene import is validated and atomic');
   await page.getByRole('button',{name:'Share view',exact:true}).click();const shared=await page.getByRole('textbox',{name:'Share link'}).inputValue();assert(shared.includes('#scene='));
-  await page.goto(shared);await page.waitForFunction(()=>window.sceneWorkbench!==undefined,undefined,{timeout:60000});assert.equal(await page.evaluate(()=>window.sceneWorkbench.capture().target),JSON.parse(bundle).view.target);
+  await page.goto(shared);await page.reload();await page.waitForFunction(()=>window.sceneWorkbench!==undefined,undefined,{timeout:60000});assert.equal(await page.evaluate(()=>window.sceneWorkbench.capture().target),JSON.parse(bundle).view.target);
   results.push('share URL resolves target in the current projection, not a network lookup');
-  for(const width of [768,390,320]){await page.setViewportSize({width,height:900});await page.waitForTimeout(200);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const b=await page.locator('.sw-badge').boundingBox();assert(b&&b.x>=0&&b.x+b.width<=width);await page.screenshot({path:`artifacts/scene-${width}.png`});}
+  await page.evaluate(()=>window.sceneWorkbench.execute('reset globe'));
+  await page.evaluate(()=>window.sceneWorkbench.execute('style normal'));
+  await page.waitForFunction(()=>Object.values(window.sceneWorkbench.inspect().models).filter(x=>x==='ready').length===5,undefined,{timeout:60000});
+  await page.locator('summary').filter({hasText:'3D hangar'}).click();
+  for(const name of ['Boeing 787-9','ATR 72-600','Cessna Citation','Bell 206 JetRanger','MQ-9']){
+    await page.getByRole('button',{name,exact:true}).click();await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(()=>window.sceneWorkbench.capture().mode),'track');
+  }
+  await page.getByRole('button',{name:'Boeing 787-9',exact:true}).click();await page.waitForTimeout(200);
+  await page.screenshot({path:'artifacts/scene-hangar.png'});
+  results.push('all five hangar controls select class contacts and render close-range model view');
+  await page.evaluate(()=>window.sceneWorkbench.execute('reset globe'));
+  for(const width of [768,390,320]){await page.setViewportSize({width,height:900});await page.waitForTimeout(200);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const b=await page.locator('.sw-badge').boundingBox();assert(b&&b.x>=0&&b.x+b.width<=width);if(width<700){assert.equal(await page.locator('.sw-sidebar').isVisible(),false);assert.equal(await page.locator('.sw-inspector').isVisible(),false);
+      await page.getByRole('button',{name:'Controls',exact:true}).click();assert(await page.locator('.sw-sidebar').isVisible());assert.equal(await page.locator('.sw-inspector').isVisible(),false);
+      await page.getByRole('button',{name:'Contact',exact:true}).click();assert(await page.locator('.sw-inspector').isVisible());assert.equal(await page.locator('.sw-sidebar').isVisible(),false);
+      await page.getByRole('button',{name:'Globe',exact:true}).click();assert.equal(await page.locator('.sw-inspector').isVisible(),false);}
+    await page.screenshot({path:`artifacts/scene-${width}.png`});}
   results.push('768/390/320px layouts retain provenance badge without horizontal overflow');
   await page.evaluate(()=>window.sceneWorkbench.dispose());results.push('extension disposal detaches controls, UI and renderer resources');
   assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);

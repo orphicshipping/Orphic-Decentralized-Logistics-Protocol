@@ -20,6 +20,15 @@ async function start(){
   const {projection,binding}=demoProjection();
   const workbench=new SceneWorkspace({engine,setCameraOverride:()=>{}},projection,binding,hud);
   const removePanel=mountPanel(workbench,hud);
+  const shell=hud.querySelector<HTMLElement>('.sw-shell')!;
+  shell.dataset.mobilePanel='none';
+  const mobileTools=document.createElement('nav');mobileTools.className='sw-mobile-tools';
+  for(const [label,value] of [['Controls','controls'],['Contact','contact'],['Globe','none']]){
+    const button=document.createElement('button');button.type='button';button.textContent=label;
+    button.onclick=()=>{workbench.state.hud=true;workbench.changed();shell.dataset.mobilePanel=shell.dataset.mobilePanel===value?'none':value;};
+    mobileTools.append(button);
+  }
+  shell.append(mobileTools);
   const removeSun=engine.onFrame(()=>{const sun=sunDirectionAt(workbench.state.time);globe.setSunDirection(sun);atmosphere.setSunDirection(sun);});
   if(location.hash){try{workbench.restoreHash(location.hash);}catch{workbench.status='INVALID_SHARE — no target or provider loaded from the URL.';}}
   Object.assign(window,{sceneWorkbench:{

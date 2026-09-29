@@ -47,6 +47,9 @@ been deployed by this change.
   global-context restore. Input focus owns keystrokes while typing.
 - World marks, routes and validated simple polygons, explicitly user-authored
   drafts. Export proper GeoJSON geometry, including closed polygon rings.
+  Lines and small fills are subdivided above the spherical display surface.
+  Wide fills exceeding the vertex budget remain outline-only; GeoJSON keeps
+  every authored vertex. Drafts are not clamped to provider terrain.
   Scene drafts never become evidence or operations.
 - Bounded voice/typed command grammar with preview/apply. Example sequence:
   `boundary Research plot`, `vertex 43.65, -79.40`, further vertices, then

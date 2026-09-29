@@ -7,6 +7,7 @@ import {visualStylePass,setStyle} from './styles.ts';
 import {KINDS,STYLES,EARTH_M,rad,wrap,xyz,validateProjection,validateView,validateAnnotation,validateBundle,encodeView,decodeView,
   sampleAt,contactsNear,observedTrail,weatherAt,satellitePasses,localSearch,parseCommand,
   type Projection,type ProjectionBinding,type Contact,type Kind,type ViewState,type Annotation,type SceneBundle,type Point} from './model.ts';
+import {renderDraftGeometry} from './draftGeometry';
 import modelManifest from '../../scene-models.json';
 export type SceneSurface={engine:Engine;setCameraOverride:(enabled:boolean)=>void};
 export type TerrainBinding={id:string;datum:'WGS84-ellipsoid';mesh:THREE.Object3D;sampleHeightM:(lat:number,lon:number)=>number|null};
@@ -133,11 +134,7 @@ export class SceneWorkspace {
     const a=validateAnnotation({id:`draft:${crypto.randomUUID()}`,kind:this.drawing.kind,label:this.drawing.label,points:this.drawing.points,role:'user-authored-draft'});
     this.annotations.push(a);this.drawing=null;this.renderAnnotations();this.status='Local draft geometry added. No industrial state or evidence was written.';this.changed();}
   private renderAnnotations(){disposeObject(this.annotationsLayer);this.annotationsLayer.clear();
-    for(const a of this.annotations){const pts=a.points.map(([lon,lat])=>latLonToVec3(lat,lon,1.00004));
-      if(a.kind==='mark'){const m=new THREE.Mesh(new THREE.SphereGeometry(.0002,8,6),new THREE.MeshBasicMaterial({color:0xffce7a}));m.position.copy(pts[0]);this.annotationsLayer.add(m);}
-      else{const path=a.kind==='boundary'?[...pts,pts[0]]:pts;const g=new THREE.BufferGeometry().setFromPoints(path);this.annotationsLayer.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffce7a,transparent:true,opacity:.9})));
-        if(a.kind==='boundary'){const origin=a.points[0][0];const contour=a.points.map(([x,y])=>new THREE.Vector2(wrap(x-origin),y));const faces=THREE.ShapeUtils.triangulateShape(contour,[]);const geom=new THREE.BufferGeometry().setFromPoints(pts);geom.setIndex(faces.flat());geom.computeVertexNormals();this.annotationsLayer.add(new THREE.Mesh(geom,new THREE.MeshBasicMaterial({color:0xffbc62,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false})));}}
-    }
+    for(const annotation of this.annotations)this.annotationsLayer.add(renderDraftGeometry(annotation));
   }
   /** Trusted renderer adapter only. Scene files cannot load terrain code or URLs. */
   bindTerrain(binding:TerrainBinding):void {if(binding.datum!=='WGS84-ellipsoid')throw new Error('TERRAIN_DATUM_UNSUPPORTED');if(this.terrain)this.surface.engine.scene.remove(this.terrain.mesh);this.terrain=binding;this.surface.engine.scene.add(binding.mesh);}
