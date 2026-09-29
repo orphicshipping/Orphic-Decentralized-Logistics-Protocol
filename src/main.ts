@@ -6,6 +6,9 @@
 import './ui/theme.css';
 import './ui/inspect.css';
 import './ui/responsive.css';
+import './ui/exhibition.css';
+import { readPresentation } from './app/presentation';
+import { mountExhibitionControls } from './ui/exhibition';
 import { App } from './app/app';
 import { buildToolSurface } from './app/toolSurface';
 import { createCommandBar } from './ui/commandBar';
@@ -19,9 +22,12 @@ async function start(): Promise<void> {
   const canvas = document.getElementById('scene') as HTMLCanvasElement;
   const hud = document.getElementById('hud') as HTMLElement;
 
+  const presentation = readPresentation(window.location.search);
+  document.documentElement.dataset.presentation = presentation;
+  if (presentation === 'exhibit') mountExhibitionControls(canvas);
   const app = new App();
   try {
-    await app.boot(canvas, hud);
+    await app.boot(canvas, hud, presentation);
   } catch (err) {
     const status = document.getElementById('boot-status');
     if (status) status.textContent = `BOOT FAILED — ${String(err)}`;
