@@ -58,10 +58,11 @@ export async function verifyEnvelope(index:unknown,bytes:Uint8Array):Promise<Rev
   requireValue(actual===index.sha256,'REVIEW_HASH_MISMATCH');
   return validateReview(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
 }
-/** Fixed, same-origin artifact transport. No upstream provider or user-controlled URL. */
+/** Fixed loopback, same-origin artifact transport. Session cookies support protected
+ * internal review; credentials are never sent to upstream providers or chosen URLs. */
 export async function loadLocalReview():Promise<ReviewProjection>{
   requireValue(localHost(location.hostname),'INTERNAL_REVIEW_REQUIRES_LOOPBACK');
-  const get=async(path:string,max:number)=>{const response=await fetch(new URL(path,location.href),{cache:'no-store',redirect:'error',credentials:'omit'});requireValue(response.ok,'LOCAL_REVIEW_UNAVAILABLE');
+  const get=async(path:string,max:number)=>{const response=await fetch(new URL(path,location.href),{cache:'no-store',redirect:'error',credentials:'same-origin'});requireValue(response.ok,'LOCAL_REVIEW_UNAVAILABLE');
     const reader=response.body?.getReader();requireValue(reader,'EMPTY_RESPONSE');const chunks:Uint8Array[]=[];let total=0;
     try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;requireValue(total<=max,'REVIEW_SIZE_LIMIT');chunks.push(value);}}finally{await reader.cancel();}
     const bytes=new Uint8Array(total);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}return bytes;};
