@@ -44,6 +44,25 @@ presentation; there is no canonical-state write or evidence-admission path.
 The screenshots retain the earlier display branding; they illustrate the same
 synthetic client.
 
+## Organization
+
+**Notation Systems Inc.** is the parent organization.
+
+| Operating division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics and interactive worlds; replaces the Cartesian Graphics studio label. |
+| **Notations Manufacturing** | Industrial design, materials, manufacturing and production systems. |
+| **Notations Laboratories** | Research, scientific computing, simulation and experimental validation. |
+
+Geospatial State Visualization is shared geographic inspection infrastructure
+across these divisions. It presents supplied state through its checked provider
+boundary and retains the current synthetic demonstration scope.
+
+Evidence, operation, execution and verification identities remain separate.
+Game and simulation state do not acquire industrial evidence or canonical-state
+authority through shared tooling. Cross-division handoffs use explicit contracts
+and the existing admission, execution and release boundaries.
+
 ## Responsibility in the stack
 
 | Component | Responsibility |
