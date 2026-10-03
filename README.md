@@ -2,7 +2,7 @@
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
-[Diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+[Diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 **Read-only visualization of geographic entities, routes, flows, and temporal state.**
 
@@ -82,11 +82,11 @@ reusable simulations do not make gameplay state scientific evidence.
 
 | Component | Responsibility |
 | --- | --- |
-| [Provenance-Preserving Data Acquisition](https://github.com/giasonpooni/Provenance-Preserving-Data-Acquisition) | Acquire source material and retain observation lineage. |
-| [Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, and release. |
-| [Scientific Computation Runtime](https://github.com/giasonpooni/Scientific-Computation-Runtime) | Specify, dispatch, and record declared scientific computations. |
-| [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) | Operate and inspect instruments through the existing CIW sessions and adapters. |
-| [Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler) | Browser presentation and representation-compilation project, formerly Payload Terminal V0; integration of this client's globe and provider boundary is a development target. |
+| [Provenance-Preserving Data Acquisition](https://github.com/atomtrapping/Notations-Data-Intake) | Acquire source material and retain observation lineage. |
+| [Evidence and State Management](https://github.com/atomtrapping/Notations-State-Ledger) | Retain and govern evidence, versioned state, admission, and release. |
+| [Scientific Computation Runtime](https://github.com/atomtrapping/Notations-Compute-Runtime) | Specify, dispatch, and record declared scientific computations. |
+| [Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) | Operate and inspect instruments through the existing CIW sessions and adapters. |
+| [Geospatial Systems Compiler (GSC)](https://github.com/atomtrapping/Notations-FrameMapper-RunTime) | Browser presentation and representation-compilation project, formerly Payload Terminal V0; integration of this client's globe and provider boundary is a development target. |
 | **Geospatial State Visualization** | Project geographic state through a provider interface for read-only inspection. |
 
 These are responsibility boundaries, not a claim that cross-repository adapters
@@ -119,7 +119,7 @@ Use Node.js 24 or newer so the existing provenance script can execute erasable
 TypeScript directly. Clone the current repository location:
 
 ```sh
-git clone https://github.com/giasonpooni/Geospatial-State-Visualization.git
+git clone https://github.com/atomtrapping/Notations-Real-Time-Globe.git
 cd Geospatial-State-Visualization
 npm ci
 npm run dev      # Vite dev server

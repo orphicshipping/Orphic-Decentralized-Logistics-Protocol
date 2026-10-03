@@ -1,8 +1,8 @@
 # Geospatial State Visualization — Architecture
 
 For the current public component inventory and integration boundaries, see the
-[Notation Systems stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) and [this component's role](STACK_ROLE.md).
-The [diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md) collects the system views.
+[Notation Systems stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) and [this component's role](STACK_ROLE.md).
+The [diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md) collects the system views.
 
 This document describes the implemented geographic state inspection client in
 Notation Systems' computational instrumentation stack. File references identify
@@ -299,7 +299,7 @@ The contracts and display conventions preserve the following distinctions:
 ## 11. Repository identity and compatibility
 
 The current repository is
-[`Geospatial-State-Visualization`](https://github.com/giasonpooni/Geospatial-State-Visualization),
+[`Geospatial-State-Visualization`](https://github.com/atomtrapping/Notations-Real-Time-Globe),
 previously `PayloadOS-Render-Engine`. The package name `payload-earth`,
 `window.payloadEarth` browser API, `pe-` / `pi-` CSS namespaces, source values
 such as `payload:canonical` and `payload:spatial`, and record/operation IDs
