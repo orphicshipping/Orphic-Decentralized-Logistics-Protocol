@@ -1,3 +1,4 @@
+import {parseDeliveryInspection,scopeRank,type DeliveryInspection,type VerificationScope} from './delivery.ts';
 import type {ReviewProjection,WaterSample} from './types.ts';
 export type {ReviewProjection,WaterSample};
 const hash=(x:unknown):x is string=>typeof x==='string'&&/^sha256:[a-f0-9]{64}$/.test(x);
@@ -58,15 +59,54 @@ export async function verifyEnvelope(index:unknown,bytes:Uint8Array):Promise<Rev
   requireValue(actual===index.sha256,'REVIEW_HASH_MISMATCH');
   return validateReview(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
 }
-/** Fixed loopback, same-origin artifact transport. Session cookies support protected
- * internal review; credentials are never sent to upstream providers or chosen URLs. */
-export async function loadLocalReview():Promise<ReviewProjection>{
-  requireValue(localHost(location.hostname),'INTERNAL_REVIEW_REQUIRES_LOOPBACK');
-  const get=async(path:string,max:number)=>{const response=await fetch(new URL(path,location.href),{cache:'no-store',redirect:'error',credentials:'same-origin'});requireValue(response.ok,'LOCAL_REVIEW_UNAVAILABLE');
-    const reader=response.body?.getReader();requireValue(reader,'EMPTY_RESPONSE');const chunks:Uint8Array[]=[];let total=0;
-    try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;requireValue(total<=max,'REVIEW_SIZE_LIMIT');chunks.push(value);}}finally{await reader.cancel();}
-    const bytes=new Uint8Array(total);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}return bytes;};
-  const index=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await get('./industrial-data/index.json',4096)));
-  requireValue(obj(index)&&typeof index.file==='string'&&/^review-[0-9a-f]{64}\.json$/.test(index.file),'INVALID_REVIEW_PATH');
-  return verifyEnvelope(index,await get('./industrial-data/'+index.file,2*1024*1024));
+/** Fixed loopback transport, shared by legacy loading and explicit revalidation. */
+export interface ReviewIndex {
+  schema: 'gsc.industrial-review-index.v1'; audience: 'INTERNAL'; file: string;
+  sha256: string; bytes: number; canonicalAdmission: false; release: null;
 }
+export interface ReviewTransfer {
+  data: ReviewProjection; index: ReviewIndex; delivery: DeliveryInspection; receivedAt: number;
+}
+export interface ReviewLoadOptions { signal?: AbortSignal; pinned?: ReviewIndex; minimumScope?: VerificationScope; }
+export async function loadLocalReviewTransfer(options: ReviewLoadOptions = {}): Promise<ReviewTransfer> {
+  requireValue(localHost(location.hostname), 'INTERNAL_REVIEW_REQUIRES_LOOPBACK');
+  const base = new URL(location.href);
+  requireValue(['http:','https:'].includes(base.protocol) && !base.username && !base.password &&
+    localHost(base.hostname) && base.hostname === location.hostname, 'INTERNAL_REVIEW_REQUIRES_LOOPBACK');
+  const checkAbort = () => {if(options.signal?.aborted) throw new Error('REVIEW_REQUEST_ABORTED');};
+  const get = async(path: string, max: number) => {
+    checkAbort();
+    const response = await fetch(new URL(path, base), {cache:'no-store',redirect:'error',credentials:'same-origin',
+      ...(options.signal ? {signal: options.signal} : {})});
+    requireValue(response.ok && !response.redirected, 'LOCAL_REVIEW_UNAVAILABLE');
+    const reader = response.body?.getReader();requireValue(reader, 'EMPTY_RESPONSE');
+    const chunks: Uint8Array[] = [];let total = 0;
+    try {while(true) {checkAbort();const {done,value} = await reader.read();if(done) break;
+      total += value.length;requireValue(total <= max,'REVIEW_SIZE_LIMIT');chunks.push(value);}}
+    finally {await reader.cancel();}
+    const bytes = new Uint8Array(total);let offset = 0;
+    for(const chunk of chunks) {bytes.set(chunk,offset);offset += chunk.length;}
+    checkAbort();return {bytes, headers: response.headers};
+  };
+  let index: unknown = options.pinned ? structuredClone(options.pinned) : null;
+  let indexHeaders: Headers | null = null;
+  if (!index) {
+    const response = await get('./industrial-data/index.json',4096);indexHeaders = response.headers;
+    index = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(response.bytes));
+  }
+  requireValue(obj(index) && typeof index.file === 'string' && /^review-[0-9a-f]{64}\.json$/.test(index.file),'INVALID_REVIEW_PATH');
+  keys(index,['schema','audience','file','sha256','bytes','canonicalAdmission','release']);
+  requireValue(index.schema === 'gsc.industrial-review-index.v1' && index.audience === 'INTERNAL' &&
+    index.canonicalAdmission === false && index.release === null && hash(index.sha256) &&
+    index.file === `review-${index.sha256.slice(7)}.json` && Number.isSafeInteger(index.bytes) &&
+    index.bytes > 0 && index.bytes <= 2*1024*1024,'INVALID_REVIEW_INDEX');
+  const indexScope = indexHeaders ? parseDeliveryInspection(indexHeaders,index.sha256).scope : 'NOT_REPORTED';
+  const response = await get('./industrial-data/'+index.file,2*1024*1024);
+  const data = await verifyEnvelope(index,response.bytes);checkAbort();
+  const delivery = parseDeliveryInspection(response.headers,index.sha256,data);
+  requireValue(scopeRank(delivery.scope) >= Math.max(scopeRank(indexScope),scopeRank(options.minimumScope ?? 'NOT_REPORTED')),
+    'DELIVERY_VERIFICATION_DOWNGRADE');
+  return {data, index: index as ReviewIndex, delivery, receivedAt: Date.now()};
+}
+/** Existing API retains its return shape and fixed credential/origin behavior. */
+export async function loadLocalReview(): Promise<ReviewProjection> {return (await loadLocalReviewTransfer()).data;}
