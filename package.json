@@ -13,7 +13,8 @@
     "check": "node scripts/check-seam.mjs && node scripts/validate-provenance.mjs && npm test && tsc --noEmit",
     "dev:scene": "vite --config vite.scene.config.ts --open /scene.html",
     "scene:assets": "node scripts/fetch-scene-models.mjs",
-    "build:scene": "npm run check && vite build --config vite.scene.config.ts"
+    "build:scene": "npm run check && vite build --config vite.scene.config.ts",
+    "build:industrial": "npm run check && vite build --config vite.industrial.config.ts"
   },
   "dependencies": {
     "three": "^0.180.0",
