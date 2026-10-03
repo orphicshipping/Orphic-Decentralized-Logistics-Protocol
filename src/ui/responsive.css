@@ -1,0 +1,34 @@
+/* Read-only HUD layout. Keep every control and the original synthetic chip. */
+.pi-timeline { bottom: 56px; }
+@media (max-width: 900px) {
+  .pe-statusbar {
+    left: 12px; right: 12px; width: auto; height: auto;
+    min-height: 42px; padding: 6px 4px; flex-wrap: wrap; gap: 6px 0;
+  }
+  .pe-sb-chip { order: -1; flex: 0 0 auto; }
+  .pe-sb-seg { padding: 0 7px; }
+  .pi-timeline { width: calc(100vw - 24px); bottom: 96px; }
+  .pi-panel { max-width: calc(100vw - 72px); max-height: calc(100vh - 330px); z-index: 25; }
+}
+@media (max-width: 700px) {
+  .pe-commandbar { width: calc(100vw - 24px); top: 12px; }
+  .pe-cb-row { height: auto; min-height: 76px; padding: 8px; flex-wrap: wrap; gap: 8px; }
+  .pe-cb-mark { font-size: 10px; letter-spacing: .14em; gap: 6px; margin-right: auto; }
+  .pe-cb-flow, .pe-cb-follow { font-size: 9px; letter-spacing: .06em; padding: 5px 6px; }
+  .pe-cb-searchwrap {
+    order: 5; flex: 1 0 100%; min-height: 36px; padding: 8px 0 0;
+    border-left: 0; border-right: 0; border-top: 1px solid var(--line);
+  }
+  .pe-cb-tabs { flex-wrap: wrap; gap: 2px; }
+  .pe-cb-tab { font-size: 9px; padding: 6px 7px; }
+  .pe-cb-result { padding: 5px; background: var(--glass); }
+  .pe-layerpanel { top: 176px; bottom: 230px; width: 178px; max-height: 224px; }
+  .pe-layerpanel.collapsed { width: 28px; height: 96px; }
+  .pe-lp-row { height: 30px; }
+  .pi-panel { top: 176px; right: 12px; width: calc(100vw - 72px); }
+  .pi-timeline { padding: 9px 10px; }
+  .pi-tl-row1 { display: grid; grid-template-columns: 24px 1fr auto auto; gap: 6px; }
+  .pi-tl-readout { grid-row: 1; grid-column: 1 / -1; text-align: left; }
+  .pe-toasts { right: 12px; bottom: 220px; width: min(300px, calc(100vw - 24px)); }
+  .pe-cb-demo { padding: 6px; }
+}

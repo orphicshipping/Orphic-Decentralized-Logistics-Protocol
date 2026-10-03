@@ -7,6 +7,7 @@
  */
 
 import * as THREE from 'three';
+import type { Presentation } from './presentation';
 import type {
   EntityId,
   Facility,
@@ -83,7 +84,7 @@ export class App implements AppApi {
 
   // ------------------------------------------------------------------ boot
 
-  async boot(canvas: HTMLCanvasElement, hud: HTMLElement): Promise<void> {
+  async boot(canvas: HTMLCanvasElement, hud: HTMLElement, presentation: Presentation = 'inspection'): Promise<void> {
     const progress = (pct: number, msg: string) => {
       const fill = document.getElementById('boot-fill');
       const status = document.getElementById('boot-status');
@@ -106,7 +107,8 @@ export class App implements AppApi {
     const scene = this.engine.scene;
     this.globe = new Globe(textures);
     this.atmosphere = new Atmosphere();
-    scene.add(this.globe.mesh, this.atmosphere.mesh, createStars());
+    scene.add(this.globe.mesh, this.atmosphere.mesh);
+    if (presentation !== 'exhibit') scene.add(createStars());
     this.graticule = createGraticule();
     this.graticule.visible = false;
     scene.add(this.graticule);
@@ -130,6 +132,11 @@ export class App implements AppApi {
     this.cameraCtl = new CameraController(this.engine.camera, canvas);
     this.camera = this.buildCameraFacade();
     this.registerLayers();
+    // Geographic context only at exhibition arrival. This changes layer
+    // visibility, never the checked snapshot or its identities/provenance.
+    if (presentation === 'exhibit') {
+      for (const layer of this.getLayers()) this.setLayerVisible(layer.id, false);
+    }
     this.wireSelection(canvas);
     this.demo = new FollowTheLoad(this);
     // a drag or wheel during the demo hands control back to the user
@@ -189,8 +196,11 @@ export class App implements AppApi {
       boot?.classList.add('done');
       // hard-remove after the fade so nothing depends on CSS transitions
       setTimeout(() => boot?.remove(), 900);
-      this.cameraCtl.flyToLatLon(28, -42, { distance: 2.75, durationMs: 3200 });
-      this.cameraCtl.setAutoRotate(true);
+      this.cameraCtl.flyToLatLon(28, -42, {
+        distance: presentation === 'exhibit' ? 3.7 : 2.75,
+        durationMs: presentation === 'exhibit' ? 1 : 3200,
+      });
+      this.cameraCtl.setAutoRotate(presentation !== 'exhibit');
     }, 250);
   }
 
