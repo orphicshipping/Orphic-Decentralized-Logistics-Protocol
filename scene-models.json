@@ -1,0 +1,14 @@
+{
+  "upstream": "bilawalsidhu/gods-eye-view",
+  "commit": "e7707d9a0f34d9fbffc300023c319f95caa5be30",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Assets optimized by God's Eye View as recorded upstream. GSV retains bytes unchanged and applies only runtime placement, scale and orientation. No endorsement implied.",
+  "models": [
+    {"id":"b789","file":"b789.glb","blob":"be9849d742e9d9a101f5a0d1661ced051f5a3261","bytes":470200,"name":"Boeing 787-9","creator":"Nobilis 2","source":"https://sketchfab.com/3d-models/boeing-787-9-b6711e2e698e4e469675c1154a50b7a3"},
+    {"id":"atr72","file":"atr72.glb","blob":"8946dc39c5761efc87973f4b42060a30e5a8a701","bytes":263948,"name":"ATR 72-600","creator":"Oyan3D","source":"https://sketchfab.com/3d-models/atr-72-600-1e1a7186f7444d288675262fcee44744"},
+    {"id":"citation2","file":"citation2.glb","blob":"2ec47d6dcdaac64895b11684db50d853ecf69061","bytes":562036,"name":"Cessna Citation","creator":"BlenderCommunityHead","source":"https://sketchfab.com/3d-models/1990-cessna-citation-texture-detailed-exterior-a78839624fe64900a8352cb23462350a"},
+    {"id":"bell206","file":"bell206.glb","blob":"029fe13398f900291f105185e629b02758e45635","bytes":320788,"name":"Bell 206 JetRanger","creator":"terran4627","source":"https://sketchfab.com/3d-models/bell-206-jetranger-d2f7ba1d671549d4b26aaf834139a1dd"},
+    {"id":"mq9","file":"mq9.glb","blob":"47bc21f91b83f3f1624440fb6dfed376f1c3170b","bytes":542880,"name":"MQ-9","creator":"IProZenoN","source":"https://sketchfab.com/3d-models/mq-9-fabe963feb354c5584b51f9c470c3f7e"}
+  ]
+}

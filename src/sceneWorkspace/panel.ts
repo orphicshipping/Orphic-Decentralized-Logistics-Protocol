@@ -1,0 +1,104 @@
+import {SceneWorkspace,download} from './runtime.ts';
+import {KINDS,STYLES,sampleAt,parseCommand,weatherAt,annotationsGeoJSON,type Kind} from './model.ts';
+import models from '../../scene-models.json';
+const node=<K extends keyof HTMLElementTagNameMap>(tag:K,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
+export function mountPanel(app:SceneWorkspace,host:HTMLElement):()=>void {
+  const panel=node('section','','sw-shell');host.append(panel);
+  const header=node('header','','sw-header'),brand=node('div','NOTATION SYSTEMS','sw-brand');brand.append(node('strong','GEOGRAPHIC SCENE WORKSPACE'));
+  const badge=node('span',app.projection.mode==='synthetic'?'SYNTHETIC : DEMO':'RELEASED PROJECTION','sw-badge');header.append(brand,badge);panel.append(header);
+  const top=node('nav','','sw-toolbar'),sidebar=node('aside','','sw-sidebar'),inspector=node('aside','','sw-inspector'),footer=node('footer','','sw-footer');panel.append(top,sidebar,inspector,footer);
+  const status=node('output','','sw-status'),notice=node('p','Read-only display • local authoring only • RGB effects are not sensor measurements','sw-notice');footer.append(notice,status);
+  const safe=(f:()=>void)=>{try{f();}catch(error){app.status=error instanceof Error?error.message:'ACTION_FAILED';}refresh();};
+  const button=(label:string,f:()=>void,parent:HTMLElement,tip='')=>{const b=node('button',label);b.type='button';b.title=tip;b.onclick=()=>safe(f);parent.append(b);return b;};
+  const command=node('input');command.placeholder='Find Toronto, coordinates, or a loaded contact';command.setAttribute('aria-label','Place or command');
+  top.append(command);button('Go',()=>app.find(command.value),top);command.onkeydown=e=>{if(e.key==='Enter')safe(()=>app.find(command.value));};
+  button('Reset globe',()=>app.reset(),top);button('Global context',()=>app.toggleContext(),top);button('Share view',()=>{const value=app.share();shareText.value=value;shareText.hidden=false;shareText.select();navigator.clipboard?.writeText(value).catch(()=>{app.status='Copy the selected link.';});},top);
+  const shareText=node('input');shareText.readOnly=true;shareText.hidden=true;shareText.setAttribute('aria-label','Share link');top.append(shareText);
+  sidebar.append(node('h2','01 / FIRST MISSION'));
+  button('Start contact flight',()=>{app.setTime(app.timeRange[0]+600000);app.track('synthetic:aircraft:1');app.playing=true;},sidebar);
+  button('Ride orbital vehicle',()=>app.track('synthetic:satellite:0'),sidebar);
+  const cockpit=button('Cockpit [C]',()=>{if(!app.current)throw new Error('SELECT_AIRCRAFT');app.track(app.current.id,app.state.mode==='cockpit'?'track':'cockpit');},sidebar);
+  button('Next aircraft',()=>app.next(),sidebar);button('North up',()=>app.execute('north up'),sidebar);button('Tilt / top-down',()=>app.execute('tilt'),sidebar);
+  const range=node('input');range.type='range';range.min='20';range.max='20000';range.value='1200';range.setAttribute('aria-label','Track distance in metres');range.oninput=()=>{app.state.rangeM=Number(range.value);};sidebar.append(node('label','Tracking distance · metres'),range);
+  sidebar.append(node('h2','02 / VISUAL STYLES'));
+  const styles=node('div','','sw-style-grid');STYLES.forEach((s,i)=>button(`${i+1} ${s.toUpperCase()}`,()=>app.setStyle(s),styles));sidebar.append(styles);
+  const toggles=node('div','','sw-toggles');
+  for(const [key,label] of [['hud','HUD [H]'],['boxes','Contact boxes [D]'],['models','3D aircraft'],['weather','Weather timeline']] as const){const l=node('label'),i=node('input');i.type='checkbox';i.checked=app.state[key];i.dataset.toggle=key;i.onchange=()=>{app.state[key]=i.checked;refresh();};l.append(i,document.createTextNode(label));toggles.append(l);}sidebar.append(toggles);
+  sidebar.append(node('h2','03 / LOADED LAYERS'));
+  const layerControls=node('div','','sw-layers');for(const k of KINDS){const label=node('label'),input=node('input');input.type='checkbox';input.checked=true;input.dataset.layer=k;input.onchange=()=>{app.state.layers=input.checked?[...new Set([...app.state.layers,k])]:app.state.layers.filter(x=>x!==k);};label.append(input,document.createTextNode(k));layerControls.append(label);}sidebar.append(layerControls);
+  const hangar=node('details');hangar.append(node('summary','3D hangar / asset credits'));
+  const modelRows:HTMLElement[]=[];for(const model of models.models){const row=node('div','','sw-model-row');button(model.name,()=>{const r=app.projection.records.find(r=>r.model===model.id);if(!r)throw new Error('MODEL_CONTACT_NOT_LOADED');app.setTime(app.timeRange[0]+600000);app.track(r.id);app.state.rangeM=180;app.state.tilt=70;},row);
+    const link=node('a',`${model.creator} · CC BY 4.0`);link.href=model.source;link.target='_blank';link.rel='noopener noreferrer';row.append(link);const progress=node('small');row.append(progress);modelRows.push(progress);hangar.append(row);}
+  const license=node('a','License and modification notices');license.href='./models/ATTRIBUTION.json';license.target='_blank';license.rel='noopener';hangar.append(license);sidebar.append(hangar);
+  const annotations=node('details');annotations.append(node('summary','Whiteboard / voice authoring'));
+  const labelInput=node('input');labelInput.value='Industrial study area';labelInput.maxLength=80;labelInput.setAttribute('aria-label','Annotation label');annotations.append(labelInput);
+  const tools=node('div','','sw-inline');for(const k of ['mark','route','boundary'] as const)button(k,()=>app.beginDrawing(k,labelInput.value),tools);annotations.append(tools);
+  const vertex=node('input');vertex.placeholder='Vertex: latitude, longitude';vertex.setAttribute('aria-label','Vertex coordinates');annotations.append(vertex);button('Add vertex',()=>app.execute(`vertex ${vertex.value}`),annotations);
+  button('Export GeoJSON',()=>download(new Blob([JSON.stringify(annotationsGeoJSON(app.annotations),null,2)],{type:'application/geo+json'}),'gsv-drafts.geojson'),annotations);
+  button('Finish drawing',()=>app.finishDrawing(),annotations);button('Cancel drawing',()=>{app.drawing=null;},annotations);
+  const transcript=node('textarea');transcript.placeholder='boundary Study area • vertex 43.65, -79.4 • finish drawing';transcript.setAttribute('aria-label','Voice or typed command');annotations.append(transcript);
+  const preview=node('output');annotations.append(preview);
+  button('Preview command',()=>{const cmd=parseCommand(transcript.value);preview.textContent=cmd?JSON.stringify(cmd):'Unsupported phrase. No action taken.';},annotations);
+  button('Apply command',()=>{app.execute(transcript.value);},annotations);
+  // Optional browser speech recognition, deliberately separate from OpenAI credentials.
+  type Recognition={lang:string;continuous:boolean;interimResults:boolean;onresult:((event:any)=>void)|null;onerror:((event:any)=>void)|null;onend:(()=>void)|null;start:()=>void;abort:()=>void};
+  const Speech=(window as unknown as {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition}).SpeechRecognition??(window as unknown as {webkitSpeechRecognition?:new()=>Recognition}).webkitSpeechRecognition;
+  let recognition:Recognition|null=null;
+  const mic=button('Push to talk',()=>{if(!Speech)throw new Error('SPEECH_UNAVAILABLE — use typed commands');
+    if(!window.confirm('Your browser may send microphone audio to its speech service. Start one utterance? The transcript is previewed before any action.'))return;
+    recognition?.abort();recognition=new Speech();recognition.lang='en-CA';recognition.continuous=false;recognition.interimResults=false;
+    recognition.onresult=e=>{transcript.value=String(e.results[0][0].transcript);preview.textContent=JSON.stringify(parseCommand(transcript.value))??'Unsupported phrase';};
+    recognition.onerror=()=>{app.status='Speech recognition failed; typed commands remain available.';refresh();};recognition.start();},annotations);
+  mic.disabled=!Speech;annotations.append(node('small','Microphone is opt-in. Transcripts require Apply. No API key is stored.'));
+  const annotationState=node('small');annotations.append(annotationState);sidebar.append(annotations);
+  const director=node('details');director.append(node('summary','Scene director / files'));
+  button('Add camera anchor',()=>app.addAnchor(),director);button('Play tour',()=>app.playDirector(),director);button('Record / stop video',()=>app.recordVideo(),director);
+  const moveStatus=node('small');director.append(moveStatus);
+  button('Export scene',()=>download(new Blob([app.exportScene()],{type:'application/json'}),'gsv-scene.json'),director);
+  const file=node('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Import scene bundle');director.append(file);
+  let pending:string|null=null;const filePreview=node('output');director.append(filePreview);
+  file.onchange=()=>{const item=file.files?.[0];pending=null;if(!item)return;if(item.size>1048576){filePreview.textContent='SCENE_TOO_LARGE';return;}
+    void item.text().then(text=>safe(()=>{const b=app.previewScene(text);pending=text;filePreview.textContent=`Preview: ${b.annotations.length} local drafts, ${b.moves.length} moves. No external data will be loaded.`;}));};
+  button('Apply imported scene',()=>{if(!pending)throw new Error('PREVIEW_SCENE_FIRST');app.applyScene(pending);pending=null;},director);sidebar.append(director);
+  const title=node('h2','NO CONTACT SELECTED'),telemetry=node('dl'),sourceStatus=node('div','','sw-source-status');inspector.append(title,sourceStatus,telemetry);
+  const actions=node('div','','sw-inline');const cameraButton=button('Nearest live camera',()=>app.openCamera(),actions);button('FOV envelope',()=>app.showCoverage(),actions);button('Satellite passes',()=>{app.status=app.passReport();},actions);inspector.append(actions);
+  inspector.append(node('h2','CONTACTS / 250 KM'));
+  const filter=node('select');filter.setAttribute('aria-label','Contact kind filter');for(const k of ['all',...KINDS]){const o=node('option',k);o.value=k;filter.append(o);}const rank=node('select');rank.setAttribute('aria-label','Contact ranking');for(const k of ['distance','name','altitude']){const o=node('option',k);o.value=k;rank.append(o);}inspector.append(filter,rank);
+  const roster=node('div','','sw-roster');inspector.append(roster);filter.onchange=rank.onchange=()=>refresh();
+  const details=node('details');details.append(node('summary','All supplied contact metadata'));const metadata=node('pre');details.append(metadata);inspector.append(details);
+  const weatherInfo=node('p','','sw-weather-info');inspector.append(weatherInfo);
+  const timeControls=node('div','','sw-time-controls');const play=button('Play',()=>{app.playing=!app.playing;},timeControls);const slider=node('input');slider.type='range';slider.min='0';slider.max='1200';slider.step='.1';slider.setAttribute('aria-label','Scene playback time');
+  const time=node('time');timeControls.append(slider,time);footer.prepend(timeControls);slider.oninput=()=>{const [a,b]=app.timeRange;app.setTime(a+Number(slider.value)/1200*(b-a));};
+  const shortcut=node('div','1–7 styles · H HUD · D boxes · C cockpit · ` FPS · Esc exit','sw-shortcuts');footer.append(shortcut);
+  let showFps=false;const fps=node('span','','sw-fps');footer.append(fps);
+  const onKey=(e:KeyboardEvent)=>{const target=e.target as HTMLElement;if(target.closest('input,textarea,select,[contenteditable="true"]')||e.ctrlKey||e.metaKey||e.altKey)return;
+    safe(()=>{if(/^[1-7]$/.test(e.key)){e.preventDefault();app.setStyle(STYLES[Number(e.key)-1]);}
+      else if(e.key.toLowerCase()==='h')app.state.hud=!app.state.hud;else if(e.key.toLowerCase()==='d')app.state.boxes=!app.state.boxes;
+      else if(e.key.toLowerCase()==='c')cockpit.click();else if(e.key==='`')showFps=!showFps;
+      else if(e.key==='Escape'){app.drawing=null;app.reset();}});};window.addEventListener('keydown',onKey);
+  let rosterKey='';
+  function refresh(){
+    status.textContent=app.status;time.textContent=new Date(app.state.time).toISOString();play.textContent=app.playing?'Pause':'Play';const [a,b]=app.timeRange;slider.value=String((app.state.time-a)/(b-a)*1200);
+    panel.dataset.mode=app.state.mode;panel.dataset.style=app.state.style;sidebar.hidden=!app.state.hud;inspector.hidden=!app.state.hud;
+    annotationState.textContent=app.drawing?`${app.drawing.kind}: ${app.drawing.points.length} vertices pending`:`${app.annotations.length} local drafts`;
+    moveStatus.textContent=`${app.moves.length} authored camera anchors`;fps.textContent=showFps?`${app.fps} fps`:'';
+    const r=app.current,s=r?sampleAt(r,app.state.time):null;title.textContent=r?r.name:'NO CONTACT SELECTED';
+    sourceStatus.textContent=r?`${r.provenance.source} · ${s?.state??'unavailable'} · ${app.terrainStatus}`:app.terrainStatus;
+    const fields:rFields=r&&s?[['Kind',r.kind],['Mode',app.state.mode],['Latitude',s.point.lat.toFixed(5)],['Longitude',s.point.lon.toFixed(5)],['Altitude (m)',s.point.altitudeM.toFixed(1)],['Altitude basis',app.projection.altitudeDatum],['Heading (°)',s.point.heading.toFixed(1)],['Evidence',r.provenance.evidenceRef],['Sample age (s)',(s.ageMs/1000).toFixed(1)],['Visual style',app.state.style==='normal'?'normal':`${app.state.style} — simulated RGB`]]:[];
+    telemetry.replaceChildren(...fields.flatMap(([key,value])=>[node('dt',key),node('dd',value)]));
+    metadata.textContent=r?JSON.stringify(r,null,2):'Select a contact or start a mission.';
+    const near=app.roster().filter(x=>filter.value==='all'||x.record.kind===filter.value);
+    if(rank.value==='name')near.sort((a,b)=>a.record.name.localeCompare(b.record.name));if(rank.value==='altitude')near.sort((a,b)=>(sampleAt(b.record,app.state.time)?.point.altitudeM??0)-(sampleAt(a.record,app.state.time)?.point.altitudeM??0));
+    const key=near.map(x=>x.record.id).join('|')+app.state.target+filter.value+rank.value;
+    if(key!==rosterKey){rosterKey=key;roster.replaceChildren();for(const row of near){const b=button(`${row.record.name} · ${row.distanceKm.toFixed(1)} km`,()=>app.track(row.record.id,app.state.mode==='cockpit'&&row.record.kind==='aircraft'?'cockpit':'track'),roster);b.dataset.contactId=row.record.id;b.dataset.active=String(row.record.id===app.state.target);}}
+    Array.from(roster.children).forEach((n,i)=>{const row=near[i];if(row)n.textContent=`${row.record.name} · ${row.distanceKm.toFixed(1)} km · ${row.state}`;});
+    cameraButton.disabled=!app.nearestCamera();cameraButton.title=cameraButton.disabled?'No authorized live camera media is bound; a nearby location is not a live feed.':'';
+    modelRows.forEach((n,i)=>{n.textContent=app.modelStatus.get(models.models[i].id)??'pending';});
+    for(const input of panel.querySelectorAll<HTMLInputElement>('[data-toggle]'))input.checked=Boolean(app.state[input.dataset.toggle as 'hud']);
+    for(const input of panel.querySelectorAll<HTMLInputElement>('[data-layer]'))input.checked=app.state.layers.includes(input.dataset.layer as Kind);
+    const frame=weatherAt(app.projection.weather,app.state.time);weatherInfo.textContent=app.state.weather?(frame?`${frame.model} · issued ${new Date(frame.issuedAt).toISOString()} · valid ${new Date(frame.validAt).toISOString()} · arrows m/s; cloud/radar glyphs, not volume retrieval.`:'Weather unavailable at this view time.'):'Weather layer off.';
+  }
+  type rFields=[string,string][];
+  app.changed=refresh;refresh();
+  return ()=>{window.removeEventListener('keydown',onKey);recognition?.abort();app.changed=()=>{};panel.remove();};
+}

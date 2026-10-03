@@ -2,7 +2,7 @@
   "name": "payload-earth",
   "private": true,
   "version": "0.1.0",
-  "description": "Geospatial State Visualization — read-only geographic entities, routes, flows, and temporal state",
+  "description": "Geospatial State Visualization \u2014 read-only geographic entities, routes, flows, and temporal state",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
-    "check": "node scripts/check-seam.mjs && node scripts/validate-provenance.mjs && npm test && tsc --noEmit"
+    "check": "node scripts/check-seam.mjs && node scripts/validate-provenance.mjs && npm test && tsc --noEmit",
+    "dev:scene": "vite --config vite.scene.config.ts --open /scene.html",
+    "scene:assets": "node scripts/fetch-scene-models.mjs",
+    "build:scene": "npm run check && vite build --config vite.scene.config.ts"
   },
   "dependencies": {
     "three": "^0.180.0",
