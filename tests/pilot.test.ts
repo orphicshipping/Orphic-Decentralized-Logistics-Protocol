@@ -165,7 +165,9 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   const layout = fs.readFileSync(path.join(repoRoot, "src/app/layout.tsx"), "utf8")
   const compose = fs.readFileSync(path.join(repoRoot, "deploy/pilot/compose.yml"), "utf8")
   const dockerfile = fs.readFileSync(path.join(repoRoot, "Dockerfile"), "utf8")
+  const nodeDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.node"), "utf8")
   const pythonDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.python"), "utf8")
+  const rustDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.rust"), "utf8")
   const juliaDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.julia"), "utf8")
   const imageScanner = fs.readFileSync(path.join(repoRoot, "scripts/scan-pilot-images.ts"), "utf8")
   assert.equal(layout.includes("next/font/google"), false)
@@ -175,6 +177,9 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(dockerfile, /USER app/)
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
   assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
+  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+    assert.doesNotMatch(source, /^# syntax=/m, "Pilot builds must use the bundled BuildKit frontend instead of pulling one at build time.")
+  }
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/tmp\/julia-depot:\/opt\/julia-depot/, "Julia needs a writable compilation cache in a read-only container.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=julia/, "Julia dependencies must be installed in the persistent image depot.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")

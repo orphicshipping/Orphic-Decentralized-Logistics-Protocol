@@ -23,7 +23,7 @@ export PILOT_BUILD_CA_FILE=/path/to/proxy-ca.pem
 npm run pilot:images
 ```
 
-The build runs images sequentially to bound peak memory use. Set `PILOT_PRUNE_BUILD_CACHE=true` on a bounded VFS builder to discard intermediate layers after each final image is tagged. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
+The build runs images sequentially to bound peak memory use and uses the BuildKit frontend bundled with Docker, avoiding an extra frontend image pull. Set `PILOT_PRUNE_BUILD_CACHE=true` on a bounded VFS builder to discard intermediate layers after each final image is tagged. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
 
 Image scanning passes configured proxy variables into the pinned Trivy container. Set `PILOT_SCAN_CA_FILE` (or reuse `PILOT_BUILD_CA_FILE`) when the scanner must trust an enterprise proxy CA.
 
