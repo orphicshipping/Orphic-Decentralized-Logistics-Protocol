@@ -172,6 +172,7 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /cap_drop: \[ALL\]/)
   assert.match(dockerfile, /USER app/)
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
+  assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
   const telemetry = new PilotTelemetry()
   telemetry.increment("pilot_test_total", { tenant: "tenant-a" })
   assert.match(telemetry.prometheus(), /pilot_test_total\{tenant="tenant-a"\} 1/)
