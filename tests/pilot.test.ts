@@ -195,6 +195,9 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   }
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot:\/tmp\/julia-depot/, "Julia must load immutable precompiled packages before using writable scratch space.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=julia/, "Julia dependencies must be installed in the persistent image depot.")
+  assert.match(juliaDockerfile, /FROM scratch AS runtime-files/, "Julia runtime files must be assembled without duplicating the large Julia base layer.")
+  assert.match(juliaDockerfile, /COPY --from=runtime-files --chown=10001:10001 \/runtime\/ \.\//, "Julia must add its runtime allowlist in one final layer for VFS-compatible builds.")
+  assert.ok(juliaDockerfile.indexOf("useradd --system") < juliaDockerfile.indexOf("Pkg.precompile()"), "The non-root account must be created before the large Julia depot layer.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")
   assert.match(imageScanner, /\["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"/, "The image scanner must pass configured proxy settings to the isolated scanner.")
   assert.match(compose, /PILOT_NPM_REGISTRY:-https:\/\/registry\.npmjs\.org\//, "Pilot builds need an explicit default npm registry.")
