@@ -3,11 +3,11 @@ import { randomUUID } from "node:crypto"
 import { Pool, type PoolClient } from "pg"
 
 import { FoundationError, hashCanonical } from "../foundation/canonical"
-import { registerTransformation, type RegisteredTransformation, type TransformationSpec } from "./contracts"
+import { registerTransformation, type RegisteredTransformation, type RuntimeKind, type TransformationSpec } from "./contracts"
 import type { ComputeJob, ComputeJobState, ComputeOutboxEvent, TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0001"
+export const SCALE_SCHEMA_VERSION = "0002"
 
 export const SCALE_SCHEMA_SQL = `
 CREATE SCHEMA IF NOT EXISTS ${SCALE_SCHEMA};
@@ -87,6 +87,7 @@ CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.compute_lineage (
 );
 
 CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.transformation_cache (
+  tenant_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
   contract_id text NOT NULL,
   contract_version text NOT NULL,
   input_digest text NOT NULL,
@@ -95,10 +96,49 @@ CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.transformation_cache (
   output_observation_ids text[] NOT NULL CHECK (cardinality(output_observation_ids) > 0),
   source_job_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.compute_job(id),
   created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
-  PRIMARY KEY (contract_id, contract_version, input_digest, parameter_digest),
+  PRIMARY KEY (tenant_id, contract_id, contract_version, input_digest, parameter_digest),
   FOREIGN KEY (contract_id, contract_version)
     REFERENCES ${SCALE_SCHEMA}.transformation_contract(contract_id, contract_version)
 );
+
+-- Upgrade a 0001 cache in place. Cache rows inherit the tenant of their source
+-- job; no cross-tenant key is retained during the primary-key replacement.
+ALTER TABLE ${SCALE_SCHEMA}.transformation_cache ADD COLUMN IF NOT EXISTS tenant_id text;
+UPDATE ${SCALE_SCHEMA}.transformation_cache cache
+SET tenant_id = job.tenant_id
+FROM ${SCALE_SCHEMA}.compute_job job
+WHERE cache.source_job_id = job.id AND cache.tenant_id IS NULL;
+DO $cache_upgrade$
+BEGIN
+  IF EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.transformation_cache WHERE tenant_id IS NULL) THEN
+    RAISE EXCEPTION 'Cannot migrate transformation_cache: a source job has no tenant.';
+  END IF;
+  ALTER TABLE ${SCALE_SCHEMA}.transformation_cache ALTER COLUMN tenant_id SET NOT NULL;
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint constraint_row
+    JOIN pg_class table_row ON table_row.oid = constraint_row.conrelid
+    JOIN pg_namespace namespace_row ON namespace_row.oid = table_row.relnamespace
+    WHERE namespace_row.nspname = '${SCALE_SCHEMA}'
+      AND table_row.relname = 'transformation_cache'
+      AND constraint_row.contype = 'p'
+      AND pg_get_constraintdef(constraint_row.oid) LIKE 'PRIMARY KEY (tenant_id,%'
+  ) THEN
+    ALTER TABLE ${SCALE_SCHEMA}.transformation_cache DROP CONSTRAINT IF EXISTS transformation_cache_pkey;
+    ALTER TABLE ${SCALE_SCHEMA}.transformation_cache
+      ADD CONSTRAINT transformation_cache_pkey PRIMARY KEY (tenant_id, contract_id, contract_version, input_digest, parameter_digest);
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = '${SCALE_SCHEMA}.transformation_cache'::regclass
+      AND conname = 'transformation_cache_tenant_id_fkey'
+  ) THEN
+    ALTER TABLE ${SCALE_SCHEMA}.transformation_cache
+      ADD CONSTRAINT transformation_cache_tenant_id_fkey FOREIGN KEY (tenant_id)
+      REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id);
+  END IF;
+END
+$cache_upgrade$;
 
 CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.compute_outbox (
   event_id text PRIMARY KEY,
@@ -117,6 +157,102 @@ CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.compute_outbox (
 CREATE INDEX IF NOT EXISTS compute_outbox_ready_idx
   ON ${SCALE_SCHEMA}.compute_outbox (available_at, created_at)
   WHERE published_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.tenant_budget (
+  tenant_id text PRIMARY KEY REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
+  monthly_limit_microusd bigint NOT NULL CHECK (monthly_limit_microusd > 0),
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+
+CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.compute_cost (
+  id bigserial PRIMARY KEY,
+  tenant_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
+  job_id text NOT NULL UNIQUE REFERENCES ${SCALE_SCHEMA}.compute_job(id) ON DELETE RESTRICT,
+  runtime text NOT NULL CHECK (runtime IN ('node', 'python', 'rust', 'julia')),
+  estimated_microusd bigint NOT NULL CHECK (estimated_microusd >= 0),
+  actual_microusd bigint CHECK (actual_microusd IS NULL OR actual_microusd >= 0),
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+
+CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.audit_log (
+  seq bigserial PRIMARY KEY,
+  tenant_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
+  actor_id text NOT NULL,
+  service_id text,
+  action text NOT NULL,
+  resource text NOT NULL,
+  outcome text NOT NULL CHECK (outcome IN ('allowed', 'denied', 'succeeded', 'failed')),
+  detail jsonb NOT NULL,
+  previous_hash text NOT NULL CHECK (previous_hash ~ '^[0-9a-f]{64}$'),
+  event_hash text NOT NULL CHECK (event_hash ~ '^[0-9a-f]{64}$'),
+  occurred_at timestamptz NOT NULL,
+  UNIQUE (tenant_id, event_hash)
+);
+CREATE INDEX IF NOT EXISTS audit_log_tenant_time_idx
+  ON ${SCALE_SCHEMA}.audit_log (tenant_id, occurred_at, seq);
+
+ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.compute_job ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.compute_lineage ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.transformation_cache ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.compute_outbox ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.tenant_budget ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.compute_cost ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.audit_log ENABLE ROW LEVEL SECURITY;
+
+DO $policy$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = '${SCALE_SCHEMA}' AND policyname = 'tenant_quota_isolation') THEN
+    CREATE POLICY tenant_quota_isolation ON ${SCALE_SCHEMA}.tenant_quota
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY compute_job_isolation ON ${SCALE_SCHEMA}.compute_job
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY compute_lineage_isolation ON ${SCALE_SCHEMA}.compute_lineage
+      USING (EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.compute_job job WHERE job.id = job_id AND job.tenant_id = NULLIF(current_setting('app.tenant_id', true), '')));
+    CREATE POLICY transformation_cache_isolation ON ${SCALE_SCHEMA}.transformation_cache
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY compute_outbox_isolation ON ${SCALE_SCHEMA}.compute_outbox
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY tenant_budget_isolation ON ${SCALE_SCHEMA}.tenant_budget
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY compute_cost_isolation ON ${SCALE_SCHEMA}.compute_cost
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY audit_log_isolation ON ${SCALE_SCHEMA}.audit_log
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+  END IF;
+END
+$policy$;
+
+DO $grants$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_worker') THEN
+    GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_worker;
+    GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA ${SCALE_SCHEMA} TO pilot_worker;
+    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_worker;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_publisher') THEN
+    GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_publisher;
+    GRANT SELECT, INSERT, UPDATE ON ${SCALE_SCHEMA}.compute_outbox, ${SCALE_SCHEMA}.tenant_quota, ${SCALE_SCHEMA}.audit_log TO pilot_publisher;
+    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_publisher;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_api') THEN
+    GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
+    GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.tenant_quota, ${SCALE_SCHEMA}.audit_log TO pilot_api;
+    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_api;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_metrics') THEN
+    GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_metrics;
+    GRANT SELECT ON ALL TABLES IN SCHEMA ${SCALE_SCHEMA} TO pilot_metrics;
+  END IF;
+END
+$grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
 VALUES ('${SCALE_SCHEMA_VERSION}')
@@ -249,7 +385,7 @@ export class PostgresComputeStore {
     })
   }
 
-  async lease(workerId: string, options: { now?: Date; leaseMs?: number } = {}): Promise<ComputeJob | null> {
+  async lease(workerId: string, options: { now?: Date; leaseMs?: number; runtime?: RuntimeKind } = {}): Promise<ComputeJob | null> {
     if (!workerId) throw new FoundationError("worker", "A compute lease needs a worker ID.")
     const now = options.now ?? new Date()
     const leaseMs = positiveInteger(options.leaseMs ?? 30_000, "lease duration")
@@ -259,8 +395,11 @@ export class PostgresComputeStore {
         `SELECT job.id
          FROM ${SCALE_SCHEMA}.compute_job job
          JOIN ${SCALE_SCHEMA}.tenant_quota quota ON quota.tenant_id = job.tenant_id
+         JOIN ${SCALE_SCHEMA}.transformation_contract spec
+           ON spec.contract_id = job.contract_id AND spec.contract_version = job.contract_version
          WHERE job.state IN ('queued', 'retry')
            AND job.available_at <= $1
+           AND ($2::text IS NULL OR spec.runtime = $2)
            AND (
              SELECT COUNT(*) FROM ${SCALE_SCHEMA}.compute_job active
              WHERE active.tenant_id = job.tenant_id AND active.state = 'leased'
@@ -270,14 +409,11 @@ export class PostgresComputeStore {
              WHERE same_contract.contract_id = job.contract_id
                AND same_contract.contract_version = job.contract_version
                AND same_contract.state = 'leased'
-           ) < (
-             SELECT max_concurrency FROM ${SCALE_SCHEMA}.transformation_contract spec
-             WHERE spec.contract_id = job.contract_id AND spec.contract_version = job.contract_version
-           )
+           ) < spec.max_concurrency
          ORDER BY job.priority DESC, job.available_at, job.created_at, job.id
          FOR UPDATE OF job SKIP LOCKED
          LIMIT 1`,
-        [now],
+        [now, options.runtime ?? null],
       )
       if (!candidate.rows[0]) return null
       const leased = await client.query(
@@ -347,10 +483,10 @@ export class PostgresComputeStore {
       if (spec.rows[0]?.deterministic && spec.rows[0].cacheable) {
         await client.query(
           `INSERT INTO ${SCALE_SCHEMA}.transformation_cache
-            (contract_id, contract_version, input_digest, parameter_digest, output_digest, output_observation_ids, source_job_id)
-           VALUES ($1, $2, $3, $4, $5, $6, $7)
-           ON CONFLICT (contract_id, contract_version, input_digest, parameter_digest) DO NOTHING`,
-          [current.contractId, current.contractVersion, current.inputDigest, current.parameterDigest, output.digest.toLowerCase(), observationIds, jobId],
+            (tenant_id, contract_id, contract_version, input_digest, parameter_digest, output_digest, output_observation_ids, source_job_id)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+           ON CONFLICT (tenant_id, contract_id, contract_version, input_digest, parameter_digest) DO NOTHING`,
+          [current.tenantId, current.contractId, current.contractVersion, current.inputDigest, current.parameterDigest, output.digest.toLowerCase(), observationIds, jobId],
         )
       }
       return rowToJob(result.rows[0])
@@ -433,6 +569,82 @@ export class PostgresComputeStore {
     const counts: Record<ComputeJobState, number> = { queued: 0, leased: 0, retry: 0, succeeded: 0, "dead-letter": 0, cancelled: 0 }
     for (const row of result.rows) counts[row.state] = Number(row.count)
     return counts
+  }
+
+  async setBudget(tenantId: string, monthlyLimitMicrousd: number): Promise<void> {
+    if (!tenantId || !Number.isSafeInteger(monthlyLimitMicrousd) || monthlyLimitMicrousd < 1) {
+      throw new FoundationError("cost-budget", "A tenant budget needs a positive integer micro-USD limit.")
+    }
+    await this.pool.query(
+      `INSERT INTO ${SCALE_SCHEMA}.tenant_budget (tenant_id, monthly_limit_microusd)
+       VALUES ($1, $2)
+       ON CONFLICT (tenant_id) DO UPDATE SET monthly_limit_microusd = EXCLUDED.monthly_limit_microusd, updated_at = clock_timestamp()`,
+      [tenantId, monthlyLimitMicrousd],
+    )
+  }
+
+  async recordCost(input: { tenantId: string; jobId: string; runtime: "node" | "python" | "rust" | "julia"; estimatedMicrousd: number; actualMicrousd?: number | null }): Promise<void> {
+    if (!Number.isSafeInteger(input.estimatedMicrousd) || input.estimatedMicrousd < 0 || (input.actualMicrousd != null && (!Number.isSafeInteger(input.actualMicrousd) || input.actualMicrousd < 0))) {
+      throw new FoundationError("cost-control", "Compute costs must be non-negative integer micro-USD values.")
+    }
+    await this.transaction(async (client) => {
+      await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [`cost:${input.tenantId}`])
+      const existing = await client.query<{ charge: string }>(
+        `SELECT COALESCE(actual_microusd, estimated_microusd)::text AS charge
+         FROM ${SCALE_SCHEMA}.compute_cost
+         WHERE job_id = $1
+         FOR UPDATE`,
+        [input.jobId],
+      )
+      const budget = await client.query<{ monthly_limit_microusd: string; used: string }>(
+        `SELECT budget.monthly_limit_microusd::text,
+                COALESCE(SUM(COALESCE(cost.actual_microusd, cost.estimated_microusd)), 0)::text AS used
+         FROM ${SCALE_SCHEMA}.tenant_budget budget
+         LEFT JOIN ${SCALE_SCHEMA}.compute_cost cost ON cost.tenant_id = budget.tenant_id
+           AND cost.created_at >= date_trunc('month', clock_timestamp())
+         WHERE budget.tenant_id = $1
+         GROUP BY budget.monthly_limit_microusd`,
+        [input.tenantId],
+      )
+      if (!budget.rows[0]) throw new FoundationError("cost-budget", `Tenant ${input.tenantId} has no pilot budget.`)
+      const charge = input.actualMicrousd ?? input.estimatedMicrousd
+      const priorCharge = Number(existing.rows[0]?.charge ?? 0)
+      if (Number(budget.rows[0].used) - priorCharge + charge > Number(budget.rows[0].monthly_limit_microusd)) {
+        throw new FoundationError("cost-budget", "The tenant monthly pilot budget would be exceeded.", 429)
+      }
+      await client.query(
+        `INSERT INTO ${SCALE_SCHEMA}.compute_cost (tenant_id, job_id, runtime, estimated_microusd, actual_microusd)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (job_id) DO UPDATE SET
+           estimated_microusd = EXCLUDED.estimated_microusd,
+           actual_microusd = COALESCE(EXCLUDED.actual_microusd, ${SCALE_SCHEMA}.compute_cost.actual_microusd)`,
+        [input.tenantId, input.jobId, input.runtime, input.estimatedMicrousd, input.actualMicrousd ?? null],
+      )
+    })
+  }
+
+  async recordAudit(input: { tenantId: string; actorId: string; serviceId?: string | null; action: string; resource: string; outcome: "allowed" | "denied" | "succeeded" | "failed"; detail: unknown; at?: Date }): Promise<{ seq: number; eventHash: string }> {
+    if (!input.tenantId || !input.actorId || !input.action || !input.resource) throw new FoundationError("audit", "Audit events require tenant, actor, action, and resource.")
+    return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+      await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [`audit:${input.tenantId}`])
+      const prior = await client.query<{ event_hash: string }>(
+        `SELECT event_hash FROM ${SCALE_SCHEMA}.audit_log WHERE tenant_id = $1 ORDER BY seq DESC LIMIT 1`,
+        [input.tenantId],
+      )
+      const previousHash = prior.rows[0]?.event_hash ?? "0".repeat(64)
+      const at = input.at ?? new Date()
+      const event = { tenantId: input.tenantId, actorId: input.actorId, serviceId: input.serviceId ?? null, action: input.action, resource: input.resource, outcome: input.outcome, detail: input.detail, previousHash, occurredAt: at.toISOString() }
+      const eventHash = hashCanonical(event)
+      const result = await client.query<{ seq: string }>(
+        `INSERT INTO ${SCALE_SCHEMA}.audit_log
+          (tenant_id, actor_id, service_id, action, resource, outcome, detail, previous_hash, event_hash, occurred_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10)
+         RETURNING seq::text`,
+        [input.tenantId, input.actorId, input.serviceId ?? null, input.action, input.resource, input.outcome, JSON.stringify(input.detail), previousHash, eventHash, at],
+      )
+      return { seq: Number(result.rows[0]?.seq), eventHash }
+    })
   }
 
   private async recoverExpiredWith(client: PoolClient, now: Date): Promise<ComputeJob[]> {

@@ -2,6 +2,8 @@
 
 The current architecture, completion key, capability inventory, and release gates are documented in [`SYSTEM-GRAPH.md`](SYSTEM-GRAPH.md). The durable compute queue, transformation registry, worker lifecycle, and deployment requirements are documented in [`SCALING.md`](SCALING.md).
 
+The bounded commercial-pilot deployment package is documented in [`deploy/pilot/README.md`](deploy/pilot/README.md). It includes OIDC and tenant boundaries, PostgreSQL service roles, encrypted object storage, runtime workers, an outbox publisher, Prometheus rules, cost limits, encrypted backup tooling, and a held synthetic shadow workflow. It does not grant source rights or production authority.
+
 Internal terminal for one platform and three product lines: Caravan, Tradewind, and Landshark. The workbench walks Acquire through Observe and stops at the absent admission authority. Production release is **NO-GO**.
 
 The materials desk and the source portfolio are instances. They do not define the architecture.
@@ -64,6 +66,15 @@ The build verifies the pins, then compiles PROJ 9.9.0 and SOFA 20231011 into `ar
 
 ```bash
 npm run ci
+```
+
+For the local pilot rehearsal, create ignored secrets and build locked runtime images:
+
+```bash
+cp deploy/pilot/.env.pilot.example deploy/pilot/.env.pilot
+scripts/create-pilot-secrets.sh
+set -a; source deploy/pilot/.env.pilot; set +a
+npm run pilot:images
 ```
 
 `npm run ci` typechecks, runs the tests, inspects the handoff, and builds. `.github/workflows/ci.yml` runs that same command from a clean `npm ci` and, on a hosted runner, points the migration rehearsal at an ephemeral PostgreSQL 16 database. A workflow file is not itself a hosted pass. Direct dependency versions are exact. The rehearsal password in that workflow is disposable and is not a production credential.

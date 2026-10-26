@@ -31,7 +31,7 @@ async function main() {
       })
     }
 
-    console.log(JSON.stringify({ schema: "scale_runtime", version: "0001", registered, quota, authority: "append-only-journal", production: "NO-GO" }, null, 2))
+    console.log(JSON.stringify({ schema: "scale_runtime", version: "0002", registered, quota, authority: "append-only-journal", production: "NO-GO" }, null, 2))
   } finally {
     await store.close()
   }

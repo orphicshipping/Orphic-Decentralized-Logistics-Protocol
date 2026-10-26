@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1.7
+ARG NODE_IMAGE=node:22.23.4-bookworm-slim
+ARG PYTHON_IMAGE=python:3.12.12-slim-bookworm
+FROM ${NODE_IMAGE} AS node
+FROM ${PYTHON_IMAGE}
+COPY --from=node /usr/local /usr/local
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=python
+COPY package.json package-lock.json python/requirements.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip \
+    --mount=type=cache,target=/root/.npm \
+    pip install --no-cache-dir -r requirements.txt && npm ci --include=dev
+COPY . .
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app && chown -R app:app /app
+USER app
+CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

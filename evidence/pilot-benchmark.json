@@ -1,0 +1,14 @@
+{
+  "contract": "pilot.workload-evidence.v1",
+  "environment": {
+    "node": "v24.19.0",
+    "arch": "x64",
+    "commit": "0c148e0711ede24d97141b445bdf7e41035e107f"
+  },
+  "jobs": 1000,
+  "durationMs": 6764.91382,
+  "enqueuePerSecond": 147.82154312795075,
+  "enqueueP95Ms": 22.870574000000033,
+  "authority": "measurement-only",
+  "thresholdsApproved": false
+}

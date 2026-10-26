@@ -1,0 +1,273 @@
+name: industrial-data-platform-pilot
+
+x-pilot-environment: &pilot-environment
+  PILOT_OIDC_ISSUER: ${PILOT_OIDC_ISSUER:?set PILOT_OIDC_ISSUER}
+  PILOT_OIDC_AUDIENCE: ${PILOT_OIDC_AUDIENCE:?set PILOT_OIDC_AUDIENCE}
+  PILOT_OIDC_JWKS_URL: ${PILOT_OIDC_JWKS_URL:?set PILOT_OIDC_JWKS_URL}
+  PILOT_OIDC_TENANT_CLAIM: ${PILOT_OIDC_TENANT_CLAIM:-tenant_id}
+  PILOT_OIDC_ROLES_CLAIM: ${PILOT_OIDC_ROLES_CLAIM:-roles}
+  PILOT_OBJECT_ENDPOINT: http://minio:9000
+  PILOT_OBJECT_REGION: us-east-1
+  PILOT_OBJECT_BUCKET: pilot-evidence
+  PILOT_OBJECT_FORCE_PATH_STYLE: "true"
+  PILOT_RETENTION_DAYS: ${PILOT_RETENTION_DAYS:-30}
+  PILOT_DEPLOYMENT: "true"
+  PILOT_NODE_IMAGE_DIGEST: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+  PILOT_PYTHON_IMAGE_DIGEST: ${PILOT_PYTHON_IMAGE_DIGEST:?build and set PILOT_PYTHON_IMAGE_DIGEST}
+  PILOT_RUST_IMAGE_DIGEST: ${PILOT_RUST_IMAGE_DIGEST:?build and set PILOT_RUST_IMAGE_DIGEST}
+  PILOT_JULIA_IMAGE_DIGEST: ${PILOT_JULIA_IMAGE_DIGEST:?build and set PILOT_JULIA_IMAGE_DIGEST}
+  PILOT_OBJECT_ACCESS_KEY_FILE: /run/secrets/object_access_key
+  PILOT_OBJECT_SECRET_KEY_FILE: /run/secrets/object_secret_key
+  PILOT_OBJECT_ENCRYPTION_KEY_FILE: /run/secrets/object_encryption_key
+  PILOT_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+
+x-runtime-secrets: &runtime-secrets
+  - object_access_key
+  - object_secret_key
+  - object_encryption_key
+  - metrics_token
+
+x-worker: &worker
+  restart: unless-stopped
+  init: true
+  depends_on:
+    postgres: { condition: service_healthy }
+    minio-init: { condition: service_completed_successfully }
+  environment:
+    <<: *pilot-environment
+    PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+    PILOT_WORKER_POLL_MS: "1000"
+  secrets:
+    - postgres_worker_url
+    - object_access_key
+    - object_secret_key
+    - object_encryption_key
+    - metrics_token
+  networks: [backend]
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+
+services:
+  postgres:
+    image: postgres:16.10-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pilot
+      POSTGRES_USER: pilot_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+    secrets:
+      - postgres_admin_password
+      - postgres_worker_password
+      - postgres_publisher_password
+      - postgres_api_password
+      - postgres_metrics_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/010-runtime-roles.sh:/docker-entrypoint-initdb.d/010-runtime-roles.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U pilot_admin -d pilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [backend]
+    security_opt: [no-new-privileges:true]
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    restart: unless-stopped
+    entrypoint: [/bin/sh, -c]
+    command:
+      - export MINIO_ROOT_USER="$$(cat /run/secrets/minio_root_user)" MINIO_ROOT_PASSWORD="$$(cat /run/secrets/minio_root_password)"; exec minio server /data --console-address ':9001'
+    secrets: [minio_root_user, minio_root_password]
+    volumes: [minio-data:/data]
+    networks: [backend]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  minio-init:
+    image: quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z
+    depends_on: [minio]
+    entrypoint: [/bin/sh, -c]
+    command:
+      - |
+        until mc alias set local http://minio:9000 "$$(cat /run/secrets/minio_root_user)" "$$(cat /run/secrets/minio_root_password)"; do sleep 2; done
+        mc mb --ignore-existing --with-lock local/pilot-evidence
+        mc version enable local/pilot-evidence
+        mc retention set --default GOVERNANCE "${PILOT_RETENTION_DAYS:-30}d" local/pilot-evidence
+        mc admin user add local "$$(cat /run/secrets/object_access_key)" "$$(cat /run/secrets/object_secret_key)" || true
+        mc admin policy create local pilot-runtime /config/pilot-policy.json || true
+        mc admin policy attach local pilot-runtime --user "$$(cat /run/secrets/object_access_key)"
+    secrets: [minio_root_user, minio_root_password, object_access_key, object_secret_key]
+    volumes:
+      - ./minio/pilot-policy.json:/config/pilot-policy.json:ro
+      - ./backups:/backups
+    networks: [backend]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  install:
+    profiles: [setup]
+    build:
+      context: ../..
+      dockerfile: deploy/pilot/workers/Dockerfile.node
+      network: host
+    image: idp-pilot-installer:${PILOT_RELEASE:-local}
+    depends_on:
+      postgres: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+    command: [node, --import, tsx, scripts/install-pilot.ts]
+    environment:
+      <<: *pilot-environment
+      PILOT_SERVICE_ID: pilot-installer
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_admin_url
+      PILOT_TENANT_ID: ${PILOT_TENANT_ID:-pilot-huron-south}
+      PILOT_MAX_QUEUED: ${PILOT_MAX_QUEUED:-1000}
+      PILOT_MAX_ACTIVE: ${PILOT_MAX_ACTIVE:-16}
+      PILOT_MAX_PAYLOAD_BYTES: ${PILOT_MAX_PAYLOAD_BYTES:-2097152}
+      PILOT_MONTHLY_BUDGET_MICROUSD: ${PILOT_MONTHLY_BUDGET_MICROUSD:-2500000000}
+    secrets:
+      - postgres_admin_url
+      - object_access_key
+      - object_secret_key
+      - object_encryption_key
+      - metrics_token
+    networks: [backend]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      network: host
+    image: idp-pilot-app:${PILOT_RELEASE:-local}
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+    environment:
+      <<: *pilot-environment
+      PILOT_SERVICE_ID: pilot-api
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_api_url
+      PILOT_METRICS_DATABASE_URL_FILE: /run/secrets/postgres_metrics_url
+    secrets:
+      - postgres_api_url
+      - postgres_metrics_url
+      - object_access_key
+      - object_secret_key
+      - object_encryption_key
+      - metrics_token
+    ports: ["4317:4317"]
+    networks: [edge, backend]
+    read_only: true
+    tmpfs: [/tmp, /app/data]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  worker-node:
+    <<: *worker
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host }
+    image: idp-pilot-worker-node:${PILOT_RELEASE:-local}
+    environment:
+      <<: *pilot-environment
+      PILOT_SERVICE_ID: pilot-worker-node
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_WORKER_RUNTIME: node
+
+  worker-python:
+    <<: *worker
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.python, network: host }
+    image: idp-pilot-worker-python:${PILOT_RELEASE:-local}
+    environment:
+      <<: *pilot-environment
+      PILOT_SERVICE_ID: pilot-worker-python
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_WORKER_RUNTIME: python
+
+  worker-rust:
+    <<: *worker
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.rust, network: host }
+    image: idp-pilot-worker-rust:${PILOT_RELEASE:-local}
+    environment:
+      <<: *pilot-environment
+      PILOT_SERVICE_ID: pilot-worker-rust
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_WORKER_RUNTIME: rust
+
+  worker-julia:
+    <<: *worker
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.julia, network: host }
+    image: idp-pilot-worker-julia:${PILOT_RELEASE:-local}
+    environment:
+      <<: *pilot-environment
+      PILOT_SERVICE_ID: pilot-worker-julia
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_WORKER_RUNTIME: julia
+
+  outbox:
+    <<: *worker
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host }
+    image: idp-pilot-outbox:${PILOT_RELEASE:-local}
+    command: [node, --import, tsx, scripts/run-outbox-publisher.ts]
+    environment:
+      <<: *pilot-environment
+      PILOT_SERVICE_ID: pilot-outbox
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_publisher_url
+      LEDGER_ROOT: /ledger
+    secrets:
+      - postgres_publisher_url
+      - object_access_key
+      - object_secret_key
+      - object_encryption_key
+      - metrics_token
+    volumes: [pilot-journal:/ledger]
+
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    restart: unless-stopped
+    depends_on: [app]
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=30d]
+    secrets: [metrics_token]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    networks: [backend]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+networks:
+  edge: {}
+  backend: { internal: true }
+
+volumes:
+  postgres-data: {}
+  minio-data: {}
+  pilot-journal: {}
+  prometheus-data: {}
+
+secrets:
+  postgres_admin_password: { file: ./secrets/postgres_admin_password }
+  postgres_worker_password: { file: ./secrets/postgres_worker_password }
+  postgres_publisher_password: { file: ./secrets/postgres_publisher_password }
+  postgres_api_password: { file: ./secrets/postgres_api_password }
+  postgres_metrics_password: { file: ./secrets/postgres_metrics_password }
+  postgres_admin_url: { file: ./secrets/postgres_admin_url }
+  postgres_worker_url: { file: ./secrets/postgres_worker_url }
+  postgres_publisher_url: { file: ./secrets/postgres_publisher_url }
+  postgres_api_url: { file: ./secrets/postgres_api_url }
+  postgres_metrics_url: { file: ./secrets/postgres_metrics_url }
+  minio_root_user: { file: ./secrets/minio_root_user }
+  minio_root_password: { file: ./secrets/minio_root_password }
+  object_access_key: { file: ./secrets/object_access_key }
+  object_secret_key: { file: ./secrets/object_secret_key }
+  object_encryption_key: { file: ./secrets/object_encryption_key }
+  metrics_token: { file: ./secrets/metrics_token }
+  backup_encryption_key: { file: ./secrets/backup_encryption_key }

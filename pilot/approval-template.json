@@ -1,0 +1,10 @@
+{
+  "contract": "pilot.approval-set.v1",
+  "approvals": [
+    {"kind": "source-rights", "approvedBy": null, "approverRole": "rights owner", "evidenceDigest": null, "approvedAt": null, "expiresAt": null},
+    {"kind": "security-review", "approvedBy": null, "approverRole": "security owner", "evidenceDigest": null, "approvedAt": null, "expiresAt": null},
+    {"kind": "recovery-exercise", "approvedBy": null, "approverRole": "storage owner", "evidenceDigest": null, "approvedAt": null, "expiresAt": null},
+    {"kind": "operations-readiness", "approvedBy": null, "approverRole": "pilot operations owner", "evidenceDigest": null, "approvedAt": null, "expiresAt": null}
+  ],
+  "currentDecision": "HELD"
+}

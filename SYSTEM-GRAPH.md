@@ -113,10 +113,10 @@ flowchart LR
 
   subgraph RELEASE["6. Governance and release"]
     GOV["✅ Governance set<br/>9 documents"]
-    CHECKS["✅ Cross-language checks<br/>123 assertions and tests"]
+    CHECKS["✅ Cross-language checks<br/>128 assertions and tests"]
     QUAL["🟡 Engineering qualification<br/>synthetic evidence"]
-    REMOTE["⛔ Remote custody<br/>production storage absent"]
-    AUTH["⛔ Production identity<br/>policy not approved"]
+    REMOTE["🟡 Pilot storage package<br/>hosted custody unconfigured"]
+    AUTH["🟡 Pilot OIDC boundary<br/>provider unconfigured"]
     SIB["⚪ Sibling runtimes<br/>not integrated"]
     PROD["🔒 Production release<br/>NO-GO"]
     GOV --> QUAL
@@ -142,7 +142,7 @@ flowchart LR
   class RIGHTS,REPLAY,ID,ADM,QUEUE,SPATIAL,NCP,INDEX,SCAN,CAR,MAP,QUAL bounded
   class TRADE,LAND contract
   class LIVE,SIB absent
-  class REMOTE,AUTH blocked
+  class REMOTE,AUTH bounded
   class PROD nogo
 ```
 
@@ -190,7 +190,7 @@ flowchart TD
 | Ingestion runtime | 🟡 BOUNDED | Leases, retries, cancellation, quarantine, replay, and resume are exercised | Local replay is not continuous live harvesting. |
 | Observation model | ✅ PRESENT | Intervals, missing fields, conflicts, producer metadata, and lineage are first-class | Live portfolio conflicts have not been fully qualified. |
 | Admission | 🟡 BOUNDED | Synthetic demonstrations may receive a ledger receipt; qualification candidates are refused | No real-source production admission or release eligibility. |
-| Identity resolution | 🟡 BOUNDED | Issuer keys can produce opaque local IDs; names do not merge entities | No production identity or tenant isolation. |
+| Identity resolution | 🟡 BOUNDED | Pilot OIDC verification enforces issuer, audience, tenant claim, requested tenant, and roles; the base profile remains local | A real IdP, key rotation, and hosted isolation exercise are not configured. |
 | Ledger journal | ✅ PRESENT | Append-only evidence, decisions, correction, supersession, and revocation | Local retained-file profile only. |
 | Revocation and restore | ✅ PRESENT | Revocation closes reads; restore reconciles current policy and seals without an owner | Remote custody is unqualified. |
 | Geometry, publisher, relationship boundary | 🟡 BOUNDED | Declared synthetic records can be retained and bare records fail closed | Production adapters and Cesium remain absent. |
@@ -201,8 +201,8 @@ flowchart TD
 | Capability | State | Current evidence | Completion boundary |
 |---|---|---|---|
 | Transformation laws | ✅ PRESENT | Domain, result, provenance, invariants, and invalidation conditions are enforced | It is a concrete contract system, not a general theorem engine. |
-| Transformation registry | ✅ PRESENT | Node, Python, Rust, and Julia contracts carry immutable versions, source digests, resource limits, partial-input rules, and forced unadmitted outputs | Catalog entries currently describe local rehearsal entrypoints rather than immutable worker images. |
-| Compute control plane | 🟡 BOUNDED | PostgreSQL leases, tenant quotas, retries, dead letters, lineage, deterministic cache metadata, and an idempotent outbox are exercised | Object storage, deployed workers, production sizing, service identity, and observability remain open. |
+| Transformation registry | ✅ PRESENT | Node, Python, Rust, and Julia contracts carry immutable versions, source and image digests, resource limits, partial-input rules, and forced unadmitted outputs | Docker definitions exist; image builds, registry manifests, scans, and signatures remain unevidenced. |
+| Compute control plane | 🟡 BOUNDED | PostgreSQL leases, RLS, service roles, quotas, retries, dead letters, lineage, tenant-scoped cache, cost ledger, audit chain, and outbox are exercised | Hosted sizing, multi-node load, final images, and managed service configuration remain open. |
 | Python STAC bridge | ✅ PRESENT | Pydantic validates STAC and emits Observation v2 plus optional spatial bounds | Asset bytes remain separate from catalog metadata. |
 | Rust spatial index | ✅ PRESENT | `rstar` returns bounded, same-frame, lineage-preserving views | Views are explicitly non-authoritative. |
 | Julia delay projection | ✅ PRESENT | Interpolations.jl plus seeded Monte Carlo preserves gaps and emits a lineage-carrying estimate | It interpolates only inside observed linear-reference support. |
@@ -227,7 +227,7 @@ flowchart TD
 | Caravan | 🟡 BOUNDED | Logistics, routing, margin, flow, movement, and operations surfaces run | No production carrier booking or customer delivery. |
 | Tradewind | 🔵 CONTRACT | Product identity and shared platform boundary are declared | Dedicated operational engine and acceptance evidence are absent. |
 | Landshark | 🔵 CONTRACT | Product identity and shared platform boundary are declared | Dedicated parcel and entitlement engine is absent. |
-| API | ✅ PRESENT | API routes fail closed without a session and expose the worked surfaces | Sessions are local-development fixtures. |
+| API | 🟡 BOUNDED | The pilot shadow API verifies OIDC and tenant roles, bounds bodies, encrypts retained results, and always holds execution; legacy fixture APIs are disabled in pilot mode | A real IdP and external penetration/isolation exercise remain open. |
 | NotationsOS UI | ✅ PRESENT | Overview, path, construction, platform, portfolio, offering, decision, operations, flows, and industrial pages | It is an internal instrument, not a customer channel. |
 | Map surface | 🟡 BOUNDED | Replaceable schematic view with explicit frame limitations | Cesium and authoritative navigation are absent. |
 
@@ -238,12 +238,12 @@ flowchart TD
 | Governance set | ✅ PRESENT | Nine governance documents and twelve seam hashes are inspectable | Governance documents do not grant production authority. |
 | Industrial baseline | ✅ PRESENT | Tree, dependencies, spatial pins, and acceptance gaps are recorded | Hosted deployment and sibling integration are absent. |
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
-| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, TypeScript, lint, format, and handoff checks pass locally | Hosted CI is evidence only after a forge run; production build currently cannot fetch Google Fonts in this managed environment. |
+| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, and standalone production build checks pass locally | Hosted CI and immutable image builds remain unevidenced; the Docker builder cannot resolve external package registries. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
-| Storage design | 🟡 BOUNDED | Blob publication is exercised; a separate PostgreSQL compute schema coordinates work without becoming evidence authority | Authoritative journal migration, object storage, production database operations, and remote custody are not executed. |
-| Authority design | 🟡 BOUNDED | Admission and execution responsibilities are separated | Production authentication, tenant credentials, and reviewed policy are absent. |
+| Storage design | 🟡 BOUNDED | PostgreSQL schema `0002`, encrypted tenant object envelopes, versioning/retention configuration, encrypted backups, and an isolated restore command exist | Hosted encrypted volumes, continuous backup, full restore receipt, and remote custody remain unconfigured. |
+| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, RLS, audit events, and explicit human approval records are defined | Providers, named people, reviewed rights, and signed thresholds are absent. |
 | Sibling repositories | ⚪ ABSENT | Pins and dispositions are recorded | Kernel, Ecosystem writes, GAT, WLS, and Cesium are not integrated. |
-| Remote custody and production identity | ⛔ BLOCKED | Blockers are explicit and fail closed | Requires production storage, identity, qualified inputs, policy, and custody. |
+| Hosted custody and identity | 🟡 BOUNDED | Deployment contracts, local service roles, OIDC verification, encrypted objects, and backup tooling are present and fail closed | Requires selected hosted services, real IdP/KMS, restore evidence, image provenance, and qualified inputs. |
 | Production release | 🔒 NO-GO | Only an engineering-qualification release can be retained | No production release authority exists. |
 
 ## Release gates
@@ -269,7 +269,7 @@ flowchart LR
   class PROD nogo
 ```
 
-Seven milestone gates currently pass: seam resolution, governance presence, evidence count, owner holds, listing limit, exact-scan limit, and restore-policy facade. All nine production gates remain open.
+The original seven engineering milestone gates still pass. The pilot package adds technical contracts for identity, storage, workers, monitoring, cost, backup, and held shadow execution. Commercial rights, final images, clean dependency disposition, hosted providers, recovery evidence, named owners, approved thresholds, and production authority remain open.
 
 ## Verification snapshot
 
@@ -278,13 +278,19 @@ Seven milestone gates currently pass: seam resolution, governance presence, evid
 | Python adapter tests | ✅ 2 passed |
 | Rust spatial-index tests | ✅ 2 passed |
 | Julia numerical assertions | ✅ 12 passed |
-| Node integration and system tests | ✅ 102 passed |
+| Node integration and system tests | ✅ 112 passed |
 | TypeScript | ✅ Passed |
 | ESLint | ✅ Passed with four existing warnings |
 | Rust formatting | ✅ Passed |
 | Handoff inspector | ✅ Passed |
 | Development HTTP request | ✅ Returned 200 |
-| Production build in this cloud runtime | ⛔ Blocked by Next.js Google Fonts DNS resolution |
+| Standalone production build | ✅ Passed without external font access |
+| PostgreSQL 16 control-plane integration | ✅ Passed |
+| Pilot benchmark | 🟡 1,000-job measurement retained; thresholds unapproved |
+| Docker Compose render | ✅ Passed |
+| Runtime image build | ⛔ Docker builder DNS could not resolve package registries |
+| Dependency audit | ⛔ 2 high and 1 moderate packages require disposition |
+| Full recovery exercise | ⛔ Command exists; service-image rehearsal not executed |
 
 ## Detailed parts registry
 

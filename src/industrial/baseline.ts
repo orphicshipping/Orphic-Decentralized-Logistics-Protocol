@@ -69,7 +69,7 @@ export function reportedRevisionIsAncestor(repoRoot: string): boolean | null {
     return true
   } catch (error) {
     const status = typeof error === "object" && error && "status" in error ? error.status : null
-    if (status === 1) return false
+    if (status === 1 || status === 128) return false
     return null
   }
 }

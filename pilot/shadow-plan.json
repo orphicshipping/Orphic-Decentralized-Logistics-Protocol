@@ -1,0 +1,24 @@
+{
+  "contract": "pilot.shadow-plan.v1",
+  "id": "huron-south-pehd-001",
+  "tenant": "pilot-huron-south",
+  "corridor": "huron-south",
+  "commodity": "PE-HD-4360",
+  "mode": "shadow",
+  "durationDays": 30,
+  "operationalActionsAllowed": false,
+  "admissionAllowed": false,
+  "customerDeliveryAllowed": false,
+  "comparison": "Compare would-quote and hold recommendations with later human-recorded outcomes.",
+  "acceptanceEvidence": [
+    "availability",
+    "p95-api-latency",
+    "p95-queue-wait",
+    "recovery-point",
+    "recovery-time",
+    "monthly-cost",
+    "cross-tenant-disclosure",
+    "unauthorized-operational-action"
+  ],
+  "exitRule": "The pilot cannot move beyond shadow mode until all four approval records are current and thresholds are approved by their named owners."
+}

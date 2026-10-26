@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+compose_file="${repo_root}/deploy/pilot/compose.yml"
+export DOCKER_CONFIG="${DOCKER_CONFIG:-${repo_root}/.docker}"
+mkdir -p "${DOCKER_CONFIG}"
+release="${PILOT_RELEASE:-$(git -C "${repo_root}" rev-parse --short=12 HEAD)}"
+placeholder="sha256:$(printf '0%.0s' {1..64})"
+export PILOT_RELEASE="${release}"
+export PILOT_OIDC_ISSUER="${PILOT_OIDC_ISSUER:-https://identity.invalid/}"
+export PILOT_OIDC_AUDIENCE="${PILOT_OIDC_AUDIENCE:-pilot-build}"
+export PILOT_OIDC_JWKS_URL="${PILOT_OIDC_JWKS_URL:-https://identity.invalid/.well-known/jwks.json}"
+export PILOT_NODE_IMAGE_DIGEST="${placeholder}"
+export PILOT_PYTHON_IMAGE_DIGEST="${placeholder}"
+export PILOT_RUST_IMAGE_DIGEST="${placeholder}"
+export PILOT_JULIA_IMAGE_DIGEST="${placeholder}"
+
+docker compose -f "${compose_file}" build app worker-node worker-python worker-rust worker-julia outbox
+
+app="$(docker image inspect --format '{{.Id}}' "idp-pilot-app:${release}")"
+node="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-node:${release}")"
+python="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-python:${release}")"
+rust="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-rust:${release}")"
+julia="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-julia:${release}")"
+
+cat > "${repo_root}/deploy/pilot/.image-digests.env" <<EOF
+PILOT_APP_IMAGE_DIGEST=${app}
+PILOT_NODE_IMAGE_DIGEST=${node}
+PILOT_PYTHON_IMAGE_DIGEST=${python}
+PILOT_RUST_IMAGE_DIGEST=${rust}
+PILOT_JULIA_IMAGE_DIGEST=${julia}
+EOF
+
+node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}" "${app}" "${node}" "${python}" "${rust}" "${julia}"
+cat > "${repo_root}/deploy/pilot/compose.images.yml" <<EOF
+services:
+  app: { image: "${app}", build: null }
+  worker-node: { image: "${node}", build: null }
+  worker-python: { image: "${python}", build: null }
+  worker-rust: { image: "${rust}", build: null }
+  worker-julia: { image: "${julia}", build: null }
+  outbox: { image: "${node}", build: null }
+  install: { image: "${node}", build: null }
+EOF
+printf 'Built release %s. Source deploy/pilot/.image-digests.env before installation.\n' "${release}"

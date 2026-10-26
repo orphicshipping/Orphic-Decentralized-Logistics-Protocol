@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 
 import { sha256 } from "../foundation/canonical"
-import { SCALE_CONTRACT_VERSION, type TransformationSpec } from "./contracts"
+import { SCALE_CONTRACT_VERSION, type RuntimeKind, type TransformationSpec } from "./contracts"
 
 export function scalingTransformationCatalog(repoRoot: string): TransformationSpec[] {
   return [
@@ -59,6 +59,14 @@ export function scalingTransformationCatalog(repoRoot: string): TransformationSp
       resources: { cpuMillis: 250, memoryMiB: 128, gpuCount: 0, timeoutMs: 5_000, maxConcurrency: 16 },
     }),
   ]
+}
+
+export function pilotTransformationCatalog(repoRoot: string, imageDigests: Record<RuntimeKind, string>): TransformationSpec[] {
+  return scalingTransformationCatalog(repoRoot).map((item) => ({
+    ...item,
+    imageDigest: imageDigests[item.runtime],
+    deployment: "immutable-image",
+  }))
 }
 
 type CatalogInput = Omit<TransformationSpec, "contract" | "contractVersion" | "sourceDigest" | "imageDigest" | "deployment" | "deterministic" | "cacheable" | "network" | "outputAdmission">

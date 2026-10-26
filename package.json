@@ -15,15 +15,22 @@
     "evidence": "node --import tsx scripts/write-handoff.ts",
     "inspect": "node --import tsx -e \"import { inspectHandoff } from './src/foundation/handoff.ts'; const r = inspectHandoff(process.cwd()); if (!r.ok) { console.log(r.problems.join('\\n')); process.exit(1) }\"",
     "portfolio": "node --import tsx scripts/qualify-portfolio.ts",
-    "scale:install": "node --import tsx scripts/install-scaling.ts"
+    "scale:install": "node --import tsx scripts/install-scaling.ts",
+    "pilot:install": "node --import tsx scripts/install-pilot.ts",
+    "pilot:benchmark": "node --import tsx scripts/benchmark-pilot.ts",
+    "pilot:images": "bash scripts/build-pilot-images.sh",
+    "pilot:backup": "bash scripts/pilot-backup.sh",
+    "pilot:restore": "bash scripts/pilot-restore-rehearsal.sh"
   },
   "engines": {
     "node": "22.x"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1156.0",
     "@base-ui/react": "1.9.0",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.0",
+    "jose": "6.2.13",
     "lucide-react": "1.61.0",
     "next": "15.5.28",
     "pg": "8.23.1",

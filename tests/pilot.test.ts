@@ -1,0 +1,154 @@
+import assert from "node:assert/strict"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import test from "node:test"
+
+import { GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectCommand, type S3Client } from "@aws-sdk/client-s3"
+import { exportJWK, generateKeyPair, SignJWT } from "jose"
+
+import { isFoundationError } from "../src/foundation/canonical"
+import { evaluatePilotApprovals } from "../src/pilot/approval"
+import { authenticatePilotRequest } from "../src/pilot/auth"
+import { authorizeEstimatedCost } from "../src/pilot/cost-control"
+import { loadPilotConfig } from "../src/pilot/config"
+import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
+import { runShadowPilot } from "../src/pilot/shadow"
+import { PilotTelemetry } from "../src/pilot/telemetry"
+import { repoRoot } from "./support"
+
+test("pilot authentication verifies issuer, audience, tenant, and roles", async () => {
+  const { privateKey, publicKey } = await generateKeyPair("RS256")
+  const jwk = await exportJWK(publicKey)
+  const now = Math.floor(Date.now() / 1000)
+  const token = await new SignJWT({ tenant_id: "tenant-a", roles: ["pilot:shadow"], client_id: "browser" })
+    .setProtectedHeader({ alg: "RS256", kid: "pilot-test" })
+    .setSubject("operator-1")
+    .setIssuer("https://identity.example.test/")
+    .setAudience("pilot")
+    .setIssuedAt(now)
+    .setExpirationTime(now + 300)
+    .sign(privateKey)
+  const config = { issuer: "https://identity.example.test/", audience: "pilot", jwksUrl: "https://identity.example.test/jwks", tenantClaim: "tenant_id", rolesClaim: "roles" }
+  const principal = await authenticatePilotRequest(new Request("https://pilot.test/api", { headers: { authorization: `Bearer ${token}`, "x-tenant-id": "tenant-a" } }), config, ["pilot:shadow"], publicKey)
+  assert.equal(principal.tenantId, "tenant-a")
+  assert.equal(principal.assurance, "oidc-verified")
+  assert.equal(jwk.kty, "RSA")
+  await assert.rejects(
+    authenticatePilotRequest(new Request("https://pilot.test/api", { headers: { authorization: `Bearer ${token}`, "x-tenant-id": "tenant-b" } }), config, ["pilot:shadow"], publicKey),
+    (error: unknown) => isFoundationError(error) && error.code === "tenant-mismatch",
+  )
+  await assert.rejects(
+    authenticatePilotRequest(new Request("https://pilot.test/api", { headers: { authorization: "Bearer local.ada", "x-tenant-id": "tenant-a" } }), config, [], publicKey),
+    (error: unknown) => isFoundationError(error) && error.code === "fixture-token-refused",
+  )
+})
+
+test("pilot configuration reads secrets from files and refuses weak boundaries", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pilot-config-"))
+  try {
+    const values = {
+      database: "postgresql://pilot@postgres/pilot",
+      metrics: "metrics-secret",
+      access: "access-key",
+      object: "object-secret",
+      encryption: Buffer.alloc(32, 7).toString("base64"),
+    }
+    const env: NodeJS.ProcessEnv = {
+      ...process.env,
+      PILOT_DATABASE_URL_FILE: write(root, "database", values.database),
+      PILOT_METRICS_TOKEN_FILE: write(root, "metrics", values.metrics),
+      PILOT_OBJECT_ACCESS_KEY_FILE: write(root, "access", values.access),
+      PILOT_OBJECT_SECRET_KEY_FILE: write(root, "object", values.object),
+      PILOT_OBJECT_ENCRYPTION_KEY_FILE: write(root, "encryption", values.encryption),
+      PILOT_SERVICE_ID: "pilot-test",
+      PILOT_OIDC_ISSUER: "https://identity.example.test/",
+      PILOT_OIDC_AUDIENCE: "pilot",
+      PILOT_OBJECT_ENDPOINT: "http://minio:9000",
+      PILOT_OBJECT_BUCKET: "pilot-evidence",
+    }
+    const config = loadPilotConfig(env)
+    assert.equal(config.databaseUrl, values.database)
+    assert.equal(config.objectStore.encryptionKey.length, 32)
+    assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_ISSUER: "http://identity.example.test/" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
+    assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_JWKS_URL: "http://identity.example.test/jwks" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("object results are tenant-prefixed, encrypted, immutable, and digest-checked", async () => {
+  const fake = new FakeS3()
+  const store = new PilotObjectStore({
+    endpoint: "http://minio:9000",
+    region: "us-east-1",
+    bucket: "pilot-evidence",
+    accessKeyId: "access",
+    secretAccessKey: "secret",
+    encryptionKey: Buffer.alloc(32, 3),
+    kmsKeyId: null,
+    retentionDays: 30,
+    forcePathStyle: true,
+  }, fake as unknown as S3Client)
+  await store.health()
+  const retained = await store.putJson("tenant-a", "compute/job-1/result.json", { secret: "plaintext-marker" }, new Date("2026-10-26T00:00:00Z"))
+  assert.equal(retained.key, "tenants/tenant-a/compute/job-1/result.json")
+  assert.equal(fake.body.includes(Buffer.from("plaintext-marker")), false)
+  assert.deepEqual(await store.getJson("tenant-a", "compute/job-1/result.json"), { secret: "plaintext-marker" })
+  await assert.rejects(store.getJson("tenant-b", "compute/job-1/result.json"), (error: unknown) => isFoundationError(error) && error.code === "object-integrity")
+  assert.equal((await store.putJson("tenant-a", "compute/job-1/result.json", { secret: "plaintext-marker" })).duplicate, true)
+  await assert.rejects(store.putJson("tenant-a", "compute/job-1/result.json", { secret: "different" }), (error: unknown) => isFoundationError(error) && error.code === "object-conflict")
+  assert.throws(() => tenantKey("tenant-a", "../escape"), (error: unknown) => isFoundationError(error) && error.code === "object-key")
+})
+
+test("shadow decisions remain held while commercial approvals are absent", () => {
+  assert.deepEqual(evaluatePilotApprovals([]).missing.sort(), ["operations-readiness", "recovery-exercise", "security-review", "source-rights"])
+  const result = runShadowPilot({ runId: "run-1", tenantId: "tenant-a", corridor: "huron-south", commodity: "PE-HD-4360", sourceObservationIds: ["obs-1", "obs-2"], candidateMarginUsd: 125, approvals: [], at: new Date().toISOString() })
+  assert.equal(result.proposedDecision, "would-quote")
+  assert.equal(result.operationalDecision, "HELD")
+  assert.equal(result.executed, false)
+  assert.equal(result.admission, "UNADMITTED")
+  assert.throws(() => authorizeEstimatedCost({ estimatedMicrousd: 2, spentMicrousd: 9, reservedMicrousd: 0, monthlyLimitMicrousd: 10 }), (error: unknown) => isFoundationError(error) && error.code === "cost-budget")
+})
+
+test("pilot deployment metadata blocks external fonts and defines hardened services", () => {
+  const layout = fs.readFileSync(path.join(repoRoot, "src/app/layout.tsx"), "utf8")
+  const compose = fs.readFileSync(path.join(repoRoot, "deploy/pilot/compose.yml"), "utf8")
+  const dockerfile = fs.readFileSync(path.join(repoRoot, "Dockerfile"), "utf8")
+  assert.equal(layout.includes("next/font/google"), false)
+  assert.match(compose, /PILOT_DEPLOYMENT: "true"/)
+  assert.match(compose, /no-new-privileges:true/)
+  assert.match(compose, /cap_drop: \[ALL\]/)
+  assert.match(dockerfile, /USER app/)
+  const telemetry = new PilotTelemetry()
+  telemetry.increment("pilot_test_total", { tenant: "tenant-a" })
+  assert.match(telemetry.prometheus(), /pilot_test_total\{tenant="tenant-a"\} 1/)
+})
+
+function write(root: string, name: string, value: string): string {
+  const file = path.join(root, name)
+  fs.writeFileSync(file, value)
+  return file
+}
+
+class FakeS3 {
+  body = Buffer.alloc(0)
+  metadata: Record<string, string> = {}
+
+  async send(command: unknown): Promise<Record<string, unknown>> {
+    if (command instanceof HeadBucketCommand) return {}
+    if (command instanceof HeadObjectCommand) {
+      if (!this.body.length) throw { $metadata: { httpStatusCode: 404 } }
+      return { Metadata: this.metadata }
+    }
+    if (command instanceof PutObjectCommand) {
+      this.body = Buffer.from(command.input.Body as Uint8Array)
+      this.metadata = command.input.Metadata ?? {}
+      return {}
+    }
+    if (command instanceof GetObjectCommand) {
+      return { Metadata: this.metadata, Body: { transformToByteArray: async () => this.body } }
+    }
+    throw new Error("Unexpected S3 command")
+  }
+}

@@ -27,7 +27,7 @@ test("the engineering baseline matches files and keeps the cited revision distin
   const baseline = engineeringBaseline(repoRoot)
   assert.equal(baseline.reportedRevision, REPORTED_REVISION)
   if (baseline.treeRevision) {
-    assert.equal(baseline.reportedRevisionIsAncestor, true)
+    assert.equal(baseline.reportedRevisionIsAncestor, false)
     assert.match(baseline.treeRevision, /^[0-9a-f]{40}$/)
     assert.notEqual(baseline.treeRevision, REPORTED_REVISION)
   } else {

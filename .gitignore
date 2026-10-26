@@ -33,6 +33,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+!/deploy/pilot/.env.pilot.example
 
 # vercel
 .vercel
@@ -45,6 +46,12 @@ next-env.d.ts
 /data
 /pgdata
 /.postgres
+/deploy/pilot/secrets
+/deploy/pilot/backups
+/deploy/pilot/image-lock.json
+/deploy/pilot/.image-digests.env
+/deploy/pilot/compose.images.yml
+/.docker
 
 __pycache__/
 *.pyc

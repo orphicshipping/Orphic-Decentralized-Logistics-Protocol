@@ -15,6 +15,8 @@ The first scalable slice is implemented as a durable computation control plane. 
 - Outbox publisher leases and idempotent acknowledgement.
 - Worker dispatch with contract-specific timeouts and forced `UNADMITTED` output.
 - PostgreSQL 16 integration coverage in CI and a pure reference state machine for fast tests.
+- Schema `0002` tenant-scoped cache keys, row-level policies, service roles, cost budgets, and hash-linked audit events.
+- Runtime-specific immutable-image definitions, a supervised outbox service, encrypted object results, Prometheus metrics, and dead-letter/cost alerts.
 
 ## Authority boundary
 
@@ -44,6 +46,9 @@ The `scale_runtime` schema contains:
 | `compute_lineage` | Input-to-output Observation edges. |
 | `transformation_cache` | Deterministic result metadata keyed by contract and input. |
 | `compute_outbox` | Completion and dead-letter events awaiting publication. |
+| `tenant_budget` | Monthly tenant compute limit. |
+| `compute_cost` | Idempotent per-job estimated and actual micro-USD charge. |
+| `audit_log` | Tenant-scoped hash-linked security and execution history. |
 
 ## Installation
 
@@ -76,14 +81,12 @@ These values are configuration examples, not approved production thresholds. The
 6. Retry bounded failures with backoff. Expired final attempts enter the dead-letter state.
 7. Publish the outbox event to the append-only journal and acknowledge it idempotently.
 
-## Still required for production scale
+## Still required for a commercial pilot
 
-- Immutable worker images and image digests. Current catalog entries are local rehearsals.
-- An object store for large payloads; job rows should retain references and digests rather than large bytes.
-- Production database sizing, connection pooling, read replicas, backup, recovery, and partition policy.
-- Approved tenant quotas and transformation concurrency derived from benchmark evidence.
-- Production identity, service credentials, row-level tenant policy, and secret management.
-- Metrics, tracing, alerts, cost attribution, and queue saturation dashboards.
-- A supervised outbox publisher and deployed native-worker processes.
-- Multi-node load, failure, restore, and capacity tests.
-- Reviewed real-source admission and production-release authority.
+- Build, scan, sign, and push the defined worker images in an approved connected builder; the local Docker builder could not resolve external package registries.
+- Select hosted PostgreSQL and object storage, enable managed encryption and continuous backups, then execute the documented full restore rehearsal.
+- Connect a real OIDC provider, secret manager/KMS, registry identities, and an external alert receiver; execute tenant-isolation and key-rotation tests.
+- Approve quotas and transformation concurrency from representative multi-node benchmark evidence. The committed benchmark is measurement-only.
+- Resolve the dependency findings recorded in `docs/pilot/SECURITY-REVIEW.md`.
+- Obtain reviewed commercial source rights, name accountable human owners, approve acceptance thresholds, and retain signed approval records.
+- Run the one-corridor synthetic shadow workflow before any genuine source or operational decision is admitted.

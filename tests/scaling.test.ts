@@ -160,6 +160,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     await store.resetForRehearsal()
     await store.registerTransformation(transformation())
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 3, maxActive: 2, maxPayloadBytes: 4096 })
+    await store.setBudget("tenant-a", 10_000)
     const start = new Date("2026-10-26T14:00:00.000Z")
     const first = await store.enqueue({ ...input("pg-job-1"), id: "pg-job-1", now: start })
     const duplicate = await store.enqueue({ ...input("pg-job-1"), id: "ignored", now: start })
@@ -182,6 +183,12 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       now: new Date(start.getTime() + 100),
     })
     assert.equal(completed.outputAdmission, "UNADMITTED")
+    await store.recordCost({ tenantId: "tenant-a", jobId: completed.id, runtime: "julia", estimatedMicrousd: 100, actualMicrousd: 80 })
+    await store.recordCost({ tenantId: "tenant-a", jobId: completed.id, runtime: "julia", estimatedMicrousd: 100 })
+    const cost = await store.pool.query<{ charged: string }>("SELECT COALESCE(actual_microusd, estimated_microusd)::text AS charged FROM scale_runtime.compute_cost WHERE job_id = $1", [completed.id])
+    assert.equal(cost.rows[0]?.charged, "80")
+    const audit = await store.recordAudit({ tenantId: "tenant-a", actorId: "pg-worker-a", serviceId: "pg-worker-a", action: "compute.execute", resource: completed.id, outcome: "succeeded", detail: { admission: "UNADMITTED" }, at: new Date(start.getTime() + 110) })
+    assert.match(audit.eventHash, /^[a-f0-9]{64}$/)
     const retry = await store.fail(failedLease.id, failedLease.leaseOwner!, {
       code: "kernel-timeout",
       detail: "The bounded worker timed out.",
@@ -198,6 +205,12 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     const published = await store.markPublished(events[0].id, "publisher-a", new Date(start.getTime() + 300))
     assert.equal(published.publishedAt != null, true)
     assert.equal((await store.stateCounts()).succeeded, 1)
+    const cache = await store.pool.query<{ tenant_id: string }>("SELECT tenant_id FROM scale_runtime.transformation_cache")
+    assert.deepEqual(cache.rows.map((row) => row.tenant_id), ["tenant-a"])
+    const policies = await store.pool.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM pg_policies WHERE schemaname = 'scale_runtime'")
+    assert.equal(Number(policies.rows[0]?.count), 8)
+    const versions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
+    assert.deepEqual(versions.rows.map((row) => row.version), ["0002"])
   } finally {
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.close()
