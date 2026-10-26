@@ -2,6 +2,8 @@ ARG NODE_IMAGE=node:22.23.4-bookworm-slim
 ARG JULIA_IMAGE=julia:1.13.2-bookworm
 FROM ${NODE_IMAGE} AS node
 FROM ${JULIA_IMAGE}
+ARG NPM_CONFIG_REGISTRY
+ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
 COPY --from=node /usr/local /usr/local
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/tmp/julia-depot:/opt/julia-depot

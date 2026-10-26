@@ -10,6 +10,8 @@ RUN --mount=type=secret,id=proxy_ca,required=false \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 
 FROM ${NODE_IMAGE}
+ARG NPM_CONFIG_REGISTRY
+ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=rust PILOT_RUST_BIN=/app/bin/evidence-spatial-index
 COPY deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json ./

@@ -4,6 +4,8 @@ x-build-proxy: &build-proxy
   HTTP_PROXY: ${HTTP_PROXY:-}
   HTTPS_PROXY: ${HTTPS_PROXY:-}
   NO_PROXY: ${NO_PROXY:-}
+  NPM_CONFIG_REGISTRY: ${PILOT_NPM_REGISTRY:-https://registry.npmjs.org/}
+  NPM_CONFIG_REPLACE_REGISTRY_HOST: ${PILOT_NPM_REPLACE_REGISTRY_HOST:-never}
 
 x-build-secrets: &build-secrets
   - proxy_ca

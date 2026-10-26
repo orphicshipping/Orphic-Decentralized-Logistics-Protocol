@@ -25,6 +25,8 @@ npm run pilot:images
 
 The build runs images sequentially to bound peak memory use and uses the BuildKit frontend bundled with Docker, avoiding an extra frontend image pull. Set `PILOT_PRUNE_BUILD_CACHE=true` on a bounded VFS builder to discard intermediate layers after each final image is tagged. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
 
+The default dependency source is `https://registry.npmjs.org/`. During a registry outage, set `PILOT_NPM_REGISTRY` to an approved npm-compatible mirror and `PILOT_NPM_REPLACE_REGISTRY_HOST=always`; `npm ci` continues to enforce the committed lockfile and package integrity hashes.
+
 Image scanning passes configured proxy variables into the pinned Trivy container. Set `PILOT_SCAN_CA_FILE` (or reuse `PILOT_BUILD_CA_FILE`) when the scanner must trust an enterprise proxy CA.
 
 After a clean-commit build, exercise every runtime kernel inside its matching read-only, non-root image with networking disabled, then generate per-image CycloneDX SBOMs and HIGH/CRITICAL vulnerability reports:

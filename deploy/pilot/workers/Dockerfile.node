@@ -1,5 +1,7 @@
 ARG NODE_IMAGE=node:22.23.4-bookworm-slim
 FROM ${NODE_IMAGE}
+ARG NPM_CONFIG_REGISTRY
+ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=node
 COPY deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json ./
