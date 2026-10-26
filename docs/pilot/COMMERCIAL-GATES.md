@@ -6,9 +6,9 @@
 | Durable storage | Healthy PostgreSQL, encrypted object envelopes, Cloudflare R2 configuration, bucket-lock probe, provider-neutral backup, recovery-bucket restore, isolated PostgreSQL receipt | Live R2 resources and full object restore receipt remain |
 | Workers and outbox | Runtime-specific supervised services and idempotent publisher | Node worker and outbox container rehearsal passed; multi-runtime workload rehearsal remains |
 | Identity and tenants | OIDC verification, separate service roles, RLS, secrets, audit chain | Local eight-table isolation probe passed; real IdP and hosted isolation remain |
-| Monitoring and cost | Metrics endpoint, Prometheus rules, quota and monthly budget ledger | Awaiting alert receiver and measured workload |
+| Monitoring and cost | Metrics endpoint, Prometheus rules, quota and monthly budget ledger; 1,000-job local queue measurement retained | Awaiting external alert receiver and owner-approved performance/cost thresholds |
 | Source rights | Narrow source portfolio with explicit rights fields | **Blocked: synthetic shadow fixtures only; commercial use is false** |
-| Shadow workflow | Huron South / PE-HD-4360 plan and held decision contract | Ready for synthetic shadow rehearsal |
+| Shadow workflow | Huron South / PE-HD-4360 synthetic rehearsal passed with `HELD`, `UNADMITTED`, and `executed: false` | Ready for owner review; real inputs remain prohibited |
 | Human operations | Named roles, approval record contract, proposed thresholds | Awaiting named people and owner-approved thresholds |
 | Security and recovery | Threat model, zero-known-vulnerability production audit, isolated PostgreSQL restore receipt | Awaiting image scans/signatures and full object recovery receipt |
 

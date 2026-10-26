@@ -34,6 +34,8 @@
 - OIDC, tenant boundary, encrypted object, immutability, held-decision, and container-metadata tests: passed.
 - PostgreSQL 16 integration: leases, lineage, tenant cache key, cost retry accounting, audit chain, outbox, clean role bootstrap, and executed RLS isolation passed.
 - Backup encryption/decryption and digest verification: passed.
+- The 1,000-job local queue measurement completed at 351.27 enqueues/second with 5.37 ms enqueue p95; these are observations, not approved thresholds.
+- The synthetic Huron South / PE-HD-4360 shadow rehearsal passed and retained `HELD`, `UNADMITTED`, and `executed: false`.
 - The R2 configuration boundary, encrypted-object behavior, external bucket-lock mode, provider-neutral snapshot, tamper refusal, conflict refusal, and idempotent restore tests passed.
 - All five local runtime images and the Compose render passed; the R2-ready app and Node image rebuilt successfully. App, Node worker, and outbox supervision were exercised. PostgreSQL-only isolated recovery passed.
 

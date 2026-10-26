@@ -1,0 +1,41 @@
+{
+  "contract": "pilot.synthetic-shadow-rehearsal.v1",
+  "generatedAt": "2026-10-26T20:05:17.170Z",
+  "sourceCommit": "fbd9f19aa98fedb01b41a274b60b47f9b4eb1980",
+  "fixture": {
+    "corridor": "huron-south",
+    "commodity": "PE-HD-4360",
+    "sourceKind": "synthetic"
+  },
+  "decision": {
+    "contract": "pilot.shadow-decision.v1",
+    "runId": "synthetic-huron-south-2026-10-26T20-05-17-170Z",
+    "tenantId": "pilot-huron-south",
+    "corridor": "huron-south",
+    "commodity": "PE-HD-4360",
+    "mode": "shadow",
+    "inputCoverage": "complete",
+    "proposedDecision": "would-quote",
+    "operationalDecision": "HELD",
+    "executed": false,
+    "admission": "UNADMITTED",
+    "sourceObservationIds": [
+      "obs-synthetic-rate",
+      "obs-synthetic-capacity",
+      "obs-synthetic-disruption"
+    ],
+    "approvalGate": {
+      "ready": false,
+      "missing": [
+        "source-rights",
+        "security-review",
+        "recovery-exercise",
+        "operations-readiness"
+      ]
+    },
+    "at": "2026-10-26T20:05:17.170Z",
+    "digest": "f56fd3c0131404f06c21926f61f467c4e6f58290c3021a73954d56fcb19ee0c8"
+  },
+  "customerDelivered": false,
+  "result": "passed"
+}
