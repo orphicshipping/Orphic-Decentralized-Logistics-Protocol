@@ -240,7 +240,7 @@ flowchart TD
 | Governance set | ✅ PRESENT | Nine governance documents and twelve seam hashes are inspectable | Governance documents do not grant production authority. |
 | Industrial baseline | ✅ PRESENT | Tree, dependencies, spatial pins, and acceptance gaps are recorded | Hosted deployment and sibling integration are absent. |
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
-| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and prior local images pass; the Julia image now avoids VFS layer amplification | The latest clean-commit image build resolved its pinned base but npm failed three locked installs at the same 127-second boundary; hosted CI, final images, registry digests, scans, signatures, and promotion remain unevidenced. |
+| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and a direct pinned-container lockfile install pass; the Julia image avoids VFS layer amplification | BuildKit still makes npm fail at the same 127-second boundary even with the proxy CA, a fresh cache, or no cache mount; hosted CI, final images, registry digests, scans, signatures, and promotion remain unevidenced. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
 | Storage design | 🟡 BOUNDED | PostgreSQL schema `0003`, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
 | Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, tenant RLS, hash-chained audit events, exact-action-bound reviews, and durable held action proposals are defined | A separate reviewer service, real providers, named people, reviewed rights, and signed thresholds are absent. |
@@ -290,7 +290,7 @@ The original seven engineering milestone gates still pass. The pilot package add
 | PostgreSQL 16 control-plane integration | ✅ Passed |
 | Pilot benchmark | 🟡 Clean-commit 10,000-job measurement retained all jobs at 16,929.46 enqueues/s and 0.078 ms p95; thresholds unapproved |
 | Docker Compose render | ✅ Passed |
-| Runtime image build | 🟡 Prior App, Node, Python, and Rust images remain local; VFS-compatible Julia layering is implemented; the latest clean-commit rebuild stopped after npm's exit handler failed on all three bounded `npm ci` attempts |
+| Runtime image build | 🟡 Prior App, Node, Python, and Rust images remain local; VFS-compatible Julia layering is implemented; direct pinned-container `npm ci` passed, while clean BuildKit runs consistently failed in npm's exit handler |
 | Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |
 | Tenant isolation | ✅ Eight RLS tables hid cross-tenant reads and rejected cross-tenant writes |
 | PostgreSQL recovery | ✅ Ten restored control-plane tables, four contracts, tenant, and audit records verified in isolation |

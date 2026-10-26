@@ -1,6 +1,6 @@
 {
   "contract": "pilot.release-build-attempt.v1",
-  "generatedAt": "2026-10-26T21:59:47.128225Z",
+  "generatedAt": "2026-10-26T22:12:09.766467Z",
   "source": {
     "commit": "91b5f8ff785a24176bec7ad4578e3b2f9a0f4775",
     "dirty": false
@@ -17,12 +17,34 @@
     "juliaVfsLayerAmplificationFixed": true
   },
   "blocker": {
-    "kind": "dependency-installer-failed",
-    "stage": "application npm ci",
+    "kind": "buildkit-dependency-installer-failed",
+    "stage": "application BuildKit npm ci",
     "baseImage": "node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
     "message": "npm error Exit handler never called!",
     "attemptDurationsSeconds": [127.3, 127.2, 127.4],
     "retryable": true
+  },
+  "diagnostic": {
+    "directPinnedContainer": {
+      "image": "node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
+      "proxyCaConfigured": true,
+      "lockfileEnforced": true,
+      "durationSeconds": 22.0,
+      "packagesAdded": 656,
+      "knownVulnerabilities": 0,
+      "result": "passed"
+    },
+    "buildkitProxyCaAndFreshCache": {
+      "commit": "85b87e835471ec9f6613bb309a262f694862d5fb",
+      "durationSeconds": 127.5,
+      "result": "same-exit-handler-failure"
+    },
+    "buildkitProxyCaWithoutCacheMount": {
+      "commit": "8958be84ca4ee4fadbaad6a58c7822707e44ca9f",
+      "durationSeconds": 127.5,
+      "result": "same-exit-handler-failure"
+    },
+    "conclusion": "The dependency graph, pinned container, proxy CA, registry and cache mount were separately ruled out; the remaining blocker is specific to this environment's BuildKit execution path."
   },
   "pending": [
     "clean-commit five-image build",
