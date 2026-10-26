@@ -1,8 +1,8 @@
 {
   "contract": "pilot.release-build-attempt.v1",
-  "generatedAt": "2026-10-26T21:23:17.576687Z",
+  "generatedAt": "2026-10-26T21:33:13.526693Z",
   "source": {
-    "commit": "8f8b5bd4676aee606da9cede84bad43731f81567",
+    "commit": "86e0f1ac242a4f4fcc7607d8c02f7d48f410ef6b",
     "dirty": false
   },
   "requested": [
@@ -17,27 +17,24 @@
   ],
   "completed": [],
   "controls": {
-    "boundedAttemptsPerService": 5,
+    "boundedAttemptsPerService": 10,
+    "retryDelaySeconds": 30,
     "lockfileIntegrityEnforced": true,
     "registryFailoverExplicit": true,
+    "immutableBaseImageOverridesSupported": true,
     "juliaVfsLayerAmplificationFixed": true
   },
-  "blockers": [
-    {
-      "kind": "external-registry-unavailable",
-      "registry": "registry-1.docker.io",
-      "httpStatus": 503,
-      "stage": "resolve pinned base image metadata",
-      "retryable": true
-    },
-    {
-      "kind": "external-registry-unavailable",
-      "registry": "registry.yarnpkg.com and registry.npmjs.org",
-      "httpStatus": 503,
-      "stage": "download lockfile-pinned package bytes",
-      "retryable": true
-    }
-  ],
+  "blocker": {
+    "kind": "external-registry-unavailable",
+    "registry": "auth.docker.io and registry-1.docker.io",
+    "httpStatus": 503,
+    "stages": [
+      "anonymous token",
+      "pinned base image metadata",
+      "immutable manifest"
+    ],
+    "retryable": true
+  },
   "pending": [
     "clean-commit five-image build",
     "final image content verification",

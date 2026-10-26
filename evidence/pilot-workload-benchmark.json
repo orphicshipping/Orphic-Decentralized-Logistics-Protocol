@@ -1,6 +1,6 @@
 {
   "contract": "pilot.workload-evidence.v1",
-  "generatedAt": "2026-10-26T21:21:37.466Z",
+  "generatedAt": "2026-10-26T21:32:20.765Z",
   "environment": {
     "platform": "linux",
     "release": "6.18.55",
@@ -9,7 +9,7 @@
     "cpu": "AMD EPYC 9V74 80-Core Processor",
     "logicalCpus": 5,
     "totalMemoryBytes": 35743760384,
-    "sourceCommit": "8f8b5bd4676aee606da9cede84bad43731f81567",
+    "sourceCommit": "86e0f1ac242a4f4fcc7607d8c02f7d48f410ef6b",
     "sourceDirty": false
   },
   "sourceDigests": {
@@ -25,18 +25,18 @@
     "payloadLimitBytes": 4096,
     "maxActive": 32
   },
-  "durationMs": 702.458861,
-  "enqueuePerSecond": 14235.709100123373,
+  "durationMs": 590.686456,
+  "enqueuePerSecond": 16929.455379285013,
   "latencyMs": {
-    "p50": 0.030515999999920496,
-    "p95": 0.07520300000004454,
-    "p99": 0.447716000000014,
-    "max": 24.20844800000009
+    "p50": 0.02382599999998547,
+    "p95": 0.07770700000003217,
+    "p99": 0.2857010000000173,
+    "max": 21.033569
   },
   "memory": {
-    "rssBeforeBytes": 48832512,
-    "rssAfterBytes": 91844608,
-    "rssDeltaBytes": 43012096
+    "rssBeforeBytes": 48562176,
+    "rssAfterBytes": 92393472,
+    "rssDeltaBytes": 43831296
   },
   "guarantees": {
     "allJobsRetained": true,

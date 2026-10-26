@@ -278,7 +278,7 @@ The original seven engineering milestone gates still pass. The pilot package add
 | Python adapter tests | ✅ 2 passed |
 | Rust spatial-index tests | ✅ 2 passed |
 | Julia numerical assertions | ✅ 12 passed |
-| Node integration and system tests | ✅ 115 passed |
+| Node integration and system tests | ✅ 117 passed |
 | TypeScript | ✅ Passed |
 | ESLint | ✅ Passed with no warnings |
 | Rust formatting | ✅ Passed |
@@ -286,7 +286,7 @@ The original seven engineering milestone gates still pass. The pilot package add
 | Development HTTP request | ✅ Returned 200 |
 | Standalone production build | ✅ Passed without external font access |
 | PostgreSQL 16 control-plane integration | ✅ Passed |
-| Pilot benchmark | 🟡 Clean-commit 10,000-job measurement retained all jobs at 14,235.71 enqueues/s and 0.075 ms p95; thresholds unapproved |
+| Pilot benchmark | 🟡 Clean-commit 10,000-job measurement retained all jobs at 16,929.46 enqueues/s and 0.078 ms p95; thresholds unapproved |
 | Docker Compose render | ✅ Passed |
 | Runtime image build | 🟡 Prior App plus Node, Python, Rust, and Julia images built; VFS-compatible Julia layering implemented; latest clean-commit rebuild blocked by upstream registry HTTP 503 responses |
 | Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |
