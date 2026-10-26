@@ -175,6 +175,7 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
   assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/tmp\/julia-depot:\/opt\/julia-depot/, "Julia needs a writable compilation cache in a read-only container.")
+  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=julia/, "Julia dependencies must be installed in the persistent image depot.")
   const telemetry = new PilotTelemetry()
   telemetry.increment("pilot_test_total", { tenant: "tenant-a" })
   assert.match(telemetry.prometheus(), /pilot_test_total\{tenant="tenant-a"\} 1/)

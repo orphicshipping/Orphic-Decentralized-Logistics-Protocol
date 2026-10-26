@@ -16,7 +16,7 @@ COPY julia ./julia
 RUN --mount=type=secret,id=proxy_ca,required=false \
     set -eu; added=0; \
     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
-    julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+    JULIA_DEPOT_PATH=/opt/julia-depot julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 COPY --chown=10001:10001 . .
 RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
