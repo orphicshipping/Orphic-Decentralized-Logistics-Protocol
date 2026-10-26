@@ -12,6 +12,8 @@ work="$(mktemp -d /tmp/idp-pilot-restore-XXXXXX)"
 postgres_container="idp-pilot-restore-pg-$RANDOM"
 minio_container="idp-pilot-restore-object-$RANDOM"
 restore_network="idp-pilot-restore-$RANDOM"
+object_server_image="${PILOT_OBJECT_SERVER_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}"
+object_client_image="${PILOT_OBJECT_CLIENT_IMAGE:-quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z}"
 cleanup() {
   docker rm -f "${postgres_container}" "${minio_container}" >/dev/null 2>&1 || true
   docker network rm "${restore_network}" >/dev/null 2>&1 || true
@@ -31,7 +33,7 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 docker exec "${postgres_container}" createdb --username postgres pilot_restore
-docker exec -i "${postgres_container}" pg_restore --username postgres --dbname pilot_restore --exit-on-error < "${work}/postgres.dump"
+docker exec -i "${postgres_container}" pg_restore --username postgres --dbname pilot_restore --no-owner --no-acl --exit-on-error < "${work}/postgres.dump"
 table_count="$(docker exec "${postgres_container}" psql --username postgres --dbname pilot_restore --tuples-only --no-align --command "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'scale_runtime'")"
 object_count="$(find "${work}/objects" -type f | wc -l | tr -d ' ')"
 if [[ "${table_count}" -lt 8 ]]; then
@@ -40,9 +42,9 @@ if [[ "${table_count}" -lt 8 ]]; then
 fi
 docker run --detach --rm --name "${minio_container}" --network "${restore_network}" \
   --env MINIO_ROOT_USER=restoreadmin --env MINIO_ROOT_PASSWORD=restore-only-password-0123456789 \
-  quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z server /data >/dev/null
+  "${object_server_image}" server /data >/dev/null
 restored_object_count="$(docker run --rm --network "${restore_network}" --volume "${work}/objects:/restore-objects:ro" \
-  --entrypoint /bin/sh quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z -c \
+  --entrypoint /bin/sh "${object_client_image}" -c \
   "until mc alias set restore http://${minio_container}:9000 restoreadmin restore-only-password-0123456789 >/dev/null 2>&1; do sleep 1; done; mc mb --ignore-existing restore/pilot-evidence >/dev/null; mc mirror /restore-objects restore/pilot-evidence >/dev/null; mc find restore/pilot-evidence --type f | wc -l" | tr -d ' ')"
 if [[ "${restored_object_count}" != "${object_count}" ]]; then
   printf 'Object restore count mismatch: expected %s, restored %s.\n' "${object_count}" "${restored_object_count}" >&2

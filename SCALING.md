@@ -83,10 +83,10 @@ These values are configuration examples, not approved production thresholds. The
 
 ## Still required for a commercial pilot
 
-- Build, scan, sign, and push the defined worker images in an approved connected builder; the local Docker builder could not resolve external package registries.
-- Select hosted PostgreSQL and object storage, enable managed encryption and continuous backups, then execute the documented full restore rehearsal.
-- Connect a real OIDC provider, secret manager/KMS, registry identities, and an external alert receiver; execute tenant-isolation and key-rotation tests.
+- Rebuild the five locally proven images from the clean commit, scan them, sign them, and push immutable manifest digests to the approved registry.
+- Select hosted PostgreSQL and object storage, mirror or replace the unavailable public MinIO artifacts, enable managed encryption and continuous backups, then execute the documented full object restore rehearsal. The isolated PostgreSQL restore already passes.
+- Connect a real OIDC provider, secret manager/KMS, registry identities, and an external alert receiver; repeat the locally passing tenant-isolation probe and execute key-rotation tests against those providers.
 - Approve quotas and transformation concurrency from representative multi-node benchmark evidence. The committed benchmark is measurement-only.
-- Resolve the dependency findings recorded in `docs/pilot/SECURITY-REVIEW.md`.
+- Keep the currently clean production dependency audit enforced in CI and add container image scanning at promotion.
 - Obtain reviewed commercial source rights, name accountable human owners, approve acceptance thresholds, and retain signed approval records.
 - Run the one-corridor synthetic shadow workflow before any genuine source or operational decision is admitted.

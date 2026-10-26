@@ -4,7 +4,7 @@ import { FoundationError } from "../foundation/canonical"
 import type { TrackedSource } from "./inventory"
 
 const require = createRequire(import.meta.url)
-const XLSX = require("xlsx") as typeof import("xlsx")
+const XLSX = require("@keep-lts/xlsx") as typeof import("@keep-lts/xlsx")
 
 export type Presence = "PRESENT" | "EXPLICIT_NULL" | "OMITTED" | "MISSING_MARKER"
 

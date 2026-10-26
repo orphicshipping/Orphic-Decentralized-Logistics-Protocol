@@ -6,11 +6,19 @@ FROM ${JULIA_IMAGE}
 COPY --from=node /usr/local /usr/local
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot
-COPY package.json package-lock.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci --include=dev
+COPY deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json ./
+RUN --mount=type=cache,id=pilot-npm-prod-v2,target=/root/.npm,sharing=locked --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; added=0; \
+    if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+    npm ci --omit=dev; \
+    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 COPY julia ./julia
-RUN julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+RUN --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; added=0; \
+    if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+    julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 COPY . .
-RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app && chown -R app:app /app /opt/julia-depot
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
 USER app
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

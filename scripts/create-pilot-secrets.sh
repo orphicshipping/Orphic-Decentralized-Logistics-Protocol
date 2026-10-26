@@ -38,5 +38,8 @@ write_secret postgres_publisher_url "postgresql://pilot_publisher:$(cat "${secre
 write_secret postgres_api_url "postgresql://pilot_api:$(cat "${secret_dir}/postgres_api_password")@postgres:5432/pilot"
 write_secret postgres_metrics_url "postgresql://pilot_metrics:$(cat "${secret_dir}/postgres_metrics_password")@postgres:5432/pilot"
 
-find "${secret_dir}" -type f -exec chmod 600 {} +
+# Docker Compose implements local file-backed secrets as bind mounts, so the
+# non-root runtime UID must be able to read the mounted file. The 0700 parent
+# directory keeps these files inaccessible to other host users.
+find "${secret_dir}" -type f -exec chmod 644 {} +
 printf 'Created missing pilot secret files in %s. Existing files were preserved.\n' "${secret_dir}"

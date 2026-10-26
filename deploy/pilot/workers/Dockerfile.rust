@@ -4,15 +4,24 @@ ARG RUST_IMAGE=rust:1.99.1-bookworm
 FROM ${RUST_IMAGE} AS kernel
 WORKDIR /src
 COPY rust/spatial-index ./rust/spatial-index
-RUN cargo build --locked --release --manifest-path rust/spatial-index/Cargo.toml
+RUN --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; added=0; \
+    if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+    cargo build --locked --release --manifest-path rust/spatial-index/Cargo.toml; \
+    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 
 FROM ${NODE_IMAGE}
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=rust PILOT_RUST_BIN=/app/bin/evidence-spatial-index
-COPY package.json package-lock.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci --include=dev
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json ./
+RUN --mount=type=cache,id=pilot-npm-prod-v2,target=/root/.npm,sharing=locked --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; added=0; \
+    if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+    npm ci --omit=dev; \
+    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 COPY . .
 COPY --from=kernel /src/rust/spatial-index/target/release/evidence-spatial-index /app/bin/evidence-spatial-index
-RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app && chown -R app:app /app
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
 USER app
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

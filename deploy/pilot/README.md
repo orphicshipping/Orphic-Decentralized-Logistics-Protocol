@@ -14,11 +14,22 @@ set -a; source deploy/pilot/.image-digests.env; set +a
 
 `pilot:images` records the local content IDs in the ignored `image-lock.json` and generates an ignored Compose override that removes build instructions. Push images to an approved registry and replace local content IDs with registry manifest digests before a remote deployment.
 
+On a builder behind an intercepting proxy, provide the proxy settings and CA file to BuildKit:
+
+```bash
+export HTTP_PROXY=http://proxy.example:8080
+export HTTPS_PROXY=http://proxy.example:8080
+export PILOT_BUILD_CA_FILE=/path/to/proxy-ca.pem
+npm run pilot:images
+```
+
+The build runs images sequentially to bound peak disk and memory use. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
+
 ## Install and start
 
 ```bash
-docker compose -f deploy/pilot/compose.yml up -d postgres minio
-docker compose -f deploy/pilot/compose.yml --profile setup run --rm install
+docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml up -d postgres minio
+docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml --profile setup run --rm install
 docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml up -d
 ```
 
@@ -32,6 +43,8 @@ The published port is `4317`. PostgreSQL, MinIO, workers, the outbox publisher, 
 - Every result is encrypted with AES-256-GCM before upload. The tenant prefix, plaintext digest, IV, and authentication tag are bound to the retained envelope.
 - Host volumes require encrypted disks in the deployment environment. Application encryption does not replace host or managed-volume encryption.
 
+The upstream Quay MinIO images may reject anonymous pulls. Mirror reviewed server and client images into the approved registry and set `PILOT_OBJECT_SERVER_IMAGE` and `PILOT_OBJECT_CLIENT_IMAGE`. Use immutable registry manifest digests for a release.
+
 ## Operations
 
 Run `npm run pilot:backup` for an encrypted PostgreSQL and object snapshot. Run `npm run pilot:restore -- BACKUP.tar.enc` for an isolated PostgreSQL restore rehearsal. The restore command never targets the live database.
@@ -39,3 +52,12 @@ Run `npm run pilot:backup` for an encrypted PostgreSQL and object snapshot. Run 
 Prometheus reads `/api/pilot/metrics` with a secret bearer token. Alerts cover dead letters, queue saturation, and the proposed monthly cost warning. Supply the metrics to the organization alert receiver before declaring operations ready.
 
 `pilot:restore` restores both PostgreSQL and the object snapshot on an isolated internal Docker network, compares retained object counts, and publishes no ports. Keep its JSON receipt with the encrypted-backup manifest and final image lock.
+
+The following checks can run independently once PostgreSQL is healthy:
+
+```bash
+npm run pilot:verify-isolation
+npm run pilot:verify-postgres-restore
+```
+
+The first creates no persistent probe data. The second restores a fresh dump into an ephemeral database and never changes the live volume. Neither substitutes for the full encrypted object-store restore command.

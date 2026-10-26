@@ -11,8 +11,25 @@ psql --set=ON_ERROR_STOP=1 --username "${POSTGRES_USER}" --dbname "${POSTGRES_DB
   --set=publisher_password="${publisher_password}" \
   --set=api_password="${api_password}" \
   --set=metrics_password="${metrics_password}" <<'SQL'
-CREATE ROLE pilot_worker LOGIN BYPASSRLS PASSWORD :'worker_password';
-CREATE ROLE pilot_publisher LOGIN BYPASSRLS PASSWORD :'publisher_password';
-CREATE ROLE pilot_api LOGIN PASSWORD :'api_password';
-CREATE ROLE pilot_metrics LOGIN BYPASSRLS PASSWORD :'metrics_password';
+DO $roles$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_worker') THEN
+    CREATE ROLE pilot_worker LOGIN BYPASSRLS;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_publisher') THEN
+    CREATE ROLE pilot_publisher LOGIN BYPASSRLS;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_api') THEN
+    CREATE ROLE pilot_api LOGIN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_metrics') THEN
+    CREATE ROLE pilot_metrics LOGIN BYPASSRLS;
+  END IF;
+END
+$roles$;
+
+ALTER ROLE pilot_worker PASSWORD :'worker_password';
+ALTER ROLE pilot_publisher PASSWORD :'publisher_password';
+ALTER ROLE pilot_api PASSWORD :'api_password';
+ALTER ROLE pilot_metrics PASSWORD :'metrics_password';
 SQL

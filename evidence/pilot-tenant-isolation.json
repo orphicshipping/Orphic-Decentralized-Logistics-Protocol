@@ -1,0 +1,10 @@
+{
+  "contract": "pilot.tenant-isolation.v1",
+  "generatedAt": "2026-10-26T17:09:47Z",
+  "role": "pilot_api",
+  "rlsEnabledTables": 8,
+  "crossTenantRead": "hidden",
+  "crossTenantWrite": "rejected",
+  "transactionPersisted": false,
+  "result": "passed"
+}

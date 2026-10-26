@@ -1,7 +1,7 @@
 import { createRequire } from "node:module"
 
 const require = createRequire(import.meta.url)
-const XLSX = require("xlsx") as typeof import("xlsx")
+const XLSX = require("@keep-lts/xlsx") as typeof import("@keep-lts/xlsx")
 
 export function censusJson(name: string): string {
   return JSON.stringify([

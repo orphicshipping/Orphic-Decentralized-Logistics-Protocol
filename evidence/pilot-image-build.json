@@ -1,0 +1,21 @@
+{
+  "contract": "pilot.image-build.v1",
+  "generatedAt": "2026-10-26T17:05:11Z",
+  "release": "70f8b5513dc9-dirty",
+  "sourceCommit": "70f8b5513dc9d45ebf8afbd95849262452baaa1f",
+  "sourceDirty": true,
+  "result": "passed",
+  "images": {
+    "app": { "id": "sha256:ec49e818348010ddada037e6333dd22ed9b5db5b76900d2df41d1ac18835f25b", "sizeMb": 336, "retainedLocally": true },
+    "node": { "id": "sha256:f1db47069805643bd1037d218a184a328d06ef2549abbcfcb028c3469e107760", "sizeMb": 331, "retainedLocally": true },
+    "python": { "id": "sha256:1efdeddf68a9681e70c86b1e141a65f6381e4b20a3e611a142b2a146c466a96f", "sizeMb": 325, "retainedLocally": false },
+    "rust": { "id": "sha256:74fc76638b2e0407c8b7050c61f02c005560a1b04a7f893996349a4b84a4f64a", "sizeMb": 333, "retainedLocally": false },
+    "julia": { "id": "sha256:474bb4fb0ea8a09d50bd5468efc94c50c90a788b36fd245168dd0cfe1edf1794", "sizeMb": 1590, "retainedLocally": false }
+  },
+  "applicationBuild": "passed",
+  "runtimeUsers": "non-root uid 10001",
+  "registryManifestDigests": false,
+  "signed": false,
+  "scanned": false,
+  "note": "Three reproducible local worker images were removed after digest capture to make room for the runtime rehearsal on the bounded VFS builder."
+}

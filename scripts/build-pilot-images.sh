@@ -5,7 +5,9 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 compose_file="${repo_root}/deploy/pilot/compose.yml"
 export DOCKER_CONFIG="${DOCKER_CONFIG:-${repo_root}/.docker}"
 mkdir -p "${DOCKER_CONFIG}"
-release="${PILOT_RELEASE:-$(git -C "${repo_root}" rev-parse --short=12 HEAD)}"
+revision="$(git -C "${repo_root}" rev-parse --short=12 HEAD)"
+if [[ -n "$(git -C "${repo_root}" status --porcelain)" ]]; then revision="${revision}-dirty"; fi
+release="${PILOT_RELEASE:-${revision}}"
 placeholder="sha256:$(printf '0%.0s' {1..64})"
 export PILOT_RELEASE="${release}"
 export PILOT_OIDC_ISSUER="${PILOT_OIDC_ISSUER:-https://identity.invalid/}"
@@ -16,7 +18,9 @@ export PILOT_PYTHON_IMAGE_DIGEST="${placeholder}"
 export PILOT_RUST_IMAGE_DIGEST="${placeholder}"
 export PILOT_JULIA_IMAGE_DIGEST="${placeholder}"
 
-docker compose -f "${compose_file}" build app worker-node worker-python worker-rust worker-julia outbox
+for service in app worker-node worker-python worker-rust worker-julia; do
+  docker compose -f "${compose_file}" build "${service}"
+done
 
 app="$(docker image inspect --format '{{.Id}}' "idp-pilot-app:${release}")"
 node="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-node:${release}")"

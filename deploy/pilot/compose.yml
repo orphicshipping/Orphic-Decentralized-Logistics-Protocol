@@ -1,5 +1,13 @@
 name: industrial-data-platform-pilot
 
+x-build-proxy: &build-proxy
+  HTTP_PROXY: ${HTTP_PROXY:-}
+  HTTPS_PROXY: ${HTTPS_PROXY:-}
+  NO_PROXY: ${NO_PROXY:-}
+
+x-build-secrets: &build-secrets
+  - proxy_ca
+
 x-pilot-environment: &pilot-environment
   PILOT_OIDC_ISSUER: ${PILOT_OIDC_ISSUER:?set PILOT_OIDC_ISSUER}
   PILOT_OIDC_AUDIENCE: ${PILOT_OIDC_AUDIENCE:?set PILOT_OIDC_AUDIENCE}
@@ -66,8 +74,9 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./postgres/010-runtime-roles.sh:/docker-entrypoint-initdb.d/010-runtime-roles.sh:ro
+      - ./postgres/healthcheck.sh:/usr/local/bin/pilot-healthcheck:ro
     healthcheck:
-      test: [CMD-SHELL, "pg_isready -U pilot_admin -d pilot"]
+      test: [CMD, /usr/local/bin/pilot-healthcheck]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -75,7 +84,7 @@ services:
     security_opt: [no-new-privileges:true]
 
   minio:
-    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    image: ${PILOT_OBJECT_SERVER_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}
     restart: unless-stopped
     entrypoint: [/bin/sh, -c]
     command:
@@ -87,7 +96,7 @@ services:
     cap_drop: [ALL]
 
   minio-init:
-    image: quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z
+    image: ${PILOT_OBJECT_CLIENT_IMAGE:-quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z}
     depends_on: [minio]
     entrypoint: [/bin/sh, -c]
     command:
@@ -113,6 +122,8 @@ services:
       context: ../..
       dockerfile: deploy/pilot/workers/Dockerfile.node
       network: host
+      args: *build-proxy
+      secrets: *build-secrets
     image: idp-pilot-installer:${PILOT_RELEASE:-local}
     depends_on:
       postgres: { condition: service_healthy }
@@ -144,6 +155,8 @@ services:
       context: ../..
       dockerfile: Dockerfile
       network: host
+      args: *build-proxy
+      secrets: *build-secrets
     image: idp-pilot-app:${PILOT_RELEASE:-local}
     restart: unless-stopped
     init: true
@@ -171,7 +184,7 @@ services:
 
   worker-node:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-node:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -181,7 +194,7 @@ services:
 
   worker-python:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.python, network: host }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.python, network: host, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-python:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -191,7 +204,7 @@ services:
 
   worker-rust:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.rust, network: host }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.rust, network: host, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-rust:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -201,7 +214,7 @@ services:
 
   worker-julia:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.julia, network: host }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.julia, network: host, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-julia:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -209,9 +222,19 @@ services:
       PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
       PILOT_WORKER_RUNTIME: julia
 
+  journal-init:
+    image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+    user: "0:0"
+    entrypoint: [/bin/sh, -c]
+    command: ["mkdir -p /ledger/blobs && chown -R 10001:10001 /ledger"]
+    volumes: [pilot-journal:/ledger]
+    networks: [backend]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+
   outbox:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-outbox:${PILOT_RELEASE:-local}
     command: [node, --import, tsx, scripts/run-outbox-publisher.ts]
     environment:
@@ -226,6 +249,9 @@ services:
       - object_encryption_key
       - metrics_token
     volumes: [pilot-journal:/ledger]
+    depends_on:
+      postgres: { condition: service_healthy }
+      journal-init: { condition: service_completed_successfully }
 
   prometheus:
     image: prom/prometheus:v3.7.3
@@ -254,6 +280,7 @@ volumes:
   prometheus-data: {}
 
 secrets:
+  proxy_ca: { file: "${PILOT_BUILD_CA_FILE:-/dev/null}" }
   postgres_admin_password: { file: ./secrets/postgres_admin_password }
   postgres_worker_password: { file: ./secrets/postgres_worker_password }
   postgres_publisher_password: { file: ./secrets/postgres_publisher_password }

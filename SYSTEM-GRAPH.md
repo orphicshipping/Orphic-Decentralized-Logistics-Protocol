@@ -201,8 +201,8 @@ flowchart TD
 | Capability | State | Current evidence | Completion boundary |
 |---|---|---|---|
 | Transformation laws | ✅ PRESENT | Domain, result, provenance, invariants, and invalidation conditions are enforced | It is a concrete contract system, not a general theorem engine. |
-| Transformation registry | ✅ PRESENT | Node, Python, Rust, and Julia contracts carry immutable versions, source and image digests, resource limits, partial-input rules, and forced unadmitted outputs | Docker definitions exist; image builds, registry manifests, scans, and signatures remain unevidenced. |
-| Compute control plane | 🟡 BOUNDED | PostgreSQL leases, RLS, service roles, quotas, retries, dead letters, lineage, tenant-scoped cache, cost ledger, audit chain, and outbox are exercised | Hosted sizing, multi-node load, final images, and managed service configuration remain open. |
+| Transformation registry | ✅ PRESENT | Node, Python, Rust, and Julia contracts carry immutable versions, source and image digests, resource limits, partial-input rules, and forced unadmitted outputs; all five local images built | Registry manifests, scans, signatures, and promotion remain unevidenced. |
+| Compute control plane | 🟡 BOUNDED | PostgreSQL leases, RLS, service roles, quotas, retries, dead letters, lineage, tenant-scoped cache, cost ledger, audit chain, outbox, clean bootstrap, and cross-tenant isolation are exercised | Hosted sizing, multi-node load, and managed service configuration remain open. |
 | Python STAC bridge | ✅ PRESENT | Pydantic validates STAC and emits Observation v2 plus optional spatial bounds | Asset bytes remain separate from catalog metadata. |
 | Rust spatial index | ✅ PRESENT | `rstar` returns bounded, same-frame, lineage-preserving views | Views are explicitly non-authoritative. |
 | Julia delay projection | ✅ PRESENT | Interpolations.jl plus seeded Monte Carlo preserves gaps and emits a lineage-carrying estimate | It interpolates only inside observed linear-reference support. |
@@ -238,10 +238,10 @@ flowchart TD
 | Governance set | ✅ PRESENT | Nine governance documents and twelve seam hashes are inspectable | Governance documents do not grant production authority. |
 | Industrial baseline | ✅ PRESENT | Tree, dependencies, spatial pins, and acceptance gaps are recorded | Hosted deployment and sibling integration are absent. |
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
-| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, and standalone production build checks pass locally | Hosted CI and immutable image builds remain unevidenced; the Docker builder cannot resolve external package registries. |
+| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and all five local image builds pass | Hosted CI, registry manifest digests, image scans, signatures, and promotion remain unevidenced. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
-| Storage design | 🟡 BOUNDED | PostgreSQL schema `0002`, encrypted tenant object envelopes, versioning/retention configuration, encrypted backups, and an isolated restore command exist | Hosted encrypted volumes, continuous backup, full restore receipt, and remote custody remain unconfigured. |
-| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, RLS, audit events, and explicit human approval records are defined | Providers, named people, reviewed rights, and signed thresholds are absent. |
+| Storage design | 🟡 BOUNDED | PostgreSQL schema `0002`, encrypted tenant object envelopes, versioning/retention configuration, encrypted backups, and an isolated PostgreSQL restore receipt exist | The public object images are unavailable; hosted encrypted volumes, continuous backup, full object restore, and remote custody remain unconfigured. |
+| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, eight-table RLS isolation, audit events, and explicit human approval records are defined | Providers, named people, reviewed rights, and signed thresholds are absent. |
 | Sibling repositories | ⚪ ABSENT | Pins and dispositions are recorded | Kernel, Ecosystem writes, GAT, WLS, and Cesium are not integrated. |
 | Hosted custody and identity | 🟡 BOUNDED | Deployment contracts, local service roles, OIDC verification, encrypted objects, and backup tooling are present and fail closed | Requires selected hosted services, real IdP/KMS, restore evidence, image provenance, and qualified inputs. |
 | Production release | 🔒 NO-GO | Only an engineering-qualification release can be retained | No production release authority exists. |
@@ -269,7 +269,7 @@ flowchart LR
   class PROD nogo
 ```
 
-The original seven engineering milestone gates still pass. The pilot package adds technical contracts for identity, storage, workers, monitoring, cost, backup, and held shadow execution. Commercial rights, final images, clean dependency disposition, hosted providers, recovery evidence, named owners, approved thresholds, and production authority remain open.
+The original seven engineering milestone gates still pass. The pilot package adds technical contracts for identity, storage, workers, monitoring, cost, backup, and held shadow execution. Local images and the production dependency audit now pass, and PostgreSQL isolation and recovery have executed receipts. Commercial rights, promoted and signed images, hosted providers, object recovery evidence, named owners, approved thresholds, and production authority remain open.
 
 ## Verification snapshot
 
@@ -288,9 +288,11 @@ The original seven engineering milestone gates still pass. The pilot package add
 | PostgreSQL 16 control-plane integration | ✅ Passed |
 | Pilot benchmark | 🟡 1,000-job measurement retained; thresholds unapproved |
 | Docker Compose render | ✅ Passed |
-| Runtime image build | ⛔ Docker builder DNS could not resolve package registries |
-| Dependency audit | ⛔ 2 high and 1 moderate packages require disposition |
-| Full recovery exercise | ⛔ Command exists; service-image rehearsal not executed |
+| Runtime image build | ✅ App plus Node, Python, Rust, and Julia worker images built; local content IDs retained as evidence |
+| Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |
+| Tenant isolation | ✅ Eight RLS tables hid cross-tenant reads and rejected cross-tenant writes |
+| PostgreSQL recovery | ✅ Ten restored control-plane tables, four contracts, tenant, and audit records verified in isolation |
+| Full object recovery | ⛔ Public object images unavailable; approved mirror/provider and full restore receipt required |
 
 ## Detailed parts registry
 

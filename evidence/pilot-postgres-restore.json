@@ -1,0 +1,10 @@
+{
+  "contract": "pilot.postgres-restore.v1",
+  "generatedAt": "2026-10-26T17:17:42Z",
+  "scaleRuntimeTables": 10,
+  "transformationContracts": 4,
+  "tenants": 1,
+  "auditRecords": 2,
+  "liveVolumeModified": false,
+  "result": "passed"
+}
