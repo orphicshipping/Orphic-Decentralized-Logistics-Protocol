@@ -40,6 +40,16 @@ Approvals use `pilot/approval-template.json`. Each approval needs a named human,
 
 These are proposed bounds, not accepted commitments. The approval set must reference the final thresholds and evidence.
 
+## Local rehearsals
+
+Run the fixed Huron South / PE-HD-4360 synthetic decision before involving a customer workflow:
+
+```bash
+npm run pilot:rehearse-shadow
+```
+
+The command must retain `HELD`, `UNADMITTED`, and `executed: false`. After building all images from a clean commit, run `npm run pilot:rehearse-images`; it executes Node, Python, Rust, and Julia kernels inside their matching images with networking disabled and the runtime security controls applied.
+
 ## Incident response
 
 On an authentication, tenant, integrity, or custody alert: stop the affected app or worker service, preserve PostgreSQL and object versions, rotate the affected service secret, record the event through the audit path, and keep all operational decisions held. Restore into an isolated environment before any live replacement.

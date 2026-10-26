@@ -52,6 +52,7 @@ next-env.d.ts
 /deploy/pilot/.image-digests.env
 /deploy/pilot/compose.images.yml
 /deploy/pilot/r2.env
+/deploy/pilot/reports
 /.docker
 
 __pycache__/

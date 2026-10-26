@@ -13,6 +13,7 @@ import { authenticatePilotRequest } from "../src/pilot/auth"
 import { authorizeEstimatedCost } from "../src/pilot/cost-control"
 import { loadPilotConfig } from "../src/pilot/config"
 import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
+import { pilotRehearsalPayload, verifyPilotRehearsalOutput } from "../src/pilot/rehearsal"
 import { runShadowPilot } from "../src/pilot/shadow"
 import { PilotTelemetry } from "../src/pilot/telemetry"
 import { repoRoot } from "./support"
@@ -149,6 +150,15 @@ test("shadow decisions remain held while commercial approvals are absent", () =>
   assert.equal(result.executed, false)
   assert.equal(result.admission, "UNADMITTED")
   assert.throws(() => authorizeEstimatedCost({ estimatedMicrousd: 2, spentMicrousd: 9, reservedMicrousd: 0, monthlyLimitMicrousd: 10 }), (error: unknown) => isFoundationError(error) && error.code === "cost-budget")
+})
+
+test("runtime rehearsal fixtures retain the non-authoritative boundary", () => {
+  for (const runtime of ["node", "python", "rust", "julia"] as const) assert.ok(pilotRehearsalPayload(runtime))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("node", { contract: "cost.volume-breakpoint", admission: "UNADMITTED", authoritative: false }))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("python", { observation: { contract: "decision.observation", review: "unreviewed" } }))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("rust", { contract: "spatial.rtree", authoritative: false }))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("julia", { contract: "projection.corridor-delay.julia", admission: "UNADMITTED", authoritative: false }))
+  assert.throws(() => verifyPilotRehearsalOutput("rust", { contract: "spatial.rtree", authoritative: true }), /non-authoritative boundary/)
 })
 
 test("pilot deployment metadata blocks external fonts and defines hardened services", () => {

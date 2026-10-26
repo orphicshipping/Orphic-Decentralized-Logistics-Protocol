@@ -25,6 +25,15 @@ npm run pilot:images
 
 The build runs images sequentially to bound peak disk and memory use. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
 
+After a clean-commit build, exercise every runtime kernel inside its matching read-only, non-root image with networking disabled, then generate per-image CycloneDX SBOMs and HIGH/CRITICAL vulnerability reports:
+
+```bash
+npm run pilot:rehearse-images
+npm run pilot:scan-images
+```
+
+The scan reports stay under the ignored `deploy/pilot/reports/` directory; the committed evidence contains their SHA-256 digests. Registry signatures still require the selected registry and signing identity.
+
 ## Install and start
 
 For Cloudflare R2, follow [the R2 setup](../../docs/pilot/CLOUDFLARE-R2.md), then start the external-storage deployment without the local object-storage profile:
