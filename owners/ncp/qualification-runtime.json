@@ -1,0 +1,14 @@
+{
+  "id": "owners.ncp.qualification-runtime",
+  "approvalPin": {
+    "algorithm": "sha256",
+    "hash": "9167238fbf66b512d2e7f041f3e86d9fa1e7f39905072ab5abdef9358afaf569",
+    "pinnedAt": "2026-10-01T00:00:00.000Z"
+  },
+  "body": {
+    "runtimeId": "runtime.ncp.local.v1",
+    "implementation": "src/foundation/method-field-extract.ts",
+    "image": null,
+    "note": "Local pinned runtime. The private base image is not used."
+  }
+}

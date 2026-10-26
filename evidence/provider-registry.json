@@ -1,0 +1,52 @@
+{
+  "providers": [
+    {
+      "id": "intake.daf",
+      "existingSeam": "seams/intake.daf.json"
+    },
+    {
+      "id": "intake.scout",
+      "existingSeam": "seams/intake.scout.json"
+    },
+    {
+      "id": "ledger.custody",
+      "existingSeam": "seams/ledger.custody.json"
+    },
+    {
+      "id": "ledger.admission",
+      "existingSeam": "seams/ledger.admission.json"
+    },
+    {
+      "id": "backbone.geometry",
+      "existingSeam": "seams/backbone.geometry.json"
+    },
+    {
+      "id": "backbone.relationship",
+      "existingSeam": "seams/backbone.relationship.json"
+    },
+    {
+      "id": "backbone.publisher",
+      "existingSeam": "seams/backbone.publisher.json"
+    },
+    {
+      "id": "ncp.execution",
+      "existingSeam": "seams/ncp.execution.json"
+    },
+    {
+      "id": "retrieval.exact-scan",
+      "existingSeam": "seams/retrieval.exact-scan.json"
+    },
+    {
+      "id": "retrieval.projection",
+      "existingSeam": "seams/retrieval.projection.json"
+    },
+    {
+      "id": "identity.policy-owner",
+      "existingSeam": "seams/identity.policy-owner.json"
+    },
+    {
+      "id": "wls.release",
+      "existingSeam": "seams/wls.release.json"
+    }
+  ]
+}

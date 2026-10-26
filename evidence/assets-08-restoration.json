@@ -1,0 +1,13 @@
+{
+  "order": "CL-20261025-ASSETS-08",
+  "script": "assets-08-parts/restore_wls_md_parts.py",
+  "command": "python3 restore_wls_md_parts.py . /workspace/wls-scientific-assets-08",
+  "exitCode": 0,
+  "filesRestored": 37,
+  "packageSha256": "af33b10f2fde70bb1052a8eaf78dcb6eb2239752645d4eb6327c01d347b192a5",
+  "packageBytes": 5405134,
+  "checksumManifest": "passed",
+  "installed": false,
+  "executedByRestorer": false,
+  "output": "wls-scientific-assets-08"
+}

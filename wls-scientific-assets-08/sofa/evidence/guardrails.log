@@ -1,0 +1,8 @@
+test_regular_file_extracts (__main__.Guardrails.test_regular_file_extracts) ... ok
+test_unsafe_members_refused_before_writes (__main__.Guardrails.test_unsafe_members_refused_before_writes) ... ok
+test_wrong_hash_refuses_before_output (__main__.Guardrails.test_wrong_hash_refuses_before_output) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.091s
+
+OK

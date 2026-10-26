@@ -1,0 +1,6 @@
+{
+  "id": "backbone.publisher",
+  "role": "existing-seam",
+  "contract": "Refuse bare publisher records and keep publisher execution blocked. Retain a synthetic demonstration publisher without running that profile.",
+  "implementation": "src/foundation/foundation.ts#submitPublisher"
+}

@@ -1,0 +1,113 @@
+{
+  "source_receipt": {
+    "file": "finals2000A.all",
+    "sha256": "95a61292c957fa74ed624bd4f7a84b1b984077e412b43ed39b99e092f38de9da",
+    "bytes": 3773912,
+    "lines": 20074
+  },
+  "record": {
+    "date_utc": "2026-10-20",
+    "epoch_utc": "2026-10-20T00:00:00Z",
+    "mjd_utc": 61333.0,
+    "bulletin_a": {
+      "xp": {
+        "value": 0.151351,
+        "error": 4.2e-05,
+        "unit": "arcsec",
+        "error_unit": "arcsec",
+        "flag": "I",
+        "flag_column": 17
+      },
+      "yp": {
+        "value": 0.318689,
+        "error": 4.3e-05,
+        "unit": "arcsec",
+        "error_unit": "arcsec",
+        "flag": "I",
+        "flag_column": 17
+      },
+      "ut1_minus_utc": {
+        "value": -0.0401848,
+        "error": 1.53e-05,
+        "unit": "s",
+        "error_unit": "s",
+        "flag": "I",
+        "flag_column": 58
+      },
+      "lod": {
+        "value": 1.1276,
+        "error": 0.0113,
+        "unit": "ms",
+        "error_unit": "ms",
+        "flag": null,
+        "flag_column": null
+      },
+      "dX": {
+        "value": 0.286,
+        "error": 0.126,
+        "unit": "mas",
+        "error_unit": "mas",
+        "flag": "P",
+        "flag_column": 96
+      },
+      "dY": {
+        "value": 0.133,
+        "error": 0.158,
+        "unit": "mas",
+        "error_unit": "mas",
+        "flag": "P",
+        "flag_column": 96
+      }
+    },
+    "bulletin_b": {
+      "xp": {
+        "value": null,
+        "error": null,
+        "unit": "arcsec",
+        "error_unit": "arcsec",
+        "flag": null,
+        "flag_column": null
+      },
+      "yp": {
+        "value": null,
+        "error": null,
+        "unit": "arcsec",
+        "error_unit": "arcsec",
+        "flag": null,
+        "flag_column": null
+      },
+      "ut1_minus_utc": {
+        "value": null,
+        "error": null,
+        "unit": "s",
+        "error_unit": "s",
+        "flag": null,
+        "flag_column": null
+      },
+      "dX": {
+        "value": null,
+        "error": null,
+        "unit": "mas",
+        "error_unit": "mas",
+        "flag": null,
+        "flag_column": null
+      },
+      "dY": {
+        "value": null,
+        "error": null,
+        "unit": "mas",
+        "error_unit": "mas",
+        "flag": null,
+        "flag_column": null
+      }
+    },
+    "source_line": 19650
+  },
+  "caveats": [
+    "I is IERS Bulletin A data (including rapid estimates), not a guarantee of final accuracy; P is prediction.",
+    "Bulletin B is separate; no silent fallback or mixing with Bulletin A.",
+    "LOD has no dedicated flag in this source. Null denotes absent data, error, or flag, never zero.",
+    "dX/dY are relative to IAU2000A; Free Core Nutation is not removed in Bulletin A.",
+    "UTC daily epochs only; no interpolation, time-scale conversion, leap-second handling, or frame transform."
+  ]
+}

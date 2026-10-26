@@ -1,0 +1,175 @@
+{
+  "order": "CL-20261025-2336-CLOSURE-09",
+  "production": "NO-GO",
+  "measuredAtRevision": "f06a7d31f33cb886c68ca27a7c7162dc0153cb1a",
+  "note": "Envelope taken on the parent revision while these closure edits were uncommitted. Thresholds stay null. Re-run the workload for a later tree.",
+  "criteria": [
+    {
+      "id": "availability",
+      "outcome": "not-evaluable",
+      "result": 1,
+      "unit": "successful-read-fraction",
+      "sampleCount": 20,
+      "threshold": null
+    },
+    {
+      "id": "tail-latency",
+      "outcome": "not-evaluable",
+      "result": 0.316864,
+      "unit": "milliseconds",
+      "sampleCount": 50,
+      "threshold": null
+    },
+    {
+      "id": "freshness-lag",
+      "outcome": "not-evaluable",
+      "result": 0.021873,
+      "unit": "milliseconds",
+      "sampleCount": 1,
+      "threshold": null
+    },
+    {
+      "id": "positional-uncertainty",
+      "outcome": "not-executed",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "time-uncertainty",
+      "outcome": "not-evaluable",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "quantity-uncertainty",
+      "outcome": "not-executed",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "reconciliation-error",
+      "outcome": "not-evaluable",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "recovery-point-objective",
+      "outcome": "not-evaluable",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "recovery-time-objective",
+      "outcome": "not-evaluable",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "retention",
+      "outcome": "not-evaluable",
+      "result": 251,
+      "unit": "events-retained-in-sample",
+      "sampleCount": 251,
+      "threshold": null
+    },
+    {
+      "id": "operating-cost",
+      "outcome": "not-executed",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "support-coverage",
+      "outcome": "not-executed",
+      "result": null,
+      "unit": null,
+      "sampleCount": null,
+      "threshold": null
+    },
+    {
+      "id": "event-rate",
+      "outcome": "not-evaluable",
+      "result": 43783.59433098778,
+      "unit": "events-per-second",
+      "sampleCount": 200,
+      "threshold": null
+    },
+    {
+      "id": "concurrent-jobs",
+      "outcome": "not-executed",
+      "result": null,
+      "unit": "jobs",
+      "sampleCount": 0,
+      "threshold": null
+    },
+    {
+      "id": "historical-volume",
+      "outcome": "not-evaluable",
+      "result": 251,
+      "unit": "events",
+      "sampleCount": 251,
+      "threshold": null
+    }
+  ],
+  "environment": {
+    "revision": "f06a7d31f33cb886c68ca27a7c7162dc0153cb1a",
+    "node": "v22.23.4",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor"
+  },
+  "ci": {
+    "hostedRun": null,
+    "workflow": ".github/workflows/ci.yml"
+  },
+  "v8": {
+    "artifactObtained": false,
+    "operationApproved": false,
+    "finalUrl": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/index_en.html"
+  },
+  "siblings": [
+    {
+      "name": "WLS",
+      "pin": "6bdc7e4e2d90c17ac34fea851eddef6f9ee7e816",
+      "integrated": false,
+      "label": "blocked on named external input/approval"
+    },
+    {
+      "name": "Kernel",
+      "pin": "c6d693613478f32e0b0d7dafe918d8e51274ffcc",
+      "integrated": false,
+      "label": "blocked on named external input/approval"
+    },
+    {
+      "name": "Ecosystem",
+      "pin": "256e603e18e031ac5e2e1bfaf926075a9b0b8c14",
+      "integrated": false,
+      "label": "blocked on named external input/approval"
+    },
+    {
+      "name": "GAT",
+      "pin": "80272f94107cce4f70c81e57915800b04c5944a6",
+      "integrated": false,
+      "label": "blocked on named external input/approval"
+    },
+    {
+      "name": "God's Eye View",
+      "pin": "6d83bb6008738db2aa067284586be04ea0c5eabb",
+      "integrated": false,
+      "label": "blocked on named external input/approval"
+    }
+  ]
+}

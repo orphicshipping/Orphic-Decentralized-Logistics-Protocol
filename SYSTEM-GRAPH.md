@@ -1,0 +1,339 @@
+# NotationsOS system graph
+
+**Snapshot:** 26 October 2026
+**Repository state:** initialized Git repository on `main`
+**Release state:** 🔒 **Production NO-GO**
+
+This schematic describes what is implemented in this repository today. Completion is categorical rather than percentage-based: a deliberately bounded component is working as designed but is not production-complete.
+
+## Completion key
+
+| Marker | Standing | Meaning |
+|---|---|---|
+| ✅ | **PRESENT** | Implemented and exercised for its declared engineering scope. |
+| 🟡 | **BOUNDED** | Implemented and tested with explicit limits, refusals, or local-only operation. |
+| 🔵 | **CONTRACT** | Interface, schema, or mathematical boundary exists; operational coverage is incomplete. |
+| 🟣 | **DOCTRINE** | Governing rule is recorded and enforced, but it is not a deployable component. |
+| 🧪 | **FIXTURE** | Synthetic or recorded demonstration data only. |
+| ⛔ | **BLOCKED** | Known dependency, policy, authority, or acceptance gate is unsatisfied. |
+| ⚪ | **ABSENT** | The component is identified but not implemented or integrated here. |
+| 🔒 | **NO-GO** | Production authority has not been granted. |
+
+## Current system
+
+```mermaid
+flowchart LR
+  subgraph SRC["1. Sources and acquisition"]
+    INV["✅ Source inventory<br/>23 tracked sources"]
+    RIGHTS["🟡 Rights evaluation<br/>internal qualification"]
+    REPLAY["🟡 Replay ingestion<br/>4 authorized families"]
+    STAC["✅ Python STAC adapter<br/>Pydantic"]
+    LIVE["⚪ Live sensor feeds<br/>not connected"]
+    INV --> RIGHTS
+    RIGHTS --> REPLAY
+    RIGHTS --> STAC
+    LIVE -.->|future observations| RIGHTS
+  end
+
+  subgraph EVID["2. Evidence and state"]
+    RAW["✅ Content-addressed bytes<br/>append-only retention"]
+    OBS["✅ Observation v2<br/>partial and conflict-aware"]
+    ID["🟡 Identity resolution<br/>local assurance"]
+    ADM["🟡 Admission authority<br/>real sources refused"]
+    JOURNAL["✅ Ledger journal<br/>only receipt writer"]
+    RESTORE["✅ Revoke and restore<br/>fail-closed replay"]
+    RAW --> OBS
+    OBS --> ID
+    OBS --> ADM
+    ADM --> JOURNAL
+    JOURNAL --> RESTORE
+  end
+
+  subgraph COMPUTE["3. Contracted computation"]
+    LAWS["✅ Transformation laws<br/>declared arrows"]
+    REG["✅ Transformation registry<br/>immutable versions"]
+    QUEUE["🟡 Compute control plane<br/>PostgreSQL leases"]
+    COST["✅ Nonlinear cost<br/>volume breakpoints"]
+    ROUTE["✅ Routing contract<br/>ordered feasibility"]
+    RSTAR["✅ Rust spatial index<br/>rstar bounded view"]
+    JULIA["✅ Julia delay model<br/>seeded Monte Carlo"]
+    SPATIAL["🟡 Spatial and time stack<br/>PROJ, SOFA, EOP"]
+    NCP["🟡 NCP execution<br/>cannot admit"]
+    OBS --> LAWS
+    OBS --> QUEUE
+    REG --> QUEUE
+    QUEUE --> COST
+    QUEUE --> RSTAR
+    QUEUE --> JULIA
+    LAWS --> COST
+    LAWS --> ROUTE
+    OBS --> RSTAR
+    OBS --> JULIA
+    LAWS --> SPATIAL
+    LAWS --> NCP
+    COST --> OBS
+    RSTAR --> OBS
+    JULIA --> OBS
+    NCP --> OBS
+  end
+
+  subgraph DECIDE["4. Retrieval and decisions"]
+    INDEX["🟡 Projection index<br/>rebuildable view"]
+    SCAN["🟡 Exact scan<br/>1 MiB oracle"]
+    FLOW["✅ Flow graph<br/>reported and inferred"]
+    DESK["✅ Decision workflow<br/>quote to reconcile"]
+    FEEDBACK["✅ Outcome feedback<br/>new observations"]
+    JOURNAL --> INDEX
+    JOURNAL --> SCAN
+    INDEX --> FLOW
+    ROUTE --> DESK
+    COST --> DESK
+    FLOW --> DESK
+    DESK --> FEEDBACK
+    FEEDBACK --> OBS
+  end
+
+  subgraph PRODUCTS["5. Products and interfaces"]
+    CAR["🟡 Caravan<br/>logistics workflows"]
+    TRADE["🔵 Tradewind<br/>product contract"]
+    LAND["🔵 Landshark<br/>product contract"]
+    API["✅ Authenticated API<br/>local sessions"]
+    UI["✅ NotationsOS workbench<br/>Next.js"]
+    MAP["🟡 Schematic map<br/>display only"]
+    DESK --> CAR
+    DESK --> TRADE
+    DESK --> LAND
+    CAR --> API
+    TRADE --> API
+    LAND --> API
+    API --> UI
+    INDEX --> MAP
+    MAP --> UI
+  end
+
+  subgraph RELEASE["6. Governance and release"]
+    GOV["✅ Governance set<br/>9 documents"]
+    CHECKS["✅ Cross-language checks<br/>123 assertions and tests"]
+    QUAL["🟡 Engineering qualification<br/>synthetic evidence"]
+    REMOTE["⛔ Remote custody<br/>production storage absent"]
+    AUTH["⛔ Production identity<br/>policy not approved"]
+    SIB["⚪ Sibling runtimes<br/>not integrated"]
+    PROD["🔒 Production release<br/>NO-GO"]
+    GOV --> QUAL
+    CHECKS --> QUAL
+    QUAL --> PROD
+    REMOTE --> PROD
+    AUTH --> PROD
+    SIB --> PROD
+  end
+
+  REPLAY --> RAW
+  STAC --> OBS
+  UI --> QUAL
+
+  classDef present fill:#d9f7df,stroke:#177245,color:#102a18,stroke-width:2px
+  classDef bounded fill:#fff3bf,stroke:#b7791f,color:#3d2b00,stroke-width:2px
+  classDef contract fill:#dbeafe,stroke:#2563eb,color:#102a56,stroke-width:2px
+  classDef absent fill:#f3f4f6,stroke:#6b7280,color:#374151,stroke-dasharray:5 5
+  classDef blocked fill:#fee2e2,stroke:#b91c1c,color:#5f1010,stroke-width:2px
+  classDef nogo fill:#7f1d1d,stroke:#450a0a,color:#ffffff,stroke-width:3px
+
+  class INV,STAC,RAW,OBS,JOURNAL,RESTORE,LAWS,REG,COST,ROUTE,RSTAR,JULIA,FLOW,DESK,FEEDBACK,API,UI,GOV,CHECKS present
+  class RIGHTS,REPLAY,ID,ADM,QUEUE,SPATIAL,NCP,INDEX,SCAN,CAR,MAP,QUAL bounded
+  class TRADE,LAND contract
+  class LIVE,SIB absent
+  class REMOTE,AUTH blocked
+  class PROD nogo
+```
+
+Solid arrows are active paths. Dashed arrows identify planned inputs. A computational result returns as a new Observation; it never overwrites its source or grants itself admission.
+
+## Core evidence lifecycle
+
+```mermaid
+flowchart TD
+  A["✅ Acquire permitted bytes"] --> B["✅ Preserve source digest"]
+  B --> C["🟡 Parse and normalize"]
+  C --> D["✅ Stamp partial observation"]
+  D --> E["🟡 Resolve local identity"]
+  E --> F{"🟡 Admission decision"}
+  F -->|"synthetic demonstration"| G["✅ Append ledger receipt"]
+  F -->|"real qualification input"| H["⛔ Refuse admission"]
+  G --> I["🟡 Publish bounded index"]
+  I --> J["✅ Investigate and decide"]
+  J --> K["✅ Record operational outcome"]
+  K --> D
+  G --> L["🟡 Engineering release"]
+  L --> M["🔒 Production NO-GO"]
+
+  classDef present fill:#d9f7df,stroke:#177245,color:#102a18,stroke-width:2px
+  classDef bounded fill:#fff3bf,stroke:#b7791f,color:#3d2b00,stroke-width:2px
+  classDef blocked fill:#fee2e2,stroke:#b91c1c,color:#5f1010,stroke-width:2px
+  classDef nogo fill:#7f1d1d,stroke:#450a0a,color:#ffffff,stroke-width:3px
+  class A,B,D,G,J,K present
+  class C,E,F,I,L bounded
+  class H blocked
+  class M nogo
+```
+
+## Capability status
+
+### Architecture, evidence, and control
+
+| Capability | State | Current evidence | Completion boundary |
+|---|---|---|---|
+| Shared contracts | ✅ PRESENT | Versioned registration, job, observation, refusal, publication, and retrieval boundaries | External sibling systems are not parties to the contract. |
+| Capability map | ✅ PRESENT | Owners, dependencies, limits, and acceptance criteria are enumerated | It is not a file-level comparison with sibling repositories. |
+| Source inventory | ✅ PRESENT | All 23 tracked sources remain in the denominator | No source is marked qualified. |
+| Source rights | 🟡 BOUNDED | Qualification use can be allowed while redistribution and customer delivery are denied | No reviewed real-source admission policy. |
+| Artifact retention | ✅ PRESENT | Original bytes are content-addressed; duplicates return `EXISTING` | Local journal and byte store are not a distributed transaction. |
+| Ingestion runtime | 🟡 BOUNDED | Leases, retries, cancellation, quarantine, replay, and resume are exercised | Local replay is not continuous live harvesting. |
+| Observation model | ✅ PRESENT | Intervals, missing fields, conflicts, producer metadata, and lineage are first-class | Live portfolio conflicts have not been fully qualified. |
+| Admission | 🟡 BOUNDED | Synthetic demonstrations may receive a ledger receipt; qualification candidates are refused | No real-source production admission or release eligibility. |
+| Identity resolution | 🟡 BOUNDED | Issuer keys can produce opaque local IDs; names do not merge entities | No production identity or tenant isolation. |
+| Ledger journal | ✅ PRESENT | Append-only evidence, decisions, correction, supersession, and revocation | Local retained-file profile only. |
+| Revocation and restore | ✅ PRESENT | Revocation closes reads; restore reconciles current policy and seals without an owner | Remote custody is unqualified. |
+| Geometry, publisher, relationship boundary | 🟡 BOUNDED | Declared synthetic records can be retained and bare records fail closed | Production adapters and Cesium remain absent. |
+| Scheduling and replay | 🟡 BOUNDED | Operator replay, lease ownership, retry exhaustion, and parser-version history | No continuous production scheduler. |
+
+### Scientific and numerical computation
+
+| Capability | State | Current evidence | Completion boundary |
+|---|---|---|---|
+| Transformation laws | ✅ PRESENT | Domain, result, provenance, invariants, and invalidation conditions are enforced | It is a concrete contract system, not a general theorem engine. |
+| Transformation registry | ✅ PRESENT | Node, Python, Rust, and Julia contracts carry immutable versions, source digests, resource limits, partial-input rules, and forced unadmitted outputs | Catalog entries currently describe local rehearsal entrypoints rather than immutable worker images. |
+| Compute control plane | 🟡 BOUNDED | PostgreSQL leases, tenant quotas, retries, dead letters, lineage, deterministic cache metadata, and an idempotent outbox are exercised | Object storage, deployed workers, production sizing, service identity, and observability remain open. |
+| Python STAC bridge | ✅ PRESENT | Pydantic validates STAC and emits Observation v2 plus optional spatial bounds | Asset bytes remain separate from catalog metadata. |
+| Rust spatial index | ✅ PRESENT | `rstar` returns bounded, same-frame, lineage-preserving views | Views are explicitly non-authoritative. |
+| Julia delay projection | ✅ PRESENT | Interpolations.jl plus seeded Monte Carlo preserves gaps and emits a lineage-carrying estimate | It interpolates only inside observed linear-reference support. |
+| Nonlinear volume cost | ✅ PRESENT | Volume breakpoints, partial-source propagation, units, and currency are enforced | Partial inputs cannot become executable costs. |
+| Routing | ✅ PRESENT | Ordered legs and feasibility blockers remain explicit | It is a contract-level route model, not a live carrier router. |
+| Spatial reference registry | 🟡 BOUNDED | Axis order, grid compatibility, synthetic Helmert, pinned PROJ and SOFA paths | NAD83(CSRS) v8, approved national operations, and some grids are absent. |
+| Time scales and EOP | 🟡 BOUNDED | Leap, UT1, GPS rollover, Galileo, and blank-field rules are exercised | Coverage is time-bounded; missing bulletins stay unavailable. |
+| GNSS adapter | 🟡 BOUNDED | Recorded fixtures preserve DOP, fix quality, observables, and gaps | No receiver is attached; no survey authority. |
+| Orbital adapter | 🟡 BOUNDED | SGP4 remains TEME; interpolation and covariance rules are explicit | SPICE and a complete IERS series are not pinned. |
+| NCP execution | 🟡 BOUNDED | Pinned methods retain attempts and results and cannot self-admit | Three profiles remain blocked and approval pins remain held. |
+
+### Retrieval, decisions, and products
+
+| Capability | State | Current evidence | Completion boundary |
+|---|---|---|---|
+| Projection index | 🟡 BOUNDED | Bounded batch publication, stale-read refusal, abort, and rebuild are exercised | It is a rebuildable local view without scientific authority. |
+| Exact scan | 🟡 BOUNDED | Correctness oracle agrees with the projection under its cap | Hard refusal above 1 MiB; no semantic retrieval. |
+| Flow graph | ✅ PRESENT | Reported and inferred relationships stay distinct and revise without overwrite | No live shipment confirmation. |
+| Decision workflow | ✅ PRESENT | Candidate, quote, booking, monitoring, exception, and reconciliation stages | Booking remains a dry run; production execution is unauthorized. |
+| Operational feedback | ✅ PRESENT | Quote and booking outcomes append new partial Observations with lineage | No customer production outcomes. |
+| Commerce knowledge | 🟡 BOUNDED | Quote, invoice arithmetic, unknowns, precedence, and held-out comparison are exercised | No customer book or production PostgreSQL/PostGIS. |
+| Caravan | 🟡 BOUNDED | Logistics, routing, margin, flow, movement, and operations surfaces run | No production carrier booking or customer delivery. |
+| Tradewind | 🔵 CONTRACT | Product identity and shared platform boundary are declared | Dedicated operational engine and acceptance evidence are absent. |
+| Landshark | 🔵 CONTRACT | Product identity and shared platform boundary are declared | Dedicated parcel and entitlement engine is absent. |
+| API | ✅ PRESENT | API routes fail closed without a session and expose the worked surfaces | Sessions are local-development fixtures. |
+| NotationsOS UI | ✅ PRESENT | Overview, path, construction, platform, portfolio, offering, decision, operations, flows, and industrial pages | It is an internal instrument, not a customer channel. |
+| Map surface | 🟡 BOUNDED | Replaceable schematic view with explicit frame limitations | Cesium and authoritative navigation are absent. |
+
+### Industrialization and release
+
+| Capability | State | Current evidence | Completion boundary |
+|---|---|---|---|
+| Governance set | ✅ PRESENT | Nine governance documents and twelve seam hashes are inspectable | Governance documents do not grant production authority. |
+| Industrial baseline | ✅ PRESENT | Tree, dependencies, spatial pins, and acceptance gaps are recorded | Hosted deployment and sibling integration are absent. |
+| Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
+| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, TypeScript, lint, format, and handoff checks pass locally | Hosted CI is evidence only after a forge run; production build currently cannot fetch Google Fonts in this managed environment. |
+| Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
+| Storage design | 🟡 BOUNDED | Blob publication is exercised; a separate PostgreSQL compute schema coordinates work without becoming evidence authority | Authoritative journal migration, object storage, production database operations, and remote custody are not executed. |
+| Authority design | 🟡 BOUNDED | Admission and execution responsibilities are separated | Production authentication, tenant credentials, and reviewed policy are absent. |
+| Sibling repositories | ⚪ ABSENT | Pins and dispositions are recorded | Kernel, Ecosystem writes, GAT, WLS, and Cesium are not integrated. |
+| Remote custody and production identity | ⛔ BLOCKED | Blockers are explicit and fail closed | Requires production storage, identity, qualified inputs, policy, and custody. |
+| Production release | 🔒 NO-GO | Only an engineering-qualification release can be retained | No production release authority exists. |
+
+## Release gates
+
+```mermaid
+flowchart LR
+  ENG["🟡 Engineering qualification"] --> PROD["🔒 Production release"]
+  I["⛔ Production identity"] --> PROD
+  G["⛔ Genuine qualified inputs"] --> PROD
+  P["⛔ Publisher adapter"] --> PROD
+  N["⛔ Non-point adapter"] --> PROD
+  R["⛔ Relationship adapter"] --> PROD
+  C["⛔ Remote custody"] --> PROD
+  B["⛔ Private base image"] --> PROD
+  X["⛔ Blocked execution profiles"] --> PROD
+  A["⛔ Production authority"] --> PROD
+
+  classDef bounded fill:#fff3bf,stroke:#b7791f,color:#3d2b00,stroke-width:2px
+  classDef blocked fill:#fee2e2,stroke:#b91c1c,color:#5f1010,stroke-width:2px
+  classDef nogo fill:#7f1d1d,stroke:#450a0a,color:#ffffff,stroke-width:3px
+  class ENG bounded
+  class I,G,P,N,R,C,B,X,A blocked
+  class PROD nogo
+```
+
+Seven milestone gates currently pass: seam resolution, governance presence, evidence count, owner holds, listing limit, exact-scan limit, and restore-policy facade. All nine production gates remain open.
+
+## Verification snapshot
+
+| Check | Result |
+|---|---|
+| Python adapter tests | ✅ 2 passed |
+| Rust spatial-index tests | ✅ 2 passed |
+| Julia numerical assertions | ✅ 12 passed |
+| Node integration and system tests | ✅ 102 passed |
+| TypeScript | ✅ Passed |
+| ESLint | ✅ Passed with four existing warnings |
+| Rust formatting | ✅ Passed |
+| Handoff inspector | ✅ Passed |
+| Development HTTP request | ✅ Returned 200 |
+| Production build in this cloud runtime | ⛔ Blocked by Next.js Google Fonts DNS resolution |
+
+## Detailed parts registry
+
+This appendix mirrors the finer-grained architecture registry so that identified but unimplemented surfaces remain visible.
+
+| Part | Standing | Part | Standing |
+|---|---|---|---|
+| Notation Systems and NotationsOS | 🟣 DOCTRINE | Domain products | 🔵 CONTRACT |
+| Usage as telemetry | ⚪ ABSENT | Serving boundary and reasoner | 🔵 CONTRACT |
+| Customers and channels | 🟣 DOCTRINE | Five fabrics and the cycle | 🟣 DOCTRINE |
+| Seven doctrine rules | 🟣 DOCTRINE | Computation carrier and congruence | 🟣 DOCTRINE |
+| Semantic separations | 🟣 DOCTRINE | Verification tiers | 🟡 BOUNDED |
+| Runtimes | 🟡 BOUNDED | Storage | 🟡 BOUNDED |
+| Verification harness | 🟡 BOUNDED | Sibling repositories and vendored contracts | ⚪ ABSENT |
+| Source inventory | ✅ PRESENT | FMCSA Company Census | 🟡 BOUNDED |
+| Samsara vehicle GPS | ⚪ ABSENT | Recorded dataset candidate | ⚪ ABSENT |
+| Demonstration instances | 🧪 FIXTURE | Source rights and use evaluation | ✅ PRESENT |
+| Evidence capture and receipts | ✅ PRESENT | Capture store and readback | 🟡 BOUNDED |
+| Sensor families and concept mapping | 🔵 CONTRACT | Acquisition area | ✅ PRESENT |
+| Local production rail | 🟡 BOUNDED | Normalization adapters | 🟡 BOUNDED |
+| Candidate builds | 🟡 BOUNDED | Corpus object model | 🔵 CONTRACT |
+| Correction and recall | 🟡 BOUNDED | Identity core and cross-line join | ⚪ ABSENT |
+| Vessel state and the port set | 🔵 CONTRACT | Release manifest | 🟡 BOUNDED |
+| Information products | 🔵 CONTRACT | Admission authority | 🟡 BOUNDED |
+| Notation state kernel | ⚪ ABSENT | Three states of information | 🟣 DOCTRINE |
+| Recorded observation replay | 🔵 CONTRACT | Registration and access geometry | ⚪ ABSENT |
+| Spatial inquiry | ⚪ ABSENT | Clearance value of information | ⚪ ABSENT |
+| Scalar Gaussian benchmark | ⚪ ABSENT | GAT IFC audit | ⚪ ABSENT |
+| Estimation and invariant scoring | 🔵 CONTRACT | Scientific model roles | 🟣 DOCTRINE |
+| Projection compiler | 🟡 BOUNDED | Corpus feed API | ⚪ ABSENT |
+| MCP tools | ⚪ ABSENT | Earth surface | 🟡 BOUNDED |
+| Scene interchange | 🔵 CONTRACT | Ruling projections | ⚪ ABSENT |
+| App shell | ✅ PRESENT | Production path | ✅ PRESENT |
+| Candidates rail | 🟡 BOUNDED | Notation workspace | ⚪ ABSENT |
+| Case workbench | ⚪ ABSENT | Observation replay surface | ⚪ ABSENT |
+| Inquiry instrument pages | ⚪ ABSENT | Corpus pages | 🟡 BOUNDED |
+| Spatial key and geometric verdict | ⚪ ABSENT | Spatial derivation programme | 🟣 DOCTRINE |
+| Stable | ⚪ ABSENT | Board | ⚪ ABSENT |
+| Coordination contract | ⚪ ABSENT | — | — |
+
+## Source-of-truth files
+
+- `src/architecture/construction.ts` — capability ownership, dependencies, limits, and acceptance.
+- `src/architecture/map.ts` — detailed part standings.
+- `src/platform/contracts.ts` — shared ingestion and evidence boundaries.
+- `src/foundation/foundation.ts` — journal, admission, projection, revocation, release, and restore.
+- `src/decision` — partial observations, nonlinear costs, routing, native bridges, and decision workflow.
+- `python/stac_observation.py` — Pydantic STAC adapter.
+- `rust/spatial-index` — Rust `rstar` bounded-view kernel.
+- `julia/corridor_delay.jl` — nonlinear Julia uncertainty projection.
+- `src/foundation/handoff.ts` — milestone and production gate evaluation.
+- `governance` and `evidence` — retained policy and qualification evidence.

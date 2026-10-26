@@ -1,0 +1,14 @@
+{
+  "id": "owners.ncp.qualification-method",
+  "approvalPin": {
+    "algorithm": "sha256",
+    "hash": "279683b2afa5ce8ec743c24cc26b2c8353c5c6b84a222bbefd1670b03814e6a6",
+    "pinnedAt": "2026-10-01T00:00:00.000Z"
+  },
+  "body": {
+    "methodId": "method.polyethylene.field-extract.v1",
+    "profileId": "profile.pinned-spec-extract",
+    "implementation": "src/foundation/method-field-extract.ts",
+    "rule": "Identity fields copied from a permitted source are extracted. Density without an uncertainty class fails closed."
+  }
+}

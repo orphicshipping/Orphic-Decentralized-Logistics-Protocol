@@ -1,0 +1,18 @@
+{
+  "id": "owners.ncp.method-allowlist",
+  "approvalPin": {
+    "algorithm": "sha256",
+    "hash": "4aee9d4a540d87331123820c741281aa2b6b9c76c07c554c3a90db4d2718cd36",
+    "pinnedAt": "2026-09-01T00:00:00.000Z"
+  },
+  "body": {
+    "profileId": "profile.unpinned-scientific-runtime",
+    "methods": [
+      {
+        "id": "method.scientific.unpinned",
+        "digest": null
+      }
+    ],
+    "change": "Allowlist gained an unpinned scientific method after the pin. The pin was not refreshed."
+  }
+}

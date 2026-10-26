@@ -1,0 +1,6 @@
+{
+  "runtimeId": "runtime.ncp.local.v1",
+  "implementation": "src/foundation/method-field-extract.ts",
+  "image": null,
+  "note": "Local runtime pin. The private base image is not part of this input."
+}

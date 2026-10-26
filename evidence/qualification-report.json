@@ -1,0 +1,86 @@
+{
+  "title": "Huron South engineering qualification report",
+  "protectedInputCount": 12,
+  "protectedInputs": [
+    {
+      "id": "assertion-record-schema",
+      "path": "fixtures/protected/assertion-record-schema.json",
+      "sha256": "9f4d5976b1f8dc3d5adbd97017e0808e6eb9cc8dabbef162198dac94d9884563",
+      "bytes": 232
+    },
+    {
+      "id": "geometry-point-sarnia",
+      "path": "fixtures/protected/geometry-point-sarnia.json",
+      "sha256": "aa353ee0109f59675b0df7b537b75388801fcf5d07ce709835674f42faf33f7f",
+      "bytes": 168
+    },
+    {
+      "id": "method-polyethylene-field-extract-v1",
+      "path": "fixtures/protected/method-polyethylene-field-extract-v1.json",
+      "sha256": "a7e811097391920332f20af8bac5fb5a97f5cd2d1cb1972748fb9d85678cf658",
+      "bytes": 273
+    },
+    {
+      "id": "policy-owner-generation-3",
+      "path": "fixtures/protected/policy-owner-generation-3.json",
+      "sha256": "99008ffaa2eef4883fd55c57f6e9ab9e8e57713b8180c990c9c2aa7a7770f6b4",
+      "bytes": 331
+    },
+    {
+      "id": "release-record-schema",
+      "path": "fixtures/protected/release-record-schema.json",
+      "sha256": "265794b7ae4bab6ccbe04b91204d192d48f0db7f757e3e646071eb7b902a0e97",
+      "bytes": 88
+    },
+    {
+      "id": "rights-seed-huron-south",
+      "path": "fixtures/protected/rights-seed-huron-south.json",
+      "sha256": "19cb049b4ad56e5d0499e908665e76f8f453a9080061cff1f886ab120483d8cb",
+      "bytes": 198
+    },
+    {
+      "id": "runtime-ncp-local-v1",
+      "path": "fixtures/protected/runtime-ncp-local-v1.json",
+      "sha256": "307c86f7da3348e8db14943cb9b767e7c45354ff53bf5db76ac34e5bb2d4ad03",
+      "bytes": 203
+    },
+    {
+      "id": "src-brochure-unpermitted",
+      "path": "fixtures/protected/src-brochure-unpermitted.txt",
+      "sha256": "d27875b63b185941d11f045424eec2aa0e5339dc353303626c1643276543c438",
+      "bytes": 264
+    },
+    {
+      "id": "src-corridor-huron-south",
+      "path": "fixtures/protected/src-corridor-huron-south.txt",
+      "sha256": "a2f09cae559bce3c26479b9479a70862d2154e5a4217e579926274bc370baa8e",
+      "bytes": 433
+    },
+    {
+      "id": "src-lab-density-nw-4360-2401",
+      "path": "fixtures/protected/src-lab-density-nw-4360-2401.txt",
+      "sha256": "4eea81d409dd3dcd67449f14e394250bebdfb153f65ed757d8decfb2ab30fb10",
+      "bytes": 362
+    },
+    {
+      "id": "src-procurement-erie-municipal",
+      "path": "fixtures/protected/src-procurement-erie-municipal.txt",
+      "sha256": "e8b0e920271f318213a5199ce7731db3c6a96c26dd3a9042b2139fbc211b948d",
+      "bytes": 362
+    },
+    {
+      "id": "src-spec-pehd-4360",
+      "path": "fixtures/protected/src-spec-pehd-4360.txt",
+      "sha256": "d035c4e44262f27755b16b62d80d669ba2117a19568576acafb9e239974127ad",
+      "bytes": 607
+    }
+  ],
+  "discrepancy": {
+    "historicalReportCount": 13,
+    "historicalClosingCount": 12,
+    "resolvedCount": 12,
+    "resolution": "The report and the closing manifest share one enumerator: fixtures/protected. fixtures/unprotected/draft-note.txt is deliberately outside that set so a directory-wide count cannot recreate the 13-versus-12 discrepancy."
+  },
+  "production": "NO-GO",
+  "privateBaseImageIncluded": false
+}

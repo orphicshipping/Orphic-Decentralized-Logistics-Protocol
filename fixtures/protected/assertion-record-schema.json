@@ -1,0 +1,17 @@
+{
+  "required": [
+    "subject",
+    "predicate",
+    "object",
+    "uncertainty",
+    "provenance",
+    "documentHash",
+    "nativeId"
+  ],
+  "uncertainty": [
+    "measured",
+    "extracted",
+    "calculated",
+    "asserted"
+  ]
+}

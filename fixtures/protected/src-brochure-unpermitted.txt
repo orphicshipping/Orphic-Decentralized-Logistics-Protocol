@@ -1,0 +1,5 @@
+title: Northwater marketing brochure
+document-id: src-brochure-unpermitted
+issuer: Northwater Polymers marketing
+claim: Meets every Canadian pressure-pipe code
+note: No acquisition permit. Capture may quarantine these bytes. They must not be admitted as evidence.

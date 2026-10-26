@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Windows command files retain their native line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary evidence and application assets must never be line-normalized.
+*.gz binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.woff binary
+*.woff2 binary

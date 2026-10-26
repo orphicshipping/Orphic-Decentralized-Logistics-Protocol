@@ -1,0 +1,6 @@
+{
+  "id": "wls.release",
+  "role": "existing-seam",
+  "contract": "Retain an engineering-qualification release. Production remains NO-GO.",
+  "implementation": "src/foundation/foundation.ts#release"
+}

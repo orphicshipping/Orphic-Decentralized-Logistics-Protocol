@@ -1,0 +1,10 @@
+title: Huron South corridor material requirement
+document-id: src-corridor-huron-south
+issuer: Erie Municipal Water
+issued: 2026-03-02
+corridor: huron-south
+material-class: high-density polyethylene
+minimum-density.g-per-cm3: 0.941
+minimum-density.uncertainty: asserted
+application: water transmission pressure pipe
+note: Synthetic corridor requirement. The corridor is a scope. This fixture does not authorize a LineString adapter.

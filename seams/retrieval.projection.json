@@ -1,0 +1,6 @@
+{
+  "id": "retrieval.projection",
+  "role": "existing-seam",
+  "contract": "Publish bounded journal batches. Serve only a committed generation. Fail closed when stale.",
+  "implementation": "src/foundation/foundation.ts#beginPublication"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "backbone.geometry",
+  "role": "existing-seam",
+  "contract": "Admit a Point, or a LineString that declares structure, axis order, uncertainty, and at least two positions. Refuse every other geometry kind.",
+  "implementation": "src/foundation/foundation.ts#submitGeometry"
+}

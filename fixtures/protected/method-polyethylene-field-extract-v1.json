@@ -1,0 +1,5 @@
+{
+  "methodId": "method.polyethylene.field-extract.v1",
+  "implementation": "src/foundation/method-field-extract.ts",
+  "uncertaintyRule": "Density and corridor minimum require an explicit uncertainty class. Identity fields copied from a permitted source are extracted."
+}

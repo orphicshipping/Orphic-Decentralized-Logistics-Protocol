@@ -1,0 +1,6 @@
+{
+  "id": "backbone.relationship",
+  "role": "existing-seam",
+  "contract": "Refuse reviewed and pending-review relationships. Admit a synthetic demonstration relationship and keep it release-ineligible.",
+  "implementation": "src/foundation/foundation.ts#submitRelationship"
+}

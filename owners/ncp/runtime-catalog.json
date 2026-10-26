@@ -1,0 +1,19 @@
+{
+  "id": "owners.ncp.runtime-catalog",
+  "approvalPin": {
+    "algorithm": "sha256",
+    "hash": "d62a555212c316292a77fb0ef04f8050888a63b0f1d6eba35e0201e0d128f99c",
+    "pinnedAt": "2026-09-01T00:00:00.000Z"
+  },
+  "body": {
+    "profileId": "profile.unpinned-scientific-runtime",
+    "runtimes": [
+      {
+        "id": "runtime.scientific.unpinned",
+        "image": null,
+        "digest": null
+      }
+    ],
+    "change": "Catalog updated to record that the private base image is absent. The approval pin was not moved."
+  }
+}

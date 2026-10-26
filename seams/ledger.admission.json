@@ -1,0 +1,6 @@
+{
+  "id": "ledger.admission",
+  "role": "existing-seam",
+  "contract": "Admit or refuse a parsed assertion. The executing principal cannot admit.",
+  "implementation": "src/foundation/foundation.ts#admit"
+}

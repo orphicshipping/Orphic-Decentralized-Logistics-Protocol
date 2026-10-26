@@ -1,0 +1,13 @@
+{
+  "id": "owners.backbone.publisher-adapter",
+  "approvalPin": {
+    "algorithm": "sha256",
+    "hash": "280edbd737b7e39b63b01a6535d0708a19859ef92dbb1f827430696d25e1be49",
+    "pinnedAt": "2026-09-01T00:00:00.000Z"
+  },
+  "body": {
+    "profileId": "profile.publisher-execution",
+    "adapter": "pending",
+    "change": "Publisher adapter file changed to record the refusal. The approval pin was not refreshed."
+  }
+}

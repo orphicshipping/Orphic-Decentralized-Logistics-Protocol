@@ -1,0 +1,9 @@
+title: Erie Municipal Water procurement request
+document-id: src-procurement-erie-municipal
+issuer: Erie Municipal Water
+issued: 2026-05-01
+buyer: Erie Municipal Water
+corridor: huron-south
+requests-release: corridor:huron-south
+grade: PE-HD-4360
+note: Synthetic procurement request for a retained release of admitted evidence. Production release remains NO-GO.

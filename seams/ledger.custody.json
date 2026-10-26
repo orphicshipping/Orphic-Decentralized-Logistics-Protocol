@@ -1,0 +1,6 @@
+{
+  "id": "ledger.custody",
+  "role": "existing-seam",
+  "contract": "Append-only hash-chained journal and content-addressed blobs. Listing is paged at the development bound.",
+  "implementation": "src/foundation/journal.ts"
+}

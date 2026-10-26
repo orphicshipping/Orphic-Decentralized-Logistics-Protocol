@@ -1,0 +1,4 @@
+gcc -pedantic -Wall -O t_sofa_c.c libsofa_c.a \
+        -I. -lm -o t_sofa_c
+./t_sofa_c
+t_sofa_c validation successful
