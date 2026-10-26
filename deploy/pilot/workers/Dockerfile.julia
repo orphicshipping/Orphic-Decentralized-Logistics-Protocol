@@ -1,5 +1,12 @@
 ARG NODE_IMAGE=node:22.23.4-bookworm-slim
 ARG JULIA_IMAGE=julia:1.13.2-bookworm
+FROM scratch AS runtime-files
+COPY src /runtime/src
+COPY python /runtime/python
+COPY rust/spatial-index /runtime/rust/spatial-index
+COPY tsconfig.json /runtime/tsconfig.json
+COPY scripts/rehearse-pilot-runtime.ts scripts/run-pilot-worker.ts /runtime/scripts/
+
 FROM ${NODE_IMAGE} AS node
 FROM ${JULIA_IMAGE}
 ARG NPM_CONFIG_REGISTRY
@@ -13,17 +20,13 @@ RUN --mount=type=cache,id=pilot-npm-prod-v2,target=/root/.npm,sharing=locked --m
     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
     npm ci --omit=dev; \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
 COPY julia ./julia
 RUN --mount=type=secret,id=proxy_ca,required=false \
     set -eu; added=0; \
     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
     JULIA_DEPOT_PATH=/opt/julia-depot julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
-COPY --chown=10001:10001 src ./src
-COPY --chown=10001:10001 python ./python
-COPY --chown=10001:10001 rust/spatial-index ./rust/spatial-index
-COPY --chown=10001:10001 tsconfig.json ./
-COPY --chown=10001:10001 scripts/rehearse-pilot-runtime.ts scripts/run-pilot-worker.ts ./scripts/
-RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
+COPY --from=runtime-files --chown=10001:10001 /runtime/ ./
 USER app
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]
