@@ -1,10 +1,14 @@
 import { loadPilotConfig } from "@/pilot/config"
+import { isPilotDraining } from "@/pilot/lifecycle"
 import { PilotObjectStore } from "@/pilot/object-store"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
 export const dynamic = "force-dynamic"
 
 export async function GET() {
+  if (isPilotDraining()) {
+    return Response.json({ status: "draining", mode: "shadow", authority: "none" }, { status: 503, headers: { "cache-control": "no-store" } })
+  }
   let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotConfig()

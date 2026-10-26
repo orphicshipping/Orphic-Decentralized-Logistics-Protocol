@@ -27,7 +27,7 @@ The reference repository is guidance, not authority for this ledger. No referenc
 3. Image verification records the reference commit, exact image IDs, runtime users, required paths, top-level filesystem inventory, and inventory digest.
 4. Julia loads immutable precompiled code from `/opt/julia-depot` before writable scratch, so read-only execution does not require an executable tmpfs.
 5. The Julia runtime allowlist is assembled in a scratch stage and copied once after precompilation. The non-root account is created before the large depot layer, preventing VFS builders from duplicating the Julia filesystem for every small runtime copy.
-6. Pilot liveness is dependency-free and non-authoritative; readiness checks PostgreSQL and object storage. Workers receive a drain window longer than the maximum kernel timeout.
+6. Pilot liveness is dependency-free and non-authoritative; readiness checks PostgreSQL and object storage and returns `draining` after termination begins. The app and workers receive bounded drain windows suited to their workloads.
 7. The workload benchmark records source digests, commit and dirty state, machine/runtime details, percentile distribution, memory change, and verifies that measured sources did not change.
 8. Registry failover remains opt-in and lockfile-integrity checked; image builds use bounded retries for transient registry failures.
 9. Native worker stdout must decode as valid UTF-8 and parse as one strict JSON value; duplicate object members, trailing data, malformed values, and non-finite numeric results are refused.
@@ -35,7 +35,6 @@ The reference repository is guidance, not authority for this ledger. No referenc
 ## Boundaries still requiring separate closure
 
 - Browser-level authenticated pilot testing does not yet match the reference repository's revocation, dependency-corruption, drain, and mobile scenarios.
-- The Next.js service exposes liveness and readiness, but it does not yet publish an application drain state before shutdown.
 - Third-party source checkouts used in future transformation contracts will need full commit pins, direct blob-byte verification, symlink/submodule rules, and import allowlists. Current pilot kernels are built into immutable images from this repository instead.
 - Registry promotion, signatures, hosted identity/KMS/PostgreSQL, live Cloudflare R2 recovery, alert delivery, commercial source rights, named operators, and approved thresholds remain external release gates.
 

@@ -12,6 +12,7 @@ import { evaluatePilotApprovals } from "../src/pilot/approval"
 import { authenticatePilotRequest } from "../src/pilot/auth"
 import { authorizeEstimatedCost } from "../src/pilot/cost-control"
 import { loadPilotConfig } from "../src/pilot/config"
+import { PilotLifecycle } from "../src/pilot/lifecycle"
 import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
 import { pilotRehearsalPayload, verifyPilotRehearsalOutput } from "../src/pilot/rehearsal"
 import { runShadowPilot } from "../src/pilot/shadow"
@@ -174,6 +175,13 @@ test("native runtime JSON rejects duplicate members and ambiguous values", () =>
   assert.throws(() => parseStrictJson('{"value":"\\u12xz"}'), SyntaxError)
 })
 
+test("pilot lifecycle withdraws readiness before termination", () => {
+  const lifecycle = new PilotLifecycle()
+  assert.equal(lifecycle.isDraining(), false)
+  lifecycle.beginDrain()
+  assert.equal(lifecycle.isDraining(), true)
+})
+
 test("pilot deployment metadata blocks external fonts and defines hardened services", () => {
   const layout = fs.readFileSync(path.join(repoRoot, "src/app/layout.tsx"), "utf8")
   const compose = fs.readFileSync(path.join(repoRoot, "deploy/pilot/compose.yml"), "utf8")
@@ -190,6 +198,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /no-new-privileges:true/)
   assert.match(compose, /cap_drop: \[ALL\]/)
   assert.match(compose, /stop_grace_period: 75s/, "Workers need enough drain time for the longest declared kernel timeout.")
+  assert.match(compose, /stop_grace_period: 30s/, "The application needs a bounded window to publish drain state before termination.")
+  assert.match(compose, /PILOT_APP_DRAIN_MS: "20000"/, "The application drain interval must remain shorter than its container stop grace period.")
   assert.match(compose, /api\/pilot\/health/, "The application container must use dependency-aware readiness.")
   assert.match(dockerfile, /USER app/)
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")

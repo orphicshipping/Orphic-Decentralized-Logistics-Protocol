@@ -165,12 +165,14 @@ services:
       secrets: *build-secrets
     image: idp-pilot-app:${PILOT_RELEASE:-local}
     restart: unless-stopped
+    stop_grace_period: 30s
     init: true
     depends_on:
       postgres: { condition: service_healthy }
     environment:
       <<: *pilot-environment
       PILOT_SERVICE_ID: pilot-api
+      PILOT_APP_DRAIN_MS: "20000"
       PILOT_DATABASE_URL_FILE: /run/secrets/postgres_api_url
       PILOT_METRICS_DATABASE_URL_FILE: /run/secrets/postgres_metrics_url
     secrets:
