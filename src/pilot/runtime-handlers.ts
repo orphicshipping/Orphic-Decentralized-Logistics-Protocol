@@ -4,6 +4,7 @@ import { FoundationError } from "../foundation/canonical"
 import { projectVolumeCost } from "../decision/nonlinear-cost"
 import type { ComputeJob } from "../scaling/queue"
 import type { RegisteredTransformation, RuntimeKind } from "../scaling/contracts"
+import { parseStrictJson } from "./strict-json"
 
 export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<{ value: unknown; observationIds: string[] }> {
   const value = spec.runtime === "node"
@@ -37,7 +38,7 @@ async function runProcess(command: { file: string; args: string[] }, input: unkn
       if (code !== 0) return reject(new FoundationError("worker-process", Buffer.concat(stderr).toString("utf8").slice(0, 4096) || `The transformation exited with ${code}.`))
       try {
         const decoded = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(stdout))
-        resolve(JSON.parse(decoded))
+        resolve(parseStrictJson(decoded))
       } catch {
         reject(new FoundationError("worker-output", "The transformation did not emit one valid UTF-8 JSON value."))
       }

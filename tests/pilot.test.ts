@@ -15,6 +15,7 @@ import { loadPilotConfig } from "../src/pilot/config"
 import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
 import { pilotRehearsalPayload, verifyPilotRehearsalOutput } from "../src/pilot/rehearsal"
 import { runShadowPilot } from "../src/pilot/shadow"
+import { parseStrictJson } from "../src/pilot/strict-json"
 import { PilotTelemetry } from "../src/pilot/telemetry"
 import { GET as pilotLiveness } from "../src/app/api/pilot/live/route"
 import { repoRoot } from "./support"
@@ -160,6 +161,17 @@ test("runtime rehearsal fixtures retain the non-authoritative boundary", () => {
   assert.doesNotThrow(() => verifyPilotRehearsalOutput("rust", { contract: "spatial.rtree", authoritative: false }))
   assert.doesNotThrow(() => verifyPilotRehearsalOutput("julia", { contract: "projection.corridor-delay.julia", admission: "UNADMITTED", authoritative: false }))
   assert.throws(() => verifyPilotRehearsalOutput("rust", { contract: "spatial.rtree", authoritative: true }), /non-authoritative boundary/)
+})
+
+test("native runtime JSON rejects duplicate members and ambiguous values", () => {
+  assert.equal(
+    JSON.stringify(parseStrictJson('{"outer":{"value":1},"items":[true,null,"ok"]}')),
+    '{"outer":{"value":1},"items":[true,null,"ok"]}',
+  )
+  assert.throws(() => parseStrictJson('{"value":1,"value":2}'), /Duplicate JSON object member/)
+  assert.throws(() => parseStrictJson('{"value":1} trailing'), /Unexpected trailing data/)
+  assert.throws(() => parseStrictJson('{"value":1e999}'), /finite range/)
+  assert.throws(() => parseStrictJson('{"value":"\\u12xz"}'), SyntaxError)
 })
 
 test("pilot deployment metadata blocks external fonts and defines hardened services", () => {

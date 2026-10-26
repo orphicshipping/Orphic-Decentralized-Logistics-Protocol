@@ -30,13 +30,12 @@ The reference repository is guidance, not authority for this ledger. No referenc
 6. Pilot liveness is dependency-free and non-authoritative; readiness checks PostgreSQL and object storage. Workers receive a drain window longer than the maximum kernel timeout.
 7. The workload benchmark records source digests, commit and dirty state, machine/runtime details, percentile distribution, memory change, and verifies that measured sources did not change.
 8. Registry failover remains opt-in and lockfile-integrity checked; image builds use bounded retries for transient registry failures.
-9. Native worker stdout must decode as valid UTF-8 before its single JSON value is accepted.
+9. Native worker stdout must decode as valid UTF-8 and parse as one strict JSON value; duplicate object members, trailing data, malformed values, and non-finite numeric results are refused.
 
 ## Boundaries still requiring separate closure
 
 - Browser-level authenticated pilot testing does not yet match the reference repository's revocation, dependency-corruption, drain, and mobile scenarios.
 - The Next.js service exposes liveness and readiness, but it does not yet publish an application drain state before shutdown.
-- JavaScript JSON parsing rejects invalid JSON and non-finite JSON tokens, but it does not currently reject duplicate object members as the Python replay gate does.
 - Third-party source checkouts used in future transformation contracts will need full commit pins, direct blob-byte verification, symlink/submodule rules, and import allowlists. Current pilot kernels are built into immutable images from this repository instead.
 - Registry promotion, signatures, hosted identity/KMS/PostgreSQL, live Cloudflare R2 recovery, alert delivery, commercial source rights, named operators, and approved thresholds remain external release gates.
 
