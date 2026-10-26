@@ -42,6 +42,7 @@ x-runtime-secrets: &runtime-secrets
 
 x-worker: &worker
   restart: unless-stopped
+  stop_grace_period: 75s
   init: true
   depends_on:
     postgres: { condition: service_healthy }
@@ -180,6 +181,12 @@ services:
       - object_encryption_key
       - metrics_token
     ports: ["4317:4317"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4317/api/pilot/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
     networks: [edge, backend]
     read_only: true
     tmpfs: [/tmp, /app/data]

@@ -19,7 +19,12 @@ RUN --mount=type=cache,id=pilot-npm-prod-v2,target=/root/.npm,sharing=locked --m
     set -eu; \
     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
     npm ci --omit=dev
-COPY --chown=10001:10001 . .
+COPY --chown=10001:10001 src ./src
+COPY --chown=10001:10001 python ./python
+COPY --chown=10001:10001 rust/spatial-index ./rust/spatial-index
+COPY --chown=10001:10001 julia ./julia
+COPY --chown=10001:10001 tsconfig.json ./
+COPY --chown=10001:10001 scripts/rehearse-pilot-runtime.ts scripts/run-pilot-worker.ts ./scripts/
 COPY --from=kernel --chown=10001:10001 /src/rust/spatial-index/target/release/evidence-spatial-index /app/bin/evidence-spatial-index
 RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
 USER app

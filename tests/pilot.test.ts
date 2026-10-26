@@ -16,6 +16,7 @@ import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
 import { pilotRehearsalPayload, verifyPilotRehearsalOutput } from "../src/pilot/rehearsal"
 import { runShadowPilot } from "../src/pilot/shadow"
 import { PilotTelemetry } from "../src/pilot/telemetry"
+import { GET as pilotLiveness } from "../src/app/api/pilot/live/route"
 import { repoRoot } from "./support"
 
 test("pilot authentication verifies issuer, audience, tenant, and roles", async () => {
@@ -171,10 +172,13 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   const juliaDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.julia"), "utf8")
   const imageScanner = fs.readFileSync(path.join(repoRoot, "scripts/scan-pilot-images.ts"), "utf8")
   const imageBuilder = fs.readFileSync(path.join(repoRoot, "scripts/build-pilot-images.sh"), "utf8")
+  const imageContentVerifier = fs.readFileSync(path.join(repoRoot, "scripts/verify-pilot-image-content.ts"), "utf8")
   assert.equal(layout.includes("next/font/google"), false)
   assert.match(compose, /PILOT_DEPLOYMENT: "true"/)
   assert.match(compose, /no-new-privileges:true/)
   assert.match(compose, /cap_drop: \[ALL\]/)
+  assert.match(compose, /stop_grace_period: 75s/, "Workers need enough drain time for the longest declared kernel timeout.")
+  assert.match(compose, /api\/pilot\/health/, "The application container must use dependency-aware readiness.")
   assert.match(dockerfile, /USER app/)
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
   assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
@@ -183,7 +187,13 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   }
   assert.match(imageBuilder, /PILOT_BUILD_ATTEMPTS:-3/, "The release build must retry transient registry failures with a bounded default.")
   assert.match(imageBuilder, /attempts > 10/, "The release build retry count must remain bounded.")
-  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/tmp\/julia-depot:\/opt\/julia-depot/, "Julia needs a writable compilation cache in a read-only container.")
+  assert.match(imageContentVerifier, /check-state-kernel-traces\.mjs/, "Final image checks must retain the pinned reference pattern.")
+  assert.match(imageContentVerifier, /forbidden development paths/, "Final image checks must reject development-only content.")
+  assert.match(imageContentVerifier, /requiredFiles/, "Final image checks must prove runtime-read files are present.")
+  for (const source of [nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+    assert.doesNotMatch(source, /COPY --chown=10001:10001 \. \./, "Worker images must use an explicit runtime allowlist.")
+  }
+  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot:\/tmp\/julia-depot/, "Julia must load immutable precompiled packages before using writable scratch space.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=julia/, "Julia dependencies must be installed in the persistent image depot.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")
   assert.match(imageScanner, /\["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"/, "The image scanner must pass configured proxy settings to the isolated scanner.")
@@ -196,6 +206,13 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   const telemetry = new PilotTelemetry()
   telemetry.increment("pilot_test_total", { tenant: "tenant-a" })
   assert.match(telemetry.prometheus(), /pilot_test_total\{tenant="tenant-a"\} 1/)
+})
+
+test("pilot liveness is dependency-free and non-authoritative", async () => {
+  const response = await pilotLiveness()
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get("cache-control"), "no-store")
+  assert.deepEqual(await response.json(), { status: "live", mode: "shadow", authority: "none" })
 })
 
 function write(root: string, name: string, value: string): string {

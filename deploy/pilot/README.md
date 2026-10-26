@@ -29,14 +29,21 @@ The default dependency source is `https://registry.npmjs.org/`. During a registr
 
 Each service build retries transient registry failures three times by default while retaining the BuildKit cache. Use `PILOT_BUILD_ATTEMPTS` (1–10) and `PILOT_BUILD_RETRY_SECONDS` (0–60) to tune the bounded retry policy.
 
+The Julia worker loads packages and compiled code from the immutable `/opt/julia-depot` before consulting its writable `/tmp` scratch depot. This keeps read-only execution independent of executable temporary storage.
+
 Image scanning passes configured proxy variables into the pinned Trivy container. Set `PILOT_SCAN_CA_FILE` (or reuse `PILOT_BUILD_CA_FILE`) when the scanner must trust an enterprise proxy CA.
 
 After a clean-commit build, exercise every runtime kernel inside its matching read-only, non-root image with networking disabled, then generate per-image CycloneDX SBOMs and HIGH/CRITICAL vulnerability reports:
 
 ```bash
+npm run pilot:verify-images
 npm run pilot:rehearse-images
 npm run pilot:scan-images
 ```
+
+`pilot:verify-images` adapts the forbidden-path and reverse-runtime-file checks from Notations State Ledger commit `4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec`. Worker images use explicit runtime allowlists and fail verification if development evidence, tests, documentation, local configuration, or a required executed/read file is misplaced.
+
+The full 39-script review and adaptation record is in [`docs/pilot/NOTATIONS-STATE-LEDGER-REVIEW.md`](../../docs/pilot/NOTATIONS-STATE-LEDGER-REVIEW.md).
 
 The scan reports stay under the ignored `deploy/pilot/reports/` directory; the committed evidence contains their SHA-256 digests. Registry signatures still require the selected registry and signing identity.
 
@@ -69,6 +76,8 @@ R2 uses external bucket locks rather than S3 Object Lock headers. The applicatio
 Run `npm run pilot:backup` for an encrypted PostgreSQL and object snapshot. Run `npm run pilot:restore -- BACKUP.tar.enc` for an isolated PostgreSQL restore rehearsal. The restore command never targets the live database.
 
 Prometheus reads `/api/pilot/metrics` with a secret bearer token. Alerts cover dead letters, queue saturation, and the proposed monthly cost warning. Supply the metrics to the organization alert receiver before declaring operations ready.
+
+`/api/pilot/live` reports process liveness without claiming storage readiness or authority. The container healthcheck uses `/api/pilot/health`, which returns ready only after PostgreSQL and object storage checks pass. Worker services receive a 75-second stop window, longer than the declared 60-second maximum kernel timeout.
 
 `pilot:restore` restores PostgreSQL on an isolated internal Docker network and uploads the object snapshot only to the separately credentialed recovery bucket. It verifies every ciphertext hash and publishes no ports. Keep its JSON receipt with the encrypted-backup manifest, R2 verification receipt, bucket-lock evidence, and final image lock.
 

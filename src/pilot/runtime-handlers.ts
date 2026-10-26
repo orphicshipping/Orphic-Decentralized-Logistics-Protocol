@@ -36,9 +36,10 @@ async function runProcess(command: { file: string; args: string[] }, input: unkn
       if (bytes > 8 * 1024 * 1024) return reject(new FoundationError("worker-output-limit", "The transformation exceeded the 8 MiB output boundary."))
       if (code !== 0) return reject(new FoundationError("worker-process", Buffer.concat(stderr).toString("utf8").slice(0, 4096) || `The transformation exited with ${code}.`))
       try {
-        resolve(JSON.parse(Buffer.concat(stdout).toString("utf8")))
+        const decoded = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(stdout))
+        resolve(JSON.parse(decoded))
       } catch {
-        reject(new FoundationError("worker-output", "The transformation did not emit one JSON value."))
+        reject(new FoundationError("worker-output", "The transformation did not emit one valid UTF-8 JSON value."))
       }
     })
     child.stdin.end(JSON.stringify(input))

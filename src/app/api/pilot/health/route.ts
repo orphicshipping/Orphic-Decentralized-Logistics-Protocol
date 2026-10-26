@@ -11,9 +11,9 @@ export async function GET() {
     store = new PostgresComputeStore(config.databaseUrl)
     const objects = new PilotObjectStore(config.objectStore)
     await Promise.all([store.pool.query("SELECT 1"), objects.health()])
-    return Response.json({ status: "ready", mode: "shadow", authority: "append-only-journal" }, { status: 200 })
+    return Response.json({ status: "ready", mode: "shadow", authority: "append-only-journal" }, { status: 200, headers: { "cache-control": "no-store" } })
   } catch {
-    return Response.json({ status: "unavailable" }, { status: 503 })
+    return Response.json({ status: "unavailable" }, { status: 503, headers: { "cache-control": "no-store" } })
   } finally {
     await store?.close()
   }

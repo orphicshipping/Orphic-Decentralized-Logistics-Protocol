@@ -16,7 +16,12 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     pip install --no-cache-dir -r requirements.txt; \
     npm ci --omit=dev; \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
-COPY --chown=10001:10001 . .
+COPY --chown=10001:10001 src ./src
+COPY --chown=10001:10001 python ./python
+COPY --chown=10001:10001 rust/spatial-index ./rust/spatial-index
+COPY --chown=10001:10001 julia ./julia
+COPY --chown=10001:10001 tsconfig.json ./
+COPY --chown=10001:10001 scripts/rehearse-pilot-runtime.ts scripts/run-pilot-worker.ts ./scripts/
 RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
 USER app
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]
