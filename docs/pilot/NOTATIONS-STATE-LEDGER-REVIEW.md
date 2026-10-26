@@ -29,7 +29,7 @@ The reference repository is guidance, not authority for this ledger. No referenc
 5. The Julia runtime allowlist is assembled in a scratch stage and copied once after precompilation. The non-root account is created before the large depot layer, preventing VFS builders from duplicating the Julia filesystem for every small runtime copy.
 6. Pilot liveness is dependency-free and non-authoritative; readiness checks PostgreSQL and object storage and returns `draining` after termination begins. The app and workers receive bounded drain windows suited to their workloads.
 7. The workload benchmark records source digests, commit and dirty state, machine/runtime details, percentile distribution, memory change, and verifies that measured sources did not change.
-8. Registry failover remains opt-in and lockfile-integrity checked; image builds use bounded retries for transient registry failures.
+8. Registry failover remains opt-in and lockfile-integrity checked; image builds use bounded retries for transient registry failures and accept explicit immutable base-image IDs or approved registry digests.
 9. Native worker stdout must decode as valid UTF-8 and parse as one strict JSON value; duplicate object members, trailing data, malformed values, and non-finite numeric results are refused.
 
 ## Boundaries still requiring separate closure

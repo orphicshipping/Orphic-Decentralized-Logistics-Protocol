@@ -224,6 +224,10 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(imageScanner, /\["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"/, "The image scanner must pass configured proxy settings to the isolated scanner.")
   assert.match(compose, /PILOT_NPM_REGISTRY:-https:\/\/registry\.npmjs\.org\//, "Pilot builds need an explicit default npm registry.")
   assert.match(compose, /PILOT_NPM_REPLACE_REGISTRY_HOST:-never/, "Registry failover must remain opt-in.")
+  assert.match(compose, /PILOT_NODE_BASE_IMAGE:-node:22\.23\.4-bookworm-slim/, "The Node base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /PILOT_PYTHON_BASE_IMAGE:-python:3\.12\.12-slim-bookworm/, "The Python base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /PILOT_RUST_BASE_IMAGE:-rust:1\.99\.1-bookworm/, "The Rust base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /PILOT_JULIA_BASE_IMAGE:-julia:1\.13\.2-bookworm/, "The Julia base must be pinned and explicitly overridable by immutable ID or digest.")
   for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.match(source, /ARG NPM_CONFIG_REGISTRY/, "Every npm-consuming image must accept the locked registry override.")
     assert.match(source, /ARG NPM_CONFIG_REPLACE_REGISTRY_HOST/, "Every npm-consuming image must accept explicit registry-host replacement.")
