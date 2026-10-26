@@ -1,0 +1,35 @@
+{
+  "contract": "pilot.release-build-attempt.v1",
+  "generatedAt": "2026-10-26T20:10:42.778Z",
+  "source": {
+    "commit": "dabfdeef910890f0ead4322b81052195e58c6261",
+    "dirty": false
+  },
+  "requested": [
+    "app",
+    "worker-node",
+    "worker-python",
+    "worker-rust",
+    "worker-julia"
+  ],
+  "reached": [
+    "app"
+  ],
+  "completed": [],
+  "blocker": {
+    "kind": "external-registry-unavailable",
+    "registry": "registry-1.docker.io",
+    "httpStatus": 503,
+    "stage": "resolve pinned base image metadata",
+    "retryable": true
+  },
+  "pending": [
+    "clean-commit five-image build",
+    "four-runtime hardened image rehearsal",
+    "HIGH/CRITICAL vulnerability scan",
+    "SBOM generation",
+    "registry manifest digests",
+    "signatures"
+  ],
+  "result": "blocked"
+}

@@ -238,7 +238,7 @@ flowchart TD
 | Governance set | ✅ PRESENT | Nine governance documents and twelve seam hashes are inspectable | Governance documents do not grant production authority. |
 | Industrial baseline | ✅ PRESENT | Tree, dependencies, spatial pins, and acceptance gaps are recorded | Hosted deployment and sibling integration are absent. |
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
-| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and all five local image builds pass | Hosted CI, registry manifest digests, image scans, signatures, and promotion remain unevidenced. |
+| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and prior five-image local builds pass | The latest clean-commit image build is blocked by Docker Hub HTTP 503; hosted CI, registry digests, scans, signatures, and promotion remain unevidenced. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
 | Storage design | 🟡 BOUNDED | PostgreSQL schema `0002`, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
 | Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, eight-table RLS isolation, audit events, and explicit human approval records are defined | Providers, named people, reviewed rights, and signed thresholds are absent. |
@@ -288,7 +288,7 @@ The original seven engineering milestone gates still pass. The pilot package add
 | PostgreSQL 16 control-plane integration | ✅ Passed |
 | Pilot benchmark | 🟡 10,000-job measurement retained after constant-time admission fix; thresholds unapproved |
 | Docker Compose render | ✅ Passed |
-| Runtime image build | ✅ App plus Node, Python, Rust, and Julia worker images built; local content IDs retained as evidence |
+| Runtime image build | 🟡 Prior App plus Node, Python, Rust, and Julia images built; latest clean-commit rebuild blocked by Docker Hub HTTP 503 |
 | Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |
 | Tenant isolation | ✅ Eight RLS tables hid cross-tenant reads and rejected cross-tenant writes |
 | PostgreSQL recovery | ✅ Ten restored control-plane tables, four contracts, tenant, and audit records verified in isolation |

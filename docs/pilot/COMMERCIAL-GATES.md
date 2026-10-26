@@ -2,7 +2,7 @@
 
 | Gate | Implemented evidence | Current decision |
 |---|---|---|
-| Repeatable build | Standalone Next build, five successfully built runtime images, local image lock | Local build passed; registry digests, scans, signatures, and clean-commit rebuild remain |
+| Repeatable build | Standalone Next build, five previously built runtime images, local image lock, clean-commit build workflow | The latest clean-commit rebuild is blocked by Docker Hub HTTP 503; registry digests, scans, signatures, and promotion remain |
 | Durable storage | Healthy PostgreSQL, encrypted object envelopes, Cloudflare R2 configuration, bucket-lock probe, provider-neutral backup, recovery-bucket restore, isolated PostgreSQL receipt | Live R2 resources and full object restore receipt remain |
 | Workers and outbox | Runtime-specific supervised services and idempotent publisher | Node worker and outbox container rehearsal passed; multi-runtime workload rehearsal remains |
 | Identity and tenants | OIDC verification, separate service roles, RLS, secrets, audit chain | Local eight-table isolation probe passed; real IdP and hosted isolation remain |
