@@ -1,7 +1,7 @@
 import type { Mode } from "./model"
 import { CHARGE_NAMES, type Capacity, type Cargo, type ChargeLine, type RoutePlan, type SellQuote } from "./model"
 import { marginViews, type MarginView } from "./margin"
-import { money, type Money } from "./money"
+import { money } from "./money"
 
 /**
  * One freight enquiry from plan to reconciliation.

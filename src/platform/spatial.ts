@@ -292,10 +292,6 @@ function unavailable(base: SpatialConversion, reason: string): SpatialConversion
   return { ...base, status: "unavailable", reason, output: null }
 }
 
-function degraded(base: SpatialConversion, output: readonly number[], reason: string): SpatialConversion {
-  return { ...base, status: "degraded", reason, output: [...output] }
-}
-
 function heightOf(coordinates: readonly number[], heightType: HeightType): SpatialObservation["height"] {
   if (coordinates.length < 3 || heightType === "unknown") return { presence: "ABSENT", value: null }
   return { presence: "PRESENT", value: coordinates[2] ?? null }

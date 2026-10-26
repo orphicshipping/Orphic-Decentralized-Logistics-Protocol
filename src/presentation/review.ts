@@ -74,6 +74,7 @@ export type Activation = {
 const DIGEST = /^[0-9a-f]{64}$/
 
 export function emptyPacket(offering: OfferingFamily): ActivationPacket {
+  void offering
   return {
     records: [],
     rights: { delivery: "unresolved", redistribution: "unresolved", commercialUse: "refused" },

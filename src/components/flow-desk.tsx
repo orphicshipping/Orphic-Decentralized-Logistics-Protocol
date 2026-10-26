@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { applyEvidence, decisionAt, LATER_REOPENING, openingChain, type Chain } from "@/flow/chain"
+import { applyEvidence, decisionAt, LATER_REOPENING, type Chain } from "@/flow/chain"
 
 export function FlowDesk({ initial }: { initial: Chain }) {
   const [chain, setChain] = useState(initial)
