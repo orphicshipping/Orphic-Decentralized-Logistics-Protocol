@@ -26,10 +26,11 @@ The reference repository is guidance, not authority for this ledger. No referenc
 2. `pilot:verify-images` performs both directions of the reference trace check: forbidden development paths must be absent, and every runtime-executed/read file must be present.
 3. Image verification records the reference commit, exact image IDs, runtime users, required paths, top-level filesystem inventory, and inventory digest.
 4. Julia loads immutable precompiled code from `/opt/julia-depot` before writable scratch, so read-only execution does not require an executable tmpfs.
-5. Pilot liveness is dependency-free and non-authoritative; readiness checks PostgreSQL and object storage. Workers receive a drain window longer than the maximum kernel timeout.
-6. The workload benchmark records source digests, commit and dirty state, machine/runtime details, percentile distribution, memory change, and verifies that measured sources did not change.
-7. Registry failover remains opt-in and lockfile-integrity checked; image builds use bounded retries for transient registry failures.
-8. Native worker stdout must decode as valid UTF-8 before its single JSON value is accepted.
+5. The Julia runtime allowlist is assembled in a scratch stage and copied once after precompilation. The non-root account is created before the large depot layer, preventing VFS builders from duplicating the Julia filesystem for every small runtime copy.
+6. Pilot liveness is dependency-free and non-authoritative; readiness checks PostgreSQL and object storage. Workers receive a drain window longer than the maximum kernel timeout.
+7. The workload benchmark records source digests, commit and dirty state, machine/runtime details, percentile distribution, memory change, and verifies that measured sources did not change.
+8. Registry failover remains opt-in and lockfile-integrity checked; image builds use bounded retries for transient registry failures.
+9. Native worker stdout must decode as valid UTF-8 before its single JSON value is accepted.
 
 ## Boundaries still requiring separate closure
 

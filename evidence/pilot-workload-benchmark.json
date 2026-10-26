@@ -1,14 +1,55 @@
 {
   "contract": "pilot.workload-evidence.v1",
+  "generatedAt": "2026-10-26T21:21:37.466Z",
   "environment": {
+    "platform": "linux",
+    "release": "6.18.55",
     "node": "v24.19.0",
     "arch": "x64",
-    "commit": "297d2fc590b9361005c5d0b20cbe350a59201662"
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 5,
+    "totalMemoryBytes": 35743760384,
+    "sourceCommit": "8f8b5bd4676aee606da9cede84bad43731f81567",
+    "sourceDirty": false
   },
-  "jobs": 10000,
-  "durationMs": 306.753348,
-  "enqueuePerSecond": 32599.48119620849,
-  "enqueueP95Ms": 0.05188799999999105,
+  "sourceDigests": {
+    "scripts/benchmark-pilot.ts": "9a5c994b0524487fb8f935bb3e0a34928613dc9aac60a14bbc564d9a92cb281d",
+    "src/scaling/catalog.ts": "c0c43b2545a9e833a51d4ed4e18c0e98a38c3844e38b473063cb62d53022983b",
+    "src/scaling/contracts.ts": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599",
+    "src/scaling/queue.ts": "8066e4ce5c028e181163c223eb93dc93fcda8a99b9f1f26b4aca6e351e066da6",
+    "package-lock.json": "985405d67f8eed7cb3bfdf8234a649cc7239823f0ab07da75d48f740470879da"
+  },
+  "workload": {
+    "kind": "synthetic-in-memory-enqueue",
+    "jobs": 10000,
+    "payloadLimitBytes": 4096,
+    "maxActive": 32
+  },
+  "durationMs": 702.458861,
+  "enqueuePerSecond": 14235.709100123373,
+  "latencyMs": {
+    "p50": 0.030515999999920496,
+    "p95": 0.07520300000004454,
+    "p99": 0.447716000000014,
+    "max": 24.20844800000009
+  },
+  "memory": {
+    "rssBeforeBytes": 48832512,
+    "rssAfterBytes": 91844608,
+    "rssDeltaBytes": 43012096
+  },
+  "guarantees": {
+    "allJobsRetained": true,
+    "measuredSourcesUnchanged": true,
+    "diskStateUsed": false,
+    "productionLimitsChanged": false,
+    "operatorHistoryAccessed": false
+  },
+  "referencePattern": {
+    "repository": "orphicsystems/Notations-State-Ledger",
+    "commit": "4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec",
+    "script": "scripts/benchmark-state-kernel.mjs"
+  },
   "authority": "measurement-only",
   "thresholdsApproved": false
 }

@@ -1,8 +1,8 @@
 {
   "contract": "pilot.release-build-attempt.v1",
-  "generatedAt": "2026-10-26T20:10:42.778Z",
+  "generatedAt": "2026-10-26T21:23:17.576687Z",
   "source": {
-    "commit": "dabfdeef910890f0ead4322b81052195e58c6261",
+    "commit": "8f8b5bd4676aee606da9cede84bad43731f81567",
     "dirty": false
   },
   "requested": [
@@ -16,15 +16,31 @@
     "app"
   ],
   "completed": [],
-  "blocker": {
-    "kind": "external-registry-unavailable",
-    "registry": "registry-1.docker.io",
-    "httpStatus": 503,
-    "stage": "resolve pinned base image metadata",
-    "retryable": true
+  "controls": {
+    "boundedAttemptsPerService": 5,
+    "lockfileIntegrityEnforced": true,
+    "registryFailoverExplicit": true,
+    "juliaVfsLayerAmplificationFixed": true
   },
+  "blockers": [
+    {
+      "kind": "external-registry-unavailable",
+      "registry": "registry-1.docker.io",
+      "httpStatus": 503,
+      "stage": "resolve pinned base image metadata",
+      "retryable": true
+    },
+    {
+      "kind": "external-registry-unavailable",
+      "registry": "registry.yarnpkg.com and registry.npmjs.org",
+      "httpStatus": 503,
+      "stage": "download lockfile-pinned package bytes",
+      "retryable": true
+    }
+  ],
   "pending": [
     "clean-commit five-image build",
+    "final image content verification",
     "four-runtime hardened image rehearsal",
     "HIGH/CRITICAL vulnerability scan",
     "SBOM generation",
