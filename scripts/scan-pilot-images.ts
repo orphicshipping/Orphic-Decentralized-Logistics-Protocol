@@ -64,11 +64,25 @@ function main(): void {
 }
 
 function runTrivy(scanner: string, cacheRoot: string, reportRoot: string, args: string[]): void {
+  const networkArgs: string[] = []
+  for (const name of ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy"]) {
+    if (process.env[name]?.trim()) networkArgs.push("--env", name)
+  }
+  const caFile = (process.env.PILOT_SCAN_CA_FILE || process.env.PILOT_BUILD_CA_FILE)?.trim()
+  if (caFile) {
+    const absoluteCaFile = path.resolve(caFile)
+    if (!fs.statSync(absoluteCaFile).isFile()) throw new Error(`Scanner CA path is not a file: ${absoluteCaFile}`)
+    networkArgs.push(
+      "--volume", `${absoluteCaFile}:/run/pilot-scanner-ca.pem:ro`,
+      "--env", "SSL_CERT_FILE=/run/pilot-scanner-ca.pem",
+    )
+  }
   execFileSync("docker", [
     "run", "--rm",
     "--volume", "/var/run/docker.sock:/var/run/docker.sock",
     "--volume", `${cacheRoot}:/root/.cache/trivy`,
     "--volume", `${reportRoot}:/reports`,
+    ...networkArgs,
     scanner,
     ...args,
   ], { stdio: "inherit" })
