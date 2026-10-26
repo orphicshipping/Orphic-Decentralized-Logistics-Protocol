@@ -286,7 +286,7 @@ The original seven engineering milestone gates still pass. The pilot package add
 | Development HTTP request | ✅ Returned 200 |
 | Standalone production build | ✅ Passed without external font access |
 | PostgreSQL 16 control-plane integration | ✅ Passed |
-| Pilot benchmark | 🟡 1,000-job measurement retained; thresholds unapproved |
+| Pilot benchmark | 🟡 10,000-job measurement retained after constant-time admission fix; thresholds unapproved |
 | Docker Compose render | ✅ Passed |
 | Runtime image build | ✅ App plus Node, Python, Rust, and Julia worker images built; local content IDs retained as evidence |
 | Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |

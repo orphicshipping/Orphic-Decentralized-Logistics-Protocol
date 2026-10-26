@@ -41,7 +41,7 @@
   "workloadBenchmark": {
     "status": "passed-local-measurement",
     "evidence": "evidence/pilot-workload-benchmark.json",
-    "jobs": 1000,
+    "jobs": 10000,
     "thresholdsApproved": false
   }
 }
