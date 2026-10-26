@@ -27,6 +27,8 @@ The build runs images sequentially to bound peak memory use and uses the BuildKi
 
 The default dependency source is `https://registry.npmjs.org/`. During a registry outage, set `PILOT_NPM_REGISTRY` to an approved npm-compatible mirror and `PILOT_NPM_REPLACE_REGISTRY_HOST=always`; `npm ci` continues to enforce the committed lockfile and package integrity hashes.
 
+Each service build retries transient registry failures three times by default while retaining the BuildKit cache. Use `PILOT_BUILD_ATTEMPTS` (1–10) and `PILOT_BUILD_RETRY_SECONDS` (0–60) to tune the bounded retry policy.
+
 Image scanning passes configured proxy variables into the pinned Trivy container. Set `PILOT_SCAN_CA_FILE` (or reuse `PILOT_BUILD_CA_FILE`) when the scanner must trust an enterprise proxy CA.
 
 After a clean-commit build, exercise every runtime kernel inside its matching read-only, non-root image with networking disabled, then generate per-image CycloneDX SBOMs and HIGH/CRITICAL vulnerability reports:

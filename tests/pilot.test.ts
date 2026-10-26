@@ -170,6 +170,7 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   const rustDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.rust"), "utf8")
   const juliaDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.julia"), "utf8")
   const imageScanner = fs.readFileSync(path.join(repoRoot, "scripts/scan-pilot-images.ts"), "utf8")
+  const imageBuilder = fs.readFileSync(path.join(repoRoot, "scripts/build-pilot-images.sh"), "utf8")
   assert.equal(layout.includes("next/font/google"), false)
   assert.match(compose, /PILOT_DEPLOYMENT: "true"/)
   assert.match(compose, /no-new-privileges:true/)
@@ -180,6 +181,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.doesNotMatch(source, /^# syntax=/m, "Pilot builds must use the bundled BuildKit frontend instead of pulling one at build time.")
   }
+  assert.match(imageBuilder, /PILOT_BUILD_ATTEMPTS:-3/, "The release build must retry transient registry failures with a bounded default.")
+  assert.match(imageBuilder, /attempts > 10/, "The release build retry count must remain bounded.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/tmp\/julia-depot:\/opt\/julia-depot/, "Julia needs a writable compilation cache in a read-only container.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=julia/, "Julia dependencies must be installed in the persistent image depot.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")

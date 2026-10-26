@@ -17,9 +17,33 @@ export PILOT_NODE_IMAGE_DIGEST="${placeholder}"
 export PILOT_PYTHON_IMAGE_DIGEST="${placeholder}"
 export PILOT_RUST_IMAGE_DIGEST="${placeholder}"
 export PILOT_JULIA_IMAGE_DIGEST="${placeholder}"
+build_attempts="${PILOT_BUILD_ATTEMPTS:-3}"
+retry_seconds="${PILOT_BUILD_RETRY_SECONDS:-5}"
+if ! [[ "${build_attempts}" =~ ^[1-9][0-9]*$ ]] || (( build_attempts > 10 )); then
+  echo "PILOT_BUILD_ATTEMPTS must be an integer from 1 to 10." >&2
+  exit 2
+fi
+if ! [[ "${retry_seconds}" =~ ^[0-9]+$ ]] || (( retry_seconds > 60 )); then
+  echo "PILOT_BUILD_RETRY_SECONDS must be an integer from 0 to 60." >&2
+  exit 2
+fi
 
 for service in app worker-node worker-python worker-rust worker-julia; do
-  docker compose -f "${compose_file}" build "${service}"
+  built=false
+  for (( attempt=1; attempt<=build_attempts; attempt+=1 )); do
+    if docker compose -f "${compose_file}" build "${service}"; then
+      built=true
+      break
+    fi
+    if (( attempt < build_attempts )); then
+      printf 'Build %s failed on attempt %d/%d; retrying in %d seconds.\n' "${service}" "${attempt}" "${build_attempts}" "${retry_seconds}" >&2
+      sleep "${retry_seconds}"
+    fi
+  done
+  if [[ "${built}" != "true" ]]; then
+    printf 'Build %s failed after %d attempts.\n' "${service}" "${build_attempts}" >&2
+    exit 1
+  fi
   if [[ "${PILOT_PRUNE_BUILD_CACHE:-false}" == "true" ]]; then
     docker builder prune --force --all >/dev/null
   fi
