@@ -113,10 +113,11 @@ flowchart LR
 
   subgraph RELEASE["6. Governance and release"]
     GOV["✅ Governance set<br/>9 documents"]
-    CHECKS["✅ Cross-language checks<br/>131 assertions and tests"]
+    CHECKS["✅ Cross-language checks<br/>138 assertions and tests"]
     QUAL["🟡 Engineering qualification<br/>synthetic evidence"]
     REMOTE["🟡 Pilot storage package<br/>hosted custody unconfigured"]
     AUTH["🟡 Pilot OIDC boundary<br/>provider unconfigured"]
+    REVIEW["🟡 Exact-action review<br/>tenant and digest bound"]
     SIB["⚪ Sibling runtimes<br/>not integrated"]
     PROD["🔒 Production release<br/>NO-GO"]
     GOV --> QUAL
@@ -124,6 +125,7 @@ flowchart LR
     QUAL --> PROD
     REMOTE --> PROD
     AUTH --> PROD
+    REVIEW --> PROD
     SIB --> PROD
   end
 
@@ -142,7 +144,7 @@ flowchart LR
   class RIGHTS,REPLAY,ID,ADM,QUEUE,SPATIAL,NCP,INDEX,SCAN,CAR,MAP,QUAL bounded
   class TRADE,LAND contract
   class LIVE,SIB absent
-  class REMOTE,AUTH bounded
+  class REMOTE,AUTH,REVIEW bounded
   class PROD nogo
 ```
 
@@ -240,8 +242,8 @@ flowchart TD
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
 | Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and prior five-image local builds pass; the Julia image now avoids VFS layer amplification | The latest clean-commit image build is blocked by upstream registry HTTP 503 responses; hosted CI, registry digests, scans, signatures, and promotion remain unevidenced. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
-| Storage design | 🟡 BOUNDED | PostgreSQL schema `0002`, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
-| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, eight-table RLS isolation, audit events, and explicit human approval records are defined | Providers, named people, reviewed rights, and signed thresholds are absent. |
+| Storage design | 🟡 BOUNDED | PostgreSQL schema `0003`, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
+| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, tenant RLS, hash-chained audit events, exact-action-bound reviews, and durable held action proposals are defined | A separate reviewer service, real providers, named people, reviewed rights, and signed thresholds are absent. |
 | Sibling repositories | ⚪ ABSENT | Pins and dispositions are recorded | Kernel, Ecosystem writes, GAT, WLS, and Cesium are not integrated. |
 | Hosted custody and identity | 🟡 BOUNDED | Deployment contracts, local service roles, OIDC verification, encrypted objects, and backup tooling are present and fail closed | Requires selected hosted services, real IdP/KMS, restore evidence, image provenance, and qualified inputs. |
 | Production release | 🔒 NO-GO | Only an engineering-qualification release can be retained | No production release authority exists. |
@@ -278,7 +280,7 @@ The original seven engineering milestone gates still pass. The pilot package add
 | Python adapter tests | ✅ 2 passed |
 | Rust spatial-index tests | ✅ 2 passed |
 | Julia numerical assertions | ✅ 12 passed |
-| Node integration and system tests | ✅ 117 passed |
+| Node integration and system tests | ✅ 122 passed, including schema `0003` on PostgreSQL 16 |
 | TypeScript | ✅ Passed |
 | ESLint | ✅ Passed with no warnings |
 | Rust formatting | ✅ Passed |

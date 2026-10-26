@@ -1,7 +1,8 @@
-import { isFoundationError } from "@/foundation/canonical"
+import { FoundationError, isFoundationError } from "@/foundation/canonical"
 import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
 import { PilotObjectStore } from "@/pilot/object-store"
+import { parsePilotRequestBytes, PILOT_REQUEST_MAX_BYTES } from "@/pilot/request-json"
 import { runShadowPilot } from "@/pilot/shadow"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
@@ -29,6 +30,18 @@ export async function POST(request: Request) {
     const objects = new PilotObjectStore(config.objectStore)
     const retained = await objects.putJson(principal.tenantId, `shadow/${runId}/result.json`, result)
     store = new PostgresComputeStore(config.databaseUrl)
+    await store.recordActionProposal({
+      actionDigest: result.action.actionDigest,
+      tenantId: result.action.tenantId,
+      actionType: result.action.action,
+      resource: result.action.resource,
+      scope: result.action.scope,
+      purpose: result.action.purpose,
+      inputDigest: result.action.inputDigest,
+      requestedBy: principal.subject,
+      payload: { proposedDecision: result.proposedDecision, approvalGate: result.approvalGate, retainedDigest: retained.digest },
+      at: new Date(result.at),
+    })
     await store.recordAudit({ tenantId: principal.tenantId, actorId: principal.subject, serviceId: principal.serviceId, action: "shadow.evaluate", resource: runId, outcome: "succeeded", detail: { digest: retained.digest, objectKey: retained.key, operationalDecision: "HELD" } })
     return Response.json({ ...result, retained: { key: retained.key, digest: retained.digest } }, { status: 200 })
   } catch (error) {
@@ -40,24 +53,24 @@ export async function POST(request: Request) {
 }
 
 function string(value: unknown, name: string): string {
-  if (typeof value !== "string" || !value.trim() || value.length > 128) throw new Error(`${name} must be a bounded string.`)
+  if (typeof value !== "string" || !value.trim() || value.length > 128) throw new FoundationError("pilot-input", `${name} must be a bounded string.`)
   return value.trim()
 }
 
 function strings(value: unknown, name: string): string[] {
-  if (!Array.isArray(value) || value.length < 1 || value.length > 100 || value.some((item) => typeof item !== "string" || !item || item.length > 256)) throw new Error(`${name} must be a bounded string array.`)
+  if (!Array.isArray(value) || value.length < 1 || value.length > 100 || value.some((item) => typeof item !== "string" || !item || item.length > 256)) throw new FoundationError("pilot-input", `${name} must be a bounded string array.`)
   return [...new Set(value as string[])]
 }
 
 function finite(value: unknown, name: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value)) throw new Error(`${name} must be finite.`)
+  if (typeof value !== "number" || !Number.isFinite(value)) throw new FoundationError("pilot-input", `${name} must be finite.`)
   return value
 }
 
 async function boundedJson(request: Request): Promise<Record<string, unknown>> {
   const declared = Number(request.headers.get("content-length") ?? "0")
-  if (declared > 65_536) throw new Error("The shadow request exceeds 64 KiB.")
-  if (!request.body) throw new Error("The shadow request body is required.")
+  if (declared > PILOT_REQUEST_MAX_BYTES) throw new FoundationError("pilot-json", "The shadow request exceeds 64 KiB.", 413)
+  if (!request.body) throw new FoundationError("pilot-json", "The shadow request body is required.")
   const reader = request.body.getReader()
   const chunks: Uint8Array[] = []
   let total = 0
@@ -65,14 +78,11 @@ async function boundedJson(request: Request): Promise<Record<string, unknown>> {
     const { done, value } = await reader.read()
     if (done) break
     total += value.byteLength
-    if (total > 65_536) {
+    if (total > PILOT_REQUEST_MAX_BYTES) {
       await reader.cancel()
-      throw new Error("The shadow request exceeds 64 KiB.")
+      throw new FoundationError("pilot-json", "The shadow request exceeds 64 KiB.", 413)
     }
     chunks.push(value)
   }
-  const bytes = Buffer.concat(chunks.map((chunk) => Buffer.from(chunk)))
-  const parsed = JSON.parse(bytes.toString("utf8")) as unknown
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("The shadow request must be a JSON object.")
-  return parsed as Record<string, unknown>
+  return parsePilotRequestBytes(Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))))
 }

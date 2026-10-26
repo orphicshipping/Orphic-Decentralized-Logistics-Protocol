@@ -4,7 +4,7 @@ import test from "node:test"
 import { isFoundationError, type Clock } from "../src/foundation/canonical"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { SCALE_CONTRACT_VERSION, TransformationRegistry, type TransformationSpec } from "../src/scaling/contracts"
-import { PostgresComputeStore } from "../src/scaling/postgres"
+import { PostgresComputeStore, SCALE_SCHEMA_SQL, SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import { ReferenceComputeQueue } from "../src/scaling/queue"
 import { ComputeWorker } from "../src/scaling/worker"
 import { repoRoot } from "./support"
@@ -80,6 +80,16 @@ test("the scaling catalog pins every implemented compute runtime by source diges
   const registry = new TransformationRegistry()
   for (const spec of catalog) registry.register(spec)
   assert.equal(registry.list().length, 4)
+})
+
+test("schema 0003 keeps exact-action reviews outside the API write role", () => {
+  assert.equal(SCALE_SCHEMA_VERSION, "0003")
+  assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_proposal/)
+  assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review/)
+  assert.match(SCALE_SCHEMA_SQL, /FOREIGN KEY \(action_digest, tenant_id\)/)
+  assert.match(SCALE_SCHEMA_SQL, /CREATE POLICY action_review_isolation/)
+  assert.match(SCALE_SCHEMA_SQL, /GRANT SELECT ON scale_runtime\.action_review TO pilot_api/)
+  assert.doesNotMatch(SCALE_SCHEMA_SQL, /GRANT[^;]*INSERT[^;]*action_review[^;]*TO pilot_api/)
 })
 
 test("the reference queue enforces quota, lease, retry, lineage, and outbox boundaries", () => {
@@ -162,6 +172,20 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 3, maxActive: 2, maxPayloadBytes: 4096 })
     await store.setBudget("tenant-a", 10_000)
     const start = new Date("2026-10-26T14:00:00.000Z")
+    const proposal = {
+      actionDigest: "9".repeat(64),
+      tenantId: "tenant-a",
+      actionType: "shadow.evaluate",
+      resource: "shadow/pg-run-1",
+      scope: "corridor:huron-south/commodity:PE-HD-4360",
+      purpose: "evaluate-held-shadow-opportunity",
+      inputDigest: "8".repeat(64),
+      requestedBy: "operator-1",
+      payload: { operationalDecision: "HELD" },
+      at: start,
+    }
+    assert.equal((await store.recordActionProposal(proposal)).duplicate, false)
+    assert.equal((await store.recordActionProposal(proposal)).duplicate, true)
     const first = await store.enqueue({ ...input("pg-job-1"), id: "pg-job-1", now: start })
     const duplicate = await store.enqueue({ ...input("pg-job-1"), id: "ignored", now: start })
     const second = await store.enqueue({ ...input("pg-job-2", { inputDigest: "c".repeat(64) }), id: "pg-job-2", now: start })
@@ -208,9 +232,9 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     const cache = await store.pool.query<{ tenant_id: string }>("SELECT tenant_id FROM scale_runtime.transformation_cache")
     assert.deepEqual(cache.rows.map((row) => row.tenant_id), ["tenant-a"])
     const policies = await store.pool.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM pg_policies WHERE schemaname = 'scale_runtime'")
-    assert.equal(Number(policies.rows[0]?.count), 8)
+    assert.equal(Number(policies.rows[0]?.count), 10)
     const versions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(versions.rows.map((row) => row.version), ["0002"])
+    assert.deepEqual(versions.rows.map((row) => row.version), ["0003"])
   } finally {
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.close()

@@ -7,7 +7,7 @@ import { registerTransformation, type RegisteredTransformation, type RuntimeKind
 import type { ComputeJob, ComputeJobState, ComputeOutboxEvent, TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0002"
+export const SCALE_SCHEMA_VERSION = "0003"
 
 export const SCALE_SCHEMA_SQL = `
 CREATE SCHEMA IF NOT EXISTS ${SCALE_SCHEMA};
@@ -191,6 +191,45 @@ CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.audit_log (
 CREATE INDEX IF NOT EXISTS audit_log_tenant_time_idx
   ON ${SCALE_SCHEMA}.audit_log (tenant_id, occurred_at, seq);
 
+CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.action_proposal (
+  action_digest text PRIMARY KEY CHECK (action_digest ~ '^[0-9a-f]{64}$'),
+  tenant_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
+  action_type text NOT NULL,
+  resource text NOT NULL,
+  scope text NOT NULL,
+  purpose text NOT NULL,
+  input_digest text NOT NULL CHECK (input_digest ~ '^[0-9a-f]{64}$'),
+  requested_by text NOT NULL,
+  requested_at timestamptz NOT NULL,
+  state text NOT NULL DEFAULT 'HELD' CHECK (state IN ('HELD', 'REFUSED', 'CANCELLED')),
+  payload jsonb NOT NULL,
+  UNIQUE (action_digest, tenant_id),
+  UNIQUE (tenant_id, action_type, resource, input_digest)
+);
+CREATE INDEX IF NOT EXISTS action_proposal_tenant_time_idx
+  ON ${SCALE_SCHEMA}.action_proposal (tenant_id, requested_at, action_digest);
+
+CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.action_review (
+  seq bigserial PRIMARY KEY,
+  action_digest text NOT NULL,
+  tenant_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
+  kind text NOT NULL CHECK (kind IN ('source-rights', 'security-review', 'recovery-exercise', 'operations-readiness')),
+  decision text NOT NULL CHECK (decision IN ('APPROVED', 'REFUSED')),
+  approved_by text NOT NULL,
+  approver_role text NOT NULL,
+  evidence_digest text NOT NULL CHECK (evidence_digest ~ '^[0-9a-f]{64}$'),
+  scope text NOT NULL,
+  purpose text NOT NULL,
+  reviewed_at timestamptz NOT NULL,
+  expires_at timestamptz NOT NULL,
+  CHECK (reviewed_at < expires_at),
+  FOREIGN KEY (action_digest, tenant_id)
+    REFERENCES ${SCALE_SCHEMA}.action_proposal(action_digest, tenant_id) ON DELETE RESTRICT,
+  UNIQUE (action_digest, kind, approved_by, reviewed_at)
+);
+CREATE INDEX IF NOT EXISTS action_review_action_time_idx
+  ON ${SCALE_SCHEMA}.action_review (action_digest, reviewed_at, seq);
+
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.compute_job ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.compute_lineage ENABLE ROW LEVEL SECURITY;
@@ -199,6 +238,8 @@ ALTER TABLE ${SCALE_SCHEMA}.compute_outbox ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_budget ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.compute_cost ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.audit_log ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.action_proposal ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.action_review ENABLE ROW LEVEL SECURITY;
 
 DO $policy$
 BEGIN
@@ -226,6 +267,22 @@ BEGIN
     CREATE POLICY audit_log_isolation ON ${SCALE_SCHEMA}.audit_log
       USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
       WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY action_proposal_isolation ON ${SCALE_SCHEMA}.action_proposal
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+    CREATE POLICY action_review_isolation ON ${SCALE_SCHEMA}.action_review
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = '${SCALE_SCHEMA}' AND policyname = 'action_proposal_isolation') THEN
+    CREATE POLICY action_proposal_isolation ON ${SCALE_SCHEMA}.action_proposal
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = '${SCALE_SCHEMA}' AND policyname = 'action_review_isolation') THEN
+    CREATE POLICY action_review_isolation ON ${SCALE_SCHEMA}.action_review
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
   END IF;
 END
 $policy$;
@@ -244,7 +301,8 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_api') THEN
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
-    GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.tenant_quota, ${SCALE_SCHEMA}.audit_log TO pilot_api;
+    GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.tenant_quota, ${SCALE_SCHEMA}.audit_log, ${SCALE_SCHEMA}.action_proposal TO pilot_api;
+    GRANT SELECT ON ${SCALE_SCHEMA}.action_review TO pilot_api;
     GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_api;
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_metrics') THEN
@@ -647,6 +705,56 @@ export class PostgresComputeStore {
     })
   }
 
+  async recordActionProposal(input: {
+    actionDigest: string
+    tenantId: string
+    actionType: string
+    resource: string
+    scope: string
+    purpose: string
+    inputDigest: string
+    requestedBy: string
+    payload: unknown
+    at?: Date
+  }): Promise<{ duplicate: boolean }> {
+    if (
+      !digest(input.actionDigest)
+      || !digest(input.inputDigest)
+      || !bounded(input.tenantId, 128)
+      || !bounded(input.actionType, 128)
+      || !bounded(input.resource, 512)
+      || !bounded(input.scope, 512)
+      || !bounded(input.purpose, 256)
+      || !bounded(input.requestedBy, 256)
+    ) {
+      throw new FoundationError("action-proposal", "An action proposal requires exact tenant, action, resource, scope, purpose, input, and requester bindings.")
+    }
+    const at = input.at ?? new Date()
+    if (!Number.isFinite(at.getTime())) throw new FoundationError("action-proposal", "An action proposal requires a valid request time.")
+    return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+      const result = await client.query(
+        `INSERT INTO ${SCALE_SCHEMA}.action_proposal
+          (action_digest, tenant_id, action_type, resource, scope, purpose, input_digest, requested_by, requested_at, payload)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb)
+         ON CONFLICT (action_digest) DO NOTHING
+         RETURNING action_digest`,
+        [input.actionDigest.toLowerCase(), input.tenantId, input.actionType, input.resource, input.scope, input.purpose, input.inputDigest.toLowerCase(), input.requestedBy, at, JSON.stringify(input.payload)],
+      )
+      if (result.rowCount === 1) return { duplicate: false }
+      const existing = await client.query<{ tenant_id: string; action_type: string; resource: string; scope: string; purpose: string; input_digest: string }>(
+        `SELECT tenant_id, action_type, resource, scope, purpose, input_digest
+         FROM ${SCALE_SCHEMA}.action_proposal WHERE action_digest = $1`,
+        [input.actionDigest.toLowerCase()],
+      )
+      const prior = existing.rows[0]
+      if (!prior || prior.tenant_id !== input.tenantId || prior.action_type !== input.actionType || prior.resource !== input.resource || prior.scope !== input.scope || prior.purpose !== input.purpose || prior.input_digest !== input.inputDigest.toLowerCase()) {
+        throw new FoundationError("action-proposal-conflict", "One action digest cannot identify a different proposal.", 409)
+      }
+      return { duplicate: true }
+    })
+  }
+
   private async recoverExpiredWith(client: PoolClient, now: Date): Promise<ComputeJob[]> {
     const expired = await client.query(
       `SELECT * FROM ${SCALE_SCHEMA}.compute_job
@@ -719,6 +827,14 @@ function validateQuota(input: TenantQuota) {
 function positiveInteger(value: number, label: string): number {
   if (!Number.isInteger(value) || value < 1) throw new FoundationError("scale-config", `${label} must be a positive integer.`)
   return value
+}
+
+function bounded(value: string, maximum: number): boolean {
+  return typeof value === "string" && value.trim() === value && value.length > 0 && value.length <= maximum
+}
+
+function digest(value: string): boolean {
+  return typeof value === "string" && /^[a-f0-9]{64}$/i.test(value)
 }
 
 function rowToJob(row: Record<string, unknown>): ComputeJob {

@@ -8,14 +8,15 @@ import { GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectComman
 import { exportJWK, generateKeyPair, SignJWT } from "jose"
 
 import { isFoundationError } from "../src/foundation/canonical"
-import { evaluatePilotApprovals } from "../src/pilot/approval"
+import { evaluatePilotApprovals, PILOT_APPROVALS, type PilotApproval } from "../src/pilot/approval"
 import { authenticatePilotRequest } from "../src/pilot/auth"
 import { authorizeEstimatedCost } from "../src/pilot/cost-control"
 import { loadPilotConfig } from "../src/pilot/config"
 import { PilotLifecycle } from "../src/pilot/lifecycle"
 import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
+import { parsePilotRequestBytes } from "../src/pilot/request-json"
 import { pilotRehearsalPayload, verifyPilotRehearsalOutput } from "../src/pilot/rehearsal"
-import { runShadowPilot } from "../src/pilot/shadow"
+import { createShadowPilotAction, runShadowPilot } from "../src/pilot/shadow"
 import { parseStrictJson } from "../src/pilot/strict-json"
 import { PilotTelemetry } from "../src/pilot/telemetry"
 import { GET as pilotLiveness } from "../src/app/api/pilot/live/route"
@@ -146,13 +147,49 @@ test("Cloudflare R2 uses external bucket locks instead of unsupported S3 object-
 })
 
 test("shadow decisions remain held while commercial approvals are absent", () => {
-  assert.deepEqual(evaluatePilotApprovals([]).missing.sort(), ["operations-readiness", "recovery-exercise", "security-review", "source-rights"])
-  const result = runShadowPilot({ runId: "run-1", tenantId: "tenant-a", corridor: "huron-south", commodity: "PE-HD-4360", sourceObservationIds: ["obs-1", "obs-2"], candidateMarginUsd: 125, approvals: [], at: new Date().toISOString() })
+  const input = { runId: "run-1", tenantId: "tenant-a", corridor: "huron-south" as const, commodity: "PE-HD-4360" as const, sourceObservationIds: ["obs-1", "obs-2"], candidateMarginUsd: 125 }
+  const action = createShadowPilotAction(input)
+  assert.deepEqual(evaluatePilotApprovals([], action).missing.sort(), ["operations-readiness", "recovery-exercise", "security-review", "source-rights"])
+  const result = runShadowPilot({ ...input, approvals: [], at: new Date().toISOString() })
   assert.equal(result.proposedDecision, "would-quote")
   assert.equal(result.operationalDecision, "HELD")
   assert.equal(result.executed, false)
   assert.equal(result.admission, "UNADMITTED")
+  assert.equal(result.action.actionDigest, action.actionDigest)
   assert.throws(() => authorizeEstimatedCost({ estimatedMicrousd: 2, spentMicrousd: 9, reservedMicrousd: 0, monthlyLimitMicrousd: 10 }), (error: unknown) => isFoundationError(error) && error.code === "cost-budget")
+})
+
+test("pilot reviews authorize one exact tenant action and never execute a shadow decision", () => {
+  const at = new Date("2026-10-26T12:00:00.000Z")
+  const input = { runId: "run-bound", tenantId: "tenant-a", corridor: "huron-south" as const, commodity: "PE-HD-4360" as const, sourceObservationIds: ["obs-2", "obs-1", "obs-1"], candidateMarginUsd: 125 }
+  const action = createShadowPilotAction(input)
+  const approvals = PILOT_APPROVALS.map((kind): PilotApproval => ({
+    kind,
+    tenantId: action.tenantId,
+    actionDigest: action.actionDigest,
+    scope: action.scope,
+    purpose: action.purpose,
+    approvedBy: `owner-${kind}`,
+    approverRole: `${kind}-owner`,
+    evidenceDigest: "a".repeat(64),
+    approvedAt: "2026-10-26T10:00:00.000Z",
+    expiresAt: "2026-10-27T10:00:00.000Z",
+  }))
+  assert.equal(evaluatePilotApprovals(approvals, action, at).ready, true)
+
+  const changedAction = createShadowPilotAction({ ...input, candidateMarginUsd: 126 })
+  assert.equal(evaluatePilotApprovals(approvals, changedAction, at).ready, false)
+  assert.equal(evaluatePilotApprovals(approvals.map((approval) => ({ ...approval, tenantId: "tenant-b" })), action, at).ready, false)
+
+  const result = runShadowPilot({ ...input, approvals, at: at.toISOString() })
+  assert.equal(result.approvalGate.ready, true)
+  assert.equal(result.operationalDecision, "HELD")
+  assert.equal(result.executed, false)
+  assert.deepEqual(result.sourceObservationIds, ["obs-1", "obs-2"])
+  assert.throws(
+    () => evaluatePilotApprovals([{ ...approvals[0], approvedAt: "not-a-date" }], action, at),
+    (error: unknown) => isFoundationError(error) && error.code === "pilot-approval",
+  )
 })
 
 test("runtime rehearsal fixtures retain the non-authoritative boundary", () => {
@@ -173,6 +210,18 @@ test("native runtime JSON rejects duplicate members and ambiguous values", () =>
   assert.throws(() => parseStrictJson('{"value":1} trailing'), /Unexpected trailing data/)
   assert.throws(() => parseStrictJson('{"value":1e999}'), /finite range/)
   assert.throws(() => parseStrictJson('{"value":"\\u12xz"}'), SyntaxError)
+})
+
+test("pilot request JSON rejects duplicate members and invalid UTF-8", () => {
+  assert.equal(parsePilotRequestBytes(Buffer.from('{"runId":"one"}', "utf8")).runId, "one")
+  assert.throws(
+    () => parsePilotRequestBytes(Buffer.from('{"runId":"one","runId":"two"}', "utf8")),
+    (error: unknown) => isFoundationError(error) && error.code === "pilot-json",
+  )
+  assert.throws(
+    () => parsePilotRequestBytes(Uint8Array.from([0xc3, 0x28])),
+    (error: unknown) => isFoundationError(error) && error.code === "pilot-json",
+  )
 })
 
 test("pilot lifecycle withdraws readiness before termination", () => {
