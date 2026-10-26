@@ -6,7 +6,7 @@ ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
-RUN --mount=type=cache,id=pilot-npm-dev-v2,target=/root/.npm,sharing=locked --mount=type=secret,id=proxy_ca,required=false \
+RUN --mount=type=secret,id=proxy_ca,required=false \
     set -eu; \
     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
     npm ci
