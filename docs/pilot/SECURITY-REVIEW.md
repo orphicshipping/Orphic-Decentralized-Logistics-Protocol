@@ -10,7 +10,7 @@
 
 - Pilot APIs verify OIDC signature, issuer, audience, token age, subject, tenant claim, requested tenant, and required role. Local fixture tokens are rejected.
 - The pilot profile disables the legacy fixture-session API. The shadow endpoint limits request bodies and always emits `HELD`, `UNADMITTED`, and `executed: false`.
-- PostgreSQL schema `0002` adds tenant-scoped cache keys, row-level policies, distinct service roles, tenant quotas, cost budgets, and hash-linked audit records.
+- PostgreSQL schema `0003` adds tenant-scoped cache keys, row-level policies, distinct service roles, tenant quotas, cost budgets, hash-linked audit records, and exact-action proposal/review custody.
 - Object keys are tenant-prefixed. Results use authenticated AES-256-GCM envelopes, digest verification, object versioning, and governance retention.
 - Workers run as non-root in read-only containers with dropped capabilities, bounded timeouts/output, runtime-specific leases, retries, and dead letters. Workers cannot admit results.
 - Backups are encrypted and integrity checked. The restore path targets an isolated database and cannot overwrite the live service.
@@ -21,7 +21,7 @@
 
 | Severity | Finding | Exposure | Required disposition |
 |---|---|---|---|
-| High | Local image content IDs exist, but the latest clean-commit rebuild stopped while Docker Hub and the npm registries returned HTTP 503; registry manifest digests, vulnerability scans, signatures, and promotion records do not exist. | The locally proven bytes are not yet an approved deployable release. | Retry the recorded clean-commit workflow when the registries are available, then scan, sign, and push all five images to the approved registry. |
+| High | Prior local image content IDs exist, but the latest clean-commit rebuild stopped after npm failed all three locked installs at the same 127-second boundary; registry manifest digests, vulnerability scans, signatures, and promotion records do not exist. | The locally proven bytes are not yet an approved deployable release. | Reproduce and resolve the retained npm installer failure, then build, scan, sign, and push all five images to the approved registry. |
 | High | Cloudflare R2 support, bucket-lock enforcement checks, provider-neutral backup, and recovery-bucket restore are implemented, but no Cloudflare account, buckets, lock rules, or scoped tokens are connected here. | Live app readiness and the full object recovery receipt remain unavailable. | Create the two private R2 buckets and separate scoped tokens, enable the documented lock rules, then retain successful R2 and full recovery receipts. |
 | High | No real IdP, managed KMS/secret manager, hosted encrypted database, or external alert receiver is configured. | Local secrets and service boundaries are engineering fixtures. | Configure the selected providers and execute tenant-isolation, key-rotation, and alert-delivery tests. |
 | High | The isolated PostgreSQL dump/restore passed, but the encrypted PostgreSQL plus R2 recovery-bucket exercise has not run. | Object RPO/RTO and end-to-end recovery remain unmeasured. | Complete the full isolated restore exercise and retain its receipt before the shadow pilot begins. |
@@ -38,6 +38,6 @@
 - The synthetic Huron South / PE-HD-4360 shadow rehearsal passed and retained `HELD`, `UNADMITTED`, and `executed: false`.
 - The R2 configuration boundary, encrypted-object behavior, external bucket-lock mode, provider-neutral snapshot, tamper refusal, conflict refusal, and idempotent restore tests passed.
 - All five local runtime images and the Compose render passed; the R2-ready app and Node image rebuilt successfully. App, Node worker, and outbox supervision were exercised. PostgreSQL-only isolated recovery passed.
-- The latest clean-commit release attempt and its retryable external registry blocker are retained in `evidence/pilot-release-build-attempt.json`.
+- The latest clean-commit release attempt and its repeatable npm dependency-installer blocker are retained in `evidence/pilot-release-build-attempt.json`.
 
 This review does not grant production or commercial authority. Re-run it against the final image digests and hosted configuration.

@@ -1,5 +1,5 @@
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
-import { PostgresComputeStore } from "../src/scaling/postgres"
+import { PostgresComputeStore, SCALE_SCHEMA, SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 
 async function main() {
   const databaseUrl = process.env.SCALE_DATABASE_URL
@@ -31,7 +31,7 @@ async function main() {
       })
     }
 
-    console.log(JSON.stringify({ schema: "scale_runtime", version: "0002", registered, quota, authority: "append-only-journal", production: "NO-GO" }, null, 2))
+    console.log(JSON.stringify({ schema: SCALE_SCHEMA, version: SCALE_SCHEMA_VERSION, registered, quota, authority: "append-only-journal", production: "NO-GO" }, null, 2))
   } finally {
     await store.close()
   }

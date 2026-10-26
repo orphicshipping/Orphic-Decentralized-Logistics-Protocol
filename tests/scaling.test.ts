@@ -90,6 +90,9 @@ test("schema 0003 keeps exact-action reviews outside the API write role", () => 
   assert.match(SCALE_SCHEMA_SQL, /CREATE POLICY action_review_isolation/)
   assert.match(SCALE_SCHEMA_SQL, /GRANT SELECT ON scale_runtime\.action_review TO pilot_api/)
   assert.doesNotMatch(SCALE_SCHEMA_SQL, /GRANT[^;]*INSERT[^;]*action_review[^;]*TO pilot_api/)
+  assert.doesNotMatch(SCALE_SCHEMA_SQL, /GRANT[^;]*ALL TABLES[^;]*TO pilot_worker/)
+  assert.match(SCALE_SCHEMA_SQL, /REVOKE ALL ON scale_runtime\.action_proposal, scale_runtime\.action_review FROM pilot_worker/)
+  assert.match(SCALE_SCHEMA_SQL, /REVOKE ALL ON scale_runtime\.action_proposal, scale_runtime\.action_review FROM pilot_metrics/)
 })
 
 test("the reference queue enforces quota, lease, retry, lineage, and outbox boundaries", () => {

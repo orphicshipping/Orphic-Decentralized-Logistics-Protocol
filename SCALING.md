@@ -15,7 +15,7 @@ The first scalable slice is implemented as a durable computation control plane. 
 - Outbox publisher leases and idempotent acknowledgement.
 - Worker dispatch with contract-specific timeouts and forced `UNADMITTED` output.
 - PostgreSQL 16 integration coverage in CI and a pure reference state machine for fast tests.
-- Schema `0002` tenant-scoped cache keys, row-level policies, service roles, cost budgets, and hash-linked audit events.
+- Schema `0003` tenant-scoped cache keys, row-level policies, service roles, cost budgets, hash-linked audit events, and exact-action custody.
 - Runtime-specific immutable-image definitions, a supervised outbox service, encrypted object results, Prometheus metrics, and dead-letter/cost alerts.
 
 ## Authority boundary

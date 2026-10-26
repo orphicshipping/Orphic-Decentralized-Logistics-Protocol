@@ -1,5 +1,5 @@
 import { pilotTransformationCatalog } from "../src/scaling/catalog"
-import { PostgresComputeStore } from "../src/scaling/postgres"
+import { PostgresComputeStore, SCALE_SCHEMA, SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import type { RuntimeKind } from "../src/scaling/contracts"
 import { loadPilotConfig } from "../src/pilot/config"
 
@@ -22,8 +22,8 @@ async function main() {
       maxPayloadBytes: integer("PILOT_MAX_PAYLOAD_BYTES"),
     })
     await store.setBudget(tenantId, integer("PILOT_MONTHLY_BUDGET_MICROUSD"))
-    await store.recordAudit({ tenantId, actorId: "deployment", serviceId: config.serviceId, action: "pilot.install", resource: "scale_runtime", outcome: "succeeded", detail: { schemaVersion: "0002", transformations: registered } })
-    console.log(JSON.stringify({ schema: "scale_runtime", version: "0002", tenantId, registered, authority: "append-only-journal", mode: "shadow" }, null, 2))
+    await store.recordAudit({ tenantId, actorId: "deployment", serviceId: config.serviceId, action: "pilot.install", resource: SCALE_SCHEMA, outcome: "succeeded", detail: { schemaVersion: SCALE_SCHEMA_VERSION, transformations: registered } })
+    console.log(JSON.stringify({ schema: SCALE_SCHEMA, version: SCALE_SCHEMA_VERSION, tenantId, registered, authority: "append-only-journal", mode: "shadow" }, null, 2))
   } finally {
     await store.close()
   }

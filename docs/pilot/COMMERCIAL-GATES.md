@@ -2,7 +2,7 @@
 
 | Gate | Implemented evidence | Current decision |
 |---|---|---|
-| Repeatable build | Standalone Next build, five previously built runtime images, local image lock, bounded registry retries, and a VFS-compatible single-copy Julia runtime layer | The latest clean-commit rebuild is blocked by upstream registry HTTP 503 responses; registry digests, scans, signatures, and promotion remain |
+| Repeatable build | Standalone Next build, prior local runtime images, local image lock, bounded retries, and a VFS-compatible single-copy Julia runtime layer | The latest clean-commit build resolved the pinned base image but npm failed all three locked installs at the same 127-second boundary; five current images, registry digests, scans, signatures, and promotion remain |
 | Durable storage | Healthy PostgreSQL, encrypted object envelopes, Cloudflare R2 configuration, bucket-lock probe, provider-neutral backup, recovery-bucket restore, isolated PostgreSQL receipt | Live R2 resources and full object restore receipt remain |
 | Workers and outbox | Runtime-specific supervised services and idempotent publisher | Node worker and outbox container rehearsal passed; multi-runtime workload rehearsal remains |
 | Identity and tenants | OIDC verification, separate service roles, RLS, secrets, audit chain, and tenant/digest/scope/purpose-bound action review contracts | The prior eight-table isolation probe passed; schema `0003` adds action custody and still requires a hosted ten-policy isolation exercise with a real IdP |

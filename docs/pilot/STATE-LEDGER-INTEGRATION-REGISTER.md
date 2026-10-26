@@ -61,7 +61,7 @@ Observations, claims, accepted state, projections, decisions and delivered produ
 2. The action digest commits the run, tenant, source-observation membership and candidate margin. Changing any of them invalidates the reviews.
 3. Approval intervals must be valid; expired, future, malformed or mismatched reviews cannot satisfy a gate.
 4. A fully approved shadow proposal remains `HELD`, `UNADMITTED` and `executed: false`.
-5. PostgreSQL schema `0003` adds tenant-isolated durable action proposals and immutable review custody. The API may insert held proposals and read reviews; it cannot insert reviews.
+5. PostgreSQL schema `0003` adds tenant-isolated durable action proposals and review custody with application writes withheld. The API may insert held proposals and read reviews; it cannot insert reviews, and worker/metrics roles have no action-table privileges.
 6. Pilot request JSON now requires valid UTF-8, one bounded JSON object and unique object member names. Invalid input receives a typed client error.
 
 ## Ordered integration backlog

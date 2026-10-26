@@ -1,38 +1,27 @@
 {
   "contract": "pilot.release-build-attempt.v1",
-  "generatedAt": "2026-10-26T21:33:13.526693Z",
+  "generatedAt": "2026-10-26T21:59:47.128225Z",
   "source": {
-    "commit": "86e0f1ac242a4f4fcc7607d8c02f7d48f410ef6b",
+    "commit": "91b5f8ff785a24176bec7ad4578e3b2f9a0f4775",
     "dirty": false
   },
-  "requested": [
-    "app",
-    "worker-node",
-    "worker-python",
-    "worker-rust",
-    "worker-julia"
-  ],
-  "reached": [
-    "app"
-  ],
+  "requested": ["app", "worker-node", "worker-python", "worker-rust", "worker-julia"],
+  "reached": ["app"],
   "completed": [],
   "controls": {
-    "boundedAttemptsPerService": 10,
-    "retryDelaySeconds": 30,
+    "boundedAttemptsPerService": 3,
+    "retryDelaySeconds": 5,
     "lockfileIntegrityEnforced": true,
     "registryFailoverExplicit": true,
     "immutableBaseImageOverridesSupported": true,
     "juliaVfsLayerAmplificationFixed": true
   },
   "blocker": {
-    "kind": "external-registry-unavailable",
-    "registry": "auth.docker.io and registry-1.docker.io",
-    "httpStatus": 503,
-    "stages": [
-      "anonymous token",
-      "pinned base image metadata",
-      "immutable manifest"
-    ],
+    "kind": "dependency-installer-failed",
+    "stage": "application npm ci",
+    "baseImage": "node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
+    "message": "npm error Exit handler never called!",
+    "attemptDurationsSeconds": [127.3, 127.2, 127.4],
     "retryable": true
   },
   "pending": [

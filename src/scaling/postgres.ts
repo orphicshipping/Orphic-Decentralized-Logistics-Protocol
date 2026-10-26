@@ -291,7 +291,18 @@ DO $grants$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_worker') THEN
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_worker;
-    GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA ${SCALE_SCHEMA} TO pilot_worker;
+    GRANT SELECT, INSERT, UPDATE ON
+      ${SCALE_SCHEMA}.transformation_contract,
+      ${SCALE_SCHEMA}.tenant_quota,
+      ${SCALE_SCHEMA}.compute_job,
+      ${SCALE_SCHEMA}.compute_lineage,
+      ${SCALE_SCHEMA}.transformation_cache,
+      ${SCALE_SCHEMA}.compute_outbox,
+      ${SCALE_SCHEMA}.tenant_budget,
+      ${SCALE_SCHEMA}.compute_cost,
+      ${SCALE_SCHEMA}.audit_log
+      TO pilot_worker;
+    REVOKE ALL ON ${SCALE_SCHEMA}.action_proposal, ${SCALE_SCHEMA}.action_review FROM pilot_worker;
     GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_worker;
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_publisher') THEN
@@ -307,7 +318,15 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_metrics') THEN
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_metrics;
-    GRANT SELECT ON ALL TABLES IN SCHEMA ${SCALE_SCHEMA} TO pilot_metrics;
+    GRANT SELECT ON
+      ${SCALE_SCHEMA}.transformation_contract,
+      ${SCALE_SCHEMA}.tenant_quota,
+      ${SCALE_SCHEMA}.compute_job,
+      ${SCALE_SCHEMA}.compute_outbox,
+      ${SCALE_SCHEMA}.tenant_budget,
+      ${SCALE_SCHEMA}.compute_cost
+      TO pilot_metrics;
+    REVOKE ALL ON ${SCALE_SCHEMA}.action_proposal, ${SCALE_SCHEMA}.action_review FROM pilot_metrics;
   END IF;
 END
 $grants$;
