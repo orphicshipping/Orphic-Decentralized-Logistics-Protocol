@@ -65,6 +65,8 @@ export class ReferenceComputeQueue {
   private readonly records = new Map<string, ComputeJob>()
   private readonly idempotency = new Map<string, string>()
   private readonly outbox = new Map<string, ComputeOutboxEvent>()
+  private readonly queuedCounts = new Map<string, number>()
+  private readonly activeCounts = new Map<string, number>()
 
   constructor(options: QueueOptions) {
     this.registry = options.registry
@@ -110,7 +112,7 @@ export class ReferenceComputeQueue {
       }
       return { duplicate: true, job: clone(prior) }
     }
-    const queued = this.jobs(input.tenantId).filter((job) => job.state === "queued" || job.state === "retry").length
+    const queued = this.queuedCounts.get(input.tenantId) ?? 0
     if (queued >= quota.maxQueued) throw new FoundationError("backpressure", "The tenant compute queue is at its configured bound.", 429)
     const payloadBytes = Buffer.byteLength(JSON.stringify(input.payload), "utf8")
     if (payloadBytes > quota.maxPayloadBytes) throw new FoundationError("payload-limit", "The compute payload exceeds the tenant limit.", 413)
@@ -146,6 +148,7 @@ export class ReferenceComputeQueue {
     if (this.records.has(job.id)) throw new FoundationError("compute-job", `Compute job ${job.id} already exists.`)
     this.records.set(job.id, job)
     this.idempotency.set(key, job.id)
+    this.adjust(this.queuedCounts, job.tenantId, 1)
     return { duplicate: false, job: clone(job) }
   }
 
@@ -168,6 +171,8 @@ export class ReferenceComputeQueue {
       updatedAt: now.toISOString(),
     }
     this.records.set(job.id, updated)
+    this.adjust(this.queuedCounts, job.tenantId, -1)
+    this.adjust(this.activeCounts, job.tenantId, 1)
     return clone(updated)
   }
 
@@ -198,6 +203,7 @@ export class ReferenceComputeQueue {
       updatedAt: now,
     }
     this.records.set(jobId, updated)
+    this.adjust(this.activeCounts, job.tenantId, -1)
     const eventId = `${jobId}:completed`
     this.outbox.set(eventId, {
       id: eventId,
@@ -227,6 +233,8 @@ export class ReferenceComputeQueue {
       updatedAt: now.toISOString(),
     }
     this.records.set(jobId, updated)
+    this.adjust(this.activeCounts, job.tenantId, -1)
+    if (!dead) this.adjust(this.queuedCounts, job.tenantId, 1)
     if (dead) this.deadLetter(updated)
     return clone(updated)
   }
@@ -248,6 +256,8 @@ export class ReferenceComputeQueue {
         updatedAt: now.toISOString(),
       }
       this.records.set(job.id, updated)
+      this.adjust(this.activeCounts, job.tenantId, -1)
+      if (!dead) this.adjust(this.queuedCounts, job.tenantId, 1)
       if (dead) this.deadLetter(updated)
       recovered.push(clone(updated))
     }
@@ -259,6 +269,8 @@ export class ReferenceComputeQueue {
     if (job.state === "succeeded" || job.state === "dead-letter") throw new FoundationError("compute-terminal", "A terminal compute job cannot be cancelled.")
     const updated = { ...job, state: "cancelled" as const, leaseOwner: null, leaseUntil: null, updatedAt: this.clock().toISOString() }
     this.records.set(jobId, updated)
+    if (job.state === "queued" || job.state === "retry") this.adjust(this.queuedCounts, job.tenantId, -1)
+    if (job.state === "leased") this.adjust(this.activeCounts, job.tenantId, -1)
     return clone(updated)
   }
 
@@ -292,7 +304,14 @@ export class ReferenceComputeQueue {
   }
 
   private active(tenantId: string): number {
-    return this.jobs(tenantId).filter((job) => job.state === "leased").length
+    return this.activeCounts.get(tenantId) ?? 0
+  }
+
+  private adjust(counts: Map<string, number>, tenantId: string, delta: number): void {
+    const value = (counts.get(tenantId) ?? 0) + delta
+    if (value < 0) throw new FoundationError("compute-state", `Compute state counter underflow for ${tenantId}.`)
+    if (value === 0) counts.delete(tenantId)
+    else counts.set(tenantId, value)
   }
 
   private ownedLease(jobId: string, workerId: string): ComputeJob {
