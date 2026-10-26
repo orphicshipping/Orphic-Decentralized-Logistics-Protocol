@@ -23,7 +23,7 @@ export PILOT_BUILD_CA_FILE=/path/to/proxy-ca.pem
 npm run pilot:images
 ```
 
-The build runs images sequentially to bound peak disk and memory use. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
+The build runs images sequentially to bound peak memory use. Set `PILOT_PRUNE_BUILD_CACHE=true` on a bounded VFS builder to discard intermediate layers after each final image is tagged. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
 
 After a clean-commit build, exercise every runtime kernel inside its matching read-only, non-root image with networking disabled, then generate per-image CycloneDX SBOMs and HIGH/CRITICAL vulnerability reports:
 

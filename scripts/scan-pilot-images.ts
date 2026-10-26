@@ -57,7 +57,7 @@ function main(): void {
     reportDirectory: path.relative(root, reportRoot),
     result: blockerCount === 0 ? "passed" : "blocked",
   }
-  const evidencePath = path.join(root, process.argv[2] || "evidence/pilot-image-security-scan.json")
+  const evidencePath = path.resolve(root, process.argv[2] || "evidence/pilot-image-security-scan.json")
   fs.writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`)
   console.log(JSON.stringify({ contract: evidence.contract, images: images.length, blockerCount, evidencePath, result: evidence.result }))
   if (blockerCount > 0) throw new Error(`Image scan found ${blockerCount} HIGH or CRITICAL vulnerabilities.`)

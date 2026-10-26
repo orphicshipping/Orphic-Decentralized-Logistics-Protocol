@@ -29,7 +29,7 @@ function main(): void {
     customerDelivered: false,
     result: "passed",
   }
-  const outputPath = path.join(root, process.argv[2] || "evidence/pilot-shadow-rehearsal.json")
+  const outputPath = path.resolve(root, process.argv[2] || "evidence/pilot-shadow-rehearsal.json")
   fs.writeFileSync(outputPath, `${JSON.stringify(evidence, null, 2)}\n`)
   console.log(JSON.stringify({ contract: evidence.contract, outputPath, result: evidence.result }))
 }

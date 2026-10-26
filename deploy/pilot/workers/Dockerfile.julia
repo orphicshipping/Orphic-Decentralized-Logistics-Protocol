@@ -5,7 +5,7 @@ FROM ${NODE_IMAGE} AS node
 FROM ${JULIA_IMAGE}
 COPY --from=node /usr/local /usr/local
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/tmp/julia-depot:/opt/julia-depot
 COPY deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json ./
 RUN --mount=type=cache,id=pilot-npm-prod-v2,target=/root/.npm,sharing=locked --mount=type=secret,id=proxy_ca,required=false \
     set -eu; added=0; \

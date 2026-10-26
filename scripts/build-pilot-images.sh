@@ -20,6 +20,9 @@ export PILOT_JULIA_IMAGE_DIGEST="${placeholder}"
 
 for service in app worker-node worker-python worker-rust worker-julia; do
   docker compose -f "${compose_file}" build "${service}"
+  if [[ "${PILOT_PRUNE_BUILD_CACHE:-false}" == "true" ]]; then
+    docker builder prune --force --all >/dev/null
+  fi
 done
 
 app="$(docker image inspect --format '{{.Id}}' "idp-pilot-app:${release}")"

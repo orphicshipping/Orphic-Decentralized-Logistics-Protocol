@@ -40,7 +40,7 @@ function main(): void {
     authority: "synthetic-rehearsal-only",
     result: "passed",
   }
-  const outputPath = path.join(root, process.argv[2] || "evidence/pilot-multi-runtime-rehearsal.json")
+  const outputPath = path.resolve(root, process.argv[2] || "evidence/pilot-multi-runtime-rehearsal.json")
   fs.writeFileSync(outputPath, `${JSON.stringify(evidence, null, 2)}\n`)
   console.log(JSON.stringify({ contract: evidence.contract, runtimes: results.length, outputPath, result: evidence.result }))
 }
