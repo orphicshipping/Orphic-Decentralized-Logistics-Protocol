@@ -113,7 +113,7 @@ flowchart LR
 
   subgraph RELEASE["6. Governance and release"]
     GOV["✅ Governance set<br/>9 documents"]
-    CHECKS["✅ Cross-language checks<br/>128 assertions and tests"]
+    CHECKS["✅ Cross-language checks<br/>131 assertions and tests"]
     QUAL["🟡 Engineering qualification<br/>synthetic evidence"]
     REMOTE["🟡 Pilot storage package<br/>hosted custody unconfigured"]
     AUTH["🟡 Pilot OIDC boundary<br/>provider unconfigured"]
@@ -240,7 +240,7 @@ flowchart TD
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
 | Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and all five local image builds pass | Hosted CI, registry manifest digests, image scans, signatures, and promotion remain unevidenced. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
-| Storage design | 🟡 BOUNDED | PostgreSQL schema `0002`, encrypted tenant object envelopes, versioning/retention configuration, encrypted backups, and an isolated PostgreSQL restore receipt exist | The public object images are unavailable; hosted encrypted volumes, continuous backup, full object restore, and remote custody remain unconfigured. |
+| Storage design | 🟡 BOUNDED | PostgreSQL schema `0002`, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
 | Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, eight-table RLS isolation, audit events, and explicit human approval records are defined | Providers, named people, reviewed rights, and signed thresholds are absent. |
 | Sibling repositories | ⚪ ABSENT | Pins and dispositions are recorded | Kernel, Ecosystem writes, GAT, WLS, and Cesium are not integrated. |
 | Hosted custody and identity | 🟡 BOUNDED | Deployment contracts, local service roles, OIDC verification, encrypted objects, and backup tooling are present and fail closed | Requires selected hosted services, real IdP/KMS, restore evidence, image provenance, and qualified inputs. |
@@ -278,7 +278,7 @@ The original seven engineering milestone gates still pass. The pilot package add
 | Python adapter tests | ✅ 2 passed |
 | Rust spatial-index tests | ✅ 2 passed |
 | Julia numerical assertions | ✅ 12 passed |
-| Node integration and system tests | ✅ 112 passed |
+| Node integration and system tests | ✅ 115 passed |
 | TypeScript | ✅ Passed |
 | ESLint | ✅ Passed with four existing warnings |
 | Rust formatting | ✅ Passed |
@@ -292,7 +292,8 @@ The original seven engineering milestone gates still pass. The pilot package add
 | Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |
 | Tenant isolation | ✅ Eight RLS tables hid cross-tenant reads and rejected cross-tenant writes |
 | PostgreSQL recovery | ✅ Ten restored control-plane tables, four contracts, tenant, and audit records verified in isolation |
-| Full object recovery | ⛔ Public object images unavailable; approved mirror/provider and full restore receipt required |
+| Cloudflare R2 integration | ✅ R2 endpoint, external bucket-lock mode, encrypted probe, provider-neutral snapshot, and separate recovery identity are implemented and locally tested |
+| Full object recovery | ⛔ Live R2 buckets, scoped tokens, lock rules, and full restore receipt required |
 
 ## Detailed parts registry
 

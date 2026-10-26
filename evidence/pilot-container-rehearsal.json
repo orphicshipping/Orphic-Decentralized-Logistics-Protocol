@@ -3,9 +3,9 @@
   "generatedAt": "2026-10-26T17:19:20Z",
   "postgres": { "status": "healthy", "cleanBootstrapRoles": 4 },
   "schemaInstall": { "version": "0002", "registeredTransformations": 4, "idempotentRerun": true },
-  "app": { "status": "running", "readiness": "unavailable", "reason": "object storage image unavailable" },
+  "app": { "status": "running", "readiness": "awaiting-live-r2", "reason": "No live Cloudflare R2 bucket or token is connected in this environment." },
   "nodeWorker": { "status": "running", "supervisedRestartObserved": true },
   "outbox": { "status": "running", "journalVolumeWritableByNonRoot": true, "supervisedRestartObserved": true },
-  "objectStorage": { "status": "blocked", "reason": "Pinned public Quay server and client images rejected anonymous pulls; approved mirror is not configured." },
+  "objectStorage": { "status": "implementation-passed-live-verification-pending", "provider": "cloudflare-r2", "evidence": "evidence/pilot-r2-readiness.json" },
   "result": "partial"
 }

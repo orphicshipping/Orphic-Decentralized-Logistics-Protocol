@@ -84,7 +84,7 @@ These values are configuration examples, not approved production thresholds. The
 ## Still required for a commercial pilot
 
 - Rebuild the five locally proven images from the clean commit, scan them, sign them, and push immutable manifest digests to the approved registry.
-- Select hosted PostgreSQL and object storage, mirror or replace the unavailable public MinIO artifacts, enable managed encryption and continuous backups, then execute the documented full object restore rehearsal. The isolated PostgreSQL restore already passes.
+- Configure the documented private Cloudflare R2 source and recovery buckets, scoped service tokens, and bucket-lock rules; enable managed PostgreSQL encryption and continuous backups, then execute the full R2 recovery rehearsal. The isolated PostgreSQL restore already passes.
 - Connect a real OIDC provider, secret manager/KMS, registry identities, and an external alert receiver; repeat the locally passing tenant-isolation probe and execute key-rotation tests against those providers.
 - Approve quotas and transformation concurrency from representative multi-node benchmark evidence. The committed benchmark is measurement-only.
 - Keep the currently clean production dependency audit enforced in CI and add container image scanning at promotion.

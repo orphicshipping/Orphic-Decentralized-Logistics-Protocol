@@ -27,23 +27,27 @@ The build runs images sequentially to bound peak disk and memory use. Generated 
 
 ## Install and start
 
+For Cloudflare R2, follow [the R2 setup](../../docs/pilot/CLOUDFLARE-R2.md), then start the external-storage deployment without the local object-storage profile:
+
 ```bash
-docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml up -d postgres minio
+docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml up -d postgres
 docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml --profile setup run --rm install
 docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml up -d
 ```
 
-The published port is `4317`. PostgreSQL, MinIO, workers, the outbox publisher, and Prometheus stay on the internal network. OIDC is the only accepted pilot identity. Legacy fixture-token APIs return `404` when `PILOT_DEPLOYMENT=true`.
+The legacy local MinIO rehearsal is optional and isolated behind `--profile local-object-storage`; it is no longer a dependency of the app, workers, installation, backup, or recovery paths.
+
+The published port is `4317`. PostgreSQL, the outbox publisher, and Prometheus stay on the internal network. Workers additionally receive an egress network so they can reach the configured R2 endpoint. OIDC is the only accepted pilot identity. Legacy fixture-token APIs return `404` when `PILOT_DEPLOYMENT=true`.
 
 ## Storage
 
 - PostgreSQL 16 retains coordination, tenant quotas, lineage, cost, audit, and outbox state.
 - Row-level policies use `app.tenant_id`; worker and publisher identities have narrowly assigned bypass roles.
-- MinIO keeps versioned, object-locked results for the configured retention period.
+- Cloudflare R2 stores encrypted results. A named R2 Bucket Lock rule protects the `tenants/` prefix for the configured retention period.
 - Every result is encrypted with AES-256-GCM before upload. The tenant prefix, plaintext digest, IV, and authentication tag are bound to the retained envelope.
 - Host volumes require encrypted disks in the deployment environment. Application encryption does not replace host or managed-volume encryption.
 
-The upstream Quay MinIO images may reject anonymous pulls. Mirror reviewed server and client images into the approved registry and set `PILOT_OBJECT_SERVER_IMAGE` and `PILOT_OBJECT_CLIENT_IMAGE`. Use immutable registry manifest digests for a release.
+R2 uses external bucket locks rather than S3 Object Lock headers. The application refuses an R2 configuration without `PILOT_OBJECT_RETENTION_POLICY_ID`, and `pilot:verify-r2` must observe an encrypted round trip plus rejected deletion before the storage gate passes.
 
 ## Operations
 
@@ -51,7 +55,7 @@ Run `npm run pilot:backup` for an encrypted PostgreSQL and object snapshot. Run 
 
 Prometheus reads `/api/pilot/metrics` with a secret bearer token. Alerts cover dead letters, queue saturation, and the proposed monthly cost warning. Supply the metrics to the organization alert receiver before declaring operations ready.
 
-`pilot:restore` restores both PostgreSQL and the object snapshot on an isolated internal Docker network, compares retained object counts, and publishes no ports. Keep its JSON receipt with the encrypted-backup manifest and final image lock.
+`pilot:restore` restores PostgreSQL on an isolated internal Docker network and uploads the object snapshot only to the separately credentialed recovery bucket. It verifies every ciphertext hash and publishes no ports. Keep its JSON receipt with the encrypted-backup manifest, R2 verification receipt, bucket-lock evidence, and final image lock.
 
 The following checks can run independently once PostgreSQL is healthy:
 

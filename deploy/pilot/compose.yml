@@ -14,10 +14,13 @@ x-pilot-environment: &pilot-environment
   PILOT_OIDC_JWKS_URL: ${PILOT_OIDC_JWKS_URL:?set PILOT_OIDC_JWKS_URL}
   PILOT_OIDC_TENANT_CLAIM: ${PILOT_OIDC_TENANT_CLAIM:-tenant_id}
   PILOT_OIDC_ROLES_CLAIM: ${PILOT_OIDC_ROLES_CLAIM:-roles}
-  PILOT_OBJECT_ENDPOINT: http://minio:9000
-  PILOT_OBJECT_REGION: us-east-1
-  PILOT_OBJECT_BUCKET: pilot-evidence
-  PILOT_OBJECT_FORCE_PATH_STYLE: "true"
+  PILOT_OBJECT_PROVIDER: ${PILOT_OBJECT_PROVIDER:-minio}
+  PILOT_OBJECT_ENDPOINT: ${PILOT_OBJECT_ENDPOINT:-http://minio:9000}
+  PILOT_OBJECT_REGION: ${PILOT_OBJECT_REGION:-us-east-1}
+  PILOT_OBJECT_BUCKET: ${PILOT_OBJECT_BUCKET:-pilot-evidence}
+  PILOT_OBJECT_FORCE_PATH_STYLE: ${PILOT_OBJECT_FORCE_PATH_STYLE:-true}
+  PILOT_OBJECT_RETENTION_MODE: ${PILOT_OBJECT_RETENTION_MODE:-object-lock}
+  PILOT_OBJECT_RETENTION_POLICY_ID: ${PILOT_OBJECT_RETENTION_POLICY_ID:-}
   PILOT_RETENTION_DAYS: ${PILOT_RETENTION_DAYS:-30}
   PILOT_DEPLOYMENT: "true"
   PILOT_NODE_IMAGE_DIGEST: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
@@ -40,7 +43,6 @@ x-worker: &worker
   init: true
   depends_on:
     postgres: { condition: service_healthy }
-    minio-init: { condition: service_completed_successfully }
   environment:
     <<: *pilot-environment
     PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
@@ -51,7 +53,7 @@ x-worker: &worker
     - object_secret_key
     - object_encryption_key
     - metrics_token
-  networks: [backend]
+  networks: [backend, egress]
   read_only: true
   tmpfs: [/tmp]
   security_opt: [no-new-privileges:true]
@@ -84,6 +86,7 @@ services:
     security_opt: [no-new-privileges:true]
 
   minio:
+    profiles: [local-object-storage]
     image: ${PILOT_OBJECT_SERVER_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}
     restart: unless-stopped
     entrypoint: [/bin/sh, -c]
@@ -96,6 +99,7 @@ services:
     cap_drop: [ALL]
 
   minio-init:
+    profiles: [local-object-storage]
     image: ${PILOT_OBJECT_CLIENT_IMAGE:-quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z}
     depends_on: [minio]
     entrypoint: [/bin/sh, -c]
@@ -127,7 +131,6 @@ services:
     image: idp-pilot-installer:${PILOT_RELEASE:-local}
     depends_on:
       postgres: { condition: service_healthy }
-      minio-init: { condition: service_completed_successfully }
     command: [node, --import, tsx, scripts/install-pilot.ts]
     environment:
       <<: *pilot-environment
@@ -162,7 +165,6 @@ services:
     init: true
     depends_on:
       postgres: { condition: service_healthy }
-      minio-init: { condition: service_completed_successfully }
     environment:
       <<: *pilot-environment
       PILOT_SERVICE_ID: pilot-api
@@ -232,6 +234,56 @@ services:
     read_only: true
     security_opt: [no-new-privileges:true]
 
+  object-backup:
+    profiles: [backup]
+    image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+    user: "${PILOT_BACKUP_UID:-1000}:${PILOT_BACKUP_GID:-1000}"
+    entrypoint: [node, --import, tsx, scripts/pilot-object-snapshot.ts]
+    environment: *pilot-environment
+    secrets: *runtime-secrets
+    volumes: [./backups:/backups]
+    networks: [backend, egress]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  object-restore:
+    profiles: [recovery]
+    image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+    user: "${PILOT_BACKUP_UID:-1000}:${PILOT_BACKUP_GID:-1000}"
+    entrypoint: [node, --import, tsx, scripts/pilot-object-snapshot.ts]
+    environment:
+      PILOT_OBJECT_PROVIDER: ${PILOT_RESTORE_OBJECT_PROVIDER:-r2}
+      PILOT_OBJECT_ENDPOINT: ${PILOT_RESTORE_OBJECT_ENDPOINT:-}
+      PILOT_OBJECT_REGION: ${PILOT_RESTORE_OBJECT_REGION:-auto}
+      PILOT_OBJECT_BUCKET: ${PILOT_RESTORE_OBJECT_BUCKET:-}
+      PILOT_OBJECT_FORCE_PATH_STYLE: ${PILOT_RESTORE_OBJECT_FORCE_PATH_STYLE:-true}
+      PILOT_OBJECT_RETENTION_MODE: ${PILOT_RESTORE_OBJECT_RETENTION_MODE:-bucket-lock}
+      PILOT_OBJECT_RETENTION_POLICY_ID: ${PILOT_RESTORE_OBJECT_RETENTION_POLICY_ID:-}
+      PILOT_RETENTION_DAYS: ${PILOT_RETENTION_DAYS:-30}
+      PILOT_OBJECT_ACCESS_KEY_FILE: /run/secrets/restore_object_access_key
+      PILOT_OBJECT_SECRET_KEY_FILE: /run/secrets/restore_object_secret_key
+    secrets: [restore_object_access_key, restore_object_secret_key]
+    volumes: [./backups:/backups]
+    networks: [backend, egress]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  r2-verify:
+    profiles: [verify-r2]
+    image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+    command: [node, --import, tsx, scripts/verify-r2-storage.ts]
+    environment: *pilot-environment
+    secrets: *runtime-secrets
+    networks: [egress]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
   outbox:
     <<: *worker
     build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host, args: *build-proxy, secrets: *build-secrets }
@@ -252,6 +304,7 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       journal-init: { condition: service_completed_successfully }
+    networks: [backend]
 
   prometheus:
     image: prom/prometheus:v3.7.3
@@ -271,6 +324,7 @@ services:
 
 networks:
   edge: {}
+  egress: {}
   backend: { internal: true }
 
 volumes:
@@ -295,6 +349,8 @@ secrets:
   minio_root_password: { file: ./secrets/minio_root_password }
   object_access_key: { file: ./secrets/object_access_key }
   object_secret_key: { file: ./secrets/object_secret_key }
+  restore_object_access_key: { file: ./secrets/restore_object_access_key }
+  restore_object_secret_key: { file: ./secrets/restore_object_secret_key }
   object_encryption_key: { file: ./secrets/object_encryption_key }
   metrics_token: { file: ./secrets/metrics_token }
   backup_encryption_key: { file: ./secrets/backup_encryption_key }

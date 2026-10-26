@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import test from "node:test"
 
-import { GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectCommand, type S3Client } from "@aws-sdk/client-s3"
+import { GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectCommand, type PutObjectCommandInput, type S3Client } from "@aws-sdk/client-s3"
 import { exportJWK, generateKeyPair, SignJWT } from "jose"
 
 import { isFoundationError } from "../src/foundation/canonical"
@@ -72,6 +72,19 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
     assert.equal(config.objectStore.encryptionKey.length, 32)
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_ISSUER: "http://identity.example.test/" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_JWKS_URL: "http://identity.example.test/jwks" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
+    const r2 = loadPilotConfig({
+      ...env,
+      PILOT_OBJECT_PROVIDER: "r2",
+      PILOT_OBJECT_ENDPOINT: "https://account.r2.cloudflarestorage.com",
+      PILOT_OBJECT_RETENTION_MODE: "bucket-lock",
+      PILOT_OBJECT_RETENTION_POLICY_ID: "pilot-evidence-30d",
+    })
+    assert.equal(r2.objectStore.region, "auto")
+    assert.equal(r2.objectStore.retentionMode, "bucket-lock")
+    assert.throws(
+      () => loadPilotConfig({ ...env, PILOT_OBJECT_PROVIDER: "r2", PILOT_OBJECT_ENDPOINT: "https://account.r2.cloudflarestorage.com" }),
+      (error: unknown) => isFoundationError(error) && error.code === "pilot-config",
+    )
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }
@@ -80,6 +93,7 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
 test("object results are tenant-prefixed, encrypted, immutable, and digest-checked", async () => {
   const fake = new FakeS3()
   const store = new PilotObjectStore({
+    provider: "minio",
     endpoint: "http://minio:9000",
     region: "us-east-1",
     bucket: "pilot-evidence",
@@ -88,17 +102,43 @@ test("object results are tenant-prefixed, encrypted, immutable, and digest-check
     encryptionKey: Buffer.alloc(32, 3),
     kmsKeyId: null,
     retentionDays: 30,
+    retentionMode: "object-lock",
+    retentionPolicyId: null,
     forcePathStyle: true,
   }, fake as unknown as S3Client)
   await store.health()
   const retained = await store.putJson("tenant-a", "compute/job-1/result.json", { secret: "plaintext-marker" }, new Date("2026-10-26T00:00:00Z"))
   assert.equal(retained.key, "tenants/tenant-a/compute/job-1/result.json")
   assert.equal(fake.body.includes(Buffer.from("plaintext-marker")), false)
+  assert.equal(fake.putInput?.ObjectLockMode, "GOVERNANCE")
   assert.deepEqual(await store.getJson("tenant-a", "compute/job-1/result.json"), { secret: "plaintext-marker" })
   await assert.rejects(store.getJson("tenant-b", "compute/job-1/result.json"), (error: unknown) => isFoundationError(error) && error.code === "object-integrity")
   assert.equal((await store.putJson("tenant-a", "compute/job-1/result.json", { secret: "plaintext-marker" })).duplicate, true)
   await assert.rejects(store.putJson("tenant-a", "compute/job-1/result.json", { secret: "different" }), (error: unknown) => isFoundationError(error) && error.code === "object-conflict")
   assert.throws(() => tenantKey("tenant-a", "../escape"), (error: unknown) => isFoundationError(error) && error.code === "object-key")
+})
+
+test("Cloudflare R2 uses external bucket locks instead of unsupported S3 object-lock headers", async () => {
+  const fake = new FakeS3()
+  const store = new PilotObjectStore({
+    provider: "r2",
+    endpoint: "https://account.r2.cloudflarestorage.com",
+    region: "auto",
+    bucket: "pilot-evidence",
+    accessKeyId: "access",
+    secretAccessKey: "secret",
+    encryptionKey: Buffer.alloc(32, 4),
+    kmsKeyId: null,
+    retentionDays: 30,
+    retentionMode: "bucket-lock",
+    retentionPolicyId: "pilot-evidence-30d",
+    forcePathStyle: true,
+  }, fake as unknown as S3Client)
+  await store.putJson("tenant-a", "r2/result.json", { retained: true }, new Date("2026-10-26T00:00:00Z"))
+  assert.equal(fake.putInput?.ObjectLockMode, undefined)
+  assert.equal(fake.putInput?.ObjectLockRetainUntilDate, undefined)
+  assert.equal(fake.putInput?.Metadata?.["retention-mode"], "bucket-lock")
+  assert.equal(fake.putInput?.Metadata?.["retention-policy"], "pilot-evidence-30d")
 })
 
 test("shadow decisions remain held while commercial approvals are absent", () => {
@@ -134,6 +174,7 @@ function write(root: string, name: string, value: string): string {
 class FakeS3 {
   body = Buffer.alloc(0)
   metadata: Record<string, string> = {}
+  putInput: PutObjectCommandInput | null = null
 
   async send(command: unknown): Promise<Record<string, unknown>> {
     if (command instanceof HeadBucketCommand) return {}
@@ -142,6 +183,7 @@ class FakeS3 {
       return { Metadata: this.metadata }
     }
     if (command instanceof PutObjectCommand) {
+      this.putInput = command.input
       this.body = Buffer.from(command.input.Body as Uint8Array)
       this.metadata = command.input.Metadata ?? {}
       return {}

@@ -1,19 +1,22 @@
 {
-  "contract": "pilot.dependency-audit.v1",
-  "generatedAt": "2026-10-26T16:37:00Z",
-  "command": "npm audit --omit=dev --json",
-  "lockfile": "package-lock.json",
-  "result": "passed",
-  "vulnerabilities": {
-    "info": 0,
-    "low": 0,
-    "moderate": 0,
-    "high": 0,
-    "critical": 0,
-    "total": 0
-  },
-  "dispositions": {
-    "workbookParser": "Replaced xlsx 0.18.5 with the security-maintained @keep-lts/xlsx 0.18.6 drop-in fork.",
-    "postcss": "Pinned the dependency graph to postcss 8.5.31 with an npm override."
+  "auditReportVersion": 2,
+  "vulnerabilities": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 395,
+      "dev": 300,
+      "optional": 121,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 759
+    }
   }
 }

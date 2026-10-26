@@ -42,15 +42,27 @@ export class PilotObjectStore {
     const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()])
     const tag = cipher.getAuthTag()
     const body = Buffer.concat([ENVELOPE_MAGIC, iv, tag, Buffer.from(digest, "hex"), ciphertext])
+    const retainUntil = new Date(now.getTime() + this.config.retentionDays * 86_400_000)
     await this.client.send(new PutObjectCommand({
       Bucket: this.config.bucket,
       Key: objectKey,
       Body: body,
       ContentType: "application/octet-stream",
-      Metadata: { sha256: digest, tenant: tenantId, encryption: "aes-256-gcm", iv: iv.toString("base64"), tag: tag.toString("base64") },
+      Metadata: {
+        sha256: digest,
+        tenant: tenantId,
+        encryption: "aes-256-gcm",
+        iv: iv.toString("base64"),
+        tag: tag.toString("base64"),
+        "retention-mode": this.config.retentionMode,
+        "retention-policy": this.config.retentionPolicyId ?? "s3-object-lock",
+        "retain-until": retainUntil.toISOString(),
+      },
       ...(this.config.kmsKeyId ? { ServerSideEncryption: "aws:kms" as const, SSEKMSKeyId: this.config.kmsKeyId } : {}),
-      ObjectLockMode: "GOVERNANCE",
-      ObjectLockRetainUntilDate: new Date(now.getTime() + this.config.retentionDays * 86_400_000),
+      ...(this.config.retentionMode === "object-lock" ? {
+        ObjectLockMode: "GOVERNANCE" as const,
+        ObjectLockRetainUntilDate: retainUntil,
+      } : {}),
     }))
     return { key: objectKey, digest, duplicate: false }
   }

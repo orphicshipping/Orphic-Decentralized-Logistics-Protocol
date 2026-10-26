@@ -77,6 +77,8 @@ set -a; source deploy/pilot/.env.pilot; set +a
 npm run pilot:images
 ```
 
+The pilot storage path supports private Cloudflare R2 buckets with client-side AES-GCM, external bucket-lock verification, provider-neutral encrypted backups, and a separately credentialed recovery bucket. See `docs/pilot/CLOUDFLARE-R2.md`. Live Cloudflare resources and credentials remain outside the repository.
+
 `npm run ci` typechecks, runs the tests, inspects the handoff, and builds. `.github/workflows/ci.yml` runs that same command from a clean `npm ci` and, on a hosted runner, points the migration rehearsal at an ephemeral PostgreSQL 16 database. A workflow file is not itself a hosted pass. Direct dependency versions are exact. The rehearsal password in that workflow is disposable and is not a production credential.
 
 WGS 84 is an interchange reference, not the only datum. Native coordinates stay on the ledger. Analytical conversions and map display are separate records. A missing realization, epoch, or grid stays unavailable.

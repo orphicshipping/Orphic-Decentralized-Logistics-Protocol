@@ -15,6 +15,7 @@ export type PilotConfig = {
     rolesClaim: string
   }
   objectStore: {
+    provider: "minio" | "r2" | "s3"
     endpoint: string
     region: string
     bucket: string
@@ -23,18 +24,18 @@ export type PilotConfig = {
     encryptionKey: Buffer
     kmsKeyId: string | null
     retentionDays: number
+    retentionMode: "object-lock" | "bucket-lock"
+    retentionPolicyId: string | null
     forcePathStyle: boolean
   }
 }
 
 export function loadPilotConfig(env: NodeJS.ProcessEnv = process.env): PilotConfig {
   const issuer = required(env, "PILOT_OIDC_ISSUER")
-  const endpoint = required(env, "PILOT_OBJECT_ENDPOINT")
   const jwksUrl = env.PILOT_OIDC_JWKS_URL?.trim() || `${issuer.replace(/\/$/, "")}/.well-known/jwks.json`
   const databaseUrl = secret(env, "PILOT_DATABASE_URL")
   requireUrl(issuer, "PILOT_OIDC_ISSUER", true)
   requireUrl(jwksUrl, "PILOT_OIDC_JWKS_URL", true)
-  requireUrl(endpoint, "PILOT_OBJECT_ENDPOINT", true)
   return {
     databaseUrl,
     metricsDatabaseUrl: optionalSecret(env, "PILOT_METRICS_DATABASE_URL") ?? databaseUrl,
@@ -47,18 +48,40 @@ export function loadPilotConfig(env: NodeJS.ProcessEnv = process.env): PilotConf
       tenantClaim: env.PILOT_OIDC_TENANT_CLAIM?.trim() || "tenant_id",
       rolesClaim: env.PILOT_OIDC_ROLES_CLAIM?.trim() || "roles",
     },
-    objectStore: {
-      endpoint,
-      region: env.PILOT_OBJECT_REGION?.trim() || "us-east-1",
-      bucket: required(env, "PILOT_OBJECT_BUCKET"),
-      accessKeyId: secret(env, "PILOT_OBJECT_ACCESS_KEY"),
-      secretAccessKey: secret(env, "PILOT_OBJECT_SECRET_KEY"),
-      encryptionKey: encryptionKey(secret(env, "PILOT_OBJECT_ENCRYPTION_KEY")),
-      kmsKeyId: optionalSecret(env, "PILOT_OBJECT_KMS_KEY_ID"),
-      retentionDays: positiveInteger(env.PILOT_RETENTION_DAYS ?? "30", "PILOT_RETENTION_DAYS"),
-      forcePathStyle: env.PILOT_OBJECT_FORCE_PATH_STYLE !== "false",
-    },
+    objectStore: loadObjectStoreConfig(env),
   }
+}
+
+export function loadObjectStoreConfig(env: NodeJS.ProcessEnv = process.env): PilotConfig["objectStore"] {
+  const endpoint = required(env, "PILOT_OBJECT_ENDPOINT")
+  const provider = choice(env.PILOT_OBJECT_PROVIDER ?? "minio", "PILOT_OBJECT_PROVIDER", ["minio", "r2", "s3"] as const)
+  const retentionMode = choice(env.PILOT_OBJECT_RETENTION_MODE ?? (provider === "r2" ? "bucket-lock" : "object-lock"), "PILOT_OBJECT_RETENTION_MODE", ["object-lock", "bucket-lock"] as const)
+  const retentionPolicyId = env.PILOT_OBJECT_RETENTION_POLICY_ID?.trim() || null
+  const kmsKeyId = optionalSecret(env, "PILOT_OBJECT_KMS_KEY_ID")
+  requireUrl(endpoint, "PILOT_OBJECT_ENDPOINT", true)
+  if (provider === "r2" && retentionMode !== "bucket-lock") throw new FoundationError("pilot-config", "Cloudflare R2 requires an externally configured bucket-lock retention policy.")
+  if (retentionMode === "bucket-lock" && !retentionPolicyId) throw new FoundationError("pilot-config", "PILOT_OBJECT_RETENTION_POLICY_ID is required for bucket-lock retention.")
+  if (provider === "r2" && kmsKeyId) throw new FoundationError("pilot-config", "Cloudflare R2 does not accept an AWS KMS key ID. Client-side AES-256-GCM remains enabled.")
+  return {
+    provider,
+    endpoint,
+    region: env.PILOT_OBJECT_REGION?.trim() || (provider === "r2" ? "auto" : "us-east-1"),
+    bucket: required(env, "PILOT_OBJECT_BUCKET"),
+    accessKeyId: secret(env, "PILOT_OBJECT_ACCESS_KEY"),
+    secretAccessKey: secret(env, "PILOT_OBJECT_SECRET_KEY"),
+    encryptionKey: encryptionKey(secret(env, "PILOT_OBJECT_ENCRYPTION_KEY")),
+    kmsKeyId,
+    retentionDays: positiveInteger(env.PILOT_RETENTION_DAYS ?? "30", "PILOT_RETENTION_DAYS"),
+    retentionMode,
+    retentionPolicyId,
+    forcePathStyle: env.PILOT_OBJECT_FORCE_PATH_STYLE !== "false",
+  }
+}
+
+function choice<const T extends readonly string[]>(raw: string, name: string, allowed: T): T[number] {
+  const value = raw.trim()
+  if (!(allowed as readonly string[]).includes(value)) throw new FoundationError("pilot-config", `${name} must be one of: ${allowed.join(", ")}.`)
+  return value as T[number]
 }
 
 export function secret(env: NodeJS.ProcessEnv, name: string): string {

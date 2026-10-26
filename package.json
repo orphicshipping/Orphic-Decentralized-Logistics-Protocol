@@ -22,7 +22,9 @@
     "pilot:backup": "bash scripts/pilot-backup.sh",
     "pilot:restore": "bash scripts/pilot-restore-rehearsal.sh",
     "pilot:verify-isolation": "bash scripts/verify-pilot-isolation.sh",
-    "pilot:verify-postgres-restore": "bash scripts/verify-pilot-postgres-restore.sh"
+    "pilot:verify-postgres-restore": "bash scripts/verify-pilot-postgres-restore.sh",
+    "pilot:r2-secrets": "bash scripts/configure-r2-secrets.sh",
+    "pilot:verify-r2": "bash scripts/verify-r2-storage.sh"
   },
   "engines": {
     "node": "22.x"

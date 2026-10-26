@@ -4,7 +4,7 @@
 
 **Scope:** repository source, pilot APIs, PostgreSQL control plane, object envelope, Compose deployment, worker and outbox boundaries
 
-**Decision:** **BLOCKED for real operational decisions**; the database-backed synthetic shadow services are locally rehearsed, while object storage remains blocked on an approved image mirror
+**Decision:** **BLOCKED for real operational decisions**; the database-backed synthetic shadow services and Cloudflare R2 integration are implemented locally, while live R2 and identity resources remain unconfigured
 
 ## Verified controls
 
@@ -22,9 +22,9 @@
 | Severity | Finding | Exposure | Required disposition |
 |---|---|---|---|
 | High | Local image content IDs exist, but registry manifest digests, vulnerability scans, signatures, and promotion records do not. | The locally proven bytes are not yet an approved deployable release. | Rebuild from the clean commit, scan, sign, and push all five images to the approved registry. |
-| High | The pinned public Quay MinIO server and client artifacts reject anonymous pulls, and no approved mirror is configured. | App readiness, object backup, and the full recovery rehearsal cannot pass in this environment. | Mirror reviewed server/client images by digest or select a supported S3 provider, then run retention, versioning, encryption, backup, and restore checks. |
+| High | Cloudflare R2 support, bucket-lock enforcement checks, provider-neutral backup, and recovery-bucket restore are implemented, but no Cloudflare account, buckets, lock rules, or scoped tokens are connected here. | Live app readiness and the full object recovery receipt remain unavailable. | Create the two private R2 buckets and separate scoped tokens, enable the documented lock rules, then retain successful R2 and full recovery receipts. |
 | High | No real IdP, managed KMS/secret manager, hosted encrypted database, or external alert receiver is configured. | Local secrets and service boundaries are engineering fixtures. | Configure the selected providers and execute tenant-isolation, key-rotation, and alert-delivery tests. |
-| High | The isolated PostgreSQL dump/restore passed, but the encrypted PostgreSQL plus object-store recovery exercise remains blocked with object storage. | Object RPO/RTO and end-to-end recovery remain unmeasured. | Complete the full isolated restore exercise and retain its receipt before the shadow pilot begins. |
+| High | The isolated PostgreSQL dump/restore passed, but the encrypted PostgreSQL plus R2 recovery-bucket exercise has not run. | Object RPO/RTO and end-to-end recovery remain unmeasured. | Complete the full isolated restore exercise and retain its receipt before the shadow pilot begins. |
 | Blocker | Commercial source rights, named approvers, and approved thresholds are absent. | Real source ingestion and operational decisions have no authority. | Obtain documented rights and signed approval records; keep all current runs synthetic and held meanwhile. |
 
 ## Validation evidence
@@ -34,6 +34,7 @@
 - OIDC, tenant boundary, encrypted object, immutability, held-decision, and container-metadata tests: passed.
 - PostgreSQL 16 integration: leases, lineage, tenant cache key, cost retry accounting, audit chain, outbox, clean role bootstrap, and executed RLS isolation passed.
 - Backup encryption/decryption and digest verification: passed.
-- All five local runtime images and the Compose render passed; app, Node worker, and outbox supervision were exercised. PostgreSQL-only isolated recovery passed.
+- The R2 configuration boundary, encrypted-object behavior, external bucket-lock mode, provider-neutral snapshot, tamper refusal, conflict refusal, and idempotent restore tests passed.
+- All five local runtime images and the Compose render passed; the R2-ready app and Node image rebuilt successfully. App, Node worker, and outbox supervision were exercised. PostgreSQL-only isolated recovery passed.
 
 This review does not grant production or commercial authority. Re-run it against the final image digests and hosted configuration.

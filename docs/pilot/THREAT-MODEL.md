@@ -2,7 +2,7 @@
 
 ## Assets and trust boundaries
 
-The protected assets are source observations, derived results, tenant identity, job and lineage state, audit history, object-encryption keys, database credentials, OIDC tokens, and the append-only journal. The public boundary is the Next.js application. PostgreSQL, MinIO, workers, the outbox publisher, and Prometheus are internal services. OIDC and the approved image registry are external trust dependencies.
+The protected assets are source observations, derived results, tenant identity, job and lineage state, audit history, object-encryption keys, database credentials, OIDC tokens, and the append-only journal. The public boundary is the Next.js application. PostgreSQL, workers, the outbox publisher, and Prometheus are internal services. Cloudflare R2, OIDC, and the approved image registry are external trust dependencies. Workers receive an explicit egress network for R2; PostgreSQL and the outbox remain internal-only.
 
 ## Attacker capabilities
 
@@ -21,7 +21,7 @@ An unauthenticated Internet client can send malformed or oversized HTTP requests
 
 ## Residual risks
 
-OIDC availability and key rotation depend on the selected provider. Local Compose does not supply host disk encryption, registry signing, network policy beyond Docker networks, a managed KMS, regional failover, or an external alert receiver. MinIO administration remains a high-impact credential. The repository contains dependencies with unresolved advisories until reviewed upgrades land. Commercial source rights and named human approvals are absent.
+OIDC availability and key rotation depend on the selected provider. Local Compose does not supply host disk encryption, registry signing, destination-restricted egress policy, a managed KMS, regional failover, or an external alert receiver. R2 bucket-lock administration and account credentials remain high-impact capabilities; runtime and recovery tokens are therefore separated and bucket-scoped. The production dependency audit currently reports zero known vulnerabilities, but final container scans remain required. Commercial source rights and named human approvals are absent.
 
 Repository: industrial-data-platform
 Version: working tree after 0c148e0711ede24d97141b445bdf7e41035e107f
