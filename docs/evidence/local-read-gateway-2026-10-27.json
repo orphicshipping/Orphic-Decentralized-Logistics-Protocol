@@ -1,0 +1,594 @@
+{
+  "contract": "orphic.instrument-gateway-smoke.v2",
+  "image": "nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6",
+  "imageId": "sha256:7312fa98595737958df41e20f21a2880dd9775f455c6bf76e638024dc755d201",
+  "cases": [
+    {
+      "case": "app normalized Compose binds loopback with fixture fence",
+      "result": "passed"
+    },
+    {
+      "case": "reviewer normalized Compose binds loopback with fixture fence",
+      "result": "passed"
+    },
+    {
+      "case": "normalized reviewer has no app or object credentials",
+      "result": "passed"
+    },
+    {
+      "case": "missing session is an API refusal",
+      "status": 401
+    },
+    {
+      "case": "verified session supplies only server token",
+      "status": 200
+    },
+    {
+      "case": "observations explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "observations absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "observations cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "observations form content refused",
+      "status": 415
+    },
+    {
+      "case": "observations missing session refused",
+      "status": 401
+    },
+    {
+      "case": "observations unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "observations bounded write body",
+      "status": 413
+    },
+    {
+      "case": "compute explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "compute absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "compute cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "compute form content refused",
+      "status": 415
+    },
+    {
+      "case": "compute missing session refused",
+      "status": 401
+    },
+    {
+      "case": "compute unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "compute bounded write body",
+      "status": 413
+    },
+    {
+      "case": "replay explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "replay absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "replay cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "replay form content refused",
+      "status": 415
+    },
+    {
+      "case": "replay missing session refused",
+      "status": 401
+    },
+    {
+      "case": "replay unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "replay bounded write body",
+      "status": 413
+    },
+    {
+      "case": "acquire explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "acquire absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "acquire cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "acquire form content refused",
+      "status": 415
+    },
+    {
+      "case": "acquire missing session refused",
+      "status": 401
+    },
+    {
+      "case": "acquire unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "acquire bounded write body",
+      "status": 413
+    },
+    {
+      "case": "state explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "state absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "state cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "state form content refused",
+      "status": 415
+    },
+    {
+      "case": "state missing session refused",
+      "status": 401
+    },
+    {
+      "case": "state unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "state bounded write body",
+      "status": 413
+    },
+    {
+      "case": "packages explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "packages absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "packages cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "packages form content refused",
+      "status": 415
+    },
+    {
+      "case": "packages missing session refused",
+      "status": 401
+    },
+    {
+      "case": "packages unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "packages bounded write body",
+      "status": 413
+    },
+    {
+      "case": "review explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "review absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "review cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "review form content refused",
+      "status": 415
+    },
+    {
+      "case": "review missing session refused",
+      "status": 401
+    },
+    {
+      "case": "review unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "review bounded write body",
+      "status": 413
+    },
+    {
+      "case": "shadow explicit same-origin JSON write",
+      "status": 200
+    },
+    {
+      "case": "shadow absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "shadow cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "shadow form content refused",
+      "status": 415
+    },
+    {
+      "case": "shadow missing session refused",
+      "status": 401
+    },
+    {
+      "case": "shadow unsupported mutation method",
+      "status": 403
+    },
+    {
+      "case": "shadow bounded write body",
+      "status": 413
+    },
+    {
+      "case": "state read preserves exact scope and upstream",
+      "status": 200
+    },
+    {
+      "case": "state unauthenticated read refused",
+      "status": 401
+    },
+    {
+      "case": "packages read preserves exact scope and upstream",
+      "status": 200
+    },
+    {
+      "case": "packages unauthenticated read refused",
+      "status": 401
+    },
+    {
+      "case": "review read preserves exact scope and upstream",
+      "status": 200
+    },
+    {
+      "case": "review unauthenticated read refused",
+      "status": 401
+    },
+    {
+      "case": "read exact governed POST preserves custody",
+      "status": 200
+    },
+    {
+      "case": "read refuses unsupported GET",
+      "status": 403
+    },
+    {
+      "case": "read refuses unsupported HEAD",
+      "status": 403
+    },
+    {
+      "case": "read refuses unsupported PUT",
+      "status": 403
+    },
+    {
+      "case": "read refuses unsupported DELETE",
+      "status": 403
+    },
+    {
+      "case": "read refuses unsupported OPTIONS",
+      "status": 403
+    },
+    {
+      "case": "read refuses unsupported PATCH",
+      "status": 403
+    },
+    {
+      "case": "read absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "read cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "read form content refused",
+      "status": 415
+    },
+    {
+      "case": "read missing session refused",
+      "status": 401
+    },
+    {
+      "case": "read exact body cap accepted",
+      "status": 200
+    },
+    {
+      "case": "read body cap plus one refused",
+      "status": 413
+    },
+    {
+      "case": "read query cannot choose a different upstream",
+      "status": 200
+    },
+    {
+      "case": "review/read exact governed POST preserves custody",
+      "status": 200
+    },
+    {
+      "case": "review/read refuses unsupported GET",
+      "status": 403
+    },
+    {
+      "case": "review/read refuses unsupported HEAD",
+      "status": 403
+    },
+    {
+      "case": "review/read refuses unsupported PUT",
+      "status": 403
+    },
+    {
+      "case": "review/read refuses unsupported DELETE",
+      "status": 403
+    },
+    {
+      "case": "review/read refuses unsupported OPTIONS",
+      "status": 403
+    },
+    {
+      "case": "review/read refuses unsupported PATCH",
+      "status": 403
+    },
+    {
+      "case": "review/read absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "review/read cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "review/read form content refused",
+      "status": 415
+    },
+    {
+      "case": "review/read missing session refused",
+      "status": 401
+    },
+    {
+      "case": "review/read exact body cap accepted",
+      "status": 200
+    },
+    {
+      "case": "review/read body cap plus one refused",
+      "status": 413
+    },
+    {
+      "case": "review/read query cannot choose a different upstream",
+      "status": 200
+    },
+    {
+      "case": "mcp exact governed POST preserves custody",
+      "status": 200
+    },
+    {
+      "case": "mcp refuses unsupported GET",
+      "status": 403
+    },
+    {
+      "case": "mcp refuses unsupported HEAD",
+      "status": 403
+    },
+    {
+      "case": "mcp refuses unsupported PUT",
+      "status": 403
+    },
+    {
+      "case": "mcp refuses unsupported DELETE",
+      "status": 403
+    },
+    {
+      "case": "mcp refuses unsupported OPTIONS",
+      "status": 403
+    },
+    {
+      "case": "mcp refuses unsupported PATCH",
+      "status": 403
+    },
+    {
+      "case": "mcp absent origin refused",
+      "status": 403
+    },
+    {
+      "case": "mcp cross-origin refused",
+      "status": 403
+    },
+    {
+      "case": "mcp form content refused",
+      "status": 415
+    },
+    {
+      "case": "mcp missing session refused",
+      "status": 401
+    },
+    {
+      "case": "mcp exact body cap accepted",
+      "status": 200
+    },
+    {
+      "case": "mcp body cap plus one refused",
+      "status": 413
+    },
+    {
+      "case": "mcp query cannot choose a different upstream",
+      "status": 200
+    },
+    {
+      "case": "catalogue is read only",
+      "status": 403
+    },
+    {
+      "case": "shadow is write only",
+      "status": 403
+    },
+    {
+      "case": "unknown or service-only API never serves fallback /api/pilot/compute/unknown",
+      "status": 404
+    },
+    {
+      "case": "unknown or service-only API never serves fallback /api/pilot/review/unknown",
+      "status": 404
+    },
+    {
+      "case": "unknown or service-only API never serves fallback /api/pilot/state/unknown",
+      "status": 404
+    },
+    {
+      "case": "unknown or service-only API never serves fallback /api/pilot/packages/unknown",
+      "status": 404
+    },
+    {
+      "case": "unknown or service-only API never serves fallback /api/pilot/metrics",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/pilot/read/",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/pilot/read/unknown",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/pilot/review/read/",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/pilot/review/read/unknown",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/pilot/mcp/",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/pilot/mcp/unknown",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/pilot/review/health",
+      "status": 404
+    },
+    {
+      "case": "unadmitted read suffix or fixture API stays closed /api/foundation/state",
+      "status": 404
+    },
+    {
+      "case": "status query uses same protected route",
+      "status": 200
+    },
+    {
+      "case": "exact TLS terminator scheme accepted",
+      "status": 200
+    },
+    {
+      "case": "unrecognized scheme cannot manufacture trusted origin",
+      "status": 403
+    },
+    {
+      "case": "same-origin frame allowed only for twin.html",
+      "status": 200
+    },
+    {
+      "case": "frame document still needs authenticated session twin.html",
+      "status": 401
+    },
+    {
+      "case": "same-origin frame allowed only for scene.html",
+      "status": 200
+    },
+    {
+      "case": "frame document still needs authenticated session scene.html",
+      "status": 401
+    },
+    {
+      "case": "same-origin frame allowed only for industrial.html",
+      "status": 200
+    },
+    {
+      "case": "frame document still needs authenticated session industrial.html",
+      "status": 401
+    },
+    {
+      "case": "same-origin frame allowed only for instrument-workbench.html",
+      "status": 200
+    },
+    {
+      "case": "frame document still needs authenticated session instrument-workbench.html",
+      "status": 401
+    },
+    {
+      "case": "root and unlisted documents stay frame denied /",
+      "status": 200
+    },
+    {
+      "case": "root and unlisted documents stay frame denied /index.html",
+      "status": 200
+    },
+    {
+      "case": "root and unlisted documents stay frame denied /unknown",
+      "status": 200
+    },
+    {
+      "case": "root and unlisted documents stay frame denied /twin.html/extra",
+      "status": 200
+    },
+    {
+      "case": "root and unlisted documents stay frame denied /oauth2/sign_in",
+      "status": 401
+    }
+  ],
+  "configurationDigests": {
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "8f42ed8355f01fecc65ab7f836698f2cad94c69dc9b8e41c0448910b6dc6e327",
+    "platform/industrial-data-platform/src/app/api/[...path]/route.ts": "2becce0cec251bbbbcd380a934884bd8c9389ffc815040c89386ee275e5dae9d",
+    "scripts/verify-instrument-gateway.py": "e9c761dad4ee395fc5927fd7d54f18ae7545e3cff803b79571f94b1c1350fe14",
+    "deploy/twin/nginx.conf": "e79f7f105f5bbf4879415b280a5cf5a0c7edcb6c2379a26566123896f3242916",
+    "deploy/twin/instrument-api.inc": "802d923d68ee934a063bc3cf9ba2a2a5255c8b17491aa032831b746e8f638662"
+  },
+  "deploymentBoundary": {
+    "app": {
+      "hostIp": "127.0.0.1",
+      "port": 4317,
+      "fixtureApisDisabled": true
+    },
+    "reviewer": {
+      "hostIp": "127.0.0.1",
+      "port": 4318,
+      "fixtureApisDisabled": true,
+      "soleSecret": "postgres_reviewer_url"
+    }
+  },
+  "result": "passed",
+  "scope": "actual-nginx-with-isolated-synthetic-auth-api-and-separate-reviewer",
+  "limitations": [
+    "Synthetic session tokens; no real OIDC, database authorization, application payload validation or production deployment is qualified.",
+    "Static fixture documents prove gateway framing headers and authentication, not application rendering.",
+    "Normalized Compose checks qualify configuration only; reviewer fixture rejection at application runtime requires separate backend integration evidence."
+  ]
+}

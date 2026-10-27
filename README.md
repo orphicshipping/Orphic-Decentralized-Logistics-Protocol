@@ -2,7 +2,7 @@
 
 The default entry is now **one control panel and query/command terminal**. It connects the geographic twin, 3D scenes, scientific instruments, temporal state, package delivery/corrections, action reviews and run inspection through the existing governed backend. The retained geographic client is available at `twin.html`.
 
-The shared catalog currently declares **97 versioned methods**. Runtime, retained source, tenant, permission and review checks still determine whether a particular invocation can execute or release data. Model-generated, simulated and observed records keep their separate provenance. This is locally verified development/pilot machinery; production qualification remains open.
+The shared catalog currently declares **99 versioned methods**, including bounded vehicle-routing checks/search and terminal-event simulation. Runtime, retained source, tenant, permission and review checks still determine whether a particular invocation can execute or release data. Model-generated, simulated and observed records keep their separate provenance. This is locally verified development/pilot machinery; production qualification remains open.
 
 Start with the [unified operating model and command reference](docs/UNIFIED-OPERATING-WORKSPACE.md), [local completion register](docs/LOCAL-COMPLETION.md), [archive comparison](docs/UPLOADED-SYSTEM-COMPARISON.md) and [gateway contract](docs/CONTROL-PANEL-GATEWAY.md).
 
@@ -16,6 +16,8 @@ npm run dev
 Development API routes proxy only to loopback backend port 4317 and the separate reviewer on 4318. Those services need their configured local PostgreSQL, object storage and authenticated runtime/session. The production gateway uses its existing OIDC cookie session and server-supplied tokens. Opening the control panel makes no backend requests. Static hosting includes all visual workspaces and pinned display models; authenticated APIs require the server stack.
 
 Try `help`, `catalog`, `open twin`, `method <operation-id>` or `status <job-id>`. `stage <target>` previews the exact JSON editor body. Package delivery is also previewed because its GET records a release. Every action retains the existing server authority checks.
+
+The inspector's fresh export reopens the selected resource with current permissions and records linked export custody. It requires `pilot:export` plus the original resource permissions; a delivered package rechecks its recipient grant and reviews. A bounded read-only MCP HTTP profile uses the same retained-read boundary. See the [read-surface map](docs/READ-SURFACE-COVERAGE.md) for exact scope and remaining work.
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 

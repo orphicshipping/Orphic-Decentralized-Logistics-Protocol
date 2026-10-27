@@ -1,6 +1,8 @@
 node_modules/
 dist/
 *.log
+__pycache__/
+*.py[cod]
 
 # Local development notes
 .private/

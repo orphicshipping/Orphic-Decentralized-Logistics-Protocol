@@ -29,6 +29,10 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
 COPY index.html twin.html scene.html industrial.html instrument-workbench.html scene-models.json tsconfig.json vite.config.ts ./
 COPY scripts ./scripts
 COPY tests ./tests
+# Boundary tests validate the same deployment files shipped in the final image.
+COPY deploy/twin/nginx.conf deploy/twin/instrument-api.inc ./deploy/twin/
+COPY platform/industrial-data-platform/deploy/pilot/compose.yml ./platform/industrial-data-platform/deploy/pilot/compose.yml
+COPY ["platform/industrial-data-platform/src/app/api/[[]...path]/route.ts", "./platform/industrial-data-platform/src/app/api/[...path]/route.ts"]
 COPY public ./public
 COPY src ./src
 # Node's built-in fetch uses the inherited build proxy and the same verified

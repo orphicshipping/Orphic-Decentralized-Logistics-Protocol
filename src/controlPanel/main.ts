@@ -2,7 +2,7 @@ import { runtimePlatformAccessTokenProvider } from '../data/platform/accessToken
 import { identifier, record, validateCatalog } from '../instrumentWorkbench/model';
 import type { Catalog, ReadResult } from '../instrumentWorkbench/types';
 import { ControlApi } from './api';
-import { COMMAND_HELP, framePath, parseCommand, stageRequest, VIEWS, WRITE_TARGETS, WorkspaceSession, type ControlRequest, type View, type WriteTarget } from './model';
+import { COMMAND_HELP, framePath, freshExportRequest, parseCommand, stageRequest, VIEWS, WRITE_TARGETS, WorkspaceSession, type ControlRequest, type View, type WriteTarget } from './model';
 import './panel.css';
 
 const root = document.getElementById('control-panel')!;
@@ -18,6 +18,7 @@ const descriptions: Record<View, string> = {
   operations: 'Inspect run status and gateway readiness. Stage bounded requests through existing services.',
 };
 let active: View = 'overview', catalog: Catalog | null = null, pending = false, result: ReadResult | null = null;
+let exportPlan: ControlRequest | null = null;
 let commandHistory: string[] = [], historyIndex = 0, draftDialog: HTMLDialogElement | null = null;
 const workspace = new WorkspaceSession();
 const frames = new Map<View, HTMLIFrameElement>();
@@ -55,10 +56,12 @@ terminal.append(terminalHead, transcript, commandForm); content.append(terminal)
 
 const status = el('p', 'Ready for a command. No backend calls have been made.', 'os-status'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); root.append(status);
 const inspectorTitle = el('h2', 'Result inspector'), custody = el('dl'), resultBody = el('pre', 'Select a workspace or run an explicit inspection.'); resultBody.tabIndex = 0; resultBody.setAttribute('aria-label', 'Exact response JSON');
-const exportResult = button('Export inspected JSON', () => {
-  if (!result) return;
-  const href = URL.createObjectURL(new Blob([JSON.stringify(result.value, null, 2)], { type: 'application/json' }));
-  const download = el('a'); download.href = href; download.download = 'orphic-inspection.json'; download.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
+const exportResult = button('Review fresh export…', () => {
+  if (!exportPlan) throw new Error('Choose an authenticated data inspection to export.');
+  review(exportPlan, reply => {
+    const href = URL.createObjectURL(new Blob([JSON.stringify(reply.value, null, 2)], { type: 'application/json' }));
+    const download = el('a'); download.href = href; download.download = 'orphic-inspection.json'; download.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
+  });
 }); exportResult.disabled = true;
 inspector.append(el('p', 'SCOPE / LINEAGE / RESPONSE', 'os-kicker'), inspectorTitle, custody, exportResult, resultBody);
 
@@ -74,10 +77,10 @@ function log(text: string, error = false): void {
 }
 function fail(error: unknown): void { const text = error instanceof Error ? error.message : 'The request could not be completed.'; status.textContent = text; status.classList.add('os-error'); log(text, true); }
 function describe(reply: ReadResult, request: ControlRequest): void {
-  result = reply; resultBody.textContent = JSON.stringify(reply.value, null, 2); exportResult.disabled = false; custody.replaceChildren();
+  result = reply; resultBody.textContent = JSON.stringify(reply.value, null, 2); exportPlan = freshExportRequest(request); exportResult.disabled = exportPlan === null; custody.replaceChildren();
   const raw = record(reply.value), receipt = raw.readReceipt && typeof raw.readReceipt === 'object' && !Array.isArray(raw.readReceipt) ? raw.readReceipt.receiptHash : null;
   const receiptHash = reply.readReceiptHash || (typeof receipt === 'string' ? receipt : null);
-  for (const [name, value] of [['Tenant', tenant.value.trim()], ['Route', request.path], ['Purpose', request.purpose || 'Explicit mutation'], ['Read receipt', receiptHash || 'Not supplied by this response'], ['Result digest', reply.resultDigest || 'Not supplied by this response']]) custody.append(el('dt', name), el('dd', value));
+  for (const [name, value] of [['Tenant', tenant.value.trim()], ['Route', request.path], ['Purpose', request.purpose || 'Explicit mutation'], ['Read receipt', receiptHash || 'Not supplied by this response'], ['Source read receipt', reply.sourceReadReceiptHash || 'Not projected from another read'], ['Result digest', reply.resultDigest || 'Not supplied by this response'], ['Canonical response digest',reply.responseCanonicalDigest || 'Not supplied by this response']]) custody.append(el('dt', name), el('dd', value));
   inspectorTitle.textContent = request.effect === 'release' ? 'Released package' : request.method === 'POST' ? 'Request outcome' : 'Inspection result';
 }
 async function request(spec: ControlRequest, captured = workspace.capture()): Promise<ReadResult> {
@@ -90,19 +93,19 @@ async function request(spec: ControlRequest, captured = workspace.capture()): Pr
     log(`${spec.method} ${spec.path} · response received${reply.readReceiptHash ? ' · read custody recorded' : ''}`); return reply;
   } finally { pending = false; execute.disabled = false; }
 }
-function review(spec: ControlRequest): void {
+function review(spec: ControlRequest, completed?: (reply: ReadResult) => void): void {
   const captured = workspace.capture(), snapshot = structuredClone(spec);
   if (draftDialog) throw new Error('Close the current exact-request review first.');
   const dialog = el('dialog', '', 'os-dialog'); draftDialog = dialog;
   const heading = el('h2', snapshot.effect === 'release' ? 'Review package release' : 'Review exact request'); heading.id = 'os-review-heading'; dialog.setAttribute('aria-labelledby', heading.id);
   dialog.append(el('p', 'EXACT REQUEST / SELECTED TENANT', 'os-kicker'), heading,
-    el('p', snapshot.effect === 'release' ? 'This GET releases a package to your authenticated recipient identity and creates delivery custody. Current grants and reviews are checked again by the server.' : 'Confirmation sends the exact body shown below. A timeout or tenant change does not prove that a sent request was rolled back. Inspect its identifiers before retrying.'),
+    el('p', snapshot.purpose === 'read-surface:export' ? 'This reopens the exact selected resource using current permissions and records export custody. Exporting a delivered package rechecks the current grant and reviews. Previously cached bytes will not be downloaded.' : snapshot.effect === 'release' ? 'This GET releases a package to your authenticated recipient identity and creates delivery custody. Current grants and reviews are checked again by the server.' : 'Confirmation sends the exact body shown below. A timeout or tenant change does not prove that a sent request was rolled back. Inspect its identifiers before retrying.'),
     el('pre', JSON.stringify({ tenantId: captured.tenantId, ...snapshot }, null, 2)));
   const actions = el('div', '', 'os-dialog-actions');
   const cancel = button('Cancel', () => dialog.close());
   const confirm = button(snapshot.effect === 'release' ? 'Confirm this release' : 'Confirm this exact request', async () => {
     captured.assertCurrent(); confirm.disabled = true; cancel.disabled = true;
-    try { await request(snapshot, captured); dialog.close(); } catch (error) { fail(error); dialog.close(); }
+    try { const reply = await request(snapshot, captured); captured.assertCurrent(); completed?.(reply); dialog.close(); } catch (error) { fail(error); dialog.close(); }
   }, 'os-primary');
   actions.append(cancel, confirm); dialog.append(actions); document.body.append(dialog);
   dialog.addEventListener('close', () => { dialog.remove(); if (draftDialog === dialog) draftDialog = null; command.focus(); });
@@ -175,7 +178,7 @@ async function run(raw: string): Promise<void> {
     if (pending) throw new Error('Another request is pending. Wait for its outcome.');
     const parsed = parseCommand(raw); log(`› ${raw || 'help'}`); if (raw.trim()) { commandHistory.push(raw); if (commandHistory.length > 100) commandHistory.shift(); historyIndex = commandHistory.length; }
     command.value = '';
-    if (parsed.kind === 'clear') { transcript.replaceChildren(); result = null; resultBody.textContent = 'No inspection selected.'; custody.replaceChildren(); exportResult.disabled = true; return; }
+    if (parsed.kind === 'clear') { transcript.replaceChildren(); result = null; exportPlan = null; resultBody.textContent = 'No inspection selected.'; custody.replaceChildren(); exportResult.disabled = true; return; }
     if (parsed.kind === 'help') { log(COMMAND_HELP); return; }
     if (parsed.kind === 'open') { open(parsed.view); return; }
     if (parsed.kind === 'stage') { if (!editorPanel.isConnected) open('operations'); prepare(parsed.target); return; }
@@ -188,7 +191,7 @@ async function run(raw: string): Promise<void> {
     }
     if (parsed.kind === 'method') {
       const method = catalog?.transformations.find(item => item.id === parsed.id); if (!method) throw new Error('Inspect the catalog first, then choose an exact operation ID from that response.');
-      inspectorTitle.textContent = method.id; resultBody.textContent = JSON.stringify(method, null, 2); result = null; exportResult.disabled = true; open('instruments', method.id); return;
+      inspectorTitle.textContent = method.id; resultBody.textContent = JSON.stringify(method, null, 2); result = null; exportPlan = null; exportResult.disabled = true; open('instruments', method.id); return;
     }
     if (parsed.kind === 'twin' || parsed.kind === 'scene') {
       open(parsed.kind); const frame = frames.get(parsed.kind);
@@ -202,7 +205,7 @@ async function run(raw: string): Promise<void> {
 
 tenant.addEventListener('input', () => {
   workspace.change(tenant.value.trim()); draftDialog?.close();
-  for (const frame of frames.values()) { frame.src = 'about:blank'; frame.remove(); } frames.clear(); catalog = null; result = null;
+  for (const frame of frames.values()) { frame.src = 'about:blank'; frame.remove(); } frames.clear(); catalog = null; result = null; exportPlan = null;
   editor.value = ''; command.value = ''; commandHistory = []; historyIndex = 0; transcript.replaceChildren(); custody.replaceChildren(); resultBody.textContent = 'Tenant changed. Previous responses, drafts and workspace views were cleared.'; exportResult.disabled = true;
   status.textContent = 'Tenant changed. Sent requests may still exist under their original tenant; no response from the old scope will be displayed.'; open('overview');
 });

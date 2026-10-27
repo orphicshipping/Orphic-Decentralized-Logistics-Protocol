@@ -22,7 +22,8 @@ BEGIN
   END IF;
 END $$;
 SELECT format('CREATE DATABASE %I', name)
-FROM unnest(ARRAY['ledger_api_rehearsal','ledger_replay_rehearsal','ledger_catalog_rehearsal','ledger_acquire_rehearsal']) AS name
+FROM unnest(ARRAY['ledger_api_rehearsal','ledger_replay_rehearsal','ledger_catalog_rehearsal','ledger_acquire_rehearsal',
+  'ledger_product_rehearsal','ledger_temporal_rehearsal','ledger_read_recovery_rehearsal']) AS name
 WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = name)
 \gexec
 SQL

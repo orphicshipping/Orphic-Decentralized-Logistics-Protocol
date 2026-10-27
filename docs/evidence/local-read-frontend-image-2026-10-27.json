@@ -1,0 +1,275 @@
+{
+  "contract": "orphic.frontend-image-local-qualification.v1",
+  "recordedAt": "2026-10-27T21:41:15.816246+00:00",
+  "gitBase": "cce21ece6f62cc1d361e21f133ab2ae97b1d804c",
+  "imageTag": "orphic-read-control-panel:local-20261027-98d7fa032eb7",
+  "imageId": "sha256:727a011d70d028fd93022cbce7dae2fd93d6d606ff3a6a0b5331eee514a6ab7a",
+  "configuredUser": "101",
+  "sourceInputsManifest": "docs/evidence/local-read-frontend-inputs-2026-10-27.json",
+  "sourceInputsManifestSha256": "88b7abea804c3473dc0174fcf653167bb8abeb7d12103df231a7746a4e312240",
+  "sourceTreeSha256": "98d7fa032eb72acb95b76f16409ba11ed6695fdbeb6dfed2e4b5eb184d06aec5",
+  "inputCount": 115,
+  "sourceInputsUnchangedDuringBuild": true,
+  "build": {
+    "exitCode": 0,
+    "testSummary": {
+      "tests": 362,
+      "passed": 362,
+      "failed": 0,
+      "skipped": 0
+    },
+    "logSha256": "469360d9b3f254f9f36d476869efcb5b0fcf3a22daf5f9992dd273ecb4cb2338",
+    "proxyTrust": "managed proxy defaults and mounted CA; TLS verification enabled",
+    "localLog": ".private/gateway/read-frontend-image-2026-10-27.log"
+  },
+  "entries": {
+    "index.html": {
+      "sha256": "fe76ce0c5e9084766b35315eb86f844b3cb1089320e1ad8d02a8c9f146114e91",
+      "bundledReferences": 4
+    },
+    "twin.html": {
+      "sha256": "4d68a6487d3ef7c850fa1fdd5d3bb0639a22ad20775e0c1dc3e7f116a09c5fa1",
+      "bundledReferences": 7
+    },
+    "scene.html": {
+      "sha256": "9dc79947f08e5823585598abfbdfaa0fd723ba9de9020431d0459ca97b1273b3",
+      "bundledReferences": 8
+    },
+    "industrial.html": {
+      "sha256": "fa3d4d2a2aa941e08dec4e70fc6fe8f18c95c2a4373043cbdfef7c74f145bcf9",
+      "bundledReferences": 6
+    },
+    "instrument-workbench.html": {
+      "sha256": "805194a384c097b6d20bb4e8bfb832059759e46804a3f1cc5abba138813bd6c4",
+      "bundledReferences": 5
+    }
+  },
+  "pinnedModels": [
+    {
+      "file": "b789.glb",
+      "bytes": 470200,
+      "gitBlob": "be9849d742e9d9a101f5a0d1661ced051f5a3261",
+      "sha256": "182963a700f02102c8aa3a11e467a33df383cdf1c58418e561104439dfec61af"
+    },
+    {
+      "file": "atr72.glb",
+      "bytes": 263948,
+      "gitBlob": "8946dc39c5761efc87973f4b42060a30e5a8a701",
+      "sha256": "4641e4cd87015dfcbd94d6ec2f1f0a1d6423d814413ce6df8e8f874cb96b1915"
+    },
+    {
+      "file": "citation2.glb",
+      "bytes": 562036,
+      "gitBlob": "2ec47d6dcdaac64895b11684db50d853ecf69061",
+      "sha256": "5c8a7a98cdbb24faac928370df7f3adc03da8388663a6bb856b59366d271af1e"
+    },
+    {
+      "file": "bell206.glb",
+      "bytes": 320788,
+      "gitBlob": "029fe13398f900291f105185e629b02758e45635",
+      "sha256": "6a47c8b2c13106e40219483598ef772da35b63261688406f427f24c5a8f92027"
+    },
+    {
+      "file": "mq9.glb",
+      "bytes": 542880,
+      "gitBlob": "47bc21f91b83f3f1624440fb6dfed376f1c3170b",
+      "sha256": "18e8588f44ed4522f838b5d1ce1ead6ef4c08dc5536e21cf7f2d8e60b045ad35"
+    }
+  ],
+  "attributionMatchesSourceManifest": true,
+  "nginxConfigurationMatchesSourceInputs": true,
+  "nginxSyntaxCheck": "passed",
+  "internalReviewPayloadAbsent": true,
+  "gatewayQualification": {
+    "file": "docs/evidence/local-read-image-gateway-2026-10-27.json",
+    "sha256": "8b613c42a4b3e6af561338286587c3d871cf4a870e56bbbbfb05b12587eab51b",
+    "cases": 140,
+    "result": "passed"
+  },
+  "limitations": [
+    "No production deployment, real OIDC validation, database authorization or rendered browser workflow is qualified by this image checkpoint.",
+    "Source base commit plus the hashed input manifest identify the build; these changes are not yet committed or pushed."
+  ],
+  "staticHttpQualification": {
+    "result": "passed",
+    "scope": "actual built image static documents and assets with synthetic session peer; no HTML fixture override",
+    "checks": [
+      {
+        "path": "index.html",
+        "status": 200,
+        "contentSha256": "fe76ce0c5e9084766b35315eb86f844b3cb1089320e1ad8d02a8c9f146114e91"
+      },
+      {
+        "path": "index.html",
+        "withoutSession": true,
+        "status": 401
+      },
+      {
+        "path": "twin.html",
+        "status": 200,
+        "contentSha256": "4d68a6487d3ef7c850fa1fdd5d3bb0639a22ad20775e0c1dc3e7f116a09c5fa1"
+      },
+      {
+        "path": "twin.html",
+        "withoutSession": true,
+        "status": 401
+      },
+      {
+        "path": "scene.html",
+        "status": 200,
+        "contentSha256": "9dc79947f08e5823585598abfbdfaa0fd723ba9de9020431d0459ca97b1273b3"
+      },
+      {
+        "path": "scene.html",
+        "withoutSession": true,
+        "status": 401
+      },
+      {
+        "path": "industrial.html",
+        "status": 200,
+        "contentSha256": "fa3d4d2a2aa941e08dec4e70fc6fe8f18c95c2a4373043cbdfef7c74f145bcf9"
+      },
+      {
+        "path": "industrial.html",
+        "withoutSession": true,
+        "status": 401
+      },
+      {
+        "path": "instrument-workbench.html",
+        "status": 200,
+        "contentSha256": "805194a384c097b6d20bb4e8bfb832059759e46804a3f1cc5abba138813bd6c4"
+      },
+      {
+        "path": "instrument-workbench.html",
+        "withoutSession": true,
+        "status": 401
+      },
+      {
+        "path": "assets/OrbitControls-D2ode4U6.js",
+        "status": 200,
+        "bytes": 19111
+      },
+      {
+        "path": "assets/accessToken-B7pnIiU3.js",
+        "status": 200,
+        "bytes": 1018
+      },
+      {
+        "path": "assets/control-B9XNrlxm.css",
+        "status": 200,
+        "bytes": 7162
+      },
+      {
+        "path": "assets/control-DQqIBwa1.js",
+        "status": 200,
+        "bytes": 27474
+      },
+      {
+        "path": "assets/embedded-Dow13Tnt.js",
+        "status": 200,
+        "bytes": 1174
+      },
+      {
+        "path": "assets/industrial-B2L9cvAn.css",
+        "status": 200,
+        "bytes": 3432
+      },
+      {
+        "path": "assets/industrial-BcTukO9c.js",
+        "status": 200,
+        "bytes": 23322
+      },
+      {
+        "path": "assets/instruments-BL_7OGOV.css",
+        "status": 200,
+        "bytes": 8912
+      },
+      {
+        "path": "assets/instruments-DWfze1oJ.js",
+        "status": 200,
+        "bytes": 32518
+      },
+      {
+        "path": "assets/model-Bfrl51eQ.js",
+        "status": 200,
+        "bytes": 15445
+      },
+      {
+        "path": "assets/projection-Bmdu6zo8.js",
+        "status": 200,
+        "bytes": 579612
+      },
+      {
+        "path": "assets/scene-BdOtgOdg.js",
+        "status": 200,
+        "bytes": 97152
+      },
+      {
+        "path": "assets/scene-ZlAWS0tX.css",
+        "status": 200,
+        "bytes": 7151
+      },
+      {
+        "path": "assets/twin-BYuJY2nU.js",
+        "status": 200,
+        "bytes": 106420
+      },
+      {
+        "path": "assets/twin-C_IBGsDP.css",
+        "status": 200,
+        "bytes": 10853
+      },
+      {
+        "path": "assets/world-CTG3pC0Q.js",
+        "status": 200,
+        "bytes": 84947
+      },
+      {
+        "path": "assets/world-WR66pcQr.css",
+        "status": 200,
+        "bytes": 11976
+      },
+      {
+        "path": "models/b789.glb",
+        "status": 200,
+        "contentSha256": "182963a700f02102c8aa3a11e467a33df383cdf1c58418e561104439dfec61af"
+      },
+      {
+        "path": "models/atr72.glb",
+        "status": 200,
+        "contentSha256": "4641e4cd87015dfcbd94d6ec2f1f0a1d6423d814413ce6df8e8f874cb96b1915"
+      },
+      {
+        "path": "models/citation2.glb",
+        "status": 200,
+        "contentSha256": "5c8a7a98cdbb24faac928370df7f3adc03da8388663a6bb856b59366d271af1e"
+      },
+      {
+        "path": "models/bell206.glb",
+        "status": 200,
+        "contentSha256": "6a47c8b2c13106e40219483598ef772da35b63261688406f427f24c5a8f92027"
+      },
+      {
+        "path": "models/mq9.glb",
+        "status": 200,
+        "contentSha256": "18e8588f44ed4522f838b5d1ce1ead6ef4c08dc5536e21cf7f2d8e60b045ad35"
+      },
+      {
+        "path": "models/ATTRIBUTION.json",
+        "status": 200
+      },
+      {
+        "path": "assets/OrbitControls-D2ode4U6.js",
+        "withoutSession": true,
+        "status": 401
+      },
+      {
+        "path": "models/b789.glb",
+        "withoutSession": true,
+        "status": 401
+      }
+    ],
+    "distinctBundledAssets": 17,
+    "limits": "No browser rendering, real OIDC or backend API semantics qualified."
+  }
+}

@@ -128,7 +128,7 @@ function governedPayload(job: ComputeJob): Record<string, unknown> {
 function command(runtime: Exclude<RuntimeKind, "node">): { file: string; args: string[] } {
   if (runtime === "python") return { file: process.env.PILOT_PYTHON_BIN || "python3", args: ["python/stac_observation.py"] }
   if (runtime === "rust") return { file: process.env.PILOT_RUST_BIN || "rust/spatial-index/target/release/evidence-spatial-index", args: [] }
-  return { file: process.env.PILOT_JULIA_BIN || "julia", args: ["--project=julia", "julia/corridor_delay.jl"] }
+  return { file: process.env.PILOT_JULIA_BIN || "julia", args: ["--startup-file=no", "--project=julia", "julia/corridor_delay.jl"] }
 }
 
 async function runProcess(command: { file: string; args: string[] }, input: unknown, signal: AbortSignal): Promise<unknown> {

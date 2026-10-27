@@ -4,6 +4,7 @@ import { Pool, type PoolClient } from "pg"
 
 import { FoundationError, hashCanonical } from "../foundation/canonical"
 import { actionReviewStateSql } from "../pilot/review-state-sql"
+import { surfaceReadSchemaSql } from "../governance/surface-schema"
 import { productSchemaSql } from "../products/schema"
 import { validateDeliveryPackage, validateDeliveryGrant, validateDeliveryReceipt, type DeliveryPackage, type DeliveryGrant, type DeliveryReceipt } from "../products/delivery"
 import { validateProductCorrection, validateCorrectionNotice, validateCorrectionAcknowledgement, productCorrectionView, type ProductCorrection, type ProductCorrectionDetails } from "../products/corrections"
@@ -17,7 +18,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0007"
+export const SCALE_SCHEMA_VERSION = "0008"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -2213,7 +2214,7 @@ BEGIN
   owner_session := schema_owner IS NOT NULL AND session_user::text = schema_owner::text;
   IF schema_owner IS NULL
     OR current_user::text <> schema_owner::text
-    OR session_user::text NOT IN ('pilot_api', schema_owner::text)
+    OR session_user::text NOT IN ('pilot_api', 'pilot_reviewer', schema_owner::text)
   THEN
     RAISE EXCEPTION 'The authenticated database session cannot append API audit events.' USING ERRCODE = '42501';
   END IF;
@@ -2231,7 +2232,11 @@ BEGIN
   THEN
     RAISE EXCEPTION 'Invalid API audit capability input.' USING ERRCODE = '22023';
   END IF;
-  IF NOT owner_session THEN
+  IF session_user::text = 'pilot_reviewer' THEN
+    IF service_id_value IS DISTINCT FROM 'pilot-reviewer'
+      OR NOT ${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
+    THEN RAISE EXCEPTION 'The reviewer audit is not an exact surface read.' USING ERRCODE='42501'; END IF;
+  ELSIF NOT owner_session THEN
     IF service_id_value IS DISTINCT FROM 'pilot-api'
       OR NOT (
         (action_value IN ('compute.enqueue', 'compute.read') AND outcome_value = 'allowed' AND EXISTS (
@@ -2245,6 +2250,7 @@ BEGIN
             AND proposal.resource = 'shadow/' || resource_value
         ))
         OR ${SCALE_SCHEMA}.valid_product_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
+        OR ${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR (action_value = 'state.claim.append' AND outcome_value = 'succeeded'
           AND detail_value = jsonb_build_object('entityId', detail_value->>'entityId', 'standing', 'UNADMITTED', 'authoritative', false)
           AND EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.temporal_claim claim
@@ -2390,8 +2396,9 @@ BEGIN
     RAISE EXCEPTION 'Invalid read receipt capability input.' USING ERRCODE = '22023';
   END IF;
   IF session_user::text = 'pilot_api' THEN
-    IF surface_value <> 'api' OR decision_value <> 'ALLOWED' OR result_digest_value IS NULL OR result_count_value IS NULL
+    IF decision_value <> 'ALLOWED' OR result_digest_value IS NULL OR result_count_value IS NULL
       OR NOT (
+        (surface_value='api' AND (
         (purpose_value IN ('compute-status', 'compute-result-inspection') AND resource_value LIKE 'compute/%' AND EXISTS (
           SELECT 1 FROM ${SCALE_SCHEMA}.compute_job job
           WHERE job.tenant_id = tenant_id_value AND job.id = substring(resource_value FROM 9)
@@ -2404,18 +2411,19 @@ BEGIN
         OR (purpose_value = 'twin-inspection' AND resource_value LIKE 'twin/projections/%')
         OR (purpose_value = 'instrumentation-catalog-inspection'
           AND resource_value = 'instrumentation/catalog' AND result_count_value <= 10000)
+        )) OR ${SCALE_SCHEMA}.valid_surface_read_v1(tenant_id_value,subject_value,surface_value,purpose_value,resource_value,result_digest_value,result_count_value)
       )
     THEN
       RAISE EXCEPTION 'The API read receipt is not bound to an allowed read purpose and resource.' USING ERRCODE = '42501';
     END IF;
   ELSIF session_user::text = 'pilot_reviewer' THEN
-    IF surface_value <> 'api' OR purpose_value <> 'review-action-status' OR decision_value <> 'ALLOWED'
-      OR result_digest_value IS NULL OR result_count_value IS NULL
-      OR resource_value !~ '^actions/[0-9a-f]{64}$'
-      OR NOT EXISTS (
+    IF decision_value <> 'ALLOWED' OR result_digest_value IS NULL OR result_count_value IS NULL
+      OR NOT ((surface_value='api' AND purpose_value='review-action-status'
+      AND resource_value ~ '^actions/[0-9a-f]{64}$'
+      AND EXISTS (
         SELECT 1 FROM ${SCALE_SCHEMA}.action_proposal proposal
         WHERE proposal.tenant_id = tenant_id_value AND proposal.action_digest = substring(resource_value FROM 9)
-      )
+      )) OR ${SCALE_SCHEMA}.valid_surface_read_v1(tenant_id_value,subject_value,surface_value,purpose_value,resource_value,result_digest_value,result_count_value))
     THEN
       RAISE EXCEPTION 'The reviewer receipt is not bound to an exact action-status read.' USING ERRCODE = '42501';
     END IF;
@@ -2694,6 +2702,7 @@ REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.metrics_current_month_costs_v1() FROM PUB
 ${temporalSchemaSql(SCALE_SCHEMA)}
 ${actionReviewStateSql(SCALE_SCHEMA)}
 ${productSchemaSql(SCALE_SCHEMA)}
+${surfaceReadSchemaSql(SCALE_SCHEMA)}
 
 ALTER TABLE ${SCALE_SCHEMA}.worker_contract_binding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
@@ -2968,6 +2977,7 @@ BEGIN
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_record_action_proposal_v1(text, text, text, text, text, text, text, text, jsonb, timestamptz) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_append_audit_v1(text, text, text, text, text, text, jsonb, timestamptz) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.record_read_receipt_v1(text, text, text, text, text, text, text, integer, timestamptz) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.project_read_receipt_v1(text,text,text,text) TO pilot_api;
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_metrics') THEN
     REVOKE ALL ON SCHEMA ${SCALE_SCHEMA} FROM pilot_metrics;
@@ -2987,6 +2997,7 @@ BEGIN
     GRANT SELECT ON ${SCALE_SCHEMA}.action_proposal, ${SCALE_SCHEMA}.action_review, ${SCALE_SCHEMA}.action_review_revocation TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.current_action_reviews_v1(text,text,timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.record_read_receipt_v1(text, text, text, text, text, text, text, integer, timestamptz) TO pilot_reviewer;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.project_read_receipt_v1(text,text,text,text) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.reviewer_record_action_review_v1(text, text, text, text, text, text, text, timestamptz, timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.reviewer_revoke_action_review_v1(text, bigint, text, text, timestamptz) TO pilot_reviewer;
   END IF;
@@ -2994,7 +3005,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('0006'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('0007'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -4109,6 +4120,16 @@ export class PostgresComputeStore {
         refused,
         missing,
       }
+    })
+  }
+
+  async projectReadReceipt(input: { tenantId: string; subject: string; sourceReadReceiptHash: string; surface: Exclude<ReadSurface, "api"> }): Promise<{ seq: number; receiptHash: string; sourceReadReceiptHash: string; surface: string; purpose: string; sourcePurpose: string; resource: string; resultDigest: string; resultCount: number }> {
+    if (!bounded(input.tenantId,128) || !bounded(input.subject,256) || !digest(input.sourceReadReceiptHash) || !["ui","export","dossier","graph","object","mcp"].includes(input.surface)) throw new FoundationError("read-surface", "An exact authenticated source read and supported surface are required.")
+    return this.transaction(async client => {
+      await client.query("SELECT set_config('app.tenant_id',$1,true)", [input.tenantId])
+      const result = await client.query<{ value: { seq: number; receiptHash: string; sourceReadReceiptHash: string; surface: string; purpose: string; sourcePurpose: string; resource: string; resultDigest: string; resultCount: number } }>(
+        `SELECT ${SCALE_SCHEMA}.project_read_receipt_v1($1,$2,$3,$4) AS value`, [input.tenantId,input.subject,input.sourceReadReceiptHash,input.surface])
+      return result.rows[0].value
     })
   }
 

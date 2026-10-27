@@ -4,6 +4,7 @@ import { loadPilotConfig } from "@/pilot/config"
 import { MAX_RETAINED_OBSERVATION_BYTES, retainedObservationReferences, validateRetainedObservationEnvelope } from "@/pilot/governed-compute"
 import { PilotObjectStore } from "@/pilot/object-store"
 import { readPilotRequest } from "@/pilot/request-json"
+import { requirePilotRead } from "@/pilot/read-policy"
 import { PostgresComputeStore } from "@/scaling/postgres"
 import { reconstructState, temporalIdentifier } from "@/state/bitemporal"
 import { prepareTemporalDraft } from "@/state/temporal-draft"
@@ -36,9 +37,7 @@ export async function GET(request: Request) {
   try {
     const config = loadPilotConfig()
     const principal = await authenticatePilotRequest(request, config.oidc, ["pilot:state-read"])
-    if (request.headers.get("x-read-purpose") !== purpose) throw new FoundationError("read-purpose", `State reads require the exact ${purpose} purpose.`, 403)
-    const query = new URL(request.url).searchParams
-    if ([...query.keys()].length !== 3 || ["entityId", "validAt", "knownAt"].some((key) => query.getAll(key).length !== 1)) throw new FoundationError("temporal-query", "State reads require exactly entityId, validAt and knownAt.")
+    const query = requirePilotRead(request, "state")
     const entityId = query.get("entityId")
     if (!temporalIdentifier(entityId)) throw new FoundationError("temporal-query", "State reads need a bounded entityId.")
     const scope = { tenantId: principal.tenantId, validAt: query.get("validAt")!, knownAt: query.get("knownAt")! }

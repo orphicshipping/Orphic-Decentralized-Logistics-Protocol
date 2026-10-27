@@ -1840,18 +1840,20 @@
       "NOT_STARTED": 7,
       "LATENT": 5
     },
-    "evidence": "docs/evidence/local-unified-verification-2026-10-27.json",
+    "evidence": "docs/evidence/local-read-verification-2026-10-27.json",
     "completedScope": "T12 immutable tenant temporal history; T13 immutable packages/grants/releases/correction-specific notice custody; shared control panel and typed terminal; ten additional registered native methods. See each bounded proof and separate broad operational backlog.",
-    "nextLocalTask": "T14 permissioned read-surface coverage, then T15 acquisition scheduling",
+    "nextLocalTask": "T14 remaining bounded observation inspection and denied-read custody, then T15 acquisition scheduling",
     "externalSetup": "Deferred until locally constructible work is complete.",
     "additionalLocalWork": {
       "controlPanel": "default root entry, four isolated retained views, fixed command grammar and exact preview before writes/releases",
-      "methodCatalog": 97,
-      "schemaVersion": "0007",
+      "methodCatalog": 99,
+      "schemaVersion": "0008",
       "runtimeTables": 26,
       "nativeRuntimes": "Python/Rust/Julia numerical tests and host bridges executed; full image set remains separate",
-      "browserEvidence": "docs/evidence/local-control-browser-2026-10-27.json",
-      "imageEvidence": "docs/evidence/local-control-image-2026-10-27.json",
+      "browserEvidence": "docs/evidence/local-read-browser-2026-10-27.json",
+      "imageEvidence": "docs/evidence/local-read-frontend-image-2026-10-27.json",
+      "readCoverage": "Typed current-resource UI/export/dossier/object/graph/MCP projections append linked PostgreSQL custody. Fresh exports recheck current resource roles and reviewed recipient grants. Ordinary GETs keep API receipts; raw observation reads, durable denial receipts and standalone external MCP connection remain partial.",
+      "sourceBatch": "Bounded routing.vehicle-routing and logistics.terminal-events registered through existing worker custody; ten-family Julia closure preflight remains unregistered. Native corridor uncertainty and startup guards qualified.",
       "limits": "No overall 100% completion, production authorization, field-model accuracy or complete immutable release qualification is inferred."
     }
   }

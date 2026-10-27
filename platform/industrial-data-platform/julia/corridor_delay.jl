@@ -18,12 +18,12 @@ function require_string(value, message)
 end
 
 function require_number(value, message)
-    value isa Real && isfinite(value) || throw(ArgumentError(message))
+    value isa Real && !(value isa Bool) && isfinite(value) || throw(ArgumentError(message))
     Float64(value)
 end
 
 function require_integer(value, message)
-    value isa Integer || throw(ArgumentError(message))
+    value isa Integer && !(value isa Bool) || throw(ArgumentError(message))
     Int(value)
 end
 
@@ -48,9 +48,12 @@ function project_corridor_delay(request::AbstractDict; request_digest::Union{Not
         raw_utilization = get(observation, "utilization", nothing)
         utilization = raw_utilization === nothing ? nothing : require_number(raw_utilization, "Utilization must be finite or explicitly missing.")
         utilization === nothing || utilization >= 0 || throw(ArgumentError("Utilization cannot be negative."))
-        raw_uncertainty = get(observation, "uncertainty", 0.0)
-        uncertainty = raw_uncertainty === nothing ? 0.0 : require_number(raw_uncertainty, "Uncertainty must be finite.")
-        uncertainty >= 0 || throw(ArgumentError("Uncertainty cannot be negative."))
+        raw_uncertainty = get(observation, "uncertainty", nothing)
+        if utilization !== nothing && raw_uncertainty === nothing
+            throw(ArgumentError("Observed utilization needs explicit uncertainty; unknown uncertainty cannot be substituted with zero."))
+        end
+        uncertainty = raw_uncertainty === nothing ? nothing : require_number(raw_uncertainty, "Uncertainty must be finite.")
+        uncertainty === nothing || uncertainty >= 0 || throw(ArgumentError("Uncertainty cannot be negative."))
         (sourceId=source_id, position=position, utilization=utilization, uncertainty=uncertainty)
     end
 
@@ -80,7 +83,7 @@ function project_corridor_delay(request::AbstractDict; request_digest::Union{Not
     10 <= ensemble_size <= 100_000 || throw(ArgumentError("Ensemble size must be between 10 and 100000."))
 
     utilization_interpolation = interpolate((positions,), [Float64(observation.utilization) for observation in present], Gridded(Linear()))
-    uncertainty_interpolation = interpolate((positions,), [observation.uncertainty for observation in present], Gridded(Linear()))
+    uncertainty_interpolation = interpolate((positions,), [Float64(observation.uncertainty) for observation in present], Gridded(Linear()))
     rng = MersenneTwister(random_seed)
     minimum_position = first(positions)
     maximum_position = last(positions)

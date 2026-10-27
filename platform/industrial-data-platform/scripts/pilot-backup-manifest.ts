@@ -16,7 +16,7 @@ const MAX_COMPONENT_BYTES = 40 * 1024 * 1024 * 1024
 
 export type BackupCheckpoint = {
   contract: "pilot.backup-checkpoint.v1"
-  schemaVersion: "0007"
+  schemaVersion: "0008"
   walLsn: string
   activeJobs: 0
   unpublishedOutbox: 0
@@ -223,7 +223,7 @@ export function validateBackupVerification(value: unknown): BackupVerification {
 
 function validateCheckpoint(value: unknown): BackupCheckpoint {
   if (!plain(value) || !exactKeys(value, new Set(["contract", "schemaVersion", "walLsn", "activeJobs", "unpublishedOutbox", "inFlightOutbox", "jobCount", "outboxCount", "succeededJobs", "jobWatermark", "outboxWatermark"]))) throw new Error("Backup checkpoint has an invalid shape.")
-  if (value.contract !== "pilot.backup-checkpoint.v1" || value.schemaVersion !== "0007" || typeof value.walLsn !== "string" || !WAL_LSN.test(value.walLsn)
+  if (value.contract !== "pilot.backup-checkpoint.v1" || value.schemaVersion !== "0008" || typeof value.walLsn !== "string" || !WAL_LSN.test(value.walLsn)
     || value.activeJobs !== 0 || value.unpublishedOutbox !== 0 || value.inFlightOutbox !== 0
     || !nonnegative(value.jobCount) || !nonnegative(value.outboxCount) || !nonnegative(value.succeededJobs)
     || value.succeededJobs > value.jobCount || !optionalTimestamp(value.jobWatermark) || !optionalTimestamp(value.outboxWatermark)) throw new Error("Backup checkpoint is not drained and bounded.")

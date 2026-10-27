@@ -1,0 +1,318 @@
+{
+  "contract": "orphic.read-and-logistics-local-verification.v1",
+  "recordedAt": "2026-10-27T21:56:35.550793+00:00",
+  "sourceBase": "cce21ece6f62cc1d361e21f133ab2ae97b1d804c",
+  "sourceDirtyDuringQualification": true,
+  "result": "passed",
+  "scope": "Current local read-boundary, routing/event-simulation integration, native input/profile guards and recovery checkpoint; not overall enterprise or production completion.",
+  "implementationFiles": {
+    ".dockerignore": "eac38c07fb10e12b91733b6853363b5f482939a571b3ca95af981a4f5f25bbc2",
+    ".github/workflows/ci.yml": "dc7e99e22d15f9f4e579b4818d04f02b2a8c37e0152a9dd46c9ee1d001293458",
+    "deploy/twin/Dockerfile": "f8f35a63d0675d89abd82600afaf5bee7aedd4e96fb251a101771893906cc68b",
+    "deploy/twin/instrument-api.inc": "802d923d68ee934a063bc3cf9ba2a2a5255c8b17491aa032831b746e8f638662",
+    "deploy/twin/nginx.conf": "e79f7f105f5bbf4879415b280a5cf5a0c7edcb6c2379a26566123896f3242916",
+    "platform/industrial-data-platform/.github/workflows/ci.yml": "6bcb2ca86101d95a99d5bb1f48b9a85c7914a87c227d26bdcdf41680aef74f98",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "8f42ed8355f01fecc65ab7f836698f2cad94c69dc9b8e41c0448910b6dc6e327",
+    "platform/industrial-data-platform/julia/corridor_delay.jl": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75",
+    "platform/industrial-data-platform/julia/test/runtests.jl": "988efe464a1de72c286e2dc5b11cfe241e3ce0a4692c270a3e771735c03c3a0d",
+    "platform/industrial-data-platform/package.json": "31df64a2ab9854d4e800f4af0a2618f14ae60c97ddc3b2cba787a6f5af77b0dd",
+    "platform/industrial-data-platform/python/terminal-event-simulation.requirements.txt": "707e18954616545c8e99c06f8f043f5d818e6f19998a4ab7051701848b070944",
+    "platform/industrial-data-platform/python/terminal_event_simulation.py": "6be8fc742e93fa25aeec2c23b06fd2ff54966d68382383362b34ee9dab0c664d",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "638c90145398aa57580539fd38156206fc373a794a60806e11e0c771b2deab97",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "3d862cd0a6ea4965f5e46f675ef1e56d712d51766d7c4fdb4e4c87d754403fcf",
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "24f5dbb2cde2d97417ebba35009486a795b9c050013458bec44eadbcd056f445",
+    "platform/industrial-data-platform/scripts/prepare-ci-integration-services.sh": "da6a3a725e6deb549ad4f2fa36d497c9c358eed62463c92ddd0f6dc3b50c1534",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "d116c56d42fe0b06cb8270ffe4ce11d5e44d82bbacf78f261ba78d7f3b20c515",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "ef3aed7f59120fd2363e0f7b52907ed7df6696a31c2fb76fc92a3294e3ca174d",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "469505595bd87be7aee998079bda6e45e109d07da6c4c59fcebda6e7d1e41ae2",
+    "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts": "3122c58a4886acf55c2bce418a0a53e9c35094cd8fc540dd3f081a71ad1237f7",
+    "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": "b94e0cd896bc3e6b49fb5203c471833a756d499337d21fd6fab14e68f1d4e9ac",
+    "platform/industrial-data-platform/src/app/api/pilot/read/route.ts": "6559274df99bdccc9e43bb24426c20e5dab103790c1cb8d8cb8f6ca70f316fe2",
+    "platform/industrial-data-platform/src/app/api/pilot/review/read/route.ts": "cc35c17d1cfe4cdfdf5ff48027c2ddfff0d9a7be9c3b44e385f87280fb67430f",
+    "platform/industrial-data-platform/src/app/api/pilot/review/route.ts": "649e387f8cd0cccfe555ab73611eb3524ea9c4db111270e6241d71e42d523ab8",
+    "platform/industrial-data-platform/src/app/api/pilot/shadow/route.ts": "629b53d7cd6b6ae3e12d229c6877bfba348790784f99bdf813c5757187013db5",
+    "platform/industrial-data-platform/src/app/api/pilot/state/route.ts": "f52f7c729d84d2ea7e385a86b13144cb6b8185ae12511fdb66bd0ef284115a2b",
+    "platform/industrial-data-platform/src/app/api/pilot/twin/route.ts": "2a4eae9ca9b2e3312f87e0446fa8ae0f490dbb2904810952172792c32836a03d",
+    "platform/industrial-data-platform/src/architecture/construction.ts": "c0142e5af2d597f97f9eb58bddd2c32291229639cba0ec458203b7191af0e8b7",
+    "platform/industrial-data-platform/src/governance/surface-schema.ts": "ba9e92e008be4ba35f44cb07583536bdf5badacf4f5b9a70b8f5d6c1d2003892",
+    "platform/industrial-data-platform/src/industrial/storage-design.ts": "ca7c9d86a27b5f6f1c9bb08062bf27ee67535502fa248b4dc04421fd8609fd10",
+    "platform/industrial-data-platform/src/logistics/terminal-event-simulation.ts": "ab7bcbd5aa7f75712c3f242ed7158ac8191446d4ba61bb0e571889ad7cf9d0fb",
+    "platform/industrial-data-platform/src/logistics/vehicle-routing.ts": "b194acacf668c46ad35812bf4f1426955be93cd2de5c115dca3ba0d08551ffe6",
+    "platform/industrial-data-platform/src/pilot/native-modules-rehearsal.ts": "377b3fe1026280e583aa7899d8b0120b98fd847b49f5c64e1a78c27e8e30afdc",
+    "platform/industrial-data-platform/src/pilot/operations-compute.ts": "50e87cf0a1c7dcc918ae9e192f6cc23d9dba0f0a1003081b60b2223f871aad21",
+    "platform/industrial-data-platform/src/pilot/read-policy.ts": "46a39e1e51314d11206f76e7f6f8aea374a4a6e549c1c26ad29a50ee153a9b1f",
+    "platform/industrial-data-platform/src/pilot/request-json.ts": "77321b81ba6c8b80fd08617addea2db1345d104d5482d67dfe6e83fed72691d4",
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "92a67a07cb19e0ff1fd07704bc061adb953263f4f651514f7038e464d07c66bc",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "e6afa878243549fa01df4c5fac59ecf0be5ac826ca07e541275e56a06bd3d85d",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "4581ee24273f9b032c2c6da312514b8bb71e22bcf3f1c98062735af9140bb5d3",
+    "platform/industrial-data-platform/src/scientific/julia-profile-closure.ts": "ca885a458b8805a59419ec0aa1a79f0a90275dfd440b0303503e2a3cb3c5e1bc",
+    "platform/industrial-data-platform/tests/governed-compute-e2e.test.ts": "30f4ed9cfeefea3cc47da8200a81021651aa8f8f6a0ac0ed6239a054543cbf7e",
+    "platform/industrial-data-platform/tests/julia-profile-closure.test.ts": "a1e38f0e0f95cefb0ce14ad936d55bb178be97f4691e5943183278bbf676ed70",
+    "platform/industrial-data-platform/tests/julia-runtime-isolation.test.ts": "aa0aa2e62a4819281a14f0832b86e8d4992b5d7a34c503579f1b8eabc19f3e52",
+    "platform/industrial-data-platform/tests/native-modules-integration.test.ts": "513060dc95eda4c1fe932921d865619afe69556239b4f38772b4e5ab3723d0fc",
+    "platform/industrial-data-platform/tests/operations-compute-integration.test.ts": "fa91278d732c9a0e2ff5c6d521f262ef54f22e16eec72c0a24d1ab794d0d570c",
+    "platform/industrial-data-platform/tests/operations-rehearsal.test.ts": "08336e3e4b525d18f24c18aafb9355b022963caded74c88b2c63a37b824708ba",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "46f73204b9e229242be71104643ddcce8827bac786bf66a3269b2eb2ccfd0d7f",
+    "platform/industrial-data-platform/tests/read-policy-api.test.ts": "69cabf62019761c0614e952fdf764f14fb982a91b6372213e79880f4654a4914",
+    "platform/industrial-data-platform/tests/read-policy.test.ts": "bb4167c41f5d2808530c74ffcd59544ee0e1842ca2335407bd672e1c0685e4e8",
+    "platform/industrial-data-platform/tests/read-recovery.test.ts": "8be3cff8dcc86390bddb9288bff3fec79f25c78093c529b80ad2c0a3f662e66b",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "ff6df61e7bef3c0f5d28148faf48c811238ef58525584c340e9bb25508c181eb",
+    "platform/industrial-data-platform/tests/surface-read-api.test.ts": "aaa70a02317cc64519b46ceba30be75ca036a3391382c66b14cbac8f53ccd44f",
+    "platform/industrial-data-platform/tests/surface-read.test.ts": "cb4d64b4045c652c122acfdfcd2ed205358f78d058e54120b6d2e7affd3644e3",
+    "platform/industrial-data-platform/tests/terminal-event-native-reference.ts": "11e75befb673ac914f145c651e706f9ed92d2488e9eb94a9307e89139f4a681e",
+    "platform/industrial-data-platform/tests/terminal-event-simulation.test.ts": "5d536efe87806d5f5463fab8b81a0b249d2c585269c052ca1bc8395fbf7c28c0",
+    "platform/industrial-data-platform/tests/vehicle-routing.test.ts": "03a21e49e19730ab81015087b9c600780d0f91b488ef77790fdbd4460ccb315f",
+    "platform/industrial-data-platform/tests/workbench-coverage.test.ts": "88f4876f9c1378a7c76ab02c39757e8a041d1867392de4895bce9dab201755cb",
+    "scripts/rehearse-control-panel.ts": "f3dc4ff2e68048a70f0fb7e9d6aeb4464d6287927567476fd13277cb82822f59",
+    "scripts/verify-instrument-gateway.py": "e9c761dad4ee395fc5927fd7d54f18ae7545e3cff803b79571f94b1c1350fe14",
+    "src/controlPanel/api.ts": "c51080ec47186e3e877335d594519c51126dc2bc445bef095b60eae5696f33b3",
+    "src/controlPanel/main.ts": "688c12a71dcd8a759d37bc74f5f6d8f45eeb3309566e45ed3d25f696c3c5dcbf",
+    "src/controlPanel/model.ts": "a45ef714fb01cfb2e085c0029d9f5b3faa3e1301461887d807d57ae4c825ef7d",
+    "src/instrumentWorkbench/types.ts": "d1e22ca9b61eaea8eb58a488357bcffd8dfd516eb04f23f83c3ba58baaa609b6",
+    "tests/control-panel.test.mjs": "e35c86e33289c1246a01bd78a69e6098c671018cc2eda7ce32add5f150caef36",
+    "tests/deploy-read-boundaries.test.mjs": "5ef924e76124ca3e54044335719a640921bb349e7254cb1ee3db20df4c4f59b9"
+  },
+  "catalog": {
+    "methods": 99,
+    "node": 96,
+    "operations": 88,
+    "python": 1,
+    "rust": 1,
+    "julia": 1,
+    "juliaClosurePreflightRegistered": false,
+    "experimentalCpuPrototypeRegistered": false
+  },
+  "postgres": {
+    "schemaVersion": "0008",
+    "tables": 26
+  },
+  "verification": {
+    "backendBroadRun": {
+      "tests": 1034,
+      "passed": 1014,
+      "failed": 0,
+      "skipped": 20,
+      "command": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+      "conditionalCoverage": "The 20 skips were 13 database/service checks and seven unregistered CPU-native checks. All were exercised in the subsequent targeted runs below. These overlapping suites are not summed."
+    },
+    "postgresRegression": {
+      "tests": 40,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Actual disposable PostgreSQL/S3 acquisition, catalog, replay, governed worker/result/outbox, product/review/temporal custody, least privileges and recovery-negative checks; compiled product HTTP enabled."
+    },
+    "readBoundary": {
+      "direct": {
+        "tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "compiledHttp": {
+        "tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "policyAndPilotUnit": {
+        "tests": 18,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "coverage": "docs/READ-SURFACE-COVERAGE.md"
+    },
+    "operationalWorkerSuite": {
+      "tests": 94,
+      "passed": 94,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All88 operational methods through retained request/source, isolated Node, supervisor, artifact and outbox; includes both new methods and budget-forgery denials."
+    },
+    "frontend": {
+      "tests": 362,
+      "passed": 362,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "checks": 32,
+      "apiRequests": 41,
+      "pageErrors": [],
+      "receipt": "docs/evidence/local-read-browser-2026-10-27.json",
+      "receiptSha256": "7331b831dcc7b7eeaa17764ea24f0b058a1d365d7f57ff8c81ac3c83e0bd0549"
+    },
+    "gateway": {
+      "passed": 140,
+      "failed": 0,
+      "receipt": "docs/evidence/local-read-gateway-2026-10-27.json"
+    },
+    "frontendImage": {
+      "imageId": "sha256:727a011d70d028fd93022cbce7dae2fd93d6d606ff3a6a0b5331eee514a6ab7a",
+      "sourceTreeSha256": "98d7fa032eb72acb95b76f16409ba11ed6695fdbeb6dfed2e4b5eb184d06aec5",
+      "inputs": 115,
+      "sourceInputsStillMatch": true,
+      "receipt": "docs/evidence/local-read-frontend-image-2026-10-27.json"
+    },
+    "recovery": {
+      "result": "passed",
+      "receipt": "docs/evidence/local-read-recovery-2026-10-27.json",
+      "receiptSha256": "6d82bf1cad42296b5cf8a451165465e5b665a1df3c9e3e63d5dff2df20582d0a",
+      "sourceHashesStillMatch": true,
+      "readRecords": 14,
+      "auditRecords": 22,
+      "projectedReads": 6
+    },
+    "native": {
+      "pythonTestsPassed": 2,
+      "rustSpatialTestsPassed": 2,
+      "juliaAssertionsPassed": 24,
+      "juliaBridgeAndStartupChecks": "Executed in broad run; no native Julia skips.",
+      "salabimReference": {
+        "cases": [
+          {
+            "scenario": "single gate analytic waits",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "parallel units",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "delayed pool opening",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "censored service and wait",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "known zero capacity",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "zero service and horizon",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "future arrivals",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "partial population coverage",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "empty supplied population",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          },
+          {
+            "scenario": "maximum simultaneous zero-duration population",
+            "result": "passed",
+            "engineSourceSha256": "e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272",
+            "pythonVersion": "3.12.14"
+          }
+        ],
+        "archiveSha256": "a482ae72ec96032f5190cb1e2b70f0ca72716fc77f27f7e78777e09ed85420fe",
+        "result": "passed"
+      },
+      "terminalNode": {
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "experimentalCpuNode": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0
+      },
+      "experimentalCpuRust": {
+        "passed": 22,
+        "failed": 0,
+        "cudaTestsFiltered": 3
+      },
+      "cpuBinarySha256": "d1b7cd0898dcc82670c4996b883182f82359447dd2129a2e75341a42442954b6",
+      "cudaQualified": false
+    },
+    "reports": {
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "backendTypeScript": "passed",
+    "backendFullEslint": "passed",
+    "backendHostBuild": "passed",
+    "handoffInspection": "passed",
+    "ciConfiguration": {
+      "productTemporalRecoveryUrlsBound": true,
+      "nodeFileConcurrency": 1,
+      "rustToolchain": "1.99.1",
+      "hostedRun": "not yet qualified by this local record",
+      "localValidation": {
+        "yaml": "passed",
+        "shellSyntax": "passed",
+        "fixtureUrlConfiguration": "passed",
+        "mockedPreparationSuccessAndFailure": "passed",
+        "focusedSerialTestsPassed": 8,
+        "liveServicesChanged": false
+      }
+    }
+  },
+  "independentReview": {
+    "findingsFixed": [
+      "MCP notification replies",
+      "MCP source/envelope byte budget",
+      "JSON-RPC malformed JSON classification"
+    ],
+    "finalStatus": "Focused reproductions verified each reported fix; no further confirmed authority/custody bypass in the reviewed scope. This is not a comprehensive security certification."
+  },
+  "logSha256": {
+    "orphic-read-backend-regression.log": "ee8563e7204e9c0a157dbee1633d1a51be739e2c343ccaaeb4ec6c4086d1a428",
+    "orphic-read-postgres-regression.log": "3162665d6950244417e31881cb055d0706a6ce1f1a8045bd815cdee400a3e787",
+    "orphic-read-pilot-policy-final.log": "f82abcfe5604bb9373ed095394bce50ba9fe9ae0fad06fb8a053fd7e306c0e18",
+    "orphic-read-reports.log": "5c11247a95a4f418b7e1e040e16f4ae464f51174408d5f11cf284db631ed922c",
+    "orphic-read-frontend-build.log": "d61424c0291ddb540d3565185c2e71f9b48acc06a3c21d92ab59cf42e800b4a9",
+    "orphic-read-backend-build-final.log": "d5203aada15ae1f3240b191f0bf0ecf8637ca4a71a63cd73884949fbff8dd334",
+    "orphic-read-energy-node.log": "77cabf0f1cced62b7009cd94ba6d22a5bb29ef5e0854c5eb9e5d89ec5fe51cb5",
+    "orphic-read-energy-rust.log": "a66f44c86f5166aa0184a97d9b5123b99de4e17396bf26062433bcc26974432d",
+    "orphic-terminal-event-tests-current.log": "f8097b471209e1494ff78ef4f4e6e04dcb4e88f5b6496e1b17ddd4a9e0d91f6d",
+    "orphic-read-eslint-full.log": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576"
+  },
+  "remainingLocal": [
+    "T14 exact raw-observation inspection and durable authenticated denied-read custody; ordinary browser GETs retain API receipts.",
+    "T15 supervised fenced acquisition/checkpoints and bounded retry/backpressure.",
+    "T17 semantic workflow handoffs and retained per-step success/failure.",
+    "T18 continuous telemetry/query/retention and alert delivery.",
+    "Full coherent six-image runtime release, representative load/fault/recovery qualification, and justified additional native providers."
+  ],
+  "limitations": [
+    "No overall100percent or zero-failure guarantee; task counts remain12complete-local/13partial/5latent/7notstarted.",
+    "Loopback JWT/PG/S3 fixtures and synthetic data; gateway and compiled browser proofs are separate. No hosted IdP/R2 rights, bucket policy, production authorization or field validity is established.",
+    "MCP gateway currently requires its existing browser session; standalone hosted agent connectivity is unqualified.",
+    "Julia closure is data-only preflight, CoordRefSystems conversion not installed/qualified, TuringPatterns remains synthetic; no new native family readiness follows.",
+    "PyVRP exact-source native build/four cases does not register a native production provider; VROOM and node-or-tools providers remain unqualified.",
+    "Image/recovery receipts identify their source base plus exact input hashes; this record does not replace the complete release lock/signature/scan gate."
+  ]
+}

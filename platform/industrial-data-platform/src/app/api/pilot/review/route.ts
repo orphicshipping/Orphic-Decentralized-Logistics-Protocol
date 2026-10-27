@@ -3,6 +3,7 @@ import { authenticatePilotRequest } from "@/pilot/auth"
 import { PILOT_APPROVALS, type PilotApprovalKind } from "@/pilot/approval"
 import { loadPilotReviewerConfig } from "@/pilot/config"
 import { readPilotRequest } from "@/pilot/request-json"
+import { PILOT_READ_HEADERS, requirePilotRead } from "@/pilot/read-policy"
 import { PostgresComputeStore, type ActionReviewDecision } from "@/scaling/postgres"
 
 export const dynamic = "force-dynamic"
@@ -12,7 +13,7 @@ export async function GET(request: Request) {
   try {
     const config = loadPilotReviewerConfig()
     const principal = await authenticatePilotRequest(request, config.oidc, ["pilot:review"])
-    const actionDigest = digest(new URL(request.url).searchParams.get("actionDigest"), "actionDigest")
+    const actionDigest = digest(requirePilotRead(request, "review").get("actionDigest"), "actionDigest")
     store = new PostgresComputeStore(config.databaseUrl)
     const status = await store.actionReviewStatus(principal.tenantId, actionDigest)
     const receipt = await store.recordReadReceipt({
@@ -25,7 +26,7 @@ export async function GET(request: Request) {
       resultDigest: hashCanonical(status),
       resultCount: status.approved.length + status.refused.length,
     })
-    return Response.json({ ...status, readReceipt: receipt }, { status: 200, headers: { "cache-control": "no-store" } })
+    return Response.json({ ...status, readReceipt: receipt }, { status: 200, headers: { ...PILOT_READ_HEADERS, "x-read-receipt-hash": receipt.receiptHash, "x-result-digest": hashCanonical(status) } })
   } catch (error) {
     return failed(error)
   } finally {
@@ -111,6 +112,6 @@ function timestamp(value: unknown, name: string): Date {
 }
 
 function failed(error: unknown): Response {
-  if (isFoundationError(error)) return Response.json({ error: error.code, message: error.message }, { status: error.http, headers: { "cache-control": "no-store" } })
-  return Response.json({ error: "pilot-review-failed", message: "The pilot review operation failed closed." }, { status: 500, headers: { "cache-control": "no-store" } })
+  if (isFoundationError(error)) return Response.json({ error: error.code, message: error.message }, { status: error.http, headers: PILOT_READ_HEADERS })
+  return Response.json({ error: "pilot-review-failed", message: "The pilot review operation failed closed." }, { status: 500, headers: PILOT_READ_HEADERS })
 }

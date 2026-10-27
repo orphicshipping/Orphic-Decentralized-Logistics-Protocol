@@ -28,8 +28,10 @@ for (const id of ["twin.spatial-neighborhood", "physical-ai.clip-custody"]) {
     await assert.rejects(verifyRetainedSourceEvidence(corrupt.prepared, tenant, corrupt.load), /source digest differs/)
   })
 }
-test("all ten native contracts have real handlers, preserve lineage and are bounded unadmitted artifacts", () => {
-  const cases = nativeModulesRehearsalCases(); assert.equal(cases.length, 10)
+test("native operational contracts have real handlers, preserve lineage and are bounded unadmitted artifacts", () => {
+  const cases = nativeModulesRehearsalCases()
+  const expected = ["routing.vehicle-routing", "logistics.terminal-events", "logistics.satellite-activity", "logistics.terminal-readiness", "logistics.terminal-allocation", "inference.clock-heading", "inference.trajectory-prefix", "industrial.recorded-machine", "industrial.thermal-support", "industrial.segmented-ewma", "twin.spatial-neighborhood", "physical-ai.clip-custody"]
+  assert.deepEqual(cases.map(item => item.transformationId).sort(), [...expected].sort())
   for (const item of cases) {
     const id = item.transformationId as OperationsTransformationId, raw = item.payload as { inputObservationIds: string[] }
     const original = structuredClone(item.payload), output = executeOperationsTransformation(id, item.payload, tenant) as Record<string, unknown>
@@ -38,3 +40,17 @@ test("all ten native contracts have real handlers, preserve lineage and are boun
     assert.throws(() => executeOperationsTransformation(id, item.payload, "foreign-tenant"), /tenant/)
   }
 })
+
+for (const id of ["routing.vehicle-routing", "logistics.terminal-events"]) {
+  test(`${id} retains the entire exact source union and a separate immutable request claim`, async () => {
+    const valid = submission(id, false)
+    const verified = await verifyRetainedSourceEvidence(valid.prepared, tenant, valid.load)
+    assert.deepEqual(verified.map(item => item.observationId).sort(), [...valid.prepared.inputObservationIds, valid.prepared.parameters.requestEvidence!.observationId].sort())
+    const missing = structuredClone(valid.prepared)
+    missing.parameters.sourceEvidence = missing.parameters.sourceEvidence.slice(1)
+    await assert.rejects(verifyRetainedSourceEvidence(missing, tenant, valid.load), /Every source observation/)
+    const malformed = nativeModulesRehearsalCases().find(item => item.transformationId === id)!.payload as { inputObservationIds: string[] }
+    malformed.inputObservationIds = malformed.inputObservationIds.slice(1)
+    assert.throws(() => executeOperationsTransformation(id as OperationsTransformationId, malformed, tenant), /exact-source-union|exactly equal/)
+  })
+}

@@ -8,9 +8,12 @@ import os from "node:os"
 import path from "node:path"
 import { randomBytes, randomUUID } from "node:crypto"
 import { execFileSync } from "node:child_process"
+import { createServer } from "node:http"
+import { fileURLToPath } from "node:url"
 import { Pool } from "pg"
+import { exportJWK, generateKeyPair, SignJWT } from "jose"
 import { CreateBucketCommand, DeleteBucketCommand, DeleteObjectsCommand, ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3"
-import { canonical, sha256 } from "../src/foundation/canonical"
+import { canonical, hashCanonical, sha256 } from "../src/foundation/canonical"
 import { Journal } from "../src/foundation/journal"
 import { PilotObjectStore } from "../src/pilot/object-store"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
@@ -28,11 +31,129 @@ import { reconstructState } from "../src/state/bitemporal"
 import { dropLocalRehearsalDatabase } from "./local-database-cleanup"
 import { PILOT_APPROVALS } from "../src/pilot/approval"
 import { assemblePackageBundle, packageSourceLoader, preparePackageDraft, resolvePackageDraft, verifyPackageEvidence } from "../src/products/package-custody"
+import { POST as readSurface } from "../src/app/api/pilot/read/route"
+import { POST as readReviewerSurface } from "../src/app/api/pilot/review/read/route"
+
+export type RecoveryReadRow = {
+  tenant_id: string; subject: string; surface: string; purpose: string; resource: string; decision: string;
+  result_digest: string | null; result_count: number | null; previous_hash: string; receipt_hash: string; occurred_at: Date;
+}
+export type RecoveryAuditRow = {
+  tenant_id: string; actor_id: string; service_id: string | null; action: string; resource: string; outcome: string;
+  detail: Record<string, unknown>; previous_hash: string; event_hash: string; occurred_at: Date;
+}
+export type RecoveryProjection = { sourceReadReceiptHash: string; receiptHash: string; surface: string; serviceId: string }
+
+/** Recompute both existing chains and their exact cross-links, rather than
+ * treating an unchanged row count or copied hash as proof of valid custody. */
+export function verifyRecoveryReadAuditChains(reads: RecoveryReadRow[], audits: RecoveryAuditRow[], expected: RecoveryProjection[]) {
+  const readHeads = new Map<string, string>(), auditHeads = new Map<string, string>()
+  for (const row of reads) {
+    assert.equal(row.previous_hash, readHeads.get(row.tenant_id) ?? "0".repeat(64), "Broken recovered read chain.")
+    assert.equal(row.receipt_hash, hashCanonical({ tenantId: row.tenant_id, subject: row.subject, surface: row.surface,
+      purpose: row.purpose, resource: row.resource, decision: row.decision, resultDigest: row.result_digest,
+      resultCount: row.result_count, previousHash: row.previous_hash, occurredAt: row.occurred_at.toISOString() }), "Recovered read hash does not bind its contents.")
+    assert.ok(!reads.slice(0, reads.indexOf(row)).some((previous) => previous.receipt_hash === row.receipt_hash), "Duplicate recovered read identity.")
+    readHeads.set(row.tenant_id, row.receipt_hash)
+  }
+  for (const row of audits) {
+    assert.equal(row.previous_hash, auditHeads.get(row.tenant_id) ?? "0".repeat(64), "Broken recovered audit chain.")
+    assert.equal(row.event_hash, hashCanonical({ tenantId: row.tenant_id, actorId: row.actor_id, serviceId: row.service_id,
+      action: row.action, resource: row.resource, outcome: row.outcome, detail: row.detail,
+      previousHash: row.previous_hash, occurredAt: row.occurred_at.toISOString() }), "Recovered audit hash does not bind its contents.")
+    auditHeads.set(row.tenant_id, row.event_hash)
+  }
+  const projected = reads.filter((row) => row.purpose === `read-surface:${row.surface}` && row.surface !== "api")
+  assert.equal(projected.length, expected.length, "Unexpected recovered surface receipt population.")
+  assert.equal(audits.filter((row) => row.action === "read.surface").length, expected.length, "Unexpected recovered surface audit population.")
+  for (const witness of expected) {
+    const base = reads.find((row) => row.receipt_hash === witness.sourceReadReceiptHash)
+    const receipt = reads.find((row) => row.receipt_hash === witness.receiptHash)
+    assert.ok(base && receipt, "A recovered surface receipt lost its original source read.")
+    assert.equal(base.surface, "api"); assert.equal(base.decision, "ALLOWED"); assert.equal(receipt.decision, "ALLOWED")
+    assert.equal(receipt.surface, witness.surface); assert.equal(receipt.purpose, `read-surface:${witness.surface}`)
+    assert.equal(receipt.previous_hash, base.receipt_hash, "The fixture's fresh projection must follow its exact source.")
+    for (const key of ["tenant_id", "subject", "resource", "result_digest", "result_count"] as const) assert.equal(receipt[key], base[key])
+    assert.ok(receipt.occurred_at.getTime() >= base.occurred_at.getTime() && receipt.occurred_at.getTime() - base.occurred_at.getTime() < 10_000)
+    const linked = audits.filter((row) => row.action === "read.surface" && row.detail.readReceiptHash === receipt.receipt_hash)
+    assert.equal(linked.length, 1, "A recovered surface read needs exactly one linked audit.")
+    assert.equal(linked[0].tenant_id, receipt.tenant_id); assert.equal(linked[0].actor_id, receipt.subject)
+    assert.equal(linked[0].service_id, witness.serviceId); assert.equal(linked[0].resource, receipt.resource); assert.equal(linked[0].outcome, "allowed")
+    assert.deepEqual(linked[0].detail, { readReceiptHash: receipt.receipt_hash, sourceReadReceiptHash: base.receipt_hash, sourcePurpose: base.purpose, surface: receipt.surface })
+  }
+  return { readRecords: reads.length, auditRecords: audits.length, projectedReads: projected.length,
+    readChainHeads: Object.fromEntries(readHeads), auditChainHeads: Object.fromEntries(auditHeads),
+    surfaces: [...new Set(expected.map((item) => item.surface))].sort(),
+    serviceIdentities: [...new Set(expected.map((item) => item.serviceId))].sort() }
+}
 
 function loopback(raw: string, protocol: string[]) {
   const url = new URL(raw)
   if (!protocol.includes(url.protocol) || !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) throw new Error("Local recovery rehearsal accepts loopback services only.")
   return url
+}
+
+async function seedProjectedReads(input: { tenant: string; jobId: string; packageId: string; actionDigest: string;
+  apiUrl: string; reviewerUrl: string; objectConfig: { endpoint: string; bucket: string; accessKeyId: string; secretAccessKey: string; encryptionKey: Buffer } }) {
+  const previous = { ...process.env }, { privateKey, publicKey } = await generateKeyPair("RS256"), kid = randomUUID()
+  const jwk = { ...(await exportJWK(publicKey)), kid, alg: "RS256", use: "sig" }
+  const jwks = createServer((_request, response) => response.end(JSON.stringify({ keys: [jwk] })))
+  await new Promise<void>((resolve) => jwks.listen(0, "127.0.0.1", resolve))
+  try {
+    const address = jwks.address(); assert.ok(address && typeof address === "object")
+    const issuer = `http://127.0.0.1:${address.port}/`
+    Object.assign(process.env, {
+      PILOT_DATABASE_URL: input.apiUrl, PILOT_DATABASE_URL_FILE: "", PILOT_REVIEWER_DATABASE_URL: input.reviewerUrl, PILOT_REVIEWER_DATABASE_URL_FILE: "",
+      PILOT_SERVICE_ID: "pilot-api", PILOT_METRICS_TOKEN: "synthetic-local-recovery", PILOT_METRICS_TOKEN_FILE: "",
+      PILOT_OIDC_ISSUER: issuer, PILOT_OIDC_AUDIENCE: "orphic-recovery", PILOT_OIDC_JWKS_URL: `${issuer}jwks`,
+      PILOT_OBJECT_PROVIDER: "r2", PILOT_OBJECT_ENDPOINT: input.objectConfig.endpoint, PILOT_OBJECT_REGION: "us-east-1", PILOT_OBJECT_BUCKET: input.objectConfig.bucket,
+      PILOT_OBJECT_ACCESS_KEY: input.objectConfig.accessKeyId, PILOT_OBJECT_ACCESS_KEY_FILE: "", PILOT_OBJECT_SECRET_KEY: input.objectConfig.secretAccessKey, PILOT_OBJECT_SECRET_KEY_FILE: "",
+      PILOT_OBJECT_ENCRYPTION_KEY: input.objectConfig.encryptionKey.toString("base64"), PILOT_OBJECT_ENCRYPTION_KEY_FILE: "",
+      PILOT_OBJECT_RETENTION_MODE: "bucket-lock", PILOT_OBJECT_RETENTION_POLICY_ID: "synthetic-local-rehearsal", PILOT_RETENTION_DAYS: "1", PILOT_OBJECT_FORCE_PATH_STYLE: "true",
+    })
+    const sign = (subject: string, roles: string[]) => new SignJWT({ tenant_id: input.tenant, roles }).setProtectedHeader({ alg: "RS256", kid })
+      .setIssuer(issuer).setAudience("orphic-recovery").setSubject(subject).setIssuedAt().setExpirationTime("5m").sign(privateKey)
+    const reader = await sign("recovery-reader", ["pilot:compute-read", "pilot:export", "pilot:agent-read", "pilot:package-write"])
+    const reviewer = await sign("recovery-reviewer", ["pilot:review"])
+    const witnesses: RecoveryProjection[] = []
+    for (const surface of ["ui", "export", "object", "mcp", "dossier", "ui"] as const) {
+      const isReview = witnesses.length === 5
+      const source = isReview ? { kind: "review", actionDigest: input.actionDigest }
+        : surface === "dossier" ? { kind: "package", mode: "manifest", packageId: input.packageId, version: "1" }
+        : { kind: "compute", jobId: input.jobId, include: "result" }
+      process.env.PILOT_SERVICE_ID = isReview ? "pilot-reviewer" : "pilot-api"
+      const response = await (isReview ? readReviewerSurface : readSurface)(new Request(`http://local.test/api/pilot/${isReview ? "review/read" : "read"}`, {
+        method: "POST", headers: { authorization: `Bearer ${isReview ? reviewer : reader}`, "x-tenant-id": input.tenant,
+          "x-read-purpose": `read-surface:${surface}`, "content-type": "application/json" }, body: JSON.stringify({ surface, source }),
+      }))
+      const body: unknown = await response.json()
+      assert.equal(response.status, 200, `Signed recovery ${isReview ? "reviewer" : "API"} ${surface} read failed: ${JSON.stringify(body)}`)
+      const sourceReadReceiptHash = response.headers.get("x-source-read-receipt-hash"), receiptHash = response.headers.get("x-read-receipt-hash")
+      assert.match(sourceReadReceiptHash ?? "", /^[a-f0-9]{64}$/); assert.match(receiptHash ?? "", /^[a-f0-9]{64}$/)
+      assert.equal(response.headers.get("x-response-canonical-digest"), hashCanonical(body))
+      assert.equal(response.headers.get("cache-control"), "no-store")
+      witnesses.push({ sourceReadReceiptHash: sourceReadReceiptHash!, receiptHash: receiptHash!, surface, serviceId: process.env.PILOT_SERVICE_ID })
+    }
+    return witnesses
+  } finally {
+    for (const name of Object.keys(process.env)) if (!(name in previous)) delete process.env[name]
+    Object.assign(process.env, previous)
+    await new Promise<void>((resolve, reject) => jwks.close((error) => error ? reject(error) : resolve()))
+  }
+}
+
+async function readAuditState(store: PostgresComputeStore, tenant: string) {
+  const reads = await store.pool.query<RecoveryReadRow>("SELECT * FROM scale_runtime.read_receipt WHERE tenant_id=$1 ORDER BY seq", [tenant])
+  const audits = await store.pool.query<RecoveryAuditRow>("SELECT * FROM scale_runtime.audit_log WHERE tenant_id=$1 ORDER BY seq", [tenant])
+  return { reads: reads.rows, audits: audits.rows }
+}
+
+async function validateRestoreBoundary(store: PostgresComputeStore, sql: string) {
+  const result = await store.pool.query(sql)
+  const statements = Array.isArray(result) ? result : [result]
+  const value = statements.flatMap((statement) => statement.rows).find((row) => row.jsonb_build_object)?.jsonb_build_object
+  assert.equal(value?.result, "passed", "The restore boundary did not return its validated receipt.")
+  return value as { result: "passed"; currentCatalogContracts: number; catalogIdentitySha256: string; apiFunctions: number; reviewerFunctions: number; metricsFunctions: number }
 }
 
 async function main() {
@@ -56,6 +177,12 @@ async function main() {
   let succeeded = false
   let publishReceipt: (() => void) | null = null
   const connection = (database: string) => { const url = new URL(adminUrl); url.pathname = `/${database}`; return url.href }
+  const runtimeConnection = (database: string, role: string) => {
+    const url = new URL(connection(database)); url.username = role
+    url.password = process.env.PILOT_REHEARSAL_RUNTIME_ROLE_PASSWORD ?? required("CLOSURE_RUNTIME_ROLE_PASSWORD")
+    return url.href
+  }
+  const boundarySql = execFileSync("bash", ["scripts/verify-pilot-postgres-restore.sh", "--emit-validation-sql"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
   const pgEnv = { ...process.env, PGHOST: adminUrl.hostname, PGPORT: adminUrl.port || "5432", PGUSER: decodeURIComponent(adminUrl.username), PGPASSWORD: decodeURIComponent(adminUrl.password) }
   try {
     for (const database of [sourceDb, targetDb]) await admin.query(`CREATE DATABASE "${database}"`)
@@ -149,7 +276,12 @@ async function main() {
     const closedBefore = await source.getProductCorrection(tenant, "recovery-custodian", correctionDraft.id)
     const openBefore = await source.getProductCorrection(tenant, "recovery-custodian", "recovery-correction-open")
     assert.equal(closedBefore.notificationClosure.closed, true); assert.equal(openBefore.notificationClosure.closed, false)
-    const readChainBefore = (await source.pool.query("SELECT receipt_hash FROM scale_runtime.read_receipt WHERE tenant_id=$1 ORDER BY seq", [tenant])).rows
+    const projectedReads = await seedProjectedReads({ tenant, jobId: sourceJob.id, packageId: productDraft.id, actionDigest: grant.action.actionDigest,
+      apiUrl: runtimeConnection(sourceDb, "pilot_api"), reviewerUrl: runtimeConnection(sourceDb, "pilot_reviewer"), objectConfig })
+    const custodyBefore = await readAuditState(source, tenant)
+    const chainsBefore = verifyRecoveryReadAuditChains(custodyBefore.reads, custodyBefore.audits, projectedReads)
+    const sourceBoundary = await validateRestoreBoundary(source, boundarySql)
+    const sourceCatalog = (await source.pool.query("SELECT contract_id,contract_version,spec_digest FROM scale_runtime.transformation_contract ORDER BY contract_id,contract_version")).rows
     const journalBefore = await verifyJournalSnapshot(sourceJournal)
     const before = await state(source)
     const archive = path.join(work, "backup"); fs.mkdirSync(archive)
@@ -172,6 +304,9 @@ async function main() {
     const target = new PostgresComputeStore(connection(targetDb)); stores.push(target)
     const after = await state(target)
     assert.deepEqual(after, before); assert.equal(after.schemaVersion, SCALE_SCHEMA_VERSION)
+    const restoredBoundary = await validateRestoreBoundary(target, boundarySql)
+    assert.deepEqual(restoredBoundary, sourceBoundary)
+    assert.deepEqual((await target.pool.query("SELECT contract_id,contract_version,spec_digest FROM scale_runtime.transformation_contract ORDER BY contract_id,contract_version")).rows, sourceCatalog)
     assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 26); assert.ok(after.auditRecords >= 1)
     const restoreConfig = { ...config, bucket: targetBucket }
     const imported = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
@@ -187,8 +322,10 @@ async function main() {
     await assert.rejects(target.tenantJob("foreign-tenant", sourceJob.id), /tenant-bound compute job does not exist/)
     const restoredResult = await loadRetainedComputeResult(restoredJob, (objectKey) => restoredObjects.getJson(tenant, objectKey))
     assert.deepEqual(restoredResult, sourceResult)
-    const readChainAfter = (await target.pool.query("SELECT receipt_hash FROM scale_runtime.read_receipt WHERE tenant_id=$1 ORDER BY seq", [tenant])).rows
-    assert.deepEqual(readChainAfter, readChainBefore); assert.ok(readChainAfter.some((entry) => entry.receipt_hash === read.receiptHash))
+    const custodyAfter = await readAuditState(target, tenant)
+    assert.deepEqual(custodyAfter, custodyBefore); assert.ok(custodyAfter.reads.some((entry) => entry.receipt_hash === read.receiptHash))
+    const chainsAfter = verifyRecoveryReadAuditChains(custodyAfter.reads, custodyAfter.audits, projectedReads)
+    assert.deepEqual(chainsAfter, chainsBefore)
     assert.equal(after.succeededJobs, 1); assert.equal(after.publishedOutbox, 1); assert.ok(after.artifactLineage >= 1)
     const temporalAfter = await target.temporalHistory(tenant, draft.entityId)
     assert.deepEqual(temporalAfter, temporalBefore)
@@ -212,19 +349,22 @@ async function main() {
     await assert.rejects(importObjectSnapshot(client, restoreConfig, path.join(restore, "objects")), /digest/i)
     fs.writeFileSync(firstFile, saved)
     const receipt = { contract: "pilot.local-recovery-rehearsal.v1", sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), sourceDirty: Boolean(execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim()),
-      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/local-database-cleanup.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/postgres.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "src/state/temporal-schema.ts", "src/state/temporal-draft.ts", "src/state/bitemporal.ts", "src/products/schema.ts", "src/products/delivery.ts", "src/products/package-custody.ts", "src/products/corrections.ts", "src/pilot/review-state-sql.ts"]
+      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/verify-pilot-postgres-restore.sh", "scripts/local-database-cleanup.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/catalog.ts", "src/scaling/postgres.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "src/state/temporal-schema.ts", "src/state/temporal-draft.ts", "src/state/bitemporal.ts", "src/products/schema.ts", "src/products/delivery.ts", "src/products/package-custody.ts", "src/products/corrections.ts", "src/pilot/review-state-sql.ts", "src/governance/surface-schema.ts", "src/pilot/surface-read.ts", "src/pilot/read-policy.ts", "src/app/api/pilot/read/route.ts", "src/app/api/pilot/review/read/route.ts", "src/app/api/pilot/compute/route.ts", "src/app/api/pilot/packages/route.ts", "src/app/api/pilot/review/route.ts"]
         .map((file) => [file, sha256(fs.readFileSync(file))])),
       generatedAt: new Date().toISOString(), result: "passed", schema: after, objectSnapshot: exported, objectRestore: imported,
       repeatedRestore: repeated, journalHeadPreserved: true, encryptedArchiveSha256: sha256(fs.readFileSync(encrypted)),
       authenticationFailureRefused: true, tamperedSnapshotRefused: true, foreignTenantObjectReadRefused: true,
       completedResultRestored: true, readCustodyPreserved: true, artifactLineagePreserved: true,
+      exactCatalogPreserved: true, leastPrivilegeCapabilitiesRestored: true, sourceBoundary, restoredBoundary,
+      signedApiSourceReadsProjected: true, projectedReadAuditLinksRestored: true, recomputedCustodyChains: chainsAfter,
+      projectedReadWitnesses: projectedReads,
       temporalHistoryRestored: true, previousKnowledgePreserved: true,
       packageMembershipRestored: true, revokedGrantDeniedAfterRestore: true, correctionAcknowledgementsRestored: true, independentCorrectionClosurePreserved: true,
       generatedResourcesRemoved: true,
       syntheticImageBindings: true,
       syntheticReviewRecords: true,
       durationMs: Date.now() - started, productionQualified: false,
-      limitations: ["Synthetic quiescent catalog, isolated Node job, encrypted sources/results, temporal history, reviewed product custody and per-correction acknowledgements. Review records here are synthetic protocol fixtures, not commercial approvals. This is not live R2, hosted IAM/bucket-lock proof, a production container topology, cross-region failure, PITR or operational RPO/RTO acceptance."] }
+      limitations: ["Synthetic quiescent catalog, isolated Node job, encrypted sources/results, temporal history, reviewed product custody, per-correction acknowledgements and signed in-process API/reviewer reads with actual PostgreSQL principals and local JWKS/object services. UI/export/object/MCP/dossier receipt projections are exercised; this is not a browser, compiled HTTP or graph-source fixture. Review records are synthetic protocol fixtures, not commercial approvals. This is not live R2, hosted IAM/bucket-lock proof, a production container topology, cross-region failure, PITR or operational RPO/RTO acceptance."] }
     const output = path.resolve(process.argv[2] || path.join(work, "receipt.json"))
     // Publish a passing receipt only after successful resource cleanup below.
     publishReceipt = () => {
@@ -275,4 +415,4 @@ async function state(store: PostgresComputeStore) {
   return query.rows[0] as { schemaVersion: string; tables: number; contracts: number; tenants: number; auditRecords: number; succeededJobs: number; publishedOutbox: number; artifactLineage: number; temporalClaims: number; productPackages: number; productGrants: number; productDeliveries: number; productCorrections: number; productCorrectionAcks: number; productGrantRevocations: number }
 }
 function required(name: string) { const value = process.env[name]; if (!value) throw new Error(`${name} is required.`); return value }
-main().catch((error) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1 })
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((error) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1 })

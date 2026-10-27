@@ -26,3 +26,14 @@
 !deploy
 !deploy/twin
 !deploy/twin/**
+# Deployment-boundary tests need only these two backend source/config files.
+!platform
+!platform/industrial-data-platform
+!platform/industrial-data-platform/deploy
+!platform/industrial-data-platform/deploy/pilot
+!platform/industrial-data-platform/deploy/pilot/compose.yml
+!platform/industrial-data-platform/src
+!platform/industrial-data-platform/src/app
+!platform/industrial-data-platform/src/app/api
+!platform/industrial-data-platform/src/app/api/[[]...path]
+!platform/industrial-data-platform/src/app/api/[[]...path]/route.ts

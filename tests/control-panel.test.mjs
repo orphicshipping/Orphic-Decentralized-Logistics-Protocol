@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCommand, stageRequest, WorkspaceSession, framePath } from '../src/controlPanel/model.ts';
+import { parseCommand, stageRequest, freshExportRequest, WorkspaceSession, framePath } from '../src/controlPanel/model.ts';
 import { ControlApi } from '../src/controlPanel/api.ts';
 import { parseBoundedJson } from '../src/instrumentWorkbench/model.ts';
 
@@ -57,4 +57,50 @@ test('delivery inspection accepts its bounded payload while other views retain s
   await assert.rejects(()=>refused.request(delivery),/HTTP 401/);
   const html=new ControlApi({origin,tenantId,fetcher:async()=>new Response('<html>Sign in</html>',{headers:{'content-type':'text/html'}})});
   await assert.rejects(()=>html.request(delivery),/non-JSON/);
+});
+
+test('fresh exports retain the exact inspected scope and recipient purpose without sending cached results',()=>{
+  const cases=[
+    ['status job-1',{kind:'compute',jobId:'job-1',include:'status'}],
+    ['result job-1',{kind:'compute',jobId:'job-1',include:'result'}],
+    ['state shipment-1 2026-10-27T12:00:00Z 2026-10-27T13:00:00Z',{kind:'state',entityId:'shipment-1',validAt:'2026-10-27T12:00:00Z',knownAt:'2026-10-27T13:00:00Z'}],
+    ['package dossier 1',{kind:'package',mode:'manifest',packageId:'dossier',version:'1'}],
+    ['delivery grant-1 delivery-1 margin-review',{kind:'package',mode:'delivery',grantId:'grant-1',deliveryId:'delivery-1',purpose:'margin-review'}],
+    ['correction case-1',{kind:'package',mode:'correction',correctionId:'case-1'}],
+    ['notice case-1 delivery-1',{kind:'package',mode:'notice',correctionId:'case-1',deliveryId:'delivery-1'}],
+    [`reviews ${hash}`,{kind:'review',actionDigest:hash}],
+  ];
+  for(const [command,source]of cases){
+    const plan=freshExportRequest(parseCommand(command).request);
+    assert.deepEqual(plan,{path:source.kind==='review'?'/api/pilot/review/read':'/api/pilot/read',method:'POST',purpose:'read-surface:export',effect:'change',body:{surface:'export',source}});
+  }
+  assert.deepEqual(freshExportRequest({path:'/api/pilot/instruments',method:'GET',effect:'inspect',purpose:'instrumentation-catalog-inspection'}).body.source,{kind:'catalog'});
+  assert.equal(freshExportRequest(stageRequest('compute','{"id":"request-1"}',tenantId)),null);
+  assert.equal(freshExportRequest({path:'/health',method:'GET',effect:'inspect',purpose:null}),null);
+  const original=stageRequest('read','{"surface":"ui","source":{"kind":"catalog"}}',tenantId),copy=freshExportRequest(original);
+  original.body.source.kind='changed';assert.equal(copy.body.source.kind,'catalog');
+});
+
+test('export confirmation performs a new authenticated read and refuses newly revoked access',async()=>{
+  const calls=[];let token=0,allowed=true;
+  const api=new ControlApi({origin,tenantId,accessToken:()=>`identity-${++token}`,fetcher:async(url,options)=>{
+    calls.push({url:String(url),options});
+    return allowed?Response.json({tenantId,value:'fresh'},{headers:{'x-read-receipt-hash':hash,'x-source-read-receipt-hash':'b'.repeat(64),'x-read-surface':'export','x-response-canonical-digest':'c'.repeat(64)}}):Response.json({error:'forbidden'},{status:403});
+  }});
+  const inspected=parseCommand('result job-1').request;
+  await api.request(inspected);
+  const exportPlan=freshExportRequest(inspected);assert.equal(calls.length,1,'Staging makes no request.');
+  const current=await api.request(exportPlan);assert.equal(current.surface,'export');assert.equal(current.sourceReadReceiptHash,'b'.repeat(64));assert.equal(current.responseCanonicalDigest,'c'.repeat(64));
+  assert.equal(calls[1].options.headers.authorization,'Bearer identity-2');assert.equal(calls[1].options.headers['x-read-purpose'],'read-surface:export');
+  assert.deepEqual(JSON.parse(calls[1].options.body),{surface:'export',source:{kind:'compute',jobId:'job-1',include:'result'}});
+  allowed=false;await assert.rejects(()=>api.request(exportPlan),/HTTP 403/);assert.equal(token,3);
+});
+
+test('read and MCP staging bind explicit purposes and MCP responses retain tenant checks',async()=>{
+  assert.equal(stageRequest('read','{"surface":"dossier","source":{"kind":"package"}}',tenantId).purpose,'read-surface:dossier');
+  assert.equal(stageRequest('review-read','{"surface":"export","source":{"kind":"review"}}',tenantId).path,'/api/pilot/review/read');
+  const request=stageRequest('mcp','{"jsonrpc":"2.0","id":1,"method":"tools/list"}',tenantId);assert.equal(request.purpose,'read-surface:mcp');
+  assert.throws(()=>stageRequest('read','{"surface":"raw","source":{}}',tenantId));
+  const api=new ControlApi({origin,tenantId,fetcher:async()=>Response.json({jsonrpc:'2.0',id:1,result:{structuredContent:{job:{tenantId:'tenant-b'}}}})});
+  await assert.rejects(()=>api.request(request),/Response tenant/);
 });

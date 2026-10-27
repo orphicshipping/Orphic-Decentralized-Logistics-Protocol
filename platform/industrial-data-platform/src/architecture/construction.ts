@@ -353,7 +353,7 @@ export const CAPABILITIES: Capability[] = [
     where: "src/industrial/storage-design.ts",
     sourceFamilies: [],
     dependencies: ["domain-contracts"],
-    missing: "Schema 0007 adds reviewed product custody to temporal claims. Synthetic local encrypted recovery preserves membership, revoked grants and independent correction acknowledgements. Live R2, hosted volumes, continuous backup and deployment recovery remain unqualified.",
+    missing: "Schema 0008 adds linked surface-read custody to reviewed products and temporal claims. Synthetic local encrypted recovery preserves membership, revoked grants and independent correction acknowledgements. Live R2, hosted volumes, continuous backup and deployment recovery remain unqualified.",
     acceptance: "The existing service supplies tenant-isolated claim history, exact package versions, reviewed recipient grants, revocation, correction custody, compute leases, quotas, lineage, read receipts and an outbox. Evidence remains unadmitted and the authoritative journal is unchanged.",
     origin: "interface-only",
   },

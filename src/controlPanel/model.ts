@@ -3,9 +3,9 @@ import type { Json, JsonRecord } from '../instrumentWorkbench/types';
 
 export const VIEWS = ['overview', 'twin', 'scene', 'instruments', 'industrial', 'state', 'packages', 'review', 'operations'] as const;
 export type View = typeof VIEWS[number];
-export const WRITE_TARGETS = ['state', 'package', 'review', 'shadow', 'observation', 'compute', 'replay', 'acquire'] as const;
+export const WRITE_TARGETS = ['state', 'package', 'review', 'shadow', 'observation', 'compute', 'replay', 'acquire', 'read', 'review-read', 'mcp'] as const;
 export type WriteTarget = typeof WRITE_TARGETS[number];
-const PATHS: Record<WriteTarget, string> = { state: '/api/pilot/state', package: '/api/pilot/packages', review: '/api/pilot/review', shadow: '/api/pilot/shadow', observation: '/api/pilot/observations', compute: '/api/pilot/compute', replay: '/api/pilot/replay', acquire: '/api/pilot/acquire' };
+const PATHS: Record<WriteTarget, string> = { state: '/api/pilot/state', package: '/api/pilot/packages', review: '/api/pilot/review', shadow: '/api/pilot/shadow', observation: '/api/pilot/observations', compute: '/api/pilot/compute', replay: '/api/pilot/replay', acquire: '/api/pilot/acquire', read: '/api/pilot/read', 'review-read': '/api/pilot/review/read', mcp: '/api/pilot/mcp' };
 export type ControlRequest = { path: string; method: 'GET' | 'POST'; purpose: string | null; effect: 'inspect' | 'change' | 'release'; body?: JsonRecord };
 export type Command =
   | { kind: 'help' | 'clear' | 'health' }
@@ -30,7 +30,7 @@ correction <id>               Inspect a proposed correction and notice closure
 notice <correction> <delivery>   Inspect your exact recipient notice
 reviews <action-sha256>       Inspect current exact-action reviews
 stage <target>                Preview the JSON editor request; confirmation sends it
-                             targets: state · package · review · shadow · observation · compute · replay · acquire
+                             targets: state · package · review · shadow · observation · compute · replay · acquire · read · review-read · mcp
 twin <command>               Existing geographic search, layers, time and routes
 scene <command>              Existing bounded scene-workspace command grammar
 health                       Inspect gateway dependency readiness
@@ -76,7 +76,38 @@ export function stageRequest(target: WriteTarget, raw: string, tenantId: string)
   for (const value of [body, body.payload, body.observation]) {
     if (value && typeof value === 'object' && !Array.isArray(value)) requireValue(value.tenantId === undefined || value.tenantId === tenantId, 'The request belongs to a different tenant.');
   }
-  return { path: PATHS[target], method: 'POST', purpose: null, effect: 'change', body: structuredClone(body) };
+  const purpose = target === 'mcp' ? 'read-surface:mcp' : target === 'read' || target === 'review-read' ? surfacePurpose(body.surface) : null;
+  return { path: PATHS[target], method: 'POST', purpose, effect: 'change', body: structuredClone(body) };
+}
+
+function surfacePurpose(value: unknown): string {
+  requireValue(typeof value === 'string' && ['ui','export','dossier','graph','object','mcp'].includes(value), 'Choose an explicit supported read surface.');
+  return `read-surface:${value}`;
+}
+
+/** Export selectors are reconstructed from the original inspection. Cached
+ * payload bytes and caller-provided object paths are never uploaded as evidence. */
+export function freshExportRequest(request: ControlRequest): ControlRequest | null {
+  let source: JsonRecord, reviewer = false;
+  if (request.method === 'POST' && ['/api/pilot/read','/api/pilot/review/read'].includes(request.path) && request.body?.source) {
+    source = structuredClone(record(request.body.source)); reviewer = request.path === '/api/pilot/review/read';
+  } else if (request.method === 'GET') {
+    const url = new URL(request.path,'https://local.invalid'), q = url.searchParams;
+    const selected = (key: string) => { const value = q.get(key); requireValue(value !== null, 'The original inspection has incomplete scope.'); return value; };
+    if (url.pathname === '/api/pilot/instruments') source = { kind:'catalog' };
+    else if (url.pathname === '/api/pilot/compute') source = { kind:'compute',jobId:selected('jobId'),include:q.get('include') || 'status' };
+    else if (url.pathname === '/api/pilot/state') source = { kind:'state',entityId:selected('entityId'),validAt:selected('validAt'),knownAt:selected('knownAt') };
+    else if (url.pathname === '/api/pilot/twin') source = { kind:'twin',projectionId:selected('projectionId') };
+    else if (url.pathname === '/api/pilot/review') { source = { kind:'review',actionDigest:selected('actionDigest') }; reviewer = true; }
+    else if (url.pathname === '/api/pilot/packages') {
+      source = { kind:'package',mode:selected('mode') };
+      const fields: Record<string,string[]> = { manifest:['packageId','version'],delivery:['grantId','deliveryId'],correction:['correctionId'],notice:['correctionId','deliveryId'] };
+      const mode = selected('mode'); if (!Object.hasOwn(fields,mode)) return null;
+      for (const key of fields[mode]) source[key] = selected(key);
+      if (mode === 'delivery') { requireValue(request.purpose, 'The original grant purpose is required.'); source.purpose = request.purpose; }
+    } else return null;
+  } else return null;
+  return { path: reviewer ? '/api/pilot/review/read' : '/api/pilot/read', method:'POST',purpose:'read-surface:export',effect:'change',body:{surface:'export',source} };
 }
 
 /** One immutable tenant generation per asynchronous operation; it also covers A→B→A switches. */

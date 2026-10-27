@@ -48,8 +48,8 @@ docker exec -i "${postgres_container}" pg_restore --username postgres --dbname p
 table_count="$(docker exec "${postgres_container}" psql --username postgres --dbname pilot_restore --tuples-only --no-align --command "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'scale_runtime'")"
 schema_version="$(docker exec "${postgres_container}" psql --username postgres --dbname pilot_restore --tuples-only --no-align --command "SELECT COALESCE(MAX(version), '') FROM scale_runtime.schema_version")"
 object_count="$(find "${work}/objects" -type f -name '*.bin' | wc -l | tr -d ' ')"
-if [[ "${table_count}" -lt 26 || "${schema_version}" != "0007" ]]; then
-  printf 'Restore rehearsal requires schema 0007 with at least 26 scale_runtime tables; found schema %s and %s tables.\n' "${schema_version}" "${table_count}" >&2
+if [[ "${table_count}" -lt 26 || "${schema_version}" != "0008" ]]; then
+  printf 'Restore rehearsal requires schema 0008 with at least 26 scale_runtime tables; found schema %s and %s tables.\n' "${schema_version}" "${table_count}" >&2
   exit 1
 fi
 compute_results="${control}/compute-results.json"

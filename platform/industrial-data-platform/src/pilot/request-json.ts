@@ -3,6 +3,11 @@ import { parseStrictJson } from "./strict-json"
 
 export const PILOT_REQUEST_MAX_BYTES = 65_536
 
+/** Preserve HTTP codes while distinguishing malformed JSON from wrong shape. */
+export class PilotRequestFormatError extends FoundationError {
+  constructor(readonly reason: "syntax" | "shape", message: string) { super("pilot-json",message) }
+}
+
 export async function readPilotRequest(request: Request, maxBytes = PILOT_REQUEST_MAX_BYTES): Promise<Record<string, unknown>> {
   validateLimit(maxBytes)
   const declaredHeader = request.headers.get("content-length")
@@ -42,17 +47,17 @@ export function parsePilotRequestBytes(bytes: Uint8Array, maxBytes = PILOT_REQUE
   try {
     source = new TextDecoder("utf-8", { fatal: true }).decode(bytes)
   } catch {
-    throw new FoundationError("pilot-json", "The pilot request must contain valid UTF-8.")
+    throw new PilotRequestFormatError("syntax", "The pilot request must contain valid UTF-8.")
   }
   let parsed: unknown
   try {
     parsed = parseStrictJson(source)
   } catch (error) {
     const detail = error instanceof Error ? error.message : "invalid JSON"
-    throw new FoundationError("pilot-json", `The pilot request is not unambiguous JSON: ${detail}`)
+    throw new PilotRequestFormatError("syntax", `The pilot request is not unambiguous JSON: ${detail}`)
   }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new FoundationError("pilot-json", "The pilot request must be a JSON object.")
+    throw new PilotRequestFormatError("shape", "The pilot request must be a JSON object.")
   }
   return parsed as Record<string, unknown>
 }

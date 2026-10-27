@@ -213,7 +213,7 @@ test("operational request custody binds the exact immutable submitted claim sepa
     objects.put(reference.objectKey, snapshot)
 
     const changed = structuredClone(submission.payload)
-    const identity = ["assessmentId", "operationId", "requestId", "explanationId", "projectionId", "replayId", "importId", "transformationId", "estimationId", "searchId", "modelId", "investigationId", "systemId", "inspectionId", "mappingId", "workflowId", "invocationId", "extractionId", "batchId", "indexId"].find((key) => Object.hasOwn(changed, key))
+    const identity = ["assessmentId", "operationId", "simulationId", "requestId", "explanationId", "projectionId", "replayId", "importId", "transformationId", "estimationId", "searchId", "modelId", "investigationId", "systemId", "inspectionId", "mappingId", "workflowId", "invocationId", "extractionId", "batchId", "indexId"].find((key) => Object.hasOwn(changed, key))
     assert.ok(identity, `${item.transformationId} must expose a request identity to test exact retained custody.`)
     changed[identity] = `${String(changed[identity])}-different-claim`
     const unretainedChange = prepareGovernedComputeSubmission({ ...input, payload: changed })
@@ -271,3 +271,46 @@ test("supervisor recomputation rejects self-rehashed forged receipts, forged out
     await assert.rejects(executeNodeTransformationIsolated(leased, spec, new AbortController().signal), /lease fencing token/)
   }
 })
+
+for (const id of ["routing.vehicle-routing", "logistics.terminal-events"]) {
+  test(`${id}: exhausted local budgets survive retained admission and isolated execution; supervisor rejects completion forgery`, async () => {
+    const item = structuredClone(operationsRehearsalCases().find(entry => entry.transformationId === id)!)
+    const payload = item.payload as Record<string, unknown>
+    if (id === "routing.vehicle-routing") payload.budget = { maxSearchNodes: 1 }
+    else payload.maxEvents = 2
+    const { submission, objects, queue, registry, spec, enqueue } = preparation(item)
+    await verifyRetainedSourceEvidence(submission, TENANT, objects.load)
+    enqueue(submission)
+    const worker = new ComputeWorker(queue, registry, `budget-${id}`)
+    let retainedKey: string | null = null
+    worker.register(spec.id, spec.version, async ({ job, spec: locked, signal }) => {
+      const emitted = await executeNodeTransformationIsolated(job, locked, signal)
+      const validated = validateTransformationResult(job, locked, emitted)
+      const value = validated.value as Record<string, unknown>
+      assert.equal(value[id === "routing.vehicle-routing" ? "status" : "termination"], "BUDGET_EXHAUSTED")
+      assert.equal(value.partial, true); assert.equal(value.executionAuthorized, false)
+      if (id === "routing.vehicle-routing") { assert.equal(value.optimalityEstablished, false); assert.equal(value.candidate, null) }
+      else { assert.equal(value.boundaryEventsComplete, false); assert.equal(value.processedEvents, 2) }
+      const forged = structuredClone(emitted), forgedValue = forged.value as Record<string, unknown>
+      forgedValue[id === "routing.vehicle-routing" ? "status" : "termination"] = id === "routing.vehicle-routing" ? "CANDIDATE_FEASIBLE" : "COMPLETE"
+      forgedValue.partial = false
+      const body = { ...forgedValue }; delete body.contentDigest
+      forgedValue.contentDigest = `sha256:${hashCanonical(body)}`
+      forged.artifactIds = [`artifact:${id}:${hashCanonical(forgedValue)}`]
+      assert.throws(() => validateTransformationResult(job, locked, forged), /differs from its exact tenant-bound deterministic request/)
+      const envelope: RetainedComputeResult = { jobId: job.id, contractId: locked.id, contractVersion: locked.version, imageDigest: locked.imageDigest, admission: "UNADMITTED", value: validated.value }
+      const digest = retainedComputeResultDigest(envelope)
+      retainedKey = computeResultObjectKey(job.id, digest)
+      assert.equal(objects.put(retainedKey, envelope), digest)
+      return { digest, observationIds: validated.observationIds, artifactIds: validated.artifactIds }
+    })
+    const completed = await worker.runOnce()
+    assert.equal(completed.status, "succeeded", JSON.stringify(completed))
+    if (completed.status !== "succeeded") throw new Error("The real worker did not retain its bounded budget result.")
+    assert.equal(completed.job.state, "succeeded"); assert.equal(completed.job.outputAdmission, "UNADMITTED")
+    assert.ok(retainedKey)
+    const reread = await loadRetainedComputeResult(completed.job, objects.load)
+    assert.equal(retainedComputeResultDigest(reread), completed.job.outputDigest)
+    assert.equal(queue.pendingOutbox().length, 1)
+  })
+}

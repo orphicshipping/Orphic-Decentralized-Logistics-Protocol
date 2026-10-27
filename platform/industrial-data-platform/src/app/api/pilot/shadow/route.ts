@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       requestedBy: principal.subject,
       payload: { proposedDecision: result.proposedDecision, approvalGate: result.approvalGate, retainedDigest: retained.digest },
     })
-    await store.recordAudit({ tenantId: principal.tenantId, actorId: principal.subject, serviceId: principal.serviceId, action: "shadow.evaluate", resource: runId, outcome: "succeeded", detail: { digest: retained.digest, objectKey: retained.key, operationalDecision: "HELD" } })
+    await store.recordAudit({ tenantId: principal.tenantId, actorId: principal.subject, serviceId: config.serviceId, action: "shadow.evaluate", resource: runId, outcome: "succeeded", detail: { digest: retained.digest, objectKey: retained.key, operationalDecision: "HELD" } })
     return Response.json({ ...result, retained: { key: retained.key, digest: retained.digest } }, { status: 200 })
   } catch (error) {
     if (isFoundationError(error)) return Response.json({ error: error.code, message: error.message }, { status: error.http })

@@ -11,6 +11,7 @@ import {
 import { PilotObjectStore } from "@/pilot/object-store"
 import { computeSubmissionCustodyKey, createComputeSubmissionCustody, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, validateComputeSubmissionCustody } from "@/pilot/instrument-replay"
 import { readPilotRequest } from "@/pilot/request-json"
+import { exactReadQuery, requirePilotRead } from "@/pilot/read-policy"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
 export const dynamic = "force-dynamic"
@@ -112,11 +113,11 @@ export async function GET(request: Request) {
   try {
     const config = loadPilotConfig()
     const principal = await authenticatePilotRequest(request, config.oidc, ["pilot:compute-read"])
-    const url = new URL(request.url)
-    const jobId = identifier(url.searchParams.get("jobId"), "jobId")
-    const includeResult = include(url.searchParams.get("include"))
+    const query = exactReadQuery(request, ["jobId"], ["include"])
+    const jobId = identifier(query.get("jobId"), "jobId")
+    const includeResult = include(query.get("include"))
     const purpose = includeResult ? "compute-result-inspection" : "compute-status"
-    if (request.headers.get("x-read-purpose") !== purpose) throw new FoundationError("read-purpose", `Compute reads require the exact ${purpose} purpose.`, 403)
+    requirePilotRead(request, includeResult ? "compute-result" : "compute-status")
     store = new PostgresComputeStore(config.databaseUrl)
     const storedJob = await store.tenantJob(principal.tenantId, jobId)
     const job = governedComputeJobView(storedJob)
@@ -152,7 +153,8 @@ export async function GET(request: Request) {
       headers: {
         "cache-control": "no-store",
         "x-read-receipt-hash": receipt.receiptHash,
-        ...(storedJob.outputDigest ? { "x-result-digest": storedJob.outputDigest } : {}),
+        ...(responseDigest ? { "x-result-digest": responseDigest } : {}),
+        "x-response-canonical-digest": hashCanonical(response),
         vary: "authorization, x-tenant-id, x-read-purpose",
       },
     })

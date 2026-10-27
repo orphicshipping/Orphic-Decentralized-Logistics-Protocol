@@ -113,7 +113,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         imageDigest: `sha256:${"7".repeat(64)}`,
       })).spec)
     }
-    assert.equal(operationsSpecs.length, 86)
+    assert.equal(operationsSpecs.length, 88)
     await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
@@ -449,7 +449,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     assert.equal(instrumentResponse.status, 200)
     const instrumentBody = await instrumentResponse.json() as { systems: unknown[]; transformations: { id: string; network: string; outputAdmission: string }[]; executionAuthorized: boolean; tenantId: string }
     assert.equal(instrumentBody.systems.length, 40)
-    assert.equal(instrumentBody.transformations.length, 97)
+    assert.equal(instrumentBody.transformations.length, 99)
     assert.ok(instrumentBody.transformations.every((item) => item.network === "none" && item.outputAdmission === "UNADMITTED"))
     assert.equal(instrumentBody.tenantId, "tenant-a")
     assert.equal(instrumentBody.executionAuthorized, false)

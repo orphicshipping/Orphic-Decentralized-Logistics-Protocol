@@ -14,6 +14,8 @@ import { projectGeodeticCoordinates } from "../scientific/geodetic-coordinates"
 import { estimateSpatialField } from "../scientific/spatial-estimation"
 import { assessMovementEvidence } from "../logistics/movement-evidence"
 import { searchRouteCandidates } from "../logistics/route-search"
+import { VEHICLE_ROUTING_TRANSFORMATIONS, evaluateVehicleRouting } from "../logistics/vehicle-routing"
+import { TERMINAL_EVENT_SIMULATION_TRANSFORMATIONS, simulateTerminalEvents } from "../logistics/terminal-event-simulation"
 import { assessImageryQualification } from "../logistics/imagery-qualification"
 import { assessGnssSolution } from "../scientific/gnss-solution"
 import { assessGeofenceEvidence } from "../scientific/geofence-evidence"
@@ -53,6 +55,8 @@ import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientif
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...VEHICLE_ROUTING_TRANSFORMATIONS,
+  ...TERMINAL_EVENT_SIMULATION_TRANSFORMATIONS,
   ...FREIGHT_PORTFOLIO_TRANSFORMATIONS,
   ...INFERENCE_TIME_TRANSFORMATIONS,
   ...INDUSTRIAL_OBSERVATION_TRANSFORMATIONS,
@@ -219,6 +223,8 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
   else if (id === "spatial.kriging-ordinary") value = estimateSpatialField(payload as Parameters<typeof estimateSpatialField>[0])
   else if (id === "logistics.movement-evidence") value = assessMovementEvidence(payload as Parameters<typeof assessMovementEvidence>[0])
   else if (id === "routing.route-search") value = searchRouteCandidates(payload as Parameters<typeof searchRouteCandidates>[0])
+  else if (id === "routing.vehicle-routing") value = evaluateVehicleRouting(payload)
+  else if (id === "logistics.terminal-events") value = simulateTerminalEvents(payload)
   else if (id === "imagery.qualify-candidates") value = assessImageryQualification(payload as Parameters<typeof assessImageryQualification>[0])
   else if (id === "sensing.gnss-solution") value = assessGnssSolution(payload as Parameters<typeof assessGnssSolution>[0])
   else if (id === "spatial.geofence-evidence") value = assessGeofenceEvidence(payload as Parameters<typeof assessGeofenceEvidence>[0])

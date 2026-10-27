@@ -22,29 +22,38 @@ import { validateTransformationResult } from '../platform/industrial-data-platfo
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const backend = path.join(root, 'platform/industrial-data-platform');
-const output = path.resolve(process.argv[2] || path.join(root, 'docs/evidence/local-control-browser-2026-10-27.json'));
+const output = path.resolve(process.argv[2] || path.join(root, 'docs/evidence/local-read-browser-2026-10-27.json'));
 const database = process.env.CLOSURE_PRODUCT_PG_URL, endpoint = process.env.CLOSURE_E2E_S3_ENDPOINT;
 assert.ok(database && endpoint, 'Disposable local PostgreSQL/S3 settings are required.');
 assert.equal(process.env.ORPHIC_CONTROL_REHEARSAL, 'true', 'Set ORPHIC_CONTROL_REHEARSAL=true for this disposable local rehearsal.');
 process.chdir(backend);
 process.env.CLOSURE_PRODUCT_HTTP = 'true';
 const moduleName = process.env.ORPHIC_BROWSER_MODULE || 'playwright-core';
-const playwright = await import(path.isAbsolute(moduleName) ? pathToFileURL(moduleName).href : moduleName);
+const driverUrl=path.isAbsolute(moduleName)?pathToFileURL(moduleName).href:import.meta.resolve(moduleName);
+const playwright = await import(driverUrl);
+const driverVersion=JSON.parse(await readFile(new URL('./package.json',driverUrl),'utf8')).version as string;
 const cases: { case: string; result: 'passed' }[] = [], pageErrors: string[] = [];
+let browserVersion: string | null = null;
+let observedMethodCount: number | null = null, downloads=0;
 let lastAction = 'initialization';
 const requests: { path: string; method: string; status: number; purpose: string | null }[] = [];
 const check = (label: string) => { cases.push({ case: label, result: 'passed' }); console.log(label); };
 const sha = (value: Uint8Array | string) => createHash('sha256').update(value).digest('hex');
-const sourceFiles = ['src/controlPanel/main.ts','src/controlPanel/model.ts','src/controlPanel/api.ts','src/controlPanel/embedded.ts','src/controlPanel/panel.css','src/instrumentWorkbench/model.ts','src/instrumentWorkbench/main.ts','index.html','twin.html','scripts/rehearse-control-panel.ts'];
+const sourceFiles = ['src/controlPanel/main.ts','src/controlPanel/model.ts','src/controlPanel/api.ts','src/controlPanel/embedded.ts','src/controlPanel/panel.css','src/instrumentWorkbench/model.ts','src/instrumentWorkbench/main.ts','index.html','twin.html','scripts/rehearse-control-panel.ts',
+  ...['src/pilot/surface-read.ts','src/pilot/read-policy.ts','src/governance/surface-schema.ts','src/scaling/postgres.ts','src/app/api/pilot/read/route.ts','src/app/api/pilot/review/read/route.ts','src/app/api/pilot/mcp/route.ts'].map(file=>`platform/industrial-data-platform/${file}`)];
 const sourceHashes = Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, sha(await readFile(path.join(root,file)))])));
 let delayedCatalog: { reached: () => void; wait: Promise<void> } | null = null;
+let delayedRead: { reached: () => void; wait: Promise<void>; completed: () => void } | null = null;
 let failMessage: string | null = null;
 try {
   await withProductFixture(database!, endpoint!, async fixture => {
-    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack'];
+    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack','pilot:export'];
     const operator = await fixture.sign('browser-operator', roles);
-    const reviewer = await fixture.sign('browser-reviewer', ['pilot:review']);
+    const reviewer = await fixture.sign('browser-reviewer', ['pilot:review','pilot:export']);
     const noRole = await fixture.sign('browser-operator', []);
+    const noExport = await fixture.sign('browser-operator', roles.filter(role=>role!=='pilot:export'));
+    const agent = await fixture.sign('browser-agent', ['pilot:agent-read','pilot:compute-read']);
+    const agentOnly = await fixture.sign('browser-agent', ['pilot:agent-read']);
     const serve = createServer((req,res) => { void handle(req,res).catch(() => { if (!res.headersSent) res.writeHead(500, {'content-type':'application/json'}); if (!res.destroyed) res.end(JSON.stringify({error:'rehearsal-proxy-failed'})); }); });
     async function handle(req: IncomingMessage, res: ServerResponse) {
       const url = new URL(req.url || '/', 'http://local.test');
@@ -52,9 +61,12 @@ try {
         const chunks: Buffer[]=[];let size=0;for await(const part of req){const chunk=Buffer.from(part);size+=chunk.length;assert.ok(size<=256*1024,'Browser proxy request bound');chunks.push(chunk);}
         const route = url.pathname === '/health' ? '/api/pilot/health' : url.pathname;
         if (route === '/api/pilot/instruments' && delayedCatalog) { const gate=delayedCatalog;delayedCatalog=null;gate.reached();await gate.wait; }
+        let readGate: typeof delayedRead = null;
+        if (route === '/api/pilot/read' && delayedRead) { readGate=delayedRead;delayedRead=null;readGate.reached();await readGate.wait; }
         const headers = new Headers();for(const [name,value]of Object.entries(req.headers))if(value!==undefined&&name!=='host'&&name!=='connection'&&name!=='content-length')headers.set(name,Array.isArray(value)?value.join(','):value);
-        const response=await fixture.invoke(async()=>{throw new Error('Compiled HTTP fixture was required.');},new Request(`http://local.test${route}${url.search}`,{method:req.method,headers,...(size?{body:Buffer.concat(chunks)}:{})}),route==='/api/pilot/review');
+        const response=await fixture.invoke(async()=>{throw new Error('Compiled HTTP fixture was required.');},new Request(`http://local.test${route}${url.search}`,{method:req.method,headers,...(size?{body:Buffer.concat(chunks)}:{})}),route==='/api/pilot/review'||route==='/api/pilot/review/read');
         requests.push({path:`${route}${url.search}`,method:req.method||'GET',status:response.status,purpose:headers.get('x-read-purpose')});
+        readGate?.completed();
         const bytes = new Uint8Array(await response.arrayBuffer());if(res.destroyed)return;
         res.writeHead(response.status,Object.fromEntries([...response.headers].filter(([key])=>!['transfer-encoding','content-encoding','content-length'].includes(key))));res.end(bytes);return;
       }
@@ -65,12 +77,13 @@ try {
     }
     await new Promise<void>(resolve=>serve.listen(0,'127.0.0.1',resolve));const address=serve.address();assert.ok(address&&typeof address==='object');const origin=`http://127.0.0.1:${address.port}`;
     let activePage:any=null, browser:any=null;
-    try { browser=await playwright.chromium.launch({executablePath:process.env.ORPHIC_CHROMIUM || '/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-      const context=await browser.newContext({viewport:{width:1440,height:1050}});const page=await context.newPage();activePage=page;page.setDefaultTimeout(15_000);page.on('pageerror',(error:Error)=>pageErrors.push(error.message));
+    try { browser=await playwright.chromium.launch({executablePath:process.env.ORPHIC_CHROMIUM || '/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});browserVersion=await browser.version();
+      const context=await browser.newContext({viewport:{width:1440,height:1050},acceptDownloads:true});const page=await context.newPage();activePage=page;page.setDefaultTimeout(15_000);page.on('pageerror',(error:Error)=>pageErrors.push(error.message));
+      page.on('download',()=>downloads++);
       await page.addInitScript({content:'globalThis.__name = (fn) => fn; if (globalThis.parent === globalThis) globalThis.orphicRuntimeAuthentication = { getAccessToken: () => '+JSON.stringify(operator)+' };'});
       await page.goto(`${origin}/?tenant=tenant-a&provider=synthetic&projection=browser-projection`);await page.getByRole('heading',{name:'Control panel',exact:true}).waitFor();
       assert.equal(requests.length,0);check('Opening built control panel performs no backend calls');
-      const run=async(text:string,expectedPath?:string,expectedStatus=200)=>{lastAction='command '+text;console.log(lastAction);await page.getByLabel('Query or application command',{exact:true}).fill(text);const waiting=expectedPath?page.waitForResponse((r:any)=>new URL(r.url()).pathname===expectedPath&&r.status()===expectedStatus):null;await page.getByRole('button',{name:'Run',exact:true}).click({timeout:40_000});if(waiting)await waiting;await page.waitForFunction(()=>!(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled);};
+      const run=async(text:string,expectedPath?:string,expectedStatus=200)=>{lastAction='command '+text;console.log(lastAction);await page.getByLabel('Query or application command',{exact:true}).fill(text);const waiting=expectedPath?page.waitForResponse((r:any)=>new URL(r.url()).pathname===expectedPath&&r.status()===expectedStatus):null;await page.getByRole('button',{name:'Run',exact:true}).click({timeout:40_000});const response=waiting?await waiting:null;await page.waitForFunction(()=>!(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled);return response;};
       const read=async()=>JSON.parse(await page.getByLabel('Exact response JSON',{exact:true}).innerText());
       const useToken=async(token:string)=>page.evaluate((value:string)=>{(window as any).orphicRuntimeAuthentication={getAccessToken:()=>value};},token);
       const stage=async(target:string,body:unknown,confirm=true,expectedStatus=201)=>{
@@ -79,12 +92,39 @@ try {
         const before=requests.length;await page.getByRole('button',{name:'Review exact request…',exact:true}).click();await page.getByRole('dialog').waitFor();
         assert.equal(requests.length,before,'Preview does not send an API request');
         if(!confirm){await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(requests.length,before);return null;}
-        const routes:Record<string,string>={observation:'observations',state:'state',package:'packages',review:'review',compute:'compute'};
+        const routes:Record<string,string>={observation:'observations',state:'state',package:'packages',review:'review',compute:'compute',read:'read','review-read':'review/read',mcp:'mcp'};
         const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===`/api/pilot/${routes[target]}`&&r.request().method()==='POST'&&r.status()===expectedStatus);
         await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();await waiting;await page.getByRole('dialog').waitFor({state:'detached'});return expectedStatus<400?read():null;
       };
-      await run('catalog','/api/pilot/instruments');const catalog=await read();assert.equal(catalog.transformations.length,scalingTransformationCatalog(backend).length);assert.ok(catalog.transformations.length>=97);check('Actual compiled catalog API exposes every current registered method with read custody');
+      const exportInspection=async(options:{cancel?:boolean;status?:number;path?:string}={})=>{
+        lastAction='fresh export';const before=requests.length,beforeDownloads=downloads;
+        await page.getByRole('button',{name:'Review fresh export…',exact:true}).click();await page.getByRole('dialog').waitFor();
+        assert.equal(requests.length,before,'Export preview is local.');assert.equal(downloads,beforeDownloads);
+        if(options.cancel){await page.getByRole('button',{name:'Cancel',exact:true}).click();await page.getByRole('dialog').waitFor({state:'detached'});assert.equal(requests.length,before);assert.equal(downloads,beforeDownloads);return null;}
+        const status=options.status??200,route=options.path??'/api/pilot/read';
+        const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===route&&r.request().method()==='POST'&&r.status()===status);
+        const download=status<400?page.waitForEvent('download'):null;
+        await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();const response=await waiting;await page.getByRole('dialog').waitFor({state:'detached'});
+        assert.equal(response.request().headers()['x-read-purpose'],'read-surface:export');
+        const body=response.request().postDataJSON();assert.deepEqual(Object.keys(body).sort(),['source','surface']);assert.equal(body.surface,'export');
+        if(status>=400){assert.equal(downloads,beforeDownloads,'A refused fresh read cannot download cached bytes.');return null;}
+        const file=await download;assert.equal(await file.failure(),null);assert.equal(file.suggestedFilename(),'orphic-inspection.json');
+        const filename=await file.path();assert.ok(filename);const value=JSON.parse(await readFile(filename,'utf8'));assert.deepEqual(value,await response.json(),'Downloaded bytes represent this fresh server response, not the prior result pane.');
+        const custody=response.headers();assert.match(custody['x-read-receipt-hash'],/^[a-f0-9]{64}$/);assert.match(custody['x-source-read-receipt-hash'],/^[a-f0-9]{64}$/);
+        assert.notEqual(custody['x-read-receipt-hash'],custody['x-source-read-receipt-hash']);assert.equal(custody['x-read-surface'],'export');
+        assert.equal(downloads,beforeDownloads+1);return{value,source:body.source,custody};
+      };
+      const catalogResponse=await run('catalog','/api/pilot/instruments');const catalog=await read();assert.equal(catalog.transformations.length,scalingTransformationCatalog(backend).length);assert.ok(catalog.transformations.length>=97);observedMethodCount=catalog.transformations.length;check('Actual compiled catalog API exposes every current registered method with read custody');
       assert.ok((await page.locator('.os-inspector dl').innerText()).includes('Read receipt'));
+      await exportInspection({cancel:true});check('Fresh export preview and cancel neither query the API nor create a download');
+      await useToken(noExport);await exportInspection({status:403});assert.equal((await fixture.owner.pool.query("SELECT count(*)::int AS n FROM scale_runtime.read_receipt WHERE surface='export'")).rows[0].n,0);check('Current explicit export role is required even when an inspection is already cached');
+      await useToken(operator);const exportedCatalog=await exportInspection();assert.ok(exportedCatalog);assert.equal(exportedCatalog.value.transformations.length,catalog.transformations.length);assert.deepEqual(exportedCatalog.source,{kind:'catalog'});assert.notEqual(exportedCatalog.custody['x-source-read-receipt-hash'],catalogResponse.headers()['x-read-receipt-hash'],'Export reopens the source instead of projecting the cached inspection witness.');check('Confirmed browser export downloads a fresh scoped API response with linked source and export custody');
+      await useToken(agent);const initialized=await stage('mcp',{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-06-18',clientInfo:{name:'local-browser-rehearsal',version:'1'},capabilities:{}}},true,200);assert.equal(initialized.result.protocolVersion,'2025-06-18');
+      const tools=await stage('mcp',{jsonrpc:'2.0',id:2,method:'tools/list'},true,200);assert.deepEqual(tools.result.tools.map((tool:{name:string})=>tool.name),['inspect_retained']);
+      const agentRead=await stage('mcp',{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'inspect_retained',arguments:{source:{kind:'catalog'}}}},true,200);assert.equal(agentRead.result.structuredContent.transformations.length,catalog.transformations.length);assert.equal(agentRead.result.isError,false);
+      assert.ok((await page.locator('.os-inspector dl').innerText()).includes('read-surface:mcp'));check('Browser terminal reaches read-only MCP initialization, tool discovery and a fresh retained catalog inspection');
+      await useToken(agentOnly);const missingResourceRole=await stage('mcp',{jsonrpc:'2.0',id:4,method:'tools/call',params:{name:'inspect_retained',arguments:{source:{kind:'catalog'}}}},true,200);assert.equal(missingResourceRole.result.isError,true);assert.equal(missingResourceRole.result.structuredContent,undefined);
+      await useToken(agent);const unknownTool=await stage('mcp',{jsonrpc:'2.0',id:5,method:'tools/call',params:{name:'execute',arguments:{command:'anything'}}},true,200);assert.equal(unknownTool.error.code,-32602);assert.equal((await fixture.owner.pool.query('SELECT count(*)::int AS n FROM scale_runtime.compute_job')).rows[0].n,0);check('MCP permission supplements existing resource roles and cannot introduce an execution tool');await useToken(operator);
       await run('health','/health');assert.equal((await read()).status,'ready');check('Gateway health command observes actual database and object-store readiness');
       await run('method acquisition.extract-usgs');const instruments=page.frameLocator('iframe[title="Instruments"]');await instruments.getByRole('button',{name:'Inspect catalog',exact:true}).waitFor();assert.equal(await instruments.getByLabel('Tenant ID',{exact:true}).getAttribute('readonly'),'');
       await instruments.getByRole('button',{name:'Inspect catalog',exact:true}).click();await instruments.getByRole('heading',{name:'acquisition.extract-usgs',exact:true}).waitFor();check('Selected method opens preserved instrument workbench and inherits parent runtime identity');
@@ -93,7 +133,7 @@ try {
       assert.equal(await instruments.locator('body').evaluate(async()=>{try{await(window as any).orphicRuntimeAuthentication.getAccessToken();return false;}catch{return true;}}),true);await useToken(operator);check('Embedded identity resolves parent bridge per request and refuses removed identity');
       await stage('observation',{observation:{id:'cancelled-browser-source',value:0}},false);assert.equal((await fixture.owner.pool.query('SELECT count(*)::int AS n FROM scale_runtime.temporal_claim')).rows[0].n,0);check('Exact request preview and cancel make no API request');
       const item=operationsRehearsalCases().find(item=>item.transformationId==='acquisition.extract-usgs')!;
-      const payload={...(item.payload as Record<string,unknown>),tenantId:'tenant-a'};const sourceId=(payload.inputObservationIds as string[])[0];
+      const payload:Record<string,unknown>={...(item.payload as Record<string,unknown>),tenantId:'tenant-a'};const sourceId=(payload.inputObservationIds as string[])[0];
       const literal='<img src=x onerror="window.__untrustedExecuted=true">';
       const source=await stage('observation',{observation:{id:sourceId,synthetic:true,partial:true,amount:null,zero:0,rawDocumentJson:payload.rawDocumentJson,note:literal}});assert.equal(source.observationId,sourceId);check('Confirmed browser request retains actual encrypted source observation with zero/null');
       const references=[{observationId:source.observationId,observationDigest:source.observationDigest}];
@@ -118,7 +158,14 @@ try {
       await useToken(reviewer);await run(`reviews ${grant.action.actionDigest}`,'/api/pilot/review');assert.equal((await read()).ready,false);
       for(const kind of PILOT_APPROVALS)await stage('review',{operation:'review',actionDigest:grant.action.actionDigest,kind,decision:'APPROVED',evidenceDigest:source.observationDigest.slice(7),expiresAt:new Date(Date.now()+300_000).toISOString()});
       await run(`reviews ${grant.action.actionDigest}`,'/api/pilot/review');assert.equal((await read()).ready,true);check('Four exact review kinds flow through separate compiled reviewer service');
+      const exportedReview=await exportInspection({path:'/api/pilot/review/read'});assert.ok(exportedReview);assert.equal(exportedReview.value.ready,true);assert.deepEqual(exportedReview.source,{kind:'review',actionDigest:grant.action.actionDigest});check('Reviewer export uses its separate compiled service and links an exact fresh action-status read');
       await useToken(operator);await run('delivery browser-grant browser-delivery browser-inspection');const released=page.waitForResponse((r:any)=>new URL(r.url()).pathname==='/api/pilot/packages'&&r.status()===200);await page.getByRole('button',{name:'Confirm this release',exact:true}).click();await released;await page.getByRole('dialog').waitFor({state:'detached'});const delivery=await read();assert.equal(delivery.bundle.artifacts.length,3);assert.equal(delivery.receipt.recipientId,'browser-operator');check('Reviewed package release returns exact retained bundle and recipient custody');
+      const exportedDelivery=await exportInspection();assert.ok(exportedDelivery);assert.equal(exportedDelivery.value.bundle.artifacts.length,3);assert.deepEqual(exportedDelivery.source,{kind:'package',mode:'delivery',grantId:'browser-grant',deliveryId:'browser-delivery',purpose:'browser-inspection'});check('Delivered-package export preserves exact recipient, grant, delivery and original purpose');
+      // Independent revocation models a custodian withdrawing access while the
+      // recipient still has an earlier delivery response in the result pane.
+      await fixture.owner.revokeProductGrant({tenantId:'tenant-a',subject:'independent-browser-custodian',grantId:'browser-grant',reason:'Synthetic permission withdrawn after inspection.'});
+      assert.equal((await read()).bundle.artifacts.length,3,'The old response remains available to make this a cache-reuse regression.');
+      await exportInspection({status:403});check('Revoked package grant prevents a fresh browser export despite an earlier cached bundle');
       await stage('package',{operation:'acknowledge-delivery',deliveryId:'browser-delivery',receiptDigest:delivery.receipt.digest});
       await stage('package',{operation:'correct',draft:{id:'browser-correction',packageId:'browser-dossier',version:'1',correctedMemberIds:['evidence'],replacementPackage:null,evidence:references[0]}});
       await run('correction browser-correction','/api/pilot/packages');assert.equal((await read()).notificationClosure.closed,false);
@@ -128,6 +175,16 @@ try {
       await page.getByLabel('Query or application command',{exact:true}).fill('catalog');await page.getByRole('button',{name:'Run',exact:true}).click();await reached;
       await page.getByLabel('Workspace tenant',{exact:true}).fill('tenant-b');await page.getByLabel('Workspace tenant',{exact:true}).fill('tenant-a');releaseGate();await page.waitForFunction(()=>!(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled);await page.waitForTimeout(150);
       assert.equal((await page.getByLabel('Exact response JSON',{exact:true}).innerText()).includes('instrumentation.local-catalog.v1'),false);assert.equal(await page.locator('iframe').count(),0);check('A→B→A tenant switch cancels/discards delayed actual API response and clears embedded scopes');
+      await run('catalog','/api/pilot/instruments');
+      let releaseRead!:()=>void,reachedRead!:()=>void,completeRead!:()=>void;
+      const readReached=new Promise<void>(resolve=>{reachedRead=resolve;}),readWait=new Promise<void>(resolve=>{releaseRead=resolve;}),readCompleted=new Promise<void>(resolve=>{completeRead=resolve;});
+      delayedRead={reached:reachedRead,wait:readWait,completed:completeRead};const downloadsBeforeTenantChange=downloads;
+      await page.getByRole('button',{name:'Review fresh export…',exact:true}).click();await page.getByRole('dialog').waitFor();await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();await readReached;
+      // A modal prevents ordinary outside clicks. Dispatch actual workspace
+      // input events to model an independently initiated tenant replacement.
+      await page.getByLabel('Workspace tenant',{exact:true}).evaluate((node:HTMLInputElement)=>{for(const tenant of ['tenant-b','tenant-a']){node.value=tenant;node.dispatchEvent(new Event('input',{bubbles:true}));}});releaseRead();await readCompleted;
+      await page.waitForFunction(()=>!(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled);await page.waitForTimeout(150);
+      assert.equal(downloads,downloadsBeforeTenantChange);assert.equal(await page.getByRole('button',{name:'Review fresh export…',exact:true}).isDisabled(),true);assert.ok((await page.getByLabel('Exact response JSON',{exact:true}).innerText()).includes('Tenant changed.'));assert.equal(await page.locator('iframe').count(),0);check('Programmatic A→B→A workspace input aborts an in-flight fresh export and cannot download the old tenant generation');
       await run('open twin');const twin=page.frameLocator('iframe[title="Geographic twin"]');await page.waitForFunction(()=>{const frame=document.querySelector('iframe[title="Geographic twin"]')as HTMLIFrameElement;return !!(frame?.contentWindow as any)?.payloadEarth?.api;},undefined,{timeout:40_000});
       const twinUrl=await page.locator('iframe[title="Geographic twin"]').getAttribute('src');assert.ok(twinUrl?.includes('provider=synthetic')&&twinUrl.includes('projection=browser-projection'));
       await run('twin find Toronto');assert.ok((await page.getByRole('log').innerText()).includes('TORONTO'));await page.locator('nav [data-view="operations"]').click();await run('open twin');assert.equal(await page.locator('iframe[title="Geographic twin"]').getAttribute('src'),twinUrl);check('Existing geographic engine, source/projection selection and command grammar survive workspace switching');
@@ -142,6 +199,7 @@ try {
     } catch(error) { if(activePage){await activePage.screenshot({path:'/tmp/orphic-control-failure.png',fullPage:true,timeout:5000}).catch(()=>{});console.log(JSON.stringify({lastAction,state:await activePage.evaluate(()=>({disabled:(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled,dialog:!!document.querySelector('dialog[open]'),status:document.querySelector('.os-status')?.textContent,frameCount:document.querySelectorAll('iframe').length})).catch(()=>null)}));}throw error;} finally { await browser?.close();serve.closeAllConnections();await new Promise<void>((resolve,reject)=>serve.close(error=>error?reject(error):resolve())); }
   });
 } catch(error) { failMessage=lastAction+': '+(error instanceof Error?error.message:'Browser rehearsal failed.'); }
-const receipt={contract:'orphic.control-panel-browser-rehearsal.v1',generatedAt:new Date().toISOString(),result:failMessage?'failed':'passed',cases,checkCount:cases.length,pageErrors,requests,sourceHashes,frontendEntrySha256:sha(await readFile(path.join(root,'dist/index.html'))),scope:'Built frontend in Chromium with a loopback bearer bridge to actual compiled API/reviewer, disposable PostgreSQL and encrypted S3-compatible storage; actual isolated Node kernel for one retained computation. Gateway cookie/session/CSRF routing is a separate qualification. Synthetic fixtures and image digest do not establish deployed image identity, data rights, model accuracy, GPU availability or operational authority.',limitations:['Browser API traffic uses a local bearer-preserving proxy, not the deployed cookie/session gateway.','One earlier 15-second headless SwiftShader click-actionability timeout did not reproduce in the completed workflow; this frozen harness bounds it to 40 seconds. WebGL responsiveness and hardware rendering performance remain unqualified.','Earlier harness-only bootstrap and shared-cluster role-install concurrency failures were corrected by parent-only runtime identity bootstrap and sequential fixture setup.'],failure:failMessage};
+for(const [file,digest]of Object.entries(sourceHashes))if(sha(await readFile(path.join(root,file)))!==digest)failMessage=`Source changed during rehearsal: ${file}`;
+const receipt={contract:'orphic.control-panel-browser-rehearsal.v2',generatedAt:new Date().toISOString(),result:failMessage?'failed':'passed',cases,checkCount:cases.length,pageErrors,observedMethodCount,downloads,requests,sourceHashes,frontendEntrySha256:sha(await readFile(path.join(root,'dist/index.html'))),backendBuildId:await readFile(path.join(backend,'.next/BUILD_ID'),'utf8'),browser:{chromium:process.env.ORPHIC_CHROMIUM||'/usr/bin/chromium',version:browserVersion,driver:'playwright-core',driverVersion},scope:'Built frontend in Chromium with a loopback bearer bridge to actual compiled API/reviewer, disposable PostgreSQL and encrypted S3-compatible storage; actual isolated Node kernel for one retained computation, fresh UI export with current permissions/recipient grant checks, read-only MCP and tenant-generation cancellation. Gateway cookie/session/CSRF routing is a separate qualification. Synthetic fixtures and image digest do not establish deployed image identity, data rights, model accuracy, GPU availability or operational authority.',limitations:['Browser API traffic uses a local bearer-preserving proxy, not the deployed cookie/session gateway.','Headless SwiftShader responsiveness and hardware rendering performance remain unqualified.','Only the listed synthetic workflow and current local build are exercised; broader production workload, data-rights and operational acceptance remain separate.'],failure:failMessage};
 await mkdir(path.dirname(output),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+'\n');
 if(failMessage)throw new Error(failMessage);console.log(JSON.stringify({result:'passed',checks:cases.length,output}));

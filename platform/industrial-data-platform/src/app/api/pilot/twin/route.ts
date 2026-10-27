@@ -3,6 +3,7 @@ import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
 import { PilotObjectStore } from "@/pilot/object-store"
 import { PostgresComputeStore } from "@/scaling/postgres"
+import { requirePilotRead } from "@/pilot/read-policy"
 import { isTwinProjectionId, validateTwinProjection } from "@/twin/projection"
 
 export const dynamic = "force-dynamic"
@@ -12,8 +13,7 @@ export async function GET(request: Request) {
   try {
     const config = loadPilotConfig()
     const principal = await authenticatePilotRequest(request, config.oidc, ["pilot:twin-read"])
-    if (request.headers.get("x-read-purpose") !== "twin-inspection") throw new FoundationError("read-purpose", "Twin reads require the exact twin-inspection purpose.", 403)
-    const projectionId = identifier(new URL(request.url).searchParams.get("projectionId"), "projectionId")
+    const projectionId = identifier(requirePilotRead(request, "twin").get("projectionId"), "projectionId")
     const resource = `twin/projections/${projectionId}`
     const objects = new PilotObjectStore(config.objectStore)
     const projection = validateTwinProjection(await objects.getJson(principal.tenantId, `${resource}.json`))
@@ -29,7 +29,7 @@ export async function GET(request: Request) {
       resultDigest: projection.projectionDigest,
       resultCount: projection.stateRecords.length,
     })
-    await store.recordAudit({ tenantId: principal.tenantId, actorId: principal.subject, serviceId: principal.serviceId, action: "twin.projection.read", resource, outcome: "allowed", detail: { projectionDigest: projection.projectionDigest, readReceiptHash: receipt.receiptHash, authority: projection.authority } })
+    await store.recordAudit({ tenantId: principal.tenantId, actorId: principal.subject, serviceId: config.serviceId, action: "twin.projection.read", resource, outcome: "allowed", detail: { projectionDigest: projection.projectionDigest, readReceiptHash: receipt.receiptHash, authority: projection.authority } })
     return Response.json(projection, { status: 200, headers: { "cache-control": "no-store", "x-projection-digest": projection.projectionDigest, "x-read-receipt-hash": receipt.receiptHash, vary: "authorization, x-tenant-id, x-read-purpose" } })
   } catch (error) {
     if (isFoundationError(error)) return Response.json({ error: error.code, message: error.message }, { status: error.http, headers: { "cache-control": "no-store" } })

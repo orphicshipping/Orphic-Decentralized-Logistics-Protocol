@@ -38,7 +38,7 @@ export type ComputeDraft = {
   sourceEvidence: { observationId: string; observationDigest: string }[];
   requestObservationId: string;
 };
-export type ReadResult = { value: Json; readReceiptHash: string | null; resultDigest: string | null };
+export type ReadResult = { value: Json; readReceiptHash: string | null; resultDigest: string | null; sourceReadReceiptHash?: string | null; responseCanonicalDigest?: string | null; surface?: string | null };
 export type NoaaRequestContext = {
   stationId: string | null; datum: string | null; units: 'metric' | 'english' | null;
   timeZone: 'gmt' | 'lst' | 'lst_ldt' | null; product: 'water_level' | null;

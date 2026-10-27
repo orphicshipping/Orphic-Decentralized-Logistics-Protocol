@@ -9,7 +9,7 @@
     "start": "next start -p 4317 -H 0.0.0.0",
     "start:local": "ORPHIC_BUILD_TARGET=host next start -p 4317 -H 127.0.0.1",
     "lint": "eslint",
-    "test": "npm run test:python && npm run test:rust && npm run test:julia && npm run test:reports && node --import tsx --test tests/*.test.ts",
+    "test": "npm run test:python && npm run test:rust && npm run test:julia && npm run test:reports && node --import tsx --test --test-concurrency=1 tests/*.test.ts",
     "test:reports": "node --import tsx --test scripts/optional-julia/prepare-report.test.ts",
     "test:python": "python3 -m unittest discover -s python/tests -p 'test_*.py'",
     "test:rust": "node --import tsx scripts/check-native-runtime.ts rust",

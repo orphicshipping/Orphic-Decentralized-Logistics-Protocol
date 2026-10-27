@@ -70,12 +70,14 @@ jobs:
         with:
           version: "1.13.2"
           arch: x64
+      - name: Install pinned Rust qualification toolchain
+        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - run: python3 -m pip install -r python/requirements.txt
       - run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
       - run: npm ci
-      - name: Prepare isolated API, replay and catalogue integration services
+      - name: Prepare isolated API, replay, catalogue, product, temporal and recovery integration services
         run: bash scripts/prepare-ci-integration-services.sh
         env:
           PGPASSWORD: closure-rehearsal
@@ -88,6 +90,9 @@ jobs:
           CLOSURE_REPLAY_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_replay_rehearsal
           CLOSURE_CATALOG_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_catalog_rehearsal
           CLOSURE_ACQUIRE_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_acquire_rehearsal
+          CLOSURE_PRODUCT_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_product_rehearsal
+          CLOSURE_TEMPORAL_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_temporal_rehearsal
+          PILOT_REHEARSAL_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_read_recovery_rehearsal
           CLOSURE_E2E_S3_ENDPOINT: http://127.0.0.1:59000
       - run: npm audit --omit=dev --audit-level=high
       - name: Remove disposable object service

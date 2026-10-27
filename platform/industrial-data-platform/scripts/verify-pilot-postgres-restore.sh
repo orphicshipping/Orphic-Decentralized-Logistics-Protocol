@@ -2,11 +2,129 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Read the real catalog, including methods whose versions differ from
+# scale.compute.v1. Only validated source-controlled identities become SQL.
+mapfile -t catalog_binding < <(cd "${repo_root}" && node --import tsx --input-type=commonjs <<'NODE'
+const { createHash } = require("node:crypto")
+const { scalingTransformationCatalog } = require("./src/scaling/catalog.ts")
+const { SCALE_SCHEMA_VERSION } = require("./src/scaling/postgres.ts")
+const identities = scalingTransformationCatalog(process.cwd()).map(({id, version}) => ({id, version}))
+  .sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : a.version < b.version ? -1 : a.version > b.version ? 1 : 0)
+if (!/^[0-9]{4}$/.test(SCALE_SCHEMA_VERSION) || identities.length === 0 || identities.length > 10000
+  || identities.some(({id,version}) => !/^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$/.test(id) || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(version))
+  || new Set(identities.map(({id,version}) => id+"\0"+version)).size !== identities.length) throw new Error("Unsafe or duplicate recovery catalog identities.")
+process.stdout.write(SCALE_SCHEMA_VERSION+"\n"+createHash("sha256").update(JSON.stringify(identities)).digest("hex")+"\n"
+  +identities.map(({id,version}) => "('"+id+"','"+version+"')").join(",")+"\n")
+NODE
+)
+if [[ "${#catalog_binding[@]}" -ne 3 || ! "${catalog_binding[0]}" =~ ^[0-9]{4}$ || ! "${catalog_binding[1]}" =~ ^[0-9a-f]{64}$ || -z "${catalog_binding[2]}" ]]; then
+  printf 'Cannot bind restore validation to the current catalog.\n' >&2
+  exit 1
+fi
+
+validation_sql() {
+  cat <<SQL
+BEGIN;
+CREATE TEMP TABLE restore_expected_contract(contract_id text, contract_version text, PRIMARY KEY(contract_id,contract_version)) ON COMMIT DROP;
+INSERT INTO restore_expected_contract VALUES ${catalog_binding[2]};
+CREATE TEMP TABLE restore_expected_capability(role_name text, signature text, PRIMARY KEY(role_name,signature)) ON COMMIT DROP;
+INSERT INTO restore_expected_capability VALUES
+ ('pilot_api','scale_runtime.api_append_temporal_claim_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_create_package_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_get_package_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_propose_grant_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_authorize_delivery_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_revoke_grant_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_commit_delivery_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_ack_delivery_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_create_correction_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_get_correction_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_get_notice_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_product_ack_correction_v1(text,text,jsonb)'),
+ ('pilot_api','scale_runtime.api_enqueue_compute_job_v1(text,text,text,text,text,text,text,text[],text,integer,integer)'),
+ ('pilot_api','scale_runtime.api_activate_retained_compute_job_v1(text,text,text,text,text)'),
+ ('pilot_api','scale_runtime.api_record_action_proposal_v1(text,text,text,text,text,text,text,text,jsonb,timestamptz)'),
+ ('pilot_api','scale_runtime.api_append_audit_v1(text,text,text,text,text,text,jsonb,timestamptz)'),
+ ('pilot_api','scale_runtime.record_read_receipt_v1(text,text,text,text,text,text,text,integer,timestamptz)'),
+ ('pilot_api','scale_runtime.project_read_receipt_v1(text,text,text,text)'),
+ ('pilot_reviewer','scale_runtime.current_action_reviews_v1(text,text,timestamptz)'),
+ ('pilot_reviewer','scale_runtime.record_read_receipt_v1(text,text,text,text,text,text,text,integer,timestamptz)'),
+ ('pilot_reviewer','scale_runtime.project_read_receipt_v1(text,text,text,text)'),
+ ('pilot_reviewer','scale_runtime.reviewer_record_action_review_v1(text,text,text,text,text,text,text,timestamptz,timestamptz)'),
+ ('pilot_reviewer','scale_runtime.reviewer_revoke_action_review_v1(text,bigint,text,text,timestamptz)'),
+ ('pilot_metrics','scale_runtime.metrics_job_state_counts_v1()'),
+ ('pilot_metrics','scale_runtime.metrics_current_month_costs_v1()');
+CREATE TEMP TABLE restore_expected_select(role_name text, table_name text, PRIMARY KEY(role_name,table_name)) ON COMMIT DROP;
+INSERT INTO restore_expected_select VALUES
+ ('pilot_api','compute_job'),('pilot_api','temporal_claim'),
+ ('pilot_reviewer','action_proposal'),('pilot_reviewer','action_review'),('pilot_reviewer','action_review_revocation');
+DO \$restore_validation\$
+DECLARE
+  runtime_roles text[] := ARRAY['pilot_worker','pilot_worker_node','pilot_worker_python','pilot_worker_rust','pilot_worker_julia','pilot_publisher','pilot_metrics','pilot_api','pilot_reviewer'];
+  checked_roles text[] := ARRAY['pilot_api','pilot_reviewer','pilot_metrics'];
+BEGIN
+ IF (SELECT max(version) FROM scale_runtime.schema_version) IS DISTINCT FROM '${catalog_binding[0]}'
+   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') < 26
+   OR NOT EXISTS(SELECT 1 FROM scale_runtime.tenant_quota)
+   OR NOT EXISTS(SELECT 1 FROM scale_runtime.audit_log)
+ THEN RAISE EXCEPTION 'Restore schema, tables, tenant or audit seed validation failed.'; END IF;
+ IF EXISTS(SELECT 1 FROM restore_expected_contract e LEFT JOIN scale_runtime.transformation_contract c USING(contract_id,contract_version) WHERE c.contract_id IS NULL)
+ THEN RAISE EXCEPTION 'Restore does not contain every exact current catalog id/version.'; END IF;
+ IF (SELECT count(*) FROM pg_roles WHERE rolname=ANY(checked_roles) AND rolcanlogin AND NOT rolsuper AND NOT rolbypassrls AND NOT rolcreatedb AND NOT rolcreaterole AND NOT rolreplication AND NOT rolinherit) <> cardinality(checked_roles)
+   OR EXISTS(SELECT 1 FROM pg_auth_members m JOIN pg_roles a ON a.oid=m.member JOIN pg_roles b ON b.oid=m.roleid WHERE a.rolname=ANY(runtime_roles) OR b.rolname=ANY(runtime_roles))
+ THEN RAISE EXCEPTION 'Restore runtime identity privileges or memberships are unsafe.'; END IF;
+ IF EXISTS(SELECT 1 FROM unnest(checked_roles) r WHERE NOT has_schema_privilege(r,'scale_runtime','USAGE') OR has_schema_privilege(r,'scale_runtime','CREATE'))
+ THEN RAISE EXCEPTION 'Restore runtime schema grants differ from the least-privilege contract.'; END IF;
+ IF EXISTS(SELECT 1 FROM restore_expected_capability e LEFT JOIN pg_proc p ON p.oid=to_regprocedure(e.signature) LEFT JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE p.oid IS NULL OR NOT p.prosecdef OR NOT coalesce(p.proconfig @> ARRAY['search_path=pg_catalog'],false) OR p.proowner<>n.nspowner OR NOT has_function_privilege(e.role_name,p.oid,'EXECUTE'))
+   OR EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace CROSS JOIN unnest(checked_roles) r
+     WHERE n.nspname='scale_runtime' AND has_function_privilege(r,p.oid,'EXECUTE') AND NOT EXISTS(SELECT 1 FROM restore_expected_capability e WHERE e.role_name=r AND to_regprocedure(e.signature)=p.oid))
+ THEN RAISE EXCEPTION 'Restore API, reviewer or metrics capabilities differ from the exact hardened function signatures.'; END IF;
+ IF EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace CROSS JOIN unnest(checked_roles) r WHERE n.nspname='scale_runtime' AND c.relkind IN ('r','p','v','m','f') AND (
+   has_table_privilege(r,c.oid,'INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR
+   (has_table_privilege(r,c.oid,'SELECT') AND NOT EXISTS(SELECT 1 FROM restore_expected_select e WHERE e.role_name=r AND e.table_name=c.relname))))
+   OR EXISTS(SELECT 1 FROM restore_expected_select e LEFT JOIN pg_class c ON c.oid=to_regclass('scale_runtime.'||e.table_name) WHERE c.oid IS NULL OR NOT c.relrowsecurity OR NOT has_table_privilege(e.role_name,c.oid,'SELECT'))
+ THEN RAISE EXCEPTION 'Restore direct table access or tenant RLS differs from the least-privilege contract.'; END IF;
+ IF EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace CROSS JOIN unnest(checked_roles) r WHERE n.nspname='scale_runtime' AND c.relkind='S' AND has_sequence_privilege(r,c.oid,'USAGE,SELECT,UPDATE'))
+   OR EXISTS(SELECT 1 FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace CROSS JOIN LATERAL aclexplode(a.attacl) x LEFT JOIN pg_roles r ON r.oid=x.grantee WHERE n.nspname='scale_runtime' AND a.attnum>0 AND NOT a.attisdropped AND (x.grantee=0 OR r.rolname=ANY(runtime_roles)))
+ THEN RAISE EXCEPTION 'Restore sequence or column grants bypass the capability boundary.'; END IF;
+ IF EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace CROSS JOIN LATERAL aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a LEFT JOIN pg_roles r ON r.oid=a.grantee WHERE n.nspname='scale_runtime' AND (a.grantee=0 OR (r.rolname=ANY(runtime_roles) AND a.is_grantable)))
+   OR EXISTS(SELECT 1 FROM pg_namespace n CROSS JOIN LATERAL aclexplode(n.nspacl) a WHERE n.nspname='scale_runtime' AND a.grantee=0)
+   OR EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace CROSS JOIN LATERAL aclexplode(c.relacl) a WHERE n.nspname='scale_runtime' AND a.grantee=0)
+   OR EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_roles r ON r.oid=c.relowner WHERE n.nspname='scale_runtime' AND r.rolname=ANY(runtime_roles))
+   OR EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_roles r ON r.oid=p.proowner WHERE n.nspname='scale_runtime' AND r.rolname=ANY(runtime_roles))
+ THEN RAISE EXCEPTION 'Restore PUBLIC grants, grant options or runtime ownership bypass the capability boundary.'; END IF;
+END
+\$restore_validation\$;
+SELECT jsonb_build_object('contract','pilot.postgres-restore.v4','schemaVersion','${catalog_binding[0]}',
+ 'scaleRuntimeTables',(SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime'),
+ 'transformationContracts',(SELECT count(*) FROM scale_runtime.transformation_contract),
+ 'currentCatalogContracts',(SELECT count(*) FROM restore_expected_contract),
+ 'catalogIdentitySha256','${catalog_binding[1]}',
+ 'apiFunctions',(SELECT count(*) FROM restore_expected_capability WHERE role_name='pilot_api'),
+ 'reviewerFunctions',(SELECT count(*) FROM restore_expected_capability WHERE role_name='pilot_reviewer'),
+ 'metricsFunctions',(SELECT count(*) FROM restore_expected_capability WHERE role_name='pilot_metrics'),
+ 'metricsAclPreflight','passed','apiReviewerAclPreflight','passed','exactCatalogIdentities','passed',
+ 'liveVolumeModified',false,'result','passed');
+COMMIT;
+SQL
+}
+
+# The same SQL is consumed by the isolated native recovery fixture and its
+# live PostgreSQL negative tests; this path never starts Docker or changes roles.
+if [[ "${1:-}" == "--emit-validation-sql" && "$#" -eq 1 ]]; then
+  validation_sql
+  exit 0
+fi
+if [[ "$#" -ne 0 ]]; then
+  printf 'Usage: %s [--emit-validation-sql]\n' "$0" >&2
+  exit 1
+fi
+
 compose_file="${repo_root}/deploy/pilot/compose.yml"
 work="$(mktemp -d /tmp/idp-pilot-postgres-restore-XXXXXX)"
 restore_container="idp-pilot-restore-pg-$RANDOM"
 restore_network="idp-pilot-restore-$RANDOM"
-
 cleanup() {
   docker rm -f "${restore_container}" >/dev/null 2>&1 || true
   docker network rm "${restore_network}" >/dev/null 2>&1 || true
@@ -14,306 +132,27 @@ cleanup() {
 }
 trap cleanup EXIT
 
-metrics_capability_state="$(docker compose -f "${compose_file}" exec -T postgres psql \
-  --username pilot_admin --dbname pilot --tuples-only --no-align --command "
-    SELECT
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND function_row.proname IN ('metrics_job_state_counts_v1', 'metrics_current_month_costs_v1')
-         AND function_row.prosecdef
-         AND function_row.proconfig @> ARRAY['search_path=pg_catalog'])::text || '|' ||
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND function_row.proname IN ('metrics_job_state_counts_v1', 'metrics_current_month_costs_v1')
-         AND EXISTS (
-           SELECT 1
-           FROM aclexplode(COALESCE(function_row.proacl, acldefault('f', function_row.proowner))) function_acl
-           WHERE function_acl.grantee = 0 AND function_acl.privilege_type = 'EXECUTE'
-         ))::text || '|' ||
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND function_row.proname IN ('metrics_job_state_counts_v1', 'metrics_current_month_costs_v1')
-         AND has_function_privilege('pilot_metrics', function_row.oid, 'EXECUTE'))::text || '|' ||
-      (SELECT count(*) FROM information_schema.tables table_row
-       WHERE table_row.table_schema = 'scale_runtime'
-         AND (
-           has_table_privilege('pilot_metrics', format('%I.%I', table_row.table_schema, table_row.table_name), 'SELECT')
-           OR has_table_privilege('pilot_metrics', format('%I.%I', table_row.table_schema, table_row.table_name), 'INSERT')
-           OR has_table_privilege('pilot_metrics', format('%I.%I', table_row.table_schema, table_row.table_name), 'UPDATE')
-           OR has_table_privilege('pilot_metrics', format('%I.%I', table_row.table_schema, table_row.table_name), 'DELETE')
-         ))::text || '|' ||
-      (SELECT count(*)
-       FROM pg_attribute attribute_row
-       JOIN pg_class table_row ON table_row.oid = attribute_row.attrelid
-       JOIN pg_namespace namespace_row ON namespace_row.oid = table_row.relnamespace
-       CROSS JOIN LATERAL aclexplode(attribute_row.attacl) column_acl
-       LEFT JOIN pg_roles grantee ON grantee.oid = column_acl.grantee
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND attribute_row.attnum > 0 AND NOT attribute_row.attisdropped
-         AND (
-           column_acl.grantee = 0
-           OR grantee.rolname IN (
-             'pilot_worker', 'pilot_worker_node', 'pilot_worker_python', 'pilot_worker_rust',
-             'pilot_worker_julia', 'pilot_publisher', 'pilot_metrics', 'pilot_api', 'pilot_reviewer'
-           )
-         ))::text || '|' ||
-      (SELECT count(*) FROM pg_roles role_row
-       WHERE role_row.rolname = 'pilot_metrics' AND role_row.rolcanlogin
-         AND NOT role_row.rolbypassrls AND NOT role_row.rolsuper
-         AND NOT role_row.rolcreatedb AND NOT role_row.rolcreaterole
-         AND NOT role_row.rolreplication AND NOT role_row.rolinherit)::text || '|' ||
-      CASE WHEN has_schema_privilege('pilot_metrics', 'scale_runtime', 'USAGE') THEN '1' ELSE '0' END || '|' ||
-      CASE WHEN has_schema_privilege('pilot_metrics', 'scale_runtime', 'CREATE') THEN '1' ELSE '0' END || '|' ||
-      (SELECT count(*) FROM pg_auth_members membership
-       JOIN pg_roles member ON member.oid = membership.member
-       JOIN pg_roles granted ON granted.oid = membership.roleid
-       WHERE member.rolname = 'pilot_metrics' OR granted.rolname = 'pilot_metrics')::text
-  ")"
-if [[ "${metrics_capability_state}" != "2|0|2|0|0|1|1|0|0" ]]; then
-  printf 'Source database metrics capability validation failed: %s.\n' "${metrics_capability_state}" >&2
-  exit 1
-fi
-
-api_reviewer_capability_state="$(docker compose -f "${compose_file}" exec -T postgres psql \
-  --username pilot_admin --dbname pilot --tuples-only --no-align --command "
-    SELECT
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND function_row.proname IN (
-           'api_enqueue_compute_job_v1', 'api_record_action_proposal_v1', 'api_append_audit_v1',
-           'record_read_receipt_v1', 'reviewer_record_action_review_v1', 'reviewer_revoke_action_review_v1'
-         )
-         AND function_row.prosecdef
-         AND function_row.proconfig @> ARRAY['search_path=pg_catalog'])::text || '|' ||
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND function_row.proname IN (
-           'api_enqueue_compute_job_v1', 'api_record_action_proposal_v1', 'api_append_audit_v1',
-           'record_read_receipt_v1', 'reviewer_record_action_review_v1', 'reviewer_revoke_action_review_v1'
-         )
-         AND EXISTS (
-           SELECT 1 FROM aclexplode(COALESCE(function_row.proacl, acldefault('f', function_row.proowner))) function_acl
-           WHERE function_acl.grantee = 0 AND function_acl.privilege_type = 'EXECUTE'
-         ))::text || '|' ||
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND function_row.proname IN (
-           'api_enqueue_compute_job_v1', 'api_record_action_proposal_v1', 'api_append_audit_v1',
-           'record_read_receipt_v1'
-         ) AND has_function_privilege('pilot_api', function_row.oid, 'EXECUTE'))::text || '|' ||
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND function_row.proname IN (
-           'record_read_receipt_v1', 'reviewer_record_action_review_v1', 'reviewer_revoke_action_review_v1'
-         ) AND has_function_privilege('pilot_reviewer', function_row.oid, 'EXECUTE'))::text || '|' ||
-      (SELECT count(*) FROM pg_proc function_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-       WHERE namespace_row.nspname = 'scale_runtime'
-         AND (
-           (has_function_privilege('pilot_api', function_row.oid, 'EXECUTE') AND function_row.proname NOT IN (
-             'api_enqueue_compute_job_v1', 'api_record_action_proposal_v1', 'api_append_audit_v1', 'record_read_receipt_v1'
-           ))
-           OR (has_function_privilege('pilot_reviewer', function_row.oid, 'EXECUTE') AND function_row.proname NOT IN (
-             'record_read_receipt_v1', 'reviewer_record_action_review_v1', 'reviewer_revoke_action_review_v1'
-           ))
-         ))::text || '|' ||
-      CASE WHEN has_table_privilege('pilot_api', 'scale_runtime.compute_job', 'SELECT') THEN '1' ELSE '0' END || '|' ||
-      (SELECT count(*) FROM information_schema.tables table_row
-       WHERE table_row.table_schema = 'scale_runtime'
-         AND (
-           has_table_privilege('pilot_api', format('%I.%I', table_row.table_schema, table_row.table_name), 'INSERT')
-           OR has_table_privilege('pilot_api', format('%I.%I', table_row.table_schema, table_row.table_name), 'UPDATE')
-           OR has_table_privilege('pilot_api', format('%I.%I', table_row.table_schema, table_row.table_name), 'DELETE')
-           OR (table_row.table_name <> 'compute_job' AND has_table_privilege('pilot_api', format('%I.%I', table_row.table_schema, table_row.table_name), 'SELECT'))
-         ))::text || '|' ||
-      (SELECT count(*) FROM information_schema.tables table_row
-       WHERE table_row.table_schema = 'scale_runtime'
-         AND (
-           has_table_privilege('pilot_reviewer', format('%I.%I', table_row.table_schema, table_row.table_name), 'INSERT')
-           OR has_table_privilege('pilot_reviewer', format('%I.%I', table_row.table_schema, table_row.table_name), 'UPDATE')
-           OR has_table_privilege('pilot_reviewer', format('%I.%I', table_row.table_schema, table_row.table_name), 'DELETE')
-           OR (
-             table_row.table_name NOT IN ('action_proposal', 'action_review', 'action_review_revocation')
-             AND has_table_privilege('pilot_reviewer', format('%I.%I', table_row.table_schema, table_row.table_name), 'SELECT')
-           )
-         ))::text || '|' ||
-      (SELECT count(*) FROM pg_class sequence_row
-       JOIN pg_namespace namespace_row ON namespace_row.oid = sequence_row.relnamespace
-       WHERE namespace_row.nspname = 'scale_runtime' AND sequence_row.relkind = 'S'
-         AND (
-           has_sequence_privilege('pilot_api', sequence_row.oid, 'USAGE')
-           OR has_sequence_privilege('pilot_api', sequence_row.oid, 'SELECT')
-           OR has_sequence_privilege('pilot_api', sequence_row.oid, 'UPDATE')
-           OR has_sequence_privilege('pilot_reviewer', sequence_row.oid, 'USAGE')
-           OR has_sequence_privilege('pilot_reviewer', sequence_row.oid, 'SELECT')
-           OR has_sequence_privilege('pilot_reviewer', sequence_row.oid, 'UPDATE')
-         ))::text || '|' ||
-      (SELECT count(*) FROM pg_roles role_row
-       WHERE role_row.rolname IN ('pilot_api', 'pilot_reviewer') AND role_row.rolcanlogin
-         AND NOT role_row.rolbypassrls AND NOT role_row.rolsuper
-         AND NOT role_row.rolcreatedb AND NOT role_row.rolcreaterole
-         AND NOT role_row.rolreplication AND NOT role_row.rolinherit)::text || '|' ||
-      CASE WHEN has_schema_privilege('pilot_api', 'scale_runtime', 'USAGE')
-             AND has_schema_privilege('pilot_reviewer', 'scale_runtime', 'USAGE')
-             AND NOT has_schema_privilege('pilot_api', 'scale_runtime', 'CREATE')
-             AND NOT has_schema_privilege('pilot_reviewer', 'scale_runtime', 'CREATE')
-           THEN '1' ELSE '0' END || '|' ||
-      (SELECT count(*) FROM pg_auth_members membership
-       JOIN pg_roles member ON member.oid = membership.member
-       JOIN pg_roles granted ON granted.oid = membership.roleid
-       WHERE member.rolname IN ('pilot_api', 'pilot_reviewer')
-          OR granted.rolname IN ('pilot_api', 'pilot_reviewer'))::text
-  ")"
-if [[ "${api_reviewer_capability_state}" != "6|0|4|3|0|1|0|0|0|2|1|0" ]]; then
-  printf 'Source database API/reviewer capability validation failed: %s.\n' "${api_reviewer_capability_state}" >&2
-  exit 1
-fi
-
-docker compose -f "${compose_file}" exec -T postgres \
-  pg_dump --username pilot_admin --dbname pilot --format=custom > "${work}/postgres.dump"
+sql="$(validation_sql)"
+source_receipt="$(docker compose -f "${compose_file}" exec -T postgres psql --username pilot_admin --dbname pilot --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command "${sql}")"
+test -n "${source_receipt}"
+# Recreate only unprivileged, password-free identities inside the disposable
+# server, then preserve the actual database ACLs through dump and restore.
+docker compose -f "${compose_file}" exec -T postgres psql --username pilot_admin --dbname pilot --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command "
+ SELECT format('CREATE ROLE %I %s NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;',rolname,CASE WHEN rolcanlogin THEN 'LOGIN' ELSE 'NOLOGIN' END)
+ FROM pg_roles WHERE rolname IN ('pilot_worker','pilot_worker_node','pilot_worker_python','pilot_worker_rust','pilot_worker_julia','pilot_publisher','pilot_metrics','pilot_api','pilot_reviewer') ORDER BY rolname;
+" > "${work}/runtime-roles.sql"
+docker compose -f "${compose_file}" exec -T postgres pg_dump --username pilot_admin --dbname pilot --format=custom > "${work}/postgres.dump"
 test -s "${work}/postgres.dump"
-
 docker network create --internal "${restore_network}" >/dev/null
 docker run --detach --rm --name "${restore_container}" --network "${restore_network}" \
   --env POSTGRES_HOST_AUTH_METHOD=trust postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74 >/dev/null
-
 ready=false
 for _ in $(seq 1 60); do
-  if docker exec "${restore_container}" pg_isready --username postgres >/dev/null 2>&1; then
-    ready=true
-    break
-  fi
+  if docker exec "${restore_container}" pg_isready --username postgres >/dev/null 2>&1; then ready=true; break; fi
   sleep 1
 done
-if [[ "${ready}" != true ]]; then
-  printf 'Restore PostgreSQL did not become ready.\n' >&2
-  exit 1
-fi
-
+if [[ "${ready}" != true ]]; then printf 'Restore PostgreSQL did not become ready.\n' >&2; exit 1; fi
 docker exec "${restore_container}" createdb --username postgres pilot_restore
-docker exec -i "${restore_container}" pg_restore --username postgres --dbname pilot_restore \
-  --no-owner --no-acl --exit-on-error < "${work}/postgres.dump"
-
-read -r table_count contract_count current_catalog_count tenant_count audit_count metrics_function_count schema_version < <(
-  docker exec "${restore_container}" psql --username postgres --dbname pilot_restore \
-    --tuples-only --no-align --field-separator=' ' --command \
-    "SELECT
-       (SELECT count(*) FROM information_schema.tables WHERE table_schema = 'scale_runtime'),
-       (SELECT count(*) FROM scale_runtime.transformation_contract),
-       (SELECT count(*) FROM scale_runtime.transformation_contract
-          WHERE contract_version = 'scale.compute.v1'
-            AND contract_id = ANY (ARRAY[
-              'adapter.stac.pydantic',
-              'spatial.rtree',
-              'projection.corridor-delay.julia',
-              'cost.volume-breakpoint',
-              'registration.rigid-correlated',
-              'replay.recorded-multimodal',
-              'uncertainty.covariance-propagate',
-              'reconciliation.affine-exact',
-              'graph.retrieve-bounded',
-              'graph.kernel-eligibility',
-              'decision.settlement-capture',
-              'logistics.supply-chain-risk',
-              'fleet.dispatch-feasibility',
-              'booking.intent-check',
-              'decision.explain-additive',
-              'sensing.camera-ground',
-              'simulation.truck-replay',
-              'graph.import-graphify',
-              'spatial.frame-transform',
-              'transformation.evidence-table-join',
-              'environmental.corridor-exposure',
-              'sensing.spectral-indices',
-              'spatial.geodetic-coordinates',
-              'spatial.kriging-ordinary',
-              'logistics.movement-evidence',
-              'routing.route-search',
-              'imagery.qualify-candidates',
-              'sensing.gnss-solution',
-              'spatial.geofence-evidence',
-              'spatial.crs-project',
-              'measurement.clock-affine',
-              'measurement.calibration-affine',
-              'measurement.streaming-linear',
-              'measurement.reservoir-linear',
-              'estimation.linear-gaussian',
-              'estimation.residual-replay',
-              'estimation.observability',
-              'estimation.linear-fit',
-              'instrumentation.innovation-monitor',
-              'instrumentation.sensor-information',
-              'geometry.circle-tangent',
-              'geometry.flat-torus',
-              'geometry.sphere-geodesic',
-              'geometry.spd-affine-invariant',
-              'geometry.mesh-edge-path',
-              'geometry.square-tile-flow',
-              'control.lyapunov-verdict',
-              'facility.bim-disposition',
-              'retrieval.retained-candidate-rank',
-              'workload.yield-budget',
-              'instrumentation.investigate',
-              'reconciliation.rational-constraints',
-              'simulation.oscillator',
-              'geometry.curvature-transfer',
-              'exchange.inspect-artifact',
-              'exchange.map-measurement',
-              'instrumentation.calibrated-process',
-              'instrumentation.identified-design',
-              'instrumentation.replay-check',
-              'acquisition.extract-usgs',
-              'acquisition.extract-noaa',
-              'acquisition.plan-assess',
-              'acquisition.checkpoint-transition',
-              'science.align-observations',
-              'science.replicate-covariance',
-              'acquisition.intent-match',
-              'acquisition.instrument-batch',
-              'evidence.correction-impact',
-              'topology.graph-persistence',
-              'topology.descent-basins',
-              'science.manifold-graph-features',
-              'science.graph-attention-project',
-              'logistics.wind-route',
-              'fleet.cooperative-allocation',
-              'fleet.separation-assessment',
-              'telemetry.normalize-events',
-              'telemetry.window-assess',
-              'geometry.mesh-differential',
-              'logistics.eta-window',
-              'logistics.geofence-transitions',
-              'facility.obj-profile',
-              'facility.render-brief',
-              'maritime.ship-domain',
-              'maritime.domain-encounters',
-              'carrier.safer-extract',
-              'maritime.replay-window',
-              'simulation.ship-step'
-            ])),
-       (SELECT count(*) FROM scale_runtime.tenant_quota),
-       (SELECT count(*) FROM scale_runtime.audit_log),
-       (SELECT count(*) FROM pg_proc function_row
-          JOIN pg_namespace namespace_row ON namespace_row.oid = function_row.pronamespace
-          WHERE namespace_row.nspname = 'scale_runtime'
-            AND function_row.proname IN ('metrics_job_state_counts_v1', 'metrics_current_month_costs_v1')
-            AND function_row.prosecdef
-            AND function_row.proconfig @> ARRAY['search_path=pg_catalog']),
-       (SELECT COALESCE(MAX(version), '') FROM scale_runtime.schema_version)"
-)
-
-if [[ "${schema_version}" != "0007" || "${table_count}" -lt 26 || "${current_catalog_count}" -ne 87 || "${tenant_count}" -lt 1 || "${audit_count}" -lt 1 || "${metrics_function_count}" -ne 2 ]]; then
-  printf 'Restore validation failed: schema=%s tables=%s contracts=%s currentCatalog=%s tenants=%s audit=%s metricsFunctions=%s. Required: schema 0007, at least 26 tables, all 87 current contracts, one tenant, one audit record, and both hardened metrics functions.\n' \
-    "${schema_version}" "${table_count}" "${contract_count}" "${current_catalog_count}" "${tenant_count}" "${audit_count}" "${metrics_function_count}" >&2
-  exit 1
-fi
-
-printf '{"contract":"pilot.postgres-restore.v3","schemaVersion":"%s","scaleRuntimeTables":%s,"transformationContracts":%s,"currentCatalogContracts":%s,"tenants":%s,"auditRecords":%s,"metricsFunctions":%s,"metricsAclPreflight":"passed","liveVolumeModified":false,"result":"passed"}\n' \
-  "${schema_version}" "${table_count}" "${contract_count}" "${current_catalog_count}" "${tenant_count}" "${audit_count}" "${metrics_function_count}"
+docker exec -i "${restore_container}" psql --username postgres --dbname pilot_restore --quiet --set ON_ERROR_STOP=1 < "${work}/runtime-roles.sql"
+docker exec -i "${restore_container}" pg_restore --username postgres --dbname pilot_restore --no-owner --exit-on-error < "${work}/postgres.dump"
+docker exec "${restore_container}" psql --username postgres --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command "${sql}"

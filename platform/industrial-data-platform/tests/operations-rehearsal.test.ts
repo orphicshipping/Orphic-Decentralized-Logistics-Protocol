@@ -6,6 +6,7 @@ import { assessBookingHandoff, type BookingHandoffRequest } from "../src/logisti
 import { assessSupplyChainRisk, type SupplyChainRiskRequest } from "../src/logistics/donor-risk"
 import { assessFleetDispatch, type FleetDispatchRequest } from "../src/logistics/fleet-dispatch"
 import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
+import { OPERATIONS_TRANSFORMATIONS } from "../src/pilot/operations-compute"
 import { projectCameraToGround, type BevProjectionRequest } from "../src/scientific/bev-projection"
 import { explainDecision, type DecisionExplanationRequest } from "../src/scientific/decision-explanation"
 
@@ -19,7 +20,7 @@ function payload<T>(transformationId: string): T {
 test("operation rehearsals are deterministic, bounded, synthetic and independent across calls", () => {
   const first = operationsRehearsalCases()
   const second = operationsRehearsalCases()
-  assert.equal(first.length, 86)
+  assert.deepEqual(first.map(item => item.transformationId).sort(), Object.keys(OPERATIONS_TRANSFORMATIONS).sort())
   assert.deepEqual(first, second)
   assert.equal(new Set(first.map((item) => item.transformationId)).size, first.length)
   for (const item of first) {

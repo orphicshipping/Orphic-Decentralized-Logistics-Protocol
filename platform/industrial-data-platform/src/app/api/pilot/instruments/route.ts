@@ -1,5 +1,5 @@
 import path from "node:path"
-import { FoundationError, hashCanonical, isFoundationError } from "@/foundation/canonical"
+import { hashCanonical, isFoundationError } from "@/foundation/canonical"
 import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
 import { CONTROL_PROTOCOL_SOURCE, CONTROL_PROTOCOL_SYSTEMS } from "@/platform/control-protocol-systems"
@@ -7,6 +7,7 @@ import { NATIVE_DOMAIN_SOURCE_INVENTORY, NATIVE_DOMAIN_SOURCES } from "@/platfor
 import { FREIGHT_MARITIME_SOURCE_INVENTORY, FREIGHT_MARITIME_SOURCES } from "@/platform/freight-maritime-sources"
 import { scalingTransformationCatalog } from "@/scaling/catalog"
 import { PostgresComputeStore } from "@/scaling/postgres"
+import { requirePilotRead } from "@/pilot/read-policy"
 
 export const dynamic = "force-dynamic"
 
@@ -17,7 +18,7 @@ export async function GET(request: Request) {
     const config = loadPilotConfig()
     const principal = await authenticatePilotRequest(request, config.oidc, ["pilot:compute-read"])
     const purpose = "instrumentation-catalog-inspection"
-    if (request.headers.get("x-read-purpose") !== purpose) throw new FoundationError("read-purpose", `Instrument catalogue reads require the exact ${purpose} purpose.`, 403)
+    requirePilotRead(request, "instruments")
     const transformations = scalingTransformationCatalog(path.resolve(process.cwd())).map((item) => ({
       id: item.id, version: item.version, runtime: item.runtime, entrypoint: item.entrypoint,
       inputSchema: item.inputSchema, outputSchema: item.outputSchema, sourceDigest: item.sourceDigest,

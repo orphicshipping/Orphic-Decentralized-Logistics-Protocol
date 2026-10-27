@@ -1,4 +1,6 @@
 import type { PilotRehearsalCase } from "./rehearsal"
+import type { VehicleRoutingRequest } from "../logistics/vehicle-routing"
+import type { TerminalEventSimulationRequest } from "../logistics/terminal-event-simulation"
 
 const TENANT = "pilot-huron-south", AT = "2026-10-27T12:00:00.000Z", SOURCE = "obs-pilot-native-evidence"
 /** Synthetic supported/partial examples, returned as independent objects. Not physical qualification. */
@@ -6,6 +8,8 @@ export function nativeModulesRehearsalCases(): PilotRehearsalCase[] {
   const freight = { tenantId: TENANT, assessmentId: "pilot-native-freight", asOf: AT, inputObservationIds: [SOURCE], evidenceMode: "simulated" }
   const industrial = { tenantId: TENANT, operationId: "pilot-native-industrial", inputObservationIds: [SOURCE], source: { sourceObservationIds: [SOURCE], conflictsWith: [], partial: true } }
   const cases: PilotRehearsalCase[] = [
+    { transformationId: "routing.vehicle-routing", outputKind: "artifact", payload: vehicleRoutingPayload() },
+    { transformationId: "logistics.terminal-events", outputKind: "artifact", payload: terminalEventsPayload() },
     { transformationId: "logistics.satellite-activity", outputKind: "artifact", payload: { ...freight, contract: "logistics.satellite-activity.request.v1", minimumClearRoadFraction: 0.8, observations: [{ id: "pilot-scene-count", sceneId: "pilot-scene", corridorId: "pilot-corridor", acquisition: { start: AT, end: AT }, availableAt: AT, status: "completed", roadPixels: 100, clearRoadPixels: 80, detectionCount: 0, sourceObservationIds: [SOURCE] }] } },
     { transformationId: "logistics.terminal-readiness", outputKind: "artifact", payload: { ...freight, contract: "logistics.terminal-readiness.request.v1", planningCutoffAt: AT, containers: [{ id: "pilot-container", destinationZone: "pilot-zone", verifiedGrossMassKg: 0, dataAvailableAt: AT, ics2Approved: null, customsChannel: null, commercialRelease: null, sourceObservationIds: [SOURCE] }] } },
     { transformationId: "logistics.terminal-allocation", outputKind: "artifact", payload: { ...freight, contract: "logistics.terminal-allocation.request.v1", containers: [{ id: "pilot-container-a", zoneId: "pilot-zone", massKg: { lower: 80, upper: 100 }, slots: 1, sourceObservationIds: [SOURCE] }, { id: "pilot-container-b", zoneId: "pilot-zone", massKg: { lower: 1, upper: 1 }, slots: 1, sourceObservationIds: [SOURCE] }], units: [{ id: "pilot-unit", allowedZoneIds: ["pilot-zone"], massCapacityKg: 100, slotCapacity: 1, sourceObservationIds: [SOURCE] }] } },
@@ -18,6 +22,31 @@ export function nativeModulesRehearsalCases(): PilotRehearsalCase[] {
     { transformationId: "physical-ai.clip-custody", outputKind: "artifact", payload: { contract: "physical-ai.clip-custody.request.v1", tenantId: TENANT, operationId: "pilot-clip-custody", profile: "alpamayo-1-camera-metadata.v1", clipId: "pilot-synthetic-clip", inputObservationIds: [SOURCE], clipEvidence: { tenantId: TENANT, observationId: SOURCE, observationDigest: `sha256:${"a".repeat(64)}` }, clockBasis: "clip-relative-microseconds", timeUncertaintyUs: "0", decisionTimeUs: "10", maxFrameAgeUs: "2", requestedOffsetsUs: ["-1", "0"], cameras: ["camera_front_wide_120fov"], frames: [{ id: "pilot-clip-frame", cameraId: "camera_front_wide_120fov", sampledAtUs: "9", availableAtUs: "9", source: { tenantId: TENANT, observationId: SOURCE, observationDigest: `sha256:${"a".repeat(64)}` }, artifactDigest: `sha256:${"d".repeat(64)}`, origin: "OBSERVED", calibration: { id: "pilot-camera-calibration", cameraId: "camera_front_wide_120fov", validFromUs: "0", validUntilUs: "11", source: { tenantId: TENANT, observationId: SOURCE, observationDigest: `sha256:${"a".repeat(64)}` } }, partial: false, conflictsWith: [] }], partial: false, conflictsWith: [] } },
   ]
   return cases.map((item) => structuredClone(item))
+}
+
+function vehicleRoutingPayload(): VehicleRoutingRequest {
+  const matrixSource = "obs-pilot-routing-matrix", vehicleSource = "obs-pilot-routing-vehicle", jobSource = "obs-pilot-routing-jobs"
+  const values = [[0, 1, 10, 10], [10, 0, 1, 10], [10, 10, 0, 1], [1, 10, 10, 0]]
+  return {
+    contract: "routing.vehicle-routing.request.v1", tenantId: TENANT, operationId: "pilot-static-vehicle-routing", action: "SEARCH",
+    inputObservationIds: [matrixSource, vehicleSource, jobSource], measurementSupportEstablished: false,
+    timeBasis: { originUTC: AT, unit: "s", windows: "service-start-inclusive" },
+    matrix: { id: "pilot-supplied-asymmetric-matrix", locationIds: ["depot", "a", "b", "c"], travelSeconds: values.map(row => row.map(value => ({ lower: value, upper: value }))), access: values.map(row => row.map(() => "open")), partial: false, sourceObservationIds: [matrixSource] },
+    vehicles: [{ id: "pilot-route-truck", startLocationId: "depot", endLocationId: "depot", departureSeconds: 0, latestReturnSeconds: 100, capacity: { massG: 3, volumeCm3: 0 }, initialLoad: { massG: 3, volumeCm3: 0 }, capabilities: [], sourceObservationIds: [vehicleSource] }],
+    jobs: ["a", "b", "c"].map(id => ({ id, locationId: id, serviceSeconds: 1, timeWindow: { start: 0, end: 100 }, loadChange: { massG: -1, volumeCm3: 0 }, requiredCapabilities: [], sourceObservationIds: [jobSource] })),
+    shipments: [], evidence: { partial: false, conflictsWith: [] }, candidate: null, budget: { maxSearchNodes: 50_000 },
+  }
+}
+
+function terminalEventsPayload(): TerminalEventSimulationRequest {
+  const populationSource = "obs-pilot-terminal-population", poolSource = "obs-pilot-terminal-pool", jobSource = "obs-pilot-terminal-jobs"
+  return {
+    contract: "logistics.terminal-events.request.v1", tenantId: TENANT, simulationId: "pilot-terminal-events", evidenceMode: "simulated",
+    inputObservationIds: [populationSource, poolSource, jobSource], timeOrigin: AT, timeUnit: "ms", horizonMs: 25, maxEvents: 64, population: "supplied-jobs-only",
+    source: { sourceObservationIds: [populationSource], partial: false, conflictsWith: [] },
+    pool: { id: "pilot-single-service-unit", capacity: 1, availableAtMs: 0, sourceObservationIds: [poolSource] },
+    jobs: ["a", "b"].map(id => ({ id, arrivalAtMs: 0, serviceDurationMs: 10, sourceObservationIds: [jobSource] })),
+  }
 }
 
 /** Fixture construction only: bind reference declarations to sources actually retained by a rehearsal. */

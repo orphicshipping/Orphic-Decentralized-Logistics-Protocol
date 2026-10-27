@@ -50,3 +50,38 @@ end
     wrong_frame["frame"] = "OGC:CRS84"
     @test_throws ArgumentError project_corridor_delay(wrong_frame)
 end
+
+@testset "unknown uncertainty is never substituted with exact zero" begin
+    missing_uncertainty = request_fixture()
+    delete!(missing_uncertainty["observations"][1], "uncertainty")
+    @test_throws ArgumentError project_corridor_delay(missing_uncertainty)
+
+    null_uncertainty = request_fixture()
+    null_uncertainty["observations"][1]["uncertainty"] = nothing
+    @test_throws ArgumentError project_corridor_delay(null_uncertainty)
+
+    explicit_zero = request_fixture()
+    explicit_zero["observations"][1]["uncertainty"] = 0.0
+    explicit_zero["observations"][3]["uncertainty"] = 0.0
+    zero_result = project_corridor_delay(explicit_zero)
+    for result in zero_result["results"]
+        if result["status"] == "projected"
+            @test result["delayP10Hours"] == result["delayMeanHours"] == result["delayP90Hours"]
+        end
+    end
+    @test zero_result["coverage"]["status"] == "partial"
+    @test zero_result["missingSourceIds"] == ["obs-gate-gap"]
+
+    missing_gap_uncertainty = request_fixture()
+    delete!(missing_gap_uncertainty["observations"][2], "uncertainty")
+    @test project_corridor_delay(missing_gap_uncertainty)["missingSourceIds"] == ["obs-gate-gap"]
+
+    for field in ["uncertainty", "utilization", "position"]
+        boolean_number = request_fixture()
+        boolean_number["observations"][1][field] = false
+        @test_throws ArgumentError project_corridor_delay(boolean_number)
+    end
+    boolean_seed = request_fixture()
+    boolean_seed["parameters"]["randomSeed"] = true
+    @test_throws ArgumentError project_corridor_delay(boolean_seed)
+end

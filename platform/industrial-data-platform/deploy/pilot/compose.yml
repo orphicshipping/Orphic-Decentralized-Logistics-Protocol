@@ -348,7 +348,7 @@ services:
       - object_secret_key
       - object_encryption_key
       - metrics_token
-    ports: ["4317:4317"]
+    ports: ["127.0.0.1:4317:4317"]
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:4317/api/pilot/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 15s
@@ -376,10 +376,11 @@ services:
       PILOT_OIDC_TENANT_CLAIM: ${PILOT_OIDC_TENANT_CLAIM:-tenant_id}
       PILOT_OIDC_ROLES_CLAIM: ${PILOT_OIDC_ROLES_CLAIM:-roles}
       PILOT_SERVICE_ID: pilot-reviewer
+      PILOT_DEPLOYMENT: "true"
       PILOT_REVIEWER_DATABASE_URL_FILE: /run/secrets/postgres_reviewer_url
       PORT: "4318"
     secrets: [postgres_reviewer_url]
-    ports: ["4318:4318"]
+    ports: ["127.0.0.1:4318:4318"]
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:4318/api/pilot/review/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 15s

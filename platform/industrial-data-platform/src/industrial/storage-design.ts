@@ -64,7 +64,7 @@ export const STORAGE_DESIGN = {
   computePlane: {
     module: "src/scaling/postgres.ts" as const,
     schema: "scale_runtime" as const,
-    version: "0007" as const,
+    version: "0008" as const,
     status: "implemented-rehearsal" as const,
     postgresqlWhenConfigured: true as const,
     authoritative: false as const,

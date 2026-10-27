@@ -1,0 +1,195 @@
+{
+  "contract": "pilot.local-recovery-rehearsal.v1",
+  "sourceCommit": "cce21ece6f62cc1d361e21f133ab2ae97b1d804c",
+  "sourceDirty": true,
+  "implementationFiles": {
+    "scripts/rehearse-local-recovery.ts": "d116c56d42fe0b06cb8270ffe4ce11d5e44d82bbacf78f261ba78d7f3b20c515",
+    "scripts/verify-pilot-postgres-restore.sh": "ef3aed7f59120fd2363e0f7b52907ed7df6696a31c2fb76fc92a3294e3ca174d",
+    "scripts/local-database-cleanup.ts": "d834e8889b1257df8aff1c65d2d12408d911110ab4dbb6e9433234ced15ca716",
+    "scripts/pilot-crypt.ts": "3e9d759d21b25937fe806c841278a46a6877434787907e32d80df7dbf947f420",
+    "scripts/pilot-object-snapshot.ts": "1e95ec789cd1fc06527b642b361ea0c0b482402e5c2d72651775a733acbedcd3",
+    "scripts/pilot-journal-snapshot.ts": "25275ec659357a134e8c9cc47d3baf4e6822730a969ddb9bf20fe65b2a94ef62",
+    "src/scaling/catalog.ts": "4c9e75af7e79d768b2d9f112e2e5acf2a84ab17c5e2c340806bb22cde8724dc7",
+    "src/scaling/postgres.ts": "4581ee24273f9b032c2c6da312514b8bb71e22bcf3f1c98062735af9140bb5d3",
+    "src/pilot/object-store.ts": "b963bcff2a122d0e7edf8bd033070511b03f58c274c57fa976d17f36b0a0bc24",
+    "src/pilot/governed-compute.ts": "1666f1963d5235cb09e6a912d5c0b993f3060a782564fd028ded7892a75fdc27",
+    "src/state/temporal-schema.ts": "a0eae0b9389b604c585050db0fdd11d4c25d44197dc377e31ad6280c49497013",
+    "src/state/temporal-draft.ts": "f77a234b8b001fee790c1c1312b52047eaef1045fcb910a4b24843de5c27488c",
+    "src/state/bitemporal.ts": "2df11ced47da093f2080e33a756bf02640ea2584d6b52d0ea739cdf2e83445ec",
+    "src/products/schema.ts": "e667d0a315282725acb0ff48dde1358d83861abfe3fced835cca0b12fbf8f966",
+    "src/products/delivery.ts": "ae64159d263c5c056110524b09b5979ab19fb8f33fbba53a434c9549b8645123",
+    "src/products/package-custody.ts": "761a9f148c9e5846fe1817339273158e2e8c224b07dc8c8da082266291ebfab8",
+    "src/products/corrections.ts": "952dcfe8ddad284831ace809bfec7b722ed6c467b6c7e3b18b26c4a942791a28",
+    "src/pilot/review-state-sql.ts": "4e993c597070f626aa2952c9819039266fb086de7d4bbb6e355a6d03b476e93f",
+    "src/governance/surface-schema.ts": "ba9e92e008be4ba35f44cb07583536bdf5badacf4f5b9a70b8f5d6c1d2003892",
+    "src/pilot/surface-read.ts": "e6afa878243549fa01df4c5fac59ecf0be5ac826ca07e541275e56a06bd3d85d",
+    "src/pilot/read-policy.ts": "46a39e1e51314d11206f76e7f6f8aea374a4a6e549c1c26ad29a50ee153a9b1f",
+    "src/app/api/pilot/read/route.ts": "6559274df99bdccc9e43bb24426c20e5dab103790c1cb8d8cb8f6ca70f316fe2",
+    "src/app/api/pilot/review/read/route.ts": "cc35c17d1cfe4cdfdf5ff48027c2ddfff0d9a7be9c3b44e385f87280fb67430f",
+    "src/app/api/pilot/compute/route.ts": "469505595bd87be7aee998079bda6e45e109d07da6c4c59fcebda6e7d1e41ae2",
+    "src/app/api/pilot/packages/route.ts": "6a8ab09225f371565a75df7ad4b1737d45cdf93654c9d724cff0e019e1c9c5a2",
+    "src/app/api/pilot/review/route.ts": "649e387f8cd0cccfe555ab73611eb3524ea9c4db111270e6241d71e42d523ab8"
+  },
+  "generatedAt": "2026-10-27T21:48:23.562Z",
+  "result": "passed",
+  "schema": {
+    "schemaVersion": "0008",
+    "tables": 26,
+    "contracts": 99,
+    "tenants": 1,
+    "auditRecords": 22,
+    "succeededJobs": 1,
+    "publishedOutbox": 1,
+    "artifactLineage": 1,
+    "temporalClaims": 2,
+    "productPackages": 1,
+    "productGrants": 1,
+    "productDeliveries": 1,
+    "productCorrections": 2,
+    "productCorrectionAcks": 1,
+    "productGrantRevocations": 1
+  },
+  "objectSnapshot": {
+    "contract": "pilot.object-snapshot.v1",
+    "operation": "export",
+    "bucket": "recovery-source-a774327f84b44d3bb0e36250dec028e2",
+    "objects": 4,
+    "result": "passed"
+  },
+  "objectRestore": {
+    "contract": "pilot.object-restore.v1",
+    "operation": "import",
+    "bucket": "recovery-target-a774327f84b44d3bb0e36250dec028e2",
+    "objects": 4,
+    "restored": 4,
+    "duplicates": 0,
+    "result": "passed"
+  },
+  "repeatedRestore": {
+    "contract": "pilot.object-restore.v1",
+    "operation": "import",
+    "bucket": "recovery-target-a774327f84b44d3bb0e36250dec028e2",
+    "objects": 4,
+    "restored": 0,
+    "duplicates": 4,
+    "result": "passed"
+  },
+  "journalHeadPreserved": true,
+  "encryptedArchiveSha256": "35a3294b99b5a2b21332b5d4c752e509d1eb114f943f55109032832051c01827",
+  "authenticationFailureRefused": true,
+  "tamperedSnapshotRefused": true,
+  "foreignTenantObjectReadRefused": true,
+  "completedResultRestored": true,
+  "readCustodyPreserved": true,
+  "artifactLineagePreserved": true,
+  "exactCatalogPreserved": true,
+  "leastPrivilegeCapabilitiesRestored": true,
+  "sourceBoundary": {
+    "result": "passed",
+    "contract": "pilot.postgres-restore.v4",
+    "apiFunctions": 18,
+    "schemaVersion": "0008",
+    "metricsFunctions": 2,
+    "reviewerFunctions": 5,
+    "liveVolumeModified": false,
+    "scaleRuntimeTables": 26,
+    "metricsAclPreflight": "passed",
+    "catalogIdentitySha256": "bceeb836ca7b1c905124d182dc59cb88e284b745101a54d4a291c7a21727dd38",
+    "exactCatalogIdentities": "passed",
+    "apiReviewerAclPreflight": "passed",
+    "currentCatalogContracts": 99,
+    "transformationContracts": 99
+  },
+  "restoredBoundary": {
+    "result": "passed",
+    "contract": "pilot.postgres-restore.v4",
+    "apiFunctions": 18,
+    "schemaVersion": "0008",
+    "metricsFunctions": 2,
+    "reviewerFunctions": 5,
+    "liveVolumeModified": false,
+    "scaleRuntimeTables": 26,
+    "metricsAclPreflight": "passed",
+    "catalogIdentitySha256": "bceeb836ca7b1c905124d182dc59cb88e284b745101a54d4a291c7a21727dd38",
+    "exactCatalogIdentities": "passed",
+    "apiReviewerAclPreflight": "passed",
+    "currentCatalogContracts": 99,
+    "transformationContracts": 99
+  },
+  "signedApiSourceReadsProjected": true,
+  "projectedReadAuditLinksRestored": true,
+  "recomputedCustodyChains": {
+    "readRecords": 14,
+    "auditRecords": 22,
+    "projectedReads": 6,
+    "readChainHeads": {
+      "recovery-synthetic": "3e4d69c1ada2c5c8ff6d14e3f9a565f54a82c759531f11a1554e8f6d39709f95"
+    },
+    "auditChainHeads": {
+      "recovery-synthetic": "96dca7c8cabae351b506a5f6097af12efb50a08644bc0890c6466613acce5ef7"
+    },
+    "surfaces": [
+      "dossier",
+      "export",
+      "mcp",
+      "object",
+      "ui"
+    ],
+    "serviceIdentities": [
+      "pilot-api",
+      "pilot-reviewer"
+    ]
+  },
+  "projectedReadWitnesses": [
+    {
+      "sourceReadReceiptHash": "fb63242a1e0ab1cefafe37a71ccca17c955424d5b5e29bd47cb8e30b1e5146a7",
+      "receiptHash": "9b5e1441905a056a0c93a14a651c9347e7a88a76ba8361dda03caa69c1bb14e0",
+      "surface": "ui",
+      "serviceId": "pilot-api"
+    },
+    {
+      "sourceReadReceiptHash": "60bd55075fc71e7be9935a8fb427bd5bf3f42fcf8ca3748149871ed781e89d53",
+      "receiptHash": "10a57e170b86ba32fb5a36023925836eb8c7a20c0d65786bdaef5d83fea56bdc",
+      "surface": "export",
+      "serviceId": "pilot-api"
+    },
+    {
+      "sourceReadReceiptHash": "9f00d78ee75bd3b68e3f53342bb3c262afbc80d878f60a335742aa6180539943",
+      "receiptHash": "2b78df39bc45a28c6bd0f7fb9f4c7fdc2ddf2566dfbb37c7d63df637c766f831",
+      "surface": "object",
+      "serviceId": "pilot-api"
+    },
+    {
+      "sourceReadReceiptHash": "6e831698f4ff22238aebd6035c20f5bc78fca741a82daee1d1b15ea8459ab5e9",
+      "receiptHash": "2e064f2037007124d2535cfe9c9615c83268c97107984876fe8776cae0543eb2",
+      "surface": "mcp",
+      "serviceId": "pilot-api"
+    },
+    {
+      "sourceReadReceiptHash": "560cfc881117c109b43659dbf59d04394176872eec4dafa75c13c28c15206add",
+      "receiptHash": "0d7e11418c2c74b11dfc11fbe9bc972f9e633a9c5a21c91984cf64a39753e657",
+      "surface": "dossier",
+      "serviceId": "pilot-api"
+    },
+    {
+      "sourceReadReceiptHash": "54defe38f49293020a22a892a8ab562cee3f2116059e93bbf1b39111884d58e8",
+      "receiptHash": "3e4d69c1ada2c5c8ff6d14e3f9a565f54a82c759531f11a1554e8f6d39709f95",
+      "surface": "ui",
+      "serviceId": "pilot-reviewer"
+    }
+  ],
+  "temporalHistoryRestored": true,
+  "previousKnowledgePreserved": true,
+  "packageMembershipRestored": true,
+  "revokedGrantDeniedAfterRestore": true,
+  "correctionAcknowledgementsRestored": true,
+  "independentCorrectionClosurePreserved": true,
+  "generatedResourcesRemoved": true,
+  "syntheticImageBindings": true,
+  "syntheticReviewRecords": true,
+  "durationMs": 4258,
+  "productionQualified": false,
+  "limitations": [
+    "Synthetic quiescent catalog, isolated Node job, encrypted sources/results, temporal history, reviewed product custody, per-correction acknowledgements and signed in-process API/reviewer reads with actual PostgreSQL principals and local JWKS/object services. UI/export/object/MCP/dossier receipt projections are exercised; this is not a browser, compiled HTTP or graph-source fixture. Review records are synthetic protocol fixtures, not commercial approvals. This is not live R2, hosted IAM/bucket-lock proof, a production container topology, cross-region failure, PITR or operational RPO/RTO acceptance."
+  ]
+}
