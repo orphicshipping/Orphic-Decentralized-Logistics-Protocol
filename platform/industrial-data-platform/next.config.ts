@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  outputFileTracingIncludes: {
+    "/api/pilot/instruments": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl"],
+  },
   turbopack: { root: process.cwd() },
   poweredByHeader: false,
   async headers() {

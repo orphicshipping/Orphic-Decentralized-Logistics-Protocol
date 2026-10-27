@@ -18,9 +18,21 @@ import { assessImageryQualification } from "../logistics/imagery-qualification"
 import { assessGnssSolution } from "../scientific/gnss-solution"
 import { assessGeofenceEvidence } from "../scientific/geofence-evidence"
 import { projectCrsCoordinates } from "../scientific/crs-projection"
+import { MEASUREMENT_TRANSFORMATIONS, executeMeasurementInstrumentation } from "../scientific/measurement-instrumentation"
+import { ESTIMATION_TRANSFORMATIONS, executeEstimationInstrumentation } from "../scientific/estimation-instrumentation"
+import { GEOMETRY_TRANSFORMATIONS, executeGeometryInstrumentation } from "../scientific/geometry-instrumentation"
+import { DOMAIN_TRANSFORMATIONS, executeDomainInstrumentation } from "../scientific/domain-instrumentation"
+import { INVESTIGATION_TRANSFORMATIONS, executeInstrumentationInvestigation } from "./instrumentation-investigation"
+import { RATIONAL_RECONCILIATION_TRANSFORMATIONS, executeRationalReconciliation } from "../scientific/rational-reconciliation"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...MEASUREMENT_TRANSFORMATIONS,
+  ...ESTIMATION_TRANSFORMATIONS,
+  ...GEOMETRY_TRANSFORMATIONS,
+  ...DOMAIN_TRANSFORMATIONS,
+  ...INVESTIGATION_TRANSFORMATIONS,
+  ...RATIONAL_RECONCILIATION_TRANSFORMATIONS,
   "logistics.supply-chain-risk": {
     version: "logistics.supply-chain-risk.v1", entrypoint: "src/logistics/donor-risk.ts",
     inputSchema: "logistics.supply-chain-risk.request.v1", outputSchema: "logistics.supply-chain-risk.v1",
@@ -105,6 +117,7 @@ export type OperationsTransformationId = keyof typeof OPERATIONS_TRANSFORMATIONS
 export const OPERATIONS_PACKAGE_LIBRARIES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "spatial.crs-project": { proj4: "2.22.0" },
   "spatial.geofence-evidence": { "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
+  "instrumentation.investigate": { proj4: "2.22.0", "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
 }
 
 export const OPERATIONS_COMPUTE_CONTRACTS = Object.fromEntries(
@@ -140,6 +153,16 @@ export function executeOperationsTransformation(id: OperationsTransformationId, 
   else if (id === "sensing.gnss-solution") value = assessGnssSolution(payload as Parameters<typeof assessGnssSolution>[0])
   else if (id === "spatial.geofence-evidence") value = assessGeofenceEvidence(payload as Parameters<typeof assessGeofenceEvidence>[0])
   else if (id === "spatial.crs-project") value = projectCrsCoordinates(payload as Parameters<typeof projectCrsCoordinates>[0])
+  else if (Object.hasOwn(MEASUREMENT_TRANSFORMATIONS, id)) value = executeMeasurementInstrumentation(payload)
+  else if (Object.hasOwn(ESTIMATION_TRANSFORMATIONS, id)) value = executeEstimationInstrumentation(id, payload)
+  else if (Object.hasOwn(GEOMETRY_TRANSFORMATIONS, id)) value = executeGeometryInstrumentation(id, payload)
+  else if (Object.hasOwn(DOMAIN_TRANSFORMATIONS, id)) value = executeDomainInstrumentation(id, payload)
+  else if (id === "reconciliation.rational-constraints") value = executeRationalReconciliation(payload)
+  else if (id === "instrumentation.investigate") value = executeInstrumentationInvestigation(payload, tenantId, OPERATIONS_TRANSFORMATIONS,
+    (childId, childPayload, childTenant) => {
+      if (!isOperationsTransformation(childId) || childId === "instrumentation.investigate") throw new FoundationError("compute-contract", "Investigation requires a nonrecursive registered local operation.")
+      return executeOperationsTransformation(childId, childPayload, childTenant)
+    })
   else throw new FoundationError("worker-handler-missing", "No operational transformation handler is available.")
   const output = value as Record<string, unknown>
   const inputSources = (payload as Record<string, unknown>).inputObservationIds
@@ -150,7 +173,10 @@ export function executeOperationsTransformation(id: OperationsTransformationId, 
     || canonical([...inputSources].sort()) !== canonical([...output.sourceObservationIds].sort())) {
     throw new FoundationError("worker-output-contract", "Operational output must preserve the exact input lineage, tenant, schema, and non-authority boundary.")
   }
-  return value
+  // Isolated executors and retained artifacts cross JSON boundaries. Use the
+  // same numeric normal form in-process (including -0 -> 0); canonical digests
+  // already follow these JSON semantics.
+  return JSON.parse(canonical(value)) as unknown
 }
 
 export function operationsInputLineage(id: OperationsTransformationId, payload: unknown, tenantId: string): string[] {

@@ -239,7 +239,29 @@ read -r table_count contract_count current_catalog_count tenant_count audit_coun
               'imagery.qualify-candidates',
               'sensing.gnss-solution',
               'spatial.geofence-evidence',
-              'spatial.crs-project'
+              'spatial.crs-project',
+              'measurement.clock-affine',
+              'measurement.calibration-affine',
+              'measurement.streaming-linear',
+              'measurement.reservoir-linear',
+              'estimation.linear-gaussian',
+              'estimation.residual-replay',
+              'estimation.observability',
+              'estimation.linear-fit',
+              'instrumentation.innovation-monitor',
+              'instrumentation.sensor-information',
+              'geometry.circle-tangent',
+              'geometry.flat-torus',
+              'geometry.sphere-geodesic',
+              'geometry.spd-affine-invariant',
+              'geometry.mesh-edge-path',
+              'geometry.square-tile-flow',
+              'control.lyapunov-verdict',
+              'facility.bim-disposition',
+              'retrieval.retained-candidate-rank',
+              'workload.yield-budget',
+              'instrumentation.investigate',
+              'reconciliation.rational-constraints'
             ])),
        (SELECT count(*) FROM scale_runtime.tenant_quota),
        (SELECT count(*) FROM scale_runtime.audit_log),
@@ -252,8 +274,8 @@ read -r table_count contract_count current_catalog_count tenant_count audit_coun
        (SELECT COALESCE(MAX(version), '') FROM scale_runtime.schema_version)"
 )
 
-if [[ "${schema_version}" != "0005" || "${table_count}" -lt 15 || "${current_catalog_count}" -ne 30 || "${tenant_count}" -lt 1 || "${audit_count}" -lt 1 || "${metrics_function_count}" -ne 2 ]]; then
-  printf 'Restore validation failed: schema=%s tables=%s contracts=%s currentCatalog=%s tenants=%s audit=%s metricsFunctions=%s. Required: schema 0005, at least 15 tables, all 30 current contracts, one tenant, one audit record, and both hardened metrics functions.\n' \
+if [[ "${schema_version}" != "0005" || "${table_count}" -lt 15 || "${current_catalog_count}" -ne 52 || "${tenant_count}" -lt 1 || "${audit_count}" -lt 1 || "${metrics_function_count}" -ne 2 ]]; then
+  printf 'Restore validation failed: schema=%s tables=%s contracts=%s currentCatalog=%s tenants=%s audit=%s metricsFunctions=%s. Required: schema 0005, at least 15 tables, all 52 current contracts, one tenant, one audit record, and both hardened metrics functions.\n' \
     "${schema_version}" "${table_count}" "${contract_count}" "${current_catalog_count}" "${tenant_count}" "${audit_count}" "${metrics_function_count}" >&2
   exit 1
 fi

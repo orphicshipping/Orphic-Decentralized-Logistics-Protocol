@@ -15,7 +15,9 @@ export function scalingTransformationCatalog(repoRoot: string): TransformationSp
       preserves: ["tenant-boundary", "source-lineage", "partiality", "explicit-assumptions", "non-authority", "deterministic-receipt"],
       invalidWhen: ["request-malformed", "tenant-mismatch", "lineage-mismatch", "non-finite-input", "unsupported-contract"],
       libraries: { node: "22.23.4", typescript: "5.9.3", ...(OPERATIONS_PACKAGE_LIBRARIES[id] ?? {}) },
-      resources: { cpuMillis: 1_000, memoryMiB: 256, gpuCount: 0, timeoutMs: 10_000, maxConcurrency: 4 },
+      resources: id === "instrumentation.investigate"
+        ? { cpuMillis: 8_000, memoryMiB: 512, gpuCount: 0, timeoutMs: 15_000, maxConcurrency: 2 }
+        : { cpuMillis: 1_000, memoryMiB: 256, gpuCount: 0, timeoutMs: 10_000, maxConcurrency: 4 },
     })),
     spec(repoRoot, {
       id: "adapter.stac.pydantic",

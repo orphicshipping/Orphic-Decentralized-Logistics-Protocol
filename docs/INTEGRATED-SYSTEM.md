@@ -94,3 +94,5 @@ Five further truck-replay, Graphify-import, framed-transform, environmental-expo
 Spectral indices, WGS84/ECEF/ENU, local ordinary kriging, movement-event evidence and bounded resource-aware routing add five more operations. Their contracts, provider adapters, source custody and limits are documented in [GEOSPATIAL-ROUTING-INTEGRATION.md](./GEOSPATIAL-ROUTING-INTEGRATION.md).
 
 Imagery candidate screening, RTKLIB solution exports, Turf geofences and actual Proj4 projections add four further operations. Exact package pins, corrected production rehearsal lineage and spatial/time/rights limits are documented in [IMAGERY-GNSS-SPATIAL-TOOLKIT.md](./IMAGERY-GNSS-SPATIAL-TOOLKIT.md).
+
+The [built-in instrumentation integration](./CONTROL-PROTOCOL-INTEGRATION.md) adds twenty-two local methods and composition contracts over the same retained-request, worker and evidence boundary. The [29-system register](./CONTROL-PROTOCOL-INTEGRATION-REGISTER.md) records pinned source identity, local bindings and the distinction between bounded implementations and remaining upstream capabilities.

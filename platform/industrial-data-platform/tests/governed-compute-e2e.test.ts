@@ -7,6 +7,7 @@ import { exportJWK, generateKeyPair, SignJWT } from "jose"
 
 import { GET as readCompute, POST as submitCompute } from "../src/app/api/pilot/compute/route"
 import { POST as retainObservation } from "../src/app/api/pilot/observations/route"
+import { GET as readInstruments } from "../src/app/api/pilot/instruments/route"
 import { FoundationError, hashCanonical } from "../src/foundation/canonical"
 import { loadObjectStoreConfig } from "../src/pilot/config"
 import { computeResultObjectKey, createOperationsRequestObservation, createRetainedDecisionEnvelope, retainedComputeResultDigest, type RetainedObservationReceipt } from "../src/pilot/governed-compute"
@@ -108,7 +109,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         imageDigest: `sha256:${"7".repeat(64)}`,
       })).spec)
     }
-    assert.equal(operationsSpecs.length, 19)
+    assert.equal(operationsSpecs.length, 41)
     await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
@@ -339,6 +340,9 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         order.tenantId = "tenant-a"
         for (const candidate of operationPayload.candidates as Record<string, unknown>[]) candidate.tenantId = "tenant-a"
       }
+      if (item.transformationId === "instrumentation.investigate") {
+        for (const step of operationPayload.steps as { payload: Record<string, unknown> }[]) step.payload.tenantId = "tenant-a"
+      }
       const declaredSources = operationPayload.inputObservationIds as string[]
       for (const sourceId of declaredSources) {
         if (operationEvidence.has(sourceId)) continue
@@ -435,6 +439,25 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
       assert.deepEqual(durableOperation.rows[0], { outbox_count: "1", observation_edges: "0", read_receipts: "1", enqueue_audits: "1", read_audits: "1" })
     }
     assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.compute_job WHERE tenant_id = 'tenant-a' AND state = 'succeeded'")).rowCount, cases.length + 1)
+    const instrumentRequest = (authorization: string, tenant = "tenant-a", purpose = "instrumentation-catalog-inspection") => new Request("http://localhost/api/pilot/instruments", {
+      headers: { authorization: `Bearer ${authorization}`, "x-tenant-id": tenant, "x-read-purpose": purpose },
+    })
+    assert.equal((await readInstruments(instrumentRequest(missingRetentionRole))).status, 403)
+    assert.equal((await readInstruments(instrumentRequest(token, "tenant-b"))).status, 403)
+    assert.equal((await readInstruments(instrumentRequest(token, "tenant-a", "wrong-purpose"))).status, 403)
+    const instrumentResponse = await readInstruments(instrumentRequest(token))
+    assert.equal(instrumentResponse.status, 200)
+    const instrumentBody = await instrumentResponse.json() as { systems: unknown[]; transformations: { id: string; network: string; outputAdmission: string }[]; executionAuthorized: boolean; tenantId: string }
+    assert.equal(instrumentBody.systems.length, 29)
+    assert.equal(instrumentBody.transformations.length, 52)
+    assert.ok(instrumentBody.transformations.every((item) => item.network === "none" && item.outputAdmission === "UNADMITTED"))
+    assert.equal(instrumentBody.tenantId, "tenant-a")
+    assert.equal(instrumentBody.executionAuthorized, false)
+    assert.equal(instrumentResponse.headers.get("x-result-digest"), hashCanonical(instrumentBody))
+    const instrumentCustody = await store.pool.query("SELECT receipt_hash FROM scale_runtime.read_receipt WHERE tenant_id = 'tenant-a' AND resource = 'instrumentation/catalog'")
+    assert.equal(instrumentCustody.rowCount, 1)
+    assert.equal(instrumentResponse.headers.get("x-read-receipt-hash"), instrumentCustody.rows[0]!.receipt_hash)
+    assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.audit_log WHERE tenant_id = 'tenant-a' AND action = 'instrumentation.catalog.read'")).rowCount, 1)
   } finally {
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.close()

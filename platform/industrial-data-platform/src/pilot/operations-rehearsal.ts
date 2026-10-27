@@ -7,6 +7,12 @@ import type { PilotRehearsalCase } from "./rehearsal"
 import { scientificRehearsalCases } from "./scientific-rehearsal"
 import { geospatialRehearsalCases } from "./geospatial-rehearsal"
 import { geospatialToolkitRehearsalCases } from "./geospatial-toolkit-rehearsal"
+import { measurementInstrumentationRehearsalCases } from "./measurement-instrumentation-rehearsal"
+import { buildEstimationInstrumentationRehearsal } from "./estimation-instrumentation-rehearsal"
+import { geometryInstrumentationRehearsalCases } from "./geometry-instrumentation-rehearsal"
+import { domainInstrumentationRehearsalCases } from "./domain-instrumentation-rehearsal"
+import { instrumentationInvestigationRehearsalCases } from "./instrumentation-investigation-rehearsal"
+import { rationalReconciliationRehearsalCases } from "./rational-reconciliation-rehearsal"
 
 const TENANT = "pilot-huron-south"
 const AT = "2026-10-27T12:00:00.000Z"
@@ -22,6 +28,12 @@ export function operationsRehearsalCases(): PilotRehearsalCase[] {
     ...scientificRehearsalCases(),
     ...geospatialRehearsalCases(),
     ...geospatialToolkitRehearsalCases(),
+    ...measurementInstrumentationRehearsalCases(),
+    ...buildEstimationInstrumentationRehearsal(),
+    ...geometryInstrumentationRehearsalCases(),
+    ...domainInstrumentationRehearsalCases(),
+    ...instrumentationInvestigationRehearsalCases(),
+    ...rationalReconciliationRehearsalCases(),
   ]
 }
 
