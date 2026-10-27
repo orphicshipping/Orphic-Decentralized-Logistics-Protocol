@@ -11,7 +11,7 @@ import { isFoundationError } from "../src/foundation/canonical"
 import { evaluatePilotApprovals, PILOT_APPROVALS, type PilotApproval } from "../src/pilot/approval"
 import { authenticatePilotRequest } from "../src/pilot/auth"
 import { authorizeEstimatedCost } from "../src/pilot/cost-control"
-import { loadPilotConfig } from "../src/pilot/config"
+import { loadPilotConfig, loadPilotReviewerConfig } from "../src/pilot/config"
 import { PilotLifecycle } from "../src/pilot/lifecycle"
 import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
 import { parsePilotRequestBytes } from "../src/pilot/request-json"
@@ -62,6 +62,7 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
     const env: NodeJS.ProcessEnv = {
       ...process.env,
       PILOT_DATABASE_URL_FILE: write(root, "database", values.database),
+      PILOT_REVIEWER_DATABASE_URL_FILE: write(root, "reviewer-database", "postgresql://pilot_reviewer@postgres/pilot"),
       PILOT_METRICS_TOKEN_FILE: write(root, "metrics", values.metrics),
       PILOT_OBJECT_ACCESS_KEY_FILE: write(root, "access", values.access),
       PILOT_OBJECT_SECRET_KEY_FILE: write(root, "object", values.object),
@@ -74,6 +75,7 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
     }
     const config = loadPilotConfig(env)
     assert.equal(config.databaseUrl, values.database)
+    assert.equal(loadPilotReviewerConfig(env).databaseUrl, "postgresql://pilot_reviewer@postgres/pilot")
     assert.equal(config.objectStore.encryptionKey.length, 32)
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_ISSUER: "http://identity.example.test/" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_JWKS_URL: "http://identity.example.test/jwks" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
@@ -239,6 +241,7 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   const pythonDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.python"), "utf8")
   const rustDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.rust"), "utf8")
   const juliaDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.julia"), "utf8")
+  const juliaProject = fs.readFileSync(path.join(repoRoot, "julia/Project.toml"), "utf8")
   const imageScanner = fs.readFileSync(path.join(repoRoot, "scripts/scan-pilot-images.ts"), "utf8")
   const imageBuilder = fs.readFileSync(path.join(repoRoot, "scripts/build-pilot-images.sh"), "utf8")
   const imageContentVerifier = fs.readFileSync(path.join(repoRoot, "scripts/verify-pilot-image-content.ts"), "utf8")
@@ -264,11 +267,14 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   for (const source of [nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.doesNotMatch(source, /COPY --chown=10001:10001 \. \./, "Worker images must use an explicit runtime allowlist.")
   }
+  assert.match(nodeDockerfile, /COPY --chown=10001:10001 deploy\/pilot\/workers\/package\.json/, "The non-root Node worker must be able to read package metadata.")
+  assert.match(pythonDockerfile, /COPY --chown=10001:10001 deploy\/pilot\/workers\/package\.json/, "The non-root Python worker must be able to read package metadata.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot:\/tmp\/julia-depot/, "Julia must load immutable precompiled packages before using writable scratch space.")
-  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=julia/, "Julia dependencies must be installed in the persistent image depot.")
-  assert.match(juliaDockerfile, /FROM scratch AS runtime-files/, "Julia runtime files must be assembled without duplicating the large Julia base layer.")
-  assert.match(juliaDockerfile, /COPY --from=runtime-files --chown=10001:10001 \/runtime\/ \.\//, "Julia must add its runtime allowlist in one final layer for VFS-compatible builds.")
-  assert.ok(juliaDockerfile.indexOf("useradd --system") < juliaDockerfile.indexOf("Pkg.precompile()"), "The non-root account must be created before the large Julia depot layer.")
+  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/payload\/opt\/julia-depot julia --project=\/payload\/app\/julia/, "Julia dependencies must be installed in the persistent image depot.")
+  assert.match(juliaDockerfile, /mount=type=bind,source=\.,target=\/context,ro/, "Julia runtime inputs must be assembled in one bounded payload layer.")
+  assert.match(juliaDockerfile, /COPY --from=payload \/payload \//, "Julia must add its complete runtime payload in one final VFS-compatible layer.")
+  assert.match(juliaDockerfile, /USER 10001:10001/, "Julia must execute as the numeric non-root service identity.")
+  assert.match(juliaProject, /Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"/, "Every Julia package imported by the runtime must be declared and precompiled into the immutable depot.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")
   assert.match(imageScanner, /\["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"/, "The image scanner must pass configured proxy settings to the isolated scanner.")
   assert.match(compose, /PILOT_NPM_REGISTRY:-https:\/\/registry\.npmjs\.org\//, "Pilot builds need an explicit default npm registry.")

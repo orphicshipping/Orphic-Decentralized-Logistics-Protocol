@@ -25,6 +25,17 @@ The pilot is limited to the Huron South corridor and PE-HD-4360 shadow workflow.
 
 Approvals use `pilot/approval-template.json`. Each approval needs a named human, role, evidence SHA-256 digest, approval time, and expiry. Workers, policy code, and service identities cannot approve themselves.
 
+The reviewer service listens on port `4318` in the local Compose profile and uses the non-bypass `pilot_reviewer` database identity. A verified token needs the `pilot:review` role and an `x-tenant-id` header matching its tenant claim.
+
+```http
+POST /api/pilot/review
+Content-Type: application/json
+
+{"actionDigest":"<sha256>","kind":"security-review","decision":"APPROVED","evidenceDigest":"<sha256>","expiresAt":"2026-11-26T12:00:00.000Z"}
+```
+
+Use `decision: "REFUSED"` to retain a refusal. Revoke one exact review with `{"operation":"revoke","reviewSeq":123,"reason":"..."}`. Inspect current status with `GET /api/pilot/review?actionDigest=<sha256>`; every successful status read appends a hash-chained receipt. Review state alone never executes the held action.
+
 ## Proposed measurable thresholds
 
 | Measure | Proposed pilot threshold | Owner who must approve it |

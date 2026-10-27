@@ -15,7 +15,7 @@ The first scalable slice is implemented as a durable computation control plane. 
 - Outbox publisher leases and idempotent acknowledgement.
 - Worker dispatch with contract-specific timeouts and forced `UNADMITTED` output.
 - PostgreSQL 16 integration coverage in CI and a pure reference state machine for fast tests.
-- Schema `0003` tenant-scoped cache keys, row-level policies, service roles, cost budgets, hash-linked audit events, and exact-action custody.
+- Schema `0004` tenant-scoped cache keys, 12 row-level policies, five service roles, cost budgets, hash-linked audit/read events, and exact-action proposal, review and revocation custody.
 - Runtime-specific immutable-image definitions, a supervised outbox service, encrypted object results, Prometheus metrics, and dead-letter/cost alerts.
 
 ## Authority boundary
@@ -49,6 +49,10 @@ The `scale_runtime` schema contains:
 | `tenant_budget` | Monthly tenant compute limit. |
 | `compute_cost` | Idempotent per-job estimated and actual micro-USD charge. |
 | `audit_log` | Tenant-scoped hash-linked security and execution history. |
+| `action_proposal` | Exact tenant/action/resource/scope/purpose/input binding retained in `HELD` state. |
+| `action_review` | Immutable approval or refusal by the separate reviewer identity. |
+| `action_review_revocation` | Append-only invalidation of one exact review. |
+| `read_receipt` | Tenant-scoped hash-linked governed-read history. |
 
 ## Installation
 
@@ -59,7 +63,7 @@ export SCALE_DATABASE_URL='postgresql://user:password@host:5432/database'
 npm run scale:install
 ```
 
-The command installs the schema and registers the four implemented transformations. It does not create a runnable tenant until explicit capacity limits are supplied:
+The command installs the schema and registers the six implemented transformations. It does not create a runnable tenant until explicit capacity limits are supplied:
 
 ```bash
 export SCALE_TENANT_ID='tenant-a'
@@ -83,7 +87,7 @@ These values are configuration examples, not approved production thresholds. The
 
 ## Still required for a commercial pilot
 
-- Rebuild the five locally proven images from the clean commit, scan them, sign them, and push immutable manifest digests to the approved registry.
+- Rebuild all five locally passing images from the clean commit, scan them, sign them, and push immutable manifest digests to the approved registry. Rust and Julia use single-payload stages to remain within bounded VFS builders.
 - Configure the documented private Cloudflare R2 source and recovery buckets, scoped service tokens, and bucket-lock rules; enable managed PostgreSQL encryption and continuous backups, then execute the full R2 recovery rehearsal. The isolated PostgreSQL restore already passes.
 - Connect a real OIDC provider, secret manager/KMS, registry identities, and an external alert receiver; repeat the locally passing tenant-isolation probe and execute key-rotation tests against those providers.
 - Approve quotas and transformation concurrency from representative multi-node benchmark evidence. The committed benchmark is measurement-only.

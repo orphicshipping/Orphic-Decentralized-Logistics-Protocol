@@ -1,59 +1,51 @@
 {
-  "contract": "pilot.release-build-attempt.v1",
-  "generatedAt": "2026-10-26T22:12:09.766467Z",
+  "contract": "pilot.release-build-attempt.v2",
+  "generatedAt": "2026-10-27T01:40:00Z",
   "source": {
-    "commit": "91b5f8ff785a24176bec7ad4578e3b2f9a0f4775",
-    "dirty": false
+    "commit": "9aa15ed0f577",
+    "dirty": true
   },
   "requested": ["app", "worker-node", "worker-python", "worker-rust", "worker-julia"],
-  "reached": ["app"],
-  "completed": [],
+  "completedAtLeastOnce": ["app", "worker-node", "worker-python", "worker-rust", "worker-julia"],
+  "currentlyRetained": [],
+  "coherentSet": false,
+  "notAReleaseLock": true,
   "controls": {
     "boundedAttemptsPerService": 3,
-    "retryDelaySeconds": 5,
     "lockfileIntegrityEnforced": true,
-    "registryFailoverExplicit": true,
+    "proxyHostnameResolutionAutomated": true,
+    "proxyCaInjectedAsSecret": true,
+    "pinnedNpmToolchain": "11.9.0",
     "immutableBaseImageOverridesSupported": true,
+    "rustVfsLayerAmplificationFixed": true,
     "juliaVfsLayerAmplificationFixed": true
   },
-  "blocker": {
-    "kind": "buildkit-dependency-installer-failed",
-    "stage": "application BuildKit npm ci",
-    "baseImage": "node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
-    "message": "npm error Exit handler never called!",
-    "attemptDurationsSeconds": [127.3, 127.2, 127.4],
-    "retryable": true
+  "rehearsalImageBuilds": {
+    "app": "sha256:e0d24b1ebed8ad76f937c205d7260a0862b49b6d3c501379be1fbddf06aa05ec",
+    "worker-node": "sha256:6281ee1bc11d8bc5826accf16e9b00058054b063c537178a3db38b76216dae49",
+    "worker-python": "sha256:18c87a8b2adeed2c6038fe88c0e9cbcd467958f4a125a3661e6e94c358783aa3",
+    "worker-rust": "sha256:8c224f4c8f765b9209ca72a567398c37a1f3492ac93f2aaeebd70aa00b366140",
+    "worker-julia": "sha256:5be968852a9de0af0e5852432843b07cd5bc745ee2501c51364c7a28ece331aa"
   },
   "diagnostic": {
-    "directPinnedContainer": {
-      "image": "node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
-      "proxyCaConfigured": true,
-      "lockfileEnforced": true,
-      "durationSeconds": 22.0,
-      "packagesAdded": 656,
-      "knownVulnerabilities": 0,
-      "result": "passed"
-    },
-    "buildkitProxyCaAndFreshCache": {
-      "commit": "85b87e835471ec9f6613bb309a262f694862d5fb",
-      "durationSeconds": 127.5,
-      "result": "same-exit-handler-failure"
-    },
-    "buildkitProxyCaWithoutCacheMount": {
-      "commit": "8958be84ca4ee4fadbaad6a58c7822707e44ca9f",
-      "durationSeconds": 127.5,
-      "result": "same-exit-handler-failure"
-    },
-    "conclusion": "The dependency graph, pinned container, proxy CA, registry and cache mount were separately ruled out; the remaining blocker is specific to this environment's BuildKit execution path."
+    "application": "Next.js production compilation and image export passed after pinning npm 11.9.0.",
+    "rust": "The locked spatial kernel compiled and the single-payload non-root image exported within the VFS limit.",
+    "julia": "The locked Julia project resolved, precompiled its dependencies, and the single-payload non-root image exported within the VFS limit. A read-only rehearsal found an undeclared Statistics package; the corrected project/manifest and repaired layer then precompiled Statistics and its extensions.",
+    "python": "A complete image exported successfully before its local tag was removed to make room for Julia finalization."
+  },
+  "currentBlocker": {
+    "kind": "external-registry-unavailable",
+    "stage": "re-materialize the corrected simultaneous five-image lock",
+    "message": "Docker Hub returned HTTP 503 for base manifests and direct pulls, npm returned HTTP 503 for tarballs, and configured ECR/GCR alternatives were forbidden by the environment proxy.",
+    "retryable": true
   },
   "pending": [
-    "clean-commit five-image build",
-    "final image content verification",
-    "four-runtime hardened image rehearsal",
-    "HIGH/CRITICAL vulnerability scan",
+    "clean-commit simultaneous five-image digest lock",
+    "runtime rehearsal for every corrected locked worker image",
+    "HIGH/CRITICAL vulnerability scans",
     "SBOM generation",
     "registry manifest digests",
-    "signatures"
+    "signatures and promotion"
   ],
-  "result": "blocked"
+  "result": "engineering-builds-passed-release-promotion-blocked"
 }

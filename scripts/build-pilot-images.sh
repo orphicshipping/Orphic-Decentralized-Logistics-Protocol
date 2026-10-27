@@ -5,6 +5,30 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 compose_file="${repo_root}/deploy/pilot/compose.yml"
 export DOCKER_CONFIG="${DOCKER_CONFIG:-${repo_root}/.docker}"
 mkdir -p "${DOCKER_CONFIG}"
+export PILOT_BUILD_CA_FILE="${PILOT_BUILD_CA_FILE:-${NODE_EXTRA_CA_CERTS:-/dev/null}}"
+
+# Docker's BuildKit sandbox may not inherit host-only DNS entries for a proxy.
+# Resolve only the proxy hostname on the host, retain its scheme/credentials/
+# port, and pass the resulting URL through Docker's predefined proxy args.
+normalize_build_proxy() {
+  local raw="${1:-}"
+  if [[ -z "${raw}" ]]; then return 0; fi
+  node -e '
+    const dns = require("node:dns")
+    const raw = process.argv[1]
+    let url
+    try { url = new URL(raw) } catch { process.exit(2) }
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(url.hostname)) { process.stdout.write(url.toString()); process.exit(0) }
+    dns.lookup(url.hostname, { family: 4 }, (error, address) => {
+      if (error) process.exit(3)
+      url.hostname = address
+      process.stdout.write(url.toString())
+    })
+  ' "${raw}"
+}
+
+if [[ -n "${HTTP_PROXY:-}" ]]; then export HTTP_PROXY="$(normalize_build_proxy "${HTTP_PROXY}")"; fi
+if [[ -n "${HTTPS_PROXY:-}" ]]; then export HTTPS_PROXY="$(normalize_build_proxy "${HTTPS_PROXY}")"; fi
 revision="$(git -C "${repo_root}" rev-parse --short=12 HEAD)"
 if [[ -n "$(git -C "${repo_root}" status --porcelain)" ]]; then revision="${revision}-dirty"; fi
 release="${PILOT_RELEASE:-${revision}}"
@@ -67,6 +91,7 @@ node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}" "${app
 cat > "${repo_root}/deploy/pilot/compose.images.yml" <<EOF
 services:
   app: { image: "${app}", build: null }
+  reviewer: { image: "${app}" }
   worker-node: { image: "${node}", build: null }
   worker-python: { image: "${python}", build: null }
   worker-rust: { image: "${rust}", build: null }

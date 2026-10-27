@@ -30,25 +30,44 @@ export type PilotConfig = {
   }
 }
 
+export type PilotReviewerConfig = {
+  databaseUrl: string
+  serviceId: string
+  oidc: PilotConfig["oidc"]
+}
+
 export function loadPilotConfig(env: NodeJS.ProcessEnv = process.env): PilotConfig {
-  const issuer = required(env, "PILOT_OIDC_ISSUER")
-  const jwksUrl = env.PILOT_OIDC_JWKS_URL?.trim() || `${issuer.replace(/\/$/, "")}/.well-known/jwks.json`
+  const oidc = loadOidcConfig(env)
   const databaseUrl = secret(env, "PILOT_DATABASE_URL")
-  requireUrl(issuer, "PILOT_OIDC_ISSUER", true)
-  requireUrl(jwksUrl, "PILOT_OIDC_JWKS_URL", true)
   return {
     databaseUrl,
     metricsDatabaseUrl: optionalSecret(env, "PILOT_METRICS_DATABASE_URL") ?? databaseUrl,
     serviceId: required(env, "PILOT_SERVICE_ID"),
     metricsToken: secret(env, "PILOT_METRICS_TOKEN"),
-    oidc: {
-      issuer,
-      audience: required(env, "PILOT_OIDC_AUDIENCE"),
-      jwksUrl,
-      tenantClaim: env.PILOT_OIDC_TENANT_CLAIM?.trim() || "tenant_id",
-      rolesClaim: env.PILOT_OIDC_ROLES_CLAIM?.trim() || "roles",
-    },
+    oidc,
     objectStore: loadObjectStoreConfig(env),
+  }
+}
+
+export function loadPilotReviewerConfig(env: NodeJS.ProcessEnv = process.env): PilotReviewerConfig {
+  return {
+    databaseUrl: secret(env, "PILOT_REVIEWER_DATABASE_URL"),
+    serviceId: required(env, "PILOT_SERVICE_ID"),
+    oidc: loadOidcConfig(env),
+  }
+}
+
+function loadOidcConfig(env: NodeJS.ProcessEnv): PilotConfig["oidc"] {
+  const issuer = required(env, "PILOT_OIDC_ISSUER")
+  const jwksUrl = env.PILOT_OIDC_JWKS_URL?.trim() || `${issuer.replace(/\/$/, "")}/.well-known/jwks.json`
+  requireUrl(issuer, "PILOT_OIDC_ISSUER", true)
+  requireUrl(jwksUrl, "PILOT_OIDC_JWKS_URL", true)
+  return {
+    issuer,
+    audience: required(env, "PILOT_OIDC_AUDIENCE"),
+    jwksUrl,
+    tenantClaim: env.PILOT_OIDC_TENANT_CLAIM?.trim() || "tenant_id",
+    rolesClaim: env.PILOT_OIDC_ROLES_CLAIM?.trim() || "roles",
   }
 }
 

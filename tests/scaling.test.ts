@@ -74,22 +74,26 @@ test("the transformation registry makes versions immutable and keeps workers una
 
 test("the scaling catalog pins every implemented compute runtime by source digest", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "node", "python", "rust"])
+  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "node", "node", "node", "python", "rust"])
   assert.equal(catalog.every((item) => /^[a-f0-9]{64}$/.test(item.sourceDigest)), true)
   assert.equal(catalog.every((item) => item.outputAdmission === "UNADMITTED" && item.deployment === "local-rehearsal"), true)
   const registry = new TransformationRegistry()
   for (const spec of catalog) registry.register(spec)
-  assert.equal(registry.list().length, 4)
+  assert.equal(registry.list().length, 6)
 })
 
-test("schema 0003 keeps exact-action reviews outside the API write role", () => {
-  assert.equal(SCALE_SCHEMA_VERSION, "0003")
+test("schema 0004 keeps exact-action reviews in a tenant-scoped reviewer role", () => {
+  assert.equal(SCALE_SCHEMA_VERSION, "0004")
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_proposal/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review/)
+  assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review_revocation/)
+  assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.read_receipt/)
   assert.match(SCALE_SCHEMA_SQL, /FOREIGN KEY \(action_digest, tenant_id\)/)
+  assert.match(SCALE_SCHEMA_SQL, /FOREIGN KEY \(review_seq, tenant_id\)/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE POLICY action_review_isolation/)
   assert.match(SCALE_SCHEMA_SQL, /GRANT SELECT ON scale_runtime\.action_review TO pilot_api/)
   assert.doesNotMatch(SCALE_SCHEMA_SQL, /GRANT[^;]*INSERT[^;]*action_review[^;]*TO pilot_api/)
+  assert.match(SCALE_SCHEMA_SQL, /GRANT INSERT ON scale_runtime\.action_review, scale_runtime\.action_review_revocation TO pilot_reviewer/)
   assert.doesNotMatch(SCALE_SCHEMA_SQL, /GRANT[^;]*ALL TABLES[^;]*TO pilot_worker/)
   assert.match(SCALE_SCHEMA_SQL, /REVOKE ALL ON scale_runtime\.action_proposal, scale_runtime\.action_review FROM pilot_worker/)
   assert.match(SCALE_SCHEMA_SQL, /REVOKE ALL ON scale_runtime\.action_proposal, scale_runtime\.action_review FROM pilot_metrics/)
@@ -189,6 +193,44 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     }
     assert.equal((await store.recordActionProposal(proposal)).duplicate, false)
     assert.equal((await store.recordActionProposal(proposal)).duplicate, true)
+    const reviewExpiry = new Date(start.getTime() + 86_400_000)
+    const reviews = []
+    for (const [index, kind] of (["source-rights", "security-review", "recovery-exercise", "operations-readiness"] as const).entries()) {
+      reviews.push(await store.recordActionReview({
+        tenantId: "tenant-a",
+        actionDigest: proposal.actionDigest,
+        kind,
+        decision: "APPROVED",
+        approvedBy: `owner-${kind}`,
+        approverRole: "pilot:review",
+        evidenceDigest: String(index + 1).repeat(64),
+        reviewedAt: new Date(start.getTime() + 10 + index),
+        expiresAt: reviewExpiry,
+      }))
+    }
+    assert.equal((await store.actionReviewStatus("tenant-a", proposal.actionDigest, new Date(start.getTime() + 100))).ready, true)
+    const refusal = await store.recordActionReview({
+      tenantId: "tenant-a",
+      actionDigest: proposal.actionDigest,
+      kind: "security-review",
+      decision: "REFUSED",
+      approvedBy: "security-owner",
+      approverRole: "pilot:review",
+      evidenceDigest: "f".repeat(64),
+      reviewedAt: new Date(start.getTime() + 101),
+      expiresAt: reviewExpiry,
+    })
+    const refused = await store.actionReviewStatus("tenant-a", proposal.actionDigest, new Date(start.getTime() + 102))
+    assert.equal(refused.ready, false)
+    assert.deepEqual(refused.refused, ["security-review"])
+    assert.equal((await store.revokeActionReview({ tenantId: "tenant-a", reviewSeq: refusal.seq, revokedBy: "security-owner", reason: "Superseded test refusal.", at: new Date(start.getTime() + 103) })).duplicate, false)
+    assert.equal((await store.actionReviewStatus("tenant-a", proposal.actionDigest, new Date(start.getTime() + 104))).ready, true)
+    const receiptA = await store.recordReadReceipt({ tenantId: "tenant-a", subject: "reviewer-1", surface: "api", purpose: "review-action-status", resource: `actions/${proposal.actionDigest}`, decision: "ALLOWED", resultDigest: "a".repeat(64), resultCount: reviews.length, at: new Date(start.getTime() + 105) })
+    const receiptB = await store.recordReadReceipt({ tenantId: "tenant-a", subject: "reviewer-1", surface: "api", purpose: "review-action-status", resource: `actions/${proposal.actionDigest}`, decision: "ALLOWED", resultDigest: "b".repeat(64), resultCount: reviews.length, at: new Date(start.getTime() + 106) })
+    assert.notEqual(receiptA.receiptHash, receiptB.receiptHash)
+    const receiptRows = await store.pool.query<{ previous_hash: string; receipt_hash: string }>("SELECT previous_hash, receipt_hash FROM scale_runtime.read_receipt ORDER BY seq")
+    assert.equal(receiptRows.rows[0]?.previous_hash, "0".repeat(64))
+    assert.equal(receiptRows.rows[1]?.previous_hash, receiptRows.rows[0]?.receipt_hash)
     const first = await store.enqueue({ ...input("pg-job-1"), id: "pg-job-1", now: start })
     const duplicate = await store.enqueue({ ...input("pg-job-1"), id: "ignored", now: start })
     const second = await store.enqueue({ ...input("pg-job-2", { inputDigest: "c".repeat(64) }), id: "pg-job-2", now: start })
@@ -235,9 +277,9 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     const cache = await store.pool.query<{ tenant_id: string }>("SELECT tenant_id FROM scale_runtime.transformation_cache")
     assert.deepEqual(cache.rows.map((row) => row.tenant_id), ["tenant-a"])
     const policies = await store.pool.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM pg_policies WHERE schemaname = 'scale_runtime'")
-    assert.equal(Number(policies.rows[0]?.count), 10)
+    assert.equal(Number(policies.rows[0]?.count), 12)
     const versions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(versions.rows.map((row) => row.version), ["0003"])
+    assert.deepEqual(versions.rows.map((row) => row.version), ["0004"])
   } finally {
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.close()

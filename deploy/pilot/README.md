@@ -23,6 +23,8 @@ export PILOT_BUILD_CA_FILE=/path/to/proxy-ca.pem
 npm run pilot:images
 ```
 
+The image script resolves a host-only proxy name to an IPv4 address before invoking BuildKit, because build sandboxes do not consistently inherit the host DNS entry. The proxy URL is kept in memory and is not written to the image lock or build output.
+
 The build runs images sequentially to bound peak memory use and uses the BuildKit frontend bundled with Docker, avoiding an extra frontend image pull. Set `PILOT_PRUNE_BUILD_CACHE=true` on a bounded VFS builder to discard intermediate layers after each final image is tagged. Generated secret files are readable by their non-root Compose bind mounts; their parent `deploy/pilot/secrets` directory remains mode `0700`.
 
 The default dependency source is `https://registry.npmjs.org/`. During a registry outage, set `PILOT_NPM_REGISTRY` to an approved npm-compatible mirror and `PILOT_NPM_REPLACE_REGISTRY_HOST=always`; `npm ci` continues to enforce the committed lockfile and package integrity hashes.

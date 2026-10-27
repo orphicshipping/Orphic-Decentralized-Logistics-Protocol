@@ -2,7 +2,7 @@ import { FoundationError, isFoundationError } from "@/foundation/canonical"
 import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
 import { PilotObjectStore } from "@/pilot/object-store"
-import { parsePilotRequestBytes, PILOT_REQUEST_MAX_BYTES } from "@/pilot/request-json"
+import { readPilotRequest } from "@/pilot/request-json"
 import { runShadowPilot } from "@/pilot/shadow"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   try {
     const config = loadPilotConfig()
     const principal = await authenticatePilotRequest(request, config.oidc, ["pilot:shadow"])
-    const raw = await boundedJson(request)
+    const raw = await readPilotRequest(request)
     const runId = string(raw.runId, "runId")
     const sourceObservationIds = strings(raw.sourceObservationIds, "sourceObservationIds")
     const candidateMarginUsd = raw.candidateMarginUsd == null ? null : finite(raw.candidateMarginUsd, "candidateMarginUsd")
@@ -51,7 +51,6 @@ export async function POST(request: Request) {
     await store?.close()
   }
 }
-
 function string(value: unknown, name: string): string {
   if (typeof value !== "string" || !value.trim() || value.length > 128) throw new FoundationError("pilot-input", `${name} must be a bounded string.`)
   return value.trim()
@@ -65,24 +64,4 @@ function strings(value: unknown, name: string): string[] {
 function finite(value: unknown, name: string): number {
   if (typeof value !== "number" || !Number.isFinite(value)) throw new FoundationError("pilot-input", `${name} must be finite.`)
   return value
-}
-
-async function boundedJson(request: Request): Promise<Record<string, unknown>> {
-  const declared = Number(request.headers.get("content-length") ?? "0")
-  if (declared > PILOT_REQUEST_MAX_BYTES) throw new FoundationError("pilot-json", "The shadow request exceeds 64 KiB.", 413)
-  if (!request.body) throw new FoundationError("pilot-json", "The shadow request body is required.")
-  const reader = request.body.getReader()
-  const chunks: Uint8Array[] = []
-  let total = 0
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-    total += value.byteLength
-    if (total > PILOT_REQUEST_MAX_BYTES) {
-      await reader.cancel()
-      throw new FoundationError("pilot-json", "The shadow request exceeds 64 KiB.", 413)
-    }
-    chunks.push(value)
-  }
-  return parsePilotRequestBytes(Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))))
 }

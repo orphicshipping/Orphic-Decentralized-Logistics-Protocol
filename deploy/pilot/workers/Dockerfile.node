@@ -2,13 +2,16 @@ ARG NODE_IMAGE=node:22.23.4-bookworm-slim
 FROM ${NODE_IMAGE}
 ARG NPM_CONFIG_REGISTRY
 ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=node
-COPY deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json ./
-RUN --mount=type=cache,id=pilot-npm-prod-v2,target=/root/.npm,sharing=locked --mount=type=secret,id=proxy_ca,required=false \
+COPY --chown=10001:10001 deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json ./
+RUN --mount=type=secret,id=proxy_ca,required=false \
     set -eu; \
     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
-    npm ci --omit=dev
+    npm ci --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4
 COPY --chown=10001:10001 src ./src
 COPY --chown=10001:10001 python ./python
 COPY --chown=10001:10001 rust/spatial-index ./rust/spatial-index

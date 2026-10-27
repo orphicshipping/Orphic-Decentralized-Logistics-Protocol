@@ -2,15 +2,24 @@ import { spawn } from "node:child_process"
 
 import { FoundationError } from "../foundation/canonical"
 import { projectVolumeCost } from "../decision/nonlinear-cost"
+import { registerCorrelatedRigid } from "../scientific/correlated-registration"
+import { replayRecordedMultimodal } from "../scientific/recorded-replay"
 import type { ComputeJob } from "../scaling/queue"
 import type { RegisteredTransformation, RuntimeKind } from "../scaling/contracts"
 import { parseStrictJson } from "./strict-json"
 
 export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<{ value: unknown; observationIds: string[] }> {
   const value = spec.runtime === "node"
-    ? projectVolumeCost(job.payload as Parameters<typeof projectVolumeCost>[0])
+    ? executeNodeTransformation(job, spec)
     : await runProcess(command(spec.runtime), job.payload, signal)
   return { value, observationIds: outputObservationIds(spec.runtime, value, job.id) }
+}
+
+function executeNodeTransformation(job: ComputeJob, spec: RegisteredTransformation): unknown {
+  if (spec.id === "cost.volume-breakpoint") return projectVolumeCost(job.payload as Parameters<typeof projectVolumeCost>[0])
+  if (spec.id === "registration.rigid-correlated") return registerCorrelatedRigid(job.payload as Parameters<typeof registerCorrelatedRigid>[0])
+  if (spec.id === "replay.recorded-multimodal") return replayRecordedMultimodal(job.payload as Parameters<typeof replayRecordedMultimodal>[0])
+  throw new FoundationError("worker-handler-missing", `No Node transformation handler is registered for ${spec.id}@${spec.version}.`)
 }
 
 function command(runtime: Exclude<RuntimeKind, "node">): { file: string; args: string[] } {

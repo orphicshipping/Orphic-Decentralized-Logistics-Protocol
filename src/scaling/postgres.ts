@@ -3,11 +3,26 @@ import { randomUUID } from "node:crypto"
 import { Pool, type PoolClient } from "pg"
 
 import { FoundationError, hashCanonical } from "../foundation/canonical"
+import type { ReadSurface } from "../governance/read"
+import { PILOT_APPROVALS, type PilotApprovalKind } from "../pilot/approval"
 import { registerTransformation, type RegisteredTransformation, type RuntimeKind, type TransformationSpec } from "./contracts"
 import type { ComputeJob, ComputeJobState, ComputeOutboxEvent, TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0003"
+export const SCALE_SCHEMA_VERSION = "0004"
+
+export type ActionReviewDecision = "APPROVED" | "REFUSED"
+
+export type ActionReviewStatus = {
+  actionDigest: string
+  tenantId: string
+  scope: string
+  purpose: string
+  ready: boolean
+  approved: PilotApprovalKind[]
+  refused: PilotApprovalKind[]
+  missing: PilotApprovalKind[]
+}
 
 export const SCALE_SCHEMA_SQL = `
 CREATE SCHEMA IF NOT EXISTS ${SCALE_SCHEMA};
@@ -225,10 +240,55 @@ CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.action_review (
   CHECK (reviewed_at < expires_at),
   FOREIGN KEY (action_digest, tenant_id)
     REFERENCES ${SCALE_SCHEMA}.action_proposal(action_digest, tenant_id) ON DELETE RESTRICT,
+  CONSTRAINT action_review_seq_tenant_key UNIQUE (seq, tenant_id),
   UNIQUE (action_digest, kind, approved_by, reviewed_at)
 );
 CREATE INDEX IF NOT EXISTS action_review_action_time_idx
   ON ${SCALE_SCHEMA}.action_review (action_digest, reviewed_at, seq);
+
+DO $action_review_upgrade$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = '${SCALE_SCHEMA}.action_review'::regclass
+      AND conname = 'action_review_seq_tenant_key'
+  ) THEN
+    ALTER TABLE ${SCALE_SCHEMA}.action_review
+      ADD CONSTRAINT action_review_seq_tenant_key UNIQUE (seq, tenant_id);
+  END IF;
+END
+$action_review_upgrade$;
+
+CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.action_review_revocation (
+  seq bigserial PRIMARY KEY,
+  review_seq bigint NOT NULL UNIQUE REFERENCES ${SCALE_SCHEMA}.action_review(seq) ON DELETE RESTRICT,
+  tenant_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
+  revoked_by text NOT NULL,
+  reason text NOT NULL,
+  revoked_at timestamptz NOT NULL,
+  FOREIGN KEY (review_seq, tenant_id)
+    REFERENCES ${SCALE_SCHEMA}.action_review(seq, tenant_id) ON DELETE RESTRICT
+);
+CREATE INDEX IF NOT EXISTS action_review_revocation_tenant_time_idx
+  ON ${SCALE_SCHEMA}.action_review_revocation (tenant_id, revoked_at, seq);
+
+CREATE TABLE IF NOT EXISTS ${SCALE_SCHEMA}.read_receipt (
+  seq bigserial PRIMARY KEY,
+  tenant_id text NOT NULL REFERENCES ${SCALE_SCHEMA}.tenant_quota(tenant_id),
+  subject text NOT NULL,
+  surface text NOT NULL CHECK (surface IN ('api', 'ui', 'export', 'dossier', 'graph', 'object', 'mcp')),
+  purpose text NOT NULL,
+  resource text NOT NULL,
+  decision text NOT NULL CHECK (decision IN ('ALLOWED', 'DENIED')),
+  result_digest text CHECK (result_digest IS NULL OR result_digest ~ '^[0-9a-f]{64}$'),
+  result_count integer CHECK (result_count IS NULL OR result_count >= 0),
+  previous_hash text NOT NULL CHECK (previous_hash ~ '^[0-9a-f]{64}$'),
+  receipt_hash text NOT NULL CHECK (receipt_hash ~ '^[0-9a-f]{64}$'),
+  occurred_at timestamptz NOT NULL,
+  UNIQUE (tenant_id, receipt_hash)
+);
+CREATE INDEX IF NOT EXISTS read_receipt_tenant_time_idx
+  ON ${SCALE_SCHEMA}.read_receipt (tenant_id, occurred_at, seq);
 
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.compute_job ENABLE ROW LEVEL SECURITY;
@@ -240,6 +300,8 @@ ALTER TABLE ${SCALE_SCHEMA}.compute_cost ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.audit_log ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.action_proposal ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.action_review ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.action_review_revocation ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ${SCALE_SCHEMA}.read_receipt ENABLE ROW LEVEL SECURITY;
 
 DO $policy$
 BEGIN
@@ -284,6 +346,16 @@ BEGIN
       USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
       WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = '${SCALE_SCHEMA}' AND policyname = 'action_review_revocation_isolation') THEN
+    CREATE POLICY action_review_revocation_isolation ON ${SCALE_SCHEMA}.action_review_revocation
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = '${SCALE_SCHEMA}' AND policyname = 'read_receipt_isolation') THEN
+    CREATE POLICY read_receipt_isolation ON ${SCALE_SCHEMA}.read_receipt
+      USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''))
+      WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), ''));
+  END IF;
 END
 $policy$;
 
@@ -303,6 +375,7 @@ BEGIN
       ${SCALE_SCHEMA}.audit_log
       TO pilot_worker;
     REVOKE ALL ON ${SCALE_SCHEMA}.action_proposal, ${SCALE_SCHEMA}.action_review FROM pilot_worker;
+    REVOKE ALL ON ${SCALE_SCHEMA}.action_review_revocation, ${SCALE_SCHEMA}.read_receipt FROM pilot_worker;
     GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_worker;
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_publisher') THEN
@@ -314,6 +387,7 @@ BEGIN
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
     GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.tenant_quota, ${SCALE_SCHEMA}.audit_log, ${SCALE_SCHEMA}.action_proposal TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.action_review TO pilot_api;
+    GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.read_receipt TO pilot_api;
     GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_api;
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_metrics') THEN
@@ -327,6 +401,14 @@ BEGIN
       ${SCALE_SCHEMA}.compute_cost
       TO pilot_metrics;
     REVOKE ALL ON ${SCALE_SCHEMA}.action_proposal, ${SCALE_SCHEMA}.action_review FROM pilot_metrics;
+    REVOKE ALL ON ${SCALE_SCHEMA}.action_review_revocation, ${SCALE_SCHEMA}.read_receipt FROM pilot_metrics;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_reviewer') THEN
+    GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_reviewer;
+    GRANT SELECT ON ${SCALE_SCHEMA}.action_proposal, ${SCALE_SCHEMA}.action_review, ${SCALE_SCHEMA}.action_review_revocation TO pilot_reviewer;
+    GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.read_receipt TO pilot_reviewer;
+    GRANT INSERT ON ${SCALE_SCHEMA}.action_review, ${SCALE_SCHEMA}.action_review_revocation TO pilot_reviewer;
+    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_reviewer;
   END IF;
 END
 $grants$;
@@ -771,6 +853,208 @@ export class PostgresComputeStore {
         throw new FoundationError("action-proposal-conflict", "One action digest cannot identify a different proposal.", 409)
       }
       return { duplicate: true }
+    })
+  }
+
+  async recordActionReview(input: {
+    tenantId: string
+    actionDigest: string
+    kind: PilotApprovalKind
+    decision: ActionReviewDecision
+    approvedBy: string
+    approverRole: string
+    evidenceDigest: string
+    reviewedAt?: Date
+    expiresAt: Date
+  }): Promise<{ seq: number }> {
+    const reviewedAt = input.reviewedAt ?? new Date()
+    if (
+      !bounded(input.tenantId, 128)
+      || !digest(input.actionDigest)
+      || !PILOT_APPROVALS.includes(input.kind)
+      || !(["APPROVED", "REFUSED"] as const).includes(input.decision)
+      || !bounded(input.approvedBy, 256)
+      || !bounded(input.approverRole, 256)
+      || !digest(input.evidenceDigest)
+      || !Number.isFinite(reviewedAt.getTime())
+      || !Number.isFinite(input.expiresAt.getTime())
+      || reviewedAt >= input.expiresAt
+    ) {
+      throw new FoundationError("action-review", "An action review requires an exact action, recognized review kind and decision, named reviewer, evidence digest, and valid interval.")
+    }
+    return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+      const proposal = await client.query<{ scope: string; purpose: string }>(
+        `SELECT scope, purpose FROM ${SCALE_SCHEMA}.action_proposal
+         WHERE action_digest = $1 AND tenant_id = $2
+         FOR SHARE`,
+        [input.actionDigest.toLowerCase(), input.tenantId],
+      )
+      if (!proposal.rows[0]) throw new FoundationError("action-review", "The exact tenant-bound action proposal does not exist.", 404)
+      const result = await client.query<{ seq: string }>(
+        `INSERT INTO ${SCALE_SCHEMA}.action_review
+          (action_digest, tenant_id, kind, decision, approved_by, approver_role, evidence_digest, scope, purpose, reviewed_at, expires_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+         RETURNING seq::text`,
+        [
+          input.actionDigest.toLowerCase(),
+          input.tenantId,
+          input.kind,
+          input.decision,
+          input.approvedBy,
+          input.approverRole,
+          input.evidenceDigest.toLowerCase(),
+          proposal.rows[0].scope,
+          proposal.rows[0].purpose,
+          reviewedAt,
+          input.expiresAt,
+        ],
+      )
+      return { seq: Number(result.rows[0]?.seq) }
+    })
+  }
+
+  async revokeActionReview(input: {
+    tenantId: string
+    reviewSeq: number
+    revokedBy: string
+    reason: string
+    at?: Date
+  }): Promise<{ seq: number; duplicate: boolean }> {
+    const at = input.at ?? new Date()
+    if (
+      !bounded(input.tenantId, 128)
+      || !Number.isSafeInteger(input.reviewSeq)
+      || input.reviewSeq < 1
+      || !bounded(input.revokedBy, 256)
+      || !bounded(input.reason, 2_000)
+      || !Number.isFinite(at.getTime())
+    ) {
+      throw new FoundationError("action-review-revocation", "A review revocation requires an exact review, named reviewer, bounded reason, and valid time.")
+    }
+    return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+      const review = await client.query<{ seq: string }>(
+        `SELECT seq::text FROM ${SCALE_SCHEMA}.action_review
+         WHERE seq = $1 AND tenant_id = $2 FOR SHARE`,
+        [input.reviewSeq, input.tenantId],
+      )
+      if (!review.rows[0]) throw new FoundationError("action-review-revocation", "The tenant-bound review does not exist.", 404)
+      const inserted = await client.query<{ seq: string }>(
+        `INSERT INTO ${SCALE_SCHEMA}.action_review_revocation
+          (review_seq, tenant_id, revoked_by, reason, revoked_at)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (review_seq) DO NOTHING
+         RETURNING seq::text`,
+        [input.reviewSeq, input.tenantId, input.revokedBy, input.reason, at],
+      )
+      if (inserted.rows[0]) return { seq: Number(inserted.rows[0].seq), duplicate: false }
+      const prior = await client.query<{ seq: string }>(
+        `SELECT seq::text FROM ${SCALE_SCHEMA}.action_review_revocation
+         WHERE review_seq = $1 AND tenant_id = $2`,
+        [input.reviewSeq, input.tenantId],
+      )
+      if (!prior.rows[0]) throw new FoundationError("action-review-revocation", "The review was revoked outside the current tenant boundary.", 409)
+      return { seq: Number(prior.rows[0].seq), duplicate: true }
+    })
+  }
+
+  async actionReviewStatus(tenantId: string, actionDigest: string, now = new Date()): Promise<ActionReviewStatus> {
+    if (!bounded(tenantId, 128) || !digest(actionDigest) || !Number.isFinite(now.getTime())) {
+      throw new FoundationError("action-review", "Review status requires a tenant, action digest, and valid evaluation time.")
+    }
+    return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId])
+      const proposal = await client.query<{ scope: string; purpose: string }>(
+        `SELECT scope, purpose FROM ${SCALE_SCHEMA}.action_proposal
+         WHERE action_digest = $1 AND tenant_id = $2`,
+        [actionDigest.toLowerCase(), tenantId],
+      )
+      if (!proposal.rows[0]) throw new FoundationError("action-review", "The exact tenant-bound action proposal does not exist.", 404)
+      const reviews = await client.query<{ kind: PilotApprovalKind; decision: ActionReviewDecision }>(
+        `SELECT review.kind, review.decision
+         FROM ${SCALE_SCHEMA}.action_review review
+         LEFT JOIN ${SCALE_SCHEMA}.action_review_revocation revocation
+           ON revocation.review_seq = review.seq AND revocation.tenant_id = review.tenant_id
+         WHERE review.action_digest = $1 AND review.tenant_id = $2
+           AND review.reviewed_at <= $3 AND review.expires_at > $3
+           AND revocation.seq IS NULL
+         ORDER BY review.reviewed_at, review.seq`,
+        [actionDigest.toLowerCase(), tenantId, now],
+      )
+      const latest = new Map<PilotApprovalKind, ActionReviewDecision>()
+      for (const review of reviews.rows) latest.set(review.kind, review.decision)
+      const approved = PILOT_APPROVALS.filter((kind) => latest.get(kind) === "APPROVED")
+      const refused = PILOT_APPROVALS.filter((kind) => latest.get(kind) === "REFUSED")
+      const missing = PILOT_APPROVALS.filter((kind) => latest.get(kind) !== "APPROVED")
+      return {
+        actionDigest: actionDigest.toLowerCase(),
+        tenantId,
+        scope: proposal.rows[0].scope,
+        purpose: proposal.rows[0].purpose,
+        ready: missing.length === 0,
+        approved,
+        refused,
+        missing,
+      }
+    })
+  }
+
+  async recordReadReceipt(input: {
+    tenantId: string
+    subject: string
+    surface: ReadSurface
+    purpose: string
+    resource: string
+    decision: "ALLOWED" | "DENIED"
+    resultDigest?: string | null
+    resultCount?: number | null
+    at?: Date
+  }): Promise<{ seq: number; receiptHash: string }> {
+    const at = input.at ?? new Date()
+    if (
+      !bounded(input.tenantId, 128)
+      || !bounded(input.subject, 256)
+      || !(["api", "ui", "export", "dossier", "graph", "object", "mcp"] as const).includes(input.surface)
+      || !bounded(input.purpose, 256)
+      || !bounded(input.resource, 1_024)
+      || !(["ALLOWED", "DENIED"] as const).includes(input.decision)
+      || (input.resultDigest != null && !digest(input.resultDigest))
+      || (input.resultCount != null && (!Number.isSafeInteger(input.resultCount) || input.resultCount < 0))
+      || !Number.isFinite(at.getTime())
+    ) {
+      throw new FoundationError("read-receipt", "A read receipt requires an exact tenant, subject, surface, purpose, resource, decision, result, and valid time.")
+    }
+    return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+      await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [`read-receipt:${input.tenantId}`])
+      const prior = await client.query<{ receipt_hash: string }>(
+        `SELECT receipt_hash FROM ${SCALE_SCHEMA}.read_receipt
+         WHERE tenant_id = $1 ORDER BY seq DESC LIMIT 1`,
+        [input.tenantId],
+      )
+      const previousHash = prior.rows[0]?.receipt_hash ?? "0".repeat(64)
+      const event = {
+        tenantId: input.tenantId,
+        subject: input.subject,
+        surface: input.surface,
+        purpose: input.purpose,
+        resource: input.resource,
+        decision: input.decision,
+        resultDigest: input.resultDigest?.toLowerCase() ?? null,
+        resultCount: input.resultCount ?? null,
+        previousHash,
+        occurredAt: at.toISOString(),
+      }
+      const receiptHash = hashCanonical(event)
+      const result = await client.query<{ seq: string }>(
+        `INSERT INTO ${SCALE_SCHEMA}.read_receipt
+          (tenant_id, subject, surface, purpose, resource, decision, result_digest, result_count, previous_hash, receipt_hash, occurred_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+         RETURNING seq::text`,
+        [input.tenantId, input.subject, input.surface, input.purpose, input.resource, input.decision, event.resultDigest, event.resultCount, previousHash, receiptHash, at],
+      )
+      return { seq: Number(result.rows[0]?.seq), receiptHash }
     })
   }
 

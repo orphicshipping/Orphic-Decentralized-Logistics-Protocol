@@ -26,7 +26,7 @@ The reference repository is guidance, not authority for this ledger. No referenc
 2. `pilot:verify-images` performs both directions of the reference trace check: forbidden development paths must be absent, and every runtime-executed/read file must be present.
 3. Image verification records the reference commit, exact image IDs, runtime users, required paths, top-level filesystem inventory, and inventory digest.
 4. Julia loads immutable precompiled code from `/opt/julia-depot` before writable scratch, so read-only execution does not require an executable tmpfs.
-5. The Julia runtime allowlist is assembled in a scratch stage and copied once after precompilation. The non-root account is created before the large depot layer, preventing VFS builders from duplicating the Julia filesystem for every small runtime copy.
+5. The Julia runtime allowlist and immutable depot are assembled in one payload layer and copied once into the final image. The final image selects the numeric non-root identity without another filesystem mutation, preventing VFS builders from duplicating the Julia base and depot.
 6. Pilot liveness is dependency-free and non-authoritative; readiness checks PostgreSQL and object storage and returns `draining` after termination begins. The app and workers receive bounded drain windows suited to their workloads.
 7. The workload benchmark records source digests, commit and dirty state, machine/runtime details, percentile distribution, memory change, and verifies that measured sources did not change.
 8. Registry failover remains opt-in and lockfile-integrity checked; image builds use bounded retries for transient registry failures and accept explicit immutable base-image IDs or approved registry digests.

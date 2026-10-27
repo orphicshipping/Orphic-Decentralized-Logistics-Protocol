@@ -342,8 +342,8 @@ export const CAPABILITIES: Capability[] = [
     where: "src/scaling/contracts.ts and src/scaling/queue.ts and src/scaling/postgres.ts and src/scaling/worker.ts",
     sourceFamilies: ["stac-item", "spatial-item", "partial-observation", "cost-tier"],
     dependencies: ["shared-contracts", "observation-and-decision", "transformation-laws"],
-    missing: "Workers are local handlers rather than immutable deployed images. Object storage, production database sizing, observability, service identity, and approved tenant quotas remain open.",
-    acceptance: "Transformation versions are immutable. PostgreSQL leases use SKIP LOCKED, enforce tenant and contract concurrency, recover expiry, retain lineage, cache deterministic results, and publish through an idempotent outbox. Worker outputs stay UNADMITTED.",
+    missing: "Immutable app and Node, Python, Rust, and Julia worker image paths build locally, but the corrected five-image set still needs one clean-source digest lock, registry scan, signature, and promotion. Hosted sizing, multi-node load evidence, and owner-approved quotas remain open.",
+    acceptance: "Transformation versions are immutable. PostgreSQL leases use SKIP LOCKED, enforce tenant and contract concurrency, recover expiry, retain lineage, cache deterministic results, and publish through an idempotent outbox. Supervised runtime-specific workers stay non-root and their outputs stay UNADMITTED.",
     origin: "reimplemented",
   },
   {
@@ -353,8 +353,8 @@ export const CAPABILITIES: Capability[] = [
     where: "src/industrial/storage-design.ts",
     sourceFamilies: [],
     dependencies: ["domain-contracts"],
-    missing: "The journal blob protocol and PostgreSQL compute rehearsal are executed. Authoritative journal migration, object storage, database operations, backup policy, and remote custody are not production-configured.",
-    acceptance: "The design names journal failure recovery and supplies durable compute leases, quotas, retries, lineage, deterministic cache metadata, and an outbox without adding a second authoritative journal.",
+    missing: "PostgreSQL schema 0004, isolated restore, encrypted object envelopes, Cloudflare R2 adapters, bucket-lock probes, and recovery-bucket tooling exist. Live R2 buckets and tokens, hosted database volumes, continuous backup, full object restore evidence, and remote custody are not configured.",
+    acceptance: "The design names journal failure recovery and supplies tenant-isolated durable compute leases, quotas, retries, lineage, review revocation, read receipts, deterministic cache metadata, and an outbox without adding a second authoritative journal.",
     origin: "interface-only",
   },
   {
@@ -364,8 +364,8 @@ export const CAPABILITIES: Capability[] = [
     where: "src/industrial/authority-design.ts",
     sourceFamilies: [],
     dependencies: ["domain-contracts", "remote-custody-and-production-identity"],
-    missing: "Production authentication, tenant credentials and a reviewed admission policy are not implemented. Sessions remain local-development fixtures.",
-    acceptance: "The proposer and the admission authority are different roles. A worker still cannot admit. Synthetic admission stays synthetic.",
+    missing: "OIDC verification, tenant claims, five isolated service roles, exact-action review, revocation, and hash-chained receipts are implemented. A real IdP, managed secrets, named approvers, authenticated source grants, and a reviewed production admission policy remain external gates.",
+    acceptance: "The proposer, reviewer, worker, publisher, metrics reader, and admission authority have separate boundaries. A worker still cannot admit, an API identity cannot review, and synthetic admission stays synthetic.",
     origin: "interface-only",
   },
 ]

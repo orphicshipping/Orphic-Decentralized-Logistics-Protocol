@@ -3,7 +3,7 @@
 **Decision:** use the current Industrial Data Platform as the bounded implementation target and adopt State Ledger capabilities through versioned contracts. Do not merge an entire donor branch.
 
 **Status:** production `NO-GO`  
-**Review date:** 26 October 2026
+**Review date:** 27 October 2026
 
 ## Evidence provenance
 
@@ -45,13 +45,13 @@ Observations, claims, accepted state, projections, decisions and delivered produ
 |---|---|---|
 | Complete admission write boundary | 🟡 BOUNDED | Admission already verifies retained bytes, expected head, actor session and policy. Reconcile the donor's complete serving projection before any real-source admission is enabled. |
 | Authenticated source authority | ⛔ OPEN | Declared rights remain insufficient. A reviewed grant issuer, subject, use, scope, time and evidence chain is required for real inputs. |
-| Joined temporal contracts | 🟡 BOUNDED | Observation and data-stamp contracts retain intervals, unknown time and separate phenomenon/result/publication/receipt/ledger times. Claims and releases still need one consistent bitemporal query contract. |
-| Permissioned output surfaces | 🟡 BOUNDED | Pilot API authentication, tenant object prefixes and PostgreSQL RLS exist. UI, export, dossier, graph and future MCP reads need one shared authorization decision and retained read receipt. |
-| False-positive readiness | 🟡 BOUNDED | Current deployment fails closed on rights, hosted custody, identity and approval gates. Imported collectors must distinguish exhausted budget from completed work and bind runtime configuration into receipts. |
-| Distinct registration and replay methods | ⛔ OPEN | Preserve correlated-covariance registration and recorded multimodal replay as separately versioned contracts. They must not replace or be labelled equivalent to current isotropic and corridor methods. |
+| Joined temporal contracts | 🟡 BOUNDED | A tested bitemporal claim contract reconstructs valid-at/known-at state, corrections and conflicts without overwrite. Durable pilot persistence and the unified workbench query remain to be wired. |
+| Permissioned output surfaces | 🟡 BOUNDED | One tenant/use/surface/resource decision and hash-chained receipt contract now exists, with durable PostgreSQL receipts on the reviewer API. UI, export, dossier, graph, object and future MCP reads still need to call it. |
+| False-positive readiness | ✅ ENFORCED | Run completion now distinguishes completed work, run-limit exhaustion, budget exhaustion, deadline and failure, and binds the evaluated configuration digest. Only genuinely completed, current-configuration work reports ready. |
+| Distinct registration and replay methods | 🟡 BOUNDED | Correlated dense-covariance registration and exact-time multimodal replay are separately versioned, tested Node compute contracts. They preserve held-out controls, covariance/frame conventions, unknowns and unadmitted output. The recorded Boreas bytes and second-session qualification set are not retained here. |
 | Mathematical and proof labels | 🟡 BOUNDED | Current transformation laws and outputs state invariants and limits. Research claims still need explicit grades such as declared, checked, reproduced and independently verified. |
 | Demonstration shortcuts | ✅ ENFORCED | Fixtures, synthetic evidence, shadow decisions and native worker outputs remain unadmitted; pilot execution remains held. |
-| Delivery and correction closure | 🟡 BOUNDED | Correction, revocation, release and retained object primitives exist. Recipient membership, transitive affected-product discovery and acknowledged correction delivery remain incomplete. |
+| Delivery and correction closure | 🟡 BOUNDED | Exact package membership, package-bound grants and receipts, transitive affected-product discovery, recipient aggregation and acknowledgment status are implemented and tested. Durable pilot storage and customer delivery endpoints remain unwired. |
 | Settlement research | ⛔ QUARANTINED | No settlement or payment authority exists. Any future work remains research until legal, financial and operational controls are separately approved. |
 | Spatial overlap qualification | 🟡 BOUNDED | Spatial views are explicitly non-authoritative. Exact geometry, frame, tolerance and algorithm must accompany future overlap or containment verdicts. |
 
@@ -61,8 +61,11 @@ Observations, claims, accepted state, projections, decisions and delivered produ
 2. The action digest commits the run, tenant, source-observation membership and candidate margin. Changing any of them invalidates the reviews.
 3. Approval intervals must be valid; expired, future, malformed or mismatched reviews cannot satisfy a gate.
 4. A fully approved shadow proposal remains `HELD`, `UNADMITTED` and `executed: false`.
-5. PostgreSQL schema `0003` adds tenant-isolated durable action proposals and review custody with application writes withheld. The API may insert held proposals and read reviews; it cannot insert reviews, and worker/metrics roles have no action-table privileges.
-6. Pilot request JSON now requires valid UTF-8, one bounded JSON object and unique object member names. Invalid input receives a typed client error.
+5. PostgreSQL schema `0004` adds tenant-isolated durable proposals, reviews, review revocations and hash-chained read receipts. The API may insert held proposals but cannot write reviews; a separate non-bypass reviewer identity owns review writes. Worker and metrics roles have no action/review privileges.
+6. The authenticated reviewer API supports exact-action status, approval/refusal and immutable revocation. It binds tenant and reviewer identity from the verified OIDC token and takes scope/purpose from the stored proposal.
+7. Pilot request JSON now requires valid UTF-8, one bounded JSON object and unique object member names. Invalid input receives a typed client error.
+8. Bitemporal reconstruction, exact delivery membership/correction closure, and readiness/configuration evaluation now have executable contracts and regression tests.
+9. Correlated rigid registration and recorded multimodal replay are distinct registered compute methods; both force `UNADMITTED`, non-authoritative outputs and preserve their numerical conventions.
 
 ## Ordered integration backlog
 
@@ -70,10 +73,10 @@ Observations, claims, accepted state, projections, decisions and delivered produ
 |---:|---|---|
 | 1 | Source grants and admission projection | Authenticated grant chain; exact source bytes; complete serving projection; atomic admission/refusal receipt; revoked-grant replay |
 | 2 | Shared read authorization and receipts | Same tenant/use decision across API, UI, export, object, graph and MCP surfaces; cross-surface isolation test |
-| 3 | Bitemporal claims and state reconstruction | Tests for valid time, recorded time, publication time, correction and later-known evidence without overwrite |
-| 4 | Durable review service | Separate reviewer identity, refusal path, exact-action retrieval, expiry, revocation and immutable review receipt |
-| 5 | Scientific donor recovery | Pinned source/blob verification, versioned correlated and isotropic registration, recorded replay fixtures, held-out controls and explicit numerical conventions |
-| 6 | Delivery and correction closure | Exact package membership, recipient and grant, dependency traversal, correction package, acknowledgment and unresolved-recipient report |
+| 3 | Bitemporal claims and state reconstruction | **Contract complete; persistence pending:** valid-time/known-time, correction, conflict and later-known evidence tests pass without overwrite |
+| 4 | Durable review service | **Locally complete:** separate reviewer identity, refusal, exact-action retrieval, expiry, revocation, read receipt and PostgreSQL isolation pass |
+| 5 | Scientific donor recovery | **Core methods complete:** versioned correlated registration and recorded replay tests pass; retain pinned Boreas bytes and add second-session held-out qualification |
+| 6 | Delivery and correction closure | **Contract complete; persistence pending:** exact membership, recipient/grant binding, dependency traversal, acknowledgment and unresolved-recipient report pass |
 | 7 | Unified workbench navigation | Evidence-to-claim-to-model-to-decision-to-delivery traversal with uncertainty and authority labels on every view |
 | 8 | Hosted qualification | Real IdP/KMS/PostgreSQL/R2, signed images, recovery exercises, alert ownership, approved thresholds and commercially permitted narrow inputs |
 

@@ -58,6 +58,32 @@ export function scalingTransformationCatalog(repoRoot: string): TransformationSp
       libraries: { node: "22.23.4", typescript: "5.9.3" },
       resources: { cpuMillis: 250, memoryMiB: 128, gpuCount: 0, timeoutMs: 5_000, maxConcurrency: 16 },
     }),
+    spec(repoRoot, {
+      id: "registration.rigid-correlated",
+      version: "registration.rigid-correlated.v1",
+      runtime: "node",
+      entrypoint: "src/scientific/correlated-registration.ts",
+      inputSchema: "registration.rigid-correlated.request.v1",
+      outputSchema: "registration.rigid-correlated.v1",
+      acceptsPartial: false,
+      preserves: ["source-lineage", "source-and-reference-frames", "dense-residual-covariance", "held-out-controls", "numerical-conventions"],
+      invalidWhen: ["covariance-not-positive-definite", "controls-insufficient", "frames-equal", "geometry-unobservable", "lineage-missing"],
+      libraries: { node: "22.23.4", typescript: "5.9.3" },
+      resources: { cpuMillis: 2_000, memoryMiB: 512, gpuCount: 0, timeoutMs: 30_000, maxConcurrency: 4 },
+    }),
+    spec(repoRoot, {
+      id: "replay.recorded-multimodal",
+      version: "replay.recorded-multimodal.v1",
+      runtime: "node",
+      entrypoint: "src/scientific/recorded-replay.ts",
+      inputSchema: "replay.recorded-multimodal.request.v1",
+      outputSchema: "replay.recorded-multimodal.v1",
+      acceptsPartial: true,
+      preserves: ["source-lineage", "modality", "integer-nanosecond-time", "calibration-validity", "pose-time-binding", "unknown-uncertainty"],
+      invalidWhen: ["frame-invalid", "lineage-missing", "sensor-binding-invalid", "timestamp-invalid", "transform-invalid"],
+      libraries: { node: "22.23.4", typescript: "5.9.3" },
+      resources: { cpuMillis: 1_000, memoryMiB: 512, gpuCount: 0, timeoutMs: 15_000, maxConcurrency: 8 },
+    }),
   ]
 }
 

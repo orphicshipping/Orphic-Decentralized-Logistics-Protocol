@@ -1,6 +1,6 @@
 # NotationsOS system graph
 
-**Snapshot:** 26 October 2026
+**Snapshot:** 27 October 2026
 **Repository state:** initialized Git repository on `main`
 **Release state:** 🔒 **Production NO-GO**
 
@@ -42,11 +42,13 @@ flowchart LR
     ADM["🟡 Admission authority<br/>real sources refused"]
     JOURNAL["✅ Ledger journal<br/>only receipt writer"]
     RESTORE["✅ Revoke and restore<br/>fail-closed replay"]
+    BITEMP["🟡 Bitemporal claims<br/>valid-at and known-at"]
     RAW --> OBS
     OBS --> ID
     OBS --> ADM
     ADM --> JOURNAL
     JOURNAL --> RESTORE
+    OBS --> BITEMP
   end
 
   subgraph COMPUTE["3. Contracted computation"]
@@ -57,6 +59,8 @@ flowchart LR
     ROUTE["✅ Routing contract<br/>ordered feasibility"]
     RSTAR["✅ Rust spatial index<br/>rstar bounded view"]
     JULIA["✅ Julia delay model<br/>seeded Monte Carlo"]
+    CORR["✅ Correlated registration<br/>dense covariance"]
+    MMREPLAY["🟡 Multimodal replay<br/>exact-time, not fusion"]
     SPATIAL["🟡 Spatial and time stack<br/>PROJ, SOFA, EOP"]
     NCP["🟡 NCP execution<br/>cannot admit"]
     OBS --> LAWS
@@ -65,6 +69,8 @@ flowchart LR
     QUEUE --> COST
     QUEUE --> RSTAR
     QUEUE --> JULIA
+    QUEUE --> CORR
+    QUEUE --> MMREPLAY
     LAWS --> COST
     LAWS --> ROUTE
     OBS --> RSTAR
@@ -74,6 +80,8 @@ flowchart LR
     COST --> OBS
     RSTAR --> OBS
     JULIA --> OBS
+    CORR --> OBS
+    MMREPLAY --> OBS
     NCP --> OBS
   end
 
@@ -100,6 +108,7 @@ flowchart LR
     API["✅ Authenticated API<br/>local sessions"]
     UI["✅ NotationsOS workbench<br/>Next.js"]
     MAP["🟡 Schematic map<br/>display only"]
+    DELIVERY["🟡 Delivery closure<br/>exact package and recall"]
     DESK --> CAR
     DESK --> TRADE
     DESK --> LAND
@@ -109,6 +118,7 @@ flowchart LR
     API --> UI
     INDEX --> MAP
     MAP --> UI
+    CAR --> DELIVERY
   end
 
   subgraph RELEASE["6. Governance and release"]
@@ -118,6 +128,7 @@ flowchart LR
     REMOTE["🟡 Pilot storage package<br/>hosted custody unconfigured"]
     AUTH["🟡 Pilot OIDC boundary<br/>provider unconfigured"]
     REVIEW["🟡 Exact-action review<br/>tenant and digest bound"]
+    READ["🟡 Governed reads<br/>hash-chained receipts"]
     SIB["⚪ Sibling runtimes<br/>not integrated"]
     PROD["🔒 Production release<br/>NO-GO"]
     GOV --> QUAL
@@ -126,6 +137,7 @@ flowchart LR
     REMOTE --> PROD
     AUTH --> PROD
     REVIEW --> PROD
+    READ --> PROD
     SIB --> PROD
   end
 
@@ -140,11 +152,11 @@ flowchart LR
   classDef blocked fill:#fee2e2,stroke:#b91c1c,color:#5f1010,stroke-width:2px
   classDef nogo fill:#7f1d1d,stroke:#450a0a,color:#ffffff,stroke-width:3px
 
-  class INV,STAC,RAW,OBS,JOURNAL,RESTORE,LAWS,REG,COST,ROUTE,RSTAR,JULIA,FLOW,DESK,FEEDBACK,API,UI,GOV,CHECKS present
-  class RIGHTS,REPLAY,ID,ADM,QUEUE,SPATIAL,NCP,INDEX,SCAN,CAR,MAP,QUAL bounded
+  class INV,STAC,RAW,OBS,JOURNAL,RESTORE,LAWS,REG,COST,ROUTE,RSTAR,JULIA,CORR,FLOW,DESK,FEEDBACK,API,UI,GOV,CHECKS present
+  class RIGHTS,REPLAY,ID,ADM,BITEMP,QUEUE,MMREPLAY,SPATIAL,NCP,INDEX,SCAN,CAR,MAP,DELIVERY,QUAL bounded
   class TRADE,LAND contract
   class LIVE,SIB absent
-  class REMOTE,AUTH,REVIEW bounded
+  class REMOTE,AUTH,REVIEW,READ bounded
   class PROD nogo
 ```
 
@@ -197,18 +209,21 @@ flowchart TD
 | Revocation and restore | ✅ PRESENT | Revocation closes reads; restore reconciles current policy and seals without an owner | Remote custody is unqualified. |
 | Geometry, publisher, relationship boundary | 🟡 BOUNDED | Declared synthetic records can be retained and bare records fail closed | Production adapters and Cesium remain absent. |
 | Scheduling and replay | 🟡 BOUNDED | Operator replay, lease ownership, retry exhaustion, and parser-version history | No continuous production scheduler. |
+| Bitemporal reconstruction | 🟡 BOUNDED | Valid-at and known-at queries preserve conflicts, corrections and later-known evidence without overwrite | The tested contract is not yet persisted in the pilot database or exposed in the workbench. |
 
 ### Scientific and numerical computation
 
 | Capability | State | Current evidence | Completion boundary |
 |---|---|---|---|
 | Transformation laws | ✅ PRESENT | Domain, result, provenance, invariants, and invalidation conditions are enforced | It is a concrete contract system, not a general theorem engine. |
-| Transformation registry | ✅ PRESENT | Node, Python, Rust, and Julia contracts carry immutable versions, source and image digests, resource limits, partial-input rules, and forced unadmitted outputs; all five local images built | Registry manifests, scans, signatures, and promotion remain unevidenced. |
+| Transformation registry | ✅ PRESENT | Six Node, Python, Rust, and Julia contracts carry immutable versions, source/image digests, resource limits, partial-input rules, and forced unadmitted outputs | Registry manifests, scans, signatures, and promotion remain unevidenced. |
 | Compute control plane | 🟡 BOUNDED | PostgreSQL leases, RLS, service roles, quotas, retries, dead letters, lineage, tenant-scoped cache, cost ledger, audit chain, outbox, clean bootstrap, and cross-tenant isolation are exercised | Hosted sizing, multi-node load, and managed service configuration remain open. |
 | Python STAC bridge | ✅ PRESENT | Pydantic validates STAC and emits Observation v2 plus optional spatial bounds | Asset bytes remain separate from catalog metadata. |
 | Rust spatial index | ✅ PRESENT | `rstar` returns bounded, same-frame, lineage-preserving views | Views are explicitly non-authoritative. |
 | Julia delay projection | ✅ PRESENT | Interpolations.jl plus seeded Monte Carlo preserves gaps and emits a lineage-carrying estimate | It interpolates only inside observed linear-reference support. |
 | Nonlinear volume cost | ✅ PRESENT | Volume breakpoints, partial-source propagation, units, and currency are enforced | Partial inputs cannot become executable costs. |
+| Correlated rigid registration | ✅ PRESENT | Dense covariance ordering, whitening, scaled QR, backtracking, rank refusal and held-out controls are tested under a distinct method ID | Output is conditional, unadmitted and does not establish field accuracy. |
+| Recorded multimodal replay | 🟡 BOUNDED | Modalities, exact integer nanosecond clocks, calibration intervals, capture-time poses and descriptive metric/pixel residuals are enforced without fusion | The pinned Boreas bytes and a second-session held-out set are not retained in this repository. |
 | Routing | ✅ PRESENT | Ordered legs and feasibility blockers remain explicit | It is a contract-level route model, not a live carrier router. |
 | Spatial reference registry | 🟡 BOUNDED | Axis order, grid compatibility, synthetic Helmert, pinned PROJ and SOFA paths | NAD83(CSRS) v8, approved national operations, and some grids are absent. |
 | Time scales and EOP | 🟡 BOUNDED | Leap, UT1, GPS rollover, Galileo, and blank-field rules are exercised | Coverage is time-bounded; missing bulletins stay unavailable. |
@@ -225,11 +240,12 @@ flowchart TD
 | Flow graph | ✅ PRESENT | Reported and inferred relationships stay distinct and revise without overwrite | No live shipment confirmation. |
 | Decision workflow | ✅ PRESENT | Candidate, quote, booking, monitoring, exception, and reconciliation stages | Booking remains a dry run; production execution is unauthorized. |
 | Operational feedback | ✅ PRESENT | Quote and booking outcomes append new partial Observations with lineage | No customer production outcomes. |
+| Delivery and correction closure | 🟡 BOUNDED | Package digests bind exact membership; grants bind recipient/use; transitive dependencies identify unacknowledged correction recipients | Durable pilot persistence and customer delivery endpoints remain unwired. |
 | Commerce knowledge | 🟡 BOUNDED | Quote, invoice arithmetic, unknowns, precedence, and held-out comparison are exercised | No customer book or production PostgreSQL/PostGIS. |
 | Caravan | 🟡 BOUNDED | Logistics, routing, margin, flow, movement, and operations surfaces run | No production carrier booking or customer delivery. |
 | Tradewind | 🔵 CONTRACT | Product identity and shared platform boundary are declared | Dedicated operational engine and acceptance evidence are absent. |
 | Landshark | 🔵 CONTRACT | Product identity and shared platform boundary are declared | Dedicated parcel and entitlement engine is absent. |
-| API | 🟡 BOUNDED | The pilot shadow API verifies OIDC and tenant roles, bounds bodies, encrypts retained results, and always holds execution; legacy fixture APIs are disabled in pilot mode | A real IdP and external penetration/isolation exercise remain open. |
+| API | 🟡 BOUNDED | Shadow and reviewer APIs verify OIDC/tenant roles, bound strict JSON, separate proposal from review authority, retain review revocation/read receipts, and always hold execution | A real IdP and external penetration/isolation exercise remain open. |
 | NotationsOS UI | ✅ PRESENT | Overview, path, construction, platform, portfolio, offering, decision, operations, flows, and industrial pages | It is an internal instrument, not a customer channel. |
 | Map surface | 🟡 BOUNDED | Replaceable schematic view with explicit frame limitations | Cesium and authoritative navigation are absent. |
 
@@ -240,10 +256,10 @@ flowchart TD
 | Governance set | ✅ PRESENT | Nine governance documents and twelve seam hashes are inspectable | Governance documents do not grant production authority. |
 | Industrial baseline | ✅ PRESENT | Tree, dependencies, spatial pins, and acceptance gaps are recorded | Hosted deployment and sibling integration are absent. |
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
-| Reproducible checks | 🟡 BOUNDED | Python, Rust, Julia, Node, PostgreSQL, TypeScript, lint, Compose, crypto round-trip, standalone production build, and a direct pinned-container lockfile install pass; the Julia image avoids VFS layer amplification | BuildKit still makes npm fail at the same 127-second boundary even with the proxy CA, a fresh cache, or no cache mount; hosted CI, final images, registry digests, scans, signatures, and promotion remain unevidenced. |
+| Reproducible checks | 🟡 BOUNDED | Python, Node, PostgreSQL, TypeScript, lint, Compose, standalone production build, and every app/worker image path has passed locally. BuildKit proxy DNS, CA injection, bounded fetches, and low-layer Rust/Julia assembly are automated. | The final ownership/dependency fixes need one simultaneous clean-source five-image lock after the external registries recover. Hosted CI, registry digests, scans, signatures and promotion remain. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
-| Storage design | 🟡 BOUNDED | PostgreSQL schema `0003`, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
-| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, service identities, tenant RLS, hash-chained audit events, exact-action-bound reviews, and durable held action proposals are defined | A separate reviewer service, real providers, named people, reviewed rights, and signed thresholds are absent. |
+| Storage design | 🟡 BOUNDED | PostgreSQL schema `0004`, 12 RLS policies, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
+| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, five service identities, tenant RLS, hash-chained audit/read events, exact-action reviews/revocations, and durable held proposals are defined | Real providers, named people, reviewed rights, and signed thresholds are absent. |
 | Sibling repositories | ⚪ ABSENT | Pins and dispositions are recorded | Kernel, Ecosystem writes, GAT, WLS, and Cesium are not integrated. |
 | Hosted custody and identity | 🟡 BOUNDED | Deployment contracts, local service roles, OIDC verification, encrypted objects, and backup tooling are present and fail closed | Requires selected hosted services, real IdP/KMS, restore evidence, image provenance, and qualified inputs. |
 | Production release | 🔒 NO-GO | Only an engineering-qualification release can be retained | No production release authority exists. |
@@ -271,16 +287,16 @@ flowchart LR
   class PROD nogo
 ```
 
-The original seven engineering milestone gates still pass. The pilot package adds technical contracts for identity, storage, workers, monitoring, cost, backup, and held shadow execution. The host production build and dependency audit pass, and PostgreSQL isolation and recovery have executed receipts. A clean five-image rebuild remains blocked at npm dependency installation. Commercial rights, promoted and signed images, hosted providers, object recovery evidence, named owners, approved thresholds, and production authority remain open.
+The original seven engineering milestone gates still pass. The pilot package adds technical contracts for identity, storage, workers, monitoring, cost, backup, review and held shadow execution. The production app and all four worker images build in the bounded local workspace, and PostgreSQL review/isolation and recovery have executed receipts. Commercial rights, promoted and signed images, hosted providers, object recovery evidence, named owners, approved thresholds, and production authority remain open.
 
 ## Verification snapshot
 
 | Check | Result |
 |---|---|
 | Python adapter tests | ✅ 2 passed |
-| Rust spatial-index tests | ✅ 2 passed |
-| Julia numerical assertions | ✅ 12 passed |
-| Node integration and system tests | ✅ 122 passed, including schema `0003` on PostgreSQL 16 |
+| Rust spatial-index tests | 🟡 Rust CLI unavailable on this host; release kernel compiled successfully in the current Rust image |
+| Julia numerical assertions | 🟡 The image resolved and precompiled its locked project; read-only rehearsal exposed and fixed the missing explicit Statistics dependency. The corrected layer precompiled, while a post-fix full runtime replay awaits registry recovery. |
+| Node integration and system tests | ✅ 128 passed, 2 environment-dependent checks skipped; schema `0004` also passed separately on PostgreSQL 16 |
 | TypeScript | ✅ Passed |
 | ESLint | ✅ Passed with no warnings |
 | Rust formatting | ✅ Passed |
@@ -290,9 +306,9 @@ The original seven engineering milestone gates still pass. The pilot package add
 | PostgreSQL 16 control-plane integration | ✅ Passed |
 | Pilot benchmark | 🟡 Clean-commit 10,000-job measurement retained all jobs at 16,929.46 enqueues/s and 0.078 ms p95; thresholds unapproved |
 | Docker Compose render | ✅ Passed |
-| Runtime image build | 🟡 Prior App, Node, Python, and Rust images remain local; VFS-compatible Julia layering is implemented; direct pinned-container `npm ci` passed, while clean BuildKit runs consistently failed in npm's exit handler |
+| Runtime image build | 🟡 App, Node, Python, Rust and Julia images all built in the 32 GB Docker/VFS workspace; Rust passed a non-root/read-only/no-network rehearsal. Final current-source lock and Julia post-fix replay await registry recovery. |
 | Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |
-| Tenant isolation | ✅ Eight RLS tables hid cross-tenant reads and rejected cross-tenant writes |
+| Tenant isolation | ✅ Twelve RLS tables hid cross-tenant reads and rejected API/reviewer cross-tenant writes; reviewer proposal mutation was rejected |
 | PostgreSQL recovery | ✅ Ten restored control-plane tables, four contracts, tenant, and audit records verified in isolation |
 | Cloudflare R2 integration | ✅ R2 endpoint, external bucket-lock mode, encrypted probe, provider-neutral snapshot, and separate recovery identity are implemented and locally tested |
 | Full object recovery | ⛔ Live R2 buckets, scoped tokens, lock rules, and full restore receipt required |

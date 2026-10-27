@@ -80,6 +80,7 @@ services:
       - postgres_publisher_password
       - postgres_api_password
       - postgres_metrics_password
+      - postgres_reviewer_password
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./postgres/010-runtime-roles.sh:/docker-entrypoint-initdb.d/010-runtime-roles.sh:ro
@@ -132,7 +133,6 @@ services:
     build:
       context: ../..
       dockerfile: deploy/pilot/workers/Dockerfile.node
-      network: host
       args: *build-proxy
       secrets: *build-secrets
     image: idp-pilot-installer:${PILOT_RELEASE:-local}
@@ -164,7 +164,6 @@ services:
     build:
       context: ../..
       dockerfile: Dockerfile
-      network: host
       args: *build-proxy
       secrets: *build-secrets
     image: idp-pilot-app:${PILOT_RELEASE:-local}
@@ -199,9 +198,39 @@ services:
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
 
+  reviewer:
+    image: idp-pilot-app:${PILOT_RELEASE:-local}
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      PILOT_OIDC_ISSUER: ${PILOT_OIDC_ISSUER:?set PILOT_OIDC_ISSUER}
+      PILOT_OIDC_AUDIENCE: ${PILOT_OIDC_AUDIENCE:?set PILOT_OIDC_AUDIENCE}
+      PILOT_OIDC_JWKS_URL: ${PILOT_OIDC_JWKS_URL:?set PILOT_OIDC_JWKS_URL}
+      PILOT_OIDC_TENANT_CLAIM: ${PILOT_OIDC_TENANT_CLAIM:-tenant_id}
+      PILOT_OIDC_ROLES_CLAIM: ${PILOT_OIDC_ROLES_CLAIM:-roles}
+      PILOT_SERVICE_ID: pilot-reviewer
+      PILOT_REVIEWER_DATABASE_URL_FILE: /run/secrets/postgres_reviewer_url
+      PORT: "4318"
+    secrets: [postgres_reviewer_url]
+    ports: ["4318:4318"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4318/api/pilot/review/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
+    networks: [edge, backend]
+    read_only: true
+    tmpfs: [/tmp, /app/data]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
   worker-node:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host, args: *build-proxy, secrets: *build-secrets }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-node:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -211,7 +240,7 @@ services:
 
   worker-python:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.python, network: host, args: *build-proxy, secrets: *build-secrets }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.python, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-python:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -221,7 +250,7 @@ services:
 
   worker-rust:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.rust, network: host, args: *build-proxy, secrets: *build-secrets }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.rust, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-rust:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -231,7 +260,7 @@ services:
 
   worker-julia:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.julia, network: host, args: *build-proxy, secrets: *build-secrets }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.julia, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-julia:${PILOT_RELEASE:-local}
     environment:
       <<: *pilot-environment
@@ -301,7 +330,7 @@ services:
 
   outbox:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, network: host, args: *build-proxy, secrets: *build-secrets }
+    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-outbox:${PILOT_RELEASE:-local}
     command: [node, --import, tsx, scripts/run-outbox-publisher.ts]
     environment:
@@ -355,11 +384,13 @@ secrets:
   postgres_publisher_password: { file: ./secrets/postgres_publisher_password }
   postgres_api_password: { file: ./secrets/postgres_api_password }
   postgres_metrics_password: { file: ./secrets/postgres_metrics_password }
+  postgres_reviewer_password: { file: ./secrets/postgres_reviewer_password }
   postgres_admin_url: { file: ./secrets/postgres_admin_url }
   postgres_worker_url: { file: ./secrets/postgres_worker_url }
   postgres_publisher_url: { file: ./secrets/postgres_publisher_url }
   postgres_api_url: { file: ./secrets/postgres_api_url }
   postgres_metrics_url: { file: ./secrets/postgres_metrics_url }
+  postgres_reviewer_url: { file: ./secrets/postgres_reviewer_url }
   minio_root_user: { file: ./secrets/minio_root_user }
   minio_root_password: { file: ./secrets/minio_root_password }
   object_access_key: { file: ./secrets/object_access_key }
