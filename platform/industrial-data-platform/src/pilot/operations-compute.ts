@@ -4,6 +4,11 @@ import { assessFleetDispatch } from "../logistics/fleet-dispatch"
 import { assessBookingHandoff } from "../logistics/booking-handoff"
 import { explainDecision } from "../scientific/decision-explanation"
 import { projectCameraToGround } from "../scientific/bev-projection"
+import { assessTruckReplay } from "../logistics/truck-replay"
+import { importGraphifyEvidence } from "../scientific/graphify-import"
+import { transformFrameChain } from "../scientific/frame-transform"
+import { leftJoinEvidenceTables } from "../scientific/evidence-table"
+import { assessEnvironmentalExposure } from "../scientific/environmental-exposure"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
@@ -27,6 +32,26 @@ export const OPERATIONS_TRANSFORMATIONS = {
     version: "sensing.camera-ground.v1", entrypoint: "src/scientific/bev-projection.ts",
     inputSchema: "sensing.camera-ground.request.v1", outputSchema: "sensing.camera-ground.receipt.v1",
   },
+  "simulation.truck-replay": {
+    version: "simulation.truck-replay.v1", entrypoint: "src/logistics/truck-replay.ts",
+    inputSchema: "simulation.truck-replay.request.v1", outputSchema: "simulation.truck-replay.receipt.v1",
+  },
+  "graph.import-graphify": {
+    version: "graph.import-graphify.v1", entrypoint: "src/scientific/graphify-import.ts",
+    inputSchema: "graphify.import.request.v1", outputSchema: "graphify.import.receipt.v1",
+  },
+  "spatial.frame-transform": {
+    version: "spatial.frame-transform.v1", entrypoint: "src/scientific/frame-transform.ts",
+    inputSchema: "spatial.frame-transform.request.v1", outputSchema: "spatial.frame-transform.receipt.v1",
+  },
+  "transformation.evidence-table-join": {
+    version: "transformation.evidence-table-join.v1", entrypoint: "src/scientific/evidence-table.ts",
+    inputSchema: "transformation.evidence-table.join-request.v1", outputSchema: "transformation.evidence-table.join-receipt.v1",
+  },
+  "environmental.corridor-exposure": {
+    version: "environmental.corridor-exposure.v1", entrypoint: "src/scientific/environmental-exposure.ts",
+    inputSchema: "environmental.corridor-exposure.request.v1", outputSchema: "environmental.corridor-exposure.receipt.v1",
+  },
 } as const
 
 export type OperationsTransformationId = keyof typeof OPERATIONS_TRANSFORMATIONS
@@ -49,7 +74,13 @@ export function executeOperationsTransformation(id: OperationsTransformationId, 
   else if (id === "fleet.dispatch-feasibility") value = assessFleetDispatch(payload as Parameters<typeof assessFleetDispatch>[0])
   else if (id === "booking.intent-check") value = assessBookingHandoff(payload as Parameters<typeof assessBookingHandoff>[0])
   else if (id === "decision.explain-additive") value = explainDecision(payload as Parameters<typeof explainDecision>[0])
-  else value = projectCameraToGround(payload as Parameters<typeof projectCameraToGround>[0])
+  else if (id === "sensing.camera-ground") value = projectCameraToGround(payload as Parameters<typeof projectCameraToGround>[0])
+  else if (id === "simulation.truck-replay") value = assessTruckReplay(payload as Parameters<typeof assessTruckReplay>[0])
+  else if (id === "graph.import-graphify") value = importGraphifyEvidence(payload as Parameters<typeof importGraphifyEvidence>[0])
+  else if (id === "spatial.frame-transform") value = transformFrameChain(payload as Parameters<typeof transformFrameChain>[0])
+  else if (id === "transformation.evidence-table-join") value = leftJoinEvidenceTables(payload as Parameters<typeof leftJoinEvidenceTables>[0])
+  else if (id === "environmental.corridor-exposure") value = assessEnvironmentalExposure(payload as Parameters<typeof assessEnvironmentalExposure>[0])
+  else throw new FoundationError("worker-handler-missing", "No operational transformation handler is available.")
   const output = value as Record<string, unknown>
   const inputSources = (payload as Record<string, unknown>).inputObservationIds
   if (output.contract !== OPERATIONS_TRANSFORMATIONS[id].outputSchema || output.tenantId !== tenantId

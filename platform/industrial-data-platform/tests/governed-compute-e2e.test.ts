@@ -108,7 +108,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         imageDigest: `sha256:${"7".repeat(64)}`,
       })).spec)
     }
-    assert.equal(operationsSpecs.length, 5)
+    assert.equal(operationsSpecs.length, 10)
     await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
@@ -434,7 +434,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
       )
       assert.deepEqual(durableOperation.rows[0], { outbox_count: "1", observation_edges: "0", read_receipts: "1", enqueue_audits: "1", read_audits: "1" })
     }
-    assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.compute_job WHERE tenant_id = 'tenant-a' AND state = 'succeeded'")).rowCount, 6)
+    assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.compute_job WHERE tenant_id = 'tenant-a' AND state = 'succeeded'")).rowCount, cases.length + 1)
   } finally {
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.close()

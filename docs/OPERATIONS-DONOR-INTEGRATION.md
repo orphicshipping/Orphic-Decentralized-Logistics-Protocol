@@ -1,6 +1,6 @@
 # Logistics, fleet and sensing integrations
 
-The uploaded projects were assessed against Orphic's existing evidence, computation and operations model. Six unique accessible projects informed five original, bounded TypeScript kernels. No donor implementation, dependency, training data, model weights, credential or live database was imported. Archive instructions were treated as source material, not operating instructions. See [archive provenance and license evidence](./DONOR-ARCHIVE-PROVENANCE.md).
+The first donor group was assessed against Orphic's existing evidence, computation and operations model. Six unique accessible projects informed five original, bounded TypeScript kernels described below. The [second group](./SCIENTIFIC-SIMULATION-INTEGRATION.md) adds five further kernels under the same protocol. No donor implementation, dependency, training data, model weights, credential or live database was imported. Archive instructions were treated as source material, not operating instructions. See [first-group archive provenance and license evidence](./DONOR-ARCHIVE-PROVENANCE.md).
 
 ## Implemented operations
 
@@ -12,11 +12,11 @@ The uploaded projects were assessed against Orphic's existing evidence, computat
 | `decision.explain-additive` | `decision.explain-additive.v1` | Declared additive-model baseline, feature contributions, range sensitivity, direct-prediction checks and reconstruction discrepancy | No SHAP, causal claim, black-box explanation, or model accuracy certification; absent features remain unknown |
 | `sensing.camera-ground` | `sensing.camera-ground.v1` | Calibrated camera rays intersect a declared metric ground plane; pixel covariance propagates with correlation; occluded/missing/horizon/out-of-range inputs remain unavailable | Ground hypotheses under a plane model; no neural BEV training, occupancy/free-space guarantee, super-resolution, obstacle localization certification or vehicle control |
 
-The catalog now contains 16 transformations, including 13 Node transformations. All five additions use the existing authenticated compute API, tenant quota/budget checks, durable queue, runtime image binding, secret-free isolated executor, supervisor validation, immutable encrypted results, artifact lineage, outbox, governed result read and audit receipts. They do not create another database, scheduler, approval service or execution authority. The existing twin/workbench can consume these retained artifacts through the governed API; this change does not add a separate dispatch UI or live Fleetbase service.
+The current catalog contains 21 transformations, including 18 Node transformations and ten operational kernels. All ten use the existing authenticated compute API, tenant quota/budget checks, durable queue, runtime image binding, secret-free isolated executor, supervisor validation, immutable encrypted results, artifact lineage, outbox, governed result read and audit receipts. They do not create another database, scheduler, approval service or execution authority. The existing twin/workbench can consume these retained artifacts through the governed API; these integrations do not add a separate dispatch UI or live Fleetbase service.
 
 ## Evidence custody and standing
 
-Every request declares the exact union of its nested source observation references. The API verifies each corresponding immutable retained observation by tenant, identity and digest. The five new operations additionally require `requestEvidence`: a distinct retained observation with this exact shape:
+Every request declares the exact union of its nested source observation references. The API verifies each corresponding immutable retained observation by tenant, identity and digest. All ten operational contracts require `requestEvidence`: a distinct retained observation with this exact shape:
 
 ```json
 {
@@ -50,7 +50,7 @@ Read status through `GET /api/pilot/compute?jobId=<id>` with `pilot:compute-read
 
 ## Verification and remaining boundaries
 
-`operationsRehearsalCases()` provides deterministic synthetic inputs for all five contracts. The standard Node image rehearsal includes each operation. Unit regressions exercise missingness, thresholds, intervals, exact timestamps, partial coverage, provider terms, signatures, sparse camera geometry, covariance and numerical conditioning. Integration tests exercise retained claims, queue deduplication, the real isolated Node child, supervisor validation, result digests, artifact metadata, outbox and tenant/forgery refusal. The conditional real PostgreSQL/S3-compatible API test also covers the new operations when its `CLOSURE_E2E_*` variables are configured.
+`operationsRehearsalCases()` provides deterministic synthetic inputs for all ten operational contracts. The standard Node image rehearsal includes each operation. Unit regressions exercise missingness, thresholds, intervals, exact timestamps, partial coverage, provider terms, signatures, sparse camera geometry, covariance and numerical conditioning. Integration tests exercise retained claims, queue deduplication, the real isolated Node child, supervisor validation, result digests, artifact metadata, outbox and tenant/forgery refusal. The conditional real PostgreSQL/S3-compatible API test also covers all ten operations when its `CLOSURE_E2E_*` variables are configured.
 
 Production use still requires the existing clean image build/scan/sign/rehearsal and hosted identity/storage/recovery gates. The Fleetbase adapter requires a qualified, explicitly licensed live deployment and API contract tests before network connection. Camera projection requires actual calibration, undistorted pixels, evidenced frames/timing and hardware validation. No public or private operational source was connected by this integration.
 

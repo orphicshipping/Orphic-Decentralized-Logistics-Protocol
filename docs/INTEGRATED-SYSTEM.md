@@ -88,3 +88,5 @@ Real operational use remains blocked until hosted identity, storage, signed imag
 The reviewed research basis and the staged path from supervised sensing to bounded fleet autonomy are documented in [OMNIMODAL-AUTONOMY-RESEARCH-APPLICATION.md](./OMNIMODAL-AUTONOMY-RESEARCH-APPLICATION.md).
 
 Five original logistics, fleet, booking-integrity, explanation and camera-ground kernels extend the governed computation path. Their contracts, retained request custody, provider adapters, validation and explicit limits are documented in [OPERATIONS-DONOR-INTEGRATION.md](./OPERATIONS-DONOR-INTEGRATION.md).
+
+Five further truck-replay, Graphify-import, framed-transform, environmental-exposure and evidence-table kernels, plus optional retained-result reports, extend that same path. See [SCIENTIFIC-SIMULATION-INTEGRATION.md](./SCIENTIFIC-SIMULATION-INTEGRATION.md) for their actual capabilities and native Julia execution limits.

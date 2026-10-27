@@ -354,7 +354,7 @@ This appendix mirrors the finer-grained architecture registry so that identified
 
 ## Operational donor additions
 
-Five original kernels extend the existing compute rail. These are implemented and tested, bounded analytical operations; their source references remain declared and their measurement support is unestablished. No operation grants admission, booking, dispatch or physical execution authority.
+Ten original operational kernels extend the existing compute rail. These are implemented and tested, bounded analytical operations; their source references remain declared and their measurement support is unestablished. No operation grants admission, booking, dispatch or physical execution authority.
 
 ```mermaid
 flowchart LR
@@ -382,9 +382,19 @@ flowchart LR
 | Booking-intent integrity | 🟡 BOUNDED | Snapshot nonce check; independent provider/payment admission and current execution review remain separate |
 | Additive decision explanation | 🟡 BOUNDED | Declared model only; no causal or black-box explanation claim |
 | Camera-ground projection | 🟡 BOUNDED | Sparse plane hypotheses and conditional covariance; no inferred occupancy or trained neural BEV |
+| Truck longitudinal replay | 🟡 BOUNDED | Declared stopping/TTC intervals; recorded/simulated modes remain separate; no continuous or physical safety claim |
+| Graphify candidate import | 🟡 BOUNDED | Actual export adapter; explicit relation mapping and held unknowns; no ontology admission |
+| Calibrated frame chains | 🟡 BOUNDED | 3D m/mm transforms, inverse and conditional covariance; no geodetic CRS conversion or calibration estimation |
+| Environmental ensemble exposure | 🟡 BOUNDED | Frozen-grid adapter at stationary samples; no installed ocean/climate/grid solver or live forecast |
+| Typed evidence table joins | 🟡 BOUNDED | Many-to-one cardinality and missingness preserved; no replacement database |
+| Retained analytical report preparation | ✅ PRESENT | Node adapter verifies result/tenant/job/digest and preserves unknown intervals |
+| Makie renderer and JETLS launcher | 🟡 BOUNDED | Opt-in scripts/profile written; native Julia installation, rendering and diagnostics remain unexecuted |
+| SemSegBuoyShip source | ⚪ ABSENT | Upload exceeded the transfer limit; source, rights, model and accuracy unreviewed |
 | Autonomous-fleet and LiDAR super-resolution donors | ⚪ ABSENT | Three uploads exceeded transfer limits; contents and licensing remain unreviewed |
 
-See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 16 transformations, including 13 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
+See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 21 transformations, including 18 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
+
+The second group's [simulation/scientific integration](../../docs/SCIENTIFIC-SIMULATION-INTEGRATION.md) and [archive provenance](../../docs/DONOR-WAVE2-PROVENANCE.md) record the native runtime and source availability boundaries.
 
 ## Source-of-truth files
 
