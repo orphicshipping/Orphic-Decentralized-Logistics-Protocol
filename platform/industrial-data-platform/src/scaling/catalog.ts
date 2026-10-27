@@ -84,6 +84,32 @@ export function scalingTransformationCatalog(repoRoot: string): TransformationSp
       libraries: { node: "22.23.4", typescript: "5.9.3" },
       resources: { cpuMillis: 1_000, memoryMiB: 512, gpuCount: 0, timeoutMs: 15_000, maxConcurrency: 8 },
     }),
+    spec(repoRoot, {
+      id: "uncertainty.covariance-propagate",
+      version: "uncertainty.covariance-propagate.v1",
+      runtime: "node",
+      entrypoint: "src/scientific/covariance-propagation.ts",
+      inputSchema: "governed-covariance-propagation.request.v1",
+      outputSchema: "governed-covariance-propagation.receipt.v1",
+      acceptsPartial: true,
+      preserves: ["ordered-quantities", "units", "frame", "basis", "source-lineage", "partial-coverage", "full-cross-covariance"],
+      invalidWhen: ["covariance-not-symmetric", "covariance-not-positive-semidefinite", "jacobian-shape-invalid", "model-digest-missing", "lineage-invalid"],
+      libraries: { node: "22.23.4", typescript: "5.9.3" },
+      resources: { cpuMillis: 1_000, memoryMiB: 256, gpuCount: 0, timeoutMs: 10_000, maxConcurrency: 8 },
+    }),
+    spec(repoRoot, {
+      id: "reconciliation.affine-exact",
+      version: "reconciliation.affine-exact.v1",
+      runtime: "node",
+      entrypoint: "src/scientific/affine-reconciliation.ts",
+      inputSchema: "governed-affine-reconciliation.request.v1",
+      outputSchema: "governed-affine-reconciliation.receipt.v1",
+      acceptsPartial: true,
+      preserves: ["candidate-state", "full-covariance", "source-lineage", "partial-coverage", "constraint-units", "hold-policy"],
+      invalidWhen: ["constraint-shape-invalid", "constraint-covariance-singular", "covariance-invalid", "lineage-invalid"],
+      libraries: { node: "22.23.4", typescript: "5.9.3" },
+      resources: { cpuMillis: 1_000, memoryMiB: 256, gpuCount: 0, timeoutMs: 10_000, maxConcurrency: 8 },
+    }),
   ]
 }
 

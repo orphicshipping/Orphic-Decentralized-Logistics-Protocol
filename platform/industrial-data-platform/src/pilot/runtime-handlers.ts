@@ -3,6 +3,8 @@ import { spawn } from "node:child_process"
 import { FoundationError } from "../foundation/canonical"
 import { projectVolumeCost } from "../decision/nonlinear-cost"
 import { registerCorrelatedRigid } from "../scientific/correlated-registration"
+import { reconcileAffineState } from "../scientific/affine-reconciliation"
+import { propagateCovariance } from "../scientific/covariance-propagation"
 import { replayRecordedMultimodal } from "../scientific/recorded-replay"
 import type { ComputeJob } from "../scaling/queue"
 import type { RegisteredTransformation, RuntimeKind } from "../scaling/contracts"
@@ -19,6 +21,8 @@ function executeNodeTransformation(job: ComputeJob, spec: RegisteredTransformati
   if (spec.id === "cost.volume-breakpoint") return projectVolumeCost(job.payload as Parameters<typeof projectVolumeCost>[0])
   if (spec.id === "registration.rigid-correlated") return registerCorrelatedRigid(job.payload as Parameters<typeof registerCorrelatedRigid>[0])
   if (spec.id === "replay.recorded-multimodal") return replayRecordedMultimodal(job.payload as Parameters<typeof replayRecordedMultimodal>[0])
+  if (spec.id === "uncertainty.covariance-propagate") return propagateCovariance(job.payload as Parameters<typeof propagateCovariance>[0])
+  if (spec.id === "reconciliation.affine-exact") return reconcileAffineState(job.payload as Parameters<typeof reconcileAffineState>[0])
   throw new FoundationError("worker-handler-missing", `No Node transformation handler is registered for ${spec.id}@${spec.version}.`)
 }
 

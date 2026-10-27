@@ -76,12 +76,12 @@ test("the transformation registry makes versions immutable and keeps workers una
 
 test("the scaling catalog pins every implemented compute runtime by source digest", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "node", "node", "node", "python", "rust"])
+  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "node", "node", "node", "node", "node", "python", "rust"])
   assert.equal(catalog.every((item) => /^[a-f0-9]{64}$/.test(item.sourceDigest)), true)
   assert.equal(catalog.every((item) => item.outputAdmission === "UNADMITTED" && item.deployment === "local-rehearsal"), true)
   const registry = new TransformationRegistry()
   for (const spec of catalog) registry.register(spec)
-  assert.equal(registry.list().length, 6)
+  assert.equal(registry.list().length, 8)
 })
 
 test("schema 0004 keeps exact-action reviews in a tenant-scoped reviewer role", () => {
