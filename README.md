@@ -24,6 +24,22 @@ supervised platform services, and a containerized same-origin twin are implement
 Production identity, storage, source rights, recovery evidence, monitoring evidence,
 and pilot acceptance must still be supplied in a deployed environment.
 
+## Hosted read-only twin
+
+The GitHub Pages deployment publishes the synthetic system twin and scene
+workspace at:
+
+<https://orphicsystems.github.io/Orphic-Real-Time-System/>
+
+Every `main` deployment waits for the twin and governed-platform CI jobs to
+pass. The Pages artifact uses repository-relative URLs, includes the
+checksum-pinned attributed scene models, and excludes the internal industrial
+review payload. The source-review entry remains a fail-closed shell outside its
+required loopback installation. The authenticated platform, workers,
+PostgreSQL, object storage, and monitoring stack are deployed from
+`platform/industrial-data-platform/deploy/pilot/compose.yml`; GitHub Pages does
+not run those server processes.
+
 ```mermaid
 flowchart TD
   P["Synthetic provider snapshot"] --> V{"Validate identity and records"}

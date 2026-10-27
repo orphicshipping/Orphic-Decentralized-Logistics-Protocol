@@ -79,9 +79,9 @@ export function createLayerPanel(api: AppApi): { el: HTMLElement } {
   workspaceTitle.textContent = 'WORKSPACES';
   workspaces.appendChild(workspaceTitle);
   for (const item of [
-    { href: '/', label: 'SYSTEM TWIN', current: true },
-    { href: '/scene.html', label: 'SCENE WORKSPACE', current: false },
-    { href: '/industrial.html', label: 'SOURCE REVIEW', current: false },
+    { href: './', label: 'SYSTEM TWIN', current: true },
+    { href: './scene.html', label: 'SCENE WORKSPACE', current: false },
+    { href: './industrial.html', label: 'SOURCE REVIEW', current: false },
   ]) {
     const link = document.createElement('a');
     link.className = 'pe-lp-workspace';
