@@ -1,0 +1,1830 @@
+{
+  "auditCommit": "4ed1877f34ab90b7bca708fecb5040d82a0fa584",
+  "date": "2026-10-27",
+  "inventory": {
+    "trackedFiles": 800,
+    "documents": 118,
+    "folders": {
+      ".dockerignore": 1,
+      ".env.example": 1,
+      ".github": 4,
+      ".gitignore": 1,
+      "LICENSE": 1,
+      "README.md": 1,
+      "deploy": 5,
+      "docs": 38,
+      "index.html": 1,
+      "industrial.html": 1,
+      "instrument-workbench.html": 1,
+      "package-lock.json": 1,
+      "package.json": 1,
+      "platform": 642,
+      "public": 2,
+      "scene-models.json": 1,
+      "scene.html": 1,
+      "scripts": 7,
+      "src": 69,
+      "tests": 16,
+      "tsconfig.json": 1,
+      "vite.config.ts": 1,
+      "vite.industrial.config.ts": 1,
+      "vite.pages.config.ts": 1,
+      "vite.scene.config.ts": 1
+    },
+    "localMarkdownLinks": 149,
+    "brokenLocalLinks": []
+  },
+  "catalogCount": 87,
+  "systems": [
+    {
+      "id": "CIW",
+      "title": "Notation Systems Workbench",
+      "group": "environment",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Systems-Terminal",
+      "sourceRevision": "861e29fa8f78e3f953991ca7f5f62790a3088df7",
+      "sourceFileCount": 5425,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "AGPL-3.0",
+          "digest": "sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "docs/DIAGRAMS.md",
+        "docs/STACK.md",
+        "docs/ARCHITECTURE.md",
+        "docs/COVARIANCE.md",
+        "src/ciw/core/identities.py",
+        "src/ciw/core/covariance.py",
+        "src/ciw/operations/runner.py",
+        "src/ciw/session.py"
+      ],
+      "localPaths": [
+        "src/pilot/instrumentation-investigation.ts",
+        "src/pilot/governed-compute.ts",
+        "src/scaling/worker.ts",
+        "src/scientific/dynamics-reference.ts",
+        "src/pilot/instrument-workflows.ts",
+        "src/pilot/instrument-replay.ts"
+      ],
+      "transformationIds": [
+        "instrumentation.investigate",
+        "simulation.oscillator",
+        "instrumentation.calibrated-process",
+        "instrumentation.identified-design",
+        "instrumentation.replay-check"
+      ],
+      "implementedScope": "Bounded local investigations, oscillator playback data, named calibrated/identified workflows and explicit fresh-invocation replay through shared retained-request, job and result services. Browser inspection consumes their retained records.",
+      "remainingGaps": [
+        "No execution of donor Python session, Godot client or arbitrary operation manifest.",
+        "No generic equipment gateway or claim that all donor workflows compose.",
+        "Bindings are structural, not automatic scientific unit or semantic compatibility checks.",
+        "No durable per-step journal or donor save/reopen and failed-occurrence custody: child failures can abort without a retained outer result.",
+        "Historical jobs without the new exact submission-custody manifest remain readable but cannot be replayed through the new API without recoverable original bindings."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "PPDA",
+      "title": "Provenance Preserving Data Acquisition",
+      "group": "environment",
+      "status": "BUILT_IN_EXISTING",
+      "repository": "https://github.com/atomtrapping/Notations-Data-Intake",
+      "sourceRevision": "b680efc23cf517ad1003d4d1a16d4d9f7c4cc7d9",
+      "sourceFileCount": 538,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "Apache-2.0",
+          "digest": "sha256:44ee6937c3736ac3e355bf1d980d171d74ba49d3cda10bb1b7c1d5d2d7e6c885"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "daf/storage/artifact_store.py",
+        "daf/storage/blob_store.py",
+        "daf/storage/evidence_store.py",
+        "session/intake.py",
+        "daf/extractors/noaa_water_level_measurements.py"
+      ],
+      "localPaths": [
+        "src/foundation/foundation.ts",
+        "src/pilot/object-store.ts",
+        "src/pilot/governed-compute.ts",
+        "src/pilot/acquisition-capture.ts",
+        "src/app/api/pilot/acquire/route.ts",
+        "src/scientific/acquisition-extractors.ts",
+        "src/pilot/acquisition-plans.ts",
+        "src/scientific/acquisition-science.ts",
+        "src/scientific/acquisition-bridge.ts"
+      ],
+      "transformationIds": [
+        "acquisition.extract-usgs",
+        "acquisition.extract-noaa",
+        "acquisition.plan-assess",
+        "acquisition.checkpoint-transition",
+        "science.align-observations",
+        "science.replicate-covariance",
+        "acquisition.intent-match",
+        "acquisition.instrument-batch"
+      ],
+      "implementedScope": "Existing immutable intake plus authenticated local NOAA/USGS payload capture, extraction, due-plan/checkpoint-candidate assessment, exact intent matching, aligned observation tables, paired replicate scatter and explicit instrument-batch projection.",
+      "remainingGaps": [
+        "No generic live acquisition bus, automatic provider fetching or installed upstream SCOUT/evidence submodule.",
+        "Plans and checkpoint transitions produce unadmitted immutable candidates; no autonomous scheduler or atomic global checkpoint head is installed.",
+        "Source rights, calibration applicability and physical validity are not established by payload capture or exchange conformance."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "SCR",
+      "title": "Scientific Computation Runtime",
+      "group": "environment",
+      "status": "PARTIAL",
+      "repository": "https://github.com/atomtrapping/Notations-Compute-Runtime",
+      "sourceRevision": "b40abcc2160de5c91d98dd6eeb2ffd0615426fa1",
+      "sourceFileCount": 511,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "Apache-2.0",
+          "digest": "sha256:44ee6937c3736ac3e355bf1d980d171d74ba49d3cda10bb1b7c1d5d2d7e6c885"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "crates/execution-core/src/lib.rs",
+        "crates/execution-verification/src/lib.rs",
+        "crates/execution-commitment/src/lib.rs",
+        "crates/execution-kernel/src/lib.rs"
+      ],
+      "localPaths": [
+        "src/scaling/worker.ts",
+        "src/pilot/kernel-executor.ts",
+        "src/pilot/governed-compute.ts",
+        "src/pilot/instrumentation-investigation.ts"
+      ],
+      "transformationIds": [
+        "instrumentation.investigate"
+      ],
+      "implementedScope": "Existing supervised immutable-worker execution, fixed local method catalog, retained request/result and bounded local composition.",
+      "remainingGaps": [
+        "Donor Rust execution dispatcher, integer heat engine, SP1/RISC Zero/Nexus proof verification are not implemented here.",
+        "Deterministic recomputation is not a proof backend or physical model qualification."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "ESM",
+      "title": "Evidence and State Management",
+      "group": "environment",
+      "status": "BUILT_IN_EXISTING",
+      "repository": "https://github.com/atomtrapping/Notations-State-Ledger",
+      "sourceRevision": "4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec",
+      "sourceFileCount": 1083,
+      "licenseEvidence": [],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/governance/ledger.ts",
+        "src/governance/principals.ts",
+        "src/governance/terminalStore.ts",
+        "src/state-kernel/runtime.ts",
+        "src/state-kernel/store.ts",
+        "docs/TERMINAL_PLANE.md"
+      ],
+      "localPaths": [
+        "src/foundation/foundation.ts",
+        "src/scaling/postgres.ts",
+        "src/pilot/approval.ts",
+        "src/pilot/governed-compute.ts",
+        "src/scientific/correction-impact.ts"
+      ],
+      "transformationIds": [
+        "evidence.correction-impact"
+      ],
+      "implementedScope": "Existing governed observation, review, history and release boundary with bounded conditional correction-impact projections over explicitly supplied reliance edges; no history or delivery is rewritten by projection.",
+      "remainingGaps": [
+        "No second donor ledger is mounted; later donor demonstration/treasury/state-kernel paths are not wholesale imported.",
+        "Donor tree has no root license; this inventory conveys no copying or commercial rights."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "GSV",
+      "title": "Geospatial State Visualization",
+      "group": "environment",
+      "status": "BUILT_IN_EXISTING",
+      "repository": "https://github.com/atomtrapping/Notations-Real-Time-Globe",
+      "sourceRevision": "912cdd88fb92b4cd8eb702afc4cebb734b817211",
+      "sourceFileCount": 659,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "GPL-3.0",
+          "digest": "sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/data/provider.ts",
+        "platform/industrial-data-platform/src/twin/world-snapshot.ts",
+        "platform/industrial-data-platform/src/foundation/foundation.ts"
+      ],
+      "localPaths": [
+        "src/twin/world-snapshot.ts",
+        "src/twin/projection.ts",
+        "src/twin/governed-overlay.ts"
+      ],
+      "transformationIds": [],
+      "implementedScope": "Existing read-only geographic/temporal twin projection over the retained backend records and conservative overlays.",
+      "remainingGaps": [
+        "Rendering creates no admission or physical control authority.",
+        "Donor-local UI features are not an assertion of established cross-provider publication."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "RCI",
+      "title": "Retrofitted Computational Instrumentation",
+      "group": "measurement",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Metrology-Adapter",
+      "sourceRevision": "7dab919776acdd2ceb54bf490469d3f6617d7a02",
+      "sourceFileCount": 40,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:cebe058b14391005f86f2ad1083315e4da1e90626a2e26d827bfce7b62637400"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/instrument_chain/calibration.py",
+        "src/instrument_chain/uncertainty_budget.py",
+        "src/instrument_chain/ciw_adapter_v2.py"
+      ],
+      "localPaths": [
+        "src/scientific/measurement-instrumentation.ts",
+        "src/pilot/instrument-workflows.ts"
+      ],
+      "transformationIds": [
+        "measurement.calibration-affine",
+        "instrumentation.calibrated-process"
+      ],
+      "implementedScope": "Declared affine measurement profile applicability with correlated first-order uncertainty and retained raw value.",
+      "remainingGaps": [
+        "No physical sensor adapter, calibration fitting or certified traceability.",
+        "Donor component-level uncertainty budget/cross-assembly composition is not equivalent to the local declared joint covariance."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "STFE",
+      "title": "Streaming Telemetry Feature Extraction",
+      "group": "measurement",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Signal-Processing-RunTime",
+      "sourceRevision": "c733be17c07112f7ce5633a15868d3664e22edf7",
+      "sourceFileCount": 13,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "docs/CONTRACT.md",
+        "stfe/window.py"
+      ],
+      "localPaths": [
+        "src/scientific/measurement-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "measurement.streaming-linear"
+      ],
+      "implementedScope": "Bounded regular-grid causal scalar windows and supplied linear features with full temporal covariance; missing samples remain missing.",
+      "remainingGaps": [
+        "No FFT pipeline, live bus, irregular-grid interpolation or streaming device driver."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "GSIE",
+      "title": "Geometric State Inference Engine",
+      "group": "estimation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-State-Inference-Engine",
+      "sourceRevision": "fd8363ca912b386f1d2fb819349a156776dff8a1",
+      "sourceFileCount": 24,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/geometric_state_inference/estimator.py",
+        "src/geometric_state_inference/contracts.py"
+      ],
+      "localPaths": [
+        "src/scientific/estimation-instrumentation.ts",
+        "src/pilot/instrument-workflows.ts"
+      ],
+      "transformationIds": [
+        "estimation.linear-gaussian",
+        "instrumentation.calibrated-process",
+        "instrumentation.identified-design"
+      ],
+      "implementedScope": "Finite Euclidean linear Gaussian prediction and Joseph covariance update under explicitly independent declared noise.",
+      "remainingGaps": [
+        "No SO(2)/manifold inference or generic nonlinear fusion.",
+        "Fixed model/parameter covariance and physical validity remain unavailable."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "SET",
+      "title": "State Estimation Evaluation Testbed",
+      "group": "estimation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Estimator-Bench",
+      "sourceRevision": "a50f5eabd808f9672dd411cca4f3d7f1218d63d9",
+      "sourceFileCount": 18,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "Apache-2.0",
+          "digest": "sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "state_estimation_testbed/evaluation.py",
+        "state_estimation_testbed/replay.py"
+      ],
+      "localPaths": [
+        "src/scientific/estimation-instrumentation.ts",
+        "src/scientific/instrument-exchange.ts"
+      ],
+      "transformationIds": [
+        "estimation.residual-replay",
+        "exchange.inspect-artifact",
+        "exchange.map-measurement"
+      ],
+      "implementedScope": "Scoped retained residual arithmetic plus read-only inspection of three supported notation.instrument.* core profiles and explicitly ordered measurement/covariance mapping; producer identity conventions are not inferred.",
+      "remainingGaps": [
+        "No universal donor exchange validator, independent algorithm verification or source admission."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "CBSR",
+      "title": "Constraint Based State Reconciliation",
+      "group": "estimation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-State-Recompiler",
+      "sourceRevision": "ce7d41b27e8bea6b8b4a7519184f880e2f0052a3",
+      "sourceFileCount": 16,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "AGPL-3.0",
+          "digest": "sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/cbsr/affine.py"
+      ],
+      "localPaths": [
+        "src/scientific/affine-reconciliation.ts",
+        "src/scientific/rational-reconciliation.ts"
+      ],
+      "transformationIds": [
+        "reconciliation.affine-exact",
+        "reconciliation.rational-constraints"
+      ],
+      "implementedScope": "Existing binary64 covariance-weighted declared affine-law conditioning plus a separate bounded exact-rational-string feasibility/nullspace kernel.",
+      "remainingGaps": [
+        "The rational-string method does not perform covariance reconciliation or select a nearest estimate.",
+        "The binary64 method does not acquire the donor exact-rational binary64 oracle or its encoded covariance closure guarantees."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "FSRT",
+      "title": "Fluid State Reconstruction Testbed",
+      "group": "measurement",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-FlowState",
+      "sourceRevision": "719cb9339546f5371c9747a4dae709c6361ed964",
+      "sourceFileCount": 276,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:d0271307f7e035693433a0bc2c14ea388b838637837d72badd4a576db01ef995"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/set_lcm/bridge/ciw.py",
+        "src/set_lcm/bridge/ciw_covariance.py"
+      ],
+      "localPaths": [
+        "src/scientific/measurement-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "measurement.reservoir-linear"
+      ],
+      "implementedScope": "Two-reservoir snapshot conditioning with supplied correlated prior/measurement joint covariance.",
+      "remainingGaps": [
+        "No temporal fluid filter, CFD solver, nonlinear tank geometry, hardware or actuation."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "TBRR",
+      "title": "Time Base Reconciliation Runtime",
+      "group": "numerical-foundation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-ClockSync",
+      "sourceRevision": "e0c69d3b4b756ad1597e1cd7921caa05066e4871",
+      "sourceFileCount": 43,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "docs/NUMERICS.md",
+        "src/tbrt/clock.py"
+      ],
+      "localPaths": [
+        "src/scientific/measurement-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "measurement.clock-affine"
+      ],
+      "implementedScope": "Origin-relative supplied affine clock mapping with validity and first-order full joint time/skew/offset covariance.",
+      "remainingGaps": [
+        "No synchronization discovery, oscillator model, trusted UTC conversion or hardware time validation."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "OIT",
+      "title": "Observability Identifiability Testbed",
+      "group": "numerical-foundation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Observability-Testbed",
+      "sourceRevision": "83a89b595203987659adf1b1457bc97444e9f3ae",
+      "sourceFileCount": 18,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "docs/NUMERICS.md",
+        "src/oit/diagnostics.py"
+      ],
+      "localPaths": [
+        "src/scientific/estimation-instrumentation.ts",
+        "src/pilot/instrument-workflows.ts"
+      ],
+      "transformationIds": [
+        "estimation.observability",
+        "instrumentation.identified-design"
+      ],
+      "implementedScope": "Scaled finite-horizon LTI rank/nullspace diagnostics at an explicit numerical threshold.",
+      "remainingGaps": [
+        "No global/nonlinear identifiability, noise-weighted physical observability or universal update authorization."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "MCU",
+      "title": "Metrological Calibration Uncertainty Runtime",
+      "group": "numerical-foundation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Calibration-Runtime",
+      "sourceRevision": "8e2d8364a930eec8236a3e1699d1b9a9e8cb868e",
+      "sourceFileCount": 24,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "docs/NUMERICS.md",
+        "src/mcur/core.py"
+      ],
+      "localPaths": [
+        "src/scientific/measurement-instrumentation.ts",
+        "src/pilot/instrument-workflows.ts"
+      ],
+      "transformationIds": [
+        "measurement.calibration-affine",
+        "instrumentation.calibrated-process"
+      ],
+      "implementedScope": "Declared affine calibration, pinned coefficient covariance block, profile validity and first-order full joint propagation.",
+      "remainingGaps": [
+        "No calibration fitting, standard traceability certification or inferred independence."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "SIDT",
+      "title": "System Identification Dynamics Testbed",
+      "group": "numerical-foundation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Linear-Dynamics-Testbed",
+      "sourceRevision": "4676dce741684e84f91d610de751e32ab9e6d129",
+      "sourceFileCount": 22,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/sidt/lti.py",
+        "src/sidt/declared.py"
+      ],
+      "localPaths": [
+        "src/scientific/estimation-instrumentation.ts",
+        "src/pilot/instrument-workflows.ts"
+      ],
+      "transformationIds": [
+        "estimation.linear-fit",
+        "instrumentation.identified-design"
+      ],
+      "implementedScope": "Fully observed bounded discrete linear least-squares fitting with disjoint one-step holdout evaluation.",
+      "remainingGaps": [
+        "No latent/noisy-state identification, parameter covariance, automatic model adoption or nonlinear dynamics."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "FDIR",
+      "title": "Fault Detection Isolation Runtime",
+      "group": "numerical-foundation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-FaultSense-RunTime",
+      "sourceRevision": "172aa8e8b01605fc04fca729453c4b4ca12b817b",
+      "sourceFileCount": 18,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/fdir/diagnostics.py"
+      ],
+      "localPaths": [
+        "src/scientific/estimation-instrumentation.ts",
+        "src/pilot/instrument-workflows.ts"
+      ],
+      "transformationIds": [
+        "instrumentation.innovation-monitor",
+        "instrumentation.calibrated-process",
+        "instrumentation.identified-design"
+      ],
+      "implementedScope": "Declared innovation whitening/NIS and bounded CUSUM diagnostics under explicit temporal independence declaration.",
+      "remainingGaps": [
+        "No physical fault causation, calibrated alarm probability or general isolation engine."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "EDSP",
+      "title": "Experiment Design Sensor Placement Testbed",
+      "group": "numerical-foundation",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-SensorDesign-RunTime",
+      "sourceRevision": "6bef817713082eae32662100e80ace13b1b8bc68",
+      "sourceFileCount": 21,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/edspt/ranking.py",
+        "src/edspt/budgeted.py"
+      ],
+      "localPaths": [
+        "src/scientific/estimation-instrumentation.ts",
+        "src/pilot/instrument-workflows.ts"
+      ],
+      "transformationIds": [
+        "instrumentation.sensor-information",
+        "instrumentation.identified-design"
+      ],
+      "implementedScope": "Finite single-candidate conditional information/covariance improvement scoring under a fixed linear model.",
+      "remainingGaps": [
+        "No joint multi-sensor optimizer, live acquisition command or budget reservation."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "GTE",
+      "title": "Geometric Telemetry Engine",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Telemetry-Engine",
+      "sourceRevision": "6775c3ba852807ef6d51d1af8aa6a51148946dc9",
+      "sourceFileCount": 19,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "AGPL-3.0",
+          "digest": "sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/geodesic_telemetry/geometry.py",
+        "src/geodesic_telemetry/operation.py",
+        "src/geodesic_telemetry/ciw_adapter.py"
+      ],
+      "localPaths": [
+        "src/scientific/geometry-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "geometry.circle-tangent"
+      ],
+      "implementedScope": "Fixed-circle Euclidean point projection and first-order intrinsic tangent covariance with full cross-point covariance.",
+      "remainingGaps": [
+        "Circle geometry is supplied as exact, not estimated.",
+        "No physical circle validity, manifold filter or telemetry hardware."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "JSPT",
+      "title": "Jacobian Sensitivity Propagation Testbed",
+      "group": "geometry",
+      "status": "BUILT_IN_EXISTING",
+      "repository": "https://github.com/atomtrapping/Notations-Sensitivity-Testbed",
+      "sourceRevision": "beac1fafbfed370fa7b15d91fe73f11d2fce3304",
+      "sourceFileCount": 65,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:1e2fd6ee248e11edbe320379cc3f320d05e4383a71d967cedd234bdc9a3cbbeb"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/sensitivity/covariance_artifact.py",
+        "src/sensitivity/ciw_adapter.py",
+        "src/sensitivity/covariance.py"
+      ],
+      "localPaths": [
+        "src/scientific/covariance-propagation.ts"
+      ],
+      "transformationIds": [
+        "uncertainty.covariance-propagate"
+      ],
+      "implementedScope": "Existing ordered full-covariance Jacobian pushforward with unit/frame/basis/source lineage and explicit map assumptions.",
+      "remainingGaps": [
+        "A supplied Jacobian/reference is not derived or independently validated.",
+        "No universal nonlinear uncertainty propagation or donor record-byte compatibility."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "FTGR",
+      "title": "Flat Torus Geodesic Reference",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Periodic-Space",
+      "sourceRevision": "76554c17f81e3ecef51afd3fd8c3e4c7cd702276",
+      "sourceFileCount": 50,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:b2adc5a94d1e8a889897632c8924f662f6bff4d3906e8d7629ce443252583eeb"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/flat_torus/lattice.py",
+        "src/flat_torus/lengths.py",
+        "src/flat_torus/modular.py",
+        "src/flat_torus/trajectories.py",
+        "src/flat_torus/fold.py",
+        "src/flat_torus/companion.py"
+      ],
+      "localPaths": [
+        "src/scientific/geometry-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "geometry.flat-torus"
+      ],
+      "implementedScope": "Bounded area-one flat-torus lattice distance/ties with search bound and representation T-shear invariant.",
+      "remainingGaps": [
+        "No full modular fold algorithm, arbitrary lattices or inferred physical geometry."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "CSGSR",
+      "title": "Curved Surface Geodesic Sensitivity Runtime",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Surface-RunTime",
+      "sourceRevision": "22aec8665cf6c183d1e3722fef4c4d7f68750dfe",
+      "sourceFileCount": 134,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/geodesic_testbed/jacobi.py",
+        "src/geodesic_testbed/microtools.py",
+        "src/geodesic_testbed/engine/spaceforms.py",
+        "src/geodesic_testbed/engine/transfer.py",
+        "src/geodesic_testbed/engine/output_covariance.py"
+      ],
+      "localPaths": [
+        "src/scientific/geometry-instrumentation.ts",
+        "src/scientific/dynamics-reference.ts"
+      ],
+      "transformationIds": [
+        "geometry.sphere-geodesic",
+        "geometry.curvature-transfer"
+      ],
+      "implementedScope": "Explicit spherical great-circle geometry with bounded local sensitivities and conditional uncertainty.",
+      "remainingGaps": [
+        "No general curved-surface integration, imported metric, negative-curvature provider or physical Earth model qualification."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "CGGT",
+      "title": "Covariance Geometry and Geodesic Testbed",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Covariance-Geometry-and-Geodesic-Testbed",
+      "sourceRevision": "c836ebe8ff6d51fdcd47f1c94f6e5fc260da065d",
+      "sourceFileCount": 17,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:ecc0299c0c4b7f6fa9f4ec889629e1156380117752eae8989c0e8d3875d9a168"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/covariance_geometry/api.py"
+      ],
+      "localPaths": [
+        "src/scientific/geometry-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "geometry.spd-affine-invariant"
+      ],
+      "implementedScope": "Strict two-by-two SPD affine-invariant distance/geodesic reference with conditioning guards.",
+      "remainingGaps": [
+        "No arbitrary-dimensional SPD engine, singular PSD geometry or implied calibration validity."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "ISGT",
+      "title": "Intrinsic Surface Geodesics Testbed",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Intrinsic-Surface-Geodesics-Testbed",
+      "sourceRevision": "c25a60bda3eb8ac084fd4c1a7c2f8e96df01d3fd",
+      "sourceFileCount": 19,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:ecc0299c0c4b7f6fa9f4ec889629e1156380117752eae8989c0e8d3875d9a168"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/intrinsic_surface_geodesics/solver.py"
+      ],
+      "localPaths": [
+        "src/scientific/geometry-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "geometry.mesh-edge-path"
+      ],
+      "implementedScope": "Bounded retained triangle-mesh edge graph shortest path.",
+      "remainingGaps": [
+        "Continuous intrinsic surface solver is not implemented here or by this pinned donor baseline.",
+        "No manifold, self-intersection, physical topology or surface-clearance certificate."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "TSDE",
+      "title": "Translation Surface Dynamics Explorer",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Polygon-Trajectory-Experiments",
+      "sourceRevision": "7ac95cb7a95e5646c55d4da78b61e53980d109e1",
+      "sourceFileCount": 18,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:ecc0299c0c4b7f6fa9f4ec889629e1156380117752eae8989c0e8d3875d9a168"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/translation_surface_dynamics/flow.py"
+      ],
+      "localPaths": [
+        "src/scientific/geometry-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "geometry.square-tile-flow"
+      ],
+      "implementedScope": "Bounded exact rational finite square-tile flow prefix with explicit corner/event-budget termination.",
+      "remainingGaps": [
+        "No general polygon unfolding, infinite trajectory, ergodicity or asymptotic theorem."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "PLSR",
+      "title": "Parameterized Lyapunov Stability Runtime",
+      "group": "domain-resource",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Parameterized-Lyapunov-Stability-Runtime",
+      "sourceRevision": "38aa459fb844bf20b7b9ba1c511fa180ec1e90b7",
+      "sourceFileCount": 100,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:e1fb670b7484a4fae604fc2389672d9d711397c26d3aeea71944f68d2b6f5286"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/lyapunov/checks.py",
+        "src/lyapunov/certificates.py",
+        "src/lyapunov/equation.py"
+      ],
+      "localPaths": [
+        "src/scientific/domain-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "control.lyapunov-verdict"
+      ],
+      "implementedScope": "Declared fixed linear A/quadratic P continuous/discrete sufficient decrease test with conservative inconclusiveness.",
+      "remainingGaps": [
+        "No nonlinear/parameter-varying plant qualification, equation solver, controller, actuator or proof execution."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "CSE",
+      "title": "Construction State Estimator for BIM",
+      "group": "domain-resource",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Estimator-for-BIM",
+      "sourceRevision": "ce84c1f57787bd7a0250cb6117ee960ac86ff193",
+      "sourceFileCount": 427,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:cebe058b14391005f86f2ad1083315e4da1e90626a2e26d827bfce7b62637400"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "gat/engine/decision.py",
+        "tests/test_clearance_assurance.py"
+      ],
+      "localPaths": [
+        "src/scientific/domain-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "facility.bim-disposition"
+      ],
+      "implementedScope": "Scalar facility metre-interval disposition after declared entity/revision/frame/freshness checks.",
+      "remainingGaps": [
+        "No IFC parser, probabilistic BIM update, point-cloud registration, clearance geometry or construction acceptance."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "SRA",
+      "title": "Schematics Retrieval Agent",
+      "group": "domain-resource",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Retrieval-Agent",
+      "sourceRevision": "e4049c5295d6329b6b0594563924c12b0b797b75",
+      "sourceFileCount": 55,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:6336ca29c8d58c106a5ac1c82ac0efd3294b33589f79c55563e65890847e407f"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/schematics/eligibility.py",
+        "src/schematics/retrieve.py",
+        "src/schematics/binding.py"
+      ],
+      "localPaths": [
+        "src/scientific/system-graph.ts",
+        "src/scientific/domain-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "graph.retrieve-bounded",
+        "graph.kernel-eligibility",
+        "retrieval.retained-candidate-rank"
+      ],
+      "implementedScope": "Existing typed bounded graph retrieval/kernel eligibility plus local metadata/term candidate ranking.",
+      "remainingGaps": [
+        "No semantic embedding search, arbitrary model execution, external companion loading or source admission."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "YWIR",
+      "title": "Yield Weighted Inference Runtime",
+      "group": "domain-resource",
+      "status": "BUILT_IN_BOUNDED",
+      "repository": "https://github.com/atomtrapping/Notations-Yield-Weighted-Runtime",
+      "sourceRevision": "5e2f74d9c722cc976979749628122ce50ef76ae6",
+      "sourceFileCount": 38,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MIT",
+          "digest": "sha256:60a49c4cd2ca350340228ff3fb8ef0f3eb8b59c4b729b408ba3450b6b99ec5d3"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/ywir/runtime.py",
+        "src/ywir/receipts.py",
+        "src/ywir/observation.py"
+      ],
+      "localPaths": [
+        "src/scientific/domain-instrumentation.ts"
+      ],
+      "transformationIds": [
+        "workload.yield-budget"
+      ],
+      "implementedScope": "Static deterministic declared-yield greedy planning across separate integer token/compute caps with declared-actual comparison.",
+      "remainingGaps": [
+        "No optimal allocation, real reservation, durable spend, billing settlement or live budget mutation."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "ICRH",
+      "title": "Instrument Conformance and Replay Harness",
+      "group": "conformance",
+      "status": "PARTIAL",
+      "repository": "https://github.com/atomtrapping/Conformance-and-Replay-Retainer",
+      "sourceRevision": "cb9241d9816ba4b4a0dd3f6bd9cd9c248c147be5",
+      "sourceFileCount": 213,
+      "licenseEvidence": [
+        {
+          "path": "LICENSE",
+          "label": "MPL-2.0",
+          "digest": "sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+        }
+      ],
+      "reviewedSourcePaths": [
+        "README.md",
+        "src/icrh/contracts.py",
+        "src/icrh/telemetry.py",
+        "src/icrh/reconciliation.py",
+        "docs/LIMITS.md"
+      ],
+      "localPaths": [
+        "src/pilot/operations-compute.ts",
+        "src/pilot/instrumentation-investigation.ts",
+        "src/pilot/rehearsal.ts",
+        "src/scientific/estimation-instrumentation.ts",
+        "src/scientific/instrument-exchange.ts",
+        "src/pilot/instrument-replay.ts"
+      ],
+      "transformationIds": [
+        "instrumentation.investigate",
+        "estimation.residual-replay",
+        "exchange.inspect-artifact",
+        "instrumentation.replay-check"
+      ],
+      "implementedScope": "Local supported-core exchange conformance, deterministic supervisor recomputation and new-invocation replay with original-result commitments; content equality, software bindings and verification remain separate.",
+      "remainingGaps": [
+        "Donor-specific compiled ICRH profiles, native runtime source/interpreter pins and foreign receipt wire formats are not implemented.",
+        "Internal recomputation establishes neither independent verification nor physical truth."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "DOMAIN-MANIFOLD",
+      "title": "Discrete manifold geometry",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "Computational-Geometry-on-Manifolds-main.zip",
+      "archiveDigest": null,
+      "archiveFileCount": null,
+      "sourceEvidence": "UNAVAILABLE_ARCHIVE",
+      "repository": null,
+      "sourceRevision": null,
+      "localPaths": [
+        "src/scientific/manifold-geometry.ts"
+      ],
+      "transformationIds": [
+        "geometry.mesh-differential"
+      ],
+      "implementedScope": "Independent bounded triangular-mesh differential operators over supplied geometry and scalar fields.",
+      "remainingGaps": [
+        "The uploaded ZIP exceeds the transfer limit and no unique source equivalent was identified; its contents and license remain unverified.",
+        "No continuous geodesic solver, terrain survey, physical calibration or upstream implementation equivalence is established."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "DOMAIN-TOPOLOGY",
+      "title": "Scalar graph topology",
+      "group": "geometry",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "Topological-data-structures-Morse-Theory-main.zip",
+      "archiveDigest": "sha256:0521404037a018a87a134f392cbd1382adef40c5b35216552cc43a10dd2c91d0",
+      "archiveFileCount": 52,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "repository": null,
+      "sourceRevision": null,
+      "localPaths": [
+        "src/scientific/topology-analysis.ts"
+      ],
+      "transformationIds": [
+        "topology.graph-persistence",
+        "topology.descent-basins"
+      ],
+      "implementedScope": "Graph lower-star zero-dimensional persistence and plateau-aware descent basins over explicitly supplied adjacency.",
+      "remainingGaps": [
+        "Graph topology depends on supplied adjacency, scalar support and edge conventions; it is not a continuous Morse-Smale complex.",
+        "Native topopy/nglpy code is not installed or executed."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "DOMAIN-GRAPH-DYNAMICS",
+      "title": "Supplied-model graph dynamics",
+      "group": "computation",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main.zip",
+      "archiveDigest": "sha256:89bae9466b5da27f143c4311a550c869ee1d11cb245b8ac33b2fa730f7e270af",
+      "archiveFileCount": 39,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "repository": null,
+      "sourceRevision": null,
+      "localPaths": [
+        "src/scientific/graph-dynamics.ts"
+      ],
+      "transformationIds": [
+        "science.manifold-graph-features",
+        "science.graph-attention-project"
+      ],
+      "implementedScope": "Original bounded geometry features and supplied-weight graph-attention field projection with explicit support.",
+      "remainingGaps": [
+        "No donor-trained weights, datasets, training pipeline, architecture equivalence or accuracy qualification.",
+        "The supplied donor tree has no root license; no implementation code is copied or loaded."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "DOMAIN-COOPERATIVE-FLEET",
+      "title": "Cooperative civilian fleet assessment",
+      "group": "operations",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "ruv-drone-main.zip",
+      "archiveDigest": "sha256:9d07b374e07dadd17e5d3612bf4b016fa022117880f2a5e2aa82264cd66fc597",
+      "archiveFileCount": 147,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "repository": null,
+      "sourceRevision": null,
+      "localPaths": [
+        "src/logistics/cooperative-fleet.ts"
+      ],
+      "transformationIds": [
+        "fleet.cooperative-allocation",
+        "fleet.separation-assessment"
+      ],
+      "implementedScope": "Bounded task allocation and finite-horizon separation projections using declared capability, energy, freshness and kinematics.",
+      "remainingGaps": [
+        "No autopilot gateway, equipment commands, radio mesh, cryptographic identity verification or certified collision avoidance.",
+        "Advisory assignments are not flight authorization or proof of globally optimal allocation."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "DOMAIN-TELEMETRY",
+      "title": "Retained operational telemetry",
+      "group": "operations",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "OpenObserve-O2-main.zip",
+      "archiveDigest": null,
+      "archiveFileCount": null,
+      "sourceEvidence": "PINNED_SOURCE_FALLBACK",
+      "repository": "https://github.com/orphicsystems/OpenObserve-O2",
+      "sourceRevision": "1d7c192286a561c64ae2ae8f11c73c1f42ebbb5b",
+      "localPaths": [
+        "src/pilot/telemetry-analysis.ts"
+      ],
+      "transformationIds": [
+        "telemetry.normalize-events",
+        "telemetry.window-assess"
+      ],
+      "implementedScope": "Allowlisted structured event normalization and finite-window workload summaries over retained supplied telemetry.",
+      "remainingGaps": [
+        "Uploaded ZIP bytes and equivalence to the pinned fallback are unverified.",
+        "No OpenObserve server, general query engine, autonomous collector or continuous alert delivery is installed."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "DOMAIN-WIND-ROUTE",
+      "title": "Wind-aware route comparison",
+      "group": "operations",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "Geodesic-Flight-Path-main.zip",
+      "archiveDigest": "sha256:6c3a1dc1427683b98e5c3a6bbe816efb86c276f0043139eab8689df829f57578",
+      "archiveFileCount": 26,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "repository": null,
+      "sourceRevision": null,
+      "localPaths": [
+        "src/logistics/wind-route.ts"
+      ],
+      "transformationIds": [
+        "logistics.wind-route"
+      ],
+      "implementedScope": "Supplied spherical waypoint candidates evaluated against explicit per-leg winds and true airspeed, with infeasibility and unknown support retained.",
+      "remainingGaps": [
+        "No live climate acquisition, continuous Finsler optimizer, ellipsoid solver, altitude optimization or global optimality claim.",
+        "Candidate comparison grants no dispatch, flight release, airworthiness or source data rights."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "FREIGHT-ETA",
+      "title": "Freight ETA and geofence transitions",
+      "group": "freight-maritime-facility",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "freight-eta-toolkit-main.zip",
+      "archiveDigest": "sha256:22caa435ac084c138b976f54148845ae7947e6f2ed9c944ed192b6846c2a021a",
+      "archiveFileCount": 10,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "sourceRevision": null,
+      "localPaths": [
+        "src/logistics/freight-eta.ts"
+      ],
+      "transformationIds": [
+        "logistics.eta-window",
+        "logistics.geofence-transitions"
+      ],
+      "implementedScope": "Declared distance/speed/dwell intervals and uncertainty-aware temporal geofence transitions.",
+      "remainingGaps": [
+        "No telematics polling, SMS delivery or automatic EDI status conversion.",
+        "Partial or stale evidence cannot grant dispatch or delivery confirmation."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "FACILITY-RENDER",
+      "title": "Facility geometry and rendering profiles",
+      "group": "freight-maritime-facility",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "arch-render-ai-toolkit-main.zip",
+      "archiveDigest": "sha256:d536710f4f270901ba1108dccc8a33be488b8adf2699fefa8fa85118545b1d41",
+      "archiveFileCount": 6,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "sourceRevision": null,
+      "localPaths": [
+        "src/scientific/facility-render.ts"
+      ],
+      "transformationIds": [
+        "facility.obj-profile",
+        "facility.render-brief"
+      ],
+      "implementedScope": "Real bounded retained OBJ geometry and explicit orthographic views/declared rendering briefs.",
+      "remainingGaps": [
+        "No IFC parser, generative model or measurement reconstructed from an image.",
+        "Views and styling remain derived projections, not accepted BIM state."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "MARITIME-DOMAINS",
+      "title": "Maritime ship domains and encounters",
+      "group": "freight-maritime-facility",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "MultiVessel_Simulation-main.zip",
+      "archiveDigest": "sha256:180d446b6f0f58f266fcbf3c76f5a1d62736ecb81fdfb8dcdb55564651f234c4",
+      "archiveFileCount": 55,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "sourceRevision": null,
+      "localPaths": [
+        "src/logistics/vessel-domain.ts"
+      ],
+      "transformationIds": [
+        "maritime.ship-domain",
+        "maritime.domain-encounters"
+      ],
+      "implementedScope": "Explicit asymmetric vessel domains and bounded relative encounter intervals.",
+      "remainingGaps": [
+        "No ROS/Gazebo installation, vessel control, COLREG certification or validated maneuvering model.",
+        "The supplied tree has no root license; no donor implementation is copied."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "CARRIER-SAFER",
+      "title": "Retained DOT SAFER snapshots",
+      "group": "freight-maritime-facility",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master.zip",
+      "archiveDigest": "sha256:b37a191c1621a3f24167628514248817e9ee9af42236879c801bd845e28c88ab",
+      "archiveFileCount": 15,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "sourceRevision": null,
+      "localPaths": [
+        "src/logistics/carrier-safer.ts"
+      ],
+      "transformationIds": [
+        "carrier.safer-extract"
+      ],
+      "implementedScope": "Actual bounded retained HTML extraction with source spans, explicit USDOT binding and missing/conflicting fields.",
+      "remainingGaps": [
+        "No live DOT fetch or independent verification of current carrier status.",
+        "ACTIVE or a favorable snapshot is not operating authority, insurance validation or approval."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    },
+    {
+      "id": "SHIP-REPLAY",
+      "title": "Vessel replay and supplied simulation steps",
+      "group": "freight-maritime-facility",
+      "status": "BUILT_IN_BOUNDED",
+      "archive": "ShipNaviSim-main.zip",
+      "archiveDigest": "sha256:700b0359189cb1cd9e077d229814cc437ad48eb6e994bb1d15b52765433cfc6e",
+      "archiveFileCount": 13,
+      "sourceEvidence": "UPLOADED_ARCHIVE",
+      "sourceRevision": null,
+      "localPaths": [
+        "src/scientific/ship-replay.ts"
+      ],
+      "transformationIds": [
+        "maritime.replay-window",
+        "simulation.ship-step"
+      ],
+      "implementedScope": "Explicit masked histories and bounded supplied-action/model step and reward projections.",
+      "remainingGaps": [
+        "No trained policy, inferred observation padding, hardware commands or autonomy qualification.",
+        "Simulated states and rewards are derived artifacts, not physical observations."
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "authority": "EXISTING_ORPHIC_BOUNDARIES"
+    }
+  ],
+  "foundationGates": {
+    "production": "NO-GO",
+    "gates": [
+      {
+        "id": "handoff.seams",
+        "audience": "milestone",
+        "met": true,
+        "detail": "All 12 provider existingSeam targets resolve and match their recorded hashes."
+      },
+      {
+        "id": "handoff.governance",
+        "audience": "milestone",
+        "met": true,
+        "detail": "Governing documents named by the index are in the tree."
+      },
+      {
+        "id": "handoff.evidence-count",
+        "audience": "milestone",
+        "met": true,
+        "detail": "Report and closing manifest both enumerate the same 12 protected inputs."
+      },
+      {
+        "id": "handoff.owner-holds",
+        "audience": "milestone",
+        "met": true,
+        "detail": "Four changed owner files were reviewed. Approval pins were not refreshed."
+      },
+      {
+        "id": "limits.listing",
+        "audience": "milestone",
+        "met": true,
+        "detail": "Ledger listing page bound remains 10000. Retrieval beyond a page uses the projection."
+      },
+      {
+        "id": "limits.exact-scan",
+        "audience": "milestone",
+        "met": true,
+        "detail": "Exact scan remains the 1 MiB correctness reference and is not the industrial index."
+      },
+      {
+        "id": "policy.facade",
+        "audience": "milestone",
+        "met": true,
+        "detail": "The facade file supplies the current policy owner for restore reconciliation."
+      },
+      {
+        "id": "identity.production",
+        "audience": "production",
+        "met": false,
+        "detail": "Sessions are local-development fixtures. They are not production identity or multi-user isolation."
+      },
+      {
+        "id": "inputs.genuine",
+        "audience": "production",
+        "met": false,
+        "detail": "Product acceptance still requires genuine qualified inputs. This path uses synthetic fixtures."
+      },
+      {
+        "id": "adapter.publisher",
+        "audience": "production",
+        "met": false,
+        "detail": "Publisher records are refused pending an adapter."
+      },
+      {
+        "id": "adapter.non-point",
+        "audience": "production",
+        "met": false,
+        "detail": "A bare line is refused. A declared schematic or longitude/latitude line can be admitted. Cesium is not integrated."
+      },
+      {
+        "id": "adapter.reviewed-relationship",
+        "audience": "production",
+        "met": false,
+        "detail": "Reviewed relationships are refused pending an adapter."
+      },
+      {
+        "id": "custody.remote",
+        "audience": "production",
+        "met": false,
+        "detail": "Production PostgreSQL/PostGIS and remote custody are not this local retained-file profile."
+      },
+      {
+        "id": "image.private-base",
+        "audience": "production",
+        "met": false,
+        "detail": "The private base image and cache are not in the delivery and are not claimed as reproduced."
+      },
+      {
+        "id": "execution.blocked-profiles",
+        "audience": "production",
+        "met": false,
+        "detail": "Three execution profiles remain blocked. Holds were not lifted."
+      },
+      {
+        "id": "release.production-authority",
+        "audience": "production",
+        "met": false,
+        "detail": "The only retained release kind is engineering-qualification. Production release is not implemented."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "C01",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Immutable evidence and exact requests",
+      "evidence": "src/foundation; src/pilot/governed-compute.ts; fresh backend integration",
+      "acceptance": "Maintain digest/tenant/lineage regression coverage."
+    },
+    {
+      "id": "C02",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Durable queue, leases, retries, budgets and outbox",
+      "evidence": "src/scaling; fresh PostgreSQL integration",
+      "acceptance": "Maintain replay/idempotency and isolation coverage."
+    },
+    {
+      "id": "C03",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Pilot authentication and tenant-scoped review/read custody",
+      "evidence": "src/pilot/auth.ts; pilot/review routes; fresh tests",
+      "acceptance": "Retain local role and denial checks; production identity is T03."
+    },
+    {
+      "id": "C04",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Versioned numerical dispatch",
+      "evidence": "87 contracts / 84 Node; 76 operational kernels; fresh 84-method rehearsal",
+      "acceptance": "Preserve explicit assumptions, partiality and UNADMITTED outputs."
+    },
+    {
+      "id": "C05",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Reviewed local source acquisition",
+      "evidence": "USGS, NOAA, SAFER; fresh actual-role capture E2E",
+      "acceptance": "Keep 40KiB source / 60KiB retained envelope bounds explicit."
+    },
+    {
+      "id": "C06",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Freight ETA, geofences and carrier extraction",
+      "evidence": "Latest nine methods covered by fresh full suite",
+      "acceptance": "Do not interpret extracted status as commercial approval."
+    },
+    {
+      "id": "C07",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Facility geometry and preview",
+      "evidence": "Native OBJ parsing, three numeric orthographic views; fresh browser tests",
+      "acceptance": "Maintain derived/read-only and provenance labels."
+    },
+    {
+      "id": "C08",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Vessel domains, replay and simulated steps",
+      "evidence": "Native bounded kernels; fresh full suite and browser imports",
+      "acceptance": "Preserve declared-frame/model and non-control boundaries."
+    },
+    {
+      "id": "C09",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Twin and instrument workbench",
+      "evidence": "345 frontend tests; capture/preview/race and nine-result browser checks",
+      "acceptance": "Preserve explicit scoped reads, review and imported custody labels."
+    },
+    {
+      "id": "C10",
+      "status": "COMPLETE_LOCAL",
+      "priority": "P2",
+      "area": "Synthetic shadow safety boundary",
+      "evidence": "Fresh shadow rehearsal remains HELD / UNADMITTED / executed:false",
+      "acceptance": "Continue to block real operational effects."
+    },
+    {
+      "id": "T01",
+      "status": "PARTIAL",
+      "priority": "P0",
+      "area": "Coherent release and usable Compose image set",
+      "evidence": "Ignored local compose.images.yml references missing sha256:5c2b40...; image inspect fails",
+      "acceptance": "Build all six images from one clean source commit; generate resolvable immutable image lock and run full Compose supervision E2E."
+    },
+    {
+      "id": "T02",
+      "status": "PARTIAL",
+      "priority": "P0",
+      "area": "Current recovery qualification",
+      "evidence": "Retained PostgreSQL restore receipt has 10 tables / 4 contracts; current verifier expects schema0005 / >=15 tables / 87 contracts",
+      "acceptance": "Run current-source database restore and full encrypted object recovery in isolated recovery resources; retain RPO/RTO and receipts."
+    },
+    {
+      "id": "T03",
+      "status": "PARTIAL",
+      "priority": "P0",
+      "area": "Production identity and service provisioning",
+      "evidence": "Pilot OIDC/roles implemented; industrial authority-design explicitly fixture-only; no verified live IdP in audit",
+      "acceptance": "Bind real issuer/audience, reviewer/service identities, tenant mapping and revocation; retain cross-surface negative tests."
+    },
+    {
+      "id": "T04",
+      "status": "PARTIAL",
+      "priority": "P0",
+      "area": "Hosted PostgreSQL and Cloudflare R2",
+      "evidence": "R2 readiness receipt liveCloudflare.connected:false; encrypted adapter/backup tooling exists",
+      "acceptance": "Provision reviewed private primary/recovery storage, scoped identities, retention lock and backups; verify real round-trip/delete refusal and recovery."
+    },
+    {
+      "id": "T05",
+      "status": "PARTIAL",
+      "priority": "P0",
+      "area": "Commercial source portfolio",
+      "evidence": "pilot/source-portfolio.json commercialUse:false; customerDelivery:false; reviewer:null",
+      "acceptance": "Qualify one narrow real-source portfolio with documented permitted use, expiry, grants and reviewed source policy."
+    },
+    {
+      "id": "T06",
+      "status": "NOT_STARTED",
+      "priority": "P0",
+      "area": "Named operational acceptance",
+      "evidence": "OPERATIONS.md gives role names and proposed thresholds, not named accepted commitments",
+      "acceptance": "Assign named rights/security/storage/domain/support owners and sign exact deployment/action evidence and service thresholds."
+    },
+    {
+      "id": "T07",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "All native runtime qualification",
+      "evidence": "Fresh Node passes; cargo and julia commands exit127; two backend checks skipped",
+      "acceptance": "Use an approved supported environment to execute Python/Rust/Julia native suites and every matching immutable runtime image."
+    },
+    {
+      "id": "T08",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Hosted CI evidence",
+      "evidence": "CI definitions exist; GitHub Actions query for audited commit returned403",
+      "acceptance": "Obtain read access and retain passing hosted runs for exact audited commit, including real native steps without skips."
+    },
+    {
+      "id": "T09",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Security release evidence",
+      "evidence": "Threat model/RLS/audit controls exist; historical image evidence unsigned/unscanned and dirty-source",
+      "acceptance": "Scan current images/dependencies, retain SBOMs, signatures and security review tied to exact image lock; exercise incident/revocation paths."
+    },
+    {
+      "id": "T10",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Monitoring and cost at operational scale",
+      "evidence": "Prometheus/rules/metrics/budget ledger exist; workload evidence historical/synthetic",
+      "acceptance": "Route an external alert to a named on-call owner, set approved budgets, run current representative multi-node/load/soak/failure benchmarks."
+    },
+    {
+      "id": "T11",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Production admission authority",
+      "evidence": "industrial/authority-design.ts implemented:false; foundation release production gate false",
+      "acceptance": "Implement authenticated grant/admission serving projection and revoked-grant replay; do not route fixture identity into production acceptance."
+    },
+    {
+      "id": "T12",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Bitemporal durable state reconstruction",
+      "evidence": "STATE-LEDGER register: contract complete, persistence and workbench query pending; no bitemporal persistence match in postgres.ts",
+      "acceptance": "Add tenant-scoped persistence and valid-at/known-at APIs/views; test later corrections without overwrite."
+    },
+    {
+      "id": "T13",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Dossier delivery, correction and acknowledgment",
+      "evidence": "State Ledger register: bounded contracts, durable delivery endpoints unwired",
+      "acceptance": "Persist exact package/grant/recipient membership and correction/ack state; test cross-tenant and revoked-recipient denial."
+    },
+    {
+      "id": "T14",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Permissioned reads across all surfaces",
+      "evidence": "Compute/catalog/twin/reviewer receipts implemented; wider UI/export/object/graph/MCP coverage remains partial in register",
+      "acceptance": "Create complete read-surface map, apply one purpose-bound authorization model and prove denial/custody on each surface."
+    },
+    {
+      "id": "T15",
+      "status": "LATENT",
+      "priority": "P1",
+      "area": "Automatic source acquisition and checkpoint installation",
+      "evidence": "Acquisition assessments produce immutable candidates; no atomic global head or polling daemon",
+      "acceptance": "Implement supervised source scheduling, pagination/backpressure and fenced checkpoints tied to actual durable captures; prove concurrent forks/late revisions/retries."
+    },
+    {
+      "id": "T16",
+      "status": "LATENT",
+      "priority": "P1",
+      "area": "Telematics, live AIS/weather/remote sensing inputs",
+      "evidence": "Offline extraction/movement and exposure methods exist; provider execution/rights not qualified",
+      "acceptance": "Choose approved feed(s), implement live ingestion adapters through existing retention, and qualify freshness/units/gaps and costs."
+    },
+    {
+      "id": "T17",
+      "status": "LATENT",
+      "priority": "P1",
+      "area": "End-to-end semantic composition",
+      "evidence": "Bounded investigation/workflows exist; structural bindings do not automatically prove unit/model compatibility",
+      "acceptance": "Validate units/frame/time/model semantics at handoffs; persist per-step results/failures and demonstrate one complete operational workflow."
+    },
+    {
+      "id": "T18",
+      "status": "LATENT",
+      "priority": "P2",
+      "area": "Continuous telemetry and alert delivery",
+      "evidence": "telemetry.normalize-events/window-assess operate supplied records; no autonomous collector/OpenObserve server",
+      "acceptance": "Mount governed telemetry intake and retention/query policy and approved alert receiver; test loss, duplicate and late records."
+    },
+    {
+      "id": "T19",
+      "status": "NOT_STARTED",
+      "priority": "P2",
+      "area": "Customer-backed shadow pilot",
+      "evidence": "Only fixed synthetic Huron South workflow is approved",
+      "acceptance": "After T01\u2013T06, define one customer/corridor workflow, actual outcomes, acceptance metrics and exception/support procedures."
+    },
+    {
+      "id": "T20",
+      "status": "LATENT",
+      "priority": "P2",
+      "area": "Scientific and operational model calibration",
+      "evidence": "Numerical/model kernels and independent arithmetic references exist; physical adequacy not established",
+      "acceptance": "Retain licensed held-out data, uncertainty/calibration records and second-session validation; quantify ETA/domain/model errors."
+    },
+    {
+      "id": "T21",
+      "status": "NOT_STARTED",
+      "priority": "P2",
+      "area": "Trained graph dynamics and navigation policies",
+      "evidence": "No retained trained PhysGTO or vessel-policy checkpoints/qualified datasets",
+      "acceptance": "If commercially needed, establish dataset rights, training/reproducibility/holdout pipeline and model-registry qualification before deployment."
+    },
+    {
+      "id": "T22",
+      "status": "NOT_STARTED",
+      "priority": "P2",
+      "area": "Hardware, autopilot and communication-denied autonomy",
+      "evidence": "Fleet/ship kernels remain advisory; no equipment gateway or field qualification",
+      "acceptance": "Begin a separately scoped hardware/simulator-in-loop program with authentication, limits, emergency stop and field acceptance."
+    },
+    {
+      "id": "T23",
+      "status": "NOT_STARTED",
+      "priority": "P2",
+      "area": "Full IFC and generative rendering",
+      "evidence": "OBJ parsing/orthographic projection and deterministic brief exist; no IFC or trained renderer",
+      "acceptance": "Define required IFC subset and renderer; retain source correspondence and label generated imagery as derived."
+    },
+    {
+      "id": "T24",
+      "status": "NOT_STARTED",
+      "priority": "P2",
+      "area": "Advanced scientific/proof parity",
+      "evidence": "Source inventory lists absent continuous intrinsic solver, general nonlinear manifold fusion and proof verification backends",
+      "acceptance": "Select justified methods individually, implement versioned bounded contracts and independent scientific validation; do not count diagrams as implementation."
+    },
+    {
+      "id": "T25",
+      "status": "PARTIAL",
+      "priority": "P2",
+      "area": "Source provenance and licensing closure",
+      "evidence": "Some uploaded sources unavailable; some donors have no root license; source audits distinguish originals/fallbacks",
+      "acceptance": "Obtain missing archive evidence and any necessary permissions; keep exact source equivalence and data-use rights separate."
+    },
+    {
+      "id": "T26",
+      "status": "PARTIAL",
+      "priority": "P1",
+      "area": "Documentation and release evidence consistency",
+      "evidence": "Current guides coexist with historical dirty-source image and pre-schema0005 recovery receipts",
+      "acceptance": "Publish a commit-bound capability/release index; date all snapshots and prevent old green receipts from satisfying current release gates."
+    },
+    {
+      "id": "T27",
+      "status": "NOT_STARTED",
+      "priority": "P2",
+      "area": "Full hosted browser-to-production-storage qualification",
+      "evidence": "Fresh browser uses controlled gateway peers; backend uses disposable local real services",
+      "acceptance": "Exercise one continuous browser \u2192 real IdP \u2192 gateway \u2192 API \u2192 supervisor/executor \u2192 PostgreSQL/R2 \u2192 governed read path on approved hosted staging."
+    }
+  ],
+  "scope": "All tracked file paths and Markdown links inventoried; targeted critical-path source/doc review, not equal-depth line review of all files. No production code repaired.",
+  "verification": {
+    "backend": {
+      "tests": 894,
+      "passed": 892,
+      "skipped": 2,
+      "failed": 0,
+      "runtime": "Node22.23.4",
+      "durationMs": 110975.862672,
+      "scope": "Disposable password-authenticated PostgreSQL16.10 and SeaweedFS3.97 S3; all76 operational kernels plus source/request capture, tenant role, queue, isolated execution, custody, audit/outbox and governed reads."
+    },
+    "frontend": {
+      "testsPassed": 345,
+      "productionBuild": "passed"
+    },
+    "nodeRuntimeRehearsals": 84,
+    "typescript": "passed",
+    "fullEslint": "passed",
+    "backendProductionBuild": "passed",
+    "pythonTestsPassed": 2,
+    "reportTestsPassed": 7,
+    "rustNative": "unavailable: cargo not found, exit127",
+    "juliaNative": "unavailable: julia not found, exit127",
+    "hostedCI": "unverified: GitHub API403",
+    "shadow": "passed; HELD/UNADMITTED/executed:false",
+    "browser": {
+      "capturePreviewRaces": {
+        "result": "passed",
+        "checkCount": 9,
+        "pageErrors": [],
+        "outboundRequests": [],
+        "scope": "Actual source-computed facility receipt through local imported-result UI; controlled synthetic same-origin acquisition responses test client review/retry/format/byte binding. No live provider, PostgreSQL/S3 execution, tenant authentication or production deployment is established by this browser check."
+      },
+      "nativeReceiptImports": {
+        "result": "passed",
+        "checkCount": 9,
+        "pageErrors": [],
+        "outboundRequests": [],
+        "scope": "Actual source computations for all nine new methods rendered in the existing production-built INSTRUMENTS UI via local result-file import. Job/result envelopes are synthetic display fixtures with unauthenticated import custody, not live gateway/PostgreSQL/S3/worker or production deployment evidence. No source edits/builds/dependency installations."
+      }
+    },
+    "limits": [
+      "Browser capture responses use controlled same-origin gateway peers; backend uses real disposable local services. No continuous hosted browser\u2192realIdP\u2192gateway\u2192API\u2192R2 deployment was exercised.",
+      "No current restore, production load/soak, image signature/scan or external alert delivery exercised.",
+      "No dependency installation, production fix or deployment performed."
+    ],
+    "logSha256": {
+      "orphic-audit-backend.log": "03efef569e987fcb1bdedc8a6af30f0fcd4a5c047bc2a18c498c0faa596172a2",
+      "orphic-audit-frontend.log": "8397ff3d951aef0fc686b9ac286d039572d84db5b177c4eda4521625cbc36c8e",
+      "orphic-audit-build.log": "745e71314843acef3e0e9b136583a0cf32ba2f6d4226aae780ee531a70de4b94",
+      "orphic-audit-runtime.json": "295540ef1e3fb889eec12703e7e55cb681a311dfed120af22f5c3709effe40cb",
+      "orphic-audit-browser.log": "d6cd4391f9ab9660109ab83cd0bd6704d9ce2c5922a79c8107fdfa6c8b4f3ebd",
+      "orphic-audit-browser-all.log": "2ecac6a816226e4d8cb77eaf6565e2749fc965b122b1ffa4186c6c6b873674ac"
+    }
+  }
+}

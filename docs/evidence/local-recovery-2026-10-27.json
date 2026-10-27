@@ -1,0 +1,65 @@
+{
+  "contract": "pilot.local-recovery-rehearsal.v1",
+  "sourceCommit": "4ed1877f34ab90b7bca708fecb5040d82a0fa584",
+  "sourceDirty": true,
+  "implementationFiles": {
+    "scripts/rehearse-local-recovery.ts": "055f742266a9b2ca20f77c42db8e64f802976f629b641285d3bf7ebd0efa8a43",
+    "scripts/pilot-crypt.ts": "3e9d759d21b25937fe806c841278a46a6877434787907e32d80df7dbf947f420",
+    "scripts/pilot-object-snapshot.ts": "1e95ec789cd1fc06527b642b361ea0c0b482402e5c2d72651775a733acbedcd3",
+    "scripts/pilot-journal-snapshot.ts": "25275ec659357a134e8c9cc47d3baf4e6822730a969ddb9bf20fe65b2a94ef62",
+    "src/scaling/postgres.ts": "c496e1889346e991209b4c6074ed3830c6ecdb30777a004ac6b52a7539f72c95",
+    "src/pilot/object-store.ts": "b963bcff2a122d0e7edf8bd033070511b03f58c274c57fa976d17f36b0a0bc24",
+    "src/pilot/governed-compute.ts": "3dd7087a78d5ea477e4634e806647041416e8b52cfc93d27e60f72a2921ceebb"
+  },
+  "generatedAt": "2026-10-27T17:05:22.703Z",
+  "result": "passed",
+  "schema": {
+    "schemaVersion": "0005",
+    "tables": 17,
+    "contracts": 87,
+    "tenants": 1,
+    "auditRecords": 1,
+    "succeededJobs": 1,
+    "publishedOutbox": 1,
+    "artifactLineage": 1
+  },
+  "objectSnapshot": {
+    "contract": "pilot.object-snapshot.v1",
+    "operation": "export",
+    "bucket": "recovery-source-a3d0c405b87448d3a4cb4c02a4c5ac79",
+    "objects": 4,
+    "result": "passed"
+  },
+  "objectRestore": {
+    "contract": "pilot.object-restore.v1",
+    "operation": "import",
+    "bucket": "recovery-target-a3d0c405b87448d3a4cb4c02a4c5ac79",
+    "objects": 4,
+    "restored": 4,
+    "duplicates": 0,
+    "result": "passed"
+  },
+  "repeatedRestore": {
+    "contract": "pilot.object-restore.v1",
+    "operation": "import",
+    "bucket": "recovery-target-a3d0c405b87448d3a4cb4c02a4c5ac79",
+    "objects": 4,
+    "restored": 0,
+    "duplicates": 4,
+    "result": "passed"
+  },
+  "journalHeadPreserved": true,
+  "encryptedArchiveSha256": "01b635df6eb3b256f1b298f637125fceb728d2bef5f74bdf4d000f45f9b022a1",
+  "authenticationFailureRefused": true,
+  "tamperedSnapshotRefused": true,
+  "foreignTenantObjectReadRefused": true,
+  "completedResultRestored": true,
+  "readCustodyPreserved": true,
+  "artifactLineagePreserved": true,
+  "syntheticImageBindings": true,
+  "durationMs": 1323,
+  "productionQualified": false,
+  "limitations": [
+    "Synthetic quiescent catalog, completed isolated Node job, encrypted source/request/result, read receipt and published journal/outbox. This is not live R2, hosted IAM/bucket-lock proof, a production Unix-socket/container topology, cross-region failure, PITR or production RPO/RTO acceptance."
+  ]
+}

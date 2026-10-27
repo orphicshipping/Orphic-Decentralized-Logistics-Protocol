@@ -1,0 +1,44 @@
+import assert from "node:assert/strict"
+import test from "node:test"
+import { assessReleaseReadiness, parseReleaseOverlay, RELEASE_IMAGE_NAMES, RELEASE_SERVICES } from "../src/pilot/release-readiness"
+
+function fixture() {
+  const images = Object.fromEntries(RELEASE_IMAGE_NAMES.map((name, index) => [name, `sha256:${String(index + 1).repeat(64)}`]))
+  return { head: "a".repeat(40), dirty: false, lock: { contract: "pilot.image-lock.v1", source: { commit: "a".repeat(40), dirty: false }, images },
+    availableImages: Object.values(images), overlayImages: Object.fromEntries(Object.entries(RELEASE_SERVICES).map(([service, name]) => [service, images[name]])) }
+}
+test("all six locally available current-source images and thirteen service bindings are required", () => {
+  const request = fixture(), before = structuredClone(request), result = assessReleaseReadiness(request)
+  assert.equal(result.status, "READY_FOR_REHEARSAL"); assert.equal(result.productionAuthorized, false)
+  assert.deepEqual(result.issues, []); assert.deepEqual(request, before)
+})
+test("missing historical Node image blocks worker, publisher and installer launch", () => {
+  const input = fixture(); input.availableImages = input.availableImages.filter((image) => image !== input.lock.images.node)
+  assert.ok(assessReleaseReadiness(input).issues.includes("IMAGE_NOT_AVAILABLE:node"))
+})
+test("every required service must exactly match its release lock, including all secret-free executors", () => {
+  for (const service of Object.keys(RELEASE_SERVICES)) {
+    const input = fixture(); delete input.overlayImages[service]
+    assert.equal(assessReleaseReadiness(input).status, "BLOCKED", service)
+  }
+})
+test("missing dirty stale malformed and zero-image locks cannot authorize launch", () => {
+  for (const mutation of [
+    (x: ReturnType<typeof fixture>) => { x.dirty = true },
+    (x: ReturnType<typeof fixture>) => { x.lock.source.dirty = true },
+    (x: ReturnType<typeof fixture>) => { x.lock.source.commit = "b".repeat(40) },
+    (x: ReturnType<typeof fixture>) => { x.lock.images.node = `sha256:${"0".repeat(64)}` },
+    (x: ReturnType<typeof fixture>) => { x.lock.images.node = "$(arbitrary-command)" },
+  ]) { const input = fixture(); mutation(input); assert.equal(assessReleaseReadiness(input).status, "BLOCKED") }
+  assert.equal(assessReleaseReadiness({ ...fixture(), lock: null }).status, "BLOCKED")
+})
+
+test("overlay parsing refuses duplicate services and additional execution directives", () => {
+  const input = fixture()
+  const lines = Object.entries(input.overlayImages).map(([service, image]) => `  ${service}: { image: "${image}", build: null }`)
+  const source = `services:\n${lines.join("\n")}\n`
+  assert.deepEqual(parseReleaseOverlay(source), input.overlayImages)
+  for (const invalid of [source + lines[0], source + lines[0] + "\n" + lines[0], source + "  app: {}", source + "volumes: {}", source.replace("services:", "other:"), "x".repeat(16_385)]) {
+    assert.throws(() => parseReleaseOverlay(invalid))
+  }
+})

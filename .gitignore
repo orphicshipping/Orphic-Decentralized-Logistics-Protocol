@@ -14,3 +14,6 @@ artifacts/
 .industrial-data/
 dist-industrial/
 dist-pages/
+
+# Workspace-local native toolchains and compiler caches.
+/.tools/

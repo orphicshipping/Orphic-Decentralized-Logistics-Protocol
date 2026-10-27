@@ -10,7 +10,7 @@
     "test": "npm run test:python && npm run test:rust && npm run test:julia && npm run test:reports && node --import tsx --test tests/*.test.ts",
     "test:reports": "node --import tsx --test scripts/optional-julia/prepare-report.test.ts",
     "test:python": "python3 -m unittest discover -s python/tests -p 'test_*.py'",
-    "test:rust": "cargo test --manifest-path rust/spatial-index/Cargo.toml && cargo build --manifest-path rust/spatial-index/Cargo.toml",
+    "test:rust": "node --import tsx scripts/check-native-runtime.ts rust",
     "test:julia": "julia --project=julia julia/test/runtests.jl",
     "ci": "tsc --noEmit && npm test && npm run inspect && npm run build",
     "evidence": "node --import tsx scripts/write-handoff.ts",
@@ -30,7 +30,9 @@
     "pilot:rehearse-shadow": "node --import tsx scripts/rehearse-shadow-pilot.ts",
     "pilot:verify-images": "node --import tsx scripts/verify-pilot-image-content.ts",
     "pilot:scan-images": "node --import tsx scripts/scan-pilot-images.ts",
-    "pilot:retain-twin": "node --import tsx scripts/retain-twin-projection.ts"
+    "pilot:retain-twin": "node --import tsx scripts/retain-twin-projection.ts",
+    "pilot:release-check": "node --import tsx scripts/check-pilot-release.ts",
+    "pilot:rehearse-recovery": "node --import tsx scripts/rehearse-local-recovery.ts"
   },
   "engines": {
     "node": "22.x"

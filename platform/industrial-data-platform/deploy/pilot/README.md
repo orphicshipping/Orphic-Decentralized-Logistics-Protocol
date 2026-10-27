@@ -97,6 +97,8 @@ Settlement compute is admitted to a non-leaseable staged row before its decision
 
 ## Operations
 
+For a disposable loopback-only recovery exercise independent of the full image set, run `npm run pilot:rehearse-recovery -- /tmp/receipt.json` with the local test service settings described in [the local completion log](../../../../docs/LOCAL-COMPLETION.md). It restores a real completed job, encrypted objects and journal into fresh resources. `npm run pilot:release-check` separately refuses a stale, incomplete or unavailable image set; a recovery pass never overrides that gate.
+
 Run `npm run pilot:backup` for an encrypted PostgreSQL, encrypted-object, and authoritative-journal snapshot. The journal snapshot validates its hash chain and every retained content-addressed blob before it enters the encrypted archive. Run `npm run pilot:restore -- BACKUP.tar.enc` for an isolated PostgreSQL, object, and journal verification rehearsal. The restore command never targets the live database or journal volume.
 
 Recovery requires the journal-complete backup format. Older PostgreSQL-and-object-only archives are rejected because they cannot re-establish the evidence authority.

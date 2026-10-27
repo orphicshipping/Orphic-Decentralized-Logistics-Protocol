@@ -20,12 +20,13 @@
     "backend:dev": "npm --prefix platform/industrial-data-platform run dev",
     "backend:check": "npm --prefix platform/industrial-data-platform run ci",
     "stack:config": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml config",
-    "stack:postgres": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml up -d postgres",
-    "stack:install": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml --profile setup run --rm install",
-    "stack:up": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml up -d",
+    "stack:postgres": "npm run stack:check && docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml up -d postgres",
+    "stack:install": "npm run stack:check && docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml --profile setup run --rm install",
+    "stack:up": "npm run stack:check && docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml up -d",
     "stack:status": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml ps",
     "stack:logs": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml logs --tail=200",
-    "stack:down": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml down"
+    "stack:down": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml -f platform/industrial-data-platform/deploy/pilot/compose.images.yml down",
+    "stack:check": "npm --prefix platform/industrial-data-platform run pilot:release-check"
   },
   "dependencies": {
     "three": "^0.180.0",
