@@ -148,6 +148,29 @@ npm run check    # seam + provenance + types
 npm test         # Node 24 provider, comparison and view-tool regressions
 ```
 
+### Backend, ingestion, and integrated stack
+
+The governed backend and ingestion system lives in
+`platform/industrial-data-platform`. Root commands keep installation and
+operation discoverable:
+
+```sh
+npm run backend:install  # exact backend lockfile
+npm run backend:check    # types, Python/Rust/Julia/Node tests, inspection, build
+npm run backend:dev      # backend on http://localhost:4317
+npm run stack:config     # validate the complete deployment topology
+npm run stack:postgres   # start the database and wait for readiness
+npm run stack:install    # apply schemas, roles, catalogs, and pilot configuration
+npm run stack:up         # twin :4320, backend :4317, reviewer :4318, workers/storage
+npm run stack:status
+```
+
+The complete stack requires the pilot environment and secret files described
+in [`platform/industrial-data-platform/deploy/pilot/README.md`](platform/industrial-data-platform/deploy/pilot/README.md).
+The backend/frontend seam is exercised in CI with the real backend projection
+producer and browser provider, including tenant identity, request purpose,
+canonical digest, CRS, full entity-state coverage, and deterministic reads.
+
 `npm run check` runs the following checks and fails the build on any violation:
 
 | Check | Script | What it enforces |

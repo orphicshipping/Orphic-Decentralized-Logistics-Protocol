@@ -15,7 +15,17 @@
     "dev:scene": "vite --config vite.scene.config.ts --open /scene.html",
     "scene:assets": "node scripts/fetch-scene-models.mjs",
     "build:scene": "npm run check && vite build --config vite.scene.config.ts",
-    "build:industrial": "npm run check && vite build --config vite.industrial.config.ts"
+    "build:industrial": "npm run check && vite build --config vite.industrial.config.ts",
+    "backend:install": "npm --prefix platform/industrial-data-platform ci",
+    "backend:dev": "npm --prefix platform/industrial-data-platform run dev",
+    "backend:check": "npm --prefix platform/industrial-data-platform run ci",
+    "stack:config": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml config",
+    "stack:postgres": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml up -d postgres",
+    "stack:install": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml --profile setup run --rm install",
+    "stack:up": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml up -d",
+    "stack:status": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml ps",
+    "stack:logs": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml logs --tail=200",
+    "stack:down": "docker compose --env-file platform/industrial-data-platform/deploy/pilot/.env.pilot -f platform/industrial-data-platform/deploy/pilot/compose.yml down"
   },
   "dependencies": {
     "three": "^0.180.0",
