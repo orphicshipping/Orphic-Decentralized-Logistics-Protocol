@@ -1,0 +1,8 @@
+{
+  "profile": "local-retained-files",
+  "nodeMajor": 22,
+  "privateBaseImage": null,
+  "privateBaseImageIncluded": false,
+  "closingManifestHash": "1629e278b40c61ee56d742e5d3e78dbc231ec0106746a3c337702ca0c66ed5df",
+  "reproduction": "npm ci && npm test reproduces the engineering qualification on this source tree. It does not rebuild the private base image, which is not in the delivery."
+}

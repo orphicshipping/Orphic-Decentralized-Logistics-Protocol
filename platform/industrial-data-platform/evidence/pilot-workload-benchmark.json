@@ -1,0 +1,55 @@
+{
+  "contract": "pilot.workload-evidence.v1",
+  "generatedAt": "2026-10-26T21:32:20.765Z",
+  "environment": {
+    "platform": "linux",
+    "release": "6.18.55",
+    "node": "v24.19.0",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 5,
+    "totalMemoryBytes": 35743760384,
+    "sourceCommit": "86e0f1ac242a4f4fcc7607d8c02f7d48f410ef6b",
+    "sourceDirty": false
+  },
+  "sourceDigests": {
+    "scripts/benchmark-pilot.ts": "9a5c994b0524487fb8f935bb3e0a34928613dc9aac60a14bbc564d9a92cb281d",
+    "src/scaling/catalog.ts": "c0c43b2545a9e833a51d4ed4e18c0e98a38c3844e38b473063cb62d53022983b",
+    "src/scaling/contracts.ts": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599",
+    "src/scaling/queue.ts": "8066e4ce5c028e181163c223eb93dc93fcda8a99b9f1f26b4aca6e351e066da6",
+    "package-lock.json": "985405d67f8eed7cb3bfdf8234a649cc7239823f0ab07da75d48f740470879da"
+  },
+  "workload": {
+    "kind": "synthetic-in-memory-enqueue",
+    "jobs": 10000,
+    "payloadLimitBytes": 4096,
+    "maxActive": 32
+  },
+  "durationMs": 590.686456,
+  "enqueuePerSecond": 16929.455379285013,
+  "latencyMs": {
+    "p50": 0.02382599999998547,
+    "p95": 0.07770700000003217,
+    "p99": 0.2857010000000173,
+    "max": 21.033569
+  },
+  "memory": {
+    "rssBeforeBytes": 48562176,
+    "rssAfterBytes": 92393472,
+    "rssDeltaBytes": 43831296
+  },
+  "guarantees": {
+    "allJobsRetained": true,
+    "measuredSourcesUnchanged": true,
+    "diskStateUsed": false,
+    "productionLimitsChanged": false,
+    "operatorHistoryAccessed": false
+  },
+  "referencePattern": {
+    "repository": "orphicsystems/Notations-State-Ledger",
+    "commit": "4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec",
+    "script": "scripts/benchmark-state-kernel.mjs"
+  },
+  "authority": "measurement-only",
+  "thresholdsApproved": false
+}

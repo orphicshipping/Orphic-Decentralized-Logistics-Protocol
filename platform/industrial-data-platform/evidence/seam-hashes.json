@@ -1,0 +1,76 @@
+{
+  "seams": [
+    {
+      "id": "intake.daf",
+      "existingSeam": "seams/intake.daf.json",
+      "sha256": "5ca5a5fa07a7fcf74fd8335ad88e3bbe518ed79b99bdb31167b545609278f569",
+      "bytes": 263
+    },
+    {
+      "id": "intake.scout",
+      "existingSeam": "seams/intake.scout.json",
+      "sha256": "843666739caded858032585f1dbeed6b6269310989f77df1efb8b56b0eec7796",
+      "bytes": 212
+    },
+    {
+      "id": "ledger.custody",
+      "existingSeam": "seams/ledger.custody.json",
+      "sha256": "9c87c35c1d8348934f337fd69997f4a8a38ab5b946f78d9d08146c11239d3dee",
+      "bytes": 227
+    },
+    {
+      "id": "ledger.admission",
+      "existingSeam": "seams/ledger.admission.json",
+      "sha256": "521555d4321c8f401ffa2327de0a7c8abc1a3ab35de58949776fd2c22756c782",
+      "bytes": 207
+    },
+    {
+      "id": "backbone.geometry",
+      "existingSeam": "seams/backbone.geometry.json",
+      "sha256": "6cf3cca76cf181bb94bdb4ef41dff5b9251a5a4276b5abf742ecfdf1b7747ee7",
+      "bytes": 286
+    },
+    {
+      "id": "backbone.relationship",
+      "existingSeam": "seams/backbone.relationship.json",
+      "sha256": "d30ea3d45ee766953b43e26991e98aed0f858f0d65807a33887964f3ead4ed7e",
+      "bytes": 278
+    },
+    {
+      "id": "backbone.publisher",
+      "existingSeam": "seams/backbone.publisher.json",
+      "sha256": "29f3b7e4710256afc1b37c270f1f15fae6e961c2385fa375067389c51a5f5f28",
+      "bytes": 286
+    },
+    {
+      "id": "ncp.execution",
+      "existingSeam": "seams/ncp.execution.json",
+      "sha256": "a161d32530ad28d2f8e5ecc230fef1c5fa112abd9cd48274518dfe449ea1cb89",
+      "bytes": 229
+    },
+    {
+      "id": "retrieval.exact-scan",
+      "existingSeam": "seams/retrieval.exact-scan.json",
+      "sha256": "2732d2cb448693dca446529033d8aa96d9ab67980eb758d67883235396baa170",
+      "bytes": 217
+    },
+    {
+      "id": "retrieval.projection",
+      "existingSeam": "seams/retrieval.projection.json",
+      "sha256": "980c0779322e5f3f7566ed8d38669c53ad680960e68045d8ddbf969e33eff0ac",
+      "bytes": 240
+    },
+    {
+      "id": "identity.policy-owner",
+      "existingSeam": "seams/identity.policy-owner.json",
+      "sha256": "8caa0d8d504f50a37ee097079cdf4ef68fc361017174639ff568384ff754d120",
+      "bytes": 245
+    },
+    {
+      "id": "wls.release",
+      "existingSeam": "seams/wls.release.json",
+      "sha256": "9d666d76cfa5b5156e69dd18d4ffc5b00b1f23ba6ba73d54a6d7f66b799bb654",
+      "bytes": 201
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "id": "intake.scout",
+  "role": "existing-seam",
+  "contract": "Parse field assertions from a permitted document. Parsing writes no admission.",
+  "implementation": "src/foundation/method-field-extract.ts"
+}

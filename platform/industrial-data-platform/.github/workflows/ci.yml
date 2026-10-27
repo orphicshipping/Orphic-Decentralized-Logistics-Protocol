@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: typecheck, tests, handoff, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The database password below is a disposable rehearsal value. It is not a production credential.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: closure
+          POSTGRES_PASSWORD: closure-rehearsal
+          POSTGRES_DB: ledger_rehearsal
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U closure -d ledger_rehearsal"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: python/requirements.txt
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13.2"
+          arch: x64
+      - name: postgresql client for the isolated migration rehearsal
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - run: python3 -m pip install -r python/requirements.txt
+      - run: cargo --version
+      - run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+      - run: npm ci
+      - run: npm run ci
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          CLOSURE_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_rehearsal

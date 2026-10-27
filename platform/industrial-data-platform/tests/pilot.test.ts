@@ -1,0 +1,330 @@
+import assert from "node:assert/strict"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import test from "node:test"
+
+import { GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectCommand, type PutObjectCommandInput, type S3Client } from "@aws-sdk/client-s3"
+import { exportJWK, generateKeyPair, SignJWT } from "jose"
+
+import { isFoundationError } from "../src/foundation/canonical"
+import { evaluatePilotApprovals, PILOT_APPROVALS, type PilotApproval } from "../src/pilot/approval"
+import { authenticatePilotRequest } from "../src/pilot/auth"
+import { authorizeEstimatedCost } from "../src/pilot/cost-control"
+import { loadPilotConfig, loadPilotReviewerConfig } from "../src/pilot/config"
+import { PilotLifecycle } from "../src/pilot/lifecycle"
+import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
+import { parsePilotRequestBytes } from "../src/pilot/request-json"
+import { pilotRehearsalPayload, verifyPilotRehearsalOutput } from "../src/pilot/rehearsal"
+import { createShadowPilotAction, runShadowPilot } from "../src/pilot/shadow"
+import { parseStrictJson } from "../src/pilot/strict-json"
+import { PilotTelemetry } from "../src/pilot/telemetry"
+import { GET as pilotLiveness } from "../src/app/api/pilot/live/route"
+import { repoRoot } from "./support"
+
+test("pilot authentication verifies issuer, audience, tenant, and roles", async () => {
+  const { privateKey, publicKey } = await generateKeyPair("RS256")
+  const jwk = await exportJWK(publicKey)
+  const now = Math.floor(Date.now() / 1000)
+  const token = await new SignJWT({ tenant_id: "tenant-a", roles: ["pilot:shadow"], client_id: "browser" })
+    .setProtectedHeader({ alg: "RS256", kid: "pilot-test" })
+    .setSubject("operator-1")
+    .setIssuer("https://identity.example.test/")
+    .setAudience("pilot")
+    .setIssuedAt(now)
+    .setExpirationTime(now + 300)
+    .sign(privateKey)
+  const config = { issuer: "https://identity.example.test/", audience: "pilot", jwksUrl: "https://identity.example.test/jwks", tenantClaim: "tenant_id", rolesClaim: "roles" }
+  const principal = await authenticatePilotRequest(new Request("https://pilot.test/api", { headers: { authorization: `Bearer ${token}`, "x-tenant-id": "tenant-a" } }), config, ["pilot:shadow"], publicKey)
+  assert.equal(principal.tenantId, "tenant-a")
+  assert.equal(principal.assurance, "oidc-verified")
+  assert.equal(jwk.kty, "RSA")
+  await assert.rejects(
+    authenticatePilotRequest(new Request("https://pilot.test/api", { headers: { authorization: `Bearer ${token}`, "x-tenant-id": "tenant-b" } }), config, ["pilot:shadow"], publicKey),
+    (error: unknown) => isFoundationError(error) && error.code === "tenant-mismatch",
+  )
+  await assert.rejects(
+    authenticatePilotRequest(new Request("https://pilot.test/api", { headers: { authorization: "Bearer local.ada", "x-tenant-id": "tenant-a" } }), config, [], publicKey),
+    (error: unknown) => isFoundationError(error) && error.code === "fixture-token-refused",
+  )
+})
+
+test("pilot configuration reads secrets from files and refuses weak boundaries", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pilot-config-"))
+  try {
+    const values = {
+      database: "postgresql://pilot@postgres/pilot",
+      metrics: "metrics-secret",
+      access: "access-key",
+      object: "object-secret",
+      encryption: Buffer.alloc(32, 7).toString("base64"),
+    }
+    const env: NodeJS.ProcessEnv = {
+      ...process.env,
+      PILOT_DATABASE_URL_FILE: write(root, "database", values.database),
+      PILOT_REVIEWER_DATABASE_URL_FILE: write(root, "reviewer-database", "postgresql://pilot_reviewer@postgres/pilot"),
+      PILOT_METRICS_TOKEN_FILE: write(root, "metrics", values.metrics),
+      PILOT_OBJECT_ACCESS_KEY_FILE: write(root, "access", values.access),
+      PILOT_OBJECT_SECRET_KEY_FILE: write(root, "object", values.object),
+      PILOT_OBJECT_ENCRYPTION_KEY_FILE: write(root, "encryption", values.encryption),
+      PILOT_SERVICE_ID: "pilot-test",
+      PILOT_OIDC_ISSUER: "https://identity.example.test/",
+      PILOT_OIDC_AUDIENCE: "pilot",
+      PILOT_OBJECT_ENDPOINT: "http://minio:9000",
+      PILOT_OBJECT_BUCKET: "pilot-evidence",
+    }
+    const config = loadPilotConfig(env)
+    assert.equal(config.databaseUrl, values.database)
+    assert.equal(loadPilotReviewerConfig(env).databaseUrl, "postgresql://pilot_reviewer@postgres/pilot")
+    assert.equal(config.objectStore.encryptionKey.length, 32)
+    assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_ISSUER: "http://identity.example.test/" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
+    assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_JWKS_URL: "http://identity.example.test/jwks" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
+    const r2 = loadPilotConfig({
+      ...env,
+      PILOT_OBJECT_PROVIDER: "r2",
+      PILOT_OBJECT_ENDPOINT: "https://account.r2.cloudflarestorage.com",
+      PILOT_OBJECT_RETENTION_MODE: "bucket-lock",
+      PILOT_OBJECT_RETENTION_POLICY_ID: "pilot-evidence-30d",
+    })
+    assert.equal(r2.objectStore.region, "auto")
+    assert.equal(r2.objectStore.retentionMode, "bucket-lock")
+    assert.throws(
+      () => loadPilotConfig({ ...env, PILOT_OBJECT_PROVIDER: "r2", PILOT_OBJECT_ENDPOINT: "https://account.r2.cloudflarestorage.com" }),
+      (error: unknown) => isFoundationError(error) && error.code === "pilot-config",
+    )
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("object results are tenant-prefixed, encrypted, immutable, and digest-checked", async () => {
+  const fake = new FakeS3()
+  const store = new PilotObjectStore({
+    provider: "minio",
+    endpoint: "http://minio:9000",
+    region: "us-east-1",
+    bucket: "pilot-evidence",
+    accessKeyId: "access",
+    secretAccessKey: "secret",
+    encryptionKey: Buffer.alloc(32, 3),
+    kmsKeyId: null,
+    retentionDays: 30,
+    retentionMode: "object-lock",
+    retentionPolicyId: null,
+    forcePathStyle: true,
+  }, fake as unknown as S3Client)
+  await store.health()
+  const retained = await store.putJson("tenant-a", "compute/job-1/result.json", { secret: "plaintext-marker" }, new Date("2026-10-26T00:00:00Z"))
+  assert.equal(retained.key, "tenants/tenant-a/compute/job-1/result.json")
+  assert.equal(fake.body.includes(Buffer.from("plaintext-marker")), false)
+  assert.equal(fake.putInput?.ObjectLockMode, "GOVERNANCE")
+  assert.deepEqual(await store.getJson("tenant-a", "compute/job-1/result.json"), { secret: "plaintext-marker" })
+  await assert.rejects(store.getJson("tenant-b", "compute/job-1/result.json"), (error: unknown) => isFoundationError(error) && error.code === "object-integrity")
+  assert.equal((await store.putJson("tenant-a", "compute/job-1/result.json", { secret: "plaintext-marker" })).duplicate, true)
+  await assert.rejects(store.putJson("tenant-a", "compute/job-1/result.json", { secret: "different" }), (error: unknown) => isFoundationError(error) && error.code === "object-conflict")
+  assert.throws(() => tenantKey("tenant-a", "../escape"), (error: unknown) => isFoundationError(error) && error.code === "object-key")
+})
+
+test("Cloudflare R2 uses external bucket locks instead of unsupported S3 object-lock headers", async () => {
+  const fake = new FakeS3()
+  const store = new PilotObjectStore({
+    provider: "r2",
+    endpoint: "https://account.r2.cloudflarestorage.com",
+    region: "auto",
+    bucket: "pilot-evidence",
+    accessKeyId: "access",
+    secretAccessKey: "secret",
+    encryptionKey: Buffer.alloc(32, 4),
+    kmsKeyId: null,
+    retentionDays: 30,
+    retentionMode: "bucket-lock",
+    retentionPolicyId: "pilot-evidence-30d",
+    forcePathStyle: true,
+  }, fake as unknown as S3Client)
+  await store.putJson("tenant-a", "r2/result.json", { retained: true }, new Date("2026-10-26T00:00:00Z"))
+  assert.equal(fake.putInput?.ObjectLockMode, undefined)
+  assert.equal(fake.putInput?.ObjectLockRetainUntilDate, undefined)
+  assert.equal(fake.putInput?.Metadata?.["retention-mode"], "bucket-lock")
+  assert.equal(fake.putInput?.Metadata?.["retention-policy"], "pilot-evidence-30d")
+})
+
+test("shadow decisions remain held while commercial approvals are absent", () => {
+  const input = { runId: "run-1", tenantId: "tenant-a", corridor: "huron-south" as const, commodity: "PE-HD-4360" as const, sourceObservationIds: ["obs-1", "obs-2"], candidateMarginUsd: 125 }
+  const action = createShadowPilotAction(input)
+  assert.deepEqual(evaluatePilotApprovals([], action).missing.sort(), ["operations-readiness", "recovery-exercise", "security-review", "source-rights"])
+  const result = runShadowPilot({ ...input, approvals: [], at: new Date().toISOString() })
+  assert.equal(result.proposedDecision, "would-quote")
+  assert.equal(result.operationalDecision, "HELD")
+  assert.equal(result.executed, false)
+  assert.equal(result.admission, "UNADMITTED")
+  assert.equal(result.action.actionDigest, action.actionDigest)
+  assert.throws(() => authorizeEstimatedCost({ estimatedMicrousd: 2, spentMicrousd: 9, reservedMicrousd: 0, monthlyLimitMicrousd: 10 }), (error: unknown) => isFoundationError(error) && error.code === "cost-budget")
+})
+
+test("pilot reviews authorize one exact tenant action and never execute a shadow decision", () => {
+  const at = new Date("2026-10-26T12:00:00.000Z")
+  const input = { runId: "run-bound", tenantId: "tenant-a", corridor: "huron-south" as const, commodity: "PE-HD-4360" as const, sourceObservationIds: ["obs-2", "obs-1", "obs-1"], candidateMarginUsd: 125 }
+  const action = createShadowPilotAction(input)
+  const approvals = PILOT_APPROVALS.map((kind): PilotApproval => ({
+    kind,
+    tenantId: action.tenantId,
+    actionDigest: action.actionDigest,
+    scope: action.scope,
+    purpose: action.purpose,
+    approvedBy: `owner-${kind}`,
+    approverRole: `${kind}-owner`,
+    evidenceDigest: "a".repeat(64),
+    approvedAt: "2026-10-26T10:00:00.000Z",
+    expiresAt: "2026-10-27T10:00:00.000Z",
+  }))
+  assert.equal(evaluatePilotApprovals(approvals, action, at).ready, true)
+
+  const changedAction = createShadowPilotAction({ ...input, candidateMarginUsd: 126 })
+  assert.equal(evaluatePilotApprovals(approvals, changedAction, at).ready, false)
+  assert.equal(evaluatePilotApprovals(approvals.map((approval) => ({ ...approval, tenantId: "tenant-b" })), action, at).ready, false)
+
+  const result = runShadowPilot({ ...input, approvals, at: at.toISOString() })
+  assert.equal(result.approvalGate.ready, true)
+  assert.equal(result.operationalDecision, "HELD")
+  assert.equal(result.executed, false)
+  assert.deepEqual(result.sourceObservationIds, ["obs-1", "obs-2"])
+  assert.throws(
+    () => evaluatePilotApprovals([{ ...approvals[0], approvedAt: "not-a-date" }], action, at),
+    (error: unknown) => isFoundationError(error) && error.code === "pilot-approval",
+  )
+})
+
+test("runtime rehearsal fixtures retain the non-authoritative boundary", () => {
+  for (const runtime of ["node", "python", "rust", "julia"] as const) assert.ok(pilotRehearsalPayload(runtime))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("node", { contract: "cost.volume-breakpoint", admission: "UNADMITTED", authoritative: false }))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("python", { observation: { contract: "decision.observation", review: "unreviewed" } }))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("rust", { contract: "spatial.rtree", authoritative: false }))
+  assert.doesNotThrow(() => verifyPilotRehearsalOutput("julia", { contract: "projection.corridor-delay.julia", admission: "UNADMITTED", authoritative: false }))
+  assert.throws(() => verifyPilotRehearsalOutput("rust", { contract: "spatial.rtree", authoritative: true }), /non-authoritative boundary/)
+})
+
+test("native runtime JSON rejects duplicate members and ambiguous values", () => {
+  assert.equal(
+    JSON.stringify(parseStrictJson('{"outer":{"value":1},"items":[true,null,"ok"]}')),
+    '{"outer":{"value":1},"items":[true,null,"ok"]}',
+  )
+  assert.throws(() => parseStrictJson('{"value":1,"value":2}'), /Duplicate JSON object member/)
+  assert.throws(() => parseStrictJson('{"value":1} trailing'), /Unexpected trailing data/)
+  assert.throws(() => parseStrictJson('{"value":1e999}'), /finite range/)
+  assert.throws(() => parseStrictJson('{"value":"\\u12xz"}'), SyntaxError)
+})
+
+test("pilot request JSON rejects duplicate members and invalid UTF-8", () => {
+  assert.equal(parsePilotRequestBytes(Buffer.from('{"runId":"one"}', "utf8")).runId, "one")
+  assert.throws(
+    () => parsePilotRequestBytes(Buffer.from('{"runId":"one","runId":"two"}', "utf8")),
+    (error: unknown) => isFoundationError(error) && error.code === "pilot-json",
+  )
+  assert.throws(
+    () => parsePilotRequestBytes(Uint8Array.from([0xc3, 0x28])),
+    (error: unknown) => isFoundationError(error) && error.code === "pilot-json",
+  )
+})
+
+test("pilot lifecycle withdraws readiness before termination", () => {
+  const lifecycle = new PilotLifecycle()
+  assert.equal(lifecycle.isDraining(), false)
+  lifecycle.beginDrain()
+  assert.equal(lifecycle.isDraining(), true)
+})
+
+test("pilot deployment metadata blocks external fonts and defines hardened services", () => {
+  const layout = fs.readFileSync(path.join(repoRoot, "src/app/layout.tsx"), "utf8")
+  const compose = fs.readFileSync(path.join(repoRoot, "deploy/pilot/compose.yml"), "utf8")
+  const dockerfile = fs.readFileSync(path.join(repoRoot, "Dockerfile"), "utf8")
+  const nodeDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.node"), "utf8")
+  const pythonDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.python"), "utf8")
+  const rustDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.rust"), "utf8")
+  const juliaDockerfile = fs.readFileSync(path.join(repoRoot, "deploy/pilot/workers/Dockerfile.julia"), "utf8")
+  const juliaProject = fs.readFileSync(path.join(repoRoot, "julia/Project.toml"), "utf8")
+  const imageScanner = fs.readFileSync(path.join(repoRoot, "scripts/scan-pilot-images.ts"), "utf8")
+  const imageBuilder = fs.readFileSync(path.join(repoRoot, "scripts/build-pilot-images.sh"), "utf8")
+  const imageContentVerifier = fs.readFileSync(path.join(repoRoot, "scripts/verify-pilot-image-content.ts"), "utf8")
+  assert.equal(layout.includes("next/font/google"), false)
+  assert.match(compose, /PILOT_DEPLOYMENT: "true"/)
+  assert.match(compose, /no-new-privileges:true/)
+  assert.match(compose, /cap_drop: \[ALL\]/)
+  assert.match(compose, /stop_grace_period: 75s/, "Workers need enough drain time for the longest declared kernel timeout.")
+  assert.match(compose, /stop_grace_period: 30s/, "The application needs a bounded window to publish drain state before termination.")
+  assert.match(compose, /PILOT_APP_DRAIN_MS: "20000"/, "The application drain interval must remain shorter than its container stop grace period.")
+  assert.match(compose, /api\/pilot\/health/, "The application container must use dependency-aware readiness.")
+  assert.match(dockerfile, /USER app/)
+  assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
+  assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
+  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+    assert.doesNotMatch(source, /^# syntax=/m, "Pilot builds must use the bundled BuildKit frontend instead of pulling one at build time.")
+  }
+  assert.match(imageBuilder, /PILOT_BUILD_ATTEMPTS:-3/, "The release build must retry transient registry failures with a bounded default.")
+  assert.match(imageBuilder, /attempts > 10/, "The release build retry count must remain bounded.")
+  assert.match(imageContentVerifier, /check-state-kernel-traces\.mjs/, "Final image checks must retain the pinned reference pattern.")
+  assert.match(imageContentVerifier, /forbidden development paths/, "Final image checks must reject development-only content.")
+  assert.match(imageContentVerifier, /requiredFiles/, "Final image checks must prove runtime-read files are present.")
+  for (const source of [nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+    assert.doesNotMatch(source, /COPY --chown=10001:10001 \. \./, "Worker images must use an explicit runtime allowlist.")
+  }
+  assert.match(nodeDockerfile, /COPY --chown=10001:10001 deploy\/pilot\/workers\/package\.json/, "The non-root Node worker must be able to read package metadata.")
+  assert.match(pythonDockerfile, /COPY --chown=10001:10001 deploy\/pilot\/workers\/package\.json/, "The non-root Python worker must be able to read package metadata.")
+  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot:\/tmp\/julia-depot/, "Julia must load immutable precompiled packages before using writable scratch space.")
+  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/payload\/opt\/julia-depot julia --project=\/payload\/app\/julia/, "Julia dependencies must be installed in the persistent image depot.")
+  assert.match(juliaDockerfile, /mount=type=bind,source=\.,target=\/context,ro/, "Julia runtime inputs must be assembled in one bounded payload layer.")
+  assert.match(juliaDockerfile, /COPY --from=payload \/payload \//, "Julia must add its complete runtime payload in one final VFS-compatible layer.")
+  assert.match(juliaDockerfile, /USER 10001:10001/, "Julia must execute as the numeric non-root service identity.")
+  assert.match(juliaProject, /Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"/, "Every Julia package imported by the runtime must be declared and precompiled into the immutable depot.")
+  assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")
+  assert.match(imageScanner, /\["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"/, "The image scanner must pass configured proxy settings to the isolated scanner.")
+  assert.match(compose, /PILOT_NPM_REGISTRY:-https:\/\/registry\.npmjs\.org\//, "Pilot builds need an explicit default npm registry.")
+  assert.match(compose, /PILOT_NPM_REPLACE_REGISTRY_HOST:-never/, "Registry failover must remain opt-in.")
+  assert.match(compose, /PILOT_NODE_BASE_IMAGE:-node:22\.23\.4-bookworm-slim/, "The Node base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /PILOT_PYTHON_BASE_IMAGE:-python:3\.12\.12-slim-bookworm/, "The Python base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /PILOT_RUST_BASE_IMAGE:-rust:1\.99\.1-bookworm/, "The Rust base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /PILOT_JULIA_BASE_IMAGE:-julia:1\.13\.2-bookworm/, "The Julia base must be pinned and explicitly overridable by immutable ID or digest.")
+  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+    assert.match(source, /ARG NPM_CONFIG_REGISTRY/, "Every npm-consuming image must accept the locked registry override.")
+    assert.match(source, /ARG NPM_CONFIG_REPLACE_REGISTRY_HOST/, "Every npm-consuming image must accept explicit registry-host replacement.")
+  }
+  const telemetry = new PilotTelemetry()
+  telemetry.increment("pilot_test_total", { tenant: "tenant-a" })
+  assert.match(telemetry.prometheus(), /pilot_test_total\{tenant="tenant-a"\} 1/)
+})
+
+test("pilot liveness is dependency-free and non-authoritative", async () => {
+  const response = await pilotLiveness()
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get("cache-control"), "no-store")
+  assert.deepEqual(await response.json(), { status: "live", mode: "shadow", authority: "none" })
+})
+
+function write(root: string, name: string, value: string): string {
+  const file = path.join(root, name)
+  fs.writeFileSync(file, value)
+  return file
+}
+
+class FakeS3 {
+  body = Buffer.alloc(0)
+  metadata: Record<string, string> = {}
+  putInput: PutObjectCommandInput | null = null
+
+  async send(command: unknown): Promise<Record<string, unknown>> {
+    if (command instanceof HeadBucketCommand) return {}
+    if (command instanceof HeadObjectCommand) {
+      if (!this.body.length) throw { $metadata: { httpStatusCode: 404 } }
+      return { Metadata: this.metadata }
+    }
+    if (command instanceof PutObjectCommand) {
+      this.putInput = command.input
+      this.body = Buffer.from(command.input.Body as Uint8Array)
+      this.metadata = command.input.Metadata ?? {}
+      return {}
+    }
+    if (command instanceof GetObjectCommand) {
+      return { Metadata: this.metadata, Body: { transformToByteArray: async () => this.body } }
+    }
+    throw new Error("Unexpected S3 command")
+  }
+}

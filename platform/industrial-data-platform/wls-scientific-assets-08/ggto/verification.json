@@ -1,0 +1,19 @@
+{
+  "gzip_integrity": "PASS",
+  "unique_gagp_header": "PASS",
+  "fixed_width_fields_match_manifest": "PASS",
+  "extracted_line_matches_original": "PASS",
+  "a0_nonzero": "PASS",
+  "a1_nonzero": "PASS",
+  "evaluated_offsets_seconds": [
+    {
+      "elapsed_from_reference_s": 0,
+      "gal_minus_gps_s": "4.831235855800000E-9"
+    },
+    {
+      "elapsed_from_reference_s": 3600,
+      "gal_minus_gps_s": "4.821643528867600E-9"
+    }
+  ],
+  "scope": "Only archive extraction and decimal polynomial checks. Not a live conversion accuracy/validity certification. +3600 evaluation is arithmetic fixture, not independently measured truth."
+}

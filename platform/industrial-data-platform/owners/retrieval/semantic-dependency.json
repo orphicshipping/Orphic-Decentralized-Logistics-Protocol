@@ -1,0 +1,13 @@
+{
+  "id": "owners.retrieval.semantic-dependency",
+  "approvalPin": {
+    "algorithm": "sha256",
+    "hash": "ece76687f68a3e20b88cd1ed16a7e2bfca4fdb48e20c10dbfc13b818b8848e79",
+    "pinnedAt": "2026-09-01T00:00:00.000Z"
+  },
+  "body": {
+    "profileId": "profile.semantic-retrieval",
+    "critical": false,
+    "change": "Semantic retrieval was proposed as a dependency and then kept off the path. The pin was not refreshed."
+  }
+}

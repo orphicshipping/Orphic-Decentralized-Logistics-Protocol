@@ -1,0 +1,51 @@
+{
+  "contract": "pilot.release-build-attempt.v2",
+  "generatedAt": "2026-10-27T01:40:00Z",
+  "source": {
+    "commit": "9aa15ed0f577",
+    "dirty": true
+  },
+  "requested": ["app", "worker-node", "worker-python", "worker-rust", "worker-julia"],
+  "completedAtLeastOnce": ["app", "worker-node", "worker-python", "worker-rust", "worker-julia"],
+  "currentlyRetained": [],
+  "coherentSet": false,
+  "notAReleaseLock": true,
+  "controls": {
+    "boundedAttemptsPerService": 3,
+    "lockfileIntegrityEnforced": true,
+    "proxyHostnameResolutionAutomated": true,
+    "proxyCaInjectedAsSecret": true,
+    "pinnedNpmToolchain": "11.9.0",
+    "immutableBaseImageOverridesSupported": true,
+    "rustVfsLayerAmplificationFixed": true,
+    "juliaVfsLayerAmplificationFixed": true
+  },
+  "rehearsalImageBuilds": {
+    "app": "sha256:e0d24b1ebed8ad76f937c205d7260a0862b49b6d3c501379be1fbddf06aa05ec",
+    "worker-node": "sha256:6281ee1bc11d8bc5826accf16e9b00058054b063c537178a3db38b76216dae49",
+    "worker-python": "sha256:18c87a8b2adeed2c6038fe88c0e9cbcd467958f4a125a3661e6e94c358783aa3",
+    "worker-rust": "sha256:8c224f4c8f765b9209ca72a567398c37a1f3492ac93f2aaeebd70aa00b366140",
+    "worker-julia": "sha256:5be968852a9de0af0e5852432843b07cd5bc745ee2501c51364c7a28ece331aa"
+  },
+  "diagnostic": {
+    "application": "Next.js production compilation and image export passed after pinning npm 11.9.0.",
+    "rust": "The locked spatial kernel compiled and the single-payload non-root image exported within the VFS limit.",
+    "julia": "The locked Julia project resolved, precompiled its dependencies, and the single-payload non-root image exported within the VFS limit. A read-only rehearsal found an undeclared Statistics package; the corrected project/manifest and repaired layer then precompiled Statistics and its extensions.",
+    "python": "A complete image exported successfully before its local tag was removed to make room for Julia finalization."
+  },
+  "currentBlocker": {
+    "kind": "external-registry-unavailable",
+    "stage": "re-materialize the corrected simultaneous five-image lock",
+    "message": "Docker Hub returned HTTP 503 for base manifests and direct pulls, npm returned HTTP 503 for tarballs, and configured ECR/GCR alternatives were forbidden by the environment proxy.",
+    "retryable": true
+  },
+  "pending": [
+    "clean-commit simultaneous five-image digest lock",
+    "runtime rehearsal for every corrected locked worker image",
+    "HIGH/CRITICAL vulnerability scans",
+    "SBOM generation",
+    "registry manifest digests",
+    "signatures and promotion"
+  ],
+  "result": "engineering-builds-passed-release-promotion-blocked"
+}

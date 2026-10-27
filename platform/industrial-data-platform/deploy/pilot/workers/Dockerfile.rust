@@ -1,0 +1,41 @@
+ARG NODE_IMAGE=node:22.23.4-bookworm-slim
+ARG RUST_IMAGE=rust:1.99.1-bookworm
+FROM ${RUST_IMAGE} AS kernel
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+RUN --mount=type=bind,source=rust/spatial-index,target=/src/rust/spatial-index,ro \
+    --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; added=0; \
+    if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+    CARGO_TARGET_DIR=/kernel-target cargo build --locked --release --manifest-path /src/rust/spatial-index/Cargo.toml; \
+    mkdir -p /kernel; cp /kernel-target/release/evidence-spatial-index /kernel/evidence-spatial-index; \
+    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+
+FROM ${NODE_IMAGE} AS payload
+ARG NPM_CONFIG_REGISTRY
+ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+RUN --mount=type=bind,source=.,target=/context,ro \
+    --mount=from=kernel,source=/kernel,target=/kernel,ro \
+    --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; \
+    if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
+    mkdir -p /payload/app/bin /payload/app/scripts; \
+    cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /payload/app/; \
+    npm ci --prefix /payload/app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
+    cp -R /context/src /context/python /context/julia /payload/app/; \
+    mkdir -p /payload/app/rust; cp -R /context/rust/spatial-index /payload/app/rust/; \
+    cp /context/tsconfig.json /payload/app/; \
+    cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-pilot-worker.ts /payload/app/scripts/; \
+    cp /kernel/evidence-spatial-index /payload/app/bin/evidence-spatial-index; \
+    chown -R 10001:10001 /payload
+
+FROM ${NODE_IMAGE}
+WORKDIR /app
+ENV HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=rust PILOT_RUST_BIN=/app/bin/evidence-spatial-index
+COPY --from=payload /payload /
+USER 10001:10001
+CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

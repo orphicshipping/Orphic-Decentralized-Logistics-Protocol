@@ -1,0 +1,10 @@
+title: Northwater lot NW-4360-2401 density observation
+document-id: src-lab-density-nw-4360-2401
+issuer: Northwater Polymers laboratory
+method: method.nw-dens-01
+issued: 2026-04-18
+grade: PE-HD-4360
+lot: NW-4360-2401
+density.g-per-cm3: 0.947
+density.uncertainty: measured
+note: Synthetic laboratory observation for lot NW-4360-2401. Not a qualified test report.

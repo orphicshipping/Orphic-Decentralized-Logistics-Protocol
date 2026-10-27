@@ -1,0 +1,29 @@
+{
+  "classification": "Real archived IGS merged navigation record, offline integration fixture; not live receiver capture or operational time authority",
+  "source_url": "https://igs.bkg.bund.de/root_ftp/IGS/BRDC/2024/084/BRDC00IGS_R_20240840000_01D_MN.rnx.gz",
+  "retrieved_utc_date": "2026-10-25",
+  "file_day": "2024-03-24",
+  "rinex_version": "3.04",
+  "header_generation": "20240326 073901 GMT",
+  "line_number_1_based": 83,
+  "raw_line": "GAGP  4.8312358558E-09-2.664535259E-15      0 2307          TIME SYSTEM CORR",
+  "correction_type": "GAGP",
+  "direction": "GAL minus GPS",
+  "a0_seconds": "4.8312358558E-09",
+  "a1_seconds_per_second": "-2.664535259E-15",
+  "reference_tow_seconds": 0,
+  "reference_week_gps_continuous": 2307,
+  "reference_week_epoch": "1980-01-06",
+  "reference_calendar_label": "2024-03-24 00:00:00 (GNSS calendar, not UTC)",
+  "satellite_id": null,
+  "utc_identifier": null,
+  "operational_validity_start": null,
+  "operational_validity_end": null,
+  "uncertainty_seconds": null,
+  "raw_broadcast_message": null,
+  "receiver_capture": null,
+  "sha256": {
+    "BRDC00IGS_R_20240840000_01D_MN.rnx.gz": "87fa896ac43d48504318b603d5d6b926c4e4790b11b1605a2a3c864de18617df",
+    "BRDC00IGS_R_20240840000_01D_MN.rnx": "4f31d446efc363ef7f1b3cea7c48cf0d26ddda2416c8ac092cb9fdddcc7f0c0a"
+  }
+}

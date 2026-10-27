@@ -1,0 +1,14 @@
+.git
+.github
+.next
+node_modules
+data
+pgdata
+.postgres
+deploy/pilot/secrets
+*.log
+.env*
+!.env.example
+rust/spatial-index/target
+artifacts/spatial-build
+artifacts/spatial-dependencies

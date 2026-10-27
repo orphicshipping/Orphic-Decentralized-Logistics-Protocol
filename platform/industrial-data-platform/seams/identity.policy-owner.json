@@ -1,0 +1,6 @@
+{
+  "id": "identity.policy-owner",
+  "role": "existing-seam",
+  "contract": "Supply the current policy owner from the facade outside the ledger snapshot. Seal restore when the owner is missing.",
+  "implementation": "src/foundation/policy.ts"
+}

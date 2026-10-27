@@ -1,0 +1,35 @@
+{
+  "contract": "pilot.r2-readiness.v1",
+  "generatedAt": "2026-10-26T18:58:36Z",
+  "implementation": {
+    "s3Compatibility": true,
+    "clientSideEncryption": "AES-256-GCM",
+    "providerSpecificObjectLockHeadersOmitted": true,
+    "externalBucketLockPolicyRequired": true,
+    "encryptedRoundTripProbe": true,
+    "retentionDeleteProbe": true,
+    "providerNeutralSnapshot": true,
+    "ciphertextDigestVerification": true,
+    "separateRecoveryIdentity": true,
+    "separateRecoveryBucket": true
+  },
+  "validation": {
+    "typescript": "passed",
+    "pilotAndSnapshotTests": 8,
+    "nodeTests": 115,
+    "pythonTests": 2,
+    "rustTests": 2,
+    "juliaAssertions": 12,
+    "composeLocalAndR2Profiles": "passed",
+    "productionAuditVulnerabilities": 0,
+    "applicationImage": "sha256:8a51773d33a7ac6401c6873ded3ab093b52084f60ec8f956b13b694fb2957f5d",
+    "nodeWorkerImage": "sha256:1793ed1cd31d0e506c8cd11202b0df2f7dd8db977214b7d56bd11a94b6a209b2",
+    "nodeWorkerRunsAs": "10001:10001",
+    "sourceDirtyAtImageBuild": true
+  },
+  "liveCloudflare": {
+    "connected": false,
+    "reason": "No Cloudflare connector, account ID, bucket-scoped R2 tokens, or live bucket-lock policy is available in this environment."
+  },
+  "result": "implementation-passed-live-verification-pending"
+}

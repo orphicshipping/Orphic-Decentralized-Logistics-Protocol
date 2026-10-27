@@ -1,0 +1,6 @@
+{
+  "id": "retrieval.exact-scan",
+  "role": "existing-seam",
+  "contract": "Write a reference scan under 1 MiB or refuse the cap. Do not raise the cap.",
+  "implementation": "src/foundation/foundation.ts#exactScan"
+}

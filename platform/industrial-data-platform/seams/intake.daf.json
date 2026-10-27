@@ -1,0 +1,6 @@
+{
+  "id": "intake.daf",
+  "role": "existing-seam",
+  "contract": "Retain exact source bytes with an acquisition identity and checkpoint. A missing permit quarantines the bytes and does not admit them.",
+  "implementation": "src/foundation/foundation.ts#intake"
+}

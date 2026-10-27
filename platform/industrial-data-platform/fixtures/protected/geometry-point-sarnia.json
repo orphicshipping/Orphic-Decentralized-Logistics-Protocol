@@ -1,0 +1,13 @@
+{
+  "kind": "Point",
+  "coordinates": [
+    -82.4068,
+    42.9746
+  ],
+  "label": "Sarnia",
+  "refusedKinds": [
+    "LineString",
+    "Polygon",
+    "MultiPoint"
+  ]
+}

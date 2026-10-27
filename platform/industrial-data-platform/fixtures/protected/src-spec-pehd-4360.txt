@@ -1,0 +1,16 @@
+title: Northwater Polymers grade specification PE-HD-4360
+document-id: src-spec-pehd-4360
+issuer: Northwater Polymers
+plant: Sarnia
+plant.longitude: -82.4068
+plant.latitude: 42.9746
+issued: 2026-04-12
+grade: PE-HD-4360
+polymer: high-density polyethylene
+producer: Northwater Polymers
+density.g-per-cm3: 0.939
+density.uncertainty: extracted
+melt-index.g-per-10min: 0.08
+melt-index.uncertainty: extracted
+lot: NW-4360-2401
+note: Synthetic mill specification for the Huron South engineering path. The density line is an extract, not a laboratory measurement, and this file is not a qualified mill certificate.

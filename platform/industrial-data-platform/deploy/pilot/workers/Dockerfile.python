@@ -1,0 +1,30 @@
+ARG NODE_IMAGE=node:22.23.4-bookworm-slim
+ARG PYTHON_IMAGE=python:3.12.12-slim-bookworm
+FROM ${NODE_IMAGE} AS node
+FROM ${PYTHON_IMAGE}
+ARG NPM_CONFIG_REGISTRY
+ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+COPY --from=node /usr/local /usr/local
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=python PYTHONDONTWRITEBYTECODE=1
+COPY --chown=10001:10001 deploy/pilot/workers/package.json deploy/pilot/workers/package-lock.json python/requirements.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip \
+    --mount=type=cache,target=/root/.npm,sharing=locked \
+    --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; added=0; \
+    if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+    pip install --no-cache-dir -r requirements.txt; \
+    npm ci --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
+    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+COPY --chown=10001:10001 src ./src
+COPY --chown=10001:10001 python ./python
+COPY --chown=10001:10001 rust/spatial-index ./rust/spatial-index
+COPY --chown=10001:10001 julia ./julia
+COPY --chown=10001:10001 tsconfig.json ./
+COPY --chown=10001:10001 scripts/rehearse-pilot-runtime.ts scripts/run-pilot-worker.ts ./scripts/
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
+USER app
+CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

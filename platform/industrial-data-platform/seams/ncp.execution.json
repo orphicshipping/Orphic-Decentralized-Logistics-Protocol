@@ -1,0 +1,6 @@
+{
+  "id": "ncp.execution",
+  "role": "existing-seam",
+  "contract": "Run only the pinned extract profile. Blocked profiles journal a refusal and do not refresh pins.",
+  "implementation": "src/foundation/foundation.ts#execute"
+}

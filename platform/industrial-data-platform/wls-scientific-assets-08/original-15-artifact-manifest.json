@@ -1,0 +1,179 @@
+{
+  "artifacts": [
+    {
+      "file": "proj-9.9.0.tar.gz",
+      "url": "https://download.osgeo.org/proj/proj-9.9.0.tar.gz",
+      "retrieved_utc": "2026-10-25T19:10:34.909527+00:00",
+      "http_status": 200,
+      "final_url": "https://download.osgeo.org/proj/proj-9.9.0.tar.gz",
+      "content_type": "application/octet-stream",
+      "last_modified": "Tue, 15 Sep 2026 11:48:25 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 6048023,
+      "sha256": "791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3"
+    },
+    {
+      "file": "ca_nrc_CGG2013an83.tif",
+      "url": "https://cdn.proj.org/ca_nrc_CGG2013an83.tif",
+      "retrieved_utc": "2026-10-25T19:10:34.910155+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.proj.org/ca_nrc_CGG2013an83.tif",
+      "content_type": "image/tiff",
+      "last_modified": "Tue, 28 Jan 2020 14:18:19 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 11031336,
+      "sha256": "a129e9e9b023bb5c7133b3a91e41f1d528892fc28e99dcecb251cd71292968cb"
+    },
+    {
+      "file": "ca_nrc_HT2_2010v70.tif",
+      "url": "https://cdn.proj.org/ca_nrc_HT2_2010v70.tif",
+      "retrieved_utc": "2026-10-25T19:10:34.910687+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.proj.org/ca_nrc_HT2_2010v70.tif",
+      "content_type": "image/tiff",
+      "last_modified": "Tue, 28 Jan 2020 14:21:18 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 2825243,
+      "sha256": "5033fa377cb734a99a849b11bf6f8e99ec998b131224969f00f22f966456b773"
+    },
+    {
+      "file": "ca_nrc_NAD83v70VG.tif",
+      "url": "https://cdn.proj.org/ca_nrc_NAD83v70VG.tif",
+      "retrieved_utc": "2026-10-25T19:10:34.911269+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.proj.org/ca_nrc_NAD83v70VG.tif",
+      "content_type": "image/tiff",
+      "last_modified": "Tue, 28 Jan 2020 14:24:19 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 1110006,
+      "sha256": "bfa4f958bd8ff287736fd2595bb524d874de88e6fa0670846abdb8394ab7587b"
+    },
+    {
+      "file": "finals2000A.all",
+      "url": "https://maia.usno.navy.mil/ser7/finals2000A.all",
+      "retrieved_utc": "2026-10-25T19:10:39.239423+00:00",
+      "http_status": 200,
+      "final_url": "https://maia.usno.navy.mil/ser7/finals2000A.all",
+      "content_type": "text/plain; charset=UTF-8",
+      "last_modified": "Thu, 22 Oct 2026 17:36:50 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 3773912,
+      "sha256": "95a61292c957fa74ed624bd4f7a84b1b984077e412b43ed39b99e092f38de9da"
+    },
+    {
+      "file": "readme.finals2000A",
+      "url": "https://maia.usno.navy.mil/ser7/readme.finals2000A",
+      "retrieved_utc": "2026-10-25T19:10:39.432008+00:00",
+      "http_status": 200,
+      "final_url": "https://maia.usno.navy.mil/ser7/readme.finals2000A",
+      "content_type": "text/plain; charset=UTF-8",
+      "last_modified": "Thu, 29 Sep 2022 01:09:34 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 1830,
+      "sha256": "3efb2c610012360391aed5c057489ff74539b78494a66b7f9b342d1843db9254"
+    },
+    {
+      "file": "AIAA-2006-6753.zip",
+      "url": "https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753.zip",
+      "retrieved_utc": "2026-10-25T19:10:39.504097+00:00",
+      "http_status": 200,
+      "final_url": "https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753.zip",
+      "content_type": "application/x-zip-compressed",
+      "last_modified": "Wed, 10 May 2023 23:17:06 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 1248284,
+      "sha256": "3642043b706c76be87cf012db3f22e04da6b80498d00f515e51879e0ffadc115"
+    },
+    {
+      "file": "naif0012.tls",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+      "retrieved_utc": "2026-10-25T19:10:39.544546+00:00",
+      "http_status": 200,
+      "final_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+      "content_type": "text/plain; charset=UTF-8",
+      "last_modified": "Fri, 15 Jul 2016 00:00:37 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 5257,
+      "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+    },
+    {
+      "file": "ca_nrc_README.txt",
+      "url": "https://cdn.proj.org/ca_nrc_README.txt",
+      "retrieved_utc": "2026-10-25T19:11:14.563303+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.proj.org/ca_nrc_README.txt",
+      "content_type": "text/plain",
+      "last_modified": "Sat, 19 Aug 2023 13:24:25 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 19922,
+      "sha256": "35d787e3b4b1895ce71f62c2bd162744918397c5230ebbfcbae991fe4b2eeaef"
+    },
+    {
+      "file": "ca_nrc_HT2_2010v70_CGG2013a.tif",
+      "url": "https://cdn.proj.org/ca_nrc_HT2_2010v70_CGG2013a.tif",
+      "retrieved_utc": "2026-10-25T19:11:14.563770+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.proj.org/ca_nrc_HT2_2010v70_CGG2013a.tif",
+      "content_type": "image/tiff",
+      "last_modified": "Sat, 19 Aug 2023 13:24:25 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 2187252,
+      "sha256": "6f1f405626f6b132d42b84584f31cadb88e038026ca692b5b3a61cd82fb92e11"
+    },
+    {
+      "file": "de440s.bsp",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+      "retrieved_utc": "2026-10-25T19:11:14.564238+00:00",
+      "http_status": 200,
+      "final_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+      "content_type": "model/vnd.valve.source.compiled-map",
+      "last_modified": "Mon, 21 Dec 2020 19:39:26 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 32726016,
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+    },
+    {
+      "file": "planetary_summaries.txt",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/aa_summaries.txt",
+      "retrieved_utc": "2026-10-25T19:11:14.564782+00:00",
+      "http_status": 200,
+      "final_url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/aa_summaries.txt",
+      "content_type": "text/plain; charset=UTF-8",
+      "last_modified": "Thu, 06 Feb 2025 17:38:00 GMT",
+      "status": "downloaded_not_executed",
+      "bytes": 12911,
+      "sha256": "2b34f045b63731a6a315a83b1e2f240dd208a4b5a19ee3419be0573485c15f87"
+    },
+    {
+      "file": "sofa_c-20231011.tar.gz",
+      "url": "https://www.iausofa.org/s/sofa_c-20231011tar.gz",
+      "final_url": "https://static1.squarespace.com/static/68caa251ae552a6213e8764b/t/68d3f1e498fb781111a023da/1758720484117/sofa_c-20231011.tar.gz",
+      "http_status": 200,
+      "retrieved_utc": "2026-10-25T19:11:33.248080+00:00",
+      "bytes": 3055571,
+      "sha256": "d9c10833cae8b4d9361a0ffda31ec361fd1262362025bec4d4e51a880150ace2",
+      "status": "downloaded_not_executed"
+    },
+    {
+      "file": "tai-utc.dat",
+      "url": "https://maia.usno.navy.mil/ser7/tai-utc.dat",
+      "final_url": "https://maia.usno.navy.mil/ser7/tai-utc.dat",
+      "retrieved_utc": "2026-10-25T19:12:15.043811+00:00",
+      "content_type": "text/plain; charset=UTF-8",
+      "status": "downloaded_not_executed",
+      "bytes": 3321,
+      "sha256": "3524e1ae34d67e858873a89e59983bbc5bd100221da898e796c1b36036a310c3"
+    },
+    {
+      "file": "usno-leap-second-announcement.html",
+      "url": "https://maia.usno.navy.mil/products/leap-second",
+      "final_url": "https://maia.usno.navy.mil/products/leap-second",
+      "retrieved_utc": "2026-10-25T19:12:17.431836+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "status": "downloaded_not_executed",
+      "bytes": 4644,
+      "sha256": "3cd1c85b58a7d5dcf4c86ec68775ced36c29e8df27d15bfec61c4ef884beac9a"
+    }
+  ],
+  "qualification": "unqualified; downloads only; no installation or execution"
+}

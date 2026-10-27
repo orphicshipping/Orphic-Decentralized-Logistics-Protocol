@@ -1,0 +1,9 @@
+{
+  "policyGeneration": 3,
+  "effective": [
+    "principal.ada.okonkwo",
+    "principal.ben.cho"
+  ],
+  "expired": "principal.reader.expired",
+  "priorGeneration": "principal.reader.prior-policy"
+}

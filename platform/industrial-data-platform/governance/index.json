@@ -1,0 +1,15 @@
+{
+  "documents": [
+    "governance/GOV-001-custody.md",
+    "governance/GOV-002-execution-authority.md",
+    "governance/GOV-003-uncertainty-and-fail-closed.md",
+    "governance/GOV-004-projections.md",
+    "governance/GOV-005-identity-and-restore.md",
+    "governance/GOV-006-production-release.md",
+    "governance/GOV-007-correction-and-revocation.md",
+    "governance/GOV-008-adapter-holds.md",
+    "governance/GOV-009-evidence-count.md",
+    "governance/pillars.json",
+    "governance/policy-owner.json"
+  ]
+}

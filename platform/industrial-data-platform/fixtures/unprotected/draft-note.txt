@@ -1,0 +1,1 @@
+This draft note is the historical thirteenth file. It is not a protected input. Counting it beside the twelve fixtures recreates the report-versus-closing discrepancy that GOV-009 closes.

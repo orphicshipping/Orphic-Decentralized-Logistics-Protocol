@@ -1,0 +1,24 @@
+{
+  "contract": "pilot.source-portfolio.v1",
+  "id": "huron-south-pehd-shadow",
+  "corridor": "huron-south",
+  "commodity": "PE-HD-4360",
+  "sources": [
+    "fixtures/protected/src-corridor-huron-south.txt",
+    "fixtures/protected/src-lab-density-nw-4360-2401.txt",
+    "fixtures/protected/src-spec-pehd-4360.txt"
+  ],
+  "rights": {
+    "evidence": "Repository-contained synthetic regression fixtures",
+    "internalEngineeringUse": true,
+    "commercialUse": false,
+    "customerDelivery": false,
+    "redistribution": false,
+    "retentionDays": 30,
+    "reviewer": null,
+    "reviewedPolicyId": null
+  },
+  "qualification": "SHADOW_ONLY",
+  "admission": "REFUSED",
+  "commercialGate": "A named rights reviewer must attach the customer or provider terms and approve commercial use before any real source replaces these fixtures."
+}

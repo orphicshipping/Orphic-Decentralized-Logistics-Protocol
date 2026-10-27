@@ -1,0 +1,47 @@
+{
+  "contract": "pilot.container-rehearsal.v1",
+  "generatedAt": "2026-10-26T20:07:53.724Z",
+  "postgres": {
+    "status": "healthy",
+    "cleanBootstrapRoles": 4
+  },
+  "schemaInstall": {
+    "version": "0002",
+    "registeredTransformations": 4,
+    "idempotentRerun": true
+  },
+  "app": {
+    "status": "running",
+    "readiness": "awaiting-live-r2",
+    "reason": "No live Cloudflare R2 bucket or token is connected in this environment."
+  },
+  "nodeWorker": {
+    "status": "running",
+    "supervisedRestartObserved": true
+  },
+  "outbox": {
+    "status": "running",
+    "journalVolumeWritableByNonRoot": true,
+    "supervisedRestartObserved": true
+  },
+  "objectStorage": {
+    "status": "implementation-passed-live-verification-pending",
+    "provider": "cloudflare-r2",
+    "evidence": "evidence/pilot-r2-readiness.json"
+  },
+  "result": "partial",
+  "sourceCommit": "fbd9f19aa98fedb01b41a274b60b47f9b4eb1980",
+  "shadowRehearsal": {
+    "status": "passed-held",
+    "evidence": "evidence/pilot-shadow-rehearsal.json",
+    "operationalDecision": "HELD",
+    "admission": "UNADMITTED",
+    "executed": false
+  },
+  "workloadBenchmark": {
+    "status": "passed-local-measurement",
+    "evidence": "evidence/pilot-workload-benchmark.json",
+    "jobs": 10000,
+    "thresholdsApproved": false
+  }
+}

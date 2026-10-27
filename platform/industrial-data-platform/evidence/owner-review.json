@@ -1,0 +1,42 @@
+{
+  "reviewedAt": "2026-10-24T22:00:00.000Z",
+  "pinRefresh": "not-performed",
+  "files": [
+    {
+      "path": "owners/ncp/runtime-catalog.json",
+      "id": "owners.ncp.runtime-catalog",
+      "pinHash": "d62a555212c316292a77fb0ef04f8050888a63b0f1d6eba35e0201e0d128f99c",
+      "bodyHash": "f9ae0fc8c3a8f42d56fdd0a214610e37f6aa73573284cb6c5c5bd80c8aac9cfd",
+      "pinMatchesBody": false,
+      "pinRefreshed": false,
+      "hold": true
+    },
+    {
+      "path": "owners/ncp/method-allowlist.json",
+      "id": "owners.ncp.method-allowlist",
+      "pinHash": "4aee9d4a540d87331123820c741281aa2b6b9c76c07c554c3a90db4d2718cd36",
+      "bodyHash": "c49659de7a38f7e9c4779e4220ce9fb2a1b9a391ab6b0f329732d962c2c233cc",
+      "pinMatchesBody": false,
+      "pinRefreshed": false,
+      "hold": true
+    },
+    {
+      "path": "owners/retrieval/semantic-dependency.json",
+      "id": "owners.retrieval.semantic-dependency",
+      "pinHash": "ece76687f68a3e20b88cd1ed16a7e2bfca4fdb48e20c10dbfc13b818b8848e79",
+      "bodyHash": "cc61c66733004facfa6e1c2ce4d2b13d3b01b3f47cb015e58766c73ca354ceb3",
+      "pinMatchesBody": false,
+      "pinRefreshed": false,
+      "hold": true
+    },
+    {
+      "path": "owners/backbone/publisher-adapter.json",
+      "id": "owners.backbone.publisher-adapter",
+      "pinHash": "280edbd737b7e39b63b01a6535d0708a19859ef92dbb1f827430696d25e1be49",
+      "bodyHash": "650b1f79cca4b1abd50ef33d443ab8f68bfb05eef5652b1c774480a76f725e64",
+      "pinMatchesBody": false,
+      "pinRefreshed": false,
+      "hold": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+groups:
+  - name: pilot-control-plane
+    rules:
+      - alert: PilotDeadLetters
+        expr: pilot_compute_jobs{state="dead-letter"} > 0
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "Pilot compute jobs entered the dead-letter state" }
+      - alert: PilotQueueSaturation
+        expr: pilot_compute_jobs{state="queued"} > 800
+        for: 10m
+        labels: { severity: ticket }
+        annotations: { summary: "Pilot queue is above 80 percent of its initial bound" }
+      - alert: PilotMonthlyCostWarning
+        expr: pilot_monthly_compute_cost_microusd > 2000000000
+        for: 15m
+        labels: { severity: ticket }
+        annotations: { summary: "Pilot compute cost is above 80 percent of the proposed monthly cap" }

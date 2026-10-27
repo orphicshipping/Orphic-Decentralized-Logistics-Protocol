@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+
+import { WorkbenchShell } from "@/components/workbench-shell";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "NotationsOS",
+  description:
+    "Internal terminal for one platform and three product lines. The ledger writes admission receipts. Qualification candidates are refused. Production release is NO-GO.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="antialiased">
+        <WorkbenchShell>{children}</WorkbenchShell>
+      </body>
+    </html>
+  );
+}

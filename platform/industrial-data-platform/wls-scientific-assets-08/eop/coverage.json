@@ -1,0 +1,204 @@
+{
+  "source_receipt": {
+    "file": "finals2000A.all",
+    "sha256": "95a61292c957fa74ed624bd4f7a84b1b984077e412b43ed39b99e092f38de9da",
+    "bytes": 3773912,
+    "lines": 20074
+  },
+  "coverage": {
+    "bulletin_a": {
+      "xp": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2027-10-29",
+          "first_mjd": 41684.0,
+          "last_mjd": 61707.0,
+          "populated_records": 20024,
+          "contiguous_daily": true
+        },
+        "I": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-10-22",
+          "first_mjd": 41684.0,
+          "last_mjd": 61335.0,
+          "populated_records": 19652,
+          "contiguous_daily": true
+        },
+        "P": {
+          "first_date": "2026-10-23",
+          "last_date": "2027-10-29",
+          "first_mjd": 61336.0,
+          "last_mjd": 61707.0,
+          "populated_records": 372,
+          "contiguous_daily": true
+        }
+      },
+      "yp": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2027-10-29",
+          "first_mjd": 41684.0,
+          "last_mjd": 61707.0,
+          "populated_records": 20024,
+          "contiguous_daily": true
+        },
+        "I": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-10-22",
+          "first_mjd": 41684.0,
+          "last_mjd": 61335.0,
+          "populated_records": 19652,
+          "contiguous_daily": true
+        },
+        "P": {
+          "first_date": "2026-10-23",
+          "last_date": "2027-10-29",
+          "first_mjd": 61336.0,
+          "last_mjd": 61707.0,
+          "populated_records": 372,
+          "contiguous_daily": true
+        }
+      },
+      "ut1_minus_utc": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2027-10-29",
+          "first_mjd": 41684.0,
+          "last_mjd": 61707.0,
+          "populated_records": 20024,
+          "contiguous_daily": true
+        },
+        "I": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-10-22",
+          "first_mjd": 41684.0,
+          "last_mjd": 61335.0,
+          "populated_records": 19652,
+          "contiguous_daily": true
+        },
+        "P": {
+          "first_date": "2026-10-23",
+          "last_date": "2027-10-29",
+          "first_mjd": 61336.0,
+          "last_mjd": 61707.0,
+          "populated_records": 372,
+          "contiguous_daily": true
+        }
+      },
+      "lod": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-10-21",
+          "first_mjd": 41684.0,
+          "last_mjd": 61334.0,
+          "populated_records": 19651,
+          "contiguous_daily": true
+        }
+      },
+      "dX": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2027-01-11",
+          "first_mjd": 41684.0,
+          "last_mjd": 61416.0,
+          "populated_records": 19733,
+          "contiguous_daily": true
+        },
+        "I": {
+          "first_date": "1980-09-27",
+          "last_date": "2026-10-13",
+          "first_mjd": 44509.0,
+          "last_mjd": 61326.0,
+          "populated_records": 16818,
+          "contiguous_daily": true
+        },
+        "P": {
+          "first_date": "1973-01-02",
+          "last_date": "2027-01-11",
+          "first_mjd": 41684.0,
+          "last_mjd": 61416.0,
+          "populated_records": 2915,
+          "contiguous_daily": false
+        }
+      },
+      "dY": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2027-01-11",
+          "first_mjd": 41684.0,
+          "last_mjd": 61416.0,
+          "populated_records": 19733,
+          "contiguous_daily": true
+        },
+        "I": {
+          "first_date": "1980-09-27",
+          "last_date": "2026-10-13",
+          "first_mjd": 44509.0,
+          "last_mjd": 61326.0,
+          "populated_records": 16818,
+          "contiguous_daily": true
+        },
+        "P": {
+          "first_date": "1973-01-02",
+          "last_date": "2027-01-11",
+          "first_mjd": 41684.0,
+          "last_mjd": 61416.0,
+          "populated_records": 2915,
+          "contiguous_daily": false
+        }
+      }
+    },
+    "bulletin_b": {
+      "xp": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-09-01",
+          "first_mjd": 41684.0,
+          "last_mjd": 61284.0,
+          "populated_records": 19601,
+          "contiguous_daily": true
+        }
+      },
+      "yp": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-09-01",
+          "first_mjd": 41684.0,
+          "last_mjd": 61284.0,
+          "populated_records": 19601,
+          "contiguous_daily": true
+        }
+      },
+      "ut1_minus_utc": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-09-01",
+          "first_mjd": 41684.0,
+          "last_mjd": 61284.0,
+          "populated_records": 19601,
+          "contiguous_daily": true
+        }
+      },
+      "dX": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-09-01",
+          "first_mjd": 41684.0,
+          "last_mjd": 61284.0,
+          "populated_records": 19601,
+          "contiguous_daily": true
+        }
+      },
+      "dY": {
+        "all": {
+          "first_date": "1973-01-02",
+          "last_date": "2026-09-01",
+          "first_mjd": 41684.0,
+          "last_mjd": 61284.0,
+          "populated_records": 19601,
+          "contiguous_daily": true
+        }
+      }
+    }
+  }
+}

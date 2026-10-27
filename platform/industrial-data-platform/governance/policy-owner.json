@@ -1,0 +1,5 @@
+{
+  "ownerPrincipalId": "principal.policy-owner",
+  "policyGeneration": 3,
+  "statement": "Current policy owner for the Huron South local qualification profile is principal.policy-owner at generation 3. Assurance is local-development only. This facade is outside the ledger snapshot and is required to reopen a restored ledger."
+}

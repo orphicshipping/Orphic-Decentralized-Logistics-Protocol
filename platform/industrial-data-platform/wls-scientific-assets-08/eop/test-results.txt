@@ -1,0 +1,12 @@
+test_known_record_columns_units (test_eop_extract.Tests.test_known_record_columns_units) ... ok
+test_malformed (test_eop_extract.Tests.test_malformed) ... ok
+test_missing_null_and_required_rejection (test_eop_extract.Tests.test_missing_null_and_required_rejection) ... ok
+test_no_nearest_or_interpolation (test_eop_extract.Tests.test_no_nearest_or_interpolation) ... ok
+test_pin_rejects_changed_input (test_eop_extract.Tests.test_pin_rejects_changed_input) ... ok
+test_prediction_explicit_not_automatically_rejected (test_eop_extract.Tests.test_prediction_explicit_not_automatically_rejected) ... ok
+test_retained_snapshot (test_eop_extract.Tests.test_retained_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.494s
+
+OK
