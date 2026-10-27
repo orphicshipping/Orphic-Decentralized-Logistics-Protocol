@@ -3,8 +3,9 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 compose_file="${repo_root}/deploy/pilot/compose.yml"
-export DOCKER_CONFIG="${DOCKER_CONFIG:-${repo_root}/.docker}"
-mkdir -p "${DOCKER_CONFIG}"
+# Preserve the caller's registry identity and managed proxy configuration.
+# When unset, Docker already selects its normal per-user configuration.
+if [[ -n "${DOCKER_CONFIG:-}" ]]; then mkdir -p "${DOCKER_CONFIG}"; fi
 export PILOT_BUILD_CA_FILE="${PILOT_BUILD_CA_FILE:-${NODE_EXTRA_CA_CERTS:-/dev/null}}"
 
 # Docker's BuildKit sandbox may not inherit host-only DNS entries for a proxy.

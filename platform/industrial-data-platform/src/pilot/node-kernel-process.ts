@@ -5,11 +5,14 @@ import { FoundationError } from "../foundation/canonical"
 import type { RegisteredTransformation } from "../scaling/contracts"
 import type { ComputeJob } from "../scaling/queue"
 import { parseStrictJson } from "./strict-json"
+import { processGuardianCommand } from "./process-guardian"
+import type { Readable } from "node:stream"
 
 const MAX_KERNEL_INPUT_BYTES = 16 * 1024 * 1024
 const MAX_KERNEL_OUTPUT_BYTES = 9 * 1024 * 1024
 const MAX_KERNEL_ERROR_BYTES = 4096
-const TERMINATION_GRACE_MS = 250
+const TERMINATION_GRACE_MS = 750
+let containmentBreached = false
 
 export type TransformationOutput = {
   value: unknown
@@ -37,6 +40,7 @@ export async function executeNodeTransformationIsolated(
     args: [`--max-old-space-size=${heapMiB}`, "--import", "tsx", script],
     input: { job, spec },
     signal,
+    timeoutMs: spec.resources.timeoutMs,
   })
   return validateTransformationOutput(value)
 }
@@ -47,17 +51,19 @@ export async function runTerminableJsonProcess(input: {
   input: unknown
   signal: AbortSignal
   cwd?: string
+  timeoutMs?: number
 }): Promise<unknown> {
+  if (containmentBreached) throw new FoundationError("worker-containment", "Kernel process custody failed; this executor requires restart.", 503)
   if (input.signal.aborted) throw new FoundationError("worker-aborted", "The kernel attempt was aborted before it started.")
   const encoded = Buffer.from(JSON.stringify(input.input), "utf8")
   if (encoded.length > MAX_KERNEL_INPUT_BYTES) throw new FoundationError("worker-input-limit", "The kernel input exceeded the 16 MiB process boundary.")
 
+  const guardian = processGuardianCommand(input.timeoutMs)
   return new Promise((resolve, reject) => {
-    const useProcessGroup = process.platform !== "win32"
-    const child = spawn(input.file, input.args, {
+    const child = spawn(guardian.file, [...guardian.args, input.file, ...input.args], {
       cwd: input.cwd ?? process.cwd(),
-      stdio: ["pipe", "pipe", "pipe"],
-      detached: useProcessGroup,
+      stdio: ["pipe", "pipe", "pipe", "pipe"],
+      detached: true,
       env: isolatedKernelEnvironment(),
     })
     const stdout: Buffer[] = []
@@ -68,17 +74,13 @@ export async function runTerminableJsonProcess(input: {
     let aborted = false
     let settled = false
     let forceTimer: ReturnType<typeof setTimeout> | null = null
+    let ready = false
+    let attested = false
+    let timedOut = false
+    let custodyBytes = ""
+    const custody = child.stdio[3] as Readable
 
     const terminate = (signal: NodeJS.Signals) => {
-      if (useProcessGroup && child.pid != null) {
-        try {
-          process.kill(-child.pid, signal)
-          return
-        } catch {
-          // Fall back to the direct child if the process group no longer exists
-          // or the host does not support negative process-group identifiers.
-        }
-      }
       child.kill(signal)
     }
 
@@ -90,42 +92,68 @@ export async function runTerminableJsonProcess(input: {
       if (error) reject(error)
       else resolve(value)
     }
+    const breach = () => {
+      containmentBreached = true
+      terminate("SIGKILL")
+      child.stdout?.destroy(); child.stderr?.destroy(); custody.destroy()
+      finish(new FoundationError("worker-containment", "Kernel descendant custody failed; this executor requires restart.", 503))
+    }
     const abort = () => {
       if (aborted || settled) return
       aborted = true
-      terminate("SIGTERM")
-      forceTimer = setTimeout(() => terminate("SIGKILL"), TERMINATION_GRACE_MS)
+      if (ready) terminate("SIGTERM")
+      forceTimer = setTimeout(breach, TERMINATION_GRACE_MS)
     }
     input.signal.addEventListener("abort", abort, { once: true })
     // Close the check/listener race: cancellation can occur after spawn but
     // before the listener is installed.
     if (input.signal.aborted) abort()
 
-    child.stdout.on("data", (chunk: Buffer) => {
+    child.stdout!.on("data", (chunk: Buffer) => {
       stdoutBytes += chunk.length
       if (stdoutBytes > MAX_KERNEL_OUTPUT_BYTES) {
         overflow = true
-        terminate("SIGKILL")
+        if (ready) terminate("SIGTERM")
       } else stdout.push(chunk)
     })
-    child.stderr.on("data", (chunk: Buffer) => {
+    child.stderr!.on("data", (chunk: Buffer) => {
       if (retainedStderrBytes < MAX_KERNEL_ERROR_BYTES) {
         const retained = chunk.subarray(0, MAX_KERNEL_ERROR_BYTES - retainedStderrBytes)
         stderr.push(retained)
         retainedStderrBytes += retained.length
       }
     })
-    child.on("error", (error) => finish(error))
-    child.on("close", (code, childSignal) => {
-      if (useProcessGroup && child.pid != null) {
+    custody.on("data", (chunk: Buffer) => {
+      custodyBytes += chunk.toString("utf8")
+      if (custodyBytes.length > 4096) return breach()
+      let newline = custodyBytes.indexOf("\n")
+      while (newline >= 0) {
+        const line = custodyBytes.slice(0, newline); custodyBytes = custodyBytes.slice(newline + 1)
         try {
-          process.kill(-child.pid, "SIGKILL")
-        } catch {
-          // The process group is already empty.
-        }
+          const state = JSON.parse(line) as Record<string, unknown>
+          if (state.contract !== "pilot.process-guardian.v1") throw new Error("Invalid custody frame.")
+          if (state.state === "ready" && !ready && !attested) { ready = true; if (aborted || overflow) terminate("SIGTERM") }
+          else if (state.state === "complete" && ready && !attested && state.allChildrenReaped === true) {
+            attested = true; timedOut = state.timedOut === true
+            if (forceTimer) { clearTimeout(forceTimer); forceTimer = null }
+          }
+          else throw new Error("Incomplete process custody.")
+        } catch { return breach() }
+        newline = custodyBytes.indexOf("\n")
+      }
+    })
+    child.on("error", () => {
+      containmentBreached = true
+      finish(new FoundationError("worker-containment", "The kernel guardian failed to start; executor restart is required.", 503))
+    })
+    child.on("close", (code, childSignal) => {
+      if (!attested || containmentBreached) {
+        containmentBreached = true
+        return finish(new FoundationError("worker-containment", "The guardian did not attest complete descendant cleanup; executor restart is required.", 503))
       }
       if (aborted) return finish(new FoundationError("worker-aborted", "The kernel process was terminated after cancellation."))
       if (overflow) return finish(new FoundationError("worker-output-limit", "The kernel exceeded its bounded process output."))
+      if (timedOut) return finish(new FoundationError("worker-timeout", "The kernel exceeded its native guardian deadline."))
       if (code !== 0) {
         const detail = Buffer.concat(stderr).toString("utf8").trim()
         return finish(new FoundationError("worker-process", detail || `The kernel exited with ${code ?? childSignal ?? "unknown"}.`))
@@ -138,13 +166,8 @@ export async function runTerminableJsonProcess(input: {
         finish(new FoundationError("worker-output", "The kernel did not emit one valid UTF-8 JSON value."))
       }
     })
-    child.stdin.on("error", (error) => {
-      if (!aborted) {
-        terminate("SIGKILL")
-        finish(error)
-      }
-    })
-    child.stdin.end(encoded)
+    child.stdin!.on("error", () => { /* Primary exit/guardian custody decides the outcome. */ })
+    child.stdin!.end(encoded)
   })
 }
 

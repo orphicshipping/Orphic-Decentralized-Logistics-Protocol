@@ -12,10 +12,12 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog 
    AND b.resource=r AND b.result_digest=d AND b.result_count=n
    AND (session_user::text<>'pilot_reviewer' OR b.purpose='review-action-status')
    AND (b.purpose IN ('compute-status','compute-result-inspection','temporal-state-inspection','instrumentation-catalog-inspection','twin-inspection','review-action-status')
+     OR (b.purpose='observation-inspection' AND n=1 AND ${s}.valid_observation_read_v1(t,r,d))
      OR ${s}.valid_product_read_v1(t,u,b.purpose,r,d))
    AND b.occurred_at<=clock_timestamp() AND b.occurred_at>=clock_timestamp()-interval '10 seconds'
    AND (f IN ('ui','export','mcp')
      OR (f='dossier' AND ${s}.valid_product_read_v1(t,u,b.purpose,r,d))
+     OR (f='object' AND b.purpose='observation-inspection' AND n=1 AND ${s}.valid_observation_read_v1(t,r,d))
      OR (f IN ('object','graph') AND b.purpose='compute-result-inspection' AND EXISTS(
        SELECT 1 FROM ${s}.compute_job j WHERE j.tenant_id=t AND r='compute/'||j.id
        AND j.state='succeeded' AND j.output_digest=d

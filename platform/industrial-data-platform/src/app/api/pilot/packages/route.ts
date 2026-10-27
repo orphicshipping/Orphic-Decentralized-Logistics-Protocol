@@ -1,5 +1,6 @@
 import { FoundationError, hashCanonical, isFoundationError } from "@/foundation/canonical"
 import { authenticatePilotRequest, type PilotPrincipal } from "@/pilot/auth"
+import { withDeniedRead } from "@/pilot/read-denial"
 import { loadPilotConfig } from "@/pilot/config"
 import { PilotObjectStore } from "@/pilot/object-store"
 import { readPilotRequest } from "@/pilot/request-json"
@@ -61,6 +62,9 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
+  return withDeniedRead(request,()=>inspect(request))
+}
+async function inspect(request:Request) {
   let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotConfig(), principal = await authenticatePilotRequest(request, config.oidc, [])

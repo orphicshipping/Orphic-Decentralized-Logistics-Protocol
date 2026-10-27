@@ -4,11 +4,13 @@ import { loadPilotConfig } from "@/pilot/config"
 import { PilotRequestFormatError, readPilotRequest } from "@/pilot/request-json"
 import { exactReadQuery, MAX_PILOT_READ_RESPONSE_BYTES, MCP_PROTOCOL_VERSION, PILOT_READ_HEADERS, requireReadPurpose } from "@/pilot/read-policy"
 import { serveSurfaceRead } from "@/pilot/surface-read"
+import { retainReadDenial, withDeniedRead, type DeniedReadContext } from "@/pilot/read-denial"
 
 export const dynamic = "force-dynamic"
 const sourceSchema = {
   oneOf: [
     { type:"object",properties:{kind:{const:"compute"},jobId:{type:"string"},include:{enum:["status","result"]}},required:["kind","jobId","include"],additionalProperties:false },
+    { type:"object",properties:{kind:{const:"observation"},observationId:{type:"string"},observationDigest:{type:"string"}},required:["kind","observationId","observationDigest"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"catalog"}},required:["kind"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"state"},entityId:{type:"string"},validAt:{type:"string"},knownAt:{type:"string"}},required:["kind","entityId","validAt","knownAt"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"twin"},projectionId:{type:"string"}},required:["kind","projectionId"],additionalProperties:false },
@@ -16,6 +18,10 @@ const sourceSchema = {
   ],
 }
 export async function POST(request: Request) {
+  const context:DeniedReadContext={surface:"mcp"}
+  return withDeniedRead(request,()=>handle(request,context),context)
+}
+async function handle(request:Request,context:DeniedReadContext) {
   let id: string | number | null = null
   try {
     const config = loadPilotConfig()
@@ -25,6 +31,7 @@ export async function POST(request: Request) {
     const protocol = request.headers.get("mcp-protocol-version")
     if (protocol !== null && protocol !== MCP_PROTOCOL_VERSION) throw new FoundationError("mcp-version","Unsupported MCP protocol version.")
     const raw = await readPilotRequest(request,16*1024)
+    context.inputDigest=hashCanonical(raw)
     if (raw.jsonrpc !== "2.0" || typeof raw.method !== "string" || raw.method.length>64 || Object.keys(raw).some(key=>!["jsonrpc","id","method","params"].includes(key))) return rpc(id,undefined,{code:-32600,message:"Invalid JSON-RPC request."},400)
     if (raw.id !== undefined) {
       if ((typeof raw.id !== "string" || raw.id.length<1 || raw.id.length>128) && (typeof raw.id !== "number" || !Number.isSafeInteger(raw.id))) return rpc(null,undefined,{code:-32600,message:"A bounded request ID is required."},400)
@@ -53,7 +60,10 @@ export async function POST(request: Request) {
     if (selected.kind === "package" && selected.mode !== "manifest") return rpc(id,undefined,{code:-32602,message:"This tool supports package metadata only; no delivery or correction operations."})
     // The same server read planner and fresh custody path used by the UI.
     const response=await serveSurfaceRead(request,{surface:"mcp",source:args.source})
-    if (!response.ok) return rpc(id,{content:[{type:"text",text:`Retained read refused with HTTP ${response.status}.`}],isError:true},undefined,200,response.headers)
+    if (!response.ok) {
+      const refused=await retainReadDenial(request,response,context)
+      return rpc(id,{content:[{type:"text",text:`Retained read refused with HTTP ${refused.status}.`}],isError:true},undefined,refused.status===429||refused.status>=500?refused.status:200,refused.headers)
+    }
     const body=await response.json()
     return rpc(id,{content:[{type:"text",text:"Retained inspection completed. Exact data and source/surface custody are supplied in structuredContent and response headers."}],structuredContent:body,isError:false},undefined,200,response.headers)
   } catch(error) {

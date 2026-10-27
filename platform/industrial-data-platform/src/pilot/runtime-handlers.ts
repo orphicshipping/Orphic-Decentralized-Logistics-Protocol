@@ -1,6 +1,7 @@
-import { canonical, FoundationError, hashCanonical } from "../foundation/canonical"
+import { canonical, FoundationError, hashCanonical, sha256 } from "../foundation/canonical"
 import { acceptJuliaCorridorDelay, acceptRustSpatialView, acceptStacAdapterResult } from "../decision/native-bridge"
 import { projectVolumeCost } from "../decision/nonlinear-cost"
+import { buildSpatialIndex, type Bounds, type SpatialIndexItem } from "../decision/spatial-index"
 import { captureOperationalSettlement, type OperationalSettlement } from "../decision/settlement"
 import { registerCorrelatedRigid } from "../scientific/correlated-registration"
 import { reconcileAffineState } from "../scientific/affine-reconciliation"
@@ -13,6 +14,7 @@ import type { RegisteredTransformation, RuntimeKind } from "../scaling/contracts
 import { validateRetainedDecisionEnvelope } from "./governed-compute"
 import { runTerminableJsonProcess } from "./node-kernel-process"
 import { executeOperationsTransformation, isOperationsTransformation, OPERATIONS_TRANSFORMATIONS, validateOperationsOutput } from "./operations-compute"
+import { parseStrictJson } from "./strict-json"
 
 export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<{ value: unknown; observationIds: string[]; artifactIds: string[] }> {
   const emitted = spec.runtime === "node"
@@ -74,6 +76,9 @@ export function validateTransformationOutput(job: ComputeJob, spec: RegisteredTr
     || declaration.schema !== spec.outputSchema
     || spec.outputAdmission !== "UNADMITTED") {
     throw new FoundationError("worker-output-contract", `Transformation ${spec.id}@${spec.version} has no matching runtime output validator.`)
+  }
+  if (Buffer.byteLength(canonical(emitted), "utf8") > 8 * 1024 * 1024) {
+    throw new FoundationError("worker-output-limit", "The transformation exceeded the 8 MiB output boundary.")
   }
   if (spec.runtime === "python") {
     const accepted = acceptStacAdapterResult(emitted)
@@ -152,15 +157,56 @@ function bindPythonOutput(job: ComputeJob, spec: RegisteredTransformation, accep
   const spatial = accepted.spatialIndexItem
   if (bbox == null) {
     if (spatial !== null) refuseOutput(spec, "invented a spatial item without a source bounding box")
-    return
-  }
-  if (!Array.isArray(bbox) || bbox.length !== 4 || !bbox.every((item) => typeof item === "number" && Number.isFinite(item))) {
+  } else if (!Array.isArray(bbox) || bbox.length !== 4 || !bbox.every((item) => typeof item === "number" && Number.isFinite(item))) {
     refuseOutput(spec, "is bound to an invalid source bounding box")
+  } else {
+    const item = outputRecord(spatial)
+    if (item.id !== `spatial-obs-stac-${featureId}` || canonical(item.bounds) !== canonical({ minX: bbox[0], minY: bbox[1], maxX: bbox[2], maxY: bbox[3] })) {
+      refuseOutput(spec, "changed its source spatial bounds")
+    }
   }
-  const item = outputRecord(spatial)
-  if (item.id !== `spatial-obs-stac-${featureId}` || canonical(item.bounds) !== canonical({ minX: bbox[0], minY: bbox[1], maxX: bbox[2], maxY: bbox[3] })) {
-    refuseOutput(spec, "changed its source spatial bounds")
+  const properties = outputRecord(feature.properties), assets = feature.assets === undefined ? {} : outputRecord(feature.assets)
+  if (feature.type !== "Feature" || typeof feature.stac_version !== "string" || !(feature.collection == null || typeof feature.collection === "string")) refuseOutput(spec, "is bound to unsupported STAC source semantics")
+  if (feature.geometry != null) outputRecord(feature.geometry)
+  const point = nativeStringOrNull(properties.datetime), start = nativeStringOrNull(properties.start_datetime), end = nativeStringOrNull(properties.end_datetime)
+  const interval = start && end ? { start, end, scale: "UTC" } : null
+  const observed: string[] = [], missing: string[] = []
+  ;(bbox == null ? missing : observed).push("bbox")
+  ;(feature.geometry == null ? missing : observed).push("geometry")
+  if (interval) observed.push("observation-interval")
+  else (point ? observed : missing).push("observation-time")
+  ;(Object.keys(assets).length ? observed : missing).push("assets")
+  const quality = Object.fromEntries(Object.entries(properties).filter(([key, value]) => ["eo:", "sar:", "sat:", "proj:"].some(prefix => key.startsWith(prefix)) && value !== null))
+  if (Object.keys(quality).length) observed.push("quality-flags")
+  const conflicts = input.conflictsWith ?? []
+  if (!Array.isArray(conflicts) || !conflicts.every(value => typeof value === "string")) refuseOutput(spec, "is bound to malformed STAC conflict references")
+  const producer = { tool: spec.id, version: spec.version, library: "pydantic", libraryVersion: spec.libraries.pydantic }
+  const expected = {
+    adapter: { id: spec.id, version: spec.version, library: "pydantic", libraryVersion: spec.libraries.pydantic,
+      preserves: ["source-digest", "partial-coverage", "quality-flags", "time-interval", "lineage"],
+      invalidWhen: ["invalid-stac-feature", "invalid-source-digest", "invalid-bbox"] },
+    observation: {
+      contract: "decision.observation", contractVersion: spec.outputSchema, id: `obs-stac-${featureId}`, subject: `stac-item:${featureId}`, predicate: "catalogued-scene",
+      value: feature.collection || featureId, presence: missing.length ? "partial" : "present", unit: null,
+      acquisitionId: input.acquisitionId, distributors: [input.sourceUrl], digest: (input.sourceDigest as string).toLowerCase(),
+      observationTime: point, observationScale: point ? "UTC" : null, observationInterval: interval, receiptTime: input.receivedAt,
+      frame: bbox != null || feature.geometry != null ? "OGC:CRS84" : null, uncertainty: Object.keys(quality).length ? quality : null,
+      coverage: { status: missing.length ? "partial" : "complete", observed, missing, note: "STAC fields are retained without filling missing geometry, time, or assets." },
+      conflictsWith: [...new Set(conflicts)], sourceKind: "stac-item", sourceIds: [], producer, review: "unreviewed", kind: "observation", derivedFrom: null,
+      assumptions: [`STAC ${feature.stac_version} metadata from ${input.sourceUrl}`, "The catalog record is evidence about an asset; it is not the asset bytes."],
+    },
+    spatialIndexItem: Array.isArray(bbox) ? { id: `spatial-obs-stac-${featureId}`, frame: "OGC:CRS84", bounds: { minX: bbox[0], minY: bbox[1], maxX: bbox[2], maxY: bbox[3] }, sourceIds: [`obs-stac-${featureId}`] } : null,
   }
+  // Python escapes Unicode/float exponents differently inside the JSON metadata
+  // string. Compare its parsed meaning, retaining the provider's original bytes.
+  const normalized = { ...accepted, observation: { ...observation, uncertainty: observation.uncertainty === null ? null : nativeMetadataJson(observation.uncertainty, spec) } }
+  if (canonical(normalized) !== canonical(expected)) refuseOutput(spec, "differs from the independently reconstructed STAC source semantics")
+}
+
+function nativeStringOrNull(value: unknown): string | null { return typeof value === "string" && value.length ? value : null }
+function nativeMetadataJson(value: unknown, spec: RegisteredTransformation): unknown {
+  if (typeof value !== "string") refuseOutput(spec, "has invalid native JSON metadata")
+  try { return parseStrictJson(value) } catch { refuseOutput(spec, "has ambiguous native JSON metadata") }
 }
 
 function bindRustOutput(job: ComputeJob, spec: RegisteredTransformation, accepted: Record<string, unknown>): void {
@@ -185,6 +231,17 @@ function bindRustOutput(job: ComputeJob, spec: RegisteredTransformation, accepte
   }
   const expectedSources = [...new Set((accepted.items as Array<{ sourceIds: string[] }>).flatMap((item) => item.sourceIds))].sort()
   if (canonical(expectedSources) !== canonical([...(accepted.sourceIds as string[])].sort())) refuseOutput(spec, "has an inconsistent spatial source union")
+  // Checking only returned members lets an executor omit genuine intersections
+  // or insert non-intersecting input items. Recompute membership independently.
+  const selected = buildSpatialIndex(input.items as SpatialIndexItem[]).search(query.bounds as Bounds, query.frame as string)
+  const utf8Order = (left: string, right: string) => Buffer.compare(Buffer.from(left), Buffer.from(right))
+  // The native contract preserves each input item's declared source list, then
+  // sorts result IDs and the deduplicated union by Rust's UTF-8 string order.
+  const expectedItems = selected.items.map(item => outputRecord(requested.get(item.id))).sort((left, right) => utf8Order(left.id as string, right.id as string))
+  const expected = { ...selected, items: expectedItems,
+    sourceIds: [...new Set(expectedItems.flatMap(item => item.sourceIds as string[]))].sort(utf8Order),
+    kernel: { name: "rstar", version: spec.libraries.rstar } }
+  if (canonical(accepted) !== canonical(expected)) refuseOutput(spec, "differs from the independently recomputed spatial intersections")
 }
 
 function bindJuliaOutput(job: ComputeJob, spec: RegisteredTransformation, accepted: Record<string, unknown>): void {
@@ -199,6 +256,99 @@ function bindJuliaOutput(job: ComputeJob, spec: RegisteredTransformation, accept
     || canonical([...new Set(accepted.sourceIds as string[])].sort()) !== canonical([...new Set(input.sourceIds as string[])].sort())) {
     refuseOutput(spec, "is not bound to its corridor request or locked Julia environment")
   }
+  exactNativeOutputKeys(accepted, spec, ["contract", "contractVersion", "id", "corridor", "frame", "authoritative", "admission", "sourceIds", "missingSourceIds", "results", "coverage", "model", "parameters", "preserves", "invalidWhen", "summaryObservation"])
+  exactNativeOutputKeys(model, spec, ["language", "languageVersion", "library", "libraryVersion", "method", "randomSeed", "ensembleSize"])
+  const parameters = outputRecord(input.parameters), projectedParameters = outputRecord(accepted.parameters), coverage = outputRecord(accepted.coverage)
+  exactNativeOutputKeys(projectedParameters, spec, ["threshold", "feedback", "exponent", "baseDelayHours"])
+  exactNativeOutputKeys(coverage, spec, ["status", "observedTargets", "missingTargets", "note"])
+  const threshold = parameters.threshold, feedback = parameters.feedback, exponent = parameters.exponent, baseDelay = parameters.baseDelayHours
+  if (!finiteNumber(threshold) || threshold <= 0 || !finiteNonnegative(feedback) || !finiteNumber(exponent) || exponent < 1 || !finiteNonnegative(baseDelay)
+    || !Number.isSafeInteger(parameters.randomSeed) || Number(parameters.randomSeed) < 0 || !Number.isSafeInteger(parameters.ensembleSize) || Number(parameters.ensembleSize) < 10 || Number(parameters.ensembleSize) > 100_000
+    || model.randomSeed !== parameters.randomSeed || model.ensembleSize !== parameters.ensembleSize
+    || canonical(projectedParameters) !== canonical({ threshold, feedback, exponent, baseDelayHours: baseDelay })) refuseOutput(spec, "changed or exceeded its declared corridor parameters")
+  if (!Array.isArray(input.targets) || input.targets.length === 0 || !input.targets.every(finiteNumber) || new Set(input.targets).size !== input.targets.length
+    || !Array.isArray(input.observations) || input.observations.length < 2 || new Set(input.sourceIds).size !== input.sourceIds.length
+    || canonical(accepted.sourceIds) !== canonical(input.sourceIds)) refuseOutput(spec, "is not bound to exact ordered corridor support")
+  const sourceIds = input.sourceIds as string[]
+  const observations = input.observations.map(raw => {
+    const row = outputRecord(raw), utilization = row.utilization ?? null, uncertainty = row.uncertainty ?? null
+    if (!boundedId(row.sourceId) || !sourceIds.includes(row.sourceId) || !finiteNumber(row.position)
+      || utilization !== null && !finiteNonnegative(utilization) || uncertainty !== null && !finiteNonnegative(uncertainty)
+      || utilization !== null && uncertainty === null) refuseOutput(spec, "invented usable corridor support from missing or invalid observations")
+    return { sourceId: row.sourceId, position: row.position, utilization, uncertainty }
+  })
+  if (canonical([...new Set(observations.map(row => row.sourceId))].sort()) !== canonical([...input.sourceIds].sort())) refuseOutput(spec, "lost represented corridor sources")
+  const present = observations.filter(row => row.utilization !== null).map(row => ({ position: row.position, utilization: row.utilization as number, uncertainty: row.uncertainty as number })).sort((left, right) => left.position - right.position)
+  if (present.length < 2 || new Set(present.map(row => row.position)).size !== present.length) refuseOutput(spec, "is bound to insufficient or duplicate corridor support")
+  const targets = input.targets as number[], lower = present[0]!.position, upper = present.at(-1)!.position
+  const observedTargets = targets.filter(target => target >= lower && target <= upper), missingTargets = targets.filter(target => target < lower || target > upper)
+  const missingSources = observations.filter(row => row.utilization === null).map(row => row.sourceId)
+  const partial = missingSources.length > 0 || missingTargets.length > 0
+  if (!observedTargets.length || !Array.isArray(accepted.results) || accepted.results.length !== targets.length
+    || canonical(accepted.missingSourceIds) !== canonical(missingSources)
+    || canonical(coverage) !== canonical({ status: partial ? "partial" : "complete", observedTargets, missingTargets, note: "Targets outside observed support remain missing; missing source values are not imputed." })
+    || canonical(accepted.preserves) !== canonical(["source-lineage", "partiality", "linear-reference-frame", "uncertainty-ensemble"])
+    || canonical(accepted.invalidWhen) !== canonical(["insufficient-observed-support", "duplicate-position", "frame-missing", "lineage-missing"])) refuseOutput(spec, "omitted, reordered or invented corridor coverage")
+  const p90Values: number[] = []
+  for (const [index, raw] of accepted.results.entries()) {
+    const row = outputRecord(raw), target = targets[index]!
+    exactNativeOutputKeys(row, spec, ["position", "status", "reason", "meanUtilization", "delayMeanHours", "delayP10Hours", "delayP90Hours"])
+    if (row.position !== target) refuseOutput(spec, "changed the exact corridor target order")
+    if (target < lower || target > upper) {
+      if (canonical(row) !== canonical({ position: target, status: "missing", reason: "outside-observed-support", meanUtilization: null, delayMeanHours: null, delayP10Hours: null, delayP90Hours: null })) refuseOutput(spec, "invented a projected value outside observed support")
+      continue
+    }
+    const mean = interpolateCorridorField(present, target, "utilization", spec), uncertainty = Math.max(0, interpolateCorridorField(present, target, "uncertainty", spec))
+    const maximumDelay = baseDelay * (1 + feedback * Math.max(2 / threshold - 1, 0) ** exponent)
+    if (row.status !== "projected" || row.reason !== null || !nativeRoundedEqual(row.meanUtilization, mean)) refuseOutput(spec, "changed its declared linear corridor projection")
+    for (const key of ["delayMeanHours", "delayP10Hours", "delayP90Hours"] as const) {
+      const delay = row[key]
+      if (!finiteNumber(delay) || delay < baseDelay - nativeRoundingTolerance(baseDelay) || Number.isFinite(maximumDelay) && delay > maximumDelay + nativeRoundingTolerance(maximumDelay)) refuseOutput(spec, "exceeded its analytic corridor delay bounds")
+      // With zero noise (or a constant delay curve), the result is deterministic.
+      // For nonzero noise these checks do not establish Monte Carlo equivalence.
+      if (uncertainty === 0 || feedback === 0 || threshold >= 2) {
+        const deterministic = uncertainty === 0 ? baseDelay * (1 + feedback * Math.max(Math.min(2, Math.max(0, mean)) / threshold - 1, 0) ** exponent) : baseDelay
+        if (!nativeRoundedEqual(delay, deterministic)) refuseOutput(spec, "changed a deterministic zero-noise corridor value")
+      }
+    }
+    p90Values.push(row.delayP90Hours as number)
+  }
+  const summaryCoverage = outputRecord(summary.coverage)
+  const { value: summaryValue, uncertainty: summaryUncertainty, coverage: ignoredCoverage, ...summaryIdentity } = summary
+  void ignoredCoverage
+  const expectedSummaryIdentity = {
+    contract: "decision.observation", contractVersion: spec.outputSchema, id: `obs-${String(input.id)}`, subject: input.corridor,
+    predicate: "projected-corridor-delay-p90-maximum", presence: partial ? "partial" : "present", unit: "h", acquisitionId: `projection:${String(input.id)}`,
+    distributors: ["internal:julia-contract"], digest: sha256(JSON.stringify(input)), observationTime: null, observationScale: null, observationInterval: null, receiptTime: null,
+    frame: input.frame, conflictsWith: [], sourceKind: "julia-nonlinear-projection", sourceIds: input.sourceIds,
+    producer: { tool: spec.id, version: spec.version, library: "Interpolations", libraryVersion: spec.libraries.Interpolations },
+    review: "unreviewed", kind: "estimate", derivedFrom: null,
+    assumptions: ["Utilization and uncertainty vary linearly between observed corridor positions.", "Delay grows nonlinearly only above the declared congestion threshold.", "The seeded Gaussian ensemble is a projection, not an admitted observation."],
+  }
+  if (canonical(summaryIdentity) !== canonical(expectedSummaryIdentity) || summaryValue !== Math.max(...p90Values)
+    || canonical(nativeMetadataJson(summaryUncertainty, spec)) !== canonical({ method: "monte-carlo", p: [0.1, 0.9], ensembleSize: parameters.ensembleSize })
+    || summaryCoverage.status !== (partial ? "partial" : "complete") || summaryCoverage.note !== "The estimate summarizes the maximum projected p90 delay over covered targets."
+    || !corridorTargetLabels(summaryCoverage.observed, observedTargets)
+    || !Array.isArray(summaryCoverage.missing) || canonical(summaryCoverage.missing.slice(0, missingSources.length)) !== canonical(missingSources.map(id => `source:${id}`))
+    || !corridorTargetLabels(summaryCoverage.missing.slice(missingSources.length), missingTargets)) refuseOutput(spec, "changed its corridor summary, source identity or uncertainty metadata")
+}
+
+function exactNativeOutputKeys(value: Record<string, unknown>, spec: RegisteredTransformation, keys: readonly string[]): void {
+  if (canonical(Object.keys(value).sort()) !== canonical([...keys].sort())) refuseOutput(spec, "emitted uncontracted native output fields")
+}
+function finiteNumber(value: unknown): value is number { return typeof value === "number" && Number.isFinite(value) }
+function nativeRoundingTolerance(value: number): number { return 5.1e-7 + 64 * Number.EPSILON * Math.max(1, Math.abs(value)) }
+function nativeRoundedEqual(value: unknown, expected: number): boolean { return finiteNumber(value) && Number.isFinite(expected) && Math.abs(value - expected) <= nativeRoundingTolerance(expected) }
+function interpolateCorridorField(rows: { position: number; utilization: number; uncertainty: number }[], target: number, key: "utilization" | "uncertainty", spec: RegisteredTransformation): number {
+  let left = 0, right = rows.length - 1
+  while (right - left > 1) { const middle = Math.floor((left + right) / 2); if (rows[middle]!.position <= target) left = middle; else right = middle }
+  const a = rows[left]!, b = rows[right]!
+  const value = target === a.position ? a[key] : target === b.position ? b[key] : a[key] * (1 - (target - a.position) / (b.position - a.position)) + b[key] * ((target - a.position) / (b.position - a.position))
+  if (!Number.isFinite(value)) refuseOutput(spec, "has numerically unbounded corridor interpolation")
+  return value
+}
+function corridorTargetLabels(value: unknown, targets: readonly number[]): boolean {
+  return Array.isArray(value) && value.length === targets.length && value.every((label, index) => typeof label === "string" && /^target:-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/.test(label) && Number(label.slice(7)) === targets[index])
 }
 
 function validateNodeOutput(job: ComputeJob, spec: RegisteredTransformation, value: unknown): unknown {
@@ -280,7 +430,14 @@ function validateNodeOutput(job: ComputeJob, spec: RegisteredTransformation, val
     if (recorded.some((id) => !retained.has(id))) refuseOutput(spec, "declares settlement observations absent from the retained decision")
   } else refuseOutput(spec, "has no Node output validator")
 
-  return structuredClone(value)
+  // The legacy shape/digest checks above cannot establish that an executor
+  // actually computed this leased request. Recompute from the retained payload
+  // through the fixed local kernels; no emitted field supplies the expectation.
+  const expected = executeNodeTransformation({ ...job, payload: structuredClone(job.payload) }, spec)
+  const encoded = canonical(expected)
+  if (encoded !== canonical(value)) refuseOutput(spec, "differs from the independently recomputed leased request")
+  // Match the same JSON numeric normal form as the isolated process boundary.
+  return JSON.parse(encoded) as unknown
 }
 
 function requireOutputHeader(output: Record<string, unknown>, spec: RegisteredTransformation, contract: string, standingField: "admission" | "standing"): void {

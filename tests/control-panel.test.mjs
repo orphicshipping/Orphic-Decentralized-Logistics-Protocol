@@ -104,3 +104,17 @@ test('read and MCP staging bind explicit purposes and MCP responses retain tenan
   const api=new ControlApi({origin,tenantId,fetcher:async()=>Response.json({jsonrpc:'2.0',id:1,result:{structuredContent:{job:{tenantId:'tenant-b'}}}})});
   await assert.rejects(()=>api.request(request),/Response tenant/);
 });
+
+test('observation commands and fresh exports retain exact immutable identity without storage paths',async()=>{
+  const inspected=parseCommand(`observation partial-source sha256:${hash}`).request,url=new URL(inspected.path,origin);
+  assert.equal(url.pathname,'/api/pilot/observations');assert.equal(url.searchParams.get('observationId'),'partial-source');assert.equal(url.searchParams.get('observationDigest'),`sha256:${hash}`);assert.equal(inspected.purpose,'observation-inspection');
+  const exported=freshExportRequest(inspected);assert.deepEqual(exported.body,{surface:'export',source:{kind:'observation',observationId:'partial-source',observationDigest:`sha256:${hash}`}});
+  for(const command of ['observation partial-source','observation partial-source latest',`observation ../foreign sha256:${hash}`,`observation partial-source sha256:${hash} objectKey`])assert.throws(()=>parseCommand(command));
+  const calls=[],api=new ControlApi({origin,tenantId,fetcher:async(url,options)=>{calls.push({url:String(url),options});return Response.json({tenantId,observation:{amount:0,capacity:null}});}});
+  const reply=await api.request(inspected);assert.equal(reply.value.observation.amount,0);assert.equal(reply.value.observation.capacity,null);assert.equal(calls[0].options.method,'GET');
+});
+
+test('a refused read reports its bounded custody reference without accepting a header as permission',async()=>{
+  const api=new ControlApi({origin,tenantId,fetcher:async()=>Response.json({error:'forbidden'},{status:403,headers:{'x-denied-read-receipt-hash':hash}})});
+  await assert.rejects(()=>api.request(parseCommand('status job-1').request),error=>error.message.includes('HTTP 403')&&error.message.includes(`Refused-read receipt ${hash}`));
+});

@@ -121,6 +121,7 @@ export async function startKernelExecutor(input: {
   specs: readonly RegisteredTransformation[]
   execute?: (job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal) => Promise<TransformationOutput>
   identity?: KernelExecutorIdentity
+  onContainmentFailure?: () => void
 }): Promise<KernelExecutorServer> {
   if (!input.socketPath) throw new FoundationError("kernel-executor", "A kernel executor socket path is required.")
   if (input.identity) validateExecutorIdentity(input.identity)
@@ -136,9 +137,14 @@ export async function startKernelExecutor(input: {
   if (prior && !prior.isSocket()) throw new FoundationError("kernel-executor", "The configured executor socket path is occupied by a non-socket entry.")
   fs.rmSync(input.socketPath, { force: true })
   let active = false
+  let quarantined = false
   const execute = input.execute ?? defaultExecute
   const server = net.createServer({ allowHalfOpen: true }, (socket) => {
     const respond = (response: KernelResponse) => socket.end(`${canonical(response)}\n`, () => socket.destroy())
+    if (quarantined) {
+      respond(failure("unknown", new FoundationError("worker-containment", "The executor is quarantined and requires restart.", 503)))
+      return
+    }
     if (active) {
       respond(failure("unknown", new FoundationError("kernel-busy", "The single-job kernel executor is busy.", 503)))
       return
@@ -224,6 +230,13 @@ export async function startKernelExecutor(input: {
           clearTimeout(timer)
         }
       } catch (error) {
+        if (isFoundationError(error) && error.code === "worker-containment") {
+          quarantined = true
+          // Reusing this PID namespace after lost descendant custody is unsafe.
+          // The production daemon exits via its callback so init/container
+          // teardown kills the namespace; library callers remain fail-closed.
+          queueMicrotask(() => input.onContainmentFailure?.())
+        }
         respond(failure(requestId, error))
       } finally {
         executing = false

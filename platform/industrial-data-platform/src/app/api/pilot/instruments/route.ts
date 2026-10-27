@@ -8,11 +8,15 @@ import { FREIGHT_MARITIME_SOURCE_INVENTORY, FREIGHT_MARITIME_SOURCES } from "@/p
 import { scalingTransformationCatalog } from "@/scaling/catalog"
 import { PostgresComputeStore } from "@/scaling/postgres"
 import { requirePilotRead } from "@/pilot/read-policy"
+import { withDeniedRead } from "@/pilot/read-denial"
 
 export const dynamic = "force-dynamic"
 
 /** Local manifest inspection uses the same identity, read custody and audit boundary as compute results. */
 export async function GET(request: Request) {
+  return withDeniedRead(request,()=>inspect(request))
+}
+async function inspect(request:Request) {
   let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotConfig()

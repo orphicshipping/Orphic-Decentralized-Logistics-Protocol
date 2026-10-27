@@ -5,6 +5,7 @@ import { MAX_RETAINED_OBSERVATION_BYTES, retainedObservationReferences, validate
 import { PilotObjectStore } from "@/pilot/object-store"
 import { readPilotRequest } from "@/pilot/request-json"
 import { requirePilotRead } from "@/pilot/read-policy"
+import { withDeniedRead } from "@/pilot/read-denial"
 import { PostgresComputeStore } from "@/scaling/postgres"
 import { reconstructState, temporalIdentifier } from "@/state/bitemporal"
 import { prepareTemporalDraft } from "@/state/temporal-draft"
@@ -33,6 +34,9 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
+  return withDeniedRead(request,()=>inspect(request))
+}
+async function inspect(request:Request) {
   let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotConfig()

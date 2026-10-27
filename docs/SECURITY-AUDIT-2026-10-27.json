@@ -1,0 +1,566 @@
+{
+  "contract": "orphic.independent-security-and-integrity-audit.v1",
+  "recordedAt": "2026-10-27T22:40:26.289675+00:00",
+  "baselineCommit": "e7dcc425cdba312f50caa2108fc880254e874c6a",
+  "status": "COMPLETE_SCOPED_REVIEW",
+  "method": "Independent offline targeted source review and bounded local adversarial reproductions using code-verification.",
+  "toolingLimit": "The installed Codex Security shared scan references and runner were unavailable; no Codex Security standard scan/preflight, generated certification or comprehensive security pass is claimed.",
+  "requirements": [
+    "Preserve signed identity, tenant/role/purpose and exact-resource boundaries.",
+    "Preserve existing ledger/intake/execution authority and non-authoritative/held decisions.",
+    "Enforce per-job isolation, bounded transport and request-derived output/custody.",
+    "Recover exact catalog, role privileges, RLS and custody before emitting a passing qualification receipt."
+  ],
+  "threatModel": {
+    "assets": [
+      "Tenant evidence and derived data",
+      "OIDC/session tokens and signing trust",
+      "Database/object credentials and encryption keys",
+      "Jobs, source lineage, audit and read history",
+      "Package grants, releases and correction notices",
+      "Runtime process isolation and release/recovery integrity"
+    ],
+    "actors": [
+      "Unauthenticated HTTP client",
+      "Authenticated tenant user attempting foreign scope or excessive work",
+      "Compromised allowed kernel/executor",
+      "Misbehaving approved data source",
+      "Operator relying on incomplete release/recovery evidence"
+    ],
+    "boundaries": [
+      "Browser and exact cookie/CSRF gateway",
+      "OIDC JWT and server-selected tenant/roles",
+      "API/reviewer separate SQL identities and constrained capabilities",
+      "Supervisor/secret-free executor Unix socket",
+      "Tenant-prefixed authenticated object encryption",
+      "Exact reviewed product delivery",
+      "Immutable release and isolated encrypted recovery"
+    ]
+  },
+  "findings": [
+    {
+      "id": "SEC-001",
+      "severity": "P1",
+      "classification": "security / compromised-kernel containment",
+      "confidence": "high",
+      "status": "FIXED_INDEPENDENTLY_VERIFIED",
+      "title": "A detached kernel descendant survives completion and cancellation",
+      "location": "platform/industrial-data-platform/src/pilot/node-kernel-process.ts:72",
+      "baselineRootCause": "Termination signals only the original process group. A kernel can create a new session/process group with detached:true; the long-lived executor may then retain that code between tenant jobs.",
+      "attackerPrerequisite": "Code execution inside one already compromised or malicious allowed kernel. No public arbitrary-code endpoint or public RCE was demonstrated.",
+      "observedImpact": "A generated detached helper remained alive after both successful parent exit and cancellation. Cross-job interference and access are risks; no actual cross-tenant data disclosure was exercised.",
+      "reproduction": {
+        "command": "node --import tsx /tmp/orphic-security-review/detached-descendant-repro.mjs",
+        "exitCode": 0,
+        "before": {
+          "helperSurvivesSuccessfulKernelExit": true,
+          "helperSurvivesKernelCancellation": true
+        },
+        "isolation": "Generated temporary files, no network or database, helpers capped at10seconds and explicitly killed in finally."
+      },
+      "remediationDirection": "Use a protected per-job process-tree/cgroup/container lifecycle, including detached/double-forked descendants, and fail closed if the containment guardian is killed; keep socket and privilege separation.",
+      "verificationAfterFix": {
+        "command": "node --import tsx /tmp/orphic-security-review/detached-descendant-fixed-repro.mjs",
+        "exitCode": 0,
+        "helperSurvivesSuccessfulKernelExit": false,
+        "helperSurvivesKernelCancellation": false,
+        "sourceReview": "Reviewed native subreaper, architecture/x32 and child-process syscall controls, protected private status FD, ECHILD cleanup, missing-attestation latch, executor quarantine and production PID-namespace exit callback.",
+        "limit": "This verifies the observed process-tree boundary. It is not certification of shared writable filesystem, IPC, kernel or host isolation. Guardian loss requires production container/PID-namespace teardown."
+      },
+      "durableRegressionPaths": [
+        "platform/industrial-data-platform/tests/process-guardian.test.ts"
+      ]
+    },
+    {
+      "id": "SEC-002",
+      "severity": "P2",
+      "classification": "security / authentication availability",
+      "confidence": "high",
+      "status": "FIXED_INDEPENDENTLY_VERIFIED",
+      "title": "Per-request JWKS resolver creation bypasses key caching and cooldown",
+      "location": "platform/industrial-data-platform/src/pilot/auth.ts:31",
+      "baselineRootCause": "Each authentication creates a new jose remote resolver instead of reusing its public-key cache, refresh cooldown and concurrent-fetch sharing.",
+      "attackerPrerequisite": "An unauthenticated caller able to submit an allowed-algorithm token envelope with a forged signature; legitimate clients also amplify fetches.",
+      "observedImpact": "Four valid requests and four forged-signature requests caused eight key-server requests on a generated loopback server. This amplifies IdP/network work and availability dependence without bypassing signature verification.",
+      "reproduction": {
+        "command": "node --import tsx /tmp/orphic-security-review/jwks-repro.mjs",
+        "exitCode": 0,
+        "before": {
+          "validRequests": 4,
+          "forgedSignatureRequests": 4,
+          "jwksFetches": 8
+        },
+        "isolation": "Generated loopback JWKS and ephemeral signing keys only; tokens and private keys were not retained."
+      },
+      "remediationDirection": "Reuse a bounded cache of remote resolvers keyed by configured normalized JWKS URL; preserve per-token verification, key rotation and injected test keys.",
+      "verificationAfterFix": {
+        "command": "node --import tsx /tmp/orphic-security-review/jwks-fixed-repro.mjs",
+        "exitCode": 0,
+        "validRequests": 4,
+        "forgedSignatureRequests": 4,
+        "jwksFetches": 1,
+        "allForgedSignaturesRefused": true
+      },
+      "durableRegressionPaths": [
+        "platform/industrial-data-platform/tests/pilot-auth-cache.test.ts"
+      ]
+    },
+    {
+      "id": "VER-003",
+      "severity": "P2",
+      "classification": "engineering / computational-result verification",
+      "confidence": "high",
+      "status": "FIXED_INDEPENDENTLY_VERIFIED",
+      "title": "Legacy and native result validators accept forged values or omitted request support",
+      "location": "platform/industrial-data-platform/src/pilot/runtime-handlers.ts:202",
+      "baselineRootCause": "The 88 operations handlers compare to a request-derived result, but eight older Node validators largely enforce shape/self-digest rather than exact computation. The Rust binder verifies returned members but not exact intersections/completeness. Python and Julia bind selected source identities without fully checking source values, exact targets and coverage.",
+      "attackerPrerequisite": "A compromised executor or erroneous result producer crossing the supervisor boundary, not a public caller selecting arbitrary output. Native contracts are not directly admitted by the current public governed submission allowlist.",
+      "observedImpact": "A real Node cost of 2712 was replaced with 1 plus an extra field and accepted with its artifact identity. A Rust query with one independently calculated hit accepted an empty result/source union. The baseline Python binder accepted a fabricated observation value; the baseline Julia binder accepted one result instead of all four requested targets. All outputs remained non-authoritative.",
+      "reproduction": {
+        "commands": [
+          "node --import tsx /tmp/orphic-security-review/legacy-output-forgery-repro.mjs",
+          "node --import tsx /tmp/orphic-security-review/rust-output-omission-repro.mjs"
+        ],
+        "exitCodes": [
+          0,
+          0
+        ],
+        "before": {
+          "actualCost": 2712,
+          "acceptedForgedCost": 1,
+          "extraFieldAccepted": true,
+          "referenceRustHits": 1,
+          "acceptedForgedRustHits": 0
+        },
+        "isolation": "Pure source computations; no native executable, database or network used."
+      },
+      "calibration": "The existing threat model explicitly permits a malicious kernel to corrupt its own result. This is a verification-hardening gap under the user mandate, not an undocumented admission or authority bypass.",
+      "remediationDirection": "Recompute the eight bounded Node results from the leased input and independently check native exact request/support semantics. Do not infer native numerical or field accuracy from metadata identity.",
+      "verificationAfterFix": {
+        "commands": [
+          "node --import tsx /tmp/orphic-security-review/legacy-output-fixed-repro.mjs",
+          "node --import tsx /tmp/orphic-security-review/rust-output-fixed-repro.mjs"
+        ],
+        "exitCodes": [
+          0,
+          0
+        ],
+        "actualCost": 2712,
+        "legitimateCostAccepted": true,
+        "changedCostRefused": true,
+        "extraFieldRefused": true,
+        "changedSourceUnionRefused": true,
+        "independentSpatialHits": 1,
+        "legitimateSpatialResultAccepted": true,
+        "omittedSpatialResultRefused": true,
+        "providerScope": "Node cost used actual isolated execution. Rust exact membership used the existing independent JavaScript spatial oracle; this follow-up itself did not execute the native Rust binary.",
+        "additionalNativeFollowup": {
+          "command": "source ../../.tools/activate-native.sh; node --import tsx /tmp/orphic-security-review/native-binding-fixed-repro.mjs",
+          "exitCode": 0,
+          "pythonActualProviderExecuted": true,
+          "juliaActualProviderExecuted": true,
+          "baselineOriginalsAccepted": true,
+          "baselinePythonValueForgeryAccepted": true,
+          "baselineJuliaTargetOmissionAccepted": true,
+          "fixedOriginalsAccepted": true,
+          "fixedPythonValueForgeryRefused": true,
+          "fixedJuliaTargetOmissionRefused": true,
+          "fixedExtraFieldsRefused": true,
+          "fixedChangedSourceOrTargetRequestRefused": true,
+          "juliaOriginalTargetCount": 4,
+          "juliaForgedTargetCount": 1,
+          "baselineScope": "Temporary copy of exact baseline runtime-handlers.ts with imports resolved to unchanged current dependencies; current protected process launcher executed native providers. No full historical checkout or baseline process-isolation certification is implied.",
+          "generalStochasticMonteCarloEqualityProved": false
+        }
+      },
+      "durableRegressionPaths": [
+        "platform/industrial-data-platform/tests/legacy-output-validation.test.ts",
+        "platform/industrial-data-platform/tests/rust-output-validation.test.ts",
+        "platform/industrial-data-platform/tests/native-request-binding.test.ts"
+      ]
+    },
+    {
+      "id": "VER-004",
+      "severity": "P2",
+      "classification": "engineering / recovery security qualification",
+      "confidence": "high; independent source/evidence review plus owner-executed actual restore fixture",
+      "status": "FIXED_SOURCE_REVIEW_AND_OWNER_RUNTIME_EVIDENCE_VERIFIED",
+      "title": "Encrypted restore bypasses the shared current catalog and ACL validation gate",
+      "location": "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh:48",
+      "baselineRootCause": "The full encrypted-restore path uses pg_restore --no-owner --no-acl, checks only schema/table count, then emits its recovery receipt. It does not use the newer exact catalog/capability/RLS validator.",
+      "attackerPrerequisite": "No attacker or public bypass was demonstrated. The risk is operational reliance on a passing receipt that did not preserve or validate the current security boundary.",
+      "observedImpact": "Source confirms a different restore path from verify-pilot-postgres-restore.sh. --no-acl discards grants/revocations; the isolated restored database can be unusable or have different function defaults. It is not promoted or publicly exposed by this script.",
+      "reproduction": {
+        "method": "Source inspection of the actual npm pilot:restore entrypoint and comparison with shared --emit-validation-sql path.",
+        "executedActualRestore": false
+      },
+      "remediationDirection": "Preserve/recreate only fixed unprivileged runtime identities, retain DB ACLs, apply the shared exact current catalog/privilege/RLS gate before a passing full-restore receipt.",
+      "verificationAfterFix": {
+        "independentActivity": "Reviewed full restore implementation, complete fixture source, exact stdout/stderr negative-case assertions, successful execution log, generated evidence and all 18 current implementation hash bindings. The independent reviewer did not rerun this database/Docker fixture.",
+        "runtimeExecutionOwner": "/root/julia_profile_architecture",
+        "command": "PILOT_ENCRYPTED_RESTORE_DOCKER=true PILOT_ENCRYPTED_RESTORE_EVIDENCE=../../docs/evidence/local-encrypted-restore-gate-2026-10-27.json node --import tsx --test tests/encrypted-restore-gate.test.ts tests/encrypted-restore-docker.test.ts",
+        "testsPassed": 7,
+        "testsFailed": 0,
+        "testsSkipped": 0,
+        "evidencePath": "docs/evidence/local-encrypted-restore-gate-2026-10-27.json",
+        "evidenceSha256": "88ab6b641937cd3258673ba67fad0e3f426341c221bca2acc9047434c9cdcd85",
+        "implementationHashesIndependentlyMatched": 18,
+        "schemaVersion": "0009",
+        "exactCurrentCatalogContracts": 99,
+        "preservedAclUnprivilegedOwner": "pilot_admin",
+        "partialObjectRestoredAndDecrypted": true,
+        "journalEventReplayed": true,
+        "securityFaultArchivesRefusedBeforeObjectImport": [
+          "missing-native-version",
+          "missing-projection-grant",
+          "leaked-receipt-select",
+          "lost-temporal-rls"
+        ],
+        "failedCasesHaveNoPassingStdoutReceipt": true,
+        "cleanupPassed": true,
+        "sourceRolePasswordsRestored": false,
+        "existingServiceVolumesModified": false,
+        "backupConsistencyGateRelaxed": false,
+        "limit": "This qualifies the actual full restore CLI with generated quiescent local Docker resources, one encrypted partial object, one journal event and no completed worker result. It does not qualify production worker images, live R2/IAM, PITR, regional recovery or operational RPO/RTO."
+      },
+      "durableRegressionPaths": [
+        "platform/industrial-data-platform/tests/encrypted-restore-gate.test.ts",
+        "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts"
+      ]
+    },
+    {
+      "id": "SEC-005",
+      "severity": "P2",
+      "classification": "security / acquisition availability",
+      "confidence": "high",
+      "status": "FIXED_INDEPENDENTLY_VERIFIED",
+      "title": "Fixed-host acquisition checks size after buffering the whole response",
+      "location": "platform/industrial-data-platform/src/platform/transport.ts:52",
+      "baselineRootCause": "response.arrayBuffer() consumes the full HTTP body before maxBytes is enforced.",
+      "attackerPrerequisite": "A compromised, unexpectedly large or misbehaving approved external source. Request URLs are fixed HTTPS hosts with redirect:error; no arbitrary-URL SSRF path was found. The legacy qualification runtime is separate from the pilot raw-payload capture route.",
+      "observedImpact": "A mocked2MiB response for the8KiB FMCSA source consumed all256chunks and never cancelled the stream before413. Larger/infinite bodies can exhaust memory until the deadline.",
+      "reproduction": {
+        "command": "node --import tsx /tmp/orphic-security-review/transport-bound-repro.mjs",
+        "exitCode": 0,
+        "before": {
+          "maximumBytes": 8192,
+          "consumedBytes": 2097152,
+          "cancelledStreams": 0
+        },
+        "isolation": "Mocked fetch in a disposable child process, no network or database."
+      },
+      "remediationDirection": "Validate advertised length when available, enforce actual decoded bytes while streaming, cancel on overflow/error and retain HTTPS allowlist/redirect/deadline behavior.",
+      "verificationAfterFix": {
+        "command": "node --import tsx /tmp/orphic-security-review/transport-fixed-repro.mjs",
+        "exitCode": 0,
+        "responseRejectedWithStatus": 413,
+        "producedChunks": 3,
+        "producedBytes": 24576,
+        "cancelCalls": 1,
+        "beforeProducedChunks": 256,
+        "beforeProducedBytes": 2097152,
+        "beforeCancelCalls": 0,
+        "limit": "ReadableStream prefetch may produce a bounded extra chunk. Actual decompressed Fetch/gzip and never-settling cancellation cases were additionally tested by the fix owner, not independently rerun here."
+      },
+      "durableRegressionPaths": [
+        "platform/industrial-data-platform/tests/fixed-transport.test.ts"
+      ]
+    },
+    {
+      "id": "VER-006",
+      "severity": "P2",
+      "classification": "engineering / numerical evidence integrity",
+      "confidence": "high",
+      "status": "FIXED_INDEPENDENTLY_VERIFIED",
+      "title": "The backend JSON parser silently changed unrepresentable nonzero input to zero",
+      "location": "platform/industrial-data-platform/src/pilot/strict-json.ts:49",
+      "baselineRootCause": "The Number conversion checked finite range only; a nonzero mantissa such as1e-9999 becomes0 before observation retention and canonical digesting. The frontend already rejected it.",
+      "attackerPrerequisite": "An authorized caller submitting extreme numerical JSON, or accidental numerical underflow. No privilege escalation.",
+      "observedImpact": "parsePilotRequestBytes accepted {\"observed\":1e-9999} as {\"observed\":0}, losing the distinction between observed zero and unrepresentable nonzero evidence.",
+      "reproduction": {
+        "method": "Direct shared request parser call on generated JSON.",
+        "exitCode": 0,
+        "before": {
+          "wireNumber": "1e-9999",
+          "parsedNumber": 0
+        },
+        "databaseOrNetworkUsed": false
+      },
+      "remediationDirection": "Reject a nonzero mantissa that converts to zero while preserving explicit zero, negative zero, legal subnormal values, null and absence.",
+      "verificationAfterFix": {
+        "method": "Independent shared parsePilotRequestBytes checks",
+        "exitCode": 0,
+        "positiveAndNegativeUnderflowRefused": true,
+        "zeroAndNegativeZeroPreserved": true,
+        "minimumSubnormalPreserved": true,
+        "nullAndAbsencePreserved": true
+      },
+      "durableRegressionPaths": [
+        "platform/industrial-data-platform/tests/pilot-number-integrity.test.ts"
+      ]
+    },
+    {
+      "id": "SEC-007",
+      "severity": "P2",
+      "classification": "security / authenticated session token boundary",
+      "confidence": "high for gateway routing and response filtering; synthetic identity peer",
+      "status": "FIXED_INDEPENDENTLY_VERIFIED",
+      "title": "The public OAuth prefix forwards its token-bearing authentication endpoint",
+      "location": "deploy/twin/nginx.conf: public /oauth2/ location; platform/industrial-data-platform/deploy/pilot/compose.yml: oauth2-proxy token response flags",
+      "baselineRootCause": "The public /oauth2/ proxy also forwards /oauth2/auth and its normalized aliases. The authentication service is configured to emit an access-token header; the public proxy stripped incoming credentials but did not hide token-bearing response headers.",
+      "attackerPrerequisite": "An authenticated browser session able to request its own public OAuth authentication endpoint. No unauthenticated token disclosure, existing script injection or cross-site exfiltration was demonstrated.",
+      "observedImpact": "Actual pinned Nginx forwarded a generated synthetic session capability in X-Auth-Request-Access-Token to the public response. This breaches the intended server-only token/session boundary. The identity upstream was synthetic; a real IdP/Redis exchange was not executed.",
+      "reproduction": {
+        "command": "python3 /tmp/orphic-security-review/oauth-public-fixed-repro.py",
+        "exitCode": 0,
+        "before": {
+          "publicAuthenticationEndpointStatus": 202,
+          "tokenHeaderPresent": true,
+          "syntheticCallbackCredentialHeaderCount": 6
+        },
+        "isolation": "Generated unique Docker bridge and two pinned local Nginx containers, published only on 127.0.0.1; no existing services/volumes, real cookies, JWTs, IdP, Redis or external HTTP. Generated resources removed."
+      },
+      "remediationDirection": "Deny exact /oauth2/auth and slash descendants after URI normalization, hide all six credential response headers throughout public OAuth routes, preserve session cookies and the internal server-only authorization subrequest.",
+      "verificationAfterFix": {
+        "testedCurrentSourceSha256": "61e606898e15e872d5e81e9b097c4ab9052106632aa155b64c4f2aa76cffdb16",
+        "pathsReturning404WithoutToken": [
+          "/oauth2/auth",
+          "/oauth2/%61uth",
+          "/oauth2/a%75th",
+          "/oauth2//auth",
+          "//oauth2/auth",
+          "/oauth2/auth/",
+          "/oauth2/auth/extra"
+        ],
+        "semicolonSuffixHasNoCredentialHeader": true,
+        "syntheticCallbackCredentialHeaderCount": 0,
+        "sessionCookiePreserved": true,
+        "loginStatus": 200,
+        "authenticatedApiStatus": 200,
+        "generatedResourcesRemoved": true,
+        "limit": "Runtime verifies actual Nginx and synthetic peer response filtering. It does not qualify real oauth2-proxy route suffix behavior, IdP signing or Redis custody."
+      },
+      "durableRegressionPaths": [
+        "tests/deploy-read-boundaries.test.mjs",
+        "scripts/verify-instrument-gateway.py"
+      ]
+    }
+  ],
+  "coverage": {
+    "mode": "repository-targeted",
+    "trackedPathsAtBaseline": 928,
+    "reviewedPaths": [
+      "deploy/twin/nginx.conf",
+      "deploy/twin/instrument-api.inc",
+      "deploy/twin/Dockerfile",
+      "src/controlPanel/api.ts",
+      "src/controlPanel/main.ts",
+      "src/controlPanel/model.ts",
+      "src/controlPanel/embedded.ts",
+      "src/data/platform/accessToken.ts",
+      "src/instrumentWorkbench/model.ts",
+      "src/ui/statusBar.ts",
+      "platform/industrial-data-platform/AGENTS.md",
+      "platform/industrial-data-platform/SECURITY.md",
+      "platform/industrial-data-platform/docs/pilot/THREAT-MODEL.md",
+      "platform/industrial-data-platform/docs/pilot/SECURITY-REVIEW.md",
+      "platform/industrial-data-platform/src/pilot/auth.ts",
+      "platform/industrial-data-platform/src/pilot/config.ts",
+      "platform/industrial-data-platform/src/pilot/request-json.ts",
+      "platform/industrial-data-platform/src/pilot/strict-json.ts",
+      "platform/industrial-data-platform/src/pilot/acquisition-capture.ts",
+      "platform/industrial-data-platform/src/platform/transport.ts",
+      "platform/industrial-data-platform/src/platform/runtime.ts",
+      "platform/industrial-data-platform/src/platform/pipeline.ts",
+      "platform/industrial-data-platform/src/pilot/object-store.ts",
+      "platform/industrial-data-platform/src/pilot/kernel-executor.ts",
+      "platform/industrial-data-platform/src/pilot/node-kernel-process.ts",
+      "platform/industrial-data-platform/src/pilot/runtime-handlers.ts",
+      "platform/industrial-data-platform/src/pilot/operations-compute.ts",
+      "platform/industrial-data-platform/src/pilot/rehearsal.ts",
+      "platform/industrial-data-platform/src/pilot/release-readiness.ts",
+      "platform/industrial-data-platform/src/pilot/surface-read.ts",
+      "platform/industrial-data-platform/src/governance/surface-schema.ts",
+      "platform/industrial-data-platform/src/pilot/review-state-sql.ts",
+      "platform/industrial-data-platform/src/scaling/postgres.ts",
+      "platform/industrial-data-platform/src/scaling/catalog.ts",
+      "platform/industrial-data-platform/src/products/package-custody.ts",
+      "platform/industrial-data-platform/src/products/schema.ts",
+      "platform/industrial-data-platform/src/products/delivery.ts",
+      "platform/industrial-data-platform/src/decision/native-bridge.ts",
+      "platform/industrial-data-platform/src/decision/spatial-index.ts",
+      "platform/industrial-data-platform/src/app/api/pilot/packages/route.ts",
+      "platform/industrial-data-platform/src/app/api/pilot/acquire/route.ts",
+      "platform/industrial-data-platform/src/app/api/pilot/metrics/route.ts",
+      "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+      "platform/industrial-data-platform/python/stac_observation.py",
+      "platform/industrial-data-platform/rust/spatial-index/src/main.rs",
+      "platform/industrial-data-platform/julia/corridor_delay.jl",
+      "platform/industrial-data-platform/scripts/pilot-crypt.ts",
+      "platform/industrial-data-platform/scripts/pilot-backup.sh",
+      "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh",
+      "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh",
+      "platform/industrial-data-platform/scripts/check-pilot-release.ts",
+      "platform/industrial-data-platform/scripts/pilot-object-snapshot.ts",
+      "platform/industrial-data-platform/scripts/pilot-journal-snapshot.ts",
+      "platform/industrial-data-platform/scripts/local-database-cleanup.ts",
+      "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "platform/industrial-data-platform/tests/runtime-rehearsal.test.ts",
+      "platform/industrial-data-platform/tests/runtime.test.ts"
+    ],
+    "reviewedPathCount": 57,
+    "baselineFileSha256": {
+      "deploy/twin/nginx.conf": "e79f7f105f5bbf4879415b280a5cf5a0c7edcb6c2379a26566123896f3242916",
+      "deploy/twin/instrument-api.inc": "802d923d68ee934a063bc3cf9ba2a2a5255c8b17491aa032831b746e8f638662",
+      "deploy/twin/Dockerfile": "f8f35a63d0675d89abd82600afaf5bee7aedd4e96fb251a101771893906cc68b",
+      "src/controlPanel/api.ts": "c51080ec47186e3e877335d594519c51126dc2bc445bef095b60eae5696f33b3",
+      "src/controlPanel/main.ts": "688c12a71dcd8a759d37bc74f5f6d8f45eeb3309566e45ed3d25f696c3c5dcbf",
+      "src/controlPanel/model.ts": "a45ef714fb01cfb2e085c0029d9f5b3faa3e1301461887d807d57ae4c825ef7d",
+      "src/controlPanel/embedded.ts": "dd92f26d79c541ee6b6da489a6f8e1b09c6f52022526a4333312e19ebc8f0273",
+      "src/data/platform/accessToken.ts": "94fd3d18e7beddaba46626b28bc6237bed9afb84f3c74d0c1422e605b00b21c5",
+      "src/instrumentWorkbench/model.ts": "f68c38ce1edafc8f367fb5edb63ce53f0e044aa0608aa5bf9885089a485aaec8",
+      "src/ui/statusBar.ts": "721bf9962dcf3cbfdbe7de57891bd0deba2fb3b716a37353989546de001f46fd",
+      "platform/industrial-data-platform/AGENTS.md": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0",
+      "platform/industrial-data-platform/SECURITY.md": "958adfd465c422ec0352799d043ebf073cf0cdfcffe755a541772c4d1d76f3ae",
+      "platform/industrial-data-platform/docs/pilot/THREAT-MODEL.md": "ca65bceefe539ea6e21b001a9e07dc642f165c6591da78ddfe4d41731a7c1b92",
+      "platform/industrial-data-platform/docs/pilot/SECURITY-REVIEW.md": "0f468c60c2a24c2d8382a54fe8d6a38c6afd00572c7c6bd9b1ce4fdbf38508a0",
+      "platform/industrial-data-platform/src/pilot/auth.ts": "c4b3e2be0be57ef017bc3459254f3d145bf927113c4e8a38fe142ff2f45bf7bd",
+      "platform/industrial-data-platform/src/pilot/config.ts": "b2e49257301d0308d625c56f66e92c6456732f64d4fc2e23bdb312fe25f06f6f",
+      "platform/industrial-data-platform/src/pilot/request-json.ts": "77321b81ba6c8b80fd08617addea2db1345d104d5482d67dfe6e83fed72691d4",
+      "platform/industrial-data-platform/src/pilot/strict-json.ts": "be758cfbf8fa6fb86b558e86ce089ed3fdeeba47f0cb9af3f223b13650825ab8",
+      "platform/industrial-data-platform/src/pilot/acquisition-capture.ts": "c5dcee1a15370e5c2744b0e7a116078332bd3bf3bb477f7b12e3d1654fc3b8cd",
+      "platform/industrial-data-platform/src/platform/transport.ts": "47f8144e3e4cfddd08efb11161ab7b6961ff624aa1b866c24a10d79fa603091e",
+      "platform/industrial-data-platform/src/platform/runtime.ts": "4806e1652438298e7c0425a9ed0ef900864c8fb52e6ec8e17673c253e054429d",
+      "platform/industrial-data-platform/src/platform/pipeline.ts": "356cd77ca4a0dbf1113b854d5a011c1026fb3fa19273757bc650db14453eecfb",
+      "platform/industrial-data-platform/src/pilot/object-store.ts": "b963bcff2a122d0e7edf8bd033070511b03f58c274c57fa976d17f36b0a0bc24",
+      "platform/industrial-data-platform/src/pilot/kernel-executor.ts": "bf521eef709c234ecf10df3271fb00d3d07d78ce0cc716b24f78c1c3d0f45e91",
+      "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": "1a99c70996cf660ff99dec8868e7c825843587f34edc6bb03e111d84aef033cf",
+      "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "92a67a07cb19e0ff1fd07704bc061adb953263f4f651514f7038e464d07c66bc",
+      "platform/industrial-data-platform/src/pilot/operations-compute.ts": "50e87cf0a1c7dcc918ae9e192f6cc23d9dba0f0a1003081b60b2223f871aad21",
+      "platform/industrial-data-platform/src/pilot/rehearsal.ts": "1d9a7ef29982069f79d039a9f1e5e1c223925619eafc85ea1a44953fc75af116",
+      "platform/industrial-data-platform/src/pilot/release-readiness.ts": "f728c4bfec5bff04dd7d0f4c82603c8f36398a5314a7078a9b9cf25adb925c56",
+      "platform/industrial-data-platform/src/pilot/surface-read.ts": "e6afa878243549fa01df4c5fac59ecf0be5ac826ca07e541275e56a06bd3d85d",
+      "platform/industrial-data-platform/src/governance/surface-schema.ts": "ba9e92e008be4ba35f44cb07583536bdf5badacf4f5b9a70b8f5d6c1d2003892",
+      "platform/industrial-data-platform/src/pilot/review-state-sql.ts": "4e993c597070f626aa2952c9819039266fb086de7d4bbb6e355a6d03b476e93f",
+      "platform/industrial-data-platform/src/scaling/postgres.ts": "4581ee24273f9b032c2c6da312514b8bb71e22bcf3f1c98062735af9140bb5d3",
+      "platform/industrial-data-platform/src/scaling/catalog.ts": "4c9e75af7e79d768b2d9f112e2e5acf2a84ab17c5e2c340806bb22cde8724dc7",
+      "platform/industrial-data-platform/src/products/package-custody.ts": "761a9f148c9e5846fe1817339273158e2e8c224b07dc8c8da082266291ebfab8",
+      "platform/industrial-data-platform/src/products/schema.ts": "e667d0a315282725acb0ff48dde1358d83861abfe3fced835cca0b12fbf8f966",
+      "platform/industrial-data-platform/src/products/delivery.ts": "ae64159d263c5c056110524b09b5979ab19fb8f33fbba53a434c9549b8645123",
+      "platform/industrial-data-platform/src/decision/native-bridge.ts": "53539421ca66a6610c8edc663769ab67f033b8c126534990197d745337ba6432",
+      "platform/industrial-data-platform/src/decision/spatial-index.ts": "415bb4a3f965669436f230ed4c13cdb045747608fe913425d637ff207d0dd176",
+      "platform/industrial-data-platform/src/app/api/pilot/packages/route.ts": "6a8ab09225f371565a75df7ad4b1737d45cdf93654c9d724cff0e019e1c9c5a2",
+      "platform/industrial-data-platform/src/app/api/pilot/acquire/route.ts": "d560649a6cdb5718aea610e6428eb5bd288a594d7aa26887cfc6509fa5b609c1",
+      "platform/industrial-data-platform/src/app/api/pilot/metrics/route.ts": "1d04555a2971aab748da2b18e463c6d2787d78c102a5bdad8af95d8705dc69a1",
+      "platform/industrial-data-platform/src/app/api/[...path]/route.ts": "2becce0cec251bbbbcd380a934884bd8c9389ffc815040c89386ee275e5dae9d",
+      "platform/industrial-data-platform/python/stac_observation.py": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361",
+      "platform/industrial-data-platform/rust/spatial-index/src/main.rs": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275",
+      "platform/industrial-data-platform/julia/corridor_delay.jl": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75",
+      "platform/industrial-data-platform/scripts/pilot-crypt.ts": "3e9d759d21b25937fe806c841278a46a6877434787907e32d80df7dbf947f420",
+      "platform/industrial-data-platform/scripts/pilot-backup.sh": "822d9c92aad619156c9bd80710907529363fa58d68c5805be5c0008040d76441",
+      "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "24f5dbb2cde2d97417ebba35009486a795b9c050013458bec44eadbcd056f445",
+      "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "ef3aed7f59120fd2363e0f7b52907ed7df6696a31c2fb76fc92a3294e3ca174d",
+      "platform/industrial-data-platform/scripts/check-pilot-release.ts": "c46cfc6f2815eed51087c85a1fff5e9d684fd68d6d47dea58425931f5a8da316",
+      "platform/industrial-data-platform/scripts/pilot-object-snapshot.ts": "1e95ec789cd1fc06527b642b361ea0c0b482402e5c2d72651775a733acbedcd3",
+      "platform/industrial-data-platform/scripts/pilot-journal-snapshot.ts": "25275ec659357a134e8c9cc47d3baf4e6822730a969ddb9bf20fe65b2a94ef62",
+      "platform/industrial-data-platform/scripts/local-database-cleanup.ts": "d834e8889b1257df8aff1c65d2d12408d911110ab4dbb6e9433234ced15ca716",
+      "platform/industrial-data-platform/deploy/pilot/compose.yml": "8f42ed8355f01fecc65ab7f836698f2cad94c69dc9b8e41c0448910b6dc6e327",
+      "platform/industrial-data-platform/tests/runtime-rehearsal.test.ts": "314b4ff0c7a199011febbb4716ed57f808aca07b4ca9cce5d9b00d77c9bd70b7",
+      "platform/industrial-data-platform/tests/runtime.test.ts": "61f8355c2852d4e4bfdfbd0b8351abd4fd70d4edf99ff14cdc188cf77634df9b"
+    },
+    "equalDepthReviewOfAllFiles": false,
+    "credentialPatternCheck": {
+      "regularTrackedFiles": 928,
+      "bytesScanned": 33860967,
+      "matchedPatterns": [
+        "Private key PEM blocks",
+        "Literal Bearer JWT values",
+        "GitHub access-token shapes",
+        "AWS AKIA access-key IDs"
+      ],
+      "hits": 0,
+      "providerValidationPerformed": false,
+      "completeSecretDetectionClaimed": false
+    },
+    "sourceReviewedControls": [
+      "Allowed OIDC algorithms, issuer/audience/age/tenant/roles and fixture-token refusal",
+      "Exact gateway path/upstream/method, identity replacement, POST origin/JSON/body controls",
+      "Same-origin token bridge and safe control-panel text rendering",
+      "No public arbitrary URL/program/object-key selector",
+      "Authenticated AES-GCM, object-key AAD, tenant prefix and digest verification",
+      "SQL SECURITY DEFINER search paths, service identities, RLS and scoped grants",
+      "Current grant/review/correction checks on actual package release",
+      "Secret-free executor config, separate socket/runtime UID and bounded protocol",
+      "Exclusive authenticated backup plaintext publication and isolated restore target",
+      "Clean current-source image/overlay release preflight"
+    ],
+    "notExecuted": [
+      "Hosted OIDC/R2/IAM or bucket-lock administration",
+      "Immutable full-runtime image build/scan/signature checks",
+      "Live PostgreSQL/S3 integration during this independent review",
+      "Production load, soak, rate-limit, kernel escape or host security testing",
+      "Third-party/model-weight/archive/advisory review beyond tracked implementation metadata",
+      "Physical or scientific field validity"
+    ],
+    "integrationVerificationOwner": "Root coordinator; do not infer combined success from this agent report alone.",
+    "followupSourceReview": {
+      "paths": [
+        "platform/industrial-data-platform/native/process-guardian.c",
+        "platform/industrial-data-platform/src/pilot/process-guardian.ts",
+        "platform/industrial-data-platform/src/pilot/read-denial.ts",
+        "platform/industrial-data-platform/src/governance/read-denial-schema.ts",
+        "platform/industrial-data-platform/src/governance/observation-read-schema.ts",
+        "platform/industrial-data-platform/src/app/api/pilot/observations/route.ts",
+        "platform/industrial-data-platform/src/pilot/read-policy.ts"
+      ],
+      "T14Conclusion": "No concrete new blocker found in exact observation reads and digest-only authenticated denied-read custody. Private append has no runtime grant, public writer refuses forged-GUC denials, bounded atomic receipt+audit under advisory lock, denied receipts cannot become allowed source witnesses. Shared PostgreSQL runtime tests belong to root, not this independent agent."
+    },
+    "disposableGatewayRuntime": {
+      "nginxImage": "nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6",
+      "resourcesRemoved": true,
+      "earlierFixtureStartupAttempts": "Two generated internal-bridge attempts did not expose a host loopback port and failed before HTTP assertions; both cleaned up. Successful fixture used its own bridge with only 127.0.0.1 host publication."
+    },
+    "followupFileSha256": {
+      "deploy/twin/nginx.conf": "61e606898e15e872d5e81e9b097c4ab9052106632aa155b64c4f2aa76cffdb16",
+      "platform/industrial-data-platform/src/pilot/auth.ts": "3d45e8396eef0b81e91dddd0e100c378c63a6c90d32d997107253be47ff62a6e",
+      "platform/industrial-data-platform/src/pilot/strict-json.ts": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514",
+      "platform/industrial-data-platform/src/platform/transport.ts": "5a74a592fd763ba71ea49d14fb59876b586654595383581606695095f8c852d5",
+      "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "1b07a7d8fbf741eb3d69ac42bfeb49ae67a8cbb6847ad3a4ef3895959eed0cf3",
+      "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": "22783259ca69a9a843e9048285dd0526123a907476ffaf48f3f7d467f349cfac",
+      "platform/industrial-data-platform/src/pilot/process-guardian.ts": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970",
+      "platform/industrial-data-platform/native/process-guardian.c": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+      "platform/industrial-data-platform/src/pilot/kernel-executor.ts": "093b5d02c955d8c7e8a19ff0ba6a8a24a3d8f60782254abf4f476978dfde3e29",
+      "platform/industrial-data-platform/scripts/run-kernel-executor.ts": "9763573ca19c2992f594d30417298457e9170ade49832cff776b8b8bcec3c736",
+      "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "7ef310480140aa920a59fe7e2fbd052b7d18fbf883415c9acfa73292ba7912bb",
+      "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "057a71665a30a0180867a853a5e49b2bf109ca536031b1185e6f942180776806",
+      "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "2cb2e08d3f46f9a017312e9709cb10a2e0dfe8b603ee2c861e1a9a82bc99c6db",
+      "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "bf29b8c5e2de2d157edd9c80af11500c0960ef1d1143dbdcce08f1ba198bf493",
+      "platform/industrial-data-platform/scripts/pilot-crypt.ts": "3e9d759d21b25937fe806c841278a46a6877434787907e32d80df7dbf947f420",
+      "platform/industrial-data-platform/scripts/pilot-object-snapshot.ts": "1e95ec789cd1fc06527b642b361ea0c0b482402e5c2d72651775a733acbedcd3",
+      "platform/industrial-data-platform/scripts/pilot-journal-snapshot.ts": "25275ec659357a134e8c9cc47d3baf4e6822730a969ddb9bf20fe65b2a94ef62",
+      "platform/industrial-data-platform/src/foundation/canonical.ts": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+      "platform/industrial-data-platform/src/scaling/catalog.ts": "4c9e75af7e79d768b2d9f112e2e5acf2a84ab17c5e2c340806bb22cde8724dc7",
+      "platform/industrial-data-platform/src/scaling/postgres.ts": "d489a46d31924f65425bac1f5892f9b8ba8f10448ac3851100c8ffb86f4128d8",
+      "platform/industrial-data-platform/src/governance/surface-schema.ts": "1d3ba1d33a8a3d6d8af312ae4c7bbff0879f627e875860b7250d0b3eb9f9997d",
+      "platform/industrial-data-platform/src/governance/observation-read-schema.ts": "43668de8038e1067a9e5d5173a536817dbadea2f41462f5f507a0d6e1f05420d",
+      "platform/industrial-data-platform/src/governance/read-denial-schema.ts": "755cf821a98e7747e770138fbc056774b79cb19832a6929dade4ce1e102a28d8",
+      "platform/industrial-data-platform/src/pilot/review-state-sql.ts": "4e993c597070f626aa2952c9819039266fb086de7d4bbb6e355a6d03b476e93f",
+      "platform/industrial-data-platform/src/products/schema.ts": "e667d0a315282725acb0ff48dde1358d83861abfe3fced835cca0b12fbf8f966",
+      "platform/industrial-data-platform/src/state/temporal-schema.ts": "a0eae0b9389b604c585050db0fdd11d4c25d44197dc377e31ad6280c49497013",
+      "platform/industrial-data-platform/tests/encrypted-restore-gate.test.ts": "d184e6a56bc6765c68cd962667ffdb59d5f6167d2a219532a735a45a88ae517c",
+      "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "efb3e03766b3575574704c67215c7f3e6f90640070f291f0f8a197942e4df2fd"
+    }
+  },
+  "verdict": {
+    "security": "FOUR_REPORTED_SECURITY_FINDINGS_FIXED_WITH_INDEPENDENT_LOCAL_REPRODUCTIONS",
+    "engineeringIntegrity": "THREE_REPORTED_INTEGRITY_FINDINGS_FIXED; SIX_FINDINGS_HAVE_INDEPENDENT_REPRODUCTIONS_AND_ONE_HAS_INDEPENDENTLY_REVIEWED_OWNER_RUNTIME_PROOF",
+    "publicAuthBypassConfirmed": false,
+    "publicArbitraryCodeExecutionConfirmed": false,
+    "crossTenantDataDisclosureExercised": false,
+    "productionAuthorized": false,
+    "universalZeroVulnerabilityClaimed": false,
+    "closedFindings": 7,
+    "openReportedFindings": 0,
+    "integratedQualificationOwner": "Root coordinator; complete application, image, performance and release gates are not inferred from this scoped audit."
+  }
+}

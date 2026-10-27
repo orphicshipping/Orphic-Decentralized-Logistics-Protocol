@@ -59,15 +59,25 @@ The new [frontend image checkpoint](evidence/local-read-frontend-image-2026-10-2
 
 Final direct and compiled HTTP read suites each passed 12 tests without skips. The [32-check browser rehearsal](evidence/local-read-browser-2026-10-27.json) made 41 actual API requests and three fresh downloads with no uncaught page errors. [Encrypted recovery](evidence/local-read-recovery-2026-10-27.json) restored all 99 exact contract identities and verified 14 read receipts, 22 audit records, six source/projection/audit links and current role privileges. The independent PostgreSQL regression passed all 40 checks with no skips. The broad 1,034-test run passed 1,014 and skipped 20 conditional checks; its database and optional CPU conditions were exercised separately. The unregistered CPU prototype passed all 11 Node checks and 22 Rust tests; its three CUDA tests were filtered and remain unqualified. Full backend ESLint, TypeScript, host build and handoff inspection passed. [Combined verification](evidence/local-read-verification-2026-10-27.json) records these overlapping suites separately instead of summing them into a new test count.
 
+## Current read/security closure — schema 0009
+
+T14 is complete for its bounded local contract. Exact retained observation reads preserve absent fields, intervals, partial coverage, conflicts, zero and null. UI/object/export/MCP views reopen the original selector and permissions. All seven read surfaces retain authenticated refusals as bounded digest-only DENIED receipts with an atomic matching audit. Anonymous, invalid and mismatched-tenant identities cannot manufacture custody. Private SQL append privileges prevent a caller-controlled configuration value from bypassing denial budgets. See the [current coverage map](READ-SURFACE-COVERAGE.md).
+
+The [independent scoped review](SECURITY-AUDIT-2026-10-27.md) closed seven validated security/integrity findings: descendant cleanup, identity-key fetch amplification, native/legacy result binding, full restore privilege checks, streamed acquisition bounds, numerical underflow and public identity-token headers. Frontend dependency auditing additionally found three affected packages; Vite 7.3.7 and source-map-js 1.2.2 clear the current audit. Both frontend and backend dependency audits now report zero known vulnerabilities, including development dependencies. This is not a guarantee of absence of vulnerabilities.
+
+[Current combined verification](evidence/local-read-security-verification-2026-10-27.json) records the full 1,107-test backend run: 1,106 passed, zero failed, one opt-in Docker skip. The actual full encrypted Docker restore suite passed separately in seven cases. Python/Rust/Julia native suites passed 2/2/24; report tests passed seven. Frontend tests passed 367 with no skips, and the five-entry static build passed. The compiled HTTP read suite passed 19, browser rehearsal passed 38 with 47 API requests/four fresh downloads/no page errors, and pinned Nginx passed 191 runtime checks plus ten static guards. These overlapping suites are not summed into another total. Backend TypeScript, full lint, host build and handoff inspection passed.
+
+The task overlay is now **13 completed locally, 12 partial, 5 latent and 7 requiring initiation**. The [current system map](CURRENT-STATE.md) and [category/language/gate/pipeline register](SYSTEM-CAPABILITY-REGISTER.md) separate baseline evidence from this closure. Ten additional unique Rust/spatial/geospatial archives received source review; four oversized uploads remain unreviewed at the transfer tool's 32 MiB limit. Source review does not install or qualify those donor runtimes.
+
 ## Next local queue
 
 Advance this list sequentially. Keep completed primitives distinct from a working durable integration; retain failures and explicit limitations instead of converting them into green status.
 
-1. Complete the wider purpose-bound read-surface map and remaining UI/export/object/graph/MCP coverage (T14). T13 package/correction custody is complete for its documented local contract.
-2. Fenced acquisition scheduling/checkpoints and bounded retry/backpressure (T15).
-3. Semantic workflow handoffs and retained per-step successes/failures (T17).
-4. Continuous local telemetry intake, query/retention and alert-delivery rehearsal (T18).
-5. Remaining native runtime, coherent physical image set and supervised browser-to-worker/storage qualification; local fault, load and recovery exercises (T01/T07/T09/T10).
+1. Qualify the current coherent physical image set, worker containment and supervised browser-to-worker/storage path; retain current scan/SBOM and local fault/load/recovery evidence (T01/T07/T09/T10).
+2. Close the six-method public compute/profile gap: catalog 99 versus public API 93, plus advanced workbench request-profile assumptions. Preserve native schemas and retained request/source custody.
+3. Fenced acquisition scheduling/checkpoints and bounded retry/backpressure (T15).
+4. Semantic workflow handoffs and retained per-step successes/failures (T17).
+5. Continuous local telemetry intake, query/retention and alert-delivery rehearsal (T18).
 6. Reconcile the full [audit task register](SYSTEM-AUDIT-TASKS-2026-10-27.md) against fresh evidence. No overall 100% completion or zero-failure guarantee is asserted by this checkpoint.
 
 Hosted identity, live Cloudflare storage, real source rights, named acceptance and hardware field qualification remain outside this local sequence. Do not request them as prerequisites for the work above.

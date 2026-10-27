@@ -2,11 +2,13 @@
 """Exercise the real Nginx configuration against isolated synthetic service peers.
 
 Checks verified-session headers, exact API/reviewer routing, read custody headers,
-normalized Compose boundaries, CSRF/method/body limits and four same-origin
+public identity credential isolation, normalized Compose boundaries,
+CSRF/method/body limits and four same-origin
 document framing exceptions. Synthetic auth is
 not OIDC token verification, actual database authorization or deployment proof.
 """
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -40,7 +42,14 @@ def main():
     network = "orphic-gateway-" + nonce
     names = []
     cases = []
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, request, file, code, message, headers, new_url):
+            return None
+
+    # Observe the public identity redirect itself, without following it to login.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    credential_response_headers = ("Authorization", "Proxy-Authorization", "X-Auth-Request-Access-Token",
+                                   "X-Forwarded-Access-Token", "X-Auth-Request-Authorization", "X-Forwarded-Authorization")
     compose_path = root / "platform/industrial-data-platform/deploy/pilot/compose.yml"
     fixture_path = root / "platform/industrial-data-platform/src/app/api/[...path]/route.ts"
     deployment = json.loads(run("compose", "-f", str(compose_path), "config", "--no-interpolate", "--format", "json"))
@@ -64,6 +73,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="orphic-instrument-gateway-") as directory:
         temporary = Path(directory)
         auth = temporary / "auth.conf"
+        emitted_credentials = "\n".join('    add_header ' + header + ' "fixture-credential-value" always;'
+                                         for header in credential_response_headers)
         auth.write_text('''server {
   listen 4180;
   location = /oauth2/auth {
@@ -72,9 +83,29 @@ def main():
     add_header Set-Cookie "session=refreshed; HttpOnly; SameSite=Strict" always;
     return 202;
   }
-  location = /oauth2/sign_in { return 401; }
+  location = /oauth2/sign_in { return 200 'fixture-sign-in'; }
+  location = /oauth2/start {
+    add_header Set-Cookie "csrf=fixture; HttpOnly; SameSite=Lax" always;
+    return 302 /oauth2/sign_in;
+  }
+  location = /oauth2/sign_out {
+    add_header Set-Cookie "session=; Max-Age=0; HttpOnly; SameSite=Lax" always;
+    return 302 /oauth2/sign_in;
+  }
+  location = /oauth2/callback {
+%s
+    add_header Set-Cookie "session=callback; HttpOnly; SameSite=Lax" always;
+    return 200 'fixture-callback';
+  }
+  # A hostile/surprising auth suffix deliberately emits credentials. Even when
+  # the identity peer accepts an alias, its credentials must stay server-side.
+  location /oauth2/ {
+%s
+    add_header Set-Cookie "session=alias; HttpOnly; SameSite=Lax" always;
+    return 202 'fixture-identity-alias';
+  }
   location = /ready { return 200; }
-}''')
+}''' % (emitted_credentials, emitted_credentials))
 
         def service_config(port, service):
             config = temporary / (service + ".conf")
@@ -128,7 +159,7 @@ def main():
                     "-v", f"{config}:/etc/nginx/conf.d/default.conf:ro", *extra, args.image)
                 return name
 
-            start("auth", "twin-auth", auth)
+            auth_peer = start("auth", "twin-auth", auth)
             start("app", "app", app)
             start("reviewer", "reviewer", reviewer)
             proxy = start("proxy", "twin", gateway, (
@@ -154,6 +185,19 @@ def main():
             else:
                 raise RuntimeError("Gateway did not become live: " + run("logs", proxy, check=False)[-2000:])
             run("exec", proxy, "nginx", "-t")
+            # Prove the fixture really emits the sensitive headers before
+            # testing their removal. Capture values privately and retain only
+            # the names/passing assertion, so a broken fixture cannot go green.
+            # This one request stays on the synthetic peer's own loopback;
+            # BusyBox otherwise applies the inherited HTTP proxy to localhost.
+            credential_probe = subprocess.run(docker + ["exec", auth_peer, "wget", "-qS", "-Y", "off", "-O", "/dev/null",
+                                                          "http://127.0.0.1:4180/oauth2/callback"],
+                                              env=env, text=True, capture_output=True, timeout=10)
+            assert credential_probe.returncode == 0, "Synthetic callback emission probe failed"
+            emitted_header_lines = [line.lstrip().lower() for line in credential_probe.stderr.splitlines()]
+            for header in (*credential_response_headers, "Set-Cookie"):
+                assert any(line.startswith(header.lower() + ":") for line in emitted_header_lines), header + " was not emitted by the synthetic callback peer"
+            cases.append({"case": "synthetic callback independently emits all tested credential headers and session cookie", "result": "passed"})
             session = {"Cookie": "session=valid", "x-tenant-id": "tenant-fixture", "x-read-purpose": "instrumentation-catalog-inspection",
                        "Authorization": "Bearer attacker-supplied", "X-Forwarded-Access-Token": "attacker-supplied",
                        "X-Auth-Request-Access-Token": "attacker-supplied"}
@@ -192,6 +236,38 @@ def main():
                 for header in ("Authorization", "X-Forwarded-Access-Token", "X-Auth-Request-Access-Token", "Proxy-Authorization"):
                     assert headers.get(header) is None, (header, "unexpected identity response header")
 
+            def assert_no_public_credentials(headers, body):
+                # Never include credential values in the retained receipt or a
+                # failure diagnostic. Names and pass/fail status are sufficient.
+                for header in credential_response_headers:
+                    assert headers.get(header) is None, header + " unexpectedly present on public identity response"
+                assert b"fixture-credential-value" not in body and b"fixture-verified-token" not in body, "Credential value in public identity response body"
+
+            blocked_auth_aliases = ("/oauth2/auth", "/oauth2/auth?rd=%2F", "/oauth2/%61uth", "/oauth2/a%75th",
+                                    "/oauth2//auth", "//oauth2/auth", "/oauth2/./auth", "/oauth2/probe/../auth",
+                                    "/oauth2/auth/", "/oauth2/auth/extra", "/oauth2/auth%2Fextra", "/oauth2/auth%2f",
+                                    "/oauth2/%61uth/extra", "/oauth2//auth//extra", "/_internal/oauth2/auth")
+            for path in blocked_auth_aliases:
+                for authenticated in (False, True):
+                    headers, body = check("public session-check alias refused " + path + (" with session" if authenticated else " without session"),
+                                          path, 404, headers=session if authenticated else None)
+                    assert_no_public_credentials(headers, body)
+            for path in ("/oauth2/auth;extra", "/oauth2/auth%3Bextra", "/oauth2/authenticate", "/oauth2/auth%252Fextra"):
+                headers, body = check("upstream-accepted identity alias cannot expose credentials " + path, path, 202, headers=session)
+                assert_no_public_credentials(headers, body)
+                assert headers.get("Set-Cookie") == "session=alias; HttpOnly; SameSite=Lax", "Identity alias cookie was lost"
+            for authenticated in (False, True):
+                headers, body = check("public callback discards all credential response headers" + (" with session" if authenticated else " without session"),
+                                      "/oauth2/callback", 200, headers=session if authenticated else None)
+                assert_no_public_credentials(headers, body)
+                assert body == b"fixture-callback" and headers.get("Set-Cookie") == "session=callback; HttpOnly; SameSite=Lax", "Callback response or session cookie was lost"
+            headers, body = check("public sign-in page remains available", "/oauth2/sign_in", 200)
+            assert body == b"fixture-sign-in"; assert_no_public_credentials(headers, body)
+            for route in ("start", "sign_out"):
+                headers, body = check("public " + route + " redirect and cookie remain available", "/oauth2/" + route, 302)
+                assert headers.get("Location", "").endswith("/oauth2/sign_in") and "HttpOnly" in headers.get("Set-Cookie", ""), route + " identity redirect or cookie was lost"
+                assert_no_public_credentials(headers, body)
+
             check("missing session is an API refusal", "/api/pilot/instruments", 401)
             headers, body = check("verified session supplies only server token", "/api/pilot/instruments", 200, headers=session)
             assert_identity(body, "app", "instrumentation-catalog-inspection", "/api/pilot/instruments")
@@ -209,6 +285,7 @@ def main():
                 check(route + " unsupported mutation method", path, 403, "DELETE", session)
                 check(route + " bounded write body", path, 413, "POST", write, b"x" * (257 * 1024))
             read_scopes = (
+                ("observations", "observationId=fixture&observationDigest=sha256%3A" + "a" * 64, "observation-inspection"),
                 ("state", "entityId=fixture&validAt=2026-10-27T00%3A00%3A00.000Z&knownAt=2026-10-27T00%3A00%3A00.000Z", "temporal-state-inspection"),
                 ("packages", "mode=manifest&packageId=fixture&version=v1", "package-management"),
                 ("review", "actionDigest=" + "a" * 64, "review-action-status"),
@@ -219,6 +296,19 @@ def main():
                 observed = assert_identity(body, "reviewer" if route == "review" else "app", purpose, path)
                 assert observed["query"] == query and observed["method"] == "GET", observed
                 check(route + " unauthenticated read refused", path + "?" + query, 401)
+            observation_query = "observationId=fixture&observationDigest=sha256%3A" + "a" * 64
+            observation_read = {**session, "x-read-purpose": "observation-inspection"}
+            headers, body = check("observation HEAD retains read custody without a response body", "/api/pilot/observations?" + observation_query,
+                                  200, "HEAD", observation_read)
+            assert body == b""; assert_read_headers(headers, "observation-inspection")
+            check("observation HEAD without session refused", "/api/pilot/observations?" + observation_query, 401, "HEAD")
+            for method in ("PUT", "DELETE", "OPTIONS", "PATCH"):
+                check("observation refuses unsupported " + method, "/api/pilot/observations", 403, method, observation_read)
+            _, body = check("observation query cannot select reviewer upstream", "/api/pilot/observations?" + observation_query + "&upstream=reviewer%3A4318&service=reviewer",
+                            200, headers=observation_read)
+            assert_identity(body, "app", "observation-inspection", "/api/pilot/observations")
+            for path in ("/api/pilot/observations/", "/api/pilot/observations/unknown"):
+                check("unadmitted observation suffix stays closed " + path, path, 404, headers=observation_read)
             write = {**session, "Origin": endpoint, "Content-Type": "application/json"}
             for route in ("read", "review/read", "mcp"):
                 path = "/api/pilot/" + route
@@ -259,16 +349,20 @@ def main():
                 assert headers.get_all("X-Frame-Options") == ["SAMEORIGIN"], headers
                 assert headers["Referrer-Policy"] == "no-referrer" and headers["X-Content-Type-Options"] == "nosniff"
                 assert document.encode() in body
-                check("frame document still needs authenticated session " + document, "/" + document, 401)
+                headers, body = check("unauthenticated document serves only sign-in page " + document, "/" + document, 200)
+                assert body == b"fixture-sign-in" and headers.get_all("X-Frame-Options") == ["DENY"], "Protected frame content was served without authentication"
             for path in ("/", "/index.html", "/unknown", "/twin.html/extra", "/oauth2/sign_in"):
-                expected = 401 if path == "/oauth2/sign_in" else 200
-                headers, _ = check("root and unlisted documents stay frame denied " + path, path, expected, headers=session)
+                headers, _ = check("root and unlisted documents stay frame denied " + path, path, 200, headers=session)
                 csp = headers.get_all("Content-Security-Policy") or []
                 assert len(csp) == 1 and "frame-ancestors 'none';" in csp[0], csp
                 assert headers.get_all("X-Frame-Options") == ["DENY"], headers
-            result = {"contract": "orphic.instrument-gateway-smoke.v2", "image": args.image,
+            result = {"contract": "orphic.instrument-gateway-smoke.v3", "recordedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "image": args.image,
                       "imageId": run("inspect", proxy, "--format", "{{.Image}}"), "cases": cases,
                       "configurationDigests": digests, "deploymentBoundary": boundary,
+                      "publicIdentityBoundary": {"blockedSessionCheckAliases": len(blocked_auth_aliases),
+                                                 "credentialResponseHeadersSuppressed": list(credential_response_headers),
+                                                 "upstreamCredentialEmissionVerified": True,
+                                                 "callbackCookiePreserved": True, "interactiveSignInAndRedirectsPreserved": True},
                       "result": "passed", "scope": "actual-nginx-with-isolated-synthetic-auth-api-and-separate-reviewer",
                       "limitations": ["Synthetic session tokens; no real OIDC, database authorization, application payload validation or production deployment is qualified.", "Static fixture documents prove gateway framing headers and authentication, not application rendering.", "Normalized Compose checks qualify configuration only; reviewer fixture rejection at application runtime requires separate backend integration evidence."]}
             if args.output:

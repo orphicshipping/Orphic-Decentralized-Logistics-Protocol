@@ -23,6 +23,7 @@ catalog [filter]              Inspect the authenticated method catalog
 method <operation-id>         Inspect a loaded method and open its workbench
 status <job-id>               Read retained run status
 result <job-id>               Inspect a retained result; never replay it
+observation <id> <sha256:digest>   Inspect one exact retained observation
 state <entity> <validAt> <knownAt>   Reconstruct state at two explicit UTC instants
 package <id> <version>        Inspect immutable package metadata
 delivery <grant> <delivery-id> <purpose>   Review a package release before retrieval
@@ -59,6 +60,7 @@ export function parseCommand(raw: string): Command {
   if (verb === 'method') { exact(parts, 2); return { kind: 'method', id: identifier(parts[1]) }; }
   if (verb === 'stage') { exact(parts, 2); const target = parts[1].toLowerCase(); requireValue((WRITE_TARGETS as readonly string[]).includes(target), 'Unknown request target.'); return { kind: 'stage', target: target as WriteTarget }; }
   if (verb === 'status' || verb === 'result') { exact(parts, 2); return query('/api/pilot/compute', { jobId: identifier(parts[1]), include: verb === 'status' ? 'status' : 'result' }, verb === 'status' ? 'compute-status' : 'compute-result-inspection'); }
+  if (verb === 'observation') { exact(parts,3); requireValue(/^sha256:[a-f0-9]{64}$/.test(parts[2]),'Use the exact retained sha256: observation digest.'); return query('/api/pilot/observations',{observationId:identifier(parts[1]),observationDigest:parts[2]},'observation-inspection'); }
   if (verb === 'state') { exact(parts, 4); return query('/api/pilot/state', { entityId: identifier(parts[1]), validAt: instant(parts[2]), knownAt: instant(parts[3]) }, 'temporal-state-inspection'); }
   if (verb === 'package') { exact(parts, 3); return query('/api/pilot/packages', { mode: 'manifest', packageId: identifier(parts[1]), version: identifier(parts[2]) }, 'package-management'); }
   if (verb === 'delivery') { exact(parts, 4); return query('/api/pilot/packages', { mode: 'delivery', grantId: identifier(parts[1]), deliveryId: identifier(parts[2]) }, identifier(parts[3]), 'release'); }
@@ -95,6 +97,7 @@ export function freshExportRequest(request: ControlRequest): ControlRequest | nu
     const url = new URL(request.path,'https://local.invalid'), q = url.searchParams;
     const selected = (key: string) => { const value = q.get(key); requireValue(value !== null, 'The original inspection has incomplete scope.'); return value; };
     if (url.pathname === '/api/pilot/instruments') source = { kind:'catalog' };
+    else if (url.pathname === '/api/pilot/observations') source = { kind:'observation',observationId:selected('observationId'),observationDigest:selected('observationDigest') };
     else if (url.pathname === '/api/pilot/compute') source = { kind:'compute',jobId:selected('jobId'),include:q.get('include') || 'status' };
     else if (url.pathname === '/api/pilot/state') source = { kind:'state',entityId:selected('entityId'),validAt:selected('validAt'),knownAt:selected('knownAt') };
     else if (url.pathname === '/api/pilot/twin') source = { kind:'twin',projectionId:selected('projectionId') };

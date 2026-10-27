@@ -1,0 +1,124 @@
+{
+  "contract": "pilot.encrypted-restore-gate-qualification.v1",
+  "generatedAt": "2026-10-27T22:39:02.771Z",
+  "result": "passed",
+  "syntheticOnly": true,
+  "sourceCommit": "e7dcc425cdba312f50caa2108fc880254e874c6a",
+  "sourceDirty": true,
+  "implementationFiles": {
+    "scripts/pilot-restore-rehearsal.sh": "7ef310480140aa920a59fe7e2fbd052b7d18fbf883415c9acfa73292ba7912bb",
+    "scripts/verify-pilot-postgres-restore.sh": "057a71665a30a0180867a853a5e49b2bf109ca536031b1185e6f942180776806",
+    "scripts/pilot-backup-manifest.ts": "2cb2e08d3f46f9a017312e9709cb10a2e0dfe8b603ee2c861e1a9a82bc99c6db",
+    "scripts/pilot-recovery-receipt.ts": "bf29b8c5e2de2d157edd9c80af11500c0960ef1d1143dbdcce08f1ba198bf493",
+    "scripts/pilot-crypt.ts": "3e9d759d21b25937fe806c841278a46a6877434787907e32d80df7dbf947f420",
+    "scripts/pilot-object-snapshot.ts": "1e95ec789cd1fc06527b642b361ea0c0b482402e5c2d72651775a733acbedcd3",
+    "scripts/pilot-journal-snapshot.ts": "25275ec659357a134e8c9cc47d3baf4e6822730a969ddb9bf20fe65b2a94ef62",
+    "src/foundation/canonical.ts": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+    "src/scaling/catalog.ts": "4c9e75af7e79d768b2d9f112e2e5acf2a84ab17c5e2c340806bb22cde8724dc7",
+    "src/scaling/postgres.ts": "d489a46d31924f65425bac1f5892f9b8ba8f10448ac3851100c8ffb86f4128d8",
+    "src/governance/surface-schema.ts": "1d3ba1d33a8a3d6d8af312ae4c7bbff0879f627e875860b7250d0b3eb9f9997d",
+    "src/governance/observation-read-schema.ts": "43668de8038e1067a9e5d5173a536817dbadea2f41462f5f507a0d6e1f05420d",
+    "src/governance/read-denial-schema.ts": "755cf821a98e7747e770138fbc056774b79cb19832a6929dade4ce1e102a28d8",
+    "src/pilot/review-state-sql.ts": "4e993c597070f626aa2952c9819039266fb086de7d4bbb6e355a6d03b476e93f",
+    "src/products/schema.ts": "e667d0a315282725acb0ff48dde1358d83861abfe3fced835cca0b12fbf8f966",
+    "src/state/temporal-schema.ts": "a0eae0b9389b604c585050db0fdd11d4c25d44197dc377e31ad6280c49497013",
+    "tests/encrypted-restore-gate.test.ts": "d184e6a56bc6765c68cd962667ffdb59d5f6167d2a219532a735a45a88ae517c",
+    "tests/encrypted-restore-docker.test.ts": "efb3e03766b3575574704c67215c7f3e6f90640070f291f0f8a197942e4df2fd"
+  },
+  "images": {
+    "postgres": "postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74",
+    "objectRestoreRuntime": "node@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8",
+    "syntheticObjectService": "sha256:ebb528e4b10c99974dbfbe0bb699f40e487c09346e324d5791ba05060c0eaac0"
+  },
+  "schemaVersion": "0009",
+  "expectedCatalogContracts": 99,
+  "sourcePreparation": {
+    "syntheticCatalogWarmupDump": true,
+    "autovacuumDisabledInSyntheticSource": true,
+    "retainedDumpCheckpointCaptures": 3,
+    "backupConsistencyGateRelaxed": false
+  },
+  "outcomes": [
+    {
+      "case": "valid",
+      "result": "passed",
+      "receipt": {
+        "contract": "pilot.restore-rehearsal.v5",
+        "backupId": "fe66c961-3f05-48b5-a2d7-2c26b4f90e58",
+        "archivePlaintextSha256": "b6e2b88cbf420a392e01af4c2534df7c37d7727b724564d5afd7da9c6fb51aff",
+        "archiveCiphertextSha256": "343588cb719ea982f62141e70cfb5d0dcf11052d6db613da0a91f3db371ff9d9",
+        "backupManifestSha256": "9df1703733e803162854ec963c05a571c402d4029a515b5957d75ef4a21f8cd8",
+        "checkpointWalLsn": "0/1BC25C0",
+        "checkpointDigest": "277a3fb1e59454b67847411f2da1dc767a844ec4178b9fab6a26d1673b94b11d",
+        "postgresDumpSha256": "394b8d6ef7bd76e894f79e891c6b2c3aa8fa916a7c71a657ca8be2cfb5c7139a",
+        "objectManifestSha256": "02edb4f3137540898ea4e9d520239f1d41b2f3ad2ec12fc1183b9a76d4e70551",
+        "objectCorpusSha256": "c7f09263e89f4b72a3217b2fa68d5ccbff8f8daf4f221827b123848af9feebe8",
+        "journalFileSha256": "aa0ce98305d18752491702ceea80d9d08506015bb78cd25881955f28c761fca1",
+        "journalCorpusSha256": "8f5b54bf073a4c24e8e29cd55b7bd3c70c2854bf288208ee2455d3dcce454388",
+        "journalReplayed": true,
+        "postgresTables": 26,
+        "schemaVersion": "0009",
+        "objectFiles": 1,
+        "restoredObjectFiles": 1,
+        "duplicateObjectFiles": 0,
+        "recoveryBucket": "restore-target-aebd9822fd07470193a18bf36eb0aed3",
+        "journalEntries": 1,
+        "journalHeadSeq": 1,
+        "journalHeadHash": "80f1fd8f103129d2704d134acdada55da5dd6ba90d4d9f82309e761889a3b0c8",
+        "journalBlobs": 0,
+        "computeResults": 0,
+        "computeResultObjectsVerified": true,
+        "liveVolumesModified": false,
+        "result": "passed",
+        "componentCustodyContract": "pilot.restore-rehearsal.v4",
+        "databaseValidation": {
+          "result": "passed",
+          "contract": "pilot.postgres-restore.v4",
+          "apiFunctions": 19,
+          "schemaVersion": "0009",
+          "metricsFunctions": 2,
+          "reviewerFunctions": 6,
+          "liveVolumeModified": false,
+          "scaleRuntimeTables": 26,
+          "metricsAclPreflight": "passed",
+          "catalogIdentitySha256": "bceeb836ca7b1c905124d182dc59cb88e284b745101a54d4a291c7a21727dd38",
+          "exactCatalogIdentities": "passed",
+          "apiReviewerAclPreflight": "passed",
+          "currentCatalogContracts": 99,
+          "transformationContracts": 99
+        },
+        "databaseOwner": "pilot_admin",
+        "databaseAclsPreserved": true,
+        "sourceRoleCredentialsRestored": false,
+        "generatedResourcesRemoved": true
+      }
+    },
+    {
+      "case": "missing-native-version",
+      "result": "refused-before-object-import",
+      "qualificationMessage": "ERROR:  Restore does not contain every exact current catalog id/version."
+    },
+    {
+      "case": "missing-projection-grant",
+      "result": "refused-before-object-import",
+      "qualificationMessage": "ERROR:  Restore API, reviewer or metrics capabilities differ from the exact hardened function signatures."
+    },
+    {
+      "case": "leaked-receipt-select",
+      "result": "refused-before-object-import",
+      "qualificationMessage": "ERROR:  Restore direct table access or tenant RLS differs from the least-privilege contract."
+    },
+    {
+      "case": "lost-temporal-rls",
+      "result": "refused-before-object-import",
+      "qualificationMessage": "ERROR:  Restore direct table access or tenant RLS differs from the least-privilege contract."
+    }
+  ],
+  "ownResourcesRemoved": true,
+  "existingServiceVolumesModified": false,
+  "sourceRolePasswordsRestored": false,
+  "productionQualified": false,
+  "limitations": [
+    "Synthetic quiescent catalog/privilege fixtures, one client-encrypted partial object and one journal event on newly created local Docker resources. Object import executes the real snapshot importer in a read-only pinned Node base image with a fixture Compose file, not a built production worker image. This does not qualify production R2/IAM, customer data, a completed worker result, cross-region recovery, PITR or operational RPO/RTO."
+  ]
+}

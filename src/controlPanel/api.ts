@@ -17,7 +17,7 @@ export class ControlApi {
   async request(request: ControlRequest, signal?: AbortSignal): Promise<ReadResult> {
     const url = new URL(request.path, this.origin);
     requireValue(url.origin === this.origin && !url.hash && !url.username && !url.password, 'Only fixed same-origin application routes are supported.');
-    const methods: Record<string, readonly string[]> = { '/api/pilot/instruments': ['GET'], '/api/pilot/compute': ['GET','POST'], '/api/pilot/state': ['GET','POST'], '/api/pilot/twin': ['GET'], '/api/pilot/packages': ['GET','POST'], '/api/pilot/review': ['GET','POST'], '/api/pilot/shadow': ['POST'], '/api/pilot/observations': ['POST'], '/api/pilot/replay': ['POST'], '/api/pilot/acquire': ['POST'], '/api/pilot/read': ['POST'], '/api/pilot/review/read': ['POST'], '/api/pilot/mcp': ['POST'], '/health': ['GET'] };
+    const methods: Record<string, readonly string[]> = { '/api/pilot/instruments': ['GET'], '/api/pilot/compute': ['GET','POST'], '/api/pilot/state': ['GET','POST'], '/api/pilot/twin': ['GET'], '/api/pilot/packages': ['GET','POST'], '/api/pilot/review': ['GET','POST'], '/api/pilot/shadow': ['POST'], '/api/pilot/observations': ['GET','POST'], '/api/pilot/replay': ['POST'], '/api/pilot/acquire': ['POST'], '/api/pilot/read': ['POST'], '/api/pilot/review/read': ['POST'], '/api/pilot/mcp': ['POST'], '/health': ['GET'] };
     requireValue(Object.hasOwn(methods, url.pathname) && methods[url.pathname].includes(request.method), 'Unsupported application route or method.');
     requireValue(request.method !== 'GET' || request.body === undefined, 'Read requests cannot carry a hidden request body.');
     const releases = url.pathname === '/api/pilot/packages' && url.searchParams.get('mode') === 'delivery';
@@ -44,7 +44,7 @@ export class ControlApi {
     finally { reader.releaseLock(); }
     const bytes = new Uint8Array(length); let offset = 0; for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
     const value = parseBoundedJson(new TextDecoder('utf-8', { fatal: true }).decode(bytes), maximum, maximum > 1_048_576 ? { nodes: 200_000, array: 65_536, string: 1_048_576 } : undefined);
-    if (!response.ok) { const error = record(value); throw new Error(`HTTP ${response.status} · ${typeof error.error === 'string' ? error.error.slice(0,128) : 'request-refused'}. ${response.status === 401 || response.status === 403 ? 'The session requires the correct tenant role and purpose.' : 'Inspect the exact request or existing invocation before retrying.'}`); }
+    if (!response.ok) { const error = record(value),denied=response.headers.get('x-denied-read-receipt-hash'); throw new Error(`HTTP ${response.status} · ${typeof error.error === 'string' ? error.error.slice(0,128) : 'request-refused'}. ${response.status === 401 || response.status === 403 ? 'The session requires the correct tenant role and purpose.' : 'Inspect the exact request or existing invocation before retrying.'}${denied&&/^[a-f0-9]{64}$/.test(denied)?` Refused-read receipt ${denied}.`:''}`); }
     const envelope = record(value);
     const rpcResult = envelope.result && typeof envelope.result === 'object' && !Array.isArray(envelope.result) ? envelope.result : null;
     const inspected = rpcResult?.structuredContent && typeof rpcResult.structuredContent === 'object' && !Array.isArray(rpcResult.structuredContent) ? rpcResult.structuredContent : null;

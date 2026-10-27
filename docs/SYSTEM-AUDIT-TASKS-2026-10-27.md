@@ -151,3 +151,9 @@ These40 rows are the code-owned descriptive inventory:34 BUILT_IN_BOUNDED,4 BUIL
 - [State Ledger integration register](../platform/industrial-data-platform/docs/pilot/STATE-LEDGER-INTEGRATION-REGISTER.md)
 - [Latest native integration](FREIGHT-MARITIME-INTEGRATION.md)
 - [Machine-readable audit and tasks](SYSTEM-AUDIT-TASKS-2026-10-27.json)
+
+## Current local follow-up
+
+The original task findings above remain the audit baseline. Schema 0009 closes T14 for its bounded local observation/read/refusal contract, alongside prior T12/T13 closure. The current overlay is **13 completed locally, 12 partial, 5 latent and 7 requiring initiation**. [Combined current evidence](evidence/local-read-security-verification-2026-10-27.json) records the fresh suite results and separate qualification limits. [CURRENT-STATE.md](CURRENT-STATE.md) and the [capability register](SYSTEM-CAPABILITY-REGISTER.md) organize categories, languages, gates and pipelines.
+
+Current sequential work is physical image qualification, explicit public method/request profiles (99 catalogued versus 93 admitted), durable acquisition/checkpoints, semantic workflow custody and continuous telemetry. No overall completion, commercial admission or physical operating authority is inferred from the local checkpoint.

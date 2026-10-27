@@ -1,0 +1,521 @@
+{
+  "contract": "orphic.control-panel-browser-rehearsal.v3",
+  "generatedAt": "2026-10-27T22:41:59.310Z",
+  "result": "passed",
+  "cases": [
+    {
+      "case": "Opening built control panel performs no backend calls",
+      "result": "passed"
+    },
+    {
+      "case": "Actual compiled catalog API exposes every current registered method with read custody",
+      "result": "passed"
+    },
+    {
+      "case": "Fresh export preview and cancel neither query the API nor create a download",
+      "result": "passed"
+    },
+    {
+      "case": "Current explicit export role is required even when an inspection is already cached",
+      "result": "passed"
+    },
+    {
+      "case": "Confirmed browser export downloads a fresh scoped API response with linked source and export custody",
+      "result": "passed"
+    },
+    {
+      "case": "Browser terminal reaches read-only MCP initialization, tool discovery and a fresh retained catalog inspection",
+      "result": "passed"
+    },
+    {
+      "case": "MCP permission supplements existing resource roles and cannot introduce an execution tool",
+      "result": "passed"
+    },
+    {
+      "case": "Gateway health command observes actual database and object-store readiness",
+      "result": "passed"
+    },
+    {
+      "case": "Selected method opens preserved instrument workbench and inherits parent runtime identity",
+      "result": "passed"
+    },
+    {
+      "case": "Embedded identity resolves parent bridge per request and refuses removed identity",
+      "result": "passed"
+    },
+    {
+      "case": "Exact request preview and cancel make no API request",
+      "result": "passed"
+    },
+    {
+      "case": "Confirmed browser request retains actual encrypted source observation with zero/null",
+      "result": "passed"
+    },
+    {
+      "case": "Observation command reads the exact retained digest and preserves partial coverage, zero, null, absence, interval and conflicts",
+      "result": "passed"
+    },
+    {
+      "case": "Observation export reopens only its exact identity/digest selector and preserves the original partial evidence",
+      "result": "passed"
+    },
+    {
+      "case": "Missing observation-read role returns no source content and logs a digest-only durable refused-read receipt",
+      "result": "passed"
+    },
+    {
+      "case": "Mismatched tenant identity cannot return observation bytes or manufacture read/denial custody in either tenant",
+      "result": "passed"
+    },
+    {
+      "case": "An unknown exact observation digest fails with retained refusal custody and no fallback to a same-id source",
+      "result": "passed"
+    },
+    {
+      "case": "Read-only MCP reaches the same exact retained observation through its original observation role and custody boundary",
+      "result": "passed"
+    },
+    {
+      "case": "State terminal reconstructs actual temporal rows and renders untrusted strings as literal JSON",
+      "result": "passed"
+    },
+    {
+      "case": "Browser computation request passes real queue, isolated Node kernel, supervisor and encrypted retained result",
+      "result": "passed"
+    },
+    {
+      "case": "One browser-created immutable dossier binds observation, computed result and temporal claim",
+      "result": "passed"
+    },
+    {
+      "case": "Side-effecting delivery GET requires explicit preview and cancel creates no release",
+      "result": "passed"
+    },
+    {
+      "case": "Unreviewed release is denied by actual backend without writing a delivery",
+      "result": "passed"
+    },
+    {
+      "case": "Four exact review kinds flow through separate compiled reviewer service",
+      "result": "passed"
+    },
+    {
+      "case": "Reviewer export uses its separate compiled service and links an exact fresh action-status read",
+      "result": "passed"
+    },
+    {
+      "case": "Reviewed package release returns exact retained bundle and recipient custody",
+      "result": "passed"
+    },
+    {
+      "case": "Delivered-package export preserves exact recipient, grant, delivery and original purpose",
+      "result": "passed"
+    },
+    {
+      "case": "Revoked package grant prevents a fresh browser export despite an earlier cached bundle",
+      "result": "passed"
+    },
+    {
+      "case": "Original delivery acknowledgement does not close a later correction; exact notice acknowledgement does",
+      "result": "passed"
+    },
+    {
+      "case": "A→B→A tenant switch cancels/discards delayed actual API response and clears embedded scopes",
+      "result": "passed"
+    },
+    {
+      "case": "Programmatic A→B→A workspace input aborts an in-flight fresh export and cannot download the old tenant generation",
+      "result": "passed"
+    },
+    {
+      "case": "Existing geographic engine, source/projection selection and command grammar survive workspace switching",
+      "result": "passed"
+    },
+    {
+      "case": "Same-origin child navigation returns to shared shell instead of nesting another control panel",
+      "result": "passed"
+    },
+    {
+      "case": "Keyboard shortcut focuses shared terminal",
+      "result": "passed"
+    },
+    {
+      "case": "375px responsive layout has no document overflow",
+      "result": "passed"
+    },
+    {
+      "case": "Platform twin with blank global tenant makes no frame or backend call",
+      "result": "passed"
+    },
+    {
+      "case": "Control session stores no tokens, request drafts or responses in browser storage",
+      "result": "passed"
+    },
+    {
+      "case": "No uncaught browser page errors in the exercised workflow",
+      "result": "passed"
+    }
+  ],
+  "checkCount": 38,
+  "pageErrors": [],
+  "observedMethodCount": 99,
+  "downloads": 4,
+  "refusedReads": [
+    {
+      "scope": "read",
+      "surface": "export",
+      "status": 403,
+      "receiptHash": "21f3652ca629a2dced66e567866c6d86103c7adc4f4b6fa5a77655517663f72d",
+      "auditEventHash": "05763c07f9756dcc39e8fe3d7eab83c587ad20702508f4dce12a4e183c11b38e"
+    },
+    {
+      "scope": "observations",
+      "surface": "api",
+      "status": 403,
+      "receiptHash": "48200a27328a0edddfb545b7dc534a29177eaf04e9e1b96f94dd49d41b13cd51",
+      "auditEventHash": "6ddef1fde2e6c8b3e11636d8d86f3327a5a90bf99340dcb70643a00e2d0dca93"
+    },
+    {
+      "scope": "observations",
+      "surface": "api",
+      "status": 404,
+      "receiptHash": "fc4fc82fe84507ca50ac0132c758fd503ffa42c74af162a092e860fec72a8a87",
+      "auditEventHash": "3a48d29e56315de9cc8a288fa93c52cbdfd36289263de895214df12da09e8218"
+    },
+    {
+      "scope": "read",
+      "surface": "export",
+      "status": 403,
+      "receiptHash": "c347004d77de8d055bc5fb97f56e01736e5a3d7685433bea11fc4f45766ea2d8",
+      "auditEventHash": "742d6af58ad5a9fc24113ceb6111482ee255d6e851f4124ea40171421b6da131"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 403,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/health",
+      "method": "GET",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 403,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Abd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8",
+      "method": "GET",
+      "status": 200,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Abd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8",
+      "method": "GET",
+      "status": 403,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Abd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8",
+      "method": "GET",
+      "status": 403,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "method": "GET",
+      "status": 404,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/state",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/state?entityId=shipment-browser&validAt=2026-10-27T12%3A00%3A00.000Z&knownAt=2026-10-27T22%3A41%3A36.529Z",
+      "method": "GET",
+      "status": 200,
+      "purpose": "temporal-state-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=6026df36-19f0-48f5-aae1-760a97d8c0b6&include=status",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-status"
+    },
+    {
+      "path": "/api/pilot/compute?jobId=6026df36-19f0-48f5-aae1-760a97d8c0b6&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=manifest&packageId=browser-dossier&version=1",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-management"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=delivery&grantId=browser-grant&deliveryId=browser-delivery",
+      "method": "GET",
+      "status": 403,
+      "purpose": "browser-inspection"
+    },
+    {
+      "path": "/api/pilot/review?actionDigest=c85f017324e24248f699e043f8fdaee9c8833ba394f1e6db05bf741e3fbd379d",
+      "method": "GET",
+      "status": 200,
+      "purpose": "review-action-status"
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review?actionDigest=c85f017324e24248f699e043f8fdaee9c8833ba394f1e6db05bf741e3fbd379d",
+      "method": "GET",
+      "status": 200,
+      "purpose": "review-action-status"
+    },
+    {
+      "path": "/api/pilot/review/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/packages?mode=delivery&grantId=browser-grant&deliveryId=browser-delivery",
+      "method": "GET",
+      "status": 200,
+      "purpose": "browser-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 403,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=correction&correctionId=browser-correction",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-correction-inspection"
+    },
+    {
+      "path": "/api/pilot/packages?mode=notice&correctionId=browser-correction&deliveryId=browser-delivery",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-correction-notice"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=correction&correctionId=browser-correction",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-correction-inspection"
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    }
+  ],
+  "sourceHashes": {
+    "src/controlPanel/main.ts": "688c12a71dcd8a759d37bc74f5f6d8f45eeb3309566e45ed3d25f696c3c5dcbf",
+    "src/controlPanel/model.ts": "c93468af723f14f1dc7abd92460ba0772f1d5b1a08be72611025f8b0792b9a50",
+    "src/controlPanel/api.ts": "36631ce000b225271ac56a4839f01c3350d2f4e44cd0a8ce00c4148c0d20ea36",
+    "src/controlPanel/embedded.ts": "dd92f26d79c541ee6b6da489a6f8e1b09c6f52022526a4333312e19ebc8f0273",
+    "src/controlPanel/panel.css": "44469a8454716bad3ef9b5167e3ace89acc6d6113cf48c90f45b52aa869b7cb1",
+    "src/instrumentWorkbench/model.ts": "f68c38ce1edafc8f367fb5edb63ce53f0e044aa0608aa5bf9885089a485aaec8",
+    "src/instrumentWorkbench/main.ts": "7ab1710fb97034fbd61ea16f8eb25825fa39eb50f440de948841ea107cd3915b",
+    "index.html": "58a6c81f96bc7d3ee26f1d2f84a16a43b87734f732ffa7864c75af6f475f56ca",
+    "twin.html": "c1bbdc0c6f9a18091067229bf5a7b7d18a09ff54937b773f2b397c74c2ca6665",
+    "scripts/rehearse-control-panel.ts": "962c91596e0f1e13842b3453242c6bc5a58d3886b6692fea8482f78e2c733737",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "77cd466d87ed5cdab59e9d101770450eac41d4ce9f5fd0b81cb63c01dbf77854",
+    "platform/industrial-data-platform/src/pilot/read-policy.ts": "18cf99759ccff3298f55501b5255b5d6bb2c448539e21bf6baf6f01d964dc68d",
+    "platform/industrial-data-platform/src/governance/surface-schema.ts": "1d3ba1d33a8a3d6d8af312ae4c7bbff0879f627e875860b7250d0b3eb9f9997d",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "d489a46d31924f65425bac1f5892f9b8ba8f10448ac3851100c8ffb86f4128d8",
+    "platform/industrial-data-platform/src/app/api/pilot/read/route.ts": "6559274df99bdccc9e43bb24426c20e5dab103790c1cb8d8cb8f6ca70f316fe2",
+    "platform/industrial-data-platform/src/app/api/pilot/review/read/route.ts": "cc35c17d1cfe4cdfdf5ff48027c2ddfff0d9a7be9c3b44e385f87280fb67430f",
+    "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": "093af8ba15117ad995380919979be99edd0d502bb20a37e7a101895d91d91502",
+    "platform/industrial-data-platform/src/app/api/pilot/observations/route.ts": "e8c26fc204f6258385f237fdf870a23913b58f094c79efcb71ea6f8b4a6f3a7d",
+    "platform/industrial-data-platform/src/pilot/read-denial.ts": "8e76f22238fe23aa0e45d7993760f9058724c4f9fd801a0bd5513b6637fc82af",
+    "platform/industrial-data-platform/src/governance/read-denial-schema.ts": "755cf821a98e7747e770138fbc056774b79cb19832a6929dade4ce1e102a28d8",
+    "platform/industrial-data-platform/src/governance/observation-read-schema.ts": "43668de8038e1067a9e5d5173a536817dbadea2f41462f5f507a0d6e1f05420d",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "3d45e8396eef0b81e91dddd0e100c378c63a6c90d32d997107253be47ff62a6e",
+    "platform/industrial-data-platform/src/pilot/strict-json.ts": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514",
+    "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": "22783259ca69a9a843e9048285dd0526123a907476ffaf48f3f7d467f349cfac",
+    "platform/industrial-data-platform/src/pilot/process-guardian.ts": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970",
+    "platform/industrial-data-platform/native/process-guardian.c": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+    "platform/industrial-data-platform/native/build-process-guardian.sh": "59736c1737a18f442c7812f711297ed6400b80d50b914125367e6a054988df27"
+  },
+  "frontendEntrySha256": "91b40990beb601637b2d0e7e0fccce4193c4ec1f453a7e29ffc383513f322652",
+  "backendBuildId": "mJBfygBhdqum0ziscZqbq",
+  "browser": {
+    "chromium": "/usr/bin/chromium",
+    "version": "154.0.8037.57",
+    "driver": "playwright-core",
+    "driverVersion": "1.64.1"
+  },
+  "scope": "Built frontend in Chromium with a loopback bearer bridge to actual compiled API/reviewer, disposable PostgreSQL and encrypted S3-compatible storage; exact partial observation inspection/export, authenticated digest-only refusal/audit custody and mismatched-tenant non-attribution, actual guarded isolated Node computation, current permission/recipient grant checks, read-only MCP and tenant-generation cancellation. Gateway cookie/session/CSRF routing is a separate qualification. Synthetic fixtures and image digest do not establish deployed image identity, data rights, model accuracy, GPU availability or operational authority.",
+  "limitations": [
+    "Browser API traffic uses a local bearer-preserving proxy, not the deployed cookie/session gateway.",
+    "Headless SwiftShader responsiveness and hardware rendering performance remain unqualified.",
+    "Only the listed synthetic workflow and current local build are exercised; broader production workload, data-rights and operational acceptance remain separate."
+  ],
+  "failure": null
+}

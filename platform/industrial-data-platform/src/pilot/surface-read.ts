@@ -4,12 +4,15 @@ import { loadPilotConfig, loadPilotReviewerConfig } from "./config"
 import { readPilotRequest } from "./request-json"
 import { exactReadQuery, MAX_PILOT_READ_RESPONSE_BYTES, PILOT_READ_HEADERS, requireReadPurpose, requireReadTransferSize } from "./read-policy"
 import { PostgresComputeStore } from "../scaling/postgres"
+import { invokeInternalRead, withDeniedRead, type DeniedReadContext } from "./read-denial"
 import { GET as compute } from "../app/api/pilot/compute/route"
 import { GET as instruments } from "../app/api/pilot/instruments/route"
 import { GET as state } from "../app/api/pilot/state/route"
 import { GET as twin } from "../app/api/pilot/twin/route"
 import { GET as packages } from "../app/api/pilot/packages/route"
 import { GET as review } from "../app/api/pilot/review/route"
+import { GET as observation } from "../app/api/pilot/observations/route"
+import { retainedObservationReferences } from "./governed-compute"
 
 export const PROJECTED_READ_SURFACES = ["ui", "export", "dossier", "graph", "object", "mcp"] as const
 export type ProjectedReadSurface = typeof PROJECTED_READ_SURFACES[number]
@@ -38,6 +41,10 @@ export function prepareSurfaceRead(value: unknown, reviewerOnly = false): Surfac
     keys(source,["kind","jobId","include"])
     if (source.include !== "status" && source.include !== "result") throw new FoundationError("read-surface-input", "Choose retained status or result explicitly.")
     path = query("/api/pilot/compute",{jobId:id(source.jobId),include:source.include}); purpose = source.include === "result" ? "compute-result-inspection" : "compute-status"; read = compute
+  } else if (source.kind === "observation") {
+    keys(source,["kind","observationId","observationDigest"])
+    const reference=retainedObservationReferences([{observationId:source.observationId,observationDigest:source.observationDigest}])[0]
+    path=query("/api/pilot/observations",{observationId:reference.observationId,observationDigest:reference.observationDigest});purpose="observation-inspection";read=observation
   } else if (source.kind === "catalog") {
     keys(source,["kind"]); path = "/api/pilot/instruments"; purpose = "instrumentation-catalog-inspection"; read = instruments
   } else if (source.kind === "state") {
@@ -58,7 +65,8 @@ export function prepareSurfaceRead(value: unknown, reviewerOnly = false): Surfac
     else throw new FoundationError("read-surface-input", "Choose a supported package read.")
   } else throw new FoundationError("read-surface-input", "Unknown retained read resource.")
   if (reviewerOnly !== reviewer) throw new FoundationError("read-surface-service", "Review data uses only its separate reviewer read service.", 403)
-  if ((surface === "object" || surface === "graph") && !(source.kind === "compute" && source.include === "result")) throw new FoundationError("read-surface-scope", "Object/graph reads require an exact retained compute result.",403)
+  if (surface === "object" && !(source.kind === "observation" || source.kind === "compute" && source.include === "result")) throw new FoundationError("read-surface-scope", "Object reads require an exact retained observation or compute result.",403)
+  if (surface === "graph" && !(source.kind === "compute" && source.include === "result")) throw new FoundationError("read-surface-scope", "Graph reads require an exact retained compute result.",403)
   if (surface === "dossier" && source.kind !== "package") throw new FoundationError("read-surface-scope", "Dossier reads require an exact package or correction selector.",403)
   if (surface === "mcp" && requiresRelease) throw new FoundationError("read-surface-scope", "Read-only agent tools cannot initiate package releases.",403)
   return {surface,source:structuredClone(source),path,purpose,read,requiresRelease,reviewer}
@@ -75,7 +83,7 @@ export async function serveSurfaceRead(request: Request, input: unknown, reviewe
   if (plan.surface === "export" && !principal.roles.includes("pilot:export")) throw new FoundationError("forbidden","Export requires its explicit pilot:export role in addition to current resource permissions.",403)
   if (plan.surface === "mcp" && !principal.roles.includes("pilot:agent-read")) throw new FoundationError("forbidden","Agent reads require the pilot:agent-read role in addition to current resource permissions.",403)
   const headers = new Headers(request.headers); headers.set("x-read-purpose",plan.purpose)
-  const response = await plan.read(new Request(new URL(plan.path,request.url),{headers}))
+  const response = await invokeInternalRead(new Request(new URL(plan.path,request.url),{headers}),plan.read)
   if (!response.ok) return response
   const witness = response.headers.get("x-read-receipt-hash")
   if (!witness || !/^[a-f0-9]{64}$/.test(witness)) throw new FoundationError("read-custody","The source read did not supply exact retained custody.",503)
@@ -97,8 +105,15 @@ export async function serveSurfaceRead(request: Request, input: unknown, reviewe
 }
 
 export async function surfaceReadRoute(request: Request, reviewerOnly = false): Promise<Response> {
-  try { return await serveSurfaceRead(request,await readPilotRequest(request,16*1024),reviewerOnly) }
-  catch (error) { return surfaceReadFailure(error) }
+  const context:DeniedReadContext={reviewer:reviewerOnly}
+  return withDeniedRead(request,async()=>{
+    try {
+      const input=await readPilotRequest(request,16*1024)
+      context.inputDigest=hashCanonical(input)
+      if((PROJECTED_READ_SURFACES as readonly unknown[]).includes(input.surface)) context.surface=input.surface as ProjectedReadSurface
+      return await serveSurfaceRead(request,input,reviewerOnly)
+    } catch(error){return surfaceReadFailure(error)}
+  },context)
 }
 export function surfaceReadFailure(error: unknown): Response {
   if (isFoundationError(error)) return Response.json({error:error.code,message:error.message},{status:error.http,headers:PILOT_READ_HEADERS})

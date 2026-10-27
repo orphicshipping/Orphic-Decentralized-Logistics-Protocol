@@ -4,11 +4,15 @@ import { PILOT_APPROVALS, type PilotApprovalKind } from "@/pilot/approval"
 import { loadPilotReviewerConfig } from "@/pilot/config"
 import { readPilotRequest } from "@/pilot/request-json"
 import { PILOT_READ_HEADERS, requirePilotRead } from "@/pilot/read-policy"
+import { withDeniedRead } from "@/pilot/read-denial"
 import { PostgresComputeStore, type ActionReviewDecision } from "@/scaling/postgres"
 
 export const dynamic = "force-dynamic"
 
 export async function GET(request: Request) {
+  return withDeniedRead(request,()=>inspect(request),{reviewer:true})
+}
+async function inspect(request:Request) {
   let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotReviewerConfig()

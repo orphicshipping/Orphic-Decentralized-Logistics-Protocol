@@ -170,8 +170,8 @@ test("the scaling catalog pins every implemented compute runtime by source diges
   assert.equal(registry.list().length, 99)
 })
 
-test("schema 0008 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
-  assert.equal(SCALE_SCHEMA_VERSION, "0008")
+test("schema 0009 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
+  assert.equal(SCALE_SCHEMA_VERSION, "0009")
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_proposal/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review_revocation/)
@@ -1957,7 +1957,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       "worker_contract_binding_session",
     ])
     const versions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(versions.rows.map((row) => row.version), ["0005", "0006", "0007", "0008"])
+    assert.deepEqual(versions.rows.map((row) => row.version), ["0005", "0006", "0007", "0008", "0009"])
 
     const readMixedOutputState = async () => {
       const job = await store.pool.query<{ output_observation_ids: string[]; output_artifact_ids: string[] }>(
@@ -2205,7 +2205,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       [longLegacyJobId, migratedLongArtifactId],
     )).rowCount, 1)
     const migratedVersions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005", "0006", "0007", "0008"])
+    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005", "0006", "0007", "0008", "0009"])
     await store.install()
     await assertRuntimeRolePrivileges()
     assert.equal((await metricsRuntimeStore.stateCounts()).succeeded, 2, "Reinstalling 0007 must preserve data and the metrics capability boundary.")

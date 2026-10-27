@@ -41,29 +41,73 @@ export async function fetchFixed(sourceId: string): Promise<Fetched> {
   if (url.protocol !== "https:") {
     throw new FoundationError("fixed-host", "Only HTTPS is used.")
   }
+  const deadline = AbortSignal.timeout(25_000)
   const response = await fetch(url, {
     redirect: "error",
-    signal: AbortSignal.timeout(25_000),
+    signal: deadline,
     headers: {
       accept: source.format,
       "user-agent": "NotationSystems-internal-qualification/0.1 (bounded source qualification; no redistribution)",
     },
   })
-  const buffer = Buffer.from(await response.arrayBuffer())
-  if (buffer.byteLength > request.maxBytes) {
-    throw new FoundationError(
-      "intake-limit",
-      `${sourceId} returned ${buffer.byteLength} bytes, above the ${request.maxBytes} byte bound.`,
-      413,
-    )
+  try {
+    deadline.throwIfAborted()
+    if (response.status !== 200) {
+      throw new FoundationError("transport", `${sourceId} returned HTTP ${response.status}.`, 502)
+    }
+    const declared = response.headers.get("content-length")
+    if (declared !== null) {
+      if (!/^[0-9]+$/.test(declared)) throw new FoundationError("transport", `${sourceId} returned an invalid Content-Length.`, 502)
+      // Compare decimal digits without overflowing or parsing an arbitrarily
+      // large integer. HTTP permits leading zeroes in this header.
+      const normalized = declared.replace(/^0+(?=\d)/, ""), maximum = String(request.maxBytes)
+      if (normalized.length > maximum.length || (normalized.length === maximum.length && normalized > maximum)) {
+        throw new FoundationError("intake-limit", `${sourceId} declares a body above the ${request.maxBytes} byte bound.`, 413)
+      }
+    }
+    const body = await readBoundedBody(response.body, sourceId, request.maxBytes, deadline)
+    deadline.throwIfAborted()
+    return {
+      body,
+      contentType: response.headers.get("content-type") ?? source.format,
+      lastModified: response.headers.get("last-modified"),
+      status: response.status,
+    }
+  } catch (error) {
+    // Status/header/deadline failures can precede acquisition of a reader.
+    // Cancellation is best effort and must not mask or indefinitely delay the
+    // original failure if an underlying source never settles its cancel hook.
+    if (response.body) void response.body.cancel(error).catch(() => undefined)
+    throw error
   }
-  if (response.status !== 200) {
-    throw new FoundationError("transport", `${sourceId} returned HTTP ${response.status}.`, 502)
-  }
-  return {
-    body: buffer,
-    contentType: response.headers.get("content-type") ?? source.format,
-    lastModified: response.headers.get("last-modified"),
-    status: response.status,
+}
+
+async function readBoundedBody(body: ReadableStream<Uint8Array> | null, sourceId: string, maximum: number, deadline: AbortSignal): Promise<Buffer> {
+  if (!body) return Buffer.alloc(0)
+  const reader = body.getReader(), parts: Buffer[] = []
+  let bytes = 0
+  const cancel = () => { void reader.cancel(deadline.reason).catch(() => undefined) }
+  deadline.addEventListener("abort", cancel, { once: true })
+  try {
+    deadline.throwIfAborted()
+    while (true) {
+      const next = await reader.read()
+      deadline.throwIfAborted()
+      if (next.done) break
+      // Fetch may already have decompressed the response. Content-Length is
+      // only an early wire-size guard; actual delivered bytes are always bound.
+      if (next.value.byteLength > maximum - bytes) {
+        throw new FoundationError("intake-limit", `${sourceId} returned more than the ${maximum} byte bound.`, 413)
+      }
+      bytes += next.value.byteLength
+      parts.push(Buffer.from(next.value))
+    }
+    return Buffer.concat(parts, bytes)
+  } catch (error) {
+    void reader.cancel(error).catch(() => undefined)
+    throw error
+  } finally {
+    deadline.removeEventListener("abort", cancel)
+    reader.releaseLock()
   }
 }

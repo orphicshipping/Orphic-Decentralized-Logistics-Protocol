@@ -1832,29 +1832,32 @@
     "scope": "Current local overlay; original audit findings and verification above remain the baseline.",
     "statusOverrides": {
       "T12": "COMPLETE_LOCAL",
-      "T13": "COMPLETE_LOCAL"
+      "T13": "COMPLETE_LOCAL",
+      "T14": "COMPLETE_LOCAL"
     },
     "counts": {
-      "COMPLETE_LOCAL": 12,
-      "PARTIAL": 13,
+      "COMPLETE_LOCAL": 13,
+      "PARTIAL": 12,
       "NOT_STARTED": 7,
       "LATENT": 5
     },
-    "evidence": "docs/evidence/local-read-verification-2026-10-27.json",
-    "completedScope": "T12 immutable tenant temporal history; T13 immutable packages/grants/releases/correction-specific notice custody; shared control panel and typed terminal; ten additional registered native methods. See each bounded proof and separate broad operational backlog.",
-    "nextLocalTask": "T14 remaining bounded observation inspection and denied-read custody, then T15 acquisition scheduling",
+    "evidence": "docs/evidence/local-read-security-verification-2026-10-27.json",
+    "completedScope": "T12 immutable tenant temporal history; T13 immutable product/grant/release/correction custody; T14 bounded local seven-surface reads and authenticated refused-read custody. Broader task and release boundaries remain explicit.",
+    "nextLocalTask": "Current six-image and public method/profile qualification, then T15 acquisition scheduling, T17 durable semantic workflows and T18 continuous telemetry.",
     "externalSetup": "Deferred until locally constructible work is complete.",
     "additionalLocalWork": {
       "controlPanel": "default root entry, four isolated retained views, fixed command grammar and exact preview before writes/releases",
       "methodCatalog": 99,
-      "schemaVersion": "0008",
+      "schemaVersion": "0009",
       "runtimeTables": 26,
       "nativeRuntimes": "Python/Rust/Julia numerical tests and host bridges executed; full image set remains separate",
-      "browserEvidence": "docs/evidence/local-read-browser-2026-10-27.json",
+      "browserEvidence": "docs/evidence/local-observation-browser-2026-10-27.json",
       "imageEvidence": "docs/evidence/local-read-frontend-image-2026-10-27.json",
-      "readCoverage": "Typed current-resource UI/export/dossier/object/graph/MCP projections append linked PostgreSQL custody. Fresh exports recheck current resource roles and reviewed recipient grants. Ordinary GETs keep API receipts; raw observation reads, durable denial receipts and standalone external MCP connection remain partial.",
+      "readCoverage": "Exact retained observations and typed current-resource UI/export/dossier/object/graph/MCP reads; bounded authenticated denial receipts and atomic audits. Anonymous/foreign identities cannot mint custody; standalone hosted identity remains unqualified.",
       "sourceBatch": "Bounded routing.vehicle-routing and logistics.terminal-events registered through existing worker custody; ten-family Julia closure preflight remains unregistered. Native corridor uncertainty and startup guards qualified.",
-      "limits": "No overall 100% completion, production authorization, field-model accuracy or complete immutable release qualification is inferred."
+      "limits": "No overall 100% completion, production authorization, field-model accuracy or complete immutable release qualification is inferred.",
+      "publicApiMethods": 93,
+      "publicApiCatalogGap": 6
     }
   }
 }

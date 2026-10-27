@@ -1,0 +1,80 @@
+{
+  "contract": "engineering.process-guardian-local-qualification.v1",
+  "generatedAt": "2026-10-27T22:32:58.964985+00:00",
+  "sourceBase": "e7dcc425cdba312f50caa2108fc880254e874c6a",
+  "sourceDirtyDuringQualification": true,
+  "result": "passed",
+  "platform": {
+    "system": "Linux",
+    "kernel": "6.18.55",
+    "architecture": "x86_64"
+  },
+  "implementationFiles": {
+    "native/process-guardian.c": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+    "native/build-process-guardian.sh": "59736c1737a18f442c7812f711297ed6400b80d50b914125367e6a054988df27",
+    "src/pilot/process-guardian.ts": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970",
+    "src/pilot/node-kernel-process.ts": "22783259ca69a9a843e9048285dd0526123a907476ffaf48f3f7d467f349cfac",
+    "src/pilot/kernel-executor.ts": "093b5d02c955d8c7e8a19ff0ba6a8a24a3d8f60782254abf4f476978dfde3e29",
+    "scripts/run-kernel-executor.ts": "9763573ca19c2992f594d30417298457e9170ade49832cff776b8b8bcec3c736",
+    "scripts/verify-pilot-image-content.ts": "2ec0a11b8bb3671b364555812deff3166150f97f0285b61b80f095489ea8f8ff",
+    "tests/process-guardian.test.ts": "f32404fa6774cd4a4a07a1d1805e41f6ae8e46d7c297e690074788b6a8e1b3ac",
+    "deploy/pilot/workers/Dockerfile.node": "8b29671461e1c4a54efcf5cf575666b98f77aedc86de2312f711c92fc54a44c4",
+    "deploy/pilot/workers/Dockerfile.python": "fd76f8a402937d570e2f01c79931a07177b2ca778078573ed76c1e9c0059393e",
+    "deploy/pilot/workers/Dockerfile.rust": "f7acb0f95ca3decc65cf0a58e504217bb7766ab6373ed6cdfb307627c2395612",
+    "deploy/pilot/workers/Dockerfile.julia": "34ae4f46618e877fcb9b13e44c7c53e56541592d874d93976fa65a9dee90b443"
+  },
+  "verified": {
+    "baselineRegression": {
+      "failed": 2,
+      "reason": "Detached double-fork descendants survived success and cancellation before the fix. All generated live helpers were killed by fixture cleanup."
+    },
+    "guardianSecurityTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "guardianAndExistingWorkerTests": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pilotContractTests": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativePythonRehearsal": "passed",
+    "nativeRustRehearsal": "passed",
+    "juliaBridgeAndStartupIsolation": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independentReview": "Original detached-success/cancellation reproductions both return false survival; source/filter review found no further concrete blocker in observed process-custody scope.",
+    "fullTypeScript": "passed",
+    "ownedEslint": "passed",
+    "nativeCCompilerWarnings": "-Wall -Wextra -Werror passed",
+    "shellSyntax": "passed"
+  },
+  "controls": [
+    "Per-job Linux subreaper waits for ECHILD after recursively killing adopted direct children, including setsid and double-fork descendants.",
+    "Inherited seccomp checks audit architecture/x32; blocks parent-directed signals, async signal owners, ptrace/process memory, pidfd routes, CLONE_PARENT and namespace escapes; native pthreads remain operational.",
+    "Private completion fd3 is closed before kernel exec; guardian dumpable=0 prevents reopening it through procfs.",
+    "No complete custody attestation latches all future launches; RPC executor quarantines and its production callback exits for PID namespace teardown.",
+    "Production requires a packaged exact-source/binary-bound helper with a live isolation probe; unsupported hosts and missing artifacts fail closed. Trusted local development may compile the same source."
+  ],
+  "logSha256": {
+    "orphic-process-guardian-baseline.log": "9628e48dcbf4ae7fe64b434dca2a504f22b73f05001ab0372eaa864096f7d803",
+    "orphic-process-guardian-combined-final.log": "9704269073261020ecd5cebf515eca1a457ca4138c3804cfac8a46cf08f0cfd3",
+    "orphic-process-guardian-security-final.log": "629c0b2ed3d0e72bd7f12bce8e80b863982a678e34fc8645f0722582145d0b71",
+    "orphic-process-guardian-pilot.log": "82bcb8f79f8b0f3c559d1d3e445ba32f591398d302b9dce5f3d6102d3a727568",
+    "orphic-process-guardian-julia-final.log": "603410ee75d221ffeea8311a101fb54bfadebad312d484c2e0a680cea7f430b8"
+  },
+  "limitations": [
+    "These are host process-tree and runtime checks, not a claim of universal malicious-kernel containment.",
+    "Shared filesystem, IPC, network, resource and UID isolation remain separate required container boundaries.",
+    "Four worker Dockerfiles and the image-content probe were updated; actual final worker image builds/PID-namespace restart rehearsals are coordinator-owned and were not run by this subtask.",
+    "Linux x86_64 was exercised. AArch64 has an explicit filter branch but was not natively exercised.",
+    "The unregistered compute-energy prototype uses its own process adapter and was not integrated into this guardian in this change."
+  ]
+}

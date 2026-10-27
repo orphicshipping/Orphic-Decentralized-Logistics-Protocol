@@ -4,6 +4,7 @@ import path from "node:path"
 import { pilotTransformationCatalog } from "../src/scaling/catalog"
 import { registerTransformation, type RuntimeKind } from "../src/scaling/contracts"
 import { assertKernelExecutorIsolation, startKernelExecutor } from "../src/pilot/kernel-executor"
+import { processGuardianCommand } from "../src/pilot/process-guardian"
 
 async function main(): Promise<void> {
   const runtime = runtimeKind(process.env.PILOT_WORKER_RUNTIME)
@@ -22,11 +23,16 @@ async function main(): Promise<void> {
   const specs = pilotTransformationCatalog(process.cwd(), imageDigests(process.env))
     .filter((spec) => spec.runtime === runtime)
     .map(registerTransformation)
+  processGuardianCommand() // Fail startup if the immutable guardian is absent or unsupported.
   const executor = await startKernelExecutor({
     socketPath,
     runtime,
     specs,
     identity: { socketUid: 10_001, socketGid: 10_001, runtimeUid: 10_002, runtimeGid: 10_002 },
+    onContainmentFailure: () => {
+      console.error("Kernel descendant custody failed; terminating this executor namespace.")
+      process.exit(1)
+    },
   })
   if (process.getuid?.() !== 10_002 || process.getgid?.() !== 10_002) throw new Error("The kernel executor did not enter its isolated runtime identity.")
   const capabilityStatus = fs.readFileSync("/proc/self/status", "utf8").match(/^CapEff:\s+([0-9a-f]+)$/im)?.[1]

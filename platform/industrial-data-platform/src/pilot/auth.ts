@@ -18,6 +18,21 @@ export type PilotPrincipal = {
   assurance: "oidc-verified"
 }
 
+// Resolvers retain jose's public-key cache, refresh cooldown and in-flight
+// request sharing. Only configured key-server identities are retained; every
+// token still undergoes signature, issuer, audience, tenant and role checks.
+const remoteResolvers = new Map<string,ReturnType<typeof createRemoteJWKSet>>()
+const MAX_REMOTE_RESOLVERS = 16
+function remoteResolver(config: PilotIdentityConfig): ReturnType<typeof createRemoteJWKSet> {
+  const identity = new URL(config.jwksUrl).href
+  let resolver = remoteResolvers.get(identity)
+  if (resolver) remoteResolvers.delete(identity)
+  else resolver = createRemoteJWKSet(new URL(identity))
+  remoteResolvers.set(identity,resolver)
+  if (remoteResolvers.size > MAX_REMOTE_RESOLVERS) remoteResolvers.delete(remoteResolvers.keys().next().value!)
+  return resolver
+}
+
 export async function authenticatePilotRequest(
   request: Request,
   config: PilotIdentityConfig,
@@ -28,7 +43,7 @@ export async function authenticatePilotRequest(
   if (!authorization?.startsWith("Bearer ")) throw new FoundationError("unauthenticated", "A bearer token is required.", 401)
   const token = authorization.slice(7).trim()
   if (!token || token.startsWith("local.")) throw new FoundationError("fixture-token-refused", "Local fixture tokens are refused by the pilot profile.", 401)
-  const key = verificationKey ?? createRemoteJWKSet(new URL(config.jwksUrl))
+  const key = verificationKey ?? remoteResolver(config)
   let payload
   try {
     payload = (await jwtVerify(token, key, {

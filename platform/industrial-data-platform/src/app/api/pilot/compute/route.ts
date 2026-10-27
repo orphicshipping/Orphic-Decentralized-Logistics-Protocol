@@ -12,6 +12,7 @@ import { PilotObjectStore } from "@/pilot/object-store"
 import { computeSubmissionCustodyKey, createComputeSubmissionCustody, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, validateComputeSubmissionCustody } from "@/pilot/instrument-replay"
 import { readPilotRequest } from "@/pilot/request-json"
 import { exactReadQuery, requirePilotRead } from "@/pilot/read-policy"
+import { withDeniedRead } from "@/pilot/read-denial"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
 export const dynamic = "force-dynamic"
@@ -109,6 +110,9 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
+  return withDeniedRead(request,()=>inspect(request))
+}
+async function inspect(request:Request) {
   let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotConfig()

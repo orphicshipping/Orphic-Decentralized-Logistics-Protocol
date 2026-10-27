@@ -5,6 +5,8 @@ import { Pool, type PoolClient } from "pg"
 import { FoundationError, hashCanonical } from "../foundation/canonical"
 import { actionReviewStateSql } from "../pilot/review-state-sql"
 import { surfaceReadSchemaSql } from "../governance/surface-schema"
+import { observationReadSchemaSql } from "../governance/observation-read-schema"
+import { readDenialSchemaSql } from "../governance/read-denial-schema"
 import { productSchemaSql } from "../products/schema"
 import { validateDeliveryPackage, validateDeliveryGrant, validateDeliveryReceipt, type DeliveryPackage, type DeliveryGrant, type DeliveryReceipt } from "../products/delivery"
 import { validateProductCorrection, validateCorrectionNotice, validateCorrectionAcknowledgement, productCorrectionView, type ProductCorrection, type ProductCorrectionDetails } from "../products/corrections"
@@ -18,7 +20,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0008"
+export const SCALE_SCHEMA_VERSION = "0009"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -2234,7 +2236,8 @@ BEGIN
   END IF;
   IF session_user::text = 'pilot_reviewer' THEN
     IF service_id_value IS DISTINCT FROM 'pilot-reviewer'
-      OR NOT ${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
+      OR NOT (${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
+        OR ${SCALE_SCHEMA}.valid_read_denial_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value))
     THEN RAISE EXCEPTION 'The reviewer audit is not an exact surface read.' USING ERRCODE='42501'; END IF;
   ELSIF NOT owner_session THEN
     IF service_id_value IS DISTINCT FROM 'pilot-api'
@@ -2251,6 +2254,8 @@ BEGIN
         ))
         OR ${SCALE_SCHEMA}.valid_product_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR ${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
+        OR ${SCALE_SCHEMA}.valid_read_denial_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
+        OR ${SCALE_SCHEMA}.valid_observation_read_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR (action_value = 'state.claim.append' AND outcome_value = 'succeeded'
           AND detail_value = jsonb_build_object('entityId', detail_value->>'entityId', 'standing', 'UNADMITTED', 'authoritative', false)
           AND EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.temporal_claim claim
@@ -2346,7 +2351,7 @@ BEGIN
 END
 $api_append_audit_v1$;
 
-CREATE OR REPLACE FUNCTION ${SCALE_SCHEMA}.record_read_receipt_v1(
+CREATE OR REPLACE FUNCTION ${SCALE_SCHEMA}.append_read_receipt_v1(
   tenant_id_value text,
   subject_value text,
   surface_value text,
@@ -2395,7 +2400,10 @@ BEGIN
   THEN
     RAISE EXCEPTION 'Invalid read receipt capability input.' USING ERRCODE = '22023';
   END IF;
-  IF session_user::text = 'pilot_api' THEN
+  IF decision_value='DENIED' AND NOT owner_session THEN
+    IF ${SCALE_SCHEMA}.valid_read_denial_v1(tenant_id_value,subject_value,surface_value,purpose_value,resource_value,result_digest_value,result_count_value) IS DISTINCT FROM TRUE
+    THEN RAISE EXCEPTION 'A read denial requires its bounded capability witness.' USING ERRCODE='42501'; END IF;
+  ELSIF session_user::text = 'pilot_api' THEN
     IF decision_value <> 'ALLOWED' OR result_digest_value IS NULL OR result_count_value IS NULL
       OR NOT (
         (surface_value='api' AND (
@@ -2404,6 +2412,8 @@ BEGIN
           WHERE job.tenant_id = tenant_id_value AND job.id = substring(resource_value FROM 9)
         ))
         OR ${SCALE_SCHEMA}.valid_product_read_v1(tenant_id_value,subject_value,purpose_value,resource_value,result_digest_value)
+        OR (purpose_value='observation-inspection' AND result_count_value=1
+          AND ${SCALE_SCHEMA}.valid_observation_read_v1(tenant_id_value,resource_value,result_digest_value))
         OR (purpose_value = 'temporal-state-inspection' AND EXISTS (
           SELECT 1 FROM ${SCALE_SCHEMA}.temporal_claim claim
           WHERE claim.tenant_id=tenant_id_value AND resource_value='state/entities/' || claim.entity_id
@@ -2461,6 +2471,26 @@ BEGIN
   RETURNING seq, ${SCALE_SCHEMA}.read_receipt.receipt_hash;
 END
 $record_read_receipt_v1$;
+
+-- The storage append is private. Public runtime receipt writers may record
+-- allowed reads only; denied writes must use the rate-bounded atomic denial
+-- capability. A caller-controlled custom GUC is never an authorization grant.
+REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.append_read_receipt_v1(text,text,text,text,text,text,text,integer,timestamptz) FROM PUBLIC;
+CREATE OR REPLACE FUNCTION ${SCALE_SCHEMA}.record_read_receipt_v1(
+ tenant_id_value text,subject_value text,surface_value text,purpose_value text,resource_value text,
+ decision_value text,result_digest_value text,result_count_value integer,occurred_at_value timestamptz
+)
+RETURNS TABLE(receipt_seq bigint,receipt_hash text)
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog AS $public_read_receipt$
+DECLARE schema_owner text;
+BEGIN
+ SELECT pg_get_userbyid(nspowner) INTO schema_owner FROM pg_namespace WHERE nspname='${SCALE_SCHEMA}';
+ IF decision_value='DENIED' AND session_user::text IS DISTINCT FROM schema_owner
+ THEN RAISE EXCEPTION 'Runtime denials require the bounded denial capability.' USING ERRCODE='42501'; END IF;
+ RETURN QUERY SELECT * FROM ${SCALE_SCHEMA}.append_read_receipt_v1(tenant_id_value,subject_value,surface_value,purpose_value,resource_value,
+   decision_value,result_digest_value,result_count_value,occurred_at_value);
+END
+$public_read_receipt$;
 
 CREATE OR REPLACE FUNCTION ${SCALE_SCHEMA}.reviewer_record_action_review_v1(
   tenant_id_value text,
@@ -2702,7 +2732,9 @@ REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.metrics_current_month_costs_v1() FROM PUB
 ${temporalSchemaSql(SCALE_SCHEMA)}
 ${actionReviewStateSql(SCALE_SCHEMA)}
 ${productSchemaSql(SCALE_SCHEMA)}
+${observationReadSchemaSql(SCALE_SCHEMA)}
 ${surfaceReadSchemaSql(SCALE_SCHEMA)}
+${readDenialSchemaSql(SCALE_SCHEMA)}
 
 ALTER TABLE ${SCALE_SCHEMA}.worker_contract_binding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
@@ -2978,6 +3010,7 @@ BEGIN
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_append_audit_v1(text, text, text, text, text, text, jsonb, timestamptz) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.record_read_receipt_v1(text, text, text, text, text, text, text, integer, timestamptz) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.project_read_receipt_v1(text,text,text,text) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.record_read_denial_v1(text,text,text,text,text,integer,text) TO pilot_api;
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_metrics') THEN
     REVOKE ALL ON SCHEMA ${SCALE_SCHEMA} FROM pilot_metrics;
@@ -2998,6 +3031,7 @@ BEGIN
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.current_action_reviews_v1(text,text,timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.record_read_receipt_v1(text, text, text, text, text, text, text, integer, timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.project_read_receipt_v1(text,text,text,text) TO pilot_reviewer;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.record_read_denial_v1(text,text,text,text,text,integer,text) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.reviewer_record_action_review_v1(text, text, text, text, text, text, text, timestamptz, timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.reviewer_revoke_action_review_v1(text, bigint, text, text, timestamptz) TO pilot_reviewer;
   END IF;
@@ -3005,7 +3039,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('0006'), ('0007'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -4120,6 +4154,15 @@ export class PostgresComputeStore {
         refused,
         missing,
       }
+    })
+  }
+
+  async recordDeniedRead(input: {tenantId:string;subject:string;surface:ReadSurface;route:string;requestDigest:string;status:number;errorCode:string}):Promise<{seq:number;receiptHash:string;auditEventHash:string;decision:"DENIED"}> {
+    if(!bounded(input.tenantId,63)||!bounded(input.subject,256)||!digest(input.requestDigest)||!Number.isInteger(input.status)||!/^[a-z][a-z0-9-]{0,63}$/.test(input.errorCode)) throw new FoundationError("read-denial","A bounded authenticated refused-read identity is required.")
+    return this.transaction(async client=>{
+      await client.query("SELECT set_config('app.tenant_id',$1,true)",[input.tenantId])
+      const result=await client.query<{value:{seq:number;receiptHash:string;auditEventHash:string;decision:"DENIED"}}>(`SELECT ${SCALE_SCHEMA}.record_read_denial_v1($1,$2,$3,$4,$5,$6,$7) AS value`,[input.tenantId,input.subject,input.surface,input.route,input.requestDigest,input.status,input.errorCode])
+      return result.rows[0].value
     })
   }
 

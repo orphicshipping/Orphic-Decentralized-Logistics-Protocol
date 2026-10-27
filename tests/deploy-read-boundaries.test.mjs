@@ -24,6 +24,33 @@ for (const path of ['/api/pilot/read', '/api/pilot/review/read', '/api/pilot/mcp
   });
 }
 
+test('the exact observation route admits reads and writes through the existing authenticated boundary', () => {
+  assert.match(gateway, /location = \/api\/pilot\/observations \{\s*limit_except GET POST \{ deny all; \}\s*include \/etc\/nginx\/instrument-api.inc;\s*\}/);
+  assert.match(include, /auth_request \/_internal\/oauth2\/auth;/);
+  assert.match(include, /proxy_set_header X-Read-Purpose \$http_x_read_purpose;/);
+});
+
+test('the session-check endpoint and its suffixes are unavailable on the public identity proxy', () => {
+  assert.match(gateway, /location = \/oauth2\/auth \{ return 404; \}/);
+  assert.match(gateway, /location \^~ \/oauth2\/auth\/ \{ return 404; \}/);
+  const internal = gateway.match(/location = \/_internal\/oauth2\/auth \{([\s\S]*?)\n  \}/)?.[1];
+  assert.ok(internal);
+  assert.match(internal, /\binternal;/);
+  assert.match(internal, /proxy_pass \$identity_gateway\/oauth2\/auth;/);
+  assert.match(include, /auth_request_set \$session_access_token \$upstream_http_x_auth_request_access_token;/);
+});
+
+test('public identity responses discard credential headers while retaining session cookies', () => {
+  const publicIdentity = gateway.match(/location \/oauth2\/ \{([\s\S]*?)\n  \}/)?.[1];
+  assert.ok(publicIdentity);
+  for (const header of ['Authorization', 'Proxy-Authorization', 'X-Auth-Request-Access-Token',
+    'X-Forwarded-Access-Token', 'X-Auth-Request-Authorization', 'X-Forwarded-Authorization']) {
+    assert.ok(publicIdentity.includes(`proxy_hide_header ${header};`), header);
+  }
+  assert.doesNotMatch(publicIdentity, /proxy_hide_header Set-Cookie;/i);
+  assert.match(publicIdentity, /proxy_pass \$identity_gateway;/);
+});
+
 test('only the two exact reviewer routes may select its isolated upstream', () => {
   const map = gateway.match(/map \$uri \$instrument_api_upstream \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(map);

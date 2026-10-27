@@ -47,9 +47,11 @@ INSERT INTO restore_expected_capability VALUES
  ('pilot_api','scale_runtime.api_append_audit_v1(text,text,text,text,text,text,jsonb,timestamptz)'),
  ('pilot_api','scale_runtime.record_read_receipt_v1(text,text,text,text,text,text,text,integer,timestamptz)'),
  ('pilot_api','scale_runtime.project_read_receipt_v1(text,text,text,text)'),
+ ('pilot_api','scale_runtime.record_read_denial_v1(text,text,text,text,text,integer,text)'),
  ('pilot_reviewer','scale_runtime.current_action_reviews_v1(text,text,timestamptz)'),
  ('pilot_reviewer','scale_runtime.record_read_receipt_v1(text,text,text,text,text,text,text,integer,timestamptz)'),
  ('pilot_reviewer','scale_runtime.project_read_receipt_v1(text,text,text,text)'),
+ ('pilot_reviewer','scale_runtime.record_read_denial_v1(text,text,text,text,text,integer,text)'),
  ('pilot_reviewer','scale_runtime.reviewer_record_action_review_v1(text,text,text,text,text,text,text,timestamptz,timestamptz)'),
  ('pilot_reviewer','scale_runtime.reviewer_revoke_action_review_v1(text,bigint,text,text,timestamptz)'),
  ('pilot_metrics','scale_runtime.metrics_job_state_counts_v1()'),
@@ -148,7 +150,7 @@ docker run --detach --rm --name "${restore_container}" --network "${restore_netw
   --env POSTGRES_HOST_AUTH_METHOD=trust postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74 >/dev/null
 ready=false
 for _ in $(seq 1 60); do
-  if docker exec "${restore_container}" pg_isready --username postgres >/dev/null 2>&1; then ready=true; break; fi
+  if docker exec "${restore_container}" pg_isready --host 127.0.0.1 --username postgres >/dev/null 2>&1; then ready=true; break; fi
   sleep 1
 done
 if [[ "${ready}" != true ]]; then printf 'Restore PostgreSQL did not become ready.\n' >&2; exit 1; fi

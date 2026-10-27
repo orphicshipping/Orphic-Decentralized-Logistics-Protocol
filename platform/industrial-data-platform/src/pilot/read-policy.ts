@@ -9,6 +9,7 @@ export const PILOT_READ_INTENTS = {
   instruments: { purpose: "instrumentation-catalog-inspection", roles: ["pilot:compute-read"], required: [], optional: [] },
   state: { purpose: "temporal-state-inspection", roles: ["pilot:state-read"], required: ["entityId", "validAt", "knownAt"], optional: [] },
   review: { purpose: "review-action-status", roles: ["pilot:review"], required: ["actionDigest"], optional: [] },
+  observation: { purpose: "observation-inspection", roles: ["pilot:observation-read"], required: ["observationId","observationDigest"], optional: [] },
 } as const
 export type PilotReadIntent = keyof typeof PILOT_READ_INTENTS
 export const PILOT_READ_HEADERS = { "cache-control": "no-store", vary: "authorization, x-tenant-id, x-read-purpose" } as const

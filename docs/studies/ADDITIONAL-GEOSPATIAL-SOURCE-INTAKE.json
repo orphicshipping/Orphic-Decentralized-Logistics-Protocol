@@ -1,0 +1,159 @@
+{
+  "contract": "orphic.source-intake.additional-geospatial.v1",
+  "date": "2026-10-27",
+  "scope": "Upload identity inventory and targeted critical-path source study; documentation only",
+  "uniqueAvailableArchives": 2,
+  "availableUploadCopies": 2,
+  "uniqueNonDirectoryArchiveEntries": 1532,
+  "archives": [
+    {
+      "name": "3d-geospatial.com-master.zip",
+      "sha256": "3c6c9af7659b17bd395be13726bc5f9ec1337c2dc33ae3eb1f538c502065919c",
+      "bytes": 8203129,
+      "archiveNonDirectoryEntries": 712,
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "package.json",
+          "sha256": "46976c1bf30596f018afded5ca64f8e032e1e919bf8fd816ddc9d207b8b96b47",
+          "bytes": 1193,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "ee287f1eaa5ffa5d698a9ba929ae81611f76b7d79583c001911c15f019b6558f",
+          "bytes": 4844,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "scripts/check-codeblocks.mjs",
+          "sha256": "e9b6d25c2315ce00fb8ce9f2a66650c144d19ca69ba1e9c0fab33d3643ea7c5b",
+          "bytes": 6095,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "content/digital-twin-troubleshooting-and-reliability/cross-section-failure-modes/resolving-float32-precision-jitter-in-large-coordinate-meshes/index.md",
+          "sha256": "e9903a5cab75b32881ed13d4183f178c50587dac1aea15788ddaa2d90af9bc90",
+          "bytes": 18390,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "content/3d-geospatial-fundamentals-for-digital-twins/coordinate-reference-systems-for-3d-assets/handling-vertical-datums-and-geoid-separation/index.md",
+          "sha256": "ca8435eb7c6bad0fba2b86672e2fbfd672deab7670097a04f8e4b0cfc38eb952",
+          "bytes": 18356,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "content/3d-geospatial-fundamentals-for-digital-twins/coordinate-reference-systems-for-3d-assets/ecef-and-enu-frames-for-tileset-transforms/index.md",
+          "sha256": "40d29fa4bcfb4e8c188065ba1b31fb17a8a2217d31b605eca97312adf9bf256e",
+          "bytes": 17529,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "content/3d-geospatial-fundamentals-for-digital-twins/bim-and-ifc-georeferencing/validating-ifc-georeferencing-in-ci/index.md",
+          "sha256": "d224340bb5803598fce69e85a752b1c411f6d492a06b0f6cc207e1656c489417",
+          "bytes": 24421,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY"
+    },
+    {
+      "name": "three-geospatial-main.zip",
+      "sha256": "d45bcc5166774a015fa09765a766f18752961ac27ebb795429510aa822760b8b",
+      "bytes": 998332,
+      "archiveNonDirectoryEntries": 820,
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "package.json",
+          "sha256": "c4a89db3088c9e1dcc3ea655b5b7f982fbf6c97f794f4c78a11ec298b2f34dc5",
+          "bytes": 3254,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "ed2c3b6d0b62159d62e5c3fddf055cd2006c90a352fb9dfb942d9d52d08c06e2",
+          "bytes": 7046,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "00846a358b3d0c38070523fc09e8bb2996d4515ca83b4cc18612e8a362398ffb",
+          "bytes": 1081,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "packages/core/package.json",
+          "sha256": "44ae008307c45a70ed8176398c755a6932706435bfb46be2470b9ae4f597de8f",
+          "bytes": 1711,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "packages/core/src/Geodetic.ts",
+          "sha256": "9e25a166ab61afbda3b57af6f10d6f0f34931dfa3a01e41ba791bbe5e02a7b45",
+          "bytes": 4283,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "packages/core/src/Ellipsoid.ts",
+          "sha256": "fb1a9bfa7aa452e8245206474c7c771c1ffae65fb13a375e766ea097bc29df00",
+          "bytes": 4975,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "packages/core/src/TilingScheme.ts",
+          "sha256": "62c644a91b925b09a8319351cef83726e5282789e115906de0c30b0a945f54e1",
+          "bytes": 2415,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "packages/core/src/TileCoordinate.ts",
+          "sha256": "4b767e182082e6431e610e6cccc4259d85f9a485d10bd569e345627248b34bc1",
+          "bytes": 2486,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "packages/core/src/helpers/projectOnEllipsoidSurface.ts",
+          "sha256": "ade16834128513e4f2be5745a184ba3761c3ed3df499484bfa24a24795138a31",
+          "bytes": 2221,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "storybook/src/plugins/CesiumIonTerrainPlugin.ts",
+          "sha256": "cf417a18804edc9a93ace1326e816a724410800ee2dd714d4e7ee1fa8c1f81e5",
+          "bytes": 1053,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        },
+        {
+          "path": "storybook-webgpu/src/worker/pool.ts",
+          "sha256": "6ce5fbb94e1f75b129db84b8fda6a5ba9c0a2d8515990fb1751227596976142f",
+          "bytes": 1121,
+          "scope": "targeted source/guide review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY"
+    }
+  ],
+  "unavailable": [
+    {
+      "name": "Hydro3DJS-main.zip",
+      "fileId": "file_00000000f7e481f583166620d5e40b52",
+      "reason": "file exceeds the executor transfer limit of 32 MiB",
+      "sourceReviewed": false
+    },
+    {
+      "name": "geospatial-main.zip",
+      "fileId": "file_000000000d7881f5ac8993caefc9fb01",
+      "reason": "file exceeds the executor transfer limit of 32 MiB",
+      "sourceReviewed": false
+    }
+  ],
+  "executionLimits": [
+    "No donor examples, geodesy pipelines, tests, GPU renderer or site build executed",
+    "3d-geospatial.com README reserves rights; no code/prose vendoring performed",
+    "MIT library license does not qualify sensor, weather, geodetic, physical-model or production accuracy"
+  ]
+}

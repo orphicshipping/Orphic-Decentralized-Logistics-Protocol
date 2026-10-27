@@ -46,6 +46,7 @@ export function parseStrictJson(source: string): unknown {
     offset += match[0].length
     const parsed = Number(match[0])
     if (!Number.isFinite(parsed)) fail("JSON number is outside the finite range")
+    if (parsed === 0 && /[1-9]/.test(match[0].split(/[eE]/)[0])) fail("Nonzero JSON number underflows binary64")
     return parsed
   }
 

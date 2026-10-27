@@ -74,6 +74,19 @@ async function custody(fixture: ProductFixture, response: Response, surface: str
   assert.deepEqual(audit.rows[0].detail, { readReceiptHash: projectedHash, sourceReadReceiptHash: baseHash, sourcePurpose: base.purpose, surface })
   return { base, projected }
 }
+async function denialCustody(fixture:ProductFixture,response:Response,surface:string,subject:string,status:number,route="read") {
+  const hash=response.headers.get("x-denied-read-receipt-hash"),auditHash=response.headers.get("x-denied-read-audit-hash")
+  assert.match(hash??"",/^[a-f0-9]{64}$/);assert.match(auditHash??"",/^[a-f0-9]{64}$/)
+  assert.equal(response.headers.get("x-denied-read-scope"),route);assert.equal(response.headers.get("x-denied-read-surface"),surface)
+  const receipt=(await fixture.owner.pool.query("SELECT * FROM scale_runtime.read_receipt WHERE receipt_hash=$1",[hash])).rows[0]
+  assert.equal(receipt.subject,subject);assert.equal(receipt.tenant_id,"tenant-a");assert.equal(receipt.surface,surface);assert.equal(receipt.decision,"DENIED")
+  assert.equal(receipt.result_digest,null);assert.equal(receipt.result_count,null)
+  assert.equal(response.headers.get("x-read-receipt-hash"),null);assert.equal(response.headers.get("x-result-digest"),null)
+  const audit=(await fixture.owner.pool.query("SELECT actor_id,resource,outcome,detail FROM scale_runtime.audit_log WHERE event_hash=$1",[auditHash])).rows[0]
+  assert.equal(audit.actor_id,subject);assert.equal(audit.resource,receipt.resource);assert.equal(audit.outcome,"denied")
+  assert.equal(audit.detail.readReceiptHash,hash);assert.equal(audit.detail.surface,surface);assert.equal(audit.detail.route,route);assert.equal(audit.detail.status,status)
+  assert.deepEqual(Object.keys(audit.detail).sort(),["errorCode","readReceiptHash","requestDigest","route","status","surface"])
+}
 
 test("actual signed retained reads preserve their original authority and append fresh surface custody", { skip: !database || !endpoint, timeout: 240_000 }, async t => {
   await withProductFixture(database!, endpoint!, async fixture => {
@@ -92,7 +105,8 @@ test("actual signed retained reads preserve their original authority and append 
         assert.equal(response.headers.get("x-response-canonical-digest"), hashCanonical(body))
         const witness = await custody(fixture, response, "ui", "reader", "instrumentation-catalog-inspection")
         const withoutExport = await fixture.sign("reader", ["pilot:compute-read"]), exportOnly = await fixture.sign("reader", ["pilot:export"])
-        const before = Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt")).rows[0].n)
+        const before = Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE decision='ALLOWED'")).rows[0].n)
+        const denialsBefore = Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE decision='DENIED'")).rows[0].n)
         for (const [token, selected, purpose, expected] of [
           [withoutExport, { ...input, surface: "export" }, "read-surface:export", 403],
           [exportOnly, { ...input, surface: "export" }, "read-surface:export", 403],
@@ -100,17 +114,26 @@ test("actual signed retained reads preserve their original authority and append 
           [reader, { ...input, cachedResponse: { cached: true } }, "read-surface:ui", 400],
           [reader, { ...input, sourceReadReceiptHash: witness.base.receipt_hash }, "read-surface:ui", 400],
           [reader, { surface: "object", source: { kind: "object", key: "tenants/tenant-b/private.json" } }, "read-surface:object", 400],
-        ] as const) await checked(await fixture.invoke(readSurface, request("read", token, selected, purpose)), expected)
+        ] as const) {
+          const refused=await fixture.invoke(readSurface,request("read",token,selected,purpose))
+          await checked(refused.clone(),expected);await denialCustody(fixture,refused,selected.surface,"reader",expected)
+        }
         const missing = request("read", reader, input, "read-surface:ui"); missing.headers.delete("authorization")
         await checked(await fixture.invoke(readSurface, missing), 401)
         await checked(await fixture.invoke(readSurface, request("read", reader, input, "read-surface:ui", "tenant-b")), 403)
         const duplicate = request("read", reader, input, "read-surface:ui")
         const duplicateRequest = new Request(duplicate.url, { method: "POST", headers: duplicate.headers, body: '{"surface":"ui","surface":"export","source":{"kind":"catalog"}}' })
-        await checked(await fixture.invoke(readSurface, duplicateRequest), 400)
+        const duplicated=await fixture.invoke(readSurface,duplicateRequest)
+        await checked(duplicated.clone(),400);await denialCustody(fixture,duplicated,"api","reader",400)
         const oversized = new Request(duplicate.url, { method: "POST", headers: duplicate.headers, body: JSON.stringify({ ...input, ignored: "x".repeat(17_000) }) })
-        await checked(await fixture.invoke(readSurface, oversized), 413)
-        for (const suffix of ["?surface=export", "?tenantId=tenant-b", "?source=catalog&source=compute"]) await checked(await fixture.invoke(readSurface, request(`read${suffix}`, reader, input, "read-surface:ui")), 400)
-        assert.equal(Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt")).rows[0].n), before)
+        const tooLarge=await fixture.invoke(readSurface,oversized)
+        await checked(tooLarge.clone(),413);await denialCustody(fixture,tooLarge,"api","reader",413)
+        for (const suffix of ["?surface=export", "?tenantId=tenant-b", "?source=catalog&source=compute"]) {
+          const refused=await fixture.invoke(readSurface,request(`read${suffix}`,reader,input,"read-surface:ui"))
+          await checked(refused.clone(),400);await denialCustody(fixture,refused,"ui","reader",400)
+        }
+        assert.equal(Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE decision='ALLOWED'")).rows[0].n), before)
+        assert.equal(Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE decision='DENIED'")).rows[0].n), denialsBefore+11, "Each verified public refusal records once; anonymous and mismatched-tenant requests record nothing.")
         const exported = await fixture.invoke(readSurface, request("read", reader, { ...input, surface: "export" }, "read-surface:export"))
         await checked(exported.clone())
         assert.match(exported.headers.get("content-disposition") ?? "", /^attachment;/)
@@ -245,11 +268,12 @@ test("actual signed retained reads preserve their original authority and append 
         await checked(await fixture.invoke(readSurface, request("read", wrong, { surface: "export", source }, "read-surface:export")), 403)
         await checked(await fixture.invoke(readSurface, request("read", recipient, { surface: "export", source: { ...source, purpose: "wrong-purpose" } }, "read-surface:export")), 403)
         await checked(await fixture.invoke(mutatePackages, request("packages", writer, { operation: "revoke-grant", grantId: grant.id, reason: "Synthetic permission revoked." }, "package-management")), 201)
-        const count = Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE surface='export'")).rows[0].n)
-        await checked(await fixture.invoke(readSurface, request("read", recipient, { surface: "export", source }, "read-surface:export")), 403)
+        const count = Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE surface='export' AND decision='ALLOWED'")).rows[0].n)
+        const denied=await fixture.invoke(readSurface,request("read",recipient,{surface:"export",source},"read-surface:export"))
+        await checked(denied.clone(),403);await denialCustody(fixture,denied,"export","customer-1",403)
         await checked(await fixture.invoke(readSurface, request("read", recipient, { surface: "export", source, cachedResponse: cached }, "read-surface:export")), 400)
         await checked(await fixture.invoke(readSurface, request("read", recipient, { surface: "export", source, sourceReadReceiptHash: base.receipt_hash }, "read-surface:export")), 400)
-        assert.equal(Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE surface='export'")).rows[0].n), count)
+        assert.equal(Number((await fixture.owner.pool.query("SELECT count(*) AS n FROM scale_runtime.read_receipt WHERE surface='export' AND decision='ALLOWED'")).rows[0].n), count)
         // The private database helper can still describe an already allowed
         // <10s historical delivery. That metadata is provenance, not a grant or
         // payload. Public callers cannot substitute it for the fresh GET above.
@@ -316,7 +340,8 @@ test("actual signed retained reads preserve their original authority and append 
         await custody(fixture, invoked, "mcp", "reader", "instrumentation-catalog-inspection")
         const noAgent = await fixture.sign("reader", ["pilot:compute-read"]), agentOnly = await fixture.sign("agent", ["pilot:agent-read"])
         await checked(await call(noAgent, args), 403)
-        const rejected = await checked(await call(agentOnly, args)); assert.equal(rejected.result.isError, true)
+        const resourceRefusal=await call(agentOnly,args),rejected=await checked(resourceRefusal.clone());assert.equal(rejected.result.isError,true)
+        await denialCustody(fixture,resourceRefusal,"mcp","agent",403,"mcp")
         await checked(await call(reader, args, "instrumentation-catalog-inspection"), 403)
         await checked(await call(reader, args, "read-surface:mcp", "2024-11-05"), 400)
         const anonymous = request("mcp", reader, args, "read-surface:mcp"); anonymous.headers.delete("authorization")

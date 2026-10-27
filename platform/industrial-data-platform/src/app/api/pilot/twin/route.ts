@@ -4,11 +4,15 @@ import { loadPilotConfig } from "@/pilot/config"
 import { PilotObjectStore } from "@/pilot/object-store"
 import { PostgresComputeStore } from "@/scaling/postgres"
 import { requirePilotRead } from "@/pilot/read-policy"
+import { withDeniedRead } from "@/pilot/read-denial"
 import { isTwinProjectionId, validateTwinProjection } from "@/twin/projection"
 
 export const dynamic = "force-dynamic"
 
 export async function GET(request: Request) {
+  return withDeniedRead(request,()=>inspect(request))
+}
+async function inspect(request:Request) {
   let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotConfig()

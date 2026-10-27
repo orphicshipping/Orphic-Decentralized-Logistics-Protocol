@@ -37,6 +37,9 @@ function main(): void {
     run(image, required.map((file) => `test -r ${shellPath(file)}`).join(" && "))
     const user = execFileSync("docker", ["image", "inspect", "--format", "{{.Config.User}}", image], { encoding: "utf8" }).trim()
     if (user !== "app" && user !== "10001:10001" && user !== "10001" && !(name === "twin" && user === "101")) throw new Error(`${name} image has unexpected runtime user ${user || "root"}.`)
+    const guardian = name === "node" || name === "python" || name === "rust" || name === "julia"
+      ? JSON.parse(run(image, 'TSX_DISABLE_CACHE=1 node --import tsx --input-type=module -e \'import { processGuardianCommand } from "./src/pilot/process-guardian.ts"; const command=processGuardianCommand(); console.log(JSON.stringify({sourceBound:true,nativeProbe:"passed",file:command.file}));\'')) as { sourceBound: boolean; nativeProbe: string; file: string }
+      : null
     return {
       name,
       image,
@@ -45,6 +48,7 @@ function main(): void {
       topLevelDigest: createHash("sha256").update(`${entries.join("\n")}\n`).digest("hex"),
       requiredFiles: required,
       forbiddenPathsAbsent: true,
+      processGuardian: guardian,
     }
   })
   const evidence = {
@@ -83,6 +87,8 @@ function workerFiles(name: Exclude<ImageName, "app" | "twin">): string[] {
     "/app/package.json", "/app/package-lock.json", "/app/tsconfig.json",
     "/app/scripts/run-pilot-worker.ts", "/app/scripts/run-kernel-executor.ts", "/app/scripts/run-node-kernel.ts", "/app/scripts/rehearse-pilot-runtime.ts",
     "/app/src/scaling/catalog.ts", "/app/src/pilot/kernel-executor.ts", "/app/src/pilot/runtime-handlers.ts",
+    "/app/src/pilot/process-guardian.ts", "/app/native/process-guardian.c",
+    "/app/bin/orphic-process-guardian", "/app/bin/orphic-process-guardian.manifest.json",
     "/app/src/scientific/system-graph.ts", "/app/src/scientific/covariance-propagation.ts",
     "/app/src/scientific/affine-reconciliation.ts", "/app/src/decision/settlement.ts",
     "/app/python/stac_observation.py", "/app/rust/spatial-index/src/main.rs", "/app/julia/corridor_delay.jl",

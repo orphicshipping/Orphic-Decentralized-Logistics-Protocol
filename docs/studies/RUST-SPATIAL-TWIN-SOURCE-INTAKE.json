@@ -1,0 +1,498 @@
+{
+  "contract": "orphic.source-intake.rust-spatial.v1",
+  "date": "2026-10-27",
+  "scope": "Upload identity inventory and targeted critical-path source study; documentation only",
+  "uniqueAvailableArchives": 8,
+  "availableUploadCopies": 11,
+  "uniqueNonDirectoryArchiveEntries": 1876,
+  "archives": [
+    {
+      "name": "bevytiles-main.zip",
+      "sha256": "c6d2e9631b295770b7081a701ecb0aab464392f4df0a5c1d9d81a303de655656",
+      "bytes": 8914093,
+      "uploadCopies": 1,
+      "archiveNonDirectoryEntries": 36,
+      "uploadFiles": [
+        "/workspace/attachments/1f0be043-cb54-4630-b980-20fe6e21c66f/bevytiles-main.zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "000c01d9fda7433186e5c95f62382622065c9f94c326cd09cec0278a0da04186",
+          "bytes": 1201,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "8ea4f6de0d2868674f1c3ccd5a37d1d213543ad8f5dafe26baa7d04a8c760e23",
+          "bytes": 5456,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "a58cb0589ea263b67555eb387219c2cca04ef4f949521c22761132c60230b08f",
+          "bytes": 1066,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/config.rs",
+          "sha256": "de50efe2fcc86e5a893328ff0183d8b4f78f678f2bdd9f9821b2c115b0c477a0",
+          "bytes": 9006,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/lib.rs",
+          "sha256": "c8889539bface8c77929919755866510cb86d51775d6d16dd2e05275d3125558",
+          "bytes": 6869,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/lod.rs",
+          "sha256": "e31dd500fb84f4f29edeb21b8e9efd479ac0f9a58e971b0dc83531957a192b14",
+          "bytes": 8288,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/height.rs",
+          "sha256": "97ed570c2e35e85c2e4cc53e59bd48adab3751cbb9505d5143f6d058288a8aa2",
+          "bytes": 4381,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/source/native.rs",
+          "sha256": "6b23ffa0bb16755ebf87115d3ca5485c7146e5cfd832e58ba66c4e1c6ea329ff",
+          "bytes": 15222,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": []
+    },
+    {
+      "name": "bevy_geo_tiles-master.zip",
+      "sha256": "ef0acb3796a481cc87eb44dca0c1ecf36084490898c79678812d2fb07f8c5939",
+      "bytes": 6682997,
+      "uploadCopies": 1,
+      "archiveNonDirectoryEntries": 23,
+      "uploadFiles": [
+        "/workspace/attachments/ab91a3aa-4007-4bb5-aa73-c4b7897f0925/bevy_geo_tiles-master.zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "2f67770ea22cff4af6c1725a0e17478158504a2201aa64c491cf50950fa55962",
+          "bytes": 1610,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "02e7e281490af0d3f94b7a75dcba8f99e290d5a3d85999a6ba61a0fea8a8e8d3",
+          "bytes": 2778,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "ac2ab6f4a9f28fc68f045e4dab66ff7ab9577e76497511e3f1838e3914c18299",
+          "bytes": 1044,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "bytes": 11357,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/lib.rs",
+          "sha256": "64cde6173a062eb0a4f1f05bd11af0d5c732920167de02618a44a827e135c24f",
+          "bytes": 19195,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/tile_fetcher.rs",
+          "sha256": "352a32df416c8f01c13a5e6b8365c498a6091e483c5565cf0097499232262f1d",
+          "bytes": 13483,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/local_origin.rs",
+          "sha256": "2f5174f62503882b79563e50d84fe9503bb64e8cf6dfbadab428e9fbabf3ed84",
+          "bytes": 3918,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": []
+    },
+    {
+      "name": "bevy-spatial-main.zip",
+      "sha256": "13b6e34eac57d5ce08996a5d5a4893a5da9ac7a3220351521fe36c7514664331",
+      "bytes": 20374,
+      "uploadCopies": 2,
+      "archiveNonDirectoryEntries": 19,
+      "uploadFiles": [
+        "/workspace/attachments/0d6d5c35-e643-47af-9a41-a9cd0e00e8b1/bevy-spatial-main.zip",
+        "/workspace/attachments/9ab41d8f-e4bb-4c01-b93f-3cc79501fc5e/bevy-spatial-main.zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "8fe8d26d0c88572a2b024d8e8a68c2115b26e7a83bcafddd157be573498cb86c",
+          "bytes": 1227,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "d43f2d6f93a72dde9add89a31f79a8be28801fd6a55acc270dd3641edabe82c9",
+          "bytes": 2087,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE.md",
+          "sha256": "21c678fec510670dd3857ba36eb43af7fef58a85a10fd4d2a69a0875b713b2bb",
+          "bytes": 230,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/lib.rs",
+          "sha256": "d9e3935853c0549f8246cf43ba6549fb197a60af3b0f25a7e48e31aa7a7e267c",
+          "bytes": 1609,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/automatic_systems.rs",
+          "sha256": "2a646a570579d05c47236da74f622bd1f082434a324810810a371d159bdb3857",
+          "bytes": 2868,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/plugin.rs",
+          "sha256": "e3f4e0249a81c7c1dc269efdc8440bf2ec75d2d5aae5ecbdc47fc2c092c1fe8b",
+          "bytes": 6698,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/kdtree.rs",
+          "sha256": "2ff7f196a4fa655e1804ee507b89b027147e3c989393b364792addf70e2f9ce0",
+          "bytes": 4572,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": []
+    },
+    {
+      "name": "bevy_terrain-main.zip",
+      "sha256": "0ea5ae84e9448fcc7d9e4c524e7d2a951e7731164c6219b16ee2e90d4860a1b9",
+      "bytes": 97096,
+      "uploadCopies": 2,
+      "archiveNonDirectoryEntries": 57,
+      "uploadFiles": [
+        "/workspace/attachments/a40e6da8-2d52-480a-b980-6dd1c4a2561b/bevy_terrain-main.zip",
+        "/workspace/attachments/d5e2fadc-ab51-452d-841a-5b32fb5a65db/bevy_terrain-main.zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "afcbffc4c2c7d166b61fbafd8125b27493732c2cb1a243dc88ec5a83154ae03c",
+          "bytes": 2108,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "280e39b6d5f5ffafd7967f5bc02f297061662a83c60489999f1148fdd78b23b1",
+          "bytes": 4251,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "f68214717d7edf75685f231235cd01c5d8145997e967142cc4bc71d3b8318a33",
+          "bytes": 1094,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+          "bytes": 10173,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "docs/implementation.md",
+          "sha256": "534ec6e04a2e77674ba516e908bbbcd2d0325dbdb8a63a443b29779b73af9876",
+          "bytes": 10483,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/terrain_data/tile_atlas.rs",
+          "sha256": "0362b11e94054e495913e8e9d4db0662a07b02e7239889782f8dd00ecc71dbc2",
+          "bytes": 20534,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": []
+    },
+    {
+      "name": "bevy-map-viewer-master (1).zip",
+      "sha256": "b39abc1b5eb9479535cd608387f37badcfb29a96fd994d6daa66f8599f6d3a89",
+      "bytes": 28662,
+      "uploadCopies": 1,
+      "archiveNonDirectoryEntries": 13,
+      "uploadFiles": [
+        "/workspace/attachments/6e7b9694-6e16-4ea9-9054-9276610b218b/bevy-map-viewer-master (1).zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "42a876fec2547f2b710cba2eb76f3ac506ff48f48dcdcf6adc869fdc5bc3822b",
+          "bytes": 1768,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "d570777b506dd793cdef279449641d02b9a4e73f08368942f8de3ac52dcb2057",
+          "bytes": 6830,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c16dc88a17a0bd6b4e3948dc991de5469a728a035747bd756aacba0921b410fa",
+          "bytes": 558,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "src/api.rs",
+          "sha256": "22b4692f4b1a1b4e118cef0ed74641f17f9357712dc1668bc1f7cf564a68001f",
+          "bytes": 26010,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": []
+    },
+    {
+      "name": "geo-main.zip",
+      "sha256": "48473a1ad441ab4d5da603036b6984e34648492151abd7d5dbb6d36b2e9281e3",
+      "bytes": 6743652,
+      "uploadCopies": 2,
+      "archiveNonDirectoryEntries": 569,
+      "uploadFiles": [
+        "/workspace/attachments/5caac333-30d8-4c27-9c92-64a273140912/geo-main.zip",
+        "/workspace/attachments/659fccf5-7ccd-4ae4-85f0-fab48d04e489/geo-main.zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "5b1eb9894f686b3296eda8b037ae11d63387bdeddf00740de6bb05abfdf76747",
+          "bytes": 290,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "94c99bbe6f87a30c5fce9c76b3c764d4cf4a00ba5fc19550ad34f9c773ffae85",
+          "bytes": 3266,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "2f8267b247fd81e9555a2e196e119a5b341bcae21011cd93985c312f1312f727",
+          "bytes": 1074,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "geo/Cargo.toml",
+          "sha256": "814f8d10db15fc7a8ac1e86be7636a84df82b65cfc57a59321275caeb6a0a1f1",
+          "bytes": 1770,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": [
+        {
+          "path": "geo-main/geo-traits/LICENSE-APACHE",
+          "target": "../LICENSE-APACHE"
+        },
+        {
+          "path": "geo-main/geo-traits/LICENSE-MIT",
+          "target": "../LICENSE-MIT"
+        },
+        {
+          "path": "geo-main/geo-types/LICENSE-APACHE",
+          "target": "../LICENSE-APACHE"
+        },
+        {
+          "path": "geo-main/geo-types/LICENSE-MIT",
+          "target": "../LICENSE-MIT"
+        },
+        {
+          "path": "geo-main/geo/LICENSE-APACHE",
+          "target": "../LICENSE-APACHE"
+        },
+        {
+          "path": "geo-main/geo/LICENSE-MIT",
+          "target": "../LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "name": "geolibre-rust-main.zip",
+      "sha256": "7711a6e9435adfa99e60164a082f60fe3aced0f813633f10534c795b1464a650",
+      "bytes": 2758068,
+      "uploadCopies": 1,
+      "archiveNonDirectoryEntries": 401,
+      "uploadFiles": [
+        "/workspace/attachments/7c8c7c9f-f12d-4563-a3f0-d1d580a51800/geolibre-rust-main.zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "d3894c64dc0b00285e3fe46ac14b0f104446e0a6ed4ab3da49a1479a8544863e",
+          "bytes": 778,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "d56b13c5860e877a798eb6291350b1aad08dad9760466d1ef347f0819d88ab4f",
+          "bytes": 289543,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "8c1ec2eadbee4b5a632b49679a177e02ed980079435a73449045aca3f2e7651e",
+          "bytes": 1068,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "crates/geolibre-tools/Cargo.toml",
+          "sha256": "0fb9c844b91c59d533e3a27f1e269b5fec634c20bd5a1b4f33a64b8b483ed7b2",
+          "bytes": 4599,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "crates/geolibre-tools/src/assign_projection.rs",
+          "sha256": "43c755ca8266c9bdaf55a3dc9b91336a8a2ca59e34ed566e51958d91ddfefa3c",
+          "bytes": 12251,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "crates/geolibre-cli/src/main.rs",
+          "sha256": "cfbd8769447ba15579ec8f3d0a095befc1745d984f92c31b0decca9c7bacba76",
+          "bytes": 7891,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "Cargo.lock",
+          "sha256": "33d7b93708ed6f7e0a07054a64fd51c91007f372d62ee5827f8eb0589ec90637",
+          "bytes": 109328,
+          "scope": "Targeted Git source resolution inspection"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": [],
+      "resolvedWhiteboxWasmRevision": "f0076c2383ebd9248454b32f13cd002fa27f21b0"
+    },
+    {
+      "name": "terrio-main.zip",
+      "sha256": "1d0d0d766426f6781b541b72af3f15d8446927544896f32c295fa94962bfc44d",
+      "bytes": 6032516,
+      "uploadCopies": 1,
+      "archiveNonDirectoryEntries": 758,
+      "uploadFiles": [
+        "/workspace/attachments/23965007-d13b-44a5-80ff-da8a8a49fc5c/terrio-main.zip"
+      ],
+      "upstreamRevision": "UNESTABLISHED_FROM_ZIP",
+      "reviewedFiles": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "4f22e74944396dc7f8748de0ab2db29d23e6deb2450b33b0088a7b1e64c0b9f4",
+          "bytes": 8245,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "README.md",
+          "sha256": "972f3b02565bcd8c6b47a17d47cad6f532a2cfc3e16813471e399644f6968cb1",
+          "bytes": 22708,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "8c1ec2eadbee4b5a632b49679a177e02ed980079435a73449045aca3f2e7651e",
+          "bytes": 1068,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "LICENSE-THIRD-PARTY.md",
+          "sha256": "5a113f69a72b39ac1f8a3a23a92b6080c715e4932cf853c38571fd66aa5b4c64",
+          "bytes": 541427,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "crates/terrio-crs/README.md",
+          "sha256": "ce327a85e5c6877522b01544c1dee655de089942b6773abc3ab69d6e82040e83",
+          "bytes": 3063,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "crates/terrio/src/cog.rs",
+          "sha256": "1840fe931f49c000a586add538512ec3e7f174237b46b5fbf6bce3a8fd8c3cbe",
+          "bytes": 72069,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        },
+        {
+          "path": "crates/terrio/src/geotiff.rs",
+          "sha256": "d56b1abd882e03bdb15d1481bde8eb219b41fc043388d6a1def0339255cb1a2c",
+          "bytes": 52368,
+          "scope": "manifest/license/documentation or targeted critical-source review; not equal-depth line coverage"
+        }
+      ],
+      "sourceExecution": "NOT_EXECUTED",
+      "productionIntegration": "NOT_INSTALLED_BY_THIS_STUDY",
+      "symlinks": []
+    }
+  ],
+  "unavailable": [
+    {
+      "name": "bevy-main.zip",
+      "fileId": "file_00000000448481f594830d37967f109d",
+      "reason": "file exceeds the executor transfer limit of 32 MiB",
+      "sourceReviewed": false
+    },
+    {
+      "name": "graphways-main.zip",
+      "fileId": "file_00000000153881f5b873accae3cd3974",
+      "reason": "file exceeds the executor transfer limit of 32 MiB",
+      "sourceReviewed": false
+    }
+  ],
+  "executionLimits": [
+    "No donor compilation, runtime test, GPU benchmark, dependency installation or production integration performed",
+    "Source license declarations do not grant rights to donor example datasets, imagery or remote services",
+    "Selected source paths bound for review reproducibility; no equal-depth review of every archive file"
+  ]
+}

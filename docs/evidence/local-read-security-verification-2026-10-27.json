@@ -1,0 +1,181 @@
+{
+  "contract": "orphic.local-read-security-verification.v1",
+  "generatedAt": "2026-10-27T22:54:40.381496+00:00",
+  "sourceBase": "e7dcc425cdba312f50caa2108fc880254e874c6a",
+  "sourceDirtyDuringQualification": true,
+  "result": "passed-bounded-local-contract",
+  "schemaVersion": "0009",
+  "runtimeTables": 26,
+  "catalogMethods": 99,
+  "publicComputeMethods": 93,
+  "changedImplementationFiles": {
+    "deploy/twin/nginx.conf": "61e606898e15e872d5e81e9b097c4ab9052106632aa155b64c4f2aa76cffdb16",
+    "package-lock.json": "a0bb98098aab88db41e44115413c8815b06f5272e3f59f0268a086dfbd28e3b1",
+    "package.json": "6c9a97fd9e0135e2328f225300574e1231ed3e0091b7d5567029fda6e49051be",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia": "34ae4f46618e877fcb9b13e44c7c53e56541592d874d93976fa65a9dee90b443",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "8b29671461e1c4a54efcf5cf575666b98f77aedc86de2312f711c92fc54a44c4",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.python": "fd76f8a402937d570e2f01c79931a07177b2ca778078573ed76c1e9c0059393e",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.rust": "f7acb0f95ca3decc65cf0a58e504217bb7766ab6373ed6cdfb307627c2395612",
+    "platform/industrial-data-platform/native/build-process-guardian.sh": "59736c1737a18f442c7812f711297ed6400b80d50b914125367e6a054988df27",
+    "platform/industrial-data-platform/native/process-guardian.c": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+    "platform/industrial-data-platform/scripts/build-pilot-images.sh": "6e13f204f5c70ee9691ea25c2734269aeb2ecb66006084cf9356fd32946f37f6",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "2cb2e08d3f46f9a017312e9709cb10a2e0dfe8b603ee2c861e1a9a82bc99c6db",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "bf29b8c5e2de2d157edd9c80af11500c0960ef1d1143dbdcce08f1ba198bf493",
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "7ef310480140aa920a59fe7e2fbd052b7d18fbf883415c9acfa73292ba7912bb",
+    "platform/industrial-data-platform/scripts/run-kernel-executor.ts": "9763573ca19c2992f594d30417298457e9170ade49832cff776b8b8bcec3c736",
+    "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts": "2ec0a11b8bb3671b364555812deff3166150f97f0285b61b80f095489ea8f8ff",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "057a71665a30a0180867a853a5e49b2bf109ca536031b1185e6f942180776806",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "9123eff0afc5511bfbfd9ab767f1f888167665f448e91d75ca657c43fd41f971",
+    "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts": "e284968daa5aa404fdc56e2d4a32a17d84338a3563e13ae83e8eaa13ff2f66a3",
+    "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": "093af8ba15117ad995380919979be99edd0d502bb20a37e7a101895d91d91502",
+    "platform/industrial-data-platform/src/app/api/pilot/observations/route.ts": "e8c26fc204f6258385f237fdf870a23913b58f094c79efcb71ea6f8b4a6f3a7d",
+    "platform/industrial-data-platform/src/app/api/pilot/packages/route.ts": "10114d4dddb511461c2f25343cc6a27617b0b1fadbbb06a3a81b96c7d2b04fe2",
+    "platform/industrial-data-platform/src/app/api/pilot/review/route.ts": "0c9869b4feb02ccc99a20cf91afff78f7697377ed448fa478f02b8b744a0003d",
+    "platform/industrial-data-platform/src/app/api/pilot/state/route.ts": "f2508e1eadd597732dcb4cea7a483c532e1e5facdb765d7650fc789518d22b02",
+    "platform/industrial-data-platform/src/app/api/pilot/twin/route.ts": "5cd1c79458c04bffd72117cb1e1ca128ff1472216bbf320f4482ddaabea53d4a",
+    "platform/industrial-data-platform/src/architecture/construction.ts": "f036a4d49f3a3c0393cbd0192d19d9d5de7bc1a5e9a524162ace9b1e23f2d901",
+    "platform/industrial-data-platform/src/governance/observation-read-schema.ts": "43668de8038e1067a9e5d5173a536817dbadea2f41462f5f507a0d6e1f05420d",
+    "platform/industrial-data-platform/src/governance/read-denial-schema.ts": "755cf821a98e7747e770138fbc056774b79cb19832a6929dade4ce1e102a28d8",
+    "platform/industrial-data-platform/src/governance/surface-schema.ts": "1d3ba1d33a8a3d6d8af312ae4c7bbff0879f627e875860b7250d0b3eb9f9997d",
+    "platform/industrial-data-platform/src/industrial/storage-design.ts": "466ead535070e38ccd78a81566aa2112738de4e17dee2af435317681ffde6614",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "3d45e8396eef0b81e91dddd0e100c378c63a6c90d32d997107253be47ff62a6e",
+    "platform/industrial-data-platform/src/pilot/kernel-executor.ts": "093b5d02c955d8c7e8a19ff0ba6a8a24a3d8f60782254abf4f476978dfde3e29",
+    "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": "22783259ca69a9a843e9048285dd0526123a907476ffaf48f3f7d467f349cfac",
+    "platform/industrial-data-platform/src/pilot/process-guardian.ts": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970",
+    "platform/industrial-data-platform/src/pilot/read-denial.ts": "8e76f22238fe23aa0e45d7993760f9058724c4f9fd801a0bd5513b6637fc82af",
+    "platform/industrial-data-platform/src/pilot/read-policy.ts": "18cf99759ccff3298f55501b5255b5d6bb2c448539e21bf6baf6f01d964dc68d",
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "1b07a7d8fbf741eb3d69ac42bfeb49ae67a8cbb6847ad3a4ef3895959eed0cf3",
+    "platform/industrial-data-platform/src/pilot/strict-json.ts": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "77cd466d87ed5cdab59e9d101770450eac41d4ce9f5fd0b81cb63c01dbf77854",
+    "platform/industrial-data-platform/src/platform/transport.ts": "5a74a592fd763ba71ea49d14fb59876b586654595383581606695095f8c852d5",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "d489a46d31924f65425bac1f5892f9b8ba8f10448ac3851100c8ffb86f4128d8",
+    "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "efb3e03766b3575574704c67215c7f3e6f90640070f291f0f8a197942e4df2fd",
+    "platform/industrial-data-platform/tests/encrypted-restore-gate.test.ts": "d184e6a56bc6765c68cd962667ffdb59d5f6167d2a219532a735a45a88ae517c",
+    "platform/industrial-data-platform/tests/fixed-transport.test.ts": "fc3e52a9f5dc3912aeb7aa0c4c05da45c7f17927ffb7500ab64ddcafd9888ffe",
+    "platform/industrial-data-platform/tests/legacy-output-validation.test.ts": "2f3afc0cc386a76ce5f846e5f866e54142ec3ff7488a37097b6aecd0d14e3e52",
+    "platform/industrial-data-platform/tests/native-request-binding.test.ts": "c7c54dea5886a7a822d7a0d6aa0144b63faaa006b8328ec7272e056d2cc44e0c",
+    "platform/industrial-data-platform/tests/observation-read-custody.test.ts": "29b67879a6b77aeec41148ed70ca05fc4648589c7c2b739f9c6bebcd40de41fd",
+    "platform/industrial-data-platform/tests/pilot-auth-cache.test.ts": "b4db8b815e499ff8936998cb12dd3470f5c869ac7ed62c5cd55c5ebaec94f98c",
+    "platform/industrial-data-platform/tests/pilot-number-integrity.test.ts": "6ba4da2b1886665e8bc0d68f26acf50f358af5422956f147a84dab2aa8f49077",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "8fdd8c71f2b3376fa85176ccb646626997e297f6d9491b840c20eade93d82eaa",
+    "platform/industrial-data-platform/tests/process-guardian.test.ts": "f32404fa6774cd4a4a07a1d1805e41f6ae8e46d7c297e690074788b6a8e1b3ac",
+    "platform/industrial-data-platform/tests/read-denial-boundaries.test.ts": "949f21f310b9af3651269229b6c8191e010f54bb686cf1e44a87dc7f304fa4ca",
+    "platform/industrial-data-platform/tests/read-policy-api.test.ts": "efc11f49ac2498bdb287adbf61c3b5b7c1863523bc5666eea0b3a4c244256d6f",
+    "platform/industrial-data-platform/tests/rust-output-validation.test.ts": "19e22b0c96ceabdc4f21873a4f5e872d9503b09be39de89889990c4dfe5c167a",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "36cc6ac174af9e9dfd82cda8d489e0daa927d89938fe2b70eedc245049118857",
+    "platform/industrial-data-platform/tests/surface-read-api.test.ts": "358e08aba0a327e5fd15145755d88d8e697eca1f9e727c3025a8f0a04fa975ec",
+    "scripts/rehearse-control-panel.ts": "962c91596e0f1e13842b3453242c6bc5a58d3886b6692fea8482f78e2c733737",
+    "scripts/verify-instrument-gateway.py": "256b806ae240c243d6c89c63f9f1651f02752401d260f893290eaed3f9bd77fb",
+    "src/controlPanel/api.ts": "36631ce000b225271ac56a4839f01c3350d2f4e44cd0a8ce00c4148c0d20ea36",
+    "src/controlPanel/model.ts": "c93468af723f14f1dc7abd92460ba0772f1d5b1a08be72611025f8b0792b9a50",
+    "tests/control-panel.test.mjs": "eb8270edfeabac5ca2503d0c9fcf7686049ec7e4bdc85745b57e033d98b06e48",
+    "tests/deploy-read-boundaries.test.mjs": "ecb7d0e3d50a580ebe1420b72cef19db2abe45912b87274ba009b284ac58a4d0"
+  },
+  "verification": {
+    "backend": {
+      "command": "npm test with actual disposable PostgreSQL/S3 and optional CPU/native conditions enabled",
+      "tests": 1107,
+      "passed": 1106,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "Opt-in full Docker encrypted-restore suite; separately qualified below",
+      "durationMs": 287366.988076,
+      "exit": 0
+    },
+    "python": {
+      "passed": 2,
+      "skipped": 0
+    },
+    "rust": {
+      "passed": 2,
+      "skipped": 0,
+      "compiler": "1.99.1"
+    },
+    "julia": {
+      "passed": 24,
+      "skipped": 0,
+      "runtime": "1.13.2"
+    },
+    "reportTests": {
+      "passed": 7,
+      "skipped": 0
+    },
+    "frontend": {
+      "passed": 367,
+      "failed": 0,
+      "skipped": 0,
+      "typecheck": "passed",
+      "fiveEntryStaticBuild": "passed",
+      "pagesBoundaryVerification": "passed",
+      "vite": "7.3.7",
+      "sourceMapJs": "1.2.2"
+    },
+    "backendTypeScript": "passed",
+    "backendFullEslint": "passed",
+    "backendHostBuild": "passed",
+    "handoffInspection": "passed",
+    "shellSyntaxAndDiffCheck": "passed",
+    "directReadSuite": {
+      "passed": 14,
+      "skipped": 0
+    },
+    "compiledHttpReadSuite": {
+      "passed": 19,
+      "skipped": 0
+    },
+    "browser": {
+      "checks": 38,
+      "requests": 47,
+      "downloads": 4,
+      "pageErrors": 0
+    },
+    "pinnedNginx": {
+      "runtimeChecks": 191,
+      "staticGuards": 10
+    },
+    "fullEncryptedDockerRestore": {
+      "checks": 7,
+      "skipped": 0,
+      "result": "passed; valid restore and exact permission/catalog/RLS damage refusals"
+    },
+    "dependencyAudit": {
+      "frontend": {
+        "initialVulnerablePackages": 3,
+        "finalVulnerablePackages": 0,
+        "includesDevDependencies": true
+      },
+      "backend": {
+        "vulnerablePackages": 0,
+        "includesDevDependencies": true
+      }
+    }
+  },
+  "evidence": {
+    "local-observation-browser-2026-10-27.json": "4b91b408b69e1aaf412f37c6cc55f22d544c88b728197afe5ce0d87fa6be09cf",
+    "local-security-observation-gateway-2026-10-27.json": "d23a4549f537370202e9554c3b07ed0853d0c42aba573ac7aa0a35a41ef848d8",
+    "local-encrypted-restore-gate-2026-10-27.json": "88ab6b641937cd3258673ba67fad0e3f426341c221bca2acc9047434c9cdcd85",
+    "local-process-guardian-2026-10-27.json": "3003f8f0d420507250960094dd644a2a9d8242ffb83ececbb70e210ff9701d80"
+  },
+  "logSha256": {
+    "orphic-completion-full-test-rerun.log": "2861da8fb639c9e85200f33a6fe46d247ab52a7519ae9c4a79367bdca3a1de2f",
+    "orphic-completion-backend-build.log": "a6781a931b4cff2c195d176921a20a2a16bbca7e0889b4edca9a26600a0ef33d",
+    "orphic-completion-eslint.log": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576",
+    "orphic-completion-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "orphic-completion-inspect.log": "3b3409b95c82d65f79ef80dc29de82d9f380bf477433eb17e5c330a021c34288",
+    "orphic-completion-pages-build.log": "228e0863cfa76742da402578097ba83c79fd9ace9b0c75381c39d729ec5f5b99",
+    "orphic-completion-root-npm-audit-final.json": "d9bab05320f86a4499ed37ad9751a44d454de76b8294f846d79e642e960e68df",
+    "orphic-completion-backend-npm-audit.json": "d82f9fcb294a0f97c4320f0309d7dec86c2e2c8dad006dfba85cc665cf86c575"
+  },
+  "interruptedRun": {
+    "log": "/tmp/orphic-completion-full-test.log",
+    "result": "incomplete; no final result, not counted as pass"
+  },
+  "independentReview": "docs/SECURITY-AUDIT-2026-10-27.md",
+  "limitations": [
+    "Suites overlap and are recorded separately, never added into a new total.",
+    "No full current six-image release, image vulnerability scan/signature or hosted deployment is established here.",
+    "Six catalogued methods still need secure public request/lineage profiles; no all99-method public-interface claim.",
+    "No CUDA/hardware qualification, commercial data rights, model calibration, canonical admission or operational authority is inferred.",
+    "Independent scoped source review is not a certified comprehensive security scan."
+  ]
+}

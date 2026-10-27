@@ -3,25 +3,35 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 encrypted_backup="${1:-}"
-if [[ -z "${encrypted_backup}" || ! -f "${encrypted_backup}" || ! -f "${encrypted_backup}.json" ]]; then
+if [[ "$#" -ne 1 || -z "${encrypted_backup}" || ! -f "${encrypted_backup}" || ! -f "${encrypted_backup}.json" ]]; then
   printf 'Usage: %s deploy/pilot/backups/TIMESTAMP.tar.enc\n' "$0" >&2
   exit 2
 fi
 
-work="$(mktemp -d "${repo_root}/deploy/pilot/backups/.restore-XXXXXX")"
-control="$(mktemp -d "${repo_root}/deploy/pilot/backups/.restore-control-XXXXXX")"
-postgres_container="idp-pilot-restore-pg-$RANDOM"
-restore_network="idp-pilot-restore-$RANDOM"
-export PILOT_BACKUP_UID="${PILOT_BACKUP_UID:-$(id -u)}"
-export PILOT_BACKUP_GID="${PILOT_BACKUP_GID:-$(id -g)}"
 : "${PILOT_RESTORE_OBJECT_ENDPOINT:?set PILOT_RESTORE_OBJECT_ENDPOINT to an isolated recovery endpoint}"
 : "${PILOT_RESTORE_OBJECT_BUCKET:?set PILOT_RESTORE_OBJECT_BUCKET to an isolated recovery bucket}"
+mkdir -p -m 700 "${repo_root}/deploy/pilot/backups"
+work="$(mktemp -d "${repo_root}/deploy/pilot/backups/.restore-XXXXXX")"
+control="$(mktemp -d "${repo_root}/deploy/pilot/backups/.restore-control-XXXXXX")"
+restore_id="$(node -e 'process.stdout.write(require("node:crypto").randomUUID().replaceAll("-",""))')"
+postgres_container="idp-pilot-restore-pg-${restore_id}"
+restore_network="idp-pilot-restore-${restore_id}"
+postgres_started=false
+network_created=false
+export PILOT_BACKUP_UID="${PILOT_BACKUP_UID:-$(id -u)}"
+export PILOT_BACKUP_GID="${PILOT_BACKUP_GID:-$(id -g)}"
 cleanup() {
-  docker rm -f "${postgres_container}" >/dev/null 2>&1 || true
-  docker network rm "${restore_network}" >/dev/null 2>&1 || true
-  rm -rf "${work}" "${control}"
+  local cleanup_failed=0
+  if [[ "${postgres_started}" == true ]]; then
+    if docker rm -f "${postgres_container}" >/dev/null 2>&1; then postgres_started=false; else cleanup_failed=1; fi
+  fi
+  if [[ "${network_created}" == true ]]; then
+    if docker network rm "${restore_network}" >/dev/null 2>&1; then network_created=false; else cleanup_failed=1; fi
+  fi
+  rm -rf "${work}" "${control}" || cleanup_failed=1
+  return "${cleanup_failed}"
 }
-trap cleanup EXIT
+trap 'cleanup || true' EXIT
 
 node --import tsx "${repo_root}/scripts/pilot-crypt.ts" decrypt "${encrypted_backup}" "${control}/backup.tar" "${repo_root}/deploy/pilot/secrets/backup_encryption_key"
 tar -C "${work}" -xf "${control}/backup.tar"
@@ -36,32 +46,82 @@ backup_verification="${control}/backup-verification.json"
 node --import tsx "${repo_root}/scripts/pilot-backup-manifest.ts" verify "${work}" > "${backup_verification}"
 journal_report="${control}/journal-report.json"
 node --import tsx "${repo_root}/scripts/pilot-journal-snapshot.ts" verify "${work}/journal" > "${journal_report}"
+postgres_validation_sql="${control}/postgres-validation.sql"
+bash "${repo_root}/scripts/verify-pilot-postgres-restore.sh" --emit-validation-sql > "${postgres_validation_sql}"
 
 docker network create --internal "${restore_network}" >/dev/null
+network_created=true
 docker run --detach --rm --name "${postgres_container}" --network "${restore_network}" --env POSTGRES_HOST_AUTH_METHOD=trust postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74 >/dev/null
+postgres_started=true
+ready=false
 for _ in $(seq 1 60); do
-  if docker exec "${postgres_container}" pg_isready --username postgres >/dev/null 2>&1; then break; fi
+  # The image's bootstrap server listens on its Unix socket and then exits.
+  # TCP readiness waits for the final server, avoiding that initialization race.
+  if docker exec "${postgres_container}" pg_isready --host 127.0.0.1 --username postgres >/dev/null 2>&1; then ready=true; break; fi
   sleep 1
 done
-docker exec "${postgres_container}" createdb --username postgres pilot_restore
-docker exec -i "${postgres_container}" pg_restore --username postgres --dbname pilot_restore --no-owner --no-acl --exit-on-error < "${work}/postgres.dump"
-table_count="$(docker exec "${postgres_container}" psql --username postgres --dbname pilot_restore --tuples-only --no-align --command "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'scale_runtime'")"
-schema_version="$(docker exec "${postgres_container}" psql --username postgres --dbname pilot_restore --tuples-only --no-align --command "SELECT COALESCE(MAX(version), '') FROM scale_runtime.schema_version")"
+if [[ "${ready}" != true ]]; then printf 'Isolated restore PostgreSQL did not become ready.\n' >&2; exit 1; fi
+# No role dump, source passwords, memberships or privileged runtime identities
+# enter this server. Even pg_restore authenticates as the unprivileged owner;
+# it cannot fall back to its bootstrap administrator through RESET ROLE.
+docker exec -i "${postgres_container}" psql --username postgres --dbname postgres --quiet --set ON_ERROR_STOP=1 >/dev/null <<'SQL'
+CREATE ROLE pilot_admin LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_worker NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_worker_node LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_worker_python LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_worker_rust LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_worker_julia LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_publisher LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_metrics LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_api LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE ROLE pilot_reviewer LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;
+CREATE DATABASE pilot_restore OWNER pilot_admin;
+SQL
+docker exec -i "${postgres_container}" pg_restore --username pilot_admin --dbname pilot_restore --no-owner --exit-on-error < "${work}/postgres.dump"
+docker exec -i "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --set ON_ERROR_STOP=1 >/dev/null <<'SQL'
+DO $restore_owner_guard$
+DECLARE owner_oid oid;
+BEGIN
+ SELECT oid INTO owner_oid FROM pg_roles WHERE rolname='pilot_admin' AND rolcanlogin AND NOT rolsuper AND NOT rolcreatedb AND NOT rolcreaterole AND NOT rolreplication AND NOT rolbypassrls AND NOT rolinherit;
+ IF owner_oid IS NULL OR NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='scale_runtime' AND nspowner=owner_oid)
+ OR EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='scale_runtime' AND c.relowner<>owner_oid)
+ OR EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='scale_runtime' AND p.proowner<>owner_oid)
+ OR EXISTS(SELECT 1 FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace WHERE n.nspname='scale_runtime' AND t.typowner<>owner_oid)
+ THEN RAISE EXCEPTION 'Restored database objects must belong to the fixed unprivileged installer identity.'; END IF;
+END
+$restore_owner_guard$;
+SQL
+postgres_validation="${control}/postgres-validation.json"
+docker exec -i "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 < "${postgres_validation_sql}" > "${postgres_validation}"
+read -r table_count schema_version < <(node --input-type=commonjs - "${postgres_validation}" <<'NODE'
+const fs = require("node:fs"), receipt = JSON.parse(fs.readFileSync(process.argv[2],"utf8"))
+if (receipt.result!=="passed" || receipt.exactCatalogIdentities!=="passed" || receipt.apiReviewerAclPreflight!=="passed" || receipt.metricsAclPreflight!=="passed"
+ || !Number.isSafeInteger(receipt.scaleRuntimeTables) || receipt.scaleRuntimeTables<26 || !/^[0-9]{4}$/.test(receipt.schemaVersion)) throw new Error("Restored database qualification is incomplete.")
+process.stdout.write(receipt.scaleRuntimeTables+" "+receipt.schemaVersion+"\n")
+NODE
+)
 object_count="$(find "${work}/objects" -type f -name '*.bin' | wc -l | tr -d ' ')"
-if [[ "${table_count}" -lt 26 || "${schema_version}" != "0008" ]]; then
-  printf 'Restore rehearsal requires schema 0008 with at least 26 scale_runtime tables; found schema %s and %s tables.\n' "${schema_version}" "${table_count}" >&2
-  exit 1
-fi
 compute_results="${control}/compute-results.json"
-docker exec "${postgres_container}" psql --username postgres --dbname pilot_restore --tuples-only --no-align --command \
+docker exec "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command \
   "SELECT COALESCE(json_agg(json_build_object('tenantId', tenant_id, 'jobId', id, 'outputDigest', output_digest) ORDER BY id), '[]'::json)::text FROM scale_runtime.compute_job WHERE state = 'succeeded'" \
   > "${compute_results}"
 relative_work="${work#${repo_root}/deploy/pilot/backups/}"
 object_report="${control}/object-report.json"
 docker compose -f "${repo_root}/deploy/pilot/compose.yml" --profile recovery run --rm --no-deps -T \
   object-restore import "/backups/${relative_work}/objects" > "${object_report}"
+component_receipt="${control}/component-receipt.json"
 node --import tsx "${repo_root}/scripts/pilot-recovery-receipt.ts" \
   "${table_count}" "${schema_version}" "${object_count}" "${PILOT_RESTORE_OBJECT_BUCKET}" \
   "${object_report}" "${journal_report}" "${compute_results}" "${work}/objects/manifest.json" \
   "${work}/backup-manifest.json" "${backup_verification}" "${encrypted_backup}.json" \
-  "${encrypted_backup}" "${control}/backup.tar"
+  "${encrypted_backup}" "${control}/backup.tar" > "${component_receipt}"
+final_receipt="$(node --input-type=commonjs - "${component_receipt}" "${postgres_validation}" <<'NODE'
+const fs=require("node:fs"), receipt=JSON.parse(fs.readFileSync(process.argv[2],"utf8")), databaseValidation=JSON.parse(fs.readFileSync(process.argv[3],"utf8"))
+if (receipt.result!=="passed" || databaseValidation.result!=="passed" || receipt.schemaVersion!==databaseValidation.schemaVersion) throw new Error("Recovery component and database qualifications differ.")
+process.stdout.write(JSON.stringify({...receipt,contract:"pilot.restore-rehearsal.v5",componentCustodyContract:receipt.contract,databaseValidation,databaseOwner:"pilot_admin",databaseAclsPreserved:true,sourceRoleCredentialsRestored:false,generatedResourcesRemoved:true}))
+NODE
+)"
+# Nothing can print a passing full-restore receipt until every component and
+# the shared database gate pass and our own container/network/scratch are gone.
+cleanup
+printf '%s\n' "${final_receipt}"

@@ -2,9 +2,11 @@
 
 **Assessment:** 2026-10-27. **Source baseline:** `cce21ece6f62cc1d361e21f133ab2ae97b1d804c`. The original inventory below is a static baseline. The T14 verification update at the end records subsequent local implementation and actual PostgreSQL, S3-compatible storage and signed-route tests. Neither establishes a security certification or live deployment qualification.
 
+**Latest verified read checkpoint:** schema `0009` implements the previously missing exact observation reads and bounded authenticated denial custody. The [schema `0009` closure update](#schema-0009-observation-and-denial-closure-update) records the current 19-test compiled HTTP proof, browser observations, gateway qualification and full encrypted-restore gate. Earlier baseline and schema `0008` findings below remain historical.
+
 The existing authority path is verified OIDC identity → tenant/role and exact resource checks → retained object or PostgreSQL capability → hash-chained read receipt and audit. Extend that path. Do not make a second global grant registry, receipt writer, object browser or agent executor.
 
-## Current surface map
+## Original baseline surface map
 
 | Surface | Implemented path | Baseline status and limit |
 | --- | --- | --- |
@@ -99,7 +101,7 @@ The browser graph tool only returns the loaded bounded overlay. It does not perf
 
 Useful acceptance cases: correct role/purpose; missing/wrong role; foreign JWT tenant/header mismatch; unknown/repeated query keys; exact observation ID/digest substitution; revoked package grant; expired/superseded action review; fresh export after revocation; content mutation; body-versus-artifact digest distinction; tenant A→B→A response invalidation; direct runtime SQL denial for unrelated surface/resource; reviewer attempts through the API DB identity; local-fixture routes disabled in both production service configurations; and real graph/agent transport only where implemented.
 
-## T14 implementation and local verification update
+## Initial T14 checkpoint: schema `0008`
 
 This section supersedes the baseline statuses only where explicitly described. Production changes belong to the coordinating implementation task; the read-surface audit contributed this document and the two focused test files.
 
@@ -158,6 +160,52 @@ These reviewed artifacts extend the local picture without combining their differ
 | [Frozen frontend image](evidence/local-read-frontend-image-2026-10-27.md) / [machine checkpoint](evidence/local-read-frontend-image-2026-10-27.json) | 362 build tests, zero failures/skips; non-root image, 35 packaged HTTP checks, five pinned models, and 140 gateway checks against the built image. | Qualifies the local frontend image and its 115 unchanged admitted inputs, packaged assets and gateway boundary; not the backend image or a live deployment. |
 | [Recovery checkpoint](evidence/local-read-recovery-2026-10-27.json) | Passed source/restore boundaries for schema `0008`, 26 tables and all 99 exact contract identities. Four encrypted objects restored; repeated restore recognized all four duplicates. Read custody, lineage and least-privilege capabilities were preserved. | Disposable local database/object/journal recovery, including 18 API, five reviewer and two metrics capability functions. No live volume was modified; hosted backups, RPO/RTO under operational load and production recovery are not established. |
 
+## Schema `0009` observation and denial closure update
+
+This subsequent implementation closes the raw-observation inspection and authenticated-denial gaps identified above. It extends the original source retention, API roles, PostgreSQL receipt/audit chains and service identities. It adds no global grant registry, storage-key browser or resource-authority dispatcher.
+
+| Aspect | Implemented and verified behavior |
+| --- | --- |
+| Exact observation inspection | `GET /api/pilot/observations` requires `pilot:observation-read`, purpose `observation-inspection`, and exactly one observation ID plus `sha256:` digest. Its tenant-prefixed encrypted object is reloaded and its retained envelope, source ID/digest and retention audit are checked. Caller-supplied storage paths and changed ID/digest references are refused. |
+| Observation projection surfaces | The same exact reference is available through `ui`, `object`, `export` and the read-only MCP tool. Export additionally requires `pilot:export`; MCP additionally requires `pilot:agent-read`. A raw observation cannot be relabelled as a graph. Zero, null, absence, time intervals, coverage and conflicts survive inspection/export without admission or overwrite. |
+| Observation digest meanings | `x-observation-digest` identifies the raw retained observation; `x-result-digest` is its digest without the `sha256:` prefix. `x-response-canonical-digest` binds the returned retained envelope, including its tenant and unadmitted authority fields. The existing source/surface receipt chain remains separate from these payload identities. |
+| Authenticated denial custody | Refused public reads with HTTP 400, 403, 404, 409, 413 or 422 append a `DENIED` receipt and linked `read.denied` audit under the verified subject and matching tenant. All seven surfaces are implemented. Refused source reads inside the typed wrapper are suppressed only by a server-owned `WeakSet<Request>`; the outer requested surface records once. HTTP headers cannot activate that suppression. |
+| Denial privacy | Denied rows contain a `read-requests/<digest>` resource, bounded policy purpose, null result digest/count and exact tenant/subject. Audit detail contains only error code, receipt hash, request digest, fixed route, status and surface. It does not copy raw query/body bytes, bearer tokens, source IDs, source contents or output digests. Missing/invalid identities and JWT/header tenant mismatches create no denial record. |
+| Denial write authority | The storage append is private and ungranted to API, reviewer, worker, publisher and metrics roles. Public runtime receipt writers accept allowed reads only; a caller-set custom GUC cannot authorize a denial append. The bounded denial capability admits API routes only under the API role and reviewer routes only under the reviewer role. Workers and other service logins cannot acquire it. |
+| Budgets and persistence failure | SQL serializes the existing receipt chain and caps denials at 120 per subject/minute and 1,200 per tenant/minute. Exhaustion returns HTTP 429 with `Retry-After: 60`. Inability to persist denial custody returns 503 with no source bytes or invented receipt. An audit-write failure rolls back the denial receipt in the same transaction. |
+| MCP refusal semantics | An ordinary refused resource remains an HTTP 200 MCP `isError` result with its actual scoped `DENIED` headers and underlying refused status in the audit. Persistence outages and exhausted budgets propagate HTTP 503/429 instead of being hidden behind 200. Protocol HTTP 400/403 refusals retain bounded MCP denial custody when identity is valid; accepted notifications still execute no read and create no receipt. |
+
+The test-first failure exercise found MCP converting a denial-persistence 503 into an HTTP 200 tool error. The coordinator corrected its status propagation. The same tests then verified both 503 persistence failures and real 429 budget exhaustion, including no extra receipt/audit writes and no source bytes.
+
+With private loopback fixture settings loaded, the updated three-file direct suite passed **14/14**, zero failures or skips:
+
+```bash
+CLOSURE_PRODUCT_HTTP=false node --import tsx --test --test-concurrency=1 \
+  tests/read-denial-boundaries.test.ts tests/read-policy-api.test.ts tests/surface-read-api.test.ts
+```
+
+After the current backend rebuild, the four-file HTTP suite passed **19/19**, zero failures or skips, in 25.11 seconds:
+
+```bash
+CLOSURE_PRODUCT_HTTP=true node --import tsx --test --test-concurrency=1 \
+  tests/read-policy-api.test.ts tests/surface-read-api.test.ts \
+  tests/read-denial-boundaries.test.ts tests/observation-read-custody.test.ts
+```
+
+The HTTP run used actual compiled API/reviewer processes, PostgreSQL, encrypted S3-compatible storage, signed OIDC identities and isolated Node computation. It recomputed denial and audit hashes, verified their links, exercised all seven denial surfaces and each runtime service login, and confirmed unchanged `ALLOWED` custody on refused requests. Fault injection revoked denial execution and separately rejected an audit insertion only inside disposable fixture databases. All grants/constraints were restored in cleanup, then every fixture database, bucket and child server was removed. Targeted ESLint passed for the three updated API/denial test files.
+
+Current supplementary evidence is separate from those controller tests:
+
+| Evidence | Verified result | Proof boundary |
+| --- | --- | --- |
+| [Observation browser receipt](evidence/local-observation-browser-2026-10-27.json) | 38 checks, 47 actual API requests, four downloads, 99 catalogue declarations and zero uncaught page errors. All earlier 32 checks remain, with exact observation export/MCP, null/zero/absence/interval/conflict preservation, visible and DB-verified digest-only refusal receipts, wrong-digest refusal and no tenant-mismatch receipt/data delta. | Current built frontend and compiled API/reviewer with real local PG/S3 and a bearer relay. Does not substitute for cookie/session gateway or model/hardware qualification. |
+| [Public identity and observation gateway](evidence/local-security-observation-gateway-2026-10-27.md) / [machine receipt](evidence/local-security-observation-gateway-2026-10-27.json) | 191 actual pinned-Nginx checks and ten separate static guards, including exact observation GET/HEAD/POST routing, session-check path denial, stripping credential response headers from public identity paths, original source query/purpose forwarding and existing custody/origin/body/framing checks. | Real gateway with synthetic identity/application/reviewer peers. Qualifies routing/header/configuration behavior; not actual OIDC verification, backend payload authorization or a rebuilt product image. |
+| [Complete encrypted-restore qualification](ENCRYPTED-RESTORE-QUALIFICATION.md) / [machine receipt](evidence/local-encrypted-restore-gate-2026-10-27.json) | Seven checks passed without skips. An intact schema `0009` archive retained all 99 exact contract identities, 19 API, six reviewer and two metrics capabilities. Missing native contract versions, revoked projection access, leaked receipt-table access and disabled temporal RLS each refused before object import or a passing receipt. | Actual complete decrypt/restore/import/journal path on newly generated local Docker resources, with source ACLs restored into an unprivileged fixed owner. The fixture contains one encrypted partial object and one journal event; it does not qualify a completed worker result, production image set, live R2/IAM, PITR or operational RPO/RTO. |
+
+T14's bounded local contract is implemented and exercised across all seven declared surfaces: exact current source authorization, linked allowed custody and digest-only authenticated refusal custody. A `ui`, `export`, `dossier`, `graph`, `object` or `mcp` label never supplies a missing source role or an expired package grant. Existing browser GETs retain their `api` identity; explicit fresh surface requests add the selected surface. Imported files, authored scene exports and already delivered copies remain user-held material without invented server custody.
+
+The schema `0008` image and recovery receipts in the earlier table retain their original versions and input hashes; the separate schema `0009` encrypted-restore receipt above does not relabel them. Its successful ACL/isolation recovery also does not establish a rebuilt coherent six-image release. Hosted agent entry points beyond the existing browser-session gateway, additional MCP transports and physical model/hardware qualification remain outside this bounded read profile.
+
 ## Evidence boundary
 
-The original inventory was source/configuration review only. T14 added the actual local execution described above against disposable loopback services and synthetic evidence. It did not admit operational decisions, establish source rights, deploy a live service, or qualify physical performance. Existing local proofs under `docs/evidence/` retain their own scope; none is automatically upgraded by this inventory. Raw observation inspection, denied-read custody and broader MCP transports remain explicit design decisions rather than completed integrations.
+The original inventory was source/configuration review only. The subsequent checkpoints added the actual local executions described above against disposable services and synthetic evidence. They did not admit operational decisions, establish source rights, deploy a live service, or qualify physical performance. Exact raw observation inspection and bounded authenticated denial custody are now implemented and service-tested; earlier statements that they were absent refer only to their labelled historical checkpoints. Each image, browser, gateway and recovery receipt retains its own source version and proof scope.
