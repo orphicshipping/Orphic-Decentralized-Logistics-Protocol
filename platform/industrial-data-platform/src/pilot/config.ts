@@ -77,7 +77,7 @@ export function loadObjectStoreConfig(env: NodeJS.ProcessEnv = process.env): Pil
   const retentionMode = choice(env.PILOT_OBJECT_RETENTION_MODE ?? (provider === "r2" ? "bucket-lock" : "object-lock"), "PILOT_OBJECT_RETENTION_MODE", ["object-lock", "bucket-lock"] as const)
   const retentionPolicyId = env.PILOT_OBJECT_RETENTION_POLICY_ID?.trim() || null
   const kmsKeyId = optionalSecret(env, "PILOT_OBJECT_KMS_KEY_ID")
-  requireUrl(endpoint, "PILOT_OBJECT_ENDPOINT", true)
+  requireUrl(endpoint, "PILOT_OBJECT_ENDPOINT", true, env.PILOT_LOCAL_REHEARSAL === "true")
   if (provider === "r2" && retentionMode !== "bucket-lock") throw new FoundationError("pilot-config", "Cloudflare R2 requires an externally configured bucket-lock retention policy.")
   if (retentionMode === "bucket-lock" && !retentionPolicyId) throw new FoundationError("pilot-config", "PILOT_OBJECT_RETENTION_POLICY_ID is required for bucket-lock retention.")
   if (provider === "r2" && kmsKeyId) throw new FoundationError("pilot-config", "Cloudflare R2 does not accept an AWS KMS key ID. Client-side AES-256-GCM remains enabled.")
@@ -132,17 +132,23 @@ function positiveInteger(raw: string, name: string): number {
   return value
 }
 
-function requireUrl(raw: string, name: string, requireHttps: boolean): void {
+function requireUrl(raw: string, name: string, requireHttps: boolean, allowPrivateRehearsal = false): void {
   let parsed: URL
   try {
     parsed = new URL(raw)
   } catch {
     throw new FoundationError("pilot-config", `${name} must be an absolute URL.`)
   }
-  const local = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1" || parsed.hostname === "minio"
+  const local = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1" || parsed.hostname === "minio" || (allowPrivateRehearsal && isPrivateIpv4(parsed.hostname))
   if (requireHttps && parsed.protocol !== "https:" && !local) {
     throw new FoundationError("pilot-config", `${name} must use HTTPS outside a local rehearsal.`)
   }
+}
+
+function isPrivateIpv4(hostname: string): boolean {
+  const octets = hostname.split(".").map(Number)
+  if (octets.length !== 4 || octets.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return false
+  return octets[0] === 10 || (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) || (octets[0] === 192 && octets[1] === 168)
 }
 
 function encryptionKey(raw: string): Buffer {

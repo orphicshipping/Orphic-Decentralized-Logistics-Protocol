@@ -2,35 +2,35 @@ ARG NODE_IMAGE=node:22.23.4-bookworm-slim
 ARG JULIA_IMAGE=julia:1.13.2-bookworm
 FROM ${NODE_IMAGE} AS node
 
-# Build the complete runtime payload in one layer. A VFS builder otherwise
-# copies the Julia base for every COPY/RUN instruction and exhausts small disks.
-FROM ${JULIA_IMAGE} AS payload
+# Build the complete runtime image in one layer. Keeping this as the final
+# stage avoids copying the large Julia filesystem a second time on VFS-backed
+# builders while cache mounts keep package-manager caches out of the image.
+FROM ${JULIA_IMAGE}
 ARG NPM_CONFIG_REGISTRY
 ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
 ARG HTTP_PROXY
 ARG HTTPS_PROXY
 ARG NO_PROXY
+WORKDIR /app
+ENV HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot
 RUN --mount=type=bind,source=.,target=/context,ro \
     --mount=from=node,source=/usr/local,target=/node-local,ro \
     --mount=type=secret,id=proxy_ca,required=false \
     set -eu; added=0; \
     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
-    mkdir -p /payload/app/scripts /payload/opt/julia-depot /payload/usr/local/bin; \
-    cp /node-local/bin/node /payload/usr/local/bin/node; \
-    cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /payload/app/; \
-    PATH="/node-local/bin:$PATH" npm ci --prefix /payload/app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
-    cp -R /context/julia /payload/app/julia; \
-    JULIA_DEPOT_PATH=/payload/opt/julia-depot julia --project=/payload/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
-    cp -R /context/src /context/python /payload/app/; \
-    mkdir -p /payload/app/rust; cp -R /context/rust/spatial-index /payload/app/rust/; \
-    cp /context/tsconfig.json /payload/app/; \
-    cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-pilot-worker.ts /payload/app/scripts/; \
-    chown -R 10001:10001 /payload; \
+    mkdir -p /app/scripts /app/rust /opt/julia-depot /usr/local/bin; \
+    cp /node-local/bin/node /usr/local/bin/node; \
+    cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/; \
+    PATH="/node-local/bin:$PATH" npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
+    cp -R /context/julia /app/julia; \
+    JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+    cp -R /context/src /context/python /app/; \
+    cp -R /context/rust/spatial-index /app/rust/; \
+    cp /context/tsconfig.json /app/; \
+    cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-pilot-worker.ts /app/scripts/; \
+    rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces; \
+    chown -R 10001:10001 /app /opt/julia-depot; \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 
-FROM ${JULIA_IMAGE}
-WORKDIR /app
-ENV HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot
-COPY --from=payload /payload /
 USER 10001:10001
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

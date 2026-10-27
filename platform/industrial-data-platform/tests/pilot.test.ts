@@ -11,7 +11,7 @@ import { isFoundationError } from "../src/foundation/canonical"
 import { evaluatePilotApprovals, PILOT_APPROVALS, type PilotApproval } from "../src/pilot/approval"
 import { authenticatePilotRequest } from "../src/pilot/auth"
 import { authorizeEstimatedCost } from "../src/pilot/cost-control"
-import { loadPilotConfig, loadPilotReviewerConfig } from "../src/pilot/config"
+import { loadObjectStoreConfig, loadPilotConfig, loadPilotReviewerConfig } from "../src/pilot/config"
 import { PilotLifecycle } from "../src/pilot/lifecycle"
 import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
 import { parsePilotRequestBytes } from "../src/pilot/request-json"
@@ -79,6 +79,8 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
     assert.equal(config.objectStore.encryptionKey.length, 32)
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_ISSUER: "http://identity.example.test/" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_JWKS_URL: "http://identity.example.test/jwks" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
+    assert.throws(() => loadObjectStoreConfig({ ...env, PILOT_OBJECT_ENDPOINT: "http://172.18.0.3:9000" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
+    assert.equal(loadObjectStoreConfig({ ...env, PILOT_OBJECT_ENDPOINT: "http://172.18.0.3:9000", PILOT_LOCAL_REHEARSAL: "true" }).endpoint, "http://172.18.0.3:9000")
     const r2 = loadPilotConfig({
       ...env,
       PILOT_OBJECT_PROVIDER: "r2",
@@ -268,11 +270,12 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
     assert.doesNotMatch(source, /COPY --chown=10001:10001 \. \./, "Worker images must use an explicit runtime allowlist.")
   }
   assert.match(nodeDockerfile, /COPY --chown=10001:10001 deploy\/pilot\/workers\/package\.json/, "The non-root Node worker must be able to read package metadata.")
-  assert.match(pythonDockerfile, /COPY --chown=10001:10001 deploy\/pilot\/workers\/package\.json/, "The non-root Python worker must be able to read package metadata.")
+  assert.match(pythonDockerfile, /cp \/context\/deploy\/pilot\/workers\/package\.json/, "The non-root Python worker must be able to read package metadata.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot:\/tmp\/julia-depot/, "Julia must load immutable precompiled packages before using writable scratch space.")
-  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/payload\/opt\/julia-depot julia --project=\/payload\/app\/julia/, "Julia dependencies must be installed in the persistent image depot.")
+  assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=\/app\/julia/, "Julia dependencies must be installed in the persistent image depot.")
   assert.match(juliaDockerfile, /mount=type=bind,source=\.,target=\/context,ro/, "Julia runtime inputs must be assembled in one bounded payload layer.")
-  assert.match(juliaDockerfile, /COPY --from=payload \/payload \//, "Julia must add its complete runtime payload in one final VFS-compatible layer.")
+  assert.equal(juliaDockerfile.match(/^FROM \$\{JULIA_IMAGE\}/gm)?.length, 1, "Julia must not duplicate its large base image in a second runtime stage.")
+  assert.match(juliaDockerfile, /rm -rf \/opt\/julia-depot\/registries/, "Julia must remove build-only registry data from the runtime image.")
   assert.match(juliaDockerfile, /USER 10001:10001/, "Julia must execute as the numeric non-root service identity.")
   assert.match(juliaProject, /Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"/, "Every Julia package imported by the runtime must be declared and precompiled into the immutable depot.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")
@@ -281,7 +284,7 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /PILOT_NPM_REPLACE_REGISTRY_HOST:-never/, "Registry failover must remain opt-in.")
   assert.match(compose, /PILOT_NODE_BASE_IMAGE:-node:22\.23\.4-bookworm-slim/, "The Node base must be pinned and explicitly overridable by immutable ID or digest.")
   assert.match(compose, /PILOT_PYTHON_BASE_IMAGE:-python:3\.12\.12-slim-bookworm/, "The Python base must be pinned and explicitly overridable by immutable ID or digest.")
-  assert.match(compose, /PILOT_RUST_BASE_IMAGE:-rust:1\.99\.1-bookworm/, "The Rust base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /PILOT_RUST_BASE_IMAGE:-rust:1\.99\.1-slim-bookworm/, "The Rust base must be pinned and explicitly overridable by immutable ID or digest.")
   assert.match(compose, /PILOT_JULIA_BASE_IMAGE:-julia:1\.13\.2-bookworm/, "The Julia base must be pinned and explicitly overridable by immutable ID or digest.")
   for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.match(source, /ARG NPM_CONFIG_REGISTRY/, "Every npm-consuming image must accept the locked registry override.")

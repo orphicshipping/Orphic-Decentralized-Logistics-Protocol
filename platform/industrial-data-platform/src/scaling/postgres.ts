@@ -385,7 +385,8 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pilot_api') THEN
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
-    GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.tenant_quota, ${SCALE_SCHEMA}.audit_log, ${SCALE_SCHEMA}.action_proposal TO pilot_api;
+    GRANT SELECT ON ${SCALE_SCHEMA}.transformation_contract TO pilot_api;
+    GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.tenant_quota, ${SCALE_SCHEMA}.compute_job, ${SCALE_SCHEMA}.audit_log, ${SCALE_SCHEMA}.action_proposal TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.action_review TO pilot_api;
     GRANT SELECT, INSERT ON ${SCALE_SCHEMA}.read_receipt TO pilot_api;
     GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} TO pilot_api;
@@ -499,6 +500,7 @@ export class PostgresComputeStore {
       throw new FoundationError("compute-job", "Compute priority and maximum attempts are outside their configured bounds.")
     }
     return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
       await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [input.tenantId])
       const prior = await client.query(
         `SELECT * FROM ${SCALE_SCHEMA}.compute_job WHERE tenant_id = $1 AND idempotency_key = $2`,
@@ -512,7 +514,7 @@ export class PostgresComputeStore {
         return { duplicate: true, job }
       }
       const quota = await client.query<{ max_queued: number; max_payload_bytes: number }>(
-        `SELECT max_queued, max_payload_bytes FROM ${SCALE_SCHEMA}.tenant_quota WHERE tenant_id = $1 FOR UPDATE`,
+        `SELECT max_queued, max_payload_bytes FROM ${SCALE_SCHEMA}.tenant_quota WHERE tenant_id = $1`,
         [input.tenantId],
       )
       if (!quota.rows[0]) throw new FoundationError("tenant-quota", `Tenant ${input.tenantId} has no compute quota.`)
@@ -886,8 +888,7 @@ export class PostgresComputeStore {
       await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
       const proposal = await client.query<{ scope: string; purpose: string }>(
         `SELECT scope, purpose FROM ${SCALE_SCHEMA}.action_proposal
-         WHERE action_digest = $1 AND tenant_id = $2
-         FOR SHARE`,
+         WHERE action_digest = $1 AND tenant_id = $2`,
         [input.actionDigest.toLowerCase(), input.tenantId],
       )
       if (!proposal.rows[0]) throw new FoundationError("action-review", "The exact tenant-bound action proposal does not exist.", 404)
@@ -936,7 +937,7 @@ export class PostgresComputeStore {
       await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
       const review = await client.query<{ seq: string }>(
         `SELECT seq::text FROM ${SCALE_SCHEMA}.action_review
-         WHERE seq = $1 AND tenant_id = $2 FOR SHARE`,
+         WHERE seq = $1 AND tenant_id = $2`,
         [input.reviewSeq, input.tenantId],
       )
       if (!review.rows[0]) throw new FoundationError("action-review-revocation", "The tenant-bound review does not exist.", 404)

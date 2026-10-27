@@ -8,7 +8,7 @@ x-build-proxy: &build-proxy
   NPM_CONFIG_REPLACE_REGISTRY_HOST: ${PILOT_NPM_REPLACE_REGISTRY_HOST:-never}
   NODE_IMAGE: ${PILOT_NODE_BASE_IMAGE:-node:22.23.4-bookworm-slim}
   PYTHON_IMAGE: ${PILOT_PYTHON_BASE_IMAGE:-python:3.12.12-slim-bookworm}
-  RUST_IMAGE: ${PILOT_RUST_BASE_IMAGE:-rust:1.99.1-bookworm}
+  RUST_IMAGE: ${PILOT_RUST_BASE_IMAGE:-rust:1.99.1-slim-bookworm}
   JULIA_IMAGE: ${PILOT_JULIA_BASE_IMAGE:-julia:1.13.2-bookworm}
 
 x-build-secrets: &build-secrets
@@ -129,36 +129,31 @@ services:
 
   minio:
     profiles: [local-object-storage]
-    image: ${PILOT_OBJECT_SERVER_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}
+    image: ${PILOT_OBJECT_SERVER_IMAGE:-chrislusf/seaweedfs:3.97}
     restart: unless-stopped
-    entrypoint: [/bin/sh, -c]
-    command:
-      - export MINIO_ROOT_USER="$$(cat /run/secrets/minio_root_user)" MINIO_ROOT_PASSWORD="$$(cat /run/secrets/minio_root_password)"; exec minio server /data --console-address ':9001'
-    secrets: [minio_root_user, minio_root_password]
+    command: [server, -s3, -s3.port=9000, -dir=/data]
     volumes: [minio-data:/data]
-    networks: [backend]
+    ports: ["127.0.0.1:59000:9000"]
+    networks: [backend, edge]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, wget, -qO-, http://127.0.0.1:9000/status]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   minio-init:
     profiles: [local-object-storage]
-    image: ${PILOT_OBJECT_CLIENT_IMAGE:-quay.io/minio/mc:RELEASE.2025-08-13T08-35-41Z}
-    depends_on: [minio]
-    entrypoint: [/bin/sh, -c]
-    command:
-      - |
-        until mc alias set local http://minio:9000 "$$(cat /run/secrets/minio_root_user)" "$$(cat /run/secrets/minio_root_password)"; do sleep 2; done
-        mc mb --ignore-existing --with-lock local/pilot-evidence
-        mc version enable local/pilot-evidence
-        mc retention set --default GOVERNANCE "${PILOT_RETENTION_DAYS:-30}d" local/pilot-evidence
-        mc admin user add local "$$(cat /run/secrets/object_access_key)" "$$(cat /run/secrets/object_secret_key)" || true
-        mc admin policy create local pilot-runtime /config/pilot-policy.json || true
-        mc admin policy attach local pilot-runtime --user "$$(cat /run/secrets/object_access_key)"
-    secrets: [minio_root_user, minio_root_password, object_access_key, object_secret_key]
-    volumes:
-      - ./minio/pilot-policy.json:/config/pilot-policy.json:ro
-      - ./backups:/backups
+    image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+    depends_on:
+      minio: { condition: service_healthy }
+    command: [node, --import, tsx, scripts/initialize-local-object-storage.ts]
+    environment: *pilot-environment
+    secrets: *runtime-secrets
     networks: [backend]
+    read_only: true
+    tmpfs: [/tmp]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
 

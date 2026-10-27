@@ -61,7 +61,7 @@ docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml --
 docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml up -d
 ```
 
-The legacy local MinIO rehearsal is optional and isolated behind `--profile local-object-storage`; it is no longer a dependency of the app, workers, installation, backup, or recovery paths.
+The local S3 rehearsal is optional and isolated behind `--profile local-object-storage`; it uses a pinned SeaweedFS S3 service and the immutable Node worker to create and verify the versioned, object-locked bucket. It is not a dependency of the app, workers, installation, backup, or recovery paths. Cloudflare R2 remains the production object-storage path.
 
 The published port is `4317`. PostgreSQL, the outbox publisher, and Prometheus stay on the internal network. Workers additionally receive an egress network so they can reach the configured R2 endpoint. OIDC is the only accepted pilot identity. Legacy fixture-token APIs return `404` when `PILOT_DEPLOYMENT=true`.
 

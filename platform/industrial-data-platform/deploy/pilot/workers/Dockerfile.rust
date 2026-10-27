@@ -1,5 +1,5 @@
 ARG NODE_IMAGE=node:22.23.4-bookworm-slim
-ARG RUST_IMAGE=rust:1.99.1-bookworm
+ARG RUST_IMAGE=rust:1.99.1-slim-bookworm
 FROM ${RUST_IMAGE} AS kernel
 ARG HTTP_PROXY
 ARG HTTPS_PROXY

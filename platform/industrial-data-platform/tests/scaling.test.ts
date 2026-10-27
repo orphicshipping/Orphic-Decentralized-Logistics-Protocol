@@ -1,4 +1,6 @@
 import assert from "node:assert/strict"
+import fs from "node:fs"
+import path from "node:path"
 import test from "node:test"
 
 import { isFoundationError, type Clock } from "../src/foundation/canonical"
@@ -94,6 +96,8 @@ test("schema 0004 keeps exact-action reviews in a tenant-scoped reviewer role", 
   assert.match(SCALE_SCHEMA_SQL, /GRANT SELECT ON scale_runtime\.action_review TO pilot_api/)
   assert.doesNotMatch(SCALE_SCHEMA_SQL, /GRANT[^;]*INSERT[^;]*action_review[^;]*TO pilot_api/)
   assert.match(SCALE_SCHEMA_SQL, /GRANT INSERT ON scale_runtime\.action_review, scale_runtime\.action_review_revocation TO pilot_reviewer/)
+  assert.match(SCALE_SCHEMA_SQL, /GRANT SELECT, INSERT ON scale_runtime\.tenant_quota, scale_runtime\.compute_job, scale_runtime\.audit_log, scale_runtime\.action_proposal TO pilot_api/)
+  assert.doesNotMatch(fs.readFileSync(path.join(repoRoot, "src/scaling/postgres.ts"), "utf8"), /FOR SHARE/, "The insert-only reviewer must not require table UPDATE privilege merely to validate foreign-key parents.")
   assert.doesNotMatch(SCALE_SCHEMA_SQL, /GRANT[^;]*ALL TABLES[^;]*TO pilot_worker/)
   assert.match(SCALE_SCHEMA_SQL, /REVOKE ALL ON scale_runtime\.action_proposal, scale_runtime\.action_review FROM pilot_worker/)
   assert.match(SCALE_SCHEMA_SQL, /REVOKE ALL ON scale_runtime\.action_proposal, scale_runtime\.action_review FROM pilot_metrics/)
