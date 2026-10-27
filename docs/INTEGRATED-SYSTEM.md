@@ -38,6 +38,19 @@ VITE_TWIN_PROJECTION_ID=current
 
 The supplied Nginx configuration serves the static control panel and proxies `/api/pilot/twin` to the platform application. Deploy an OIDC-aware access gateway in front of the twin so requests carry a short-lived bearer token; the browser bundle contains no service token or object-store credential.
 
+The normal release image uses `deploy/twin/Dockerfile`, which installs the exact
+lockfile in digest-pinned Node and Nginx stages and copies only the compiled
+output into the unprivileged runtime image. An air-gapped or split CI pipeline
+can build the same runtime layer after a separately verified `npm run build`:
+
+```bash
+docker build -f deploy/twin/Dockerfile.prebuilt -t orphic-real-time-twin:prebuilt .
+```
+
+`Dockerfile.prebuilt` accepts only the generated `dist` directory and the pinned
+Nginx base. The producing build must retain its lockfile, source commit, build
+environment, and artifact digest in CI provenance.
+
 ## Retaining a projection
 
 Create a JSON draft containing `tenantId`, `projectionId`, `sourceDigest`, `generatedAt`, `authority`, `stateMode`, the explicit `spatialReference`, `snapshot`, and complete `stateRecords`, then run from the mounted platform:

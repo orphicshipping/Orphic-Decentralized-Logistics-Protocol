@@ -1,5 +1,5 @@
-ARG NODE_IMAGE=node:24.12.0-alpine
-ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.29-alpine
+ARG NODE_IMAGE=node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8
+ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
 FROM ${NODE_IMAGE} AS build
 WORKDIR /app
 ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
@@ -30,7 +30,9 @@ COPY src ./src
 RUN npm run build
 
 FROM ${NGINX_IMAGE}
-COPY deploy/twin/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+USER root
+COPY --chmod=644 deploy/twin/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
+RUN chmod -R a=rX /usr/share/nginx/html
 USER 101
 EXPOSE 8080

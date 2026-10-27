@@ -1,6 +1,5 @@
 .git
 node_modules
-dist
 platform/industrial-data-platform/node_modules
 platform/industrial-data-platform/.next
 platform/industrial-data-platform/data
