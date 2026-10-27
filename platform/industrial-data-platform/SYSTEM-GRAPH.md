@@ -354,7 +354,7 @@ This appendix mirrors the finer-grained architecture registry so that identified
 
 ## Operational donor additions
 
-Fifteen original operational kernels extend the existing compute rail. These are implemented and tested, bounded analytical operations; their source references remain declared and their measurement support is unestablished. No operation grants admission, booking, dispatch or physical execution authority.
+Nineteen governed operational kernels extend the existing compute rail, including narrow package-backed Turf and Proj4 operations. These are implemented and tested, bounded analytical operations; their source references remain declared and their measurement support is unestablished. No operation grants admission, booking, dispatch or physical execution authority.
 
 ```mermaid
 flowchart LR
@@ -392,16 +392,22 @@ flowchart LR
 | Local ordinary kriging | 🟡 BOUNDED | Fixed covariance/noise/neighborhood; conditional model variance, no calibrated confidence |
 | Movement-event evidence | 🟡 BOUNDED | Native/WebSocket/canonical export adapters, clock/identity/conflict checks; no live feed or delivery authority |
 | Resource-aware route search | 🟡 BOUNDED | Frozen simple-path graph model, explicit turns/budgets/unknowns; no money, legal-route or physical reachability claim |
+| Imagery discovery and candidate screening | 🟡 BOUNDED | Archived catalogue references and metadata/rights checks; no acquired imagery or source permission grant |
+| RTKLIB solution-file assessment | 🟡 BOUNDED | Strict LLH/ECEF exports, GPST/UTC/height and signed-root covariance/policy checks; no native receiver/positioning solver or safety claim |
+| Turf-backed geofence evidence | 🟡 BOUNDED | Actual scoped packages, local topology and observation-time validity; no physical access or continuous trajectory proof |
+| Proj4-backed CRS projection | 🟡 BOUNDED | Actual pinned package, allowlisted 2D CRS and round trips; no grids, geoid, physical datum or epoch transformation |
 | Retained analytical report preparation | ✅ PRESENT | Node adapter verifies result/tenant/job/digest and preserves unknown intervals |
 | Makie renderer and JETLS launcher | 🟡 BOUNDED | Opt-in scripts/profile written; native Julia installation, rendering and diagnostics remain unexecuted |
 | SemSegBuoyShip source | ⚪ ABSENT | Upload exceeded the transfer limit; source, rights, model and accuracy unreviewed |
 | Autonomous-fleet and LiDAR super-resolution donors | ⚪ ABSENT | Three uploads exceeded transfer limits; contents and licensing remain unreviewed |
 
-See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 26 transformations, including 23 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
+See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 30 transformations, including 27 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
 
 The second group's [simulation/scientific integration](../../docs/SCIENTIFIC-SIMULATION-INTEGRATION.md) and [archive provenance](../../docs/DONOR-WAVE2-PROVENANCE.md) record the native runtime and source availability boundaries.
 
 The third group's [geospatial/routing integration](../../docs/GEOSPATIAL-ROUTING-INTEGRATION.md) and [archive provenance](../../docs/DONOR-WAVE3-PROVENANCE.md) record spectral, geodetic, estimation, telemetry and route-search behavior, duplicate GeoStats handling and native runtime limits.
+
+The fourth group's [imagery/GNSS/spatial toolkit](../../docs/IMAGERY-GNSS-SPATIAL-TOOLKIT.md) and [archive provenance](../../docs/DONOR-WAVE4-PROVENANCE.md) record real package execution, exact dependency identities, solution parsing, geometry/CRS limits and corrected production rehearsal behavior.
 
 ## Source-of-truth files
 

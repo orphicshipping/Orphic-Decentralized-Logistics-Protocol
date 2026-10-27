@@ -92,3 +92,5 @@ Five original logistics, fleet, booking-integrity, explanation and camera-ground
 Five further truck-replay, Graphify-import, framed-transform, environmental-exposure and evidence-table kernels, plus optional retained-result reports, extend that same path. See [SCIENTIFIC-SIMULATION-INTEGRATION.md](./SCIENTIFIC-SIMULATION-INTEGRATION.md) for their actual capabilities and native Julia execution limits.
 
 Spectral indices, WGS84/ECEF/ENU, local ordinary kriging, movement-event evidence and bounded resource-aware routing add five more operations. Their contracts, provider adapters, source custody and limits are documented in [GEOSPATIAL-ROUTING-INTEGRATION.md](./GEOSPATIAL-ROUTING-INTEGRATION.md).
+
+Imagery candidate screening, RTKLIB solution exports, Turf geofences and actual Proj4 projections add four further operations. Exact package pins, corrected production rehearsal lineage and spatial/time/rights limits are documented in [IMAGERY-GNSS-SPATIAL-TOOLKIT.md](./IMAGERY-GNSS-SPATIAL-TOOLKIT.md).

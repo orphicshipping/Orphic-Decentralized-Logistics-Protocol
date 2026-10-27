@@ -14,6 +14,10 @@ import { projectGeodeticCoordinates } from "../scientific/geodetic-coordinates"
 import { estimateSpatialField } from "../scientific/spatial-estimation"
 import { assessMovementEvidence } from "../logistics/movement-evidence"
 import { searchRouteCandidates } from "../logistics/route-search"
+import { assessImageryQualification } from "../logistics/imagery-qualification"
+import { assessGnssSolution } from "../scientific/gnss-solution"
+import { assessGeofenceEvidence } from "../scientific/geofence-evidence"
+import { projectCrsCoordinates } from "../scientific/crs-projection"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
@@ -77,9 +81,31 @@ export const OPERATIONS_TRANSFORMATIONS = {
     version: "routing.route-search.v1", entrypoint: "src/logistics/route-search.ts",
     inputSchema: "routing.route-search.request.v1", outputSchema: "routing.route-search.receipt.v1",
   },
+  "imagery.qualify-candidates": {
+    version: "imagery.qualify-candidates.v1", entrypoint: "src/logistics/imagery-qualification.ts",
+    inputSchema: "imagery.qualification.request.v1", outputSchema: "imagery.qualification.receipt.v1",
+  },
+  "sensing.gnss-solution": {
+    version: "sensing.gnss-solution.v1", entrypoint: "src/scientific/gnss-solution.ts",
+    inputSchema: "sensing.gnss-solution.request.v1", outputSchema: "sensing.gnss-solution.receipt.v1",
+  },
+  "spatial.geofence-evidence": {
+    version: "spatial.geofence-evidence.v1", entrypoint: "src/scientific/geofence-evidence.ts",
+    inputSchema: "spatial.geofence-evidence.request.v1", outputSchema: "spatial.geofence-evidence.receipt.v1",
+  },
+  "spatial.crs-project": {
+    version: "spatial.crs-project.v1", entrypoint: "src/scientific/crs-projection.ts",
+    inputSchema: "spatial.crs-project.request.v1", outputSchema: "spatial.crs-project.receipt.v1",
+  },
 } as const
 
 export type OperationsTransformationId = keyof typeof OPERATIONS_TRANSFORMATIONS
+
+/** Runtime package identities supplement source/image digests for library-backed operations. */
+export const OPERATIONS_PACKAGE_LIBRARIES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "spatial.crs-project": { proj4: "2.22.0" },
+  "spatial.geofence-evidence": { "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
+}
 
 export const OPERATIONS_COMPUTE_CONTRACTS = Object.fromEntries(
   Object.entries(OPERATIONS_TRANSFORMATIONS).map(([id, declaration]) => [id, declaration.version]),
@@ -110,6 +136,10 @@ export function executeOperationsTransformation(id: OperationsTransformationId, 
   else if (id === "spatial.kriging-ordinary") value = estimateSpatialField(payload as Parameters<typeof estimateSpatialField>[0])
   else if (id === "logistics.movement-evidence") value = assessMovementEvidence(payload as Parameters<typeof assessMovementEvidence>[0])
   else if (id === "routing.route-search") value = searchRouteCandidates(payload as Parameters<typeof searchRouteCandidates>[0])
+  else if (id === "imagery.qualify-candidates") value = assessImageryQualification(payload as Parameters<typeof assessImageryQualification>[0])
+  else if (id === "sensing.gnss-solution") value = assessGnssSolution(payload as Parameters<typeof assessGnssSolution>[0])
+  else if (id === "spatial.geofence-evidence") value = assessGeofenceEvidence(payload as Parameters<typeof assessGeofenceEvidence>[0])
+  else if (id === "spatial.crs-project") value = projectCrsCoordinates(payload as Parameters<typeof projectCrsCoordinates>[0])
   else throw new FoundationError("worker-handler-missing", "No operational transformation handler is available.")
   const output = value as Record<string, unknown>
   const inputSources = (payload as Record<string, unknown>).inputObservationIds

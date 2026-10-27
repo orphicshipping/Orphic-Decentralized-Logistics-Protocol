@@ -10,6 +10,7 @@ import {
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { TransformationRegistry, type RuntimeKind } from "../src/scaling/contracts"
 import type { ComputeJob } from "../src/scaling/queue"
+import { isOperationsTransformation, operationsInputLineage } from "../src/pilot/operations-compute"
 
 async function main(): Promise<void> {
   const runtime = runtimeKind(process.argv[2])
@@ -79,7 +80,9 @@ function rehearsalJob(
     idempotencyKey: `pilot-rehearsal-${runtime}-${transformationId}`,
     inputDigest: hashCanonical(payload),
     parameterDigest: hashCanonical({ rehearsal: true, transformationId }),
-    inputObservationIds: ["obs-pilot-rehearsal-source"],
+    inputObservationIds: isOperationsTransformation(transformationId)
+      ? operationsInputLineage(transformationId, payload, "pilot-huron-south")
+      : ["obs-pilot-rehearsal-source"],
     payload,
     payloadBytes: Buffer.byteLength(JSON.stringify(payload)),
     priority: 0,

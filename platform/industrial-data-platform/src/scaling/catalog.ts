@@ -3,7 +3,7 @@ import path from "node:path"
 
 import { sha256 } from "../foundation/canonical"
 import { SCALE_CONTRACT_VERSION, type RuntimeKind, type TransformationSpec } from "./contracts"
-import { OPERATIONS_TRANSFORMATIONS } from "../pilot/operations-compute"
+import { OPERATIONS_PACKAGE_LIBRARIES, OPERATIONS_TRANSFORMATIONS } from "../pilot/operations-compute"
 
 export function scalingTransformationCatalog(repoRoot: string): TransformationSpec[] {
   return [
@@ -14,7 +14,7 @@ export function scalingTransformationCatalog(repoRoot: string): TransformationSp
       acceptsPartial: true,
       preserves: ["tenant-boundary", "source-lineage", "partiality", "explicit-assumptions", "non-authority", "deterministic-receipt"],
       invalidWhen: ["request-malformed", "tenant-mismatch", "lineage-mismatch", "non-finite-input", "unsupported-contract"],
-      libraries: { node: "22.23.4", typescript: "5.9.3" },
+      libraries: { node: "22.23.4", typescript: "5.9.3", ...(OPERATIONS_PACKAGE_LIBRARIES[id] ?? {}) },
       resources: { cpuMillis: 1_000, memoryMiB: 256, gpuCount: 0, timeoutMs: 10_000, maxConcurrency: 4 },
     })),
     spec(repoRoot, {

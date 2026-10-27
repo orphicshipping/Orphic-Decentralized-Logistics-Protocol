@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
 import test from "node:test"
 
 import { hashCanonical } from "../src/foundation/canonical"
@@ -12,6 +13,33 @@ import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { TransformationRegistry } from "../src/scaling/contracts"
 import type { ComputeJob } from "../src/scaling/queue"
 import { repoRoot } from "./support"
+
+test("the real runtime image rehearsal entrypoint completes every Node contract with its declared lineage", () => {
+  const output = execFileSync(process.execPath, ["--import", "tsx", "scripts/rehearse-pilot-runtime.ts", "node"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+    timeout: 60_000,
+    maxBuffer: 4 * 1024 * 1024,
+  })
+  const report = JSON.parse(output) as {
+    contract: string
+    runtime: string
+    transformationCount: number
+    transformations: Array<{ transformation: { id: string }; result: string }>
+    admission: string
+    authoritative: boolean
+    result: string
+  }
+  const expectedIds = scalingTransformationCatalog(repoRoot).filter((item) => item.runtime === "node").map((item) => item.id).sort()
+  assert.equal(report.contract, "pilot.runtime-image-rehearsal.v2")
+  assert.equal(report.runtime, "node")
+  assert.equal(report.transformationCount, expectedIds.length)
+  assert.deepEqual(report.transformations.map((item) => item.transformation.id).sort(), expectedIds)
+  assert.ok(report.transformations.every((item) => item.result === "passed"))
+  assert.equal(report.result, "passed")
+  assert.equal(report.admission, "UNADMITTED")
+  assert.equal(report.authoritative, false)
+})
 
 test("the Node host rehearsal covers and executes every catalogued Node transformation", async () => {
   const candidates = scalingTransformationCatalog(repoRoot).filter((item) => item.runtime === "node")
