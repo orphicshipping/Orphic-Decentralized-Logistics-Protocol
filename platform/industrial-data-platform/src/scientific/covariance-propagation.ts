@@ -68,26 +68,35 @@ export function covarianceArtifactDigest(artifact: CovarianceArtifact): string {
 }
 
 export function validateCovarianceArtifact(artifact: CovarianceArtifact): CovarianceArtifact {
-  if (artifact.contract !== "governed-covariance-artifact.v1" || !artifact.id.trim()) {
+  if (!isPlainObject(artifact) || artifact.contract !== "governed-covariance-artifact.v1" || !bounded(artifact.id)) {
     throw new FoundationError("covariance-artifact", "A covariance artifact needs its v1 contract and identity.")
+  }
+  if (!Array.isArray(artifact.quantityIds) || !Array.isArray(artifact.units) || !Array.isArray(artifact.referenceValues) || !Array.isArray(artifact.matrix)
+    || !Array.isArray(artifact.sourceObservationIds) || !Array.isArray(artifact.assumptions) || !isPlainObject(artifact.coverage) || !Array.isArray(artifact.coverage.absentQuantityIds)) {
+    throw new FoundationError("covariance-artifact", "A covariance artifact is malformed.")
   }
   const dimension = artifact.quantityIds.length
   if (dimension < 1 || dimension > MAX_DIMENSION) throw new FoundationError("covariance-dimension", `Covariance dimension must be from 1 through ${MAX_DIMENSION}.`)
-  if (new Set(artifact.quantityIds).size !== dimension || artifact.quantityIds.some((id) => !id.trim())) {
+  if (new Set(artifact.quantityIds).size !== dimension || artifact.quantityIds.some((id) => !bounded(id))) {
     throw new FoundationError("covariance-quantity", "Covariance quantity identities must be non-empty and unique.")
   }
-  if (artifact.units.length !== dimension || artifact.units.some((unit) => !unit.trim())) throw new FoundationError("covariance-unit", "Every covariance quantity needs an ordered unit.")
+  if (artifact.units.length !== dimension || artifact.units.some((unit) => !bounded(unit))) throw new FoundationError("covariance-unit", "Every covariance quantity needs an ordered unit.")
   if (artifact.referenceValues.length !== dimension) throw new FoundationError("covariance-reference", "Reference values must follow the ordered quantities.")
   finiteVector(artifact.referenceValues, "reference values")
   finiteMatrix(artifact.matrix, dimension, dimension, "covariance")
   requireSymmetric(artifact.matrix)
   requirePositiveSemidefinite(artifact.matrix)
-  if (!artifact.frame.trim() || !artifact.basis.trim()) throw new FoundationError("covariance-basis", "Covariance frame and basis are required.")
-  if (new Set(artifact.sourceObservationIds).size !== artifact.sourceObservationIds.length || artifact.sourceObservationIds.some((id) => !id.trim())) {
+  if (!bounded(artifact.frame) || !bounded(artifact.basis)) throw new FoundationError("covariance-basis", "Covariance frame and basis are required.")
+  if (artifact.sourceObservationIds.length < 1 || artifact.sourceObservationIds.length > 1_000 || new Set(artifact.sourceObservationIds).size !== artifact.sourceObservationIds.length || artifact.sourceObservationIds.some((id) => !bounded(id))) {
     throw new FoundationError("covariance-lineage", "Source observation identities must be unique and non-empty.")
   }
+  if (artifact.assumptions.length < 1 || artifact.assumptions.length > 256 || artifact.assumptions.some((value) => !bounded(value, 4_096))) {
+    throw new FoundationError("covariance-assumptions", "Covariance assumptions must be bounded and explicit.")
+  }
+  if (artifact.coverage.note !== null && !bounded(artifact.coverage.note, 4_096)) throw new FoundationError("covariance-coverage", "Coverage notes must be null or bounded text.")
   const absent = artifact.coverage.absentQuantityIds
-  if (new Set(absent).size !== absent.length || absent.some((id) => !id.trim() || artifact.quantityIds.includes(id))) {
+  if (typeof artifact.coverage.isPartial !== "boolean" || (artifact.coverage.treatment !== "none" && artifact.coverage.treatment !== "excluded-no-contribution")
+    || new Set(absent).size !== absent.length || absent.some((id) => !bounded(id) || artifact.quantityIds.includes(id))) {
     throw new FoundationError("covariance-coverage", "Absent quantities must be unique and outside the represented covariance order.")
   }
   if (artifact.coverage.isPartial !== (absent.length > 0)) throw new FoundationError("covariance-coverage", "Partial coverage must match the declared absent quantities.")
@@ -99,9 +108,11 @@ export function validateCovarianceArtifact(artifact: CovarianceArtifact): Covari
 }
 
 export function propagateCovariance(request: CovariancePropagationRequest): CovariancePropagationReceipt {
-  if (request.contract !== "governed-covariance-propagation.request.v1" || !request.operationId.trim() || !request.operationVersion.trim()) {
+  if (!isPlainObject(request) || request.contract !== "governed-covariance-propagation.request.v1" || !bounded(request.operationId) || !bounded(request.operationVersion)) {
     throw new FoundationError("covariance-request", "Covariance propagation needs a versioned operation identity.")
   }
+  if (!isPlainObject(request.output) || !Array.isArray(request.jacobian) || !Array.isArray(request.linearizationPoint) || !Array.isArray(request.output.quantityIds)
+    || !Array.isArray(request.output.units) || !Array.isArray(request.output.referenceValues)) throw new FoundationError("covariance-request", "The covariance propagation request is malformed.")
   const input = validateCovarianceArtifact(request.input)
   const inputDimension = input.quantityIds.length
   const outputDimension = request.output.quantityIds.length
@@ -109,17 +120,20 @@ export function propagateCovariance(request: CovariancePropagationRequest): Cova
   finiteMatrix(request.jacobian, outputDimension, inputDimension, "Jacobian")
   if (request.linearizationPoint.length !== inputDimension) throw new FoundationError("covariance-linearization", "The linearization point must follow the input quantity order.")
   finiteVector(request.linearizationPoint, "linearization point")
+  if (request.linearizationPoint.some((value, index) => value !== input.referenceValues[index])) {
+    throw new FoundationError("covariance-linearization", "The linearization point must match the covariance artifact reference values.")
+  }
   if (request.output.units.length !== outputDimension || request.output.referenceValues.length !== outputDimension) {
     throw new FoundationError("covariance-output", "Output quantities, units, and reference values must have the same order and length.")
   }
-  if (new Set(request.output.quantityIds).size !== outputDimension || request.output.quantityIds.some((id) => !id.trim())) {
+  if (!bounded(request.output.id) || new Set(request.output.quantityIds).size !== outputDimension || request.output.quantityIds.some((id) => !bounded(id))) {
     throw new FoundationError("covariance-output", "Output quantity identities must be non-empty and unique.")
   }
-  if (request.output.units.some((unit) => !unit.trim()) || !request.output.frame.trim() || !request.output.basis.trim()) {
+  if (request.output.units.some((unit) => !bounded(unit)) || !bounded(request.output.frame) || !bounded(request.output.basis)) {
     throw new FoundationError("covariance-output", "Output units, frame, and basis are required.")
   }
   finiteVector(request.output.referenceValues, "output reference values")
-  if (!DIGEST.test(request.modelContentDigest)) throw new FoundationError("covariance-model", "The model must be content-addressed.")
+  if (!bounded(request.modelNodeId) || !DIGEST.test(request.modelContentDigest)) throw new FoundationError("covariance-model", "The model must have bounded identity and content address.")
 
   const outputMatrix = multiply(multiply(request.jacobian, input.matrix), transpose(request.jacobian))
   cleanSymmetry(outputMatrix)
@@ -141,7 +155,7 @@ export function propagateCovariance(request: CovariancePropagationRequest): Cova
         ? "This is a partial pushforward. Absent input contributions remain unknown and are not represented as zero variance."
         : null,
     },
-    assumptions: [...input.assumptions, "first-order propagation around the declared linearization point"],
+    assumptions: [...input.assumptions],
   }
   validateCovarianceArtifact(output)
   const inputDigest = covarianceArtifactDigest(input)
@@ -194,6 +208,9 @@ function requireSymmetric(matrix: readonly (readonly number[])[]): void {
 /** Symmetric LDLᵀ check that accepts semidefinite matrices without adding jitter. */
 function requirePositiveSemidefinite(matrix: readonly (readonly number[])[]): void {
   const size = matrix.length
+  if (matrix.some((row, index) => row[index]! < 0)) {
+    throw new FoundationError("covariance-psd", "Covariance diagonal entries are variances and cannot be negative.")
+  }
   const lower = Array.from({ length: size }, () => Array<number>(size).fill(0))
   const diagonal = Array<number>(size).fill(0)
   for (let row = 0; row < size; row += 1) {
@@ -235,4 +252,12 @@ function cleanSymmetry(matrix: number[][]): void {
       matrix[column]![row] = value
     }
   }
+}
+
+function bounded(value: unknown, maximum = 256): value is string {
+  return typeof value === "string" && value.trim() === value && value.length > 0 && value.length <= maximum && !/[\u0000-\u001f\u007f]/.test(value)
+}
+
+function isPlainObject(value: unknown): boolean {
+  return value !== null && typeof value === "object" && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype
 }

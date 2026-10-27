@@ -11,7 +11,7 @@ import { isFoundationError } from "../src/foundation/canonical"
 import { evaluatePilotApprovals, PILOT_APPROVALS, type PilotApproval } from "../src/pilot/approval"
 import { authenticatePilotRequest } from "../src/pilot/auth"
 import { authorizeEstimatedCost } from "../src/pilot/cost-control"
-import { loadObjectStoreConfig, loadPilotConfig, loadPilotReviewerConfig } from "../src/pilot/config"
+import { loadObjectStoreConfig, loadPilotConfig, loadPilotPublisherConfig, loadPilotReviewerConfig } from "../src/pilot/config"
 import { PilotLifecycle } from "../src/pilot/lifecycle"
 import { PilotObjectStore, tenantKey } from "../src/pilot/object-store"
 import { parsePilotRequestBytes } from "../src/pilot/request-json"
@@ -63,6 +63,7 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
       ...process.env,
       PILOT_DATABASE_URL_FILE: write(root, "database", values.database),
       PILOT_REVIEWER_DATABASE_URL_FILE: write(root, "reviewer-database", "postgresql://pilot_reviewer@postgres/pilot"),
+      PILOT_PUBLISHER_DATABASE_URL_FILE: write(root, "publisher-database", "postgresql://pilot_publisher@postgres/pilot"),
       PILOT_METRICS_TOKEN_FILE: write(root, "metrics", values.metrics),
       PILOT_OBJECT_ACCESS_KEY_FILE: write(root, "access", values.access),
       PILOT_OBJECT_SECRET_KEY_FILE: write(root, "object", values.object),
@@ -76,6 +77,10 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
     const config = loadPilotConfig(env)
     assert.equal(config.databaseUrl, values.database)
     assert.equal(loadPilotReviewerConfig(env).databaseUrl, "postgresql://pilot_reviewer@postgres/pilot")
+    assert.deepEqual(loadPilotPublisherConfig(env), {
+      databaseUrl: "postgresql://pilot_publisher@postgres/pilot",
+      serviceId: "pilot-test",
+    })
     assert.equal(config.objectStore.encryptionKey.length, 32)
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_ISSUER: "http://identity.example.test/" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
     assert.throws(() => loadPilotConfig({ ...env, PILOT_OIDC_JWKS_URL: "http://identity.example.test/jwks" }), (error: unknown) => isFoundationError(error) && error.code === "pilot-config")
@@ -120,11 +125,67 @@ test("object results are tenant-prefixed, encrypted, immutable, and digest-check
   assert.equal(retained.key, "tenants/tenant-a/compute/job-1/result.json")
   assert.equal(fake.body.includes(Buffer.from("plaintext-marker")), false)
   assert.equal(fake.putInput?.ObjectLockMode, "GOVERNANCE")
+  assert.equal(fake.putInput?.IfNoneMatch, "*")
   assert.deepEqual(await store.getJson("tenant-a", "compute/job-1/result.json"), { secret: "plaintext-marker" })
+  await assert.rejects(store.getJson("tenant-a", "compute/job-1/result.json", undefined, 1), (error: unknown) => isFoundationError(error) && error.code === "object-size")
   await assert.rejects(store.getJson("tenant-b", "compute/job-1/result.json"), (error: unknown) => isFoundationError(error) && error.code === "object-integrity")
   assert.equal((await store.putJson("tenant-a", "compute/job-1/result.json", { secret: "plaintext-marker" })).duplicate, true)
   await assert.rejects(store.putJson("tenant-a", "compute/job-1/result.json", { secret: "different" }), (error: unknown) => isFoundationError(error) && error.code === "object-conflict")
   assert.throws(() => tenantKey("tenant-a", "../escape"), (error: unknown) => isFoundationError(error) && error.code === "object-key")
+})
+
+test("concurrent immutable object writers cannot overwrite the winner", async () => {
+  const fake = new FakeS3()
+  const store = new PilotObjectStore({
+    provider: "minio",
+    endpoint: "http://minio:9000",
+    region: "us-east-1",
+    bucket: "pilot-evidence",
+    accessKeyId: "access",
+    secretAccessKey: "secret",
+    encryptionKey: Buffer.alloc(32, 3),
+    kmsKeyId: null,
+    retentionDays: 30,
+    retentionMode: "object-lock",
+    retentionPolicyId: null,
+    forcePathStyle: true,
+  }, fake as unknown as S3Client)
+  const outcomes = await Promise.allSettled([
+    store.putJson("tenant-a", "compute/race/result.json", { winner: "a" }),
+    store.putJson("tenant-a", "compute/race/result.json", { winner: "b" }),
+  ])
+  assert.equal(outcomes.filter((outcome) => outcome.status === "fulfilled").length, 1)
+  const rejection = outcomes.find((outcome) => outcome.status === "rejected")
+  assert(rejection?.status === "rejected")
+  assert(isFoundationError(rejection.reason) && rejection.reason.code === "object-conflict")
+  assert.deepEqual(await store.getJson("tenant-a", "compute/race/result.json"), { winner: "a" })
+})
+
+test("object reads classify only an S3 missing-key response as not found", async () => {
+  const config = {
+    provider: "minio" as const,
+    endpoint: "http://minio:9000",
+    region: "us-east-1",
+    bucket: "pilot-evidence",
+    accessKeyId: "access",
+    secretAccessKey: "secret",
+    encryptionKey: Buffer.alloc(32, 3),
+    kmsKeyId: null,
+    retentionDays: 30,
+    retentionMode: "object-lock" as const,
+    retentionPolicyId: null,
+    forcePathStyle: true,
+  }
+  const missing = Object.assign(new Error("missing"), { name: "NoSuchKey", $metadata: { httpStatusCode: 404 } })
+  const missingStore = new PilotObjectStore(config, { send: async () => { throw missing } } as unknown as S3Client)
+  await assert.rejects(
+    missingStore.getJson("tenant-a", "compute/job-missing/result.json"),
+    (error: unknown) => isFoundationError(error) && error.code === "object-not-found" && error.http === 404,
+  )
+
+  const unavailable = Object.assign(new Error("unavailable"), { name: "InternalError", $metadata: { httpStatusCode: 503 } })
+  const unavailableStore = new PilotObjectStore(config, { send: async () => { throw unavailable } } as unknown as S3Client)
+  await assert.rejects(unavailableStore.getJson("tenant-a", "compute/job-missing/result.json"), (error: unknown) => error === unavailable)
 })
 
 test("Cloudflare R2 uses external bucket locks instead of unsupported S3 object-lock headers", async () => {
@@ -246,7 +307,13 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   const juliaProject = fs.readFileSync(path.join(repoRoot, "julia/Project.toml"), "utf8")
   const imageScanner = fs.readFileSync(path.join(repoRoot, "scripts/scan-pilot-images.ts"), "utf8")
   const imageBuilder = fs.readFileSync(path.join(repoRoot, "scripts/build-pilot-images.sh"), "utf8")
+  const imageLockWriter = fs.readFileSync(path.join(repoRoot, "scripts/write-image-lock.ts"), "utf8")
   const imageContentVerifier = fs.readFileSync(path.join(repoRoot, "scripts/verify-pilot-image-content.ts"), "utf8")
+  const twinDockerfile = fs.readFileSync(path.join(repoRoot, "../../deploy/twin/Dockerfile"), "utf8")
+  const twinNginx = fs.readFileSync(path.join(repoRoot, "../../deploy/twin/nginx.conf"), "utf8")
+  const secretCreator = fs.readFileSync(path.join(repoRoot, "scripts/create-pilot-secrets.sh"), "utf8")
+  const backupScript = fs.readFileSync(path.join(repoRoot, "scripts/pilot-backup.sh"), "utf8")
+  const restoreScript = fs.readFileSync(path.join(repoRoot, "scripts/pilot-restore-rehearsal.sh"), "utf8")
   assert.equal(layout.includes("next/font/google"), false)
   assert.match(compose, /PILOT_DEPLOYMENT: "true"/)
   assert.match(compose, /no-new-privileges:true/)
@@ -263,9 +330,44 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   }
   assert.match(imageBuilder, /PILOT_BUILD_ATTEMPTS:-3/, "The release build must retry transient registry failures with a bounded default.")
   assert.match(imageBuilder, /attempts > 10/, "The release build retry count must remain bounded.")
+  assert.match(imageBuilder, /PILOT_TWIN_OIDC_CLIENT_ID:-pilot-build/, "Image construction must not require a live IdP client registration just to interpolate Compose.")
+  assert.match(imageBuilder, /PILOT_TWIN_PUBLIC_URL:-https:\/\/twin\.invalid/, "Image construction must use an inert public URL when no deployment URL exists.")
+  assert.match(imageBuilder, /worker-julia twin/, "The integrated twin must be built with the platform release images.")
+  assert.match(imageBuilder, /orphic-real-time-twin/, "The twin image content ID must be resolved after its release build.")
+  for (const [runtime, image] of [["node", "node"], ["python", "python"], ["rust", "rust"], ["julia", "julia"]] as const) {
+    assert.match(
+      imageBuilder,
+      new RegExp(`worker-${runtime}: \\{ image: "\\$\\{${image}\\}", build: null \\}[\\s\\S]*kernel-${runtime}: \\{ image: "\\$\\{${image}\\}" \\}`),
+      `The ${runtime} supervisor and credential-free executor must deploy the same locked image ID.`,
+    )
+  }
+  assert.match(imageLockWriter, /images: \{ app, node, python, rust, julia, twin \}/, "The release lock must bind the twin image ID.")
+  assert.match(imageScanner, /\["app", "node", "python", "rust", "julia", "twin"\]/, "The twin must receive the same SBOM and vulnerability scan gate.")
   assert.match(imageContentVerifier, /check-state-kernel-traces\.mjs/, "Final image checks must retain the pinned reference pattern.")
   assert.match(imageContentVerifier, /forbidden development paths/, "Final image checks must reject development-only content.")
   assert.match(imageContentVerifier, /requiredFiles/, "Final image checks must prove runtime-read files are present.")
+  assert.match(imageContentVerifier, /\/usr\/share\/nginx\/html\/index\.html/, "The twin image gate must prove its compiled entry point is present.")
+  assert.match(twinDockerfile, /node:24\.12\.0-alpine@sha256:/, "The twin build stage must have a digest-pinned default.")
+  assert.match(twinDockerfile, /nginxinc\/nginx-unprivileged:1\.29-alpine@sha256:/, "The twin runtime stage must have a digest-pinned default.")
+  assert.match(twinDockerfile, /VITE_TWIN_SESSION_MODE=gateway-session/, "The deployed twin must select the server-side OIDC session transport.")
+  assert.match(compose, /TWIN_NODE_BASE_IMAGE:-node:24\.12\.0-alpine@sha256:/, "Compose must not replace the twin's pinned build default with a mutable tag.")
+  assert.match(compose, /TWIN_NGINX_BASE_IMAGE:-nginxinc\/nginx-unprivileged:1\.29-alpine@sha256:/, "Compose must not replace the twin's pinned runtime default with a mutable tag.")
+  assert.match(compose, /oauth2-proxy\/oauth2-proxy:v7\.12\.0@sha256:[a-f0-9]{64}/, "The twin identity gateway must use an immutable multi-architecture image.")
+  assert.match(compose, /--client-secret-file=\/run\/secrets\/twin_oidc_client_secret/, "The OIDC client secret must enter through a mounted secret file.")
+  assert.match(compose, /--cookie-secret-file=\/run\/secrets\/twin_cookie_secret/, "The session cookie key must enter through a mounted secret file.")
+  assert.match(compose, /--pass-access-token=true/, "The gateway must expose the access token only to Nginx's internal auth subrequest.")
+  assert.match(compose, /--session-store-type=redis/, "OAuth tokens must remain in a server-side session store rather than the browser cookie.")
+  assert.match(compose, /redis:7\.4\.6-alpine@sha256:[a-f0-9]{64}/, "The isolated identity session store must use an immutable image.")
+  assert.match(compose, /identity: \{ internal: true \}/, "The identity session store must remain on its own internal network.")
+  assert.match(twinNginx, /auth_request \/_internal\/oauth2\/auth;/, "Static and API routes must require the OIDC session subrequest.")
+  assert.match(twinNginx, /\$upstream_http_x_auth_request_access_token/, "Nginx must capture the verified OAuth access token.")
+  assert.match(twinNginx, /Authorization "Bearer \$session_access_token"/, "Nginx must inject the verified token into the internal platform request.")
+  assert.doesNotMatch(twinNginx, /Authorization \$http_authorization/, "Nginx must never forward a browser-supplied bearer token.")
+  assert.match(twinNginx, /auth_request \/_internal\/oauth2\/ready;/, "Twin readiness must depend on identity middleware readiness.")
+  assert.match(twinNginx, /proxy_pass \$platform_api\/api\/pilot\/health;/, "Twin readiness must also depend on the platform readiness endpoint.")
+  assert.match(twinNginx, /error_page 401 = \/oauth2\/sign_in;/, "Interactive document requests must enter the OIDC sign-in flow.")
+  assert.match(twinNginx, /Content-Security-Policy/, "The authenticated twin must send a restrictive content security policy.")
+  assert.match(secretCreator, /PILOT_TWIN_OIDC_CLIENT_SECRET_FILE/, "Secret setup must require an operator-provided OIDC client secret file.")
   for (const source of [nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.doesNotMatch(source, /COPY --chown=10001:10001 \. \./, "Worker images must use an explicit runtime allowlist.")
   }
@@ -288,6 +390,10 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /PILOT_JULIA_BASE_IMAGE:-julia:1\.13\.2-bookworm/, "The Julia base must be pinned and explicitly overridable by immutable ID or digest.")
   assert.match(compose, /-master\.volumePreallocate=false, -master\.volumeSizeLimitMB=64/, "The local object-store rehearsal must not preallocate multi-gigabyte volumes on bounded builders.")
   assert.match(compose, /NO_PROXY: "\*"/, "The single-container object store must keep its internal control-plane traffic away from host proxies.")
+  assert.match(compose, /minio:[\s\S]*?networks: \[backend\][\s\S]*?minio-init:/, "The single-container object store must expose one deterministic internal interface.")
+  assert.match(compose, /journal-backup:[\s\S]*?pilot-journal:\/ledger:ro/, "Backups must mount the authoritative journal read-only.")
+  assert.match(backupScript, /postgres\.dump objects journal/, "The encrypted backup must contain PostgreSQL, object storage, and the journal.")
+  assert.match(restoreScript, /pilot-journal-snapshot\.ts" verify/, "Recovery must verify the isolated journal snapshot.")
   for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.match(source, /ARG NPM_CONFIG_REGISTRY/, "Every npm-consuming image must accept the locked registry override.")
     assert.match(source, /ARG NPM_CONFIG_REPLACE_REGISTRY_HOST/, "Every npm-consuming image must accept explicit registry-host replacement.")
@@ -323,12 +429,20 @@ class FakeS3 {
     }
     if (command instanceof PutObjectCommand) {
       this.putInput = command.input
+      if (command.input.IfNoneMatch === "*" && this.body.length) throw { $metadata: { httpStatusCode: 412 } }
       this.body = Buffer.from(command.input.Body as Uint8Array)
       this.metadata = command.input.Metadata ?? {}
       return {}
     }
     if (command instanceof GetObjectCommand) {
-      return { Metadata: this.metadata, Body: { transformToByteArray: async () => this.body } }
+      const body = this.body
+      return {
+        ContentLength: body.length,
+        Metadata: this.metadata,
+        Body: {
+          async *[Symbol.asyncIterator]() { yield body },
+        },
+      }
     }
     throw new Error("Unexpected S3 command")
   }

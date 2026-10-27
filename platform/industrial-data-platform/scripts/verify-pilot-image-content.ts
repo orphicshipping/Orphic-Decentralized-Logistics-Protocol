@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 
-type ImageName = "app" | "node" | "python" | "rust" | "julia"
+type ImageName = "app" | "node" | "python" | "rust" | "julia" | "twin"
 type ImageLock = {
   contract: string
   release: string
@@ -24,17 +24,19 @@ function main(): void {
     throw new Error("Image content verification requires a clean current-commit image lock.")
   }
 
-  const names: ImageName[] = ["app", "node", "python", "rust", "julia"]
+  const names: ImageName[] = ["app", "node", "python", "rust", "julia", "twin"]
   const images = names.map((name) => {
     const image = lock.images[name]
     if (!/^sha256:[a-f0-9]{64}$/i.test(image)) throw new Error(`Invalid ${name} image ID.`)
-    const entries = lines(run(image, "find /app -mindepth 1 -maxdepth 1 -printf '%f\\n' | sort"))
+    const contentRoot = name === "twin" ? "/usr/share/nginx/html" : "/app"
+    const listing = name === "twin" ? `ls -1A ${contentRoot} | sort` : `find ${contentRoot} -mindepth 1 -maxdepth 1 -printf '%f\\n' | sort`
+    const entries = lines(run(image, listing))
     const leaked = entries.filter((entry) => forbidden.has(entry))
     if (leaked.length) throw new Error(`${name} image contains forbidden development paths: ${leaked.join(", ")}`)
-    const required = name === "app" ? appFiles() : workerFiles(name)
+    const required = name === "app" ? appFiles() : name === "twin" ? twinFiles() : workerFiles(name)
     run(image, required.map((file) => `test -r ${shellPath(file)}`).join(" && "))
     const user = execFileSync("docker", ["image", "inspect", "--format", "{{.Config.User}}", image], { encoding: "utf8" }).trim()
-    if (user !== "app" && user !== "10001:10001" && user !== "10001") throw new Error(`${name} image has unexpected runtime user ${user || "root"}.`)
+    if (user !== "app" && user !== "10001:10001" && user !== "10001" && !(name === "twin" && user === "101")) throw new Error(`${name} image has unexpected runtime user ${user || "root"}.`)
     return {
       name,
       image,
@@ -68,15 +70,21 @@ function appFiles(): string[] {
   return ["/app/server.js", "/app/package.json", "/app/.next/static", "/app/public"]
 }
 
-function workerFiles(name: Exclude<ImageName, "app">): string[] {
+function twinFiles(): string[] {
+  return ["/etc/nginx/conf.d/default.conf", "/usr/share/nginx/html/index.html"]
+}
+
+function workerFiles(name: Exclude<ImageName, "app" | "twin">): string[] {
   const files = [
     "/app/package.json", "/app/package-lock.json", "/app/tsconfig.json",
-    "/app/scripts/run-pilot-worker.ts", "/app/scripts/rehearse-pilot-runtime.ts",
-    "/app/src/scaling/catalog.ts", "/app/src/pilot/runtime-handlers.ts",
+    "/app/scripts/run-pilot-worker.ts", "/app/scripts/run-kernel-executor.ts", "/app/scripts/run-node-kernel.ts", "/app/scripts/rehearse-pilot-runtime.ts",
+    "/app/src/scaling/catalog.ts", "/app/src/pilot/kernel-executor.ts", "/app/src/pilot/runtime-handlers.ts",
+    "/app/src/scientific/system-graph.ts", "/app/src/scientific/covariance-propagation.ts",
+    "/app/src/scientific/affine-reconciliation.ts", "/app/src/decision/settlement.ts",
     "/app/python/stac_observation.py", "/app/rust/spatial-index/src/main.rs", "/app/julia/corridor_delay.jl",
   ]
   if (name === "node") files.push(
-    "/app/scripts/install-pilot.ts", "/app/scripts/pilot-object-snapshot.ts",
+    "/app/scripts/install-pilot.ts", "/app/scripts/pilot-journal-snapshot.ts", "/app/scripts/pilot-object-snapshot.ts",
     "/app/scripts/run-outbox-publisher.ts", "/app/scripts/verify-r2-storage.ts",
   )
   if (name === "rust") files.push("/app/bin/evidence-spatial-index")

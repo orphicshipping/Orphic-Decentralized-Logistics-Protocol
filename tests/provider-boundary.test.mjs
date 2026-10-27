@@ -70,6 +70,19 @@ test('failed load/validation retains old snapshot, indexes and provider atomical
   assert.equal(store.stateAt('node:a', now).utilization, 0.25);
 });
 
+test('projection authority is validated and committed with its snapshot', async () => {
+  const store = new WorldStore();
+  let declared = 'UNADMITTED';
+  await store.init({ ...provider(fixture()), projectionAuthority: () => declared });
+  declared = 'SYNTHETIC';
+  assert.equal(store.projectionAuthority(), 'UNADMITTED');
+  await assert.rejects(
+    store.init({ ...provider(fixture()), projectionAuthority: () => 'ACCEPTED_PROJECTION' }),
+    /Invalid provider projection authority/,
+  );
+  assert.equal(store.projectionAuthority(), 'UNADMITTED');
+});
+
 test('older pending load cannot overwrite later provider selection', async () => {
   const store = new WorldStore(); let resolveFirst;
   const first = store.init({ ...provider(fixture()), load: () => new Promise((resolve) => { resolveFirst = resolve; }) });

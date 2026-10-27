@@ -1,5 +1,5 @@
-ARG NODE_IMAGE=node:22.23.4-bookworm-slim
-ARG RUST_IMAGE=rust:1.99.1-slim-bookworm
+ARG NODE_IMAGE=node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+ARG RUST_IMAGE=rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
 FROM ${RUST_IMAGE} AS kernel
 ARG HTTP_PROXY
 ARG HTTPS_PROXY
@@ -29,7 +29,7 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     cp -R /context/src /context/python /context/julia /payload/app/; \
     mkdir -p /payload/app/rust; cp -R /context/rust/spatial-index /payload/app/rust/; \
     cp /context/tsconfig.json /payload/app/; \
-    cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-pilot-worker.ts /payload/app/scripts/; \
+    cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /payload/app/scripts/; \
     cp /kernel/evidence-spatial-index /payload/app/bin/evidence-spatial-index; \
     chown -R 10001:10001 /payload
 

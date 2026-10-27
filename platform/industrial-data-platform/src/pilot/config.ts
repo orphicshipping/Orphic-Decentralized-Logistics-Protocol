@@ -36,6 +36,11 @@ export type PilotReviewerConfig = {
   oidc: PilotConfig["oidc"]
 }
 
+export type PilotPublisherConfig = {
+  databaseUrl: string
+  serviceId: string
+}
+
 export function loadPilotConfig(env: NodeJS.ProcessEnv = process.env): PilotConfig {
   const oidc = loadOidcConfig(env)
   const databaseUrl = secret(env, "PILOT_DATABASE_URL")
@@ -54,6 +59,13 @@ export function loadPilotReviewerConfig(env: NodeJS.ProcessEnv = process.env): P
     databaseUrl: secret(env, "PILOT_REVIEWER_DATABASE_URL"),
     serviceId: required(env, "PILOT_SERVICE_ID"),
     oidc: loadOidcConfig(env),
+  }
+}
+
+export function loadPilotPublisherConfig(env: NodeJS.ProcessEnv = process.env): PilotPublisherConfig {
+  return {
+    databaseUrl: secret(env, "PILOT_PUBLISHER_DATABASE_URL"),
+    serviceId: required(env, "PILOT_SERVICE_ID"),
   }
 }
 

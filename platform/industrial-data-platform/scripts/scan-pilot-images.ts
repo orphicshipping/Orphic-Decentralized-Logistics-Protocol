@@ -4,7 +4,7 @@ import path from "node:path"
 import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 
-type ImageName = "app" | "node" | "python" | "rust" | "julia"
+type ImageName = "app" | "node" | "python" | "rust" | "julia" | "twin"
 type ImageLock = {
   contract: string
   release: string
@@ -19,12 +19,12 @@ function main(): void {
   if (lock.contract !== "pilot.image-lock.v1" || lock.source.dirty || lock.source.commit !== head || git(root, ["status", "--porcelain"])) {
     throw new Error("Image scanning requires a clean current-commit image lock.")
   }
-  const scanner = process.env.PILOT_TRIVY_IMAGE?.trim() || "aquasec/trivy:0.67.2"
+  const scanner = process.env.PILOT_TRIVY_IMAGE?.trim() || "aquasec/trivy:0.67.2@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08"
   const reportRoot = path.join(root, "deploy/pilot/reports", lock.release)
   const cacheRoot = path.join(os.tmpdir(), "idp-pilot-trivy-cache")
   fs.mkdirSync(reportRoot, { recursive: true, mode: 0o700 })
   fs.mkdirSync(cacheRoot, { recursive: true, mode: 0o700 })
-  const names: ImageName[] = ["app", "node", "python", "rust", "julia"]
+  const names: ImageName[] = ["app", "node", "python", "rust", "julia", "twin"]
   const images = names.map((name) => {
     const vulnerabilityReport = path.join(reportRoot, `${name}.vulnerabilities.json`)
     const sbom = path.join(reportRoot, `${name}.cdx.json`)

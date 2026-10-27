@@ -5,17 +5,74 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 compose_file="${repo_root}/deploy/pilot/compose.yml"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 work="${repo_root}/deploy/pilot/backups/${stamp}"
+control="${work}.control"
+backup_id="$(node -e 'console.log(require("node:crypto").randomUUID())')"
+created_at="$(node -e 'console.log(new Date().toISOString())')"
 mkdir -p "${work}/objects"
+mkdir -p "${control}"
 chmod 700 "${work}"
+chmod 700 "${control}"
 export PILOT_BACKUP_UID="${PILOT_BACKUP_UID:-$(id -u)}"
 export PILOT_BACKUP_GID="${PILOT_BACKUP_GID:-$(id -g)}"
 cleanup() {
-  rm -rf "${work}" "${work}.tar"
+  rm -rf "${work}" "${work}.tar" "${control}"
 }
 trap cleanup EXIT
 
+running_services="$(docker compose -f "${compose_file}" ps --status running --services)"
+for writer in app reviewer worker-node worker-python worker-rust worker-julia outbox install journal-init minio-init object-restore r2-verify; do
+  if printf '%s\n' "${running_services}" | grep -Fxq "${writer}"; then
+    printf 'Backup requires a quiesced deployment; stop write-capable service %s and retry.\n' "${writer}" >&2
+    exit 1
+  fi
+done
+
+checkpoint_sql="
+WITH job_state AS (
+  SELECT
+    count(*)::bigint AS job_count,
+    count(*) FILTER (WHERE state IN ('queued', 'leased', 'retry'))::bigint AS active_jobs,
+    count(*) FILTER (WHERE state = 'succeeded')::bigint AS succeeded_jobs,
+    max(updated_at) AS job_watermark
+  FROM scale_runtime.compute_job
+), outbox_state AS (
+  SELECT
+    count(*)::bigint AS outbox_count,
+    count(*) FILTER (WHERE published_at IS NULL)::bigint AS unpublished_outbox,
+    count(*) FILTER (WHERE publisher_id IS NOT NULL OR lease_until IS NOT NULL)::bigint AS in_flight_outbox,
+    max(COALESCE(published_at, created_at)) AS outbox_watermark
+  FROM scale_runtime.compute_outbox
+)
+SELECT json_build_object(
+  'contract', 'pilot.backup-checkpoint.v1',
+  'schemaVersion', (SELECT max(version) FROM scale_runtime.schema_version),
+  'walLsn', pg_current_wal_lsn()::text,
+  'activeJobs', job_state.active_jobs,
+  'unpublishedOutbox', outbox_state.unpublished_outbox,
+  'inFlightOutbox', outbox_state.in_flight_outbox,
+  'jobCount', job_state.job_count,
+  'outboxCount', outbox_state.outbox_count,
+  'succeededJobs', job_state.succeeded_jobs,
+  'jobWatermark', CASE WHEN job_state.job_watermark IS NULL THEN NULL ELSE to_char(job_state.job_watermark AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') END,
+  'outboxWatermark', CASE WHEN outbox_state.outbox_watermark IS NULL THEN NULL ELSE to_char(outbox_state.outbox_watermark AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') END
+)
+FROM job_state CROSS JOIN outbox_state;"
+
+capture_checkpoint() {
+  docker compose -f "${compose_file}" exec -T postgres psql --username pilot_admin --dbname pilot --tuples-only --no-align --command "${checkpoint_sql}" > "$1"
+}
+
+capture_checkpoint "${control}/checkpoint-start.json"
 docker compose -f "${compose_file}" exec -T postgres pg_dump --username pilot_admin --dbname pilot --format=custom > "${work}/postgres.dump"
-docker compose -f "${compose_file}" --profile backup run --rm --no-deps object-backup export "/backups/${stamp}/objects"
-tar -C "${work}" -cf "${work}.tar" postgres.dump objects
+capture_checkpoint "${control}/checkpoint-post-dump.json"
+docker compose -f "${compose_file}" --profile backup run --rm --no-deps -T journal-backup verify /ledger > "${control}/journal-before.json"
+docker compose -f "${compose_file}" --profile backup run --rm --no-deps -T object-backup export "/backups/${stamp}/objects"
+docker compose -f "${compose_file}" --profile backup run --rm --no-deps -T journal-backup export /ledger "/backups/${stamp}/journal" > "${control}/journal-after.json"
+capture_checkpoint "${control}/checkpoint-end.json"
+node --import tsx "${repo_root}/scripts/pilot-backup-manifest.ts" create \
+  "${work}" "${backup_id}" "${created_at}" \
+  "${control}/checkpoint-start.json" "${control}/checkpoint-post-dump.json" "${control}/checkpoint-end.json" \
+  "${control}/journal-before.json" "${control}/journal-after.json" "${work}/backup-manifest.json"
+tar -C "${work}" -cf "${work}.tar" backup-manifest.json postgres.dump objects journal
 node --import tsx "${repo_root}/scripts/pilot-crypt.ts" encrypt "${work}.tar" "${work}.tar.enc" "${repo_root}/deploy/pilot/secrets/backup_encryption_key"
-printf 'Encrypted backup: %s.tar.enc\n' "${work}"
+printf 'Encrypted backup: %s.tar.enc (backup %s)\n' "${work}" "${backup_id}"

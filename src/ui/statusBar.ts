@@ -37,9 +37,12 @@ export function createStatusBar(api: AppApi): { el: HTMLElement } {
   const syncDisclaimer = (): void => {
     try {
       const snapshot = api.store.snapshot;
-      const records = [...snapshot.nodes, ...snapshot.routes, ...snapshot.flows, ...snapshot.events, ...snapshot.constraints, ...snapshot.assertions, ...snapshot.observations];
-      const synthetic = records.length > 0 && records.every((record) => String(record.provenance.source).startsWith('synthetic:'));
-      chip.textContent = synthetic ? 'SYNTHETIC / DEMO DATA' : 'GOVERNED / READ-ONLY';
+      const authority = api.store.projectionAuthority();
+      chip.textContent = authority === 'SYNTHETIC'
+        ? 'SYNTHETIC / DEMO DATA'
+        : authority === 'UNADMITTED'
+          ? 'UNADMITTED / READ-ONLY'
+          : 'AUTHORITY UNSPECIFIED / READ-ONLY';
       chip.title = snapshot.meta.disclaimer;
     } catch {
       /* snapshot not loaded yet */

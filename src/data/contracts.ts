@@ -377,6 +377,91 @@ export interface EntityState {
 }
 
 // ------------------------------------------------------------------
+// Governed evidence overlay — read-only evidence bound to a projection
+// ------------------------------------------------------------------
+
+export type GovernedJsonValue = null | boolean | number | string | GovernedJsonValue[] | { [key: string]: GovernedJsonValue };
+
+export interface GovernedGraphNode {
+  id: string;
+  tenantId: string;
+  kind: 'entity' | 'observation' | 'model' | 'transformation' | 'constraint' | 'certificate' | 'decision' | 'outcome';
+  contentDigest: string;
+  sourceObservationIds: string[];
+  partial: boolean;
+  attributes: Record<string, GovernedJsonValue>;
+}
+
+export interface GovernedGraphEdge {
+  id: string;
+  tenantId: string;
+  kind: 'observes' | 'input-to' | 'output-of' | 'derives-from' | 'constrains' | 'certifies' | 'conflicts-with' | 'corrects' | 'acted-on' | 'resulted-in';
+  from: string;
+  to: string;
+  sourceObservationIds: string[];
+  attributes: Record<string, GovernedJsonValue>;
+}
+
+export interface GovernedGraphRetrieval {
+  contract: 'governed-system-graph.retrieval.v1';
+  graphDigest: string;
+  query: {
+    seedNodeIds: string[];
+    direction: 'incoming' | 'outgoing' | 'both';
+    maxDepth: number;
+    maxNodes: number;
+    edgeKinds?: GovernedGraphEdge['kind'][];
+  };
+  nodes: GovernedGraphNode[];
+  edges: GovernedGraphEdge[];
+  depthByNode: Record<string, number>;
+  truncated: boolean;
+  standing: 'UNADMITTED';
+  authoritative: false;
+}
+
+export interface GovernedSettlementObservation {
+  id: string;
+  subject: string;
+  predicate: string;
+  value: number | string | null;
+  presence: 'present' | 'missing' | 'partial' | 'conflict';
+  unit: string | null;
+  digest: string;
+  observationTime: string | null;
+  observationScale: string | null;
+  observationInterval: { start: string; end: string; scale: string } | null;
+  receiptTime: string | null;
+  uncertainty: string | null;
+  coverage: { status: 'complete' | 'partial' | 'unknown'; observed: string[]; missing: string[]; note: string | null };
+  conflictsWith: string[];
+  sourceKind: string | null;
+  sourceIds: string[];
+  producer: { tool: string; version: string; library: string | null; libraryVersion: string | null } | null;
+  assumptions: string[];
+}
+
+export interface GovernedSettlementSummary {
+  tenantId: string;
+  decisionId: string;
+  stage: 'candidate' | 'quoted' | 'booked' | 'monitoring' | 'exception' | 'reconciled';
+  recordedObservationIds: string[];
+  absentMetrics: string[];
+  observations: GovernedSettlementObservation[];
+}
+
+export interface GovernedTwinOverlay {
+  contract: 'twin.governed-overlay.v1';
+  tenantId: string;
+  graphRetrievals: GovernedGraphRetrieval[];
+  settlements: GovernedSettlementSummary[];
+  sourceObservationIds: string[];
+  standing: 'UNADMITTED';
+  authoritative: false;
+  overlayDigest: string;
+}
+
+// ------------------------------------------------------------------
 // World snapshot — what a provider hands the renderer
 // ------------------------------------------------------------------
 

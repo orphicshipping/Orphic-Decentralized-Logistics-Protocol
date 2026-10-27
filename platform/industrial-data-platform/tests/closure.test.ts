@@ -175,7 +175,7 @@ test("journal migration keeps native lines and does not cut over", () => {
     if (rehearsal.outcome === "not-executed") {
       assert.equal(rehearsal.reason, "postgresql-client-absent")
     } else {
-      assert.equal(rehearsal.outcome, "demonstrated")
+      assert.equal(rehearsal.outcome, "demonstrated", JSON.stringify(rehearsal))
       assert.equal(rehearsal.environment, "local")
       assert.equal(rehearsal.idempotentReimport, true)
       assert.equal(rehearsal.interruptionRolledBack, true)

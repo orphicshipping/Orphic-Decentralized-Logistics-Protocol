@@ -6,13 +6,16 @@ This package deploys a single-corridor, single-commodity shadow pilot. It cannot
 
 ```bash
 cp deploy/pilot/.env.pilot.example deploy/pilot/.env.pilot
-scripts/create-pilot-secrets.sh
+PILOT_TWIN_OIDC_CLIENT_SECRET_FILE=/secure/path/twin-client-secret \
+  scripts/create-pilot-secrets.sh
 set -a; source deploy/pilot/.env.pilot; set +a
 npm run pilot:images
 set -a; source deploy/pilot/.image-digests.env; set +a
 ```
 
 `pilot:images` records the local content IDs in the ignored `image-lock.json` and generates an ignored Compose override that removes build instructions. Push images to an approved registry and replace local content IDs with registry manifest digests before a remote deployment.
+
+Register the exact `${PILOT_TWIN_PUBLIC_URL}/oauth2/callback` URI with the identity provider before startup. The supplied client-secret file is copied into the pilot secret directory; it is never accepted through a Vite variable or written to an image. The identity provider must issue API access tokens with the configured pilot audience, tenant claim, and `pilot:twin-read` role. `twin_cookie_secret` signs the Secure HttpOnly browser ticket. OAuth tokens stay in the memory-only `twin-auth-session` service on its dedicated internal network, so a browser never stores token material and a session-service restart safely signs everyone out.
 
 On a builder behind an intercepting proxy, provide the proxy settings and CA file to BuildKit:
 
@@ -31,7 +34,7 @@ The default dependency source is `https://registry.npmjs.org/`. During a registr
 
 Each service build retries transient registry failures three times by default while retaining the BuildKit cache. Use `PILOT_BUILD_ATTEMPTS` (1–10) and `PILOT_BUILD_RETRY_SECONDS` (0–60) to tune the bounded retry policy.
 
-Builders that resolve approved base images ahead of time can set `PILOT_NODE_BASE_IMAGE`, `PILOT_PYTHON_BASE_IMAGE`, `PILOT_RUST_BASE_IMAGE`, and `PILOT_JULIA_BASE_IMAGE` to immutable local image IDs or approved registry digests. The defaults remain the version-pinned public tags. Record the resolved base digests with the release evidence; never substitute an unverified mutable tag.
+Builders can set `PILOT_NODE_BASE_IMAGE`, `PILOT_PYTHON_BASE_IMAGE`, `PILOT_RUST_BASE_IMAGE`, and `PILOT_JULIA_BASE_IMAGE` to approved immutable local image IDs or registry digests. The committed public defaults are pinned by tag and manifest digest. Record the resolved base digests with the release evidence; never substitute an unverified mutable tag.
 
 The Julia worker loads packages and compiled code from the immutable `/opt/julia-depot` before consulting its writable `/tmp` scratch depot. This keeps read-only execution independent of executable temporary storage.
 
@@ -44,6 +47,8 @@ npm run pilot:verify-images
 npm run pilot:rehearse-images
 npm run pilot:scan-images
 ```
+
+The direct Node fixture rehearsal can validate catalog coverage on the host, but only `pilot:rehearse-images` executes each runtime through its locked container image. Retain the multi-runtime image receipt with the exact image lock used for deployment.
 
 `pilot:verify-images` adapts the forbidden-path and reverse-runtime-file checks from Notations State Ledger commit `4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec`. Worker images use explicit runtime allowlists and fail verification if development evidence, tests, documentation, local configuration, or a required executed/read file is misplaced.
 
@@ -63,7 +68,16 @@ docker compose -f deploy/pilot/compose.yml -f deploy/pilot/compose.images.yml up
 
 The local S3 rehearsal is optional and isolated behind `--profile local-object-storage`; it uses a pinned SeaweedFS S3 service and the immutable Node worker to create and verify the versioned, object-locked bucket. It is not a dependency of the app, workers, installation, backup, or recovery paths. Cloudflare R2 remains the production object-storage path.
 
-The published port is `4317`. PostgreSQL, the outbox publisher, and Prometheus stay on the internal network. Workers additionally receive an egress network so they can reach the configured R2 endpoint. OIDC is the only accepted pilot identity. Legacy fixture-token APIs return `404` when `PILOT_DEPLOYMENT=true`.
+Start and complete local bucket initialization before installing the pilot or starting workers:
+
+```bash
+docker compose -f deploy/pilot/compose.yml --profile local-object-storage up -d minio
+docker compose -f deploy/pilot/compose.yml --profile local-object-storage run --rm minio-init
+```
+
+The local object server uses only the internal backend network; its loopback port remains available for host-side rehearsal without creating a second container interface.
+
+The platform API remains published on `4317` for controlled API clients. The browser twin binds `127.0.0.1:4320` for an approved TLS terminator and authenticates every UI and projection request through the pinned `twin-auth` OIDC gateway. PostgreSQL, the outbox publisher, and Prometheus stay on the internal network. Credential-bearing worker supervisors receive the database and R2 networks needed for custody. Each supervisor dispatches over a dedicated Unix-domain socket volume to a separate executor container with no secrets and `network_mode: none`. Executors are single-job services with read-only roots and runtime-specific CPU, memory, and process caps. A root-only bootstrap creates the supervisor-owned socket, then drops irreversibly to a distinct runtime identity with zero effective capabilities before accepting a request; kernel code cannot open or replace the socket. OIDC is the only accepted pilot identity. Legacy fixture-token APIs return `404` when `PILOT_DEPLOYMENT=true`.
 
 ## Storage
 
@@ -73,17 +87,27 @@ The published port is `4317`. PostgreSQL, the outbox publisher, and Prometheus s
 - Every result is encrypted with AES-256-GCM before upload. The tenant prefix, plaintext digest, IV, and authentication tag are bound to the retained envelope.
 - Host volumes require encrypted disks in the deployment environment. Application encryption does not replace host or managed-volume encryption.
 
-R2 uses external bucket locks rather than S3 Object Lock headers. The application refuses an R2 configuration without `PILOT_OBJECT_RETENTION_POLICY_ID`, and `pilot:verify-r2` must observe an encrypted round trip plus rejected deletion before the storage gate passes.
+R2 uses external bucket locks rather than S3 Object Lock headers. The application refuses an R2 configuration without `PILOT_OBJECT_RETENTION_POLICY_ID`, and `pilot:verify-r2` must observe an encrypted round trip, atomic conditional creation, and rejected deletion before the storage gate passes.
+
+## Governed observation and compute intake
+
+An OIDC access token with the configured audience, authenticated tenant claim, and `pilot:observation-retain` role can submit one Observation at a time to `POST /api/pilot/observations`. The body is exactly `{ "observation": { ... } }`; the Observation needs a bounded `id`. The service supplies the tenant custody fields, digest, content-addressed key, `UNADMITTED` standing, and `authoritative: false`. It refuses cross-tenant identities and stronger authority claims anywhere in the submitted object. The response's `observationId` and `observationDigest` form the source-evidence binding used by covariance, affine-reconciliation, and system-graph requests to `POST /api/pilot/compute` with the separate `pilot:compute` role.
+
+Settlement compute is admitted to a non-leaseable staged row before its decision envelope is written. Only the exact immutable envelope digest can activate that row. A failed object write therefore cannot reach a worker, and repeating the same idempotency key resumes retention and activation. Staged rows count toward the tenant's queue quota. Observation retention and compute results remain evidence and derived products; neither endpoint admits canonical state or authorizes an operational decision.
 
 ## Operations
 
-Run `npm run pilot:backup` for an encrypted PostgreSQL and object snapshot. Run `npm run pilot:restore -- BACKUP.tar.enc` for an isolated PostgreSQL restore rehearsal. The restore command never targets the live database.
+Run `npm run pilot:backup` for an encrypted PostgreSQL, encrypted-object, and authoritative-journal snapshot. The journal snapshot validates its hash chain and every retained content-addressed blob before it enters the encrypted archive. Run `npm run pilot:restore -- BACKUP.tar.enc` for an isolated PostgreSQL, object, and journal verification rehearsal. The restore command never targets the live database or journal volume.
+
+Recovery requires the journal-complete backup format. Older PostgreSQL-and-object-only archives are rejected because they cannot re-establish the evidence authority.
 
 Prometheus reads `/api/pilot/metrics` with a secret bearer token. Alerts cover dead letters, queue saturation, and the proposed monthly cost warning. Supply the metrics to the organization alert receiver before declaring operations ready.
 
-`/api/pilot/live` reports process liveness without claiming storage readiness or authority. The container healthcheck uses `/api/pilot/health`, which returns ready only after PostgreSQL and object storage checks pass and returns `draining` after termination begins. The app has a 20-second drain interval inside a 30-second stop window. Worker services receive a 75-second stop window, longer than the declared 60-second maximum kernel timeout.
+`/api/pilot/live` reports process liveness without claiming storage readiness or authority. The container healthcheck uses `/api/pilot/health`, which returns ready only after PostgreSQL and object storage checks pass and returns `draining` after termination begins. The app has a 20-second drain interval inside a 30-second stop window. Worker supervisors receive a 75-second stop window, longer than the declared 60-second contract deadline. The supervisor and executor each enforce the deadline. Every runtime kernel runs in a lease-free subprocess with TERM-to-KILL process-group escalation, so synchronous or signal-resistant work cannot block the credential-bearing supervisor or executor indefinitely.
 
-`pilot:restore` restores PostgreSQL on an isolated internal Docker network and uploads the object snapshot only to the separately credentialed recovery bucket. It verifies every ciphertext hash and publishes no ports. Keep its JSON receipt with the encrypted-backup manifest, R2 verification receipt, bucket-lock evidence, and final image lock.
+For the browser twin, `/live` is Nginx-only liveness. Its `/health` endpoint requires both `twin-auth/ready` and the platform `/api/pilot/health`; `twin-auth` itself requires its isolated session service. An absent session gateway can no longer pass readiness while every browser request fails. The gateway keeps OAuth tokens out of JavaScript and browser storage and overwrites any browser-supplied authorization header before the platform request.
+
+`pilot:restore` restores PostgreSQL on an isolated internal Docker network, verifies the copied journal without mounting the live journal volume, and uploads the object snapshot only to the separately credentialed recovery bucket. It refuses the source endpoint-and-bucket pair, verifies every ciphertext hash, publishes no ports, and reports restored and duplicate object counts from the actual import receipt. Keep its JSON receipt with the encrypted-backup manifest, R2 verification receipt, bucket-lock evidence, and final image lock.
 
 The following checks can run independently once PostgreSQL is healthy:
 
@@ -92,4 +116,4 @@ npm run pilot:verify-isolation
 npm run pilot:verify-postgres-restore
 ```
 
-The first creates no persistent probe data. The second restores a fresh dump into an ephemeral database and never changes the live volume. Neither substitutes for the full encrypted object-store restore command.
+The first creates no persistent probe data and behaviorally exercises a bounded subset of the RLS surface; it does not prove every schema `0005` policy. The second restores a fresh dump into an ephemeral database, requires schema `0005`, at least 15 `scale_runtime` tables, and the current transformation catalog, and never changes the live volume. Neither substitutes for the full encrypted object-store restore command. Retain new receipts after every schema or catalog change; earlier receipts do not qualify the current source tree.

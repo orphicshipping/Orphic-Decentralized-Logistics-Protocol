@@ -26,8 +26,9 @@ async function start(): Promise<void> {
   const presentation = readPresentation(window.location.search);
   document.documentElement.dataset.presentation = presentation;
   if (presentation === 'exhibit') mountExhibitionControls(canvas);
-  const app = new App(configuredProvider(window.location.search));
+  let app: App;
   try {
+    app = new App(configuredProvider(window.location.search));
     await app.boot(canvas, hud, presentation);
   } catch (err) {
     const status = document.getElementById('boot-status');

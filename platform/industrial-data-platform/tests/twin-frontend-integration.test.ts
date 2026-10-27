@@ -3,6 +3,8 @@ import test from "node:test"
 
 import { GovernedPlatformProvider } from "../../../src/data/platform/provider.ts"
 import { buildWorldSnapshot } from "../../../src/data/synthetic/world.ts"
+import { retrieveSystemSubgraph, type SystemGraph } from "../src/scientific/system-graph"
+import { createGovernedTwinOverlay } from "../src/twin/governed-overlay"
 import { createTwinProjection, validateTwinProjection } from "../src/twin/projection"
 
 test("the backend projection producer is accepted by the frontend provider", async () => {
@@ -32,6 +34,16 @@ test("the backend projection producer is accepted by the frontend provider", asy
       status: "active" as const,
     })),
   ]
+  const graph: SystemGraph = {
+    contract: "governed-system-graph.v1",
+    tenantId: "integration-tenant",
+    nodes: [{ id: "evidence-rate", tenantId: "integration-tenant", kind: "observation", contentDigest: `sha256:${"b".repeat(64)}`, sourceObservationIds: ["source-rate"], partial: true, attributes: { amount: 240, capacity: null } }],
+    edges: [],
+  }
+  const governedOverlay = createGovernedTwinOverlay({
+    tenantId: graph.tenantId,
+    graphRetrievals: [retrieveSystemSubgraph(graph, { seedNodeIds: ["evidence-rate"], direction: "both", maxDepth: 0, maxNodes: 1 })],
+  })
   const projection = createTwinProjection({
     tenantId: "integration-tenant",
     projectionId: "current",
@@ -42,6 +54,7 @@ test("the backend projection producer is accepted by the frontend provider", asy
     spatialReference: snapshot.meta.spatialReference,
     snapshot,
     stateRecords,
+    governedOverlay,
   })
   assert.equal(validateTwinProjection(projection).projectionDigest, projection.projectionDigest)
 
@@ -49,6 +62,7 @@ test("the backend projection producer is accepted by the frontend provider", asy
     endpoint: "https://platform.example/api/pilot/twin",
     tenantId: projection.tenantId,
     projectionId: projection.projectionId,
+    accessToken: () => "integration-access-token",
     fetcher: async (input, init) => {
       const url = new URL(String(input))
       const headers = new Headers(init?.headers)
@@ -67,8 +81,10 @@ test("the backend projection producer is accepted by the frontend provider", asy
 
   const loaded = await provider.load()
   assert.equal(loaded.meta.label, snapshot.meta.label)
+  assert.equal(provider.projectionAuthority(), "UNADMITTED")
   assert.equal(loaded.meta.spatialReference.horizontalCrs, "OGC:CRS84")
   for (const state of stateRecords) {
     assert.equal(provider.stateAt(state.entityId, loaded.timeRange.now).entityId, state.entityId)
   }
+  assert.deepEqual(provider.governedEvidence(), JSON.parse(JSON.stringify(governedOverlay)))
 })

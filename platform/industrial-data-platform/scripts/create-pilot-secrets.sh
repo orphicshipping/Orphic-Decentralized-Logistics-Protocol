@@ -19,8 +19,12 @@ random_hex() {
   openssl rand -hex "$1"
 }
 
+worker_runtimes=(node python rust julia)
+
 write_secret postgres_admin_password "$(random_hex 24)"
-write_secret postgres_worker_password "$(random_hex 24)"
+for runtime in "${worker_runtimes[@]}"; do
+  write_secret "postgres_worker_${runtime}_password" "$(random_hex 24)"
+done
 write_secret postgres_publisher_password "$(random_hex 24)"
 write_secret postgres_api_password "$(random_hex 24)"
 write_secret postgres_metrics_password "$(random_hex 24)"
@@ -34,9 +38,20 @@ write_secret restore_object_secret_key "$(random_hex 32)"
 write_secret object_encryption_key "$(openssl rand -base64 32 | tr -d '\n')"
 write_secret backup_encryption_key "$(openssl rand -base64 32 | tr -d '\n')"
 write_secret metrics_token "$(random_hex 32)"
+write_secret twin_cookie_secret "$(openssl rand -base64 32 | tr -d '\n')"
+if [[ ! -e "${secret_dir}/twin_oidc_client_secret" ]]; then
+  oidc_client_secret_source="${PILOT_TWIN_OIDC_CLIENT_SECRET_FILE:-}"
+  if [[ -z "${oidc_client_secret_source}" || ! -r "${oidc_client_secret_source}" ]]; then
+    printf 'PILOT_TWIN_OIDC_CLIENT_SECRET_FILE must name the readable secret issued for the twin OIDC client.\n' >&2
+    exit 1
+  fi
+  cp "${oidc_client_secret_source}" "${secret_dir}/twin_oidc_client_secret"
+fi
 
 write_secret postgres_admin_url "postgresql://pilot_admin:$(cat "${secret_dir}/postgres_admin_password")@postgres:5432/pilot"
-write_secret postgres_worker_url "postgresql://pilot_worker:$(cat "${secret_dir}/postgres_worker_password")@postgres:5432/pilot"
+for runtime in "${worker_runtimes[@]}"; do
+  write_secret "postgres_worker_${runtime}_url" "postgresql://pilot_worker_${runtime}:$(cat "${secret_dir}/postgres_worker_${runtime}_password")@postgres:5432/pilot"
+done
 write_secret postgres_publisher_url "postgresql://pilot_publisher:$(cat "${secret_dir}/postgres_publisher_password")@postgres:5432/pilot"
 write_secret postgres_api_url "postgresql://pilot_api:$(cat "${secret_dir}/postgres_api_password")@postgres:5432/pilot"
 write_secret postgres_metrics_url "postgresql://pilot_metrics:$(cat "${secret_dir}/postgres_metrics_password")@postgres:5432/pilot"

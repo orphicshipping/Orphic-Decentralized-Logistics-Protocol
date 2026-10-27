@@ -5,6 +5,7 @@ import {
 } from "@aws-sdk/client-s3"
 import { randomUUID } from "node:crypto"
 
+import { isFoundationError } from "../src/foundation/canonical"
 import { loadObjectStoreConfig } from "../src/pilot/config"
 import { PilotObjectStore } from "../src/pilot/object-store"
 
@@ -22,6 +23,20 @@ async function main(): Promise<void> {
   const retained = await objects.putJson(tenantId, key, { contract: "pilot.r2-verification.v1", marker })
   const readback = await objects.getJson<{ marker: string }>(tenantId, key)
   if (readback.marker !== marker) throw new Error("R2 encrypted readback did not match the retained probe.")
+  const conditionalKey = `verification/conditional-${randomUUID()}.json`
+  const conditionalWrites = await Promise.allSettled([
+    objects.putJson(tenantId, conditionalKey, { contract: "pilot.r2-conditional-create.v1", candidate: "a" }),
+    objects.putJson(tenantId, conditionalKey, { contract: "pilot.r2-conditional-create.v1", candidate: "b" }),
+  ])
+  const rejected = conditionalWrites.filter((result) => result.status === "rejected")
+  if (conditionalWrites.filter((result) => result.status === "fulfilled").length !== 1
+    || rejected.length !== 1
+    || !isFoundationError(rejected[0]?.reason)
+    || rejected[0].reason.code !== "object-conflict") {
+    throw new Error("R2 did not enforce atomic conditional creation for an immutable object key.")
+  }
+  const conditionalReadback = await objects.getJson<{ candidate: string }>(tenantId, conditionalKey)
+  if (conditionalReadback.candidate !== "a" && conditionalReadback.candidate !== "b") throw new Error("R2 conditional-create readback was invalid.")
 
   const client = new S3Client({
     endpoint: config.endpoint,
@@ -49,6 +64,7 @@ async function main(): Promise<void> {
     bucket: config.bucket,
     key: retained.key,
     encryptedRoundTrip: "passed",
+    conditionalCreate: "passed",
     retentionPolicyId: config.retentionPolicyId,
     deleteRejected,
     stillPresent,

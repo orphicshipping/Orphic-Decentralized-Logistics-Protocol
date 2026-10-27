@@ -10,9 +10,12 @@
 import type {
   EntityId,
   EntityState,
+  GovernedTwinOverlay,
   Timestamp,
   WorldSnapshot,
 } from './contracts';
+
+export type ProjectionAuthority = 'SYNTHETIC' | 'UNADMITTED' | 'UNSPECIFIED';
 
 export interface ViewportQuery {
   /** [west, south, east, north] in degrees. */
@@ -35,6 +38,12 @@ export interface SpatialDataProvider {
    * Deterministic for a given (entityId, t) so scrubbing is stable.
    */
   stateAt(entityId: EntityId, t: Timestamp): EntityState;
+
+  /** Exact authority carried by the loaded projection; never inferred from provenance. */
+  projectionAuthority?(): ProjectionAuthority;
+
+  /** Optional evidence graph and operational outcomes bound to the loaded projection. */
+  governedEvidence?(): GovernedTwinOverlay | null;
 
   /**
    * Optional viewport-scoped incremental fetch. Not implemented by

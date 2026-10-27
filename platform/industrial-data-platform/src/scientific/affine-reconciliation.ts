@@ -42,6 +42,7 @@ export type AffineReconciliationReceipt = {
   preResidual: number[]
   postResidual: number[] | null
   correction: number[] | null
+  constraintIds: string[]
   reconciled: {
     estimate: number[]
     covariance: CovarianceArtifact
@@ -62,8 +63,11 @@ const PIVOT_TOLERANCE = 1e-12
  * It does not discover a law, admit its evidence, or authorize the result.
  */
 export function reconcileAffineState(request: AffineReconciliationRequest): AffineReconciliationReceipt {
-  if (request.contract !== "governed-affine-reconciliation.request.v1" || !request.operationId.trim() || !request.operationVersion.trim()) {
+  if (!plain(request) || request.contract !== "governed-affine-reconciliation.request.v1" || !bounded(request.operationId) || !bounded(request.operationVersion)) {
     throw new FoundationError("affine-request", "Affine reconciliation needs a versioned operation identity.")
+  }
+  if (!bounded(request.candidateId) || !bounded(request.outputCovarianceId) || !Array.isArray(request.estimate) || !Array.isArray(request.constraints)) {
+    throw new FoundationError("affine-request", "Affine reconciliation needs bounded candidate/output identities, an estimate, and constraints.")
   }
   const covariance = validateCovarianceArtifact(request.covariance)
   const dimension = request.estimate.length
@@ -71,6 +75,9 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
     throw new FoundationError("affine-dimension", `Candidate dimension must be from 1 through ${MAX_STATE_DIMENSION} and match covariance order.`)
   }
   finiteVector(request.estimate, "candidate estimate")
+  if (request.estimate.some((value, index) => value !== covariance.referenceValues[index])) {
+    throw new FoundationError("affine-reference", "The candidate estimate must match the covariance reference values.")
+  }
   if (request.constraints.length < 1 || request.constraints.length > MAX_CONSTRAINTS) {
     throw new FoundationError("affine-constraints", `Constraint count must be from 1 through ${MAX_CONSTRAINTS}.`)
   }
@@ -79,13 +86,17 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
   }
   const ids = new Set<string>()
   for (const constraint of request.constraints) {
-    if (!constraint.id.trim() || ids.has(constraint.id)) throw new FoundationError("affine-constraint", "Constraint identities must be unique and non-empty.")
+    if (!plain(constraint) || !bounded(constraint.id) || ids.has(constraint.id)) throw new FoundationError("affine-constraint", "Constraint identities must be unique and bounded.")
     ids.add(constraint.id)
-    if (constraint.exact !== true || !constraint.unit.trim()) throw new FoundationError("affine-constraint", `Constraint ${constraint.id} is not an exact, unit-declared law.`)
-    if (constraint.coefficients.length !== dimension) throw new FoundationError("affine-shape", `Constraint ${constraint.id} does not follow the state order.`)
+    if (constraint.exact !== true || !bounded(constraint.unit)) throw new FoundationError("affine-constraint", `Constraint ${constraint.id} is not an exact, unit-declared law.`)
+    if (!Array.isArray(constraint.coefficients) || constraint.coefficients.length !== dimension) throw new FoundationError("affine-shape", `Constraint ${constraint.id} does not follow the state order.`)
     finiteVector(constraint.coefficients, `constraint ${constraint.id}`)
     if (!Number.isFinite(constraint.rightHandSide)) throw new FoundationError("affine-number", `Constraint ${constraint.id} has a non-finite right-hand side.`)
-    if (new Set(constraint.sourceObservationIds).size !== constraint.sourceObservationIds.length || constraint.sourceObservationIds.some((id) => !id.trim())) {
+    if (constraint.coefficients.some((coefficient: number, index: number) => coefficient !== 0 && covariance.units[index] !== constraint.unit)) {
+      throw new FoundationError("affine-unit", `Constraint ${constraint.id} combines a state quantity without a declared unit conversion.`)
+    }
+    if (!Array.isArray(constraint.sourceObservationIds) || constraint.sourceObservationIds.length < 1 || constraint.sourceObservationIds.length > 1_000
+      || new Set(constraint.sourceObservationIds).size !== constraint.sourceObservationIds.length || constraint.sourceObservationIds.some((id: string) => !bounded(id))) {
       throw new FoundationError("affine-lineage", `Constraint ${constraint.id} has invalid source lineage.`)
     }
   }
@@ -97,6 +108,7 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
   const innovationCovariance = multiply(multiply(constraintMatrix, covarianceMatrix), transpose(constraintMatrix))
   const innovationInverse = inverse(innovationCovariance)
   const normalizedResidual = dot(residual, multiplyVector(innovationInverse, residual)) / request.constraints.length
+  if (!Number.isFinite(normalizedResidual)) throw new FoundationError("affine-number", "The normalized residual is not finite.")
   const sourceObservationIds = [...new Set([
     ...covariance.sourceObservationIds,
     ...request.constraints.flatMap((constraint) => constraint.sourceObservationIds),
@@ -112,6 +124,7 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
     normalizedResidual,
     threshold: request.normalizedResidualHoldAbove,
     preResidual: residual,
+    constraintIds: request.constraints.map((constraint) => constraint.id),
     sourceObservationIds,
     limitations: [
       "Constraint validity is declared by the caller and is not established by reconciliation.",
@@ -135,7 +148,7 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
     referenceValues: estimate,
     matrix: reconciledMatrix,
     sourceObservationIds,
-    assumptions: [...covariance.assumptions, ...request.constraints.map((constraint) => `exact affine constraint ${constraint.id}`)],
+    assumptions: [...covariance.assumptions],
   }
   validateCovarianceArtifact(reconciledCovariance)
   const postResidual = subtract(multiplyVector(constraintMatrix, estimate), rightHandSide).map(cleanNumber)
@@ -227,4 +240,12 @@ function cleanSymmetry(matrix: number[][]): void {
 
 function cleanNumber(value: number): number {
   return Math.abs(value) < 1e-12 ? 0 : value
+}
+
+function bounded(value: unknown, maximum = 256): value is string {
+  return typeof value === "string" && value.trim() === value && value.length > 0 && value.length <= maximum && !/[\u0000-\u001f\u007f]/.test(value)
+}
+
+function plain(value: unknown): boolean {
+  return value !== null && typeof value === "object" && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype
 }

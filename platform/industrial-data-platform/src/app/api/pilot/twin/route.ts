@@ -3,7 +3,7 @@ import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
 import { PilotObjectStore } from "@/pilot/object-store"
 import { PostgresComputeStore } from "@/scaling/postgres"
-import { validateTwinProjection } from "@/twin/projection"
+import { isTwinProjectionId, validateTwinProjection } from "@/twin/projection"
 
 export const dynamic = "force-dynamic"
 
@@ -40,6 +40,6 @@ export async function GET(request: Request) {
 }
 
 function identifier(value: unknown, name: string): string {
-  if (typeof value !== "string" || !/^[a-z0-9][a-z0-9_.-]{1,127}$/i.test(value)) throw new FoundationError("pilot-input", `${name} must be a bounded identifier.`)
+  if (!isTwinProjectionId(value)) throw new FoundationError("pilot-input", `${name} must be a bounded identifier.`)
   return value
 }

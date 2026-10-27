@@ -54,7 +54,12 @@ export function createLayerPanel(api: AppApi): { el: HTMLElement } {
   context.className = 'pe-lp-context';
   const authority = document.createElement('span');
   authority.className = 'pe-lp-authority';
-  authority.textContent = 'READ-ONLY PROJECTION';
+  const authorityLabel = api.store.projectionAuthority();
+  authority.textContent = authorityLabel === 'SYNTHETIC'
+    ? 'SYNTHETIC / DEMO'
+    : authorityLabel === 'UNADMITTED'
+      ? 'UNADMITTED / READ-ONLY'
+      : 'AUTHORITY UNSPECIFIED / READ-ONLY';
   const provider = document.createElement('strong');
   provider.className = 'pe-lp-provider';
   provider.textContent = api.store.snapshot.meta.label;

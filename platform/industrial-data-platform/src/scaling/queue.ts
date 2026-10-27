@@ -29,9 +29,11 @@ export type ComputeJob = {
   maxAttempts: number
   availableAt: string
   leaseOwner: string | null
+  leaseToken: string | null
   leaseUntil: string | null
   outputDigest: string | null
   outputObservationIds: string[]
+  outputArtifactIds: string[]
   outputAdmission: "UNADMITTED"
   errorCode: string | null
   errorDetail: string | null
@@ -45,6 +47,7 @@ export type ComputeOutboxEvent = {
   jobId: string
   topic: "compute.completed" | "compute.dead-letter"
   payload: Record<string, unknown>
+  leaseToken: string | null
   publishedAt: string | null
   attempts: number
 }
@@ -136,9 +139,11 @@ export class ReferenceComputeQueue {
       maxAttempts,
       availableAt: now,
       leaseOwner: null,
+      leaseToken: null,
       leaseUntil: null,
       outputDigest: null,
       outputObservationIds: [],
+      outputArtifactIds: [],
       outputAdmission: "UNADMITTED",
       errorCode: null,
       errorDetail: null,
@@ -167,6 +172,7 @@ export class ReferenceComputeQueue {
       state: "leased",
       attempt: job.attempt + 1,
       leaseOwner: workerId,
+      leaseToken: randomUUID(),
       leaseUntil: new Date(now.getTime() + this.leaseMs).toISOString(),
       updatedAt: now.toISOString(),
     }
@@ -176,27 +182,28 @@ export class ReferenceComputeQueue {
     return clone(updated)
   }
 
-  heartbeat(jobId: string, workerId: string): ComputeJob {
-    const job = this.ownedLease(jobId, workerId)
+  heartbeat(jobId: string, workerId: string, leaseToken: string): ComputeJob {
+    const job = this.ownedLease(jobId, workerId, leaseToken)
     const now = this.clock()
     const updated = { ...job, leaseUntil: new Date(now.getTime() + this.leaseMs).toISOString(), updatedAt: now.toISOString() }
     this.records.set(jobId, updated)
     return clone(updated)
   }
 
-  complete(jobId: string, workerId: string, output: { digest: string; observationIds: string[] }): ComputeJob {
-    const job = this.ownedLease(jobId, workerId)
-    if (!/^[a-f0-9]{64}$/i.test(output.digest) || output.observationIds.length === 0 || output.observationIds.some((id) => !id)) {
-      throw new FoundationError("compute-output", "A compute result needs a SHA-256 digest and output observation lineage.")
-    }
+  complete(jobId: string, workerId: string, leaseToken: string, output: { digest: string; observationIds: string[]; artifactIds: string[] }): ComputeJob {
+    const job = this.ownedLease(jobId, workerId, leaseToken)
+    if (!/^[a-f0-9]{64}$/i.test(output.digest)) throw new FoundationError("compute-output", "A compute result needs a SHA-256 digest and typed output lineage.")
+    const typed = normalizeComputeOutputIds(output.observationIds, output.artifactIds)
     const now = this.clock().toISOString()
     const updated: ComputeJob = {
       ...job,
       state: "succeeded",
       leaseOwner: null,
+      leaseToken: null,
       leaseUntil: null,
       outputDigest: output.digest.toLowerCase(),
-      outputObservationIds: [...new Set(output.observationIds)],
+      outputObservationIds: typed.observationIds,
+      outputArtifactIds: typed.artifactIds,
       outputAdmission: "UNADMITTED",
       errorCode: null,
       errorDetail: null,
@@ -210,15 +217,16 @@ export class ReferenceComputeQueue {
       tenantId: job.tenantId,
       jobId,
       topic: "compute.completed",
-      payload: { jobId, outputDigest: updated.outputDigest, outputObservationIds: updated.outputObservationIds, admission: "UNADMITTED" },
+      payload: { jobId, outputDigest: updated.outputDigest, outputObservationIds: updated.outputObservationIds, outputArtifactIds: updated.outputArtifactIds, admission: "UNADMITTED" },
+      leaseToken: null,
       publishedAt: null,
       attempts: 0,
     })
     return clone(updated)
   }
 
-  fail(jobId: string, workerId: string, error: { code: string; detail: string }): ComputeJob {
-    const job = this.ownedLease(jobId, workerId)
+  fail(jobId: string, workerId: string, leaseToken: string, error: { code: string; detail: string }): ComputeJob {
+    const job = this.ownedLease(jobId, workerId, leaseToken)
     if (!error.code || !error.detail) throw new FoundationError("compute-error", "A failed compute attempt needs a code and detail.")
     const now = this.clock()
     const dead = job.attempt >= job.maxAttempts
@@ -227,6 +235,7 @@ export class ReferenceComputeQueue {
       state: dead ? "dead-letter" : "retry",
       availableAt: dead ? job.availableAt : new Date(now.getTime() + this.retryDelay(job.attempt)).toISOString(),
       leaseOwner: null,
+      leaseToken: null,
       leaseUntil: null,
       errorCode: error.code,
       errorDetail: error.detail,
@@ -250,6 +259,7 @@ export class ReferenceComputeQueue {
         state: dead ? "dead-letter" : "retry",
         availableAt: dead ? job.availableAt : now.toISOString(),
         leaseOwner: null,
+        leaseToken: null,
         leaseUntil: null,
         errorCode: "lease-expired",
         errorDetail: "The worker lease expired before completion.",
@@ -267,7 +277,7 @@ export class ReferenceComputeQueue {
   cancel(jobId: string): ComputeJob {
     const job = this.job(jobId)
     if (job.state === "succeeded" || job.state === "dead-letter") throw new FoundationError("compute-terminal", "A terminal compute job cannot be cancelled.")
-    const updated = { ...job, state: "cancelled" as const, leaseOwner: null, leaseUntil: null, updatedAt: this.clock().toISOString() }
+    const updated = { ...job, state: "cancelled" as const, leaseOwner: null, leaseToken: null, leaseUntil: null, updatedAt: this.clock().toISOString() }
     this.records.set(jobId, updated)
     if (job.state === "queued" || job.state === "retry") this.adjust(this.queuedCounts, job.tenantId, -1)
     if (job.state === "leased") this.adjust(this.activeCounts, job.tenantId, -1)
@@ -314,9 +324,9 @@ export class ReferenceComputeQueue {
     else counts.set(tenantId, value)
   }
 
-  private ownedLease(jobId: string, workerId: string): ComputeJob {
+  private ownedLease(jobId: string, workerId: string, leaseToken: string): ComputeJob {
     const job = this.job(jobId)
-    if (job.state !== "leased" || job.leaseOwner !== workerId || !job.leaseUntil || Date.parse(job.leaseUntil) <= this.clock().getTime()) {
+    if (!leaseToken || job.state !== "leased" || job.leaseOwner !== workerId || job.leaseToken !== leaseToken || !job.leaseUntil || Date.parse(job.leaseUntil) <= this.clock().getTime()) {
       throw new FoundationError("compute-lease", "The worker does not hold an active lease for this compute job.", 409)
     }
     return job
@@ -335,10 +345,29 @@ export class ReferenceComputeQueue {
       jobId: job.id,
       topic: "compute.dead-letter",
       payload: { jobId: job.id, errorCode: job.errorCode, attempts: job.attempt },
+      leaseToken: null,
       publishedAt: null,
       attempts: 0,
     })
   }
+}
+
+export function normalizeComputeOutputIds(observationValues: readonly string[], artifactValues: readonly string[]): { observationIds: string[]; artifactIds: string[] } {
+  if (!Array.isArray(observationValues) || !Array.isArray(artifactValues) || observationValues.length + artifactValues.length < 1
+    || observationValues.length + artifactValues.length > 1_000) {
+    throw new FoundationError("compute-output", "A compute result must name from 1 through 1,000 typed outputs.")
+  }
+  const valid = (id: unknown): id is string => typeof id === "string" && id.trim() === id && id.length > 0 && id.length <= 512 && !/[\u0000-\u001f\u007f]/.test(id)
+  if (observationValues.some((id) => !valid(id)) || artifactValues.some((id) => !valid(id))) {
+    throw new FoundationError("compute-output", "Compute output identities must be bounded strings.")
+  }
+  const observationIds = [...new Set(observationValues)]
+  const artifactIds = [...new Set(artifactValues)]
+  const observations = new Set(observationIds)
+  if (artifactIds.some((id) => observations.has(id))) {
+    throw new FoundationError("compute-output", "One output identity cannot be both an observation and an artifact.")
+  }
+  return { observationIds, artifactIds }
 }
 
 function positiveInteger(value: number, label: string): number {

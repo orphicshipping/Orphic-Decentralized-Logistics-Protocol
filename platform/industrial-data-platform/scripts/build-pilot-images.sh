@@ -37,6 +37,11 @@ export PILOT_RELEASE="${release}"
 export PILOT_OIDC_ISSUER="${PILOT_OIDC_ISSUER:-https://identity.invalid/}"
 export PILOT_OIDC_AUDIENCE="${PILOT_OIDC_AUDIENCE:-pilot-build}"
 export PILOT_OIDC_JWKS_URL="${PILOT_OIDC_JWKS_URL:-https://identity.invalid/.well-known/jwks.json}"
+# Compose interpolates the whole release definition even when `build` targets a
+# single service. These inert values make image construction independent of a
+# live IdP registration; deployment still requires the operator's real values.
+export PILOT_TWIN_OIDC_CLIENT_ID="${PILOT_TWIN_OIDC_CLIENT_ID:-pilot-build}"
+export PILOT_TWIN_PUBLIC_URL="${PILOT_TWIN_PUBLIC_URL:-https://twin.invalid}"
 export PILOT_NODE_IMAGE_DIGEST="${placeholder}"
 export PILOT_PYTHON_IMAGE_DIGEST="${placeholder}"
 export PILOT_RUST_IMAGE_DIGEST="${placeholder}"
@@ -52,7 +57,7 @@ if ! [[ "${retry_seconds}" =~ ^[0-9]+$ ]] || (( retry_seconds > 60 )); then
   exit 2
 fi
 
-for service in app worker-node worker-python worker-rust worker-julia; do
+for service in app worker-node worker-python worker-rust worker-julia twin; do
   built=false
   for (( attempt=1; attempt<=build_attempts; attempt+=1 )); do
     if docker compose -f "${compose_file}" build "${service}"; then
@@ -78,6 +83,7 @@ node="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-node:${release
 python="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-python:${release}")"
 rust="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-rust:${release}")"
 julia="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-julia:${release}")"
+twin="$(docker image inspect --format '{{.Id}}' "orphic-real-time-twin:${release}")"
 
 cat > "${repo_root}/deploy/pilot/.image-digests.env" <<EOF
 PILOT_APP_IMAGE_DIGEST=${app}
@@ -85,17 +91,23 @@ PILOT_NODE_IMAGE_DIGEST=${node}
 PILOT_PYTHON_IMAGE_DIGEST=${python}
 PILOT_RUST_IMAGE_DIGEST=${rust}
 PILOT_JULIA_IMAGE_DIGEST=${julia}
+PILOT_TWIN_IMAGE_DIGEST=${twin}
 EOF
 
-node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}" "${app}" "${node}" "${python}" "${rust}" "${julia}"
+node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}" "${app}" "${node}" "${python}" "${rust}" "${julia}" "${twin}"
 cat > "${repo_root}/deploy/pilot/compose.images.yml" <<EOF
 services:
   app: { image: "${app}", build: null }
   reviewer: { image: "${app}" }
   worker-node: { image: "${node}", build: null }
+  kernel-node: { image: "${node}" }
   worker-python: { image: "${python}", build: null }
+  kernel-python: { image: "${python}" }
   worker-rust: { image: "${rust}", build: null }
+  kernel-rust: { image: "${rust}" }
   worker-julia: { image: "${julia}", build: null }
+  kernel-julia: { image: "${julia}" }
+  twin: { image: "${twin}", build: null }
   outbox: { image: "${node}", build: null }
   install: { image: "${node}", build: null }
 EOF

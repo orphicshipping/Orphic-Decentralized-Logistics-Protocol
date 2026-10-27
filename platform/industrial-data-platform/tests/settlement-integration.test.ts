@@ -8,6 +8,7 @@ import { openCase } from "../src/decision/workflow"
 import { isFoundationError } from "../src/foundation/canonical"
 
 const ids = ["pickup", "delivery", "origin-arrival", "origin-departure", "destination-arrival", "destination-departure", "carrier", "accessorial", "revenue", "damage", "rejected"]
+const tenantId = "tenant-a"
 
 function decision() {
   return openCase("case-settlement", COPPER_CANDIDATE, ids.map((id, index) => observe({
@@ -52,7 +53,8 @@ function settlement(): OperationalSettlement {
 }
 
 test("settlement feedback produces traceable transit, dwell, margin, and rejection observations", () => {
-  const captured = captureOperationalSettlement(decision(), settlement())
+  const captured = captureOperationalSettlement(tenantId, decision(), settlement())
+  assert.equal(captured.tenantId, tenantId)
   const byPredicate = new Map(captured.decision.observations.map((row) => [row.predicate, row]))
   assert.equal(byPredicate.get("decision.operational.actual-transit-hours")?.value, 28)
   assert.equal(byPredicate.get("decision.operational.actual-dwell-minutes")?.value, 75)
@@ -69,7 +71,7 @@ test("settlement feedback retains missing outcomes and refuses implicit currency
   const partial = settlement()
   partial.destinationDepartedAt = absent("destination-departure")
   partial.damageCost = absent("damage")
-  const captured = captureOperationalSettlement(decision(), partial)
+  const captured = captureOperationalSettlement(tenantId, decision(), partial)
   const byPredicate = new Map(captured.decision.observations.map((row) => [row.predicate, row]))
   assert.equal(byPredicate.get("decision.operational.actual-dwell-minutes")?.presence, "missing")
   assert.equal(byPredicate.get("decision.operational.realized-margin")?.presence, "missing")
@@ -77,18 +79,43 @@ test("settlement feedback retains missing outcomes and refuses implicit currency
   const conflicted = settlement()
   conflicted.carrierInvoice = observed({ amount: 1200, currency: "USD" }, "carrier")
   assert.throws(
-    () => captureOperationalSettlement(decision(), conflicted),
+    () => captureOperationalSettlement(tenantId, decision(), conflicted),
     (error: unknown) => isFoundationError(error) && error.code === "settlement-currency",
   )
 })
 
 test("operational observation identity covers unit, coverage, and presence", () => {
-  const first = captureOperationalSettlement(decision(), settlement()).decision.observations.find((row) => row.predicate.endsWith("realized-margin"))!
+  const first = captureOperationalSettlement(tenantId, decision(), settlement()).decision.observations.find((row) => row.predicate.endsWith("realized-margin"))!
   const changed = settlement()
   changed.shipperRevenue = observed({ amount: 2200, currency: "USD" }, "revenue")
   changed.carrierInvoice = observed({ amount: 1500, currency: "USD" }, "carrier")
   changed.accessorialCost = observed({ amount: 100, currency: "USD" }, "accessorial")
   changed.damageCost = observed({ amount: 0, currency: "USD" }, "damage")
-  const second = captureOperationalSettlement(decision(), changed).decision.observations.find((row) => row.predicate.endsWith("realized-margin"))!
+  const second = captureOperationalSettlement(tenantId, decision(), changed).decision.observations.find((row) => row.predicate.endsWith("realized-margin"))!
   assert.notEqual(first.digest, second.digest)
+})
+
+test("settlement capture fails closed on malformed, non-canonical, and unretained input", () => {
+  assert.throws(
+    () => captureOperationalSettlement(tenantId, decision(), null as never),
+    (error: unknown) => isFoundationError(error) && error.code === "settlement",
+  )
+  assert.throws(
+    () => captureOperationalSettlement(tenantId, decision(), { ...settlement(), unexpected: true } as never),
+    (error: unknown) => isFoundationError(error) && error.code === "settlement",
+  )
+  assert.throws(
+    () => captureOperationalSettlement(tenantId, decision(), { ...settlement(), knownAt: "2026-09-03T00:00:00Z" }),
+    (error: unknown) => isFoundationError(error) && error.code === "settlement-time",
+  )
+  const unknownSource = settlement()
+  unknownSource.rejected = { ...unknownSource.rejected, sourceIds: ["source-not-retained"] }
+  assert.throws(
+    () => captureOperationalSettlement(tenantId, decision(), unknownSource),
+    (error: unknown) => isFoundationError(error) && error.code === "settlement-lineage",
+  )
+  assert.throws(
+    () => captureOperationalSettlement("tenant/escape", decision(), settlement()),
+    (error: unknown) => isFoundationError(error) && error.code === "settlement-tenant",
+  )
 })

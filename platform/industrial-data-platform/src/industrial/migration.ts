@@ -191,24 +191,27 @@ export function rehearseJournalMigration(input: {
     }
   }
   const url = process.env.CLOSURE_PG_URL
-  if (url) return runAgainst(url, plan, input.blobs, "local")
+  if (url && binary("psql")) return runAgainst(url, plan, input.blobs, "local")
+  if (url) return migrationNotExecuted()
   const server = startIsolatedServer()
-  if (!server) {
-    return {
-      executed: false,
-      outcome: "not-executed",
-      environment: "unconfigured",
-      version: MIGRATION_VERSION,
-      authoritative: "append-only-journal",
-      cutover: "not-authorized",
-      secondAuthoritativeJournal: false,
-      reason: "postgresql-client-absent",
-    }
-  }
+  if (!server) return migrationNotExecuted()
   try {
     return runAgainst(server.url, plan, input.blobs, "local")
   } finally {
     server.stop()
+  }
+}
+
+function migrationNotExecuted(): MigrationRehearsal {
+  return {
+    executed: false,
+    outcome: "not-executed",
+    environment: "unconfigured",
+    version: MIGRATION_VERSION,
+    authoritative: "append-only-journal",
+    cutover: "not-authorized",
+    secondAuthoritativeJournal: false,
+    reason: "postgresql-client-absent",
   }
 }
 

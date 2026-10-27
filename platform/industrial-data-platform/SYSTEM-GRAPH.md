@@ -216,8 +216,8 @@ flowchart TD
 | Capability | State | Current evidence | Completion boundary |
 |---|---|---|---|
 | Transformation laws | ✅ PRESENT | Domain, result, provenance, invariants, and invalidation conditions are enforced | It is a concrete contract system, not a general theorem engine. |
-| Transformation registry | ✅ PRESENT | Six Node, Python, Rust, and Julia contracts carry immutable versions, source/image digests, resource limits, partial-input rules, and forced unadmitted outputs | Registry manifests, scans, signatures, and promotion remain unevidenced. |
-| Compute control plane | 🟡 BOUNDED | PostgreSQL leases, RLS, service roles, quotas, retries, dead letters, lineage, tenant-scoped cache, cost ledger, audit chain, outbox, clean bootstrap, and cross-tenant isolation are exercised | Hosted sizing, multi-node load, and managed service configuration remain open. |
+| Transformation registry | ✅ PRESENT | Eleven Node, Python, Rust, and Julia contracts carry immutable versions, source/image digests, resource declarations, partial-input rules, and forced unadmitted outputs. Compose enforces runtime-level CPU, memory and process ceilings around single-job secret-free executors; contract `timeoutMs` is enforced per job. | `cpuMillis`, `memoryMiB`, and `maxConcurrency` remain scheduling/capacity declarations rather than exact per-process cgroups or local parallelism controls. Registry manifests, scans, signatures, and promotion remain unevidenced. |
+| Compute control plane | 🟡 BOUNDED | PostgreSQL leases, RLS, service roles, quotas, retries, dead letters, typed lineage, tenant-scoped cache, cost ledger, audit chain, outbox, and clean bootstrap are exercised; behavioral cross-tenant coverage exists for the quota/action/audit/review/read subset | A fresh all-policy probe, hosted sizing, multi-node load, and managed service configuration remain open. |
 | Python STAC bridge | ✅ PRESENT | Pydantic validates STAC and emits Observation v2 plus optional spatial bounds | Asset bytes remain separate from catalog metadata. |
 | Rust spatial index | ✅ PRESENT | `rstar` returns bounded, same-frame, lineage-preserving views | Views are explicitly non-authoritative. |
 | Julia delay projection | ✅ PRESENT | Interpolations.jl plus seeded Monte Carlo preserves gaps and emits a lineage-carrying estimate | It interpolates only inside observed linear-reference support. |
@@ -256,10 +256,10 @@ flowchart TD
 | Governance set | ✅ PRESENT | Nine governance documents and twelve seam hashes are inspectable | Governance documents do not grant production authority. |
 | Industrial baseline | ✅ PRESENT | Tree, dependencies, spatial pins, and acceptance gaps are recorded | Hosted deployment and sibling integration are absent. |
 | Operating contract | 🟡 BOUNDED | Required availability, freshness, uncertainty, recovery, cost, and support fields are named | Thresholds lack production workload evidence. |
-| Reproducible checks | 🟡 BOUNDED | Python, Node, PostgreSQL, TypeScript, lint, Compose, standalone production build, and every app/worker image path has passed locally. BuildKit proxy DNS, CA injection, bounded fetches, and low-layer Rust/Julia assembly are automated. | The final ownership/dependency fixes need one simultaneous clean-source five-image lock after the external registries recover. Hosted CI, registry digests, scans, signatures and promotion remain. |
+| Reproducible checks | 🟡 BOUNDED | Python, Node, PostgreSQL, TypeScript, lint, Compose, standalone production build, and every app/worker image path has passed locally. BuildKit proxy DNS, CA injection, bounded fetches, and low-layer Rust/Julia assembly are automated. The release pipeline now includes the twin image. | The final ownership/dependency fixes need one simultaneous clean-source six-image lock after the external registries recover. Hosted CI, registry digests, scans, signatures and promotion remain. |
 | Domain contracts | ✅ PRESENT | Materials and movement records share explicit meaning and fail-closed validation | They are not yet the ledger's only write path. |
-| Storage design | 🟡 BOUNDED | PostgreSQL schema `0004`, 12 RLS policies, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and an isolated PostgreSQL receipt exist | Live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
-| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, five service identities, tenant RLS, hash-chained audit/read events, exact-action reviews/revocations, and durable held proposals are defined | Real providers, named people, reviewed rights, and signed thresholds are absent. |
+| Storage design | 🟡 BOUNDED | PostgreSQL schema `0005`, 14 RLS policies, typed observation/artifact lineage, encrypted tenant object envelopes, Cloudflare R2 bucket-lock mode, provider-neutral backups, recovery-bucket restore, and a schema-aware isolated PostgreSQL verifier exist | The retained PostgreSQL receipt predates `0005`; live R2 buckets/tokens, hosted database volumes, continuous backup, full object restore receipt, and remote custody remain unconfigured. |
+| Authority design | 🟡 BOUNDED | Admission and execution remain separate; pilot OIDC, eight runtime service identities (four runtime-bound workers plus publisher, API, metrics, and reviewer), tenant RLS, hash-chained audit/read events, exact-action reviews/revocations, and durable held proposals are defined | Real providers, named people, reviewed rights, and signed thresholds are absent. |
 | Sibling repositories | ⚪ ABSENT | Pins and dispositions are recorded | Kernel, Ecosystem writes, GAT, WLS, and Cesium are not integrated. |
 | Hosted custody and identity | 🟡 BOUNDED | Deployment contracts, local service roles, OIDC verification, encrypted objects, and backup tooling are present and fail closed | Requires selected hosted services, real IdP/KMS, restore evidence, image provenance, and qualified inputs. |
 | Production release | 🔒 NO-GO | Only an engineering-qualification release can be retained | No production release authority exists. |
@@ -287,16 +287,16 @@ flowchart LR
   class PROD nogo
 ```
 
-The original seven engineering milestone gates still pass. The pilot package adds technical contracts for identity, storage, workers, monitoring, cost, backup, review and held shadow execution. The production app and all four worker images build in the bounded local workspace, and PostgreSQL review/isolation and recovery have executed receipts. Commercial rights, promoted and signed images, hosted providers, object recovery evidence, named owners, approved thresholds, and production authority remain open.
+The original seven engineering milestone gates still pass. The pilot package adds technical contracts for identity, storage, workers, monitoring, cost, backup, review and held shadow execution. Earlier source revisions produced local image-build, PostgreSQL isolation, and PostgreSQL-only recovery evidence. Schema `0005` and the current recovery contract require fresh release receipts before those earlier results can be used for the present source tree. Commercial rights, promoted and signed images, hosted providers, full object recovery evidence, named owners, approved thresholds, and production authority remain open.
 
 ## Verification snapshot
 
 | Check | Result |
 |---|---|
 | Python adapter tests | ✅ 2 passed |
-| Rust spatial-index tests | 🟡 Rust CLI unavailable on this host; release kernel compiled successfully in the current Rust image |
+| Rust spatial-index tests | 🟡 Rust CLI unavailable on this host; an earlier release image compiled the kernel, while the current source still requires a clean immutable-image rehearsal |
 | Julia numerical assertions | 🟡 The image resolved and precompiled its locked project; read-only rehearsal exposed and fixed the missing explicit Statistics dependency. The corrected layer precompiled, while a post-fix full runtime replay awaits registry recovery. |
-| Node integration and system tests | ✅ 128 passed, 2 environment-dependent checks skipped; schema `0004` also passed separately on PostgreSQL 16 |
+| Node integration and system tests | ✅ Current schema-`0005` matrix passed against live PostgreSQL 16 and S3-compatible object storage; clean immutable-image rehearsal remains a separate release gate |
 | TypeScript | ✅ Passed |
 | ESLint | ✅ Passed with no warnings |
 | Rust formatting | ✅ Passed |
@@ -304,12 +304,12 @@ The original seven engineering milestone gates still pass. The pilot package add
 | Development HTTP request | ✅ Returned 200 |
 | Standalone production build | ✅ Passed without external font access |
 | PostgreSQL 16 control-plane integration | ✅ Passed |
-| Pilot benchmark | 🟡 Clean-commit 10,000-job measurement retained all jobs at 16,929.46 enqueues/s and 0.078 ms p95; thresholds unapproved |
+| Pilot benchmark | 🟡 Historical commit `86e0f1ac242a` measured 10,000 enqueues at 16,929.46/s and 0.078 ms p95. The queue/catalog have changed since that measurement; current-source, representative multi-node thresholds remain unapproved. |
 | Docker Compose render | ✅ Passed |
-| Runtime image build | 🟡 App, Node, Python, Rust and Julia images all built in the 32 GB Docker/VFS workspace; Rust passed a non-root/read-only/no-network rehearsal. Final current-source lock and Julia post-fix replay await registry recovery. |
+| Runtime image build | 🟡 Earlier source revisions built app, Node, Python, Rust and Julia images in the 32 GB Docker/VFS workspace; Rust passed a non-root/read-only/no-network rehearsal. The current release definition also includes the twin, so a clean current-source six-image lock and complete image rehearsal remain required. |
 | Dependency audit | ✅ Zero known production vulnerabilities after parser replacement and PostCSS override |
-| Tenant isolation | ✅ Twelve RLS tables hid cross-tenant reads and rejected API/reviewer cross-tenant writes; reviewer proposal mutation was rejected |
-| PostgreSQL recovery | ✅ Ten restored control-plane tables, four contracts, tenant, and audit records verified in isolation |
+| Tenant isolation | 🟡 Schema `0005` declares 14 RLS policies. Retained behavioral evidence covers the earlier quota/action/audit/review/read-receipt surface, including hidden cross-tenant reads, rejected cross-tenant writes, and rejected reviewer proposal mutation; the current full policy set still needs a fresh hosted probe. |
+| PostgreSQL recovery | 🟡 A retained pre-`0005` receipt verified ten tables and four contracts. The current verifier now requires schema `0005`, at least 15 tables, and the current catalog, but a new receipt has not yet been retained. |
 | Cloudflare R2 integration | ✅ R2 endpoint, external bucket-lock mode, encrypted probe, provider-neutral snapshot, and separate recovery identity are implemented and locally tested |
 | Full object recovery | ⛔ Live R2 buckets, scoped tokens, lock rules, and full restore receipt required |
 

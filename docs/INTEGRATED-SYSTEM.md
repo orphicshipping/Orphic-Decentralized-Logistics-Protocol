@@ -6,7 +6,7 @@ This repository now preserves both original Git histories and mounts the governe
 flowchart LR
   S[Partial source observations] --> L[Governed evidence and state ledger]
   L --> C[Versioned compute contracts]
-  C --> P[UNADMITTED or accepted projection envelope]
+  C --> P[UNADMITTED projection envelope]
   P --> O[Encrypted tenant object storage]
   I[OIDC identity and tenant] --> A[Authenticated twin read API]
   O --> A
@@ -21,9 +21,10 @@ flowchart LR
 - The browser never writes canonical evidence, admits observations, executes jobs, or approves actions.
 - The platform route requires a verified `pilot:twin-read` role, the token tenant must match `x-tenant-id`, and the exact read purpose must be `twin-inspection`.
 - Projections are immutable encrypted objects under `tenants/<tenant>/twin/projections/<projection>.json`.
-- The envelope binds tenant, projection ID, source digest, authority label, generated time, the full snapshot, and declared per-entity state with a canonical SHA-256 digest.
+- The envelope binds tenant, projection ID, source digest, authority label, generated time, the full snapshot, and declared per-entity state with a canonical SHA-256 digest. Projection IDs use the same 2–128 character `[A-Za-z0-9][A-Za-z0-9_.-]+` grammar in the producer, API, and browser.
 - The browser recomputes that digest, validates every world record, requires complete state coverage, and refuses mismatched response headers.
 - `UNADMITTED` remains visible as an authority label. Rendering does not promote it.
+- The current retention path refuses `ACCEPTED_PROJECTION`. A future accepted projection must be produced by a tenant-bound, non-revoked review workflow rather than a caller-supplied label.
 
 ## Runtime configuration
 
@@ -34,9 +35,24 @@ VITE_TWIN_PROVIDER=platform
 VITE_PLATFORM_TWIN_URL=/api/pilot/twin
 VITE_TWIN_TENANT_ID=<non-secret tenant identifier>
 VITE_TWIN_PROJECTION_ID=current
+VITE_TWIN_SESSION_MODE=gateway-session
 ```
 
-The supplied Nginx configuration serves the static control panel and proxies `/api/pilot/twin` to the platform application. Deploy an OIDC-aware access gateway in front of the twin so requests carry a short-lived bearer token; the browser bundle contains no service token or object-store credential.
+The release topology includes a digest-pinned OAuth2 Proxy as a same-origin OIDC session gateway. OAuth tokens stay in an ephemeral Redis session store on a dedicated internal Docker network; the browser receives only an opaque, Secure, HttpOnly, SameSite session ticket. Nginx checks that session with `auth_request`, captures the access token on the internal subrequest, discards browser-supplied identity headers, and injects the verified access token only while proxying `/api/pilot/twin` to the platform API. The JavaScript bundle cannot read or store that token. Restarting the ephemeral session service signs users out rather than persisting identity material.
+
+The identity-provider client must issue an access token whose issuer, API audience, tenant claim, and roles satisfy the platform verifier. Configure the HTTPS callback as `<PILOT_TWIN_PUBLIC_URL>/oauth2/callback`. The committed pilot binds port 4320 to loopback; terminate public TLS at an approved edge proxy. Secure `__Host-` cookies intentionally do not work through a raw HTTP public endpoint.
+
+The runtime callback mode remains available for an embedding that already owns a secure OIDC client:
+
+```ts
+globalThis.orphicRuntimeAuthentication = Object.freeze({
+  getAccessToken: async () => oidcSession.getAccessToken(),
+});
+```
+
+Set `VITE_TWIN_SESSION_MODE=runtime-token` for that embedding. `getAccessToken` is called for each request, and a missing or malformed callback fails startup. The Compose release uses `gateway-session`; it does not install this callback. Do not place access tokens in `VITE_*` variables, URLs, source, local storage, or session storage.
+
+`/live` reports only Nginx process liveness. `/health` first requires the OIDC proxy's `/ready` response and then proxies the platform's dependency-aware health endpoint. Missing identity configuration, unavailable identity middleware, unavailable PostgreSQL, or unavailable object storage therefore keeps the twin unready.
 
 The normal release image uses `deploy/twin/Dockerfile`, which installs the exact
 lockfile in digest-pinned Node and Nginx stages and copies only the compiled
@@ -53,7 +69,7 @@ environment, and artifact digest in CI provenance.
 
 ## Retaining a projection
 
-Create a JSON draft containing `tenantId`, `projectionId`, `sourceDigest`, `generatedAt`, `authority`, `stateMode`, the explicit `spatialReference`, `snapshot`, and complete `stateRecords`, then run from the mounted platform:
+Create a JSON draft containing `tenantId`, `projectionId`, `sourceDigest`, `generatedAt`, `authority: "UNADMITTED"`, `stateMode`, the explicit `spatialReference`, a valid world `snapshot`, and exactly one state record for every node, route, and flow, then run from the mounted platform:
 
 ```bash
 PILOT_TENANT_ID=pilot-huron-south \
@@ -65,6 +81,8 @@ The command creates the canonical envelope and digest, encrypts and retains it t
 
 ## Local topology
 
-The platform Compose file now includes `twin` on port `4320`, alongside the app on `4317`, reviewer on `4318`, PostgreSQL, object storage, workers, outbox, and monitoring. The existing pilot secrets and image-digest gates still apply. Synthetic mode can run independently with `npm run dev` at the repository root.
+The platform Compose file now includes the loopback-bound `twin` on port `4320` and its `twin-auth` OIDC session gateway, alongside the app on `4317`, reviewer on `4318`, PostgreSQL, object storage, workers, outbox, and monitoring. The existing pilot secrets and image-digest gates still apply. Synthetic mode can run independently with `npm run dev` at the repository root.
 
 Real operational use remains blocked until hosted identity, storage, signed images, source rights, recovery evidence, named operators, and approved decision thresholds exist.
+
+The reviewed research basis and the staged path from supervised sensing to bounded fleet autonomy are documented in [OMNIMODAL-AUTONOMY-RESEARCH-APPLICATION.md](./OMNIMODAL-AUTONOMY-RESEARCH-APPLICATION.md).

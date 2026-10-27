@@ -63,6 +63,7 @@ export function acceptStacAdapterResult(value: unknown): StacAdapterResult {
   const result = record(value, "The STAC adapter result is not an object.")
   const adapter = record(result.adapter, "The STAC adapter did not identify itself.")
   const observation = record(result.observation, "The STAC adapter did not return an observation.")
+  validateObservationBoundary(observation)
   if (
     adapter.id !== "adapter.stac.pydantic"
     || adapter.library !== "pydantic"
@@ -114,15 +115,22 @@ export function acceptRustSpatialView(value: unknown): RustSpatialView {
   ) {
     throw new FoundationError("native-contract", "The Rust result does not match the spatial.rtree.v1 boundary.")
   }
-  const sourceIds = stringArray(view.sourceIds, "The Rust spatial result needs source lineage.")
+  const sourceIds = optionalStringArray(view.sourceIds, "The Rust spatial result has invalid source lineage.")
   validateBounds(view.query)
+  const itemIds = new Set<string>()
+  const expectedSources = new Set<string>()
   for (const rawItem of view.items) {
     const item = record(rawItem, "A Rust spatial result item is not an object.")
     const itemSources = stringArray(item.sourceIds, "A Rust spatial result item needs source lineage.")
-    if (item.frame !== view.frame || itemSources.some((id) => !sourceIds.includes(id))) {
+    if (typeof item.id !== "string" || item.id.length === 0 || itemIds.has(item.id) || item.frame !== view.frame || itemSources.some((id) => !sourceIds.includes(id))) {
       throw new FoundationError("native-contract", "A Rust spatial result item crossed a frame or lost lineage.")
     }
+    itemIds.add(item.id)
+    itemSources.forEach((id) => expectedSources.add(id))
     validateBounds(item.bounds)
+  }
+  if (JSON.stringify([...expectedSources].sort()) !== JSON.stringify([...new Set(sourceIds)].sort()) || new Set(sourceIds).size !== sourceIds.length) {
+    throw new FoundationError("native-contract", "The Rust spatial result source union is inconsistent.")
   }
   return clone(view) as RustSpatialView
 }
@@ -179,6 +187,7 @@ export function acceptJuliaCorridorDelay(value: unknown): JuliaCorridorDelayProj
   }
 
   const summary = record(projection.summaryObservation, "The Julia projection needs a summary observation.")
+  validateObservationBoundary(summary)
   const producer = record(summary.producer, "The Julia summary did not retain producer metadata.")
   const summarySources = stringArray(summary.sourceIds, "The Julia summary needs source lineage.")
   if (
@@ -194,6 +203,66 @@ export function acceptJuliaCorridorDelay(value: unknown): JuliaCorridorDelayProj
     throw new FoundationError("native-contract", "The Julia summary observation lost its contract, frame, producer, or lineage.")
   }
   return clone(projection) as JuliaCorridorDelayProjection
+}
+
+const OBSERVATION_KEYS = new Set([
+  "contract", "contractVersion", "id", "subject", "predicate", "value", "presence", "unit", "acquisitionId", "distributors", "digest",
+  "observationTime", "observationScale", "observationInterval", "receiptTime", "frame", "uncertainty", "coverage", "conflictsWith", "sourceKind",
+  "sourceIds", "producer", "review", "kind", "derivedFrom", "assumptions",
+])
+const TIME_SCALES = new Set(["GPS", "UTC", "Galileo", "TAI", "unknown"])
+
+function validateObservationBoundary(observation: Record<string, unknown>): void {
+  if (!exactKeys(observation, OBSERVATION_KEYS)
+    || observation.contract !== "decision.observation" || observation.contractVersion !== "decision.observation.v2"
+    || !bounded(observation.id) || !bounded(observation.subject, 1_024) || !bounded(observation.predicate, 1_024)
+    || !(observation.value === null || typeof observation.value === "string" || (typeof observation.value === "number" && Number.isFinite(observation.value)))
+    || !(["present", "missing", "partial", "conflict"] as unknown[]).includes(observation.presence)
+    || !(observation.unit === null || bounded(observation.unit)) || !bounded(observation.acquisitionId)
+    || !boundedStrings(observation.distributors, 1, 256) || !(observation.digest === null || (typeof observation.digest === "string" && /^[a-f0-9]{64}$/.test(observation.digest)))
+    || observation.review !== "unreviewed" || (observation.kind !== "observation" && observation.kind !== "estimate")
+    || !(observation.derivedFrom === null || bounded(observation.derivedFrom)) || !boundedStrings(observation.assumptions, 0, 256, 4_096)
+    || !boundedStrings(observation.conflictsWith, 0, 1_000) || !boundedStrings(observation.sourceIds, 0, 1_000)
+    || !(observation.sourceKind === null || bounded(observation.sourceKind)) || !(observation.frame === null || bounded(observation.frame, 1_024))
+    || !(observation.uncertainty === null || bounded(observation.uncertainty, 16_384))) {
+    throw new FoundationError("native-contract", "The native observation does not match the complete decision.observation.v2 shape.")
+  }
+  if ((observation.presence === "missing" && observation.value !== null) || (observation.presence === "present" && observation.value === null)) {
+    throw new FoundationError("native-contract", "The native observation presence contradicts its value.")
+  }
+  if ((observation.observationTime === null) !== (observation.observationScale === null)
+    || (observation.observationTime !== null && (!canonicalInstant(observation.observationTime) || !timeScale(observation.observationScale)))) {
+    throw new FoundationError("native-contract", "The native observation must retain a valid point time and scale together.")
+  }
+  if (!(observation.receiptTime === null || canonicalInstant(observation.receiptTime))) {
+    throw new FoundationError("native-contract", "The native observation has an invalid receipt time.")
+  }
+  if (observation.observationInterval !== null) {
+    const interval = record(observation.observationInterval, "The native observation interval is malformed.")
+    if (!exactKeys(interval, new Set(["start", "end", "scale"])) || !canonicalInstant(interval.start) || !canonicalInstant(interval.end)
+      || !timeScale(interval.scale) || Date.parse(interval.end as string) < Date.parse(interval.start as string)) {
+      throw new FoundationError("native-contract", "The native observation interval has invalid bounds or scale.")
+    }
+  }
+  const coverage = record(observation.coverage, "The native observation coverage is malformed.")
+  if (!exactKeys(coverage, new Set(["status", "observed", "missing", "note"]))
+    || !(["complete", "partial", "unknown"] as unknown[]).includes(coverage.status)
+    || !boundedStrings(coverage.observed, 0, 1_000) || !boundedStrings(coverage.missing, 0, 1_000)
+    || !(coverage.note === null || bounded(coverage.note, 4_096))
+    || (coverage.status === "partial" && (coverage.missing as unknown[]).length === 0)
+    || (coverage.status === "complete" && (coverage.missing as unknown[]).length !== 0)) {
+    throw new FoundationError("native-contract", "The native observation coverage is internally inconsistent.")
+  }
+  if (observation.presence === "partial" && coverage.status !== "partial") {
+    throw new FoundationError("native-contract", "A partial native observation must retain partial coverage.")
+  }
+  if (observation.producer !== null) {
+    const producer = record(observation.producer, "The native observation producer is malformed.")
+    if (!exactKeys(producer, new Set(["tool", "version", "library", "libraryVersion"])) || !bounded(producer.tool) || !bounded(producer.version)
+      || !(producer.library === null || bounded(producer.library)) || !(producer.libraryVersion === null || bounded(producer.libraryVersion))) {
+      throw new FoundationError("native-contract", "The native observation producer is malformed.")
+    }
+  }
 }
 
 function record(value: unknown, message: string): Record<string, unknown> {
@@ -215,6 +284,30 @@ function optionalStringArray(value: unknown, message: string): string[] {
     throw new FoundationError("native-contract", message)
   }
   return value
+}
+
+function boundedStrings(value: unknown, minimum: number, maximum: number, textMaximum = 256): value is string[] {
+  return Array.isArray(value) && value.length >= minimum && value.length <= maximum
+    && new Set(value).size === value.length && value.every((item) => bounded(item, textMaximum))
+}
+
+function bounded(value: unknown, maximum = 256): value is string {
+  return typeof value === "string" && value.trim() === value && value.length > 0 && value.length <= maximum && !/[\u0000-\u001f\u007f]/.test(value)
+}
+
+function canonicalInstant(value: unknown): value is string {
+  if (typeof value !== "string") return false
+  const parsed = new Date(value)
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString() === value
+}
+
+function timeScale(value: unknown): value is string {
+  return typeof value === "string" && TIME_SCALES.has(value)
+}
+
+function exactKeys(value: Record<string, unknown>, expected: ReadonlySet<string>): boolean {
+  const keys = Object.keys(value)
+  return keys.length === expected.size && keys.every((key) => expected.has(key))
 }
 
 function validateBounds(value: unknown) {

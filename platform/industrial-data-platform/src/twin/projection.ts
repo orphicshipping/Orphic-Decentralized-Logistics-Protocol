@@ -1,7 +1,14 @@
 import { FoundationError, canonical, hashCanonical } from "../foundation/canonical"
+import { validateGovernedTwinOverlay, type GovernedTwinOverlay } from "./governed-overlay"
+import { validateTwinWorldSnapshot } from "./world-snapshot"
 
 export const TWIN_PROJECTION_CONTRACT = "twin.world-projection.v1" as const
 export const TWIN_PROJECTION_MAX_BYTES = 8 * 1024 * 1024
+export const TWIN_PROJECTION_ID_PATTERN = /^[a-z0-9][a-z0-9_.-]{1,127}$/i
+
+export function isTwinProjectionId(value: unknown): value is string {
+  return typeof value === "string" && TWIN_PROJECTION_ID_PATTERN.test(value)
+}
 
 export type TwinStateRecord = {
   entityId: string
@@ -17,7 +24,7 @@ export type TwinProjectionEnvelope = {
   sourceDigest: string
   projectionDigest: string
   generatedAt: string
-  authority: "UNADMITTED" | "ACCEPTED_PROJECTION"
+  authority: "UNADMITTED"
   stateMode: "held-constant"
   spatialReference: {
     horizontalCrs: "OGC:CRS84"
@@ -28,6 +35,7 @@ export type TwinProjectionEnvelope = {
   }
   snapshot: unknown
   stateRecords: TwinStateRecord[]
+  governedOverlay?: GovernedTwinOverlay
 }
 
 export type TwinProjectionInput = Omit<TwinProjectionEnvelope, "contract" | "projectionDigest">
@@ -58,10 +66,10 @@ function validateInput(input: (TwinProjectionInput | Omit<TwinProjectionEnvelope
   if (
     input.contract !== undefined && input.contract !== TWIN_PROJECTION_CONTRACT
     || !bounded(input.tenantId, 128)
-    || !bounded(input.projectionId, 128)
+    || !isTwinProjectionId(input.projectionId)
     || !digest(input.sourceDigest)
     || !canonicalTimestamp(input.generatedAt)
-    || (input.authority !== "UNADMITTED" && input.authority !== "ACCEPTED_PROJECTION")
+    || input.authority !== "UNADMITTED"
     || input.stateMode !== "held-constant"
     || !spatialReference(input.spatialReference)
     || !plain(input.snapshot)
@@ -69,15 +77,24 @@ function validateInput(input: (TwinProjectionInput | Omit<TwinProjectionEnvelope
     || input.stateRecords.length < 1
     || input.stateRecords.length > 100_000
   ) throw new FoundationError("twin-projection", "A twin projection needs bounded identity, lineage, time, authority, snapshot, and state records.")
+  const snapshot = validateTwinWorldSnapshot(input.snapshot)
+  if (canonical(input.spatialReference) !== canonical(snapshot.spatialReference)) {
+    throw new FoundationError("twin-projection", "The projection spatial reference must match the validated world snapshot.")
+  }
   const ids = new Set<string>()
   for (const state of input.stateRecords) {
     if (!plain(state) || typeof state.entityId !== "string" || !bounded(state.entityId, 256) || ids.has(state.entityId)
+      || !snapshot.entityIds.has(state.entityId)
       || !fraction(state.utilization) || !fraction(state.congestion)
       || !(["active", "inactive", "planned", "degraded", "disrupted", "unknown"] as unknown[]).includes(state.status)) {
       throw new FoundationError("twin-projection", "Twin state records require unique entity IDs, bounded values, and recognized status.")
     }
     ids.add(state.entityId)
   }
+  if (ids.size !== snapshot.entityIds.size || [...snapshot.entityIds].some((id) => !ids.has(id))) {
+    throw new FoundationError("twin-projection", "Twin state records must cover every snapshot node, route, and flow exactly once.")
+  }
+  if (input.governedOverlay !== undefined) validateGovernedTwinOverlay(input.governedOverlay, input.tenantId)
 }
 
 function spatialReference(value: unknown): boolean {

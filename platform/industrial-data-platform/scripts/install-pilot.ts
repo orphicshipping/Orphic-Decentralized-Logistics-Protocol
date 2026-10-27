@@ -10,10 +10,13 @@ async function main() {
     await store.install()
     const digests = imageDigests(process.env)
     const registered = []
+    const workerBindings = []
     for (const spec of pilotTransformationCatalog(process.cwd(), digests)) {
       const result = await store.registerTransformation(spec)
+      workerBindings.push(result.spec)
       registered.push({ id: spec.id, version: spec.version, runtime: spec.runtime, imageDigest: spec.imageDigest, duplicate: result.duplicate })
     }
+    await store.replaceWorkerContractBindings(workerBindings)
     const tenantId = required("PILOT_TENANT_ID")
     await store.setQuota({
       tenantId,

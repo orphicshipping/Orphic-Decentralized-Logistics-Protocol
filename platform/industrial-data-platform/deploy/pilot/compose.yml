@@ -6,10 +6,10 @@ x-build-proxy: &build-proxy
   NO_PROXY: ${NO_PROXY:-}
   NPM_CONFIG_REGISTRY: ${PILOT_NPM_REGISTRY:-https://registry.npmjs.org/}
   NPM_CONFIG_REPLACE_REGISTRY_HOST: ${PILOT_NPM_REPLACE_REGISTRY_HOST:-never}
-  NODE_IMAGE: ${PILOT_NODE_BASE_IMAGE:-node:22.23.4-bookworm-slim}
-  PYTHON_IMAGE: ${PILOT_PYTHON_BASE_IMAGE:-python:3.12.12-slim-bookworm}
-  RUST_IMAGE: ${PILOT_RUST_BASE_IMAGE:-rust:1.99.1-slim-bookworm}
-  JULIA_IMAGE: ${PILOT_JULIA_BASE_IMAGE:-julia:1.13.2-bookworm}
+  NODE_IMAGE: ${PILOT_NODE_BASE_IMAGE:-node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d}
+  PYTHON_IMAGE: ${PILOT_PYTHON_BASE_IMAGE:-python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c}
+  RUST_IMAGE: ${PILOT_RUST_BASE_IMAGE:-rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be}
+  JULIA_IMAGE: ${PILOT_JULIA_BASE_IMAGE:-julia:1.13.2-bookworm@sha256:7e2b2359be87df80d90cdd3190ca9c9b4c81f3699f1c60f8d22694f43a499a3a}
 
 x-build-secrets: &build-secrets
   - proxy_ca
@@ -44,27 +44,54 @@ x-runtime-secrets: &runtime-secrets
   - object_encryption_key
   - metrics_token
 
+x-worker-environment: &worker-environment
+  <<: *pilot-environment
+  PILOT_WORKER_POLL_MS: "1000"
+
 x-worker: &worker
   restart: unless-stopped
   stop_grace_period: 75s
   init: true
   depends_on:
     postgres: { condition: service_healthy }
+    postgres-role-reconcile: { condition: service_completed_successfully }
   environment:
-    <<: *pilot-environment
-    PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
-    PILOT_WORKER_POLL_MS: "1000"
+    <<: *worker-environment
   secrets:
-    - postgres_worker_url
     - object_access_key
     - object_secret_key
     - object_encryption_key
     - metrics_token
   networks: [backend, egress]
+  mem_limit: 512m
+  cpus: 0.75
+  pids_limit: 128
   read_only: true
   tmpfs: [/tmp]
   security_opt: [no-new-privileges:true]
   cap_drop: [ALL]
+
+x-kernel-executor: &kernel-executor
+  restart: unless-stopped
+  stop_grace_period: 75s
+  init: true
+  user: "0:0"
+  command: [node, --import, tsx, scripts/run-kernel-executor.ts]
+  depends_on:
+    kernel-socket-init: { condition: service_completed_successfully }
+  network_mode: none
+  pids_limit: 64
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  cap_add: [CHOWN, SETGID, SETUID]
+  healthcheck:
+    test: [CMD, node, -e, "const fs=require('node:fs');const p=process.env.PILOT_KERNEL_SOCKET;process.exit(p&&fs.existsSync(p)&&fs.statSync(p).isSocket()?0:1)"]
+    interval: 5s
+    timeout: 2s
+    retries: 12
+    start_period: 5s
 
 services:
   twin:
@@ -77,18 +104,20 @@ services:
         NO_PROXY: ${NO_PROXY:-}
         NPM_CONFIG_REGISTRY: ${PILOT_NPM_REGISTRY:-https://registry.npmjs.org/}
         NPM_CONFIG_REPLACE_REGISTRY_HOST: ${PILOT_NPM_REPLACE_REGISTRY_HOST:-never}
-        NODE_IMAGE: ${TWIN_NODE_BASE_IMAGE:-node:24.12.0-alpine}
-        NGINX_IMAGE: ${TWIN_NGINX_BASE_IMAGE:-nginxinc/nginx-unprivileged:1.29-alpine}
+        NODE_IMAGE: ${TWIN_NODE_BASE_IMAGE:-node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8}
+        NGINX_IMAGE: ${TWIN_NGINX_BASE_IMAGE:-nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6}
         VITE_TWIN_PROVIDER: platform
         VITE_PLATFORM_TWIN_URL: /api/pilot/twin
         VITE_TWIN_TENANT_ID: ${PILOT_TENANT_ID:-pilot-huron-south}
         VITE_TWIN_PROJECTION_ID: ${PILOT_TWIN_PROJECTION_ID:-current}
+        VITE_TWIN_SESSION_MODE: gateway-session
       secrets: *build-secrets
     image: orphic-real-time-twin:${PILOT_RELEASE:-local}
     restart: unless-stopped
     depends_on:
       app: { condition: service_healthy }
-    ports: ["4320:8080"]
+      twin-auth: { condition: service_started }
+    ports: ["127.0.0.1:4320:8080"]
     networks: [edge]
     read_only: true
     tmpfs: [/tmp, /var/cache/nginx, /var/run]
@@ -101,8 +130,73 @@ services:
       retries: 4
       start_period: 10s
 
+  twin-auth:
+    image: ${PILOT_TWIN_AUTH_IMAGE:-quay.io/oauth2-proxy/oauth2-proxy:v7.12.0@sha256:786bed0f000c0f8a7b31619244ebab02406a8856a4faf3f5fb1df61fbd6c30ed}
+    restart: unless-stopped
+    depends_on:
+      twin-auth-session: { condition: service_healthy }
+    command:
+      - --http-address=0.0.0.0:4180
+      - --provider=oidc
+      - --oidc-issuer-url=${PILOT_OIDC_ISSUER:?set PILOT_OIDC_ISSUER}
+      - --client-id=${PILOT_TWIN_OIDC_CLIENT_ID:?set PILOT_TWIN_OIDC_CLIENT_ID}
+      - --client-secret-file=/run/secrets/twin_oidc_client_secret
+      - --redirect-url=${PILOT_TWIN_PUBLIC_URL:?set PILOT_TWIN_PUBLIC_URL}/oauth2/callback
+      - --relative-redirect-url=true
+      - --scope=${PILOT_TWIN_OIDC_SCOPE:-openid profile email}
+      - --email-domain=*
+      - --code-challenge-method=S256
+      - --proxy-prefix=/oauth2
+      - --reverse-proxy=true
+      - --upstream=static://202
+      - --session-store-type=redis
+      - --redis-connection-url=redis://twin-auth-session:6379/0
+      - --pass-access-token=true
+      - --set-xauthrequest=true
+      - --pass-authorization-header=false
+      - --pass-basic-auth=false
+      - --pass-user-headers=false
+      - --cookie-name=__Host-orphic_twin_session
+      - --cookie-path=/
+      - --cookie-secret-file=/run/secrets/twin_cookie_secret
+      - --cookie-secure=true
+      - --cookie-httponly=true
+      - --cookie-samesite=lax
+      - --cookie-expire=8h
+      - --cookie-refresh=5m
+      - --skip-provider-button=true
+      - --silence-ping-logging=true
+    secrets: [twin_oidc_client_secret, twin_cookie_secret]
+    networks: [edge, identity]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  twin-auth-session:
+    image: ${PILOT_TWIN_SESSION_IMAGE:-redis:7.4.6-alpine@sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98}
+    restart: unless-stopped
+    command: [redis-server, --save, "", --appendonly, "no", --protected-mode, "no"]
+    networks: [identity]
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 64
+    read_only: true
+    tmpfs: [/data]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+      start_period: 5s
+
   postgres:
-    image: postgres:16.10-bookworm
+    image: postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74
     restart: unless-stopped
     environment:
       POSTGRES_DB: pilot
@@ -110,7 +204,10 @@ services:
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
     secrets:
       - postgres_admin_password
-      - postgres_worker_password
+      - postgres_worker_node_password
+      - postgres_worker_python_password
+      - postgres_worker_rust_password
+      - postgres_worker_julia_password
       - postgres_publisher_password
       - postgres_api_password
       - postgres_metrics_password
@@ -127,9 +224,35 @@ services:
     networks: [backend]
     security_opt: [no-new-privileges:true]
 
+  postgres-role-reconcile:
+    image: postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74
+    restart: "no"
+    depends_on:
+      postgres: { condition: service_started }
+    environment:
+      PILOT_ADMIN_DATABASE_URL_FILE: /run/secrets/postgres_admin_url
+    secrets:
+      - postgres_admin_url
+      - postgres_worker_node_password
+      - postgres_worker_python_password
+      - postgres_worker_rust_password
+      - postgres_worker_julia_password
+      - postgres_publisher_password
+      - postgres_api_password
+      - postgres_metrics_password
+      - postgres_reviewer_password
+    volumes:
+      - ./postgres/010-runtime-roles.sh:/usr/local/bin/reconcile-runtime-roles:ro
+    entrypoint: [bash, /usr/local/bin/reconcile-runtime-roles]
+    networks: [backend]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
   minio:
     profiles: [local-object-storage]
-    image: ${PILOT_OBJECT_SERVER_IMAGE:-chrislusf/seaweedfs:3.97}
+    image: ${PILOT_OBJECT_SERVER_IMAGE:-chrislusf/seaweedfs:3.97@sha256:bb05d66d2963b1cc48073190781c3dd29e2c4c88a2ae2986bf58e38c86d89c6e}
     restart: unless-stopped
     environment:
       HTTP_PROXY: ""
@@ -143,7 +266,7 @@ services:
     command: [server, -s3, -s3.port=9000, -dir=/data, -master.volumePreallocate=false, -master.volumeSizeLimitMB=64, -volume.max=64]
     volumes: [minio-data:/data]
     ports: ["127.0.0.1:59000:9000"]
-    networks: [backend, edge]
+    networks: [backend]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     healthcheck:
@@ -176,6 +299,7 @@ services:
     image: idp-pilot-installer:${PILOT_RELEASE:-local}
     depends_on:
       postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
     command: [node, --import, tsx, scripts/install-pilot.ts]
     environment:
       <<: *pilot-environment
@@ -210,6 +334,7 @@ services:
     init: true
     depends_on:
       postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
     environment:
       <<: *pilot-environment
       PILOT_SERVICE_ID: pilot-api
@@ -243,6 +368,7 @@ services:
     init: true
     depends_on:
       postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
     environment:
       PILOT_OIDC_ISSUER: ${PILOT_OIDC_ISSUER:?set PILOT_OIDC_ISSUER}
       PILOT_OIDC_AUDIENCE: ${PILOT_OIDC_AUDIENCE:?set PILOT_OIDC_AUDIENCE}
@@ -266,51 +392,171 @@ services:
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
 
+  kernel-socket-init:
+    image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+    user: "0:0"
+    entrypoint: [/bin/sh, -c]
+    command: ["for d in /sockets/node /sockets/python /sockets/rust /sockets/julia; do chown 0:0 \"$$d\" && chmod 0755 \"$$d\"; done"]
+    volumes:
+      - kernel-node:/sockets/node
+      - kernel-python:/sockets/python
+      - kernel-rust:/sockets/rust
+      - kernel-julia:/sockets/julia
+    network_mode: none
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+
+  kernel-node:
+    <<: *kernel-executor
+    image: idp-pilot-worker-node:${PILOT_RELEASE:-local}
+    environment:
+      PILOT_WORKER_RUNTIME: node
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+      PILOT_NODE_IMAGE_DIGEST: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+      PILOT_PYTHON_IMAGE_DIGEST: ${PILOT_PYTHON_IMAGE_DIGEST:?build and set PILOT_PYTHON_IMAGE_DIGEST}
+      PILOT_RUST_IMAGE_DIGEST: ${PILOT_RUST_IMAGE_DIGEST:?build and set PILOT_RUST_IMAGE_DIGEST}
+      PILOT_JULIA_IMAGE_DIGEST: ${PILOT_JULIA_IMAGE_DIGEST:?build and set PILOT_JULIA_IMAGE_DIGEST}
+    volumes: [kernel-node:/run/orphic-kernel]
+    mem_limit: 768m
+    cpus: 2.0
+
+  kernel-python:
+    <<: *kernel-executor
+    image: idp-pilot-worker-python:${PILOT_RELEASE:-local}
+    environment:
+      PILOT_WORKER_RUNTIME: python
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+      PILOT_NODE_IMAGE_DIGEST: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+      PILOT_PYTHON_IMAGE_DIGEST: ${PILOT_PYTHON_IMAGE_DIGEST:?build and set PILOT_PYTHON_IMAGE_DIGEST}
+      PILOT_RUST_IMAGE_DIGEST: ${PILOT_RUST_IMAGE_DIGEST:?build and set PILOT_RUST_IMAGE_DIGEST}
+      PILOT_JULIA_IMAGE_DIGEST: ${PILOT_JULIA_IMAGE_DIGEST:?build and set PILOT_JULIA_IMAGE_DIGEST}
+    volumes: [kernel-python:/run/orphic-kernel]
+    mem_limit: 512m
+    cpus: 1.0
+
+  kernel-rust:
+    <<: *kernel-executor
+    image: idp-pilot-worker-rust:${PILOT_RELEASE:-local}
+    environment:
+      PILOT_WORKER_RUNTIME: rust
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+      PILOT_NODE_IMAGE_DIGEST: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+      PILOT_PYTHON_IMAGE_DIGEST: ${PILOT_PYTHON_IMAGE_DIGEST:?build and set PILOT_PYTHON_IMAGE_DIGEST}
+      PILOT_RUST_IMAGE_DIGEST: ${PILOT_RUST_IMAGE_DIGEST:?build and set PILOT_RUST_IMAGE_DIGEST}
+      PILOT_JULIA_IMAGE_DIGEST: ${PILOT_JULIA_IMAGE_DIGEST:?build and set PILOT_JULIA_IMAGE_DIGEST}
+    volumes: [kernel-rust:/run/orphic-kernel]
+    mem_limit: 768m
+    cpus: 1.5
+
+  kernel-julia:
+    <<: *kernel-executor
+    image: idp-pilot-worker-julia:${PILOT_RELEASE:-local}
+    environment:
+      PILOT_WORKER_RUNTIME: julia
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+      PILOT_NODE_IMAGE_DIGEST: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+      PILOT_PYTHON_IMAGE_DIGEST: ${PILOT_PYTHON_IMAGE_DIGEST:?build and set PILOT_PYTHON_IMAGE_DIGEST}
+      PILOT_RUST_IMAGE_DIGEST: ${PILOT_RUST_IMAGE_DIGEST:?build and set PILOT_RUST_IMAGE_DIGEST}
+      PILOT_JULIA_IMAGE_DIGEST: ${PILOT_JULIA_IMAGE_DIGEST:?build and set PILOT_JULIA_IMAGE_DIGEST}
+    volumes: [kernel-julia:/run/orphic-kernel]
+    mem_limit: 1536m
+    cpus: 2.0
+
   worker-node:
     <<: *worker
     build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-node:${PILOT_RELEASE:-local}
     environment:
-      <<: *pilot-environment
+      <<: *worker-environment
       PILOT_SERVICE_ID: pilot-worker-node
-      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_node_url
       PILOT_WORKER_RUNTIME: node
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+    secrets:
+      - postgres_worker_node_url
+      - object_access_key
+      - object_secret_key
+      - object_encryption_key
+      - metrics_token
+    volumes: [kernel-node:/run/orphic-kernel]
+    depends_on:
+      postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
+      kernel-node: { condition: service_healthy }
 
   worker-python:
     <<: *worker
     build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.python, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-python:${PILOT_RELEASE:-local}
     environment:
-      <<: *pilot-environment
+      <<: *worker-environment
       PILOT_SERVICE_ID: pilot-worker-python
-      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_python_url
       PILOT_WORKER_RUNTIME: python
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+    secrets:
+      - postgres_worker_python_url
+      - object_access_key
+      - object_secret_key
+      - object_encryption_key
+      - metrics_token
+    volumes: [kernel-python:/run/orphic-kernel]
+    depends_on:
+      postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
+      kernel-python: { condition: service_healthy }
 
   worker-rust:
     <<: *worker
     build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.rust, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-rust:${PILOT_RELEASE:-local}
     environment:
-      <<: *pilot-environment
+      <<: *worker-environment
       PILOT_SERVICE_ID: pilot-worker-rust
-      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_rust_url
       PILOT_WORKER_RUNTIME: rust
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+    secrets:
+      - postgres_worker_rust_url
+      - object_access_key
+      - object_secret_key
+      - object_encryption_key
+      - metrics_token
+    volumes: [kernel-rust:/run/orphic-kernel]
+    depends_on:
+      postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
+      kernel-rust: { condition: service_healthy }
 
   worker-julia:
     <<: *worker
     build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.julia, args: *build-proxy, secrets: *build-secrets }
     image: idp-pilot-worker-julia:${PILOT_RELEASE:-local}
     environment:
-      <<: *pilot-environment
+      <<: *worker-environment
       PILOT_SERVICE_ID: pilot-worker-julia
-      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_url
+      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_worker_julia_url
       PILOT_WORKER_RUNTIME: julia
+      PILOT_KERNEL_SOCKET: /run/orphic-kernel/executor.sock
+    secrets:
+      - postgres_worker_julia_url
+      - object_access_key
+      - object_secret_key
+      - object_encryption_key
+      - metrics_token
+    volumes: [kernel-julia:/run/orphic-kernel]
+    depends_on:
+      postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
+      kernel-julia: { condition: service_healthy }
 
   journal-init:
     image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
     user: "0:0"
     entrypoint: [/bin/sh, -c]
-    command: ["mkdir -p /ledger/blobs && chown -R 10001:10001 /ledger"]
+    command: ["mkdir -p /ledger/blobs && touch /ledger/journal.jsonl && chown -R 10001:10001 /ledger"]
     volumes: [pilot-journal:/ledger]
     networks: [backend]
     read_only: true
@@ -325,6 +571,20 @@ services:
     secrets: *runtime-secrets
     volumes: [./backups:/backups]
     networks: [backend, egress]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  journal-backup:
+    profiles: [backup]
+    image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
+    user: "${PILOT_BACKUP_UID:-1000}:${PILOT_BACKUP_GID:-1000}"
+    entrypoint: [node, --import, tsx, scripts/pilot-journal-snapshot.ts]
+    volumes:
+      - pilot-journal:/ledger:ro
+      - ./backups:/backups
+    network_mode: none
     read_only: true
     tmpfs: [/tmp]
     security_opt: [no-new-privileges:true]
@@ -372,24 +632,19 @@ services:
     image: idp-pilot-outbox:${PILOT_RELEASE:-local}
     command: [node, --import, tsx, scripts/run-outbox-publisher.ts]
     environment:
-      <<: *pilot-environment
       PILOT_SERVICE_ID: pilot-outbox
-      PILOT_DATABASE_URL_FILE: /run/secrets/postgres_publisher_url
+      PILOT_PUBLISHER_DATABASE_URL_FILE: /run/secrets/postgres_publisher_url
       LEDGER_ROOT: /ledger
-    secrets:
-      - postgres_publisher_url
-      - object_access_key
-      - object_secret_key
-      - object_encryption_key
-      - metrics_token
+    secrets: [postgres_publisher_url]
     volumes: [pilot-journal:/ledger]
     depends_on:
       postgres: { condition: service_healthy }
+      postgres-role-reconcile: { condition: service_completed_successfully }
       journal-init: { condition: service_completed_successfully }
     networks: [backend]
 
   prometheus:
-    image: prom/prometheus:v3.7.3
+    image: prom/prometheus:v3.7.3@sha256:49214755b6153f90a597adcbff0252cc61069f8ab69ce8411285cd4a560e8038
     restart: unless-stopped
     depends_on: [app]
     command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=30d]
@@ -407,6 +662,7 @@ services:
 networks:
   edge: {}
   egress: {}
+  identity: { internal: true }
   backend: { internal: true }
 
 volumes:
@@ -414,17 +670,27 @@ volumes:
   minio-data: {}
   pilot-journal: {}
   prometheus-data: {}
+  kernel-node: {}
+  kernel-python: {}
+  kernel-rust: {}
+  kernel-julia: {}
 
 secrets:
   proxy_ca: { file: "${PILOT_BUILD_CA_FILE:-/dev/null}" }
   postgres_admin_password: { file: ./secrets/postgres_admin_password }
-  postgres_worker_password: { file: ./secrets/postgres_worker_password }
+  postgres_worker_node_password: { file: ./secrets/postgres_worker_node_password }
+  postgres_worker_python_password: { file: ./secrets/postgres_worker_python_password }
+  postgres_worker_rust_password: { file: ./secrets/postgres_worker_rust_password }
+  postgres_worker_julia_password: { file: ./secrets/postgres_worker_julia_password }
   postgres_publisher_password: { file: ./secrets/postgres_publisher_password }
   postgres_api_password: { file: ./secrets/postgres_api_password }
   postgres_metrics_password: { file: ./secrets/postgres_metrics_password }
   postgres_reviewer_password: { file: ./secrets/postgres_reviewer_password }
   postgres_admin_url: { file: ./secrets/postgres_admin_url }
-  postgres_worker_url: { file: ./secrets/postgres_worker_url }
+  postgres_worker_node_url: { file: ./secrets/postgres_worker_node_url }
+  postgres_worker_python_url: { file: ./secrets/postgres_worker_python_url }
+  postgres_worker_rust_url: { file: ./secrets/postgres_worker_rust_url }
+  postgres_worker_julia_url: { file: ./secrets/postgres_worker_julia_url }
   postgres_publisher_url: { file: ./secrets/postgres_publisher_url }
   postgres_api_url: { file: ./secrets/postgres_api_url }
   postgres_metrics_url: { file: ./secrets/postgres_metrics_url }
@@ -438,3 +704,5 @@ secrets:
   object_encryption_key: { file: ./secrets/object_encryption_key }
   metrics_token: { file: ./secrets/metrics_token }
   backup_encryption_key: { file: ./secrets/backup_encryption_key }
+  twin_oidc_client_secret: { file: ./secrets/twin_oidc_client_secret }
+  twin_cookie_secret: { file: ./secrets/twin_cookie_secret }

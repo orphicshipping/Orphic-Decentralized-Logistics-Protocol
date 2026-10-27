@@ -4,6 +4,10 @@ import path from "node:path"
 import test from "node:test"
 
 import { acceptJuliaCorridorDelay } from "../src/decision/native-bridge"
+import { validateTransformationOutput } from "../src/pilot/runtime-handlers"
+import { scalingTransformationCatalog } from "../src/scaling/catalog"
+import { TransformationRegistry } from "../src/scaling/contracts"
+import type { ComputeJob } from "../src/scaling/queue"
 
 const repoRoot = process.cwd()
 
@@ -50,8 +54,10 @@ test("Julia projects partial corridor evidence through a seeded nonlinear uncert
 })
 
 test("the TypeScript boundary refuses a Julia projection that promotes itself to authority", () => {
+  const candidate = scalingTransformationCatalog(repoRoot).find((item) => item.id === "projection.corridor-delay.julia")!
+  const spec = new TransformationRegistry().register(candidate).spec
   assert.throws(
-    () => acceptJuliaCorridorDelay({
+    () => validateTransformationOutput({ payload: {} } as ComputeJob, spec, {
       contract: "projection.corridor-delay.julia",
       contractVersion: "projection.corridor-delay.julia.v1",
       authoritative: true,

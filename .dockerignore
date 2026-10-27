@@ -1,7 +1,17 @@
-.git
-node_modules
-platform/industrial-data-platform/node_modules
-platform/industrial-data-platform/.next
-platform/industrial-data-platform/data
-platform/industrial-data-platform/deploy/pilot/secrets
-platform/industrial-data-platform/deploy/pilot/backups
+# The repository-root context is used only by deploy/twin/Dockerfile.
+# Keep a strict allowlist so local credentials, generated artifacts, source
+# studies, and deployment state are never uploaded to a BuildKit builder.
+*
+!.dockerignore
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!public
+!public/**
+!src
+!src/**
+!deploy
+!deploy/twin
+!deploy/twin/**

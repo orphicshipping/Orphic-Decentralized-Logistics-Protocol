@@ -200,6 +200,10 @@ export class SyntheticProvider implements SpatialDataProvider {
     return this.ensure();
   }
 
+  projectionAuthority(): 'SYNTHETIC' {
+    return 'SYNTHETIC';
+  }
+
   stateAt(entityId: EntityId, t: Timestamp): EntityState {
     const snap = this.ensure();
     const bl = this.baselines.get(identifier(entityId, 'entityId'));

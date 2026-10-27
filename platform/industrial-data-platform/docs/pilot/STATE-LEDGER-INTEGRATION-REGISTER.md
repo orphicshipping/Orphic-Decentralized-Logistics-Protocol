@@ -61,7 +61,7 @@ Observations, claims, accepted state, projections, decisions and delivered produ
 2. The action digest commits the run, tenant, source-observation membership and candidate margin. Changing any of them invalidates the reviews.
 3. Approval intervals must be valid; expired, future, malformed or mismatched reviews cannot satisfy a gate.
 4. A fully approved shadow proposal remains `HELD`, `UNADMITTED` and `executed: false`.
-5. PostgreSQL schema `0004` adds tenant-isolated durable proposals, reviews, review revocations and hash-chained read receipts. The API may insert held proposals but cannot write reviews; a separate non-bypass reviewer identity owns review writes. Worker and metrics roles have no action/review privileges.
+5. PostgreSQL schema `0005` adds tenant-isolated durable proposals, reviews, review revocations, hash-chained read receipts, and separate derived-artifact lineage. The API may insert held proposals but cannot write reviews; a separate non-bypass reviewer identity owns review writes. Worker and metrics roles have no action/review privileges.
 6. The authenticated reviewer API supports exact-action status, approval/refusal and immutable revocation. It binds tenant and reviewer identity from the verified OIDC token and takes scope/purpose from the stored proposal.
 7. Pilot request JSON now requires valid UTF-8, one bounded JSON object and unique object member names. Invalid input receives a typed client error.
 8. Bitemporal reconstruction, exact delivery membership/correction closure, and readiness/configuration evaluation now have executable contracts and regression tests.

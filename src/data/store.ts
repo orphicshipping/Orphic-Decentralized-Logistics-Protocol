@@ -14,6 +14,7 @@ import type {
   EntityState,
   Facility,
   Flow,
+  GovernedTwinOverlay,
   Observation,
   Route,
   Timestamp,
@@ -21,7 +22,7 @@ import type {
   WorldEvent,
   WorldSnapshot,
 } from './contracts';
-import type { SpatialDataProvider } from './provider';
+import type { ProjectionAuthority, SpatialDataProvider } from './provider';
 import { deepFreeze, identifier, instant, text, validatedSnapshot, validatedState } from './validation.ts';
 
 export interface SearchResult {
@@ -53,6 +54,8 @@ export interface DeviationSelection { knownAt: Timestamp; from: Timestamp; to: T
 export class WorldStore {
   private provider!: SpatialDataProvider;
   private snap!: WorldSnapshot;
+  private authority: ProjectionAuthority = 'UNSPECIFIED';
+  private overlay: GovernedTwinOverlay | null = null;
 
   private nodeIx = new Map<EntityId, Facility>();
   private routeIx = new Map<EntityId, Route>();
@@ -71,17 +74,33 @@ export class WorldStore {
     const snapshot = validatedSnapshot(await provider.load());
     // A slow earlier request must never replace a later selection.
     if (generation !== this.generation) throw new Error('Snapshot load superseded');
+    const authority = provider.projectionAuthority?.() ?? 'UNSPECIFIED';
+    if (!(['SYNTHETIC', 'UNADMITTED', 'UNSPECIFIED'] as ProjectionAuthority[]).includes(authority)) {
+      throw new Error('Invalid provider projection authority');
+    }
+    const overlay = provider.governedEvidence?.() ?? null;
+    const retainedOverlay = overlay ? deepFreeze(structuredClone(overlay)) : null;
     const indexes = this.buildIndexes(snapshot);
     // All work above may fail. Commit provider, snapshot and fresh indexes together.
     Object.assign(this, indexes);
     this.provider = provider;
     this.snap = snapshot;
+    this.authority = authority;
+    this.overlay = retainedOverlay;
     return snapshot;
   }
 
   get snapshot(): WorldSnapshot {
     if (!this.snap) throw new Error('Snapshot is not loaded');
     return this.snap;
+  }
+
+  governedEvidence(): GovernedTwinOverlay | null {
+    return this.overlay ? deepFreeze(structuredClone(this.overlay)) : null;
+  }
+
+  projectionAuthority(): ProjectionAuthority {
+    return this.authority;
   }
 
   private buildIndexes(snapshot: WorldSnapshot) {

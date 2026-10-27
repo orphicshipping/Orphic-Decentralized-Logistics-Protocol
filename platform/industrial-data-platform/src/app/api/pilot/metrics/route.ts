@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto"
 
 import { loadPilotConfig } from "@/pilot/config"
 import { PilotTelemetry } from "@/pilot/telemetry"
-import { PostgresComputeStore, SCALE_SCHEMA } from "@/scaling/postgres"
+import { PostgresComputeStore } from "@/scaling/postgres"
 
 export const dynamic = "force-dynamic"
 
@@ -17,13 +17,8 @@ export async function GET(request: Request) {
     const telemetry = new PilotTelemetry()
     const counts = await store.stateCounts()
     for (const [state, count] of Object.entries(counts)) telemetry.gauge("pilot_compute_jobs", count, { state })
-    const cost = await store.pool.query<{ tenant_id: string; microusd: string }>(
-      `SELECT tenant_id, COALESCE(SUM(COALESCE(actual_microusd, estimated_microusd)), 0)::text AS microusd
-       FROM ${SCALE_SCHEMA}.compute_cost
-       WHERE created_at >= date_trunc('month', clock_timestamp())
-       GROUP BY tenant_id`,
-    )
-    for (const row of cost.rows) telemetry.gauge("pilot_monthly_compute_cost_microusd", Number(row.microusd), { tenant: row.tenant_id })
+    const costs = await store.monthlyComputeCosts()
+    for (const row of costs) telemetry.gauge("pilot_monthly_compute_cost_microusd", row.microusd, { tenant: row.tenantId })
     return new Response(telemetry.prometheus(), { status: 200, headers: { "content-type": "text/plain; version=0.0.4" } })
   } catch {
     return new Response("pilot_metrics_unavailable 1\n", { status: 503 })

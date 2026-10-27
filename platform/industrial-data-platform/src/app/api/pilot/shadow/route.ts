@@ -40,7 +40,6 @@ export async function POST(request: Request) {
       inputDigest: result.action.inputDigest,
       requestedBy: principal.subject,
       payload: { proposedDecision: result.proposedDecision, approvalGate: result.approvalGate, retainedDigest: retained.digest },
-      at: new Date(result.at),
     })
     await store.recordAudit({ tenantId: principal.tenantId, actorId: principal.subject, serviceId: principal.serviceId, action: "shadow.evaluate", resource: runId, outcome: "succeeded", detail: { digest: retained.digest, objectKey: retained.key, operationalDecision: "HELD" } })
     return Response.json({ ...result, retained: { key: retained.key, digest: retained.digest } }, { status: 200 })

@@ -48,6 +48,23 @@ test("bounded graph retrieval is deterministic, tenant-safe, and non-authoritati
     () => validateSystemGraph({ ...GRAPH, nodes: [{ ...GRAPH.nodes[0]!, tenantId: "other" }, ...GRAPH.nodes.slice(1)] }),
     (error: unknown) => isFoundationError(error) && error.code === "system-graph-tenant",
   )
+  assert.throws(
+    () => validateSystemGraph({ ...GRAPH, nodes: [{ ...GRAPH.nodes[0]!, sourceObservationIds: [] }, ...GRAPH.nodes.slice(1)] }),
+    (error: unknown) => isFoundationError(error) && error.code === "system-graph-lineage",
+  )
+})
+
+test("graph validation rejects malformed queries and cyclic attributes before hashing", () => {
+  assert.throws(
+    () => retrieveSystemSubgraph(GRAPH, { seedNodeIds: ["model-margin"], direction: "sideways", maxDepth: 1, maxNodes: 10 } as never),
+    (error: unknown) => isFoundationError(error) && error.code === "system-graph-query",
+  )
+  const attributes: Record<string, unknown> = {}
+  attributes.self = attributes
+  assert.throws(
+    () => validateSystemGraph({ ...GRAPH, nodes: [{ ...GRAPH.nodes[0]!, attributes: attributes as never }, ...GRAPH.nodes.slice(1)] }),
+    (error: unknown) => isFoundationError(error) && error.code === "system-graph-json",
+  )
 })
 
 test("kernel eligibility binds current ordered inputs without authorizing execution", () => {
@@ -129,6 +146,24 @@ test("partial covariance remains partial instead of manufacturing zero uncertain
     () => validateCovarianceArtifact({ ...completeCovariance, matrix: [[1, 2, 0], [2, 1, 0], [0, 0, 1]] }),
     (error: unknown) => isFoundationError(error) && error.code === "covariance-psd",
   )
+  assert.throws(
+    () => validateCovarianceArtifact({ ...completeCovariance, matrix: [[-5e-11, 0, 0], [0, 1, 0], [0, 0, 1]] }),
+    (error: unknown) => isFoundationError(error) && error.code === "covariance-psd",
+  )
+  assert.throws(
+    () => propagateCovariance({
+      contract: "governed-covariance-propagation.request.v1",
+      operationId: "delay.mean-covariance",
+      operationVersion: "delay.mean-covariance.v1",
+      input: completeCovariance,
+      jacobian: [[1 / 3, 1 / 3, 1 / 3]],
+      output: { id: "cov-invalid-reference", quantityIds: ["mean-delay"], units: ["hour"], frame: "facility-clock", basis: "arithmetic-mean", referenceValues: [4] },
+      linearizationPoint: [3, 4, 4],
+      modelNodeId: "model-mean-delay",
+      modelContentDigest: digest("d"),
+    }),
+    (error: unknown) => isFoundationError(error) && error.code === "covariance-linearization",
+  )
 })
 
 test("exact affine reconciliation retains the candidate and obeys the hold policy", () => {
@@ -169,6 +204,14 @@ test("exact affine reconciliation retains the candidate and obeys the hold polic
   assert.equal(held.status, "HELD")
   assert.equal(held.reconciled, null)
   assert.equal(held.correction, null)
+  assert.throws(
+    () => reconcileAffineState({ ...baseRequest, estimate: [61, 42] }),
+    (error: unknown) => isFoundationError(error) && error.code === "affine-reference",
+  )
+  assert.throws(
+    () => reconcileAffineState({ ...baseRequest, constraints: [{ ...baseRequest.constraints[0]!, unit: "lb" }] }),
+    (error: unknown) => isFoundationError(error) && error.code === "affine-unit",
+  )
 })
 
 test("affine reconciliation refuses redundant constraints instead of adding jitter", () => {

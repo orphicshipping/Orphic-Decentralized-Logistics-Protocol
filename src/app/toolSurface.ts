@@ -138,6 +138,14 @@ export function buildToolSurface(api: AppApi): TwinTool[] {
       }),
     },
     {
+      name: 'get_governed_evidence',
+      description: 'Return the bounded, read-only evidence graph and settlement outcomes bound to the loaded projection.',
+      category: 'query',
+      params: [],
+      safety: SAFE,
+      invoke: () => api.store.governedEvidence(),
+    },
+    {
       name: 'follow_the_load',
       description: 'Run the cinematic multimodal demo scenario (Toronto → Chicago).',
       category: 'demo',

@@ -8,7 +8,7 @@ type ImageLock = {
   contract: string
   release: string
   source: { commit: string; dirty: boolean }
-  images: Record<"app" | RuntimeKind, string>
+  images: Record<"app" | "twin" | RuntimeKind, string>
 }
 
 function main(): void {
