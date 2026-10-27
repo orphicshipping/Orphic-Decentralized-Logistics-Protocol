@@ -42,7 +42,7 @@ jobs:
           mkdir -p /tmp/scene-evidence
           git archive --format=tar.gz HEAD > /tmp/scene-evidence/source.tar.gz
           git rev-parse HEAD > /tmp/scene-evidence/commit.txt
-          git rev-parse HEAD^{tree} > /tmp/scene-evidence/tree.txt
+          git rev-parse 'HEAD^{tree}' > /tmp/scene-evidence/tree.txt
           test ! -d node_modules || tar -czf /tmp/scene-evidence/dependencies.tar.gz node_modules
           test ! -d artifacts || cp -r artifacts /tmp/scene-evidence/
           test ! -d dist-scene || tar -czf /tmp/scene-evidence/scene-build.tar.gz dist-scene
