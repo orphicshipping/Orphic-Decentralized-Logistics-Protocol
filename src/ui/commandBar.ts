@@ -26,8 +26,8 @@ export function createCommandBar(api: AppApi): { el: HTMLElement } {
   mark.className = 'pe-cb-mark';
   const glyph = document.createElement('span');
   glyph.className = 'pe-cb-glyph';
-  mark.title = 'Geospatial State Visualization';
-  mark.append(glyph, document.createTextNode('GEOSPATIAL'));
+  mark.title = 'Orphic governed system twin';
+  mark.append(glyph, document.createTextNode('ORPHIC'));
 
   const searchWrap = document.createElement('div');
   searchWrap.className = 'pe-cb-searchwrap';
@@ -36,7 +36,8 @@ export function createCommandBar(api: AppApi): { el: HTMLElement } {
   input.type = 'text';
   input.spellcheck = false;
   input.autocomplete = 'off';
-  input.placeholder = 'Search geographic entities…';
+  input.setAttribute('aria-label', 'Search entities or enter a twin command');
+  input.placeholder = 'Search entities or enter a command…';
   const dropdown = document.createElement('div');
   dropdown.className = 'pe-cb-suggest';
   dropdown.hidden = true;
@@ -63,6 +64,7 @@ export function createCommandBar(api: AppApi): { el: HTMLElement } {
     b.className = 'pe-cb-tab';
     b.type = 'button';
     b.textContent = p.label;
+    b.setAttribute('aria-label', `Activate ${p.label.toLowerCase()} operating view`);
     b.addEventListener('click', () => api.setPreset(p.id));
     tabButtons.set(p.id, b);
     tabs.appendChild(b);

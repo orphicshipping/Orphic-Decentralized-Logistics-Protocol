@@ -399,5 +399,13 @@ export interface WorldSnapshot {
     label: string;
     disclaimer: string; // e.g. 'SYNTHETIC / DEMO DATA — not real shipments'
     generatedAt: Timestamp;
+    /** Explicit display-space contract. OGC:CRS84 removes EPSG:4326 axis ambiguity. */
+    spatialReference: {
+      horizontalCrs: 'OGC:CRS84';
+      coordinateOrder: 'longitude-latitude';
+      horizontalUnit: 'degree';
+      geometryDimensions: 2;
+      verticalDatum: 'NOT_APPLICABLE';
+    };
   };
 }

@@ -1,6 +1,6 @@
 /**
  * Status bar — bottom-left mono readout of renderer vitals plus the
- * synthetic-data disclaimer chip. Throttled to ~4Hz.
+ * projection-authority disclaimer chip. Throttled to ~4Hz.
  */
 
 import type { AppApi, AppEvents } from '../app/api';
@@ -27,6 +27,7 @@ export function createStatusBar(api: AppApi): { el: HTMLElement } {
   const nodesSeg = seg();
   const routesSeg = seg();
   const particlesSeg = seg();
+  const qualitySeg = seg();
 
   const chip = document.createElement('span');
   chip.className = 'pe-sb-chip';
@@ -35,7 +36,11 @@ export function createStatusBar(api: AppApi): { el: HTMLElement } {
 
   const syncDisclaimer = (): void => {
     try {
-      chip.title = api.store.snapshot.meta.disclaimer;
+      const snapshot = api.store.snapshot;
+      const records = [...snapshot.nodes, ...snapshot.routes, ...snapshot.flows, ...snapshot.events, ...snapshot.constraints, ...snapshot.assertions, ...snapshot.observations];
+      const synthetic = records.length > 0 && records.every((record) => String(record.provenance.source).startsWith('synthetic:'));
+      chip.textContent = synthetic ? 'SYNTHETIC / DEMO DATA' : 'GOVERNED / READ-ONLY';
+      chip.title = snapshot.meta.disclaimer;
     } catch {
       /* snapshot not loaded yet */
     }
@@ -48,9 +53,10 @@ export function createStatusBar(api: AppApi): { el: HTMLElement } {
     nodesSeg.innerHTML = `NODES <b>${fmt(s.visibleNodes)}</b>`;
     routesSeg.innerHTML = `ROUTES <b>${fmt(s.visibleRoutes)}</b>`;
     particlesSeg.innerHTML = `PARTICLES <b>${fmt(s.particles)}</b>`;
+    qualitySeg.innerHTML = `QUALITY <b>${s.quality.toUpperCase()} · ${s.pixelRatio.toFixed(1)}×</b>`;
   };
 
-  render({ fps: 0, altitudeKm: 0, visibleNodes: 0, visibleRoutes: 0, particles: 0 });
+  render({ fps: 0, altitudeKm: 0, visibleNodes: 0, visibleRoutes: 0, particles: 0, quality: 'quality', pixelRatio: 1 });
 
   let lastRender = 0;
   let pending: AppEvents['status'] | null = null;

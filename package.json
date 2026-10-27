@@ -1,8 +1,8 @@
 {
-  "name": "payload-earth",
+  "name": "orphic-real-time-system",
   "private": true,
   "version": "0.1.0",
-  "description": "Geospatial State Visualization \u2014 read-only geographic entities, routes, flows, and temporal state",
+  "description": "Governed real-time system twin for geographic state, evidence projections, routes, flows, and operations",
   "type": "module",
   "scripts": {
     "dev": "vite",

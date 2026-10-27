@@ -67,6 +67,40 @@ x-worker: &worker
   cap_drop: [ALL]
 
 services:
+  twin:
+    build:
+      context: ../../../..
+      dockerfile: deploy/twin/Dockerfile
+      args:
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        NO_PROXY: ${NO_PROXY:-}
+        NPM_CONFIG_REGISTRY: ${PILOT_NPM_REGISTRY:-https://registry.npmjs.org/}
+        NPM_CONFIG_REPLACE_REGISTRY_HOST: ${PILOT_NPM_REPLACE_REGISTRY_HOST:-never}
+        NODE_IMAGE: ${TWIN_NODE_BASE_IMAGE:-node:24.12.0-alpine}
+        NGINX_IMAGE: ${TWIN_NGINX_BASE_IMAGE:-nginxinc/nginx-unprivileged:1.29-alpine}
+        VITE_TWIN_PROVIDER: platform
+        VITE_PLATFORM_TWIN_URL: /api/pilot/twin
+        VITE_TWIN_TENANT_ID: ${PILOT_TENANT_ID:-pilot-huron-south}
+        VITE_TWIN_PROJECTION_ID: ${PILOT_TWIN_PROJECTION_ID:-current}
+      secrets: *build-secrets
+    image: orphic-real-time-twin:${PILOT_RELEASE:-local}
+    restart: unless-stopped
+    depends_on:
+      app: { condition: service_healthy }
+    ports: ["4320:8080"]
+    networks: [edge]
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, wget, -qO-, http://127.0.0.1:8080/health]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 10s
+
   postgres:
     image: postgres:16.10-bookworm
     restart: unless-stopped

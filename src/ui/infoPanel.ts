@@ -547,7 +547,7 @@ export function createInfoPanel(api: AppApi): { el: HTMLElement } {
       content.append(
         evidence(undefined, [
           ['GEOMETRY', 'Natural Earth via world-atlas'],
-          ['STATS', 'derived from synthetic demo corpus'],
+          ['STATS', 'descriptive projection; inspect source lineage'],
         ])
       );
       return;
@@ -636,7 +636,7 @@ export function createInfoPanel(api: AppApi): { el: HTMLElement } {
     content.append(
       evidence(undefined, [
         ['GEOMETRY', 'Natural Earth via world-atlas'],
-        ['STATS', 'derived from synthetic demo corpus'],
+        ['STATS', 'descriptive projection; inspect source lineage'],
       ])
     );
   }

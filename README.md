@@ -1,10 +1,12 @@
-# Geospatial State Visualization
+# Orphic Real-Time System
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
 [Diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
-**Read-only visualization of geographic entities, routes, flows, and temporal state.**
+**Read-only system twin and control panel for governed geographic entities, routes, flows, and temporal state.**
+
+The repository mounts the governed Industrial Data Platform under `platform/industrial-data-platform`, preserving both Git histories. A validated `twin.world-projection.v1` seam connects encrypted tenant projections to this browser without granting the visualization evidence, admission, review, or execution authority. See the [integrated system contract](docs/INTEGRATED-SYSTEM.md), [macro system model](docs/MACRO-SYSTEM-MODEL.md), [next-gen UX study](docs/NEXT-GEN-UX-STUDY.md), [3D pipeline reference study](docs/3D-GEOSPATIAL-REFERENCE-STUDY.md), and [three-geospatial rendering study](docs/THREE-GEOSPATIAL-STUDY.md).
 
 Geospatial State Visualization is the geographic inspection client in Notation
 Systems' computational instrumentation stack. It projects provider-supplied
@@ -13,12 +15,14 @@ and geometry basis visible alongside the result. It does not retain or govern
 canonical evidence, execute scientific workloads, or implement a general-purpose
 rendering engine.
 
-**Status: implemented browser client with a deterministic synthetic provider.**
+**Status: integrated, production-shaped pilot system; deployment qualification remains open.**
 Facilities, four transport modes (road, rail, maritime, air), commodity-flow
 particles, a timeline, entity inspectors, search, and view commands are present.
-No live data provider, scientific runtime adapter, or workbench session/replay
-integration is implemented in this repository. Historical, current, and forecast
-labels describe positions within the synthetic dataset's time range.
+The deterministic synthetic provider remains the safe default. An authenticated,
+tenant-bound governed provider, encrypted retained projections, audit/read receipts,
+supervised platform services, and a containerized same-origin twin are implemented.
+Production identity, storage, source rights, recovery evidence, monitoring evidence,
+and pilot acceptance must still be supplied in a deployed environment.
 
 ```mermaid
 flowchart TD
@@ -119,8 +123,8 @@ Use Node.js 24 or newer so the existing provenance script can execute erasable
 TypeScript directly. Clone the current repository location:
 
 ```sh
-git clone https://github.com/atomtrapping/Notations-Real-Time-Globe.git
-cd Geospatial-State-Visualization
+git clone https://github.com/orphicsystems/Orphic-Real-Time-System.git
+cd Orphic-Real-Time-System
 npm ci
 npm run dev      # Vite dev server
 npm run build    # runs check, then production build

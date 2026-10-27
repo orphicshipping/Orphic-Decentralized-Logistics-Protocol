@@ -28,7 +28,8 @@
     "pilot:rehearse-images": "node --import tsx scripts/rehearse-pilot-images.ts",
     "pilot:rehearse-shadow": "node --import tsx scripts/rehearse-shadow-pilot.ts",
     "pilot:verify-images": "node --import tsx scripts/verify-pilot-image-content.ts",
-    "pilot:scan-images": "node --import tsx scripts/scan-pilot-images.ts"
+    "pilot:scan-images": "node --import tsx scripts/scan-pilot-images.ts",
+    "pilot:retain-twin": "node --import tsx scripts/retain-twin-projection.ts"
   },
   "engines": {
     "node": "22.x"

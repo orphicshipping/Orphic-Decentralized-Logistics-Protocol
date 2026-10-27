@@ -26,7 +26,7 @@ export class LabelsLayer {
       el.style.cssText = [
         'position:absolute',
         'transform:translate(-50%,-170%)',
-        "font-family:'IBM Plex Mono',ui-monospace,monospace",
+        "font-family:ui-monospace,'Cascadia Mono',monospace",
         'font-size:10px',
         'letter-spacing:0.14em',
         'text-transform:uppercase',

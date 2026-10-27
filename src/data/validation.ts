@@ -231,6 +231,14 @@ export function validatedSnapshot(input: unknown): WorldSnapshot {
   const range = row(s.timeRange, 'timeRange'); const start = instant(range.start), end = instant(range.end), now = instant(range.now);
   if (!(start < end && start <= now && now <= end)) fail('timeRange order');
   const meta = row(s.meta, 'meta'); text(meta.label, 'meta.label'); text(meta.disclaimer, 'meta.disclaimer'); instant(meta.generatedAt, 'meta.generatedAt');
+  const spatial = row(meta.spatialReference, 'meta.spatialReference');
+  if (spatial.horizontalCrs !== 'OGC:CRS84'
+      || spatial.coordinateOrder !== 'longitude-latitude'
+      || spatial.horizontalUnit !== 'degree'
+      || spatial.geometryDimensions !== 2
+      || spatial.verticalDatum !== 'NOT_APPLICABLE') {
+    fail('meta.spatialReference: expected 2D OGC:CRS84 longitude-latitude degrees');
+  }
   return deepFreeze(s as unknown as WorldSnapshot);
 }
 

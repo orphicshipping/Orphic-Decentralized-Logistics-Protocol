@@ -5,8 +5,8 @@
    ================================================================ */
 
 :root {
-  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, monospace;
   --bg-void: #04070c;
   --glass: rgba(10, 16, 26, 0.72);
   --glass-soft: rgba(10, 16, 26, 0.5);
@@ -563,6 +563,106 @@ input {
   text-transform: uppercase;
   color: var(--text-dim);
   text-align: left;
+}
+
+.pe-lp-context {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pe-lp-authority,
+.pe-lp-view,
+.pe-lp-reference,
+.pe-lp-section-title {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+}
+
+.pe-lp-reference {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.pe-lp-authority {
+  color: var(--ok);
+}
+
+.pe-lp-provider {
+  overflow: hidden;
+  color: var(--text-hi);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pe-lp-workspaces {
+  display: grid;
+  gap: 2px;
+  padding: 9px 10px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pe-lp-section-title {
+  margin-bottom: 4px;
+}
+
+.pe-lp-layers-title {
+  padding: 9px 10px 0;
+}
+
+.pe-lp-workspace {
+  display: flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 0 7px;
+  border-left: 1px solid transparent;
+  color: var(--text-mid);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.pe-lp-workspace:hover,
+.pe-lp-workspace:focus-visible {
+  background: rgba(120, 160, 200, 0.06);
+  color: var(--text-hi);
+  outline: none;
+}
+
+.pe-lp-workspace.active {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 .pe-lp-group-head:hover {

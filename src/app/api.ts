@@ -85,6 +85,8 @@ export interface AppEvents extends Record<string, unknown> {
     visibleNodes: number;
     visibleRoutes: number;
     particles: number;
+    quality: 'quality' | 'balanced' | 'performance';
+    pixelRatio: number;
   };
 }
 

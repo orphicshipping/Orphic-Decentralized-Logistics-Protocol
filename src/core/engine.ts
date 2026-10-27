@@ -9,6 +9,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import type { Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { AdaptiveRenderBudget, type RenderQualityTier } from './renderBudget';
 
 export type FrameCallback = (dt: number, elapsed: number) => void;
 
@@ -24,7 +25,11 @@ export class Engine {
   private running = false;
   private frames = 0;
   private fpsAccum = 0;
+  private readonly renderBudget = new AdaptiveRenderBudget();
   fps = 60;
+
+  get qualityTier(): RenderQualityTier { return this.renderBudget.tier; }
+  get pixelRatio(): number { return this.renderer.getPixelRatio(); }
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -60,7 +65,7 @@ export class Engine {
   private resize(): void {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, this.renderBudget.pixelRatioCap());
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     this.composer.setPixelRatio(dpr);
@@ -95,9 +100,11 @@ export class Engine {
       this.fpsAccum += dt;
       this.frames++;
       if (this.fpsAccum >= 0.5) {
+        const sampleSeconds = this.fpsAccum;
         this.fps = this.frames / this.fpsAccum;
         this.frames = 0;
         this.fpsAccum = 0;
+        if (this.renderBudget.observe(this.fps, sampleSeconds)) this.resize();
       }
     };
     requestAnimationFrame(loop);

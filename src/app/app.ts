@@ -17,6 +17,7 @@ import type {
 } from '../data/contracts';
 import { WorldStore, type SearchResult } from '../data/store';
 import { SyntheticProvider } from '../data/synthetic/provider';
+import type { SpatialDataProvider } from '../data/provider';
 import { EventBus } from '../core/events';
 import { SimClock } from '../core/time';
 import { Engine } from '../core/engine';
@@ -81,6 +82,11 @@ export class App implements AppApi {
   private activeEventIds = new Set<EntityId>();
   private lastTemporalRefresh = 0;
   private lastSimMs = 0;
+  private readonly provider: SpatialDataProvider;
+
+  constructor(provider: SpatialDataProvider = new SyntheticProvider()) {
+    this.provider = provider;
+  }
 
   // ------------------------------------------------------------------ boot
 
@@ -92,8 +98,8 @@ export class App implements AppApi {
       if (status) status.textContent = msg;
     };
 
-    progress(8, 'LOADING SYNTHETIC CORPUS');
-    const snapshot = await this.store.init(new SyntheticProvider());
+    progress(8, `LOADING ${this.provider.label.toUpperCase()}`);
+    const snapshot = await this.store.init(this.provider);
 
     progress(24, 'LOADING WORLD TOPOLOGY');
     const [countries, textures] = await Promise.all([
@@ -186,6 +192,8 @@ export class App implements AppApi {
         visibleNodes: this.nodesLayer.visibleCount,
         visibleRoutes: this.routesLayer.visibleCount,
         particles: this.flowsLayer.visible ? this.flowsLayer.particleCount : 0,
+        quality: this.engine.qualityTier,
+        pixelRatio: this.engine.pixelRatio,
       });
     }, 500);
 

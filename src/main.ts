@@ -17,6 +17,7 @@ import { createStatusBar } from './ui/statusBar';
 import { createToasts } from './ui/toasts';
 import { createInfoPanel } from './ui/infoPanel';
 import { createTimeline } from './ui/timeline';
+import { configuredProvider } from './data/configuredProvider';
 
 async function start(): Promise<void> {
   const canvas = document.getElementById('scene') as HTMLCanvasElement;
@@ -25,7 +26,7 @@ async function start(): Promise<void> {
   const presentation = readPresentation(window.location.search);
   document.documentElement.dataset.presentation = presentation;
   if (presentation === 'exhibit') mountExhibitionControls(canvas);
-  const app = new App();
+  const app = new App(configuredProvider(window.location.search));
   try {
     await app.boot(canvas, hud, presentation);
   } catch (err) {

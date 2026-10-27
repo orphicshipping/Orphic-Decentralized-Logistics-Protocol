@@ -26,7 +26,8 @@ function fixture() {
     assertedAt: start, provenance: { ...provenance(), validFrom: start, validTo: end } }],
   observations: [{ id: 'observation:a', entityId: 'route:a-b', metric: 'duration', value: 2, unit: 'h',
     t: '2026-09-03T00:00:00Z', provenance: provenance() }],
-  cityLights: [], timeRange: { start, end, now }, meta: { label: 'test', disclaimer: 'Synthetic test', generatedAt: now } };
+  cityLights: [], timeRange: { start, end, now }, meta: { label: 'test', disclaimer: 'Synthetic test', generatedAt: now,
+    spatialReference: { horizontalCrs: 'OGC:CRS84', coordinateOrder: 'longitude-latitude', horizontalUnit: 'degree', geometryDimensions: 2, verticalDatum: 'NOT_APPLICABLE' } } };
 }
 function provider(snapshot, resolve = (entityId, t) => ({ entityId, t, utilization: 0.25,
   congestion: 0.25, status: 'active', activeEventIds: [] })) {
@@ -89,6 +90,8 @@ test('snapshot and returned index arrays are detached and deeply immutable', asy
 for (const [name, mutate] of [
   ['nonfinite coordinate', (s) => { s.nodes[0].geometry.coordinates[0] = Infinity; }],
   ['out-of-range longitude', (s) => { s.nodes[0].geometry.coordinates[0] = 181; }],
+  ['ambiguous spatial CRS', (s) => { s.meta.spatialReference.horizontalCrs = 'EPSG:4326'; }],
+  ['swapped coordinate order', (s) => { s.meta.spatialReference.coordinateOrder = 'latitude-longitude'; }],
   ['wrong geometry', (s) => { s.nodes[0].geometry.type = 'Mesh'; }],
   ['string measurement', (s) => { s.observations[0].value = '2'; }],
   ['duplicate global identity', (s) => { s.observations[0].id = s.nodes[0].id; }],

@@ -2178,6 +2178,13 @@ export function buildWorldSnapshot(): WorldSnapshot {
       label: 'Synthetic demo world v1',
       disclaimer: 'SYNTHETIC / DEMO DATA — no real shipments represented',
       generatedAt: DATASET_NOW,
+      spatialReference: {
+        horizontalCrs: 'OGC:CRS84',
+        coordinateOrder: 'longitude-latitude',
+        horizontalUnit: 'degree',
+        geometryDimensions: 2,
+        verticalDatum: 'NOT_APPLICABLE',
+      },
     },
   };
 

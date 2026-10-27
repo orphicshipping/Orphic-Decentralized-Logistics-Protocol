@@ -1,6 +1,6 @@
 /**
- * Layer panel — left rail listing render layers grouped by domain,
- * with per-layer visibility toggles and mode-color swatches.
+ * Persistent system rail — provider/authority context, specialist workspaces,
+ * and render layers grouped by operational domain.
  */
 
 import type { AppApi, LayerDef, LayerId } from '../app/api';
@@ -32,12 +32,13 @@ export function createLayerPanel(api: AppApi): { el: HTMLElement } {
   head.className = 'pe-lp-head';
   const title = document.createElement('span');
   title.className = 'pe-lp-title';
-  title.textContent = 'LAYERS';
+  title.textContent = 'SYSTEM';
   const chevron = document.createElement('button');
   chevron.className = 'pe-lp-chevron';
   chevron.type = 'button';
   chevron.textContent = '‹';
   chevron.title = 'Collapse panel';
+  chevron.setAttribute('aria-label', 'Collapse system panel');
   head.append(title, chevron);
 
   const body = document.createElement('div');
@@ -46,8 +47,57 @@ export function createLayerPanel(api: AppApi): { el: HTMLElement } {
   // slim vertical tab shown while collapsed
   const tab = document.createElement('div');
   tab.className = 'pe-lp-tab';
-  tab.textContent = 'LAYERS';
+  tab.textContent = 'SYSTEM';
+  tab.setAttribute('aria-label', 'Open system panel');
 
+  const context = document.createElement('section');
+  context.className = 'pe-lp-context';
+  const authority = document.createElement('span');
+  authority.className = 'pe-lp-authority';
+  authority.textContent = 'READ-ONLY PROJECTION';
+  const provider = document.createElement('strong');
+  provider.className = 'pe-lp-provider';
+  provider.textContent = api.store.snapshot.meta.label;
+  provider.title = api.store.snapshot.meta.disclaimer;
+  const currentView = document.createElement('span');
+  currentView.className = 'pe-lp-view';
+  currentView.textContent = `${api.getPreset().toUpperCase()} VIEW`;
+  const reference = document.createElement('span');
+  reference.className = 'pe-lp-reference';
+  const spatial = api.store.snapshot.meta.spatialReference;
+  reference.textContent = `${spatial.horizontalCrs} · LON/LAT · ${spatial.geometryDimensions}D`;
+  api.events.on('preset', ({ preset }) => {
+    currentView.textContent = `${preset.toUpperCase()} VIEW`;
+  });
+  context.append(authority, provider, currentView, reference);
+
+  const workspaces = document.createElement('nav');
+  workspaces.className = 'pe-lp-workspaces';
+  workspaces.setAttribute('aria-label', 'Specialist system workspaces');
+  const workspaceTitle = document.createElement('span');
+  workspaceTitle.className = 'pe-lp-section-title';
+  workspaceTitle.textContent = 'WORKSPACES';
+  workspaces.appendChild(workspaceTitle);
+  for (const item of [
+    { href: '/', label: 'SYSTEM TWIN', current: true },
+    { href: '/scene.html', label: 'SCENE WORKSPACE', current: false },
+    { href: '/industrial.html', label: 'SOURCE REVIEW', current: false },
+  ]) {
+    const link = document.createElement('a');
+    link.className = 'pe-lp-workspace';
+    link.href = item.href;
+    link.textContent = item.label;
+    if (item.current) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+    workspaces.appendChild(link);
+  }
+
+  const layersTitle = document.createElement('div');
+  layersTitle.className = 'pe-lp-section-title pe-lp-layers-title';
+  layersTitle.textContent = 'VISUALIZATION LAYERS';
+  body.append(context, workspaces, layersTitle);
   el.append(head, body, tab);
 
   const setCollapsed = (collapsed: boolean): void => {
@@ -65,7 +115,7 @@ export function createLayerPanel(api: AppApi): { el: HTMLElement } {
 
   // ---------------------------------------------------------------- rows
   const render = (layers: LayerDef[]): void => {
-    body.replaceChildren();
+    body.querySelectorAll('.pe-lp-group').forEach((node) => node.remove());
     for (const group of GROUP_ORDER) {
       const inGroup = layers.filter((l) => l.group === group);
       if (!inGroup.length) continue;
