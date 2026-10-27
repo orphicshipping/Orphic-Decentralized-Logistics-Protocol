@@ -12,6 +12,7 @@ import type { ComputeJob } from "../scaling/queue"
 import type { RegisteredTransformation, RuntimeKind } from "../scaling/contracts"
 import { validateRetainedDecisionEnvelope } from "./governed-compute"
 import { runTerminableJsonProcess } from "./node-kernel-process"
+import { executeOperationsTransformation, isOperationsTransformation, OPERATIONS_TRANSFORMATIONS, validateOperationsOutput } from "./operations-compute"
 
 export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<{ value: unknown; observationIds: string[]; artifactIds: string[] }> {
   const emitted = spec.runtime === "node"
@@ -46,6 +47,7 @@ type OutputDeclaration = {
 }
 
 const OUTPUT_DECLARATIONS: Readonly<Record<string, OutputDeclaration>> = {
+  ...Object.fromEntries(Object.entries(OPERATIONS_TRANSFORMATIONS).map(([id, item]) => [id, { version: item.version, runtime: "node", schema: item.outputSchema }])),
   "adapter.stac.pydantic": { version: "1.0.0", runtime: "python", schema: "decision.observation.v2" },
   "spatial.rtree": { version: "spatial.rtree.v1", runtime: "rust", schema: "spatial.rtree.v1" },
   "projection.corridor-delay.julia": { version: "projection.corridor-delay.julia.v1", runtime: "julia", schema: "decision.observation.v2" },
@@ -92,6 +94,7 @@ export function validateTransformationOutput(job: ComputeJob, spec: RegisteredTr
 }
 
 function executeNodeTransformation(job: ComputeJob, spec: RegisteredTransformation): unknown {
+  if (isOperationsTransformation(spec.id)) return executeOperationsTransformation(spec.id, job.payload, job.tenantId)
   if (spec.id === "cost.volume-breakpoint") return projectVolumeCost(job.payload as Parameters<typeof projectVolumeCost>[0])
   if (spec.id === "registration.rigid-correlated") return registerCorrelatedRigid(job.payload as Parameters<typeof registerCorrelatedRigid>[0])
   if (spec.id === "replay.recorded-multimodal") return replayRecordedMultimodal(job.payload as Parameters<typeof replayRecordedMultimodal>[0])
@@ -199,6 +202,13 @@ function bindJuliaOutput(job: ComputeJob, spec: RegisteredTransformation, accept
 }
 
 function validateNodeOutput(job: ComputeJob, spec: RegisteredTransformation, value: unknown): unknown {
+  if (isOperationsTransformation(spec.id)) {
+    const accepted = validateOperationsOutput(spec.id, job.payload, job.tenantId, value) as { sourceObservationIds: string[] }
+    if (canonical([...accepted.sourceObservationIds].sort()) !== canonical([...job.inputObservationIds].sort())) {
+      refuseOutput(spec, "does not preserve its leased observation lineage")
+    }
+    return accepted
+  }
   const output = outputRecord(value)
   if (output.authoritative !== false) refuseOutput(spec, "must remain non-authoritative")
 

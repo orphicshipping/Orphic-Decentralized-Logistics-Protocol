@@ -352,6 +352,40 @@ This appendix mirrors the finer-grained architecture registry so that identified
 | Stable | ⚪ ABSENT | Board | ⚪ ABSENT |
 | Coordination contract | ⚪ ABSENT | — | — |
 
+## Operational donor additions
+
+Five original kernels extend the existing compute rail. These are implemented and tested, bounded analytical operations; their source references remain declared and their measurement support is unestablished. No operation grants admission, booking, dispatch or physical execution authority.
+
+```mermaid
+flowchart LR
+  S[Retained source claims] --> Q[Exact retained operational request]
+  Q --> A[Authenticated tenant-bound compute API]
+  A --> J[Existing queue and isolated Node executor]
+  J --> R[Risk and stock-cover intervals]
+  J --> F[Dispatch feasibility and Fleetbase export adapter]
+  J --> B[Signed booking-intent integrity]
+  J --> X[Additive explanation and direct numerical checks]
+  J --> C[Calibrated camera-ground hypotheses]
+  R --> V[Supervisor recomputation]
+  F --> V
+  B --> V
+  X --> V
+  C --> V
+  V --> O[Encrypted UNADMITTED artifact, lineage and outbox]
+  O --> H[Governed result inspection and human review]
+```
+
+| Part | Standing | Remaining limit |
+| --- | --- | --- |
+| Interval supply-chain risk | 🟡 BOUNDED | Requires qualified demand, inventory, lead-time and supplier evidence |
+| Fleet dispatch feasibility and retained-export adapters | 🟡 BOUNDED | No live Fleetbase connection, reservation or multi-order routing |
+| Booking-intent integrity | 🟡 BOUNDED | Snapshot nonce check; independent provider/payment admission and current execution review remain separate |
+| Additive decision explanation | 🟡 BOUNDED | Declared model only; no causal or black-box explanation claim |
+| Camera-ground projection | 🟡 BOUNDED | Sparse plane hypotheses and conditional covariance; no inferred occupancy or trained neural BEV |
+| Autonomous-fleet and LiDAR super-resolution donors | ⚪ ABSENT | Three uploads exceeded transfer limits; contents and licensing remain unreviewed |
+
+See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 16 transformations, including 13 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
+
 ## Source-of-truth files
 
 - `src/architecture/construction.ts` — capability ownership, dependencies, limits, and acceptance.

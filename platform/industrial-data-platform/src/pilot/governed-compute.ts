@@ -1,8 +1,10 @@
 import { canonical, FoundationError, hashCanonical, isFoundationError, sha256 } from "../foundation/canonical"
 import type { DecisionCase } from "../decision/workflow"
 import type { ComputeJob } from "../scaling/queue"
+import { isOperationsTransformation, operationsInputLineage, OPERATIONS_COMPUTE_CONTRACTS } from "./operations-compute"
 
 export const GOVERNED_COMPUTE_CONTRACTS = {
+  ...OPERATIONS_COMPUTE_CONTRACTS,
   "uncertainty.covariance-propagate": "uncertainty.covariance-propagate.v1",
   "reconciliation.affine-exact": "reconciliation.affine-exact.v1",
   "graph.retrieve-bounded": "graph.retrieve-bounded.v1",
@@ -22,7 +24,7 @@ export type GovernedComputeSubmission = {
   idempotencyKey: string
   inputDigest: string
   inputObservationIds: string[]
-  parameters: { tenantBound: true; sourceEvidence: RetainedObservationReference[] }
+  parameters: { tenantBound: true; sourceEvidence: RetainedObservationReference[]; requestEvidence?: RetainedObservationReference }
   payload: Record<string, unknown>
   retainedInputs: RetainedComputeInput[]
 }
@@ -100,6 +102,7 @@ export function prepareGovernedComputeSubmission(input: {
   idempotencyKey: unknown
   payload: unknown
   sourceEvidence?: unknown
+  requestEvidence?: unknown
 }): GovernedComputeSubmission {
   const tenantId = tenant(input.tenantId)
   const contractId = governedContract(input.contractId)
@@ -121,6 +124,15 @@ export function prepareGovernedComputeSubmission(input: {
   }
   const inputObservationIds = lineage(contractId, payload, tenantId)
   const sourceEvidence = retainedObservationReferences(input.sourceEvidence)
+  const requestEvidence = isOperationsTransformation(contractId)
+    ? retainedObservationReferences([input.requestEvidence])[0]!
+    : undefined
+  if (!isOperationsTransformation(contractId) && input.requestEvidence != null) {
+    throw new FoundationError("compute-request-evidence", "Only operational contracts accept a retained request snapshot.")
+  }
+  if (requestEvidence && inputObservationIds.includes(requestEvidence.observationId)) {
+    throw new FoundationError("compute-request-evidence", "Request custody must use a distinct observation identity from the declared source evidence.")
+  }
   if (contractId === "decision.settlement-capture" && sourceEvidence.length > 0) {
     throw new FoundationError("compute-lineage", "Settlement lineage is retained inside its decision envelope and cannot be replaced by caller bindings.")
   }
@@ -128,9 +140,9 @@ export function prepareGovernedComputeSubmission(input: {
     contractId,
     contractVersion,
     idempotencyKey,
-    inputDigest: hashCanonical({ payload, sourceEvidence }),
+    inputDigest: hashCanonical({ payload, sourceEvidence, ...(requestEvidence ? { requestEvidence } : {}) }),
     inputObservationIds,
-    parameters: { tenantBound: true, sourceEvidence },
+    parameters: { tenantBound: true, sourceEvidence, ...(requestEvidence ? { requestEvidence } : {}) },
     payload,
     retainedInputs,
   }
@@ -156,6 +168,14 @@ export function createRetainedObservationEnvelope(tenantIdValue: string, observa
     throw new FoundationError("compute-source-evidence-size", `A retained observation envelope cannot exceed ${MAX_RETAINED_OBSERVATION_BYTES} bytes.`, 413)
   }
   return envelope
+}
+
+/** Retains the submitted analysis as a claim; it does not certify its declared measurement support. */
+export function createOperationsRequestObservation(id: string, tenantIdValue: string, payload: unknown): Record<string, unknown> {
+  const tenantId = tenant(tenantIdValue)
+  const request = record(payload, "operational request snapshot")
+  if (request.tenantId !== tenantId) throw new FoundationError("compute-tenant", "The retained operational request must match its tenant.", 403)
+  return structuredClone({ id: identifier(id, "request observation id", 256), contract: "pilot.operational-request.v1", tenantId, request })
 }
 
 export function prepareRetainedObservationRequest(tenantIdValue: string, value: unknown): RetainedObservationEnvelope {
@@ -220,6 +240,16 @@ export async function verifyRetainedSourceEvidence(
     verified.push(...await Promise.all(batch.map(async (reference) => (
       validateRetainedObservationEnvelope(await load(reference.objectKey), tenantId, reference)
     ))))
+  }
+  if (isOperationsTransformation(submission.contractId)) {
+    const reference = submission.parameters.requestEvidence
+    if (!reference) throw new FoundationError("compute-request-evidence", "Operational compute requires a separately retained exact request snapshot.", 409)
+    const retained = validateRetainedObservationEnvelope(await load(reference.objectKey), tenantId, reference)
+    const expected = createOperationsRequestObservation(reference.observationId, tenantId, submission.payload)
+    if (canonical(retained.observation) !== canonical(expected)) {
+      throw new FoundationError("compute-request-evidence", "The submitted operational values differ from their immutable retained request claim.", 409)
+    }
+    verified.push(retained)
   }
   return verified
 }
@@ -407,6 +437,7 @@ function governedContract(value: unknown): GovernedComputeContractId {
 }
 
 function lineage(contractId: GovernedComputeContractId, payload: Record<string, unknown>, tenantId: string): string[] {
+  if (isOperationsTransformation(contractId)) return operationsInputLineage(contractId, payload, tenantId)
   if (contractId === "uncertainty.covariance-propagate") {
     requireContract(payload, "governed-covariance-propagation.request.v1")
     return uniqueSources(sourceIds(record(payload.input, "payload.input").sourceObservationIds, "payload.input.sourceObservationIds"))

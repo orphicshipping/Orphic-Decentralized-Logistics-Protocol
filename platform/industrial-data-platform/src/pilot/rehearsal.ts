@@ -5,6 +5,8 @@ import { FoundationError } from "../foundation/canonical"
 import type { RuntimeKind } from "../scaling/contracts"
 import { kernelDeclarationDigest, type SystemGraph } from "../scientific/system-graph"
 import { createRetainedDecisionEnvelope } from "./governed-compute"
+import { operationsRehearsalCases } from "./operations-rehearsal"
+import { isOperationsTransformation, OPERATIONS_TRANSFORMATIONS } from "./operations-compute"
 
 export type PilotRehearsalCase = {
   transformationId: string
@@ -101,6 +103,10 @@ export function verifyPilotRehearsalOutput(
   if (!value || typeof value !== "object") throw new FoundationError("pilot-rehearsal", `${transformationId} emitted no result object.`)
   const output = value as Record<string, unknown>
   if (runtime === "node") {
+    if (isOperationsTransformation(transformationId)) {
+      requireBoundary(output.contract === OPERATIONS_TRANSFORMATIONS[transformationId].outputSchema && unadmitted(output, "standing"), transformationId)
+      return
+    }
     const valid = transformationId === "cost.volume-breakpoint"
       ? output.contract === "cost.volume-breakpoint" && unadmitted(output, "admission")
       : transformationId === "registration.rigid-correlated"
@@ -262,7 +268,7 @@ function nodeRehearsalCases(): PilotRehearsalCase[] {
       },
     },
   }
-  return NODE_TRANSFORMATIONS.map((id) => cases[id])
+  return [...NODE_TRANSFORMATIONS.map((id) => cases[id]), ...operationsRehearsalCases()]
 }
 
 function rehearsalGraph(): SystemGraph {

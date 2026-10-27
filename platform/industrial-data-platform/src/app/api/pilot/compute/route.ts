@@ -27,6 +27,7 @@ export async function POST(request: Request) {
       idempotencyKey: raw.idempotencyKey,
       payload: raw.payload,
       sourceEvidence: raw.sourceEvidence,
+      requestEvidence: raw.requestEvidence,
     })
     const objects = new PilotObjectStore(config.objectStore)
     const verifiedSources = await verifyRetainedSourceEvidence(

@@ -7,13 +7,16 @@ import { exportJWK, generateKeyPair, SignJWT } from "jose"
 
 import { GET as readCompute, POST as submitCompute } from "../src/app/api/pilot/compute/route"
 import { POST as retainObservation } from "../src/app/api/pilot/observations/route"
-import { FoundationError } from "../src/foundation/canonical"
+import { FoundationError, hashCanonical } from "../src/foundation/canonical"
 import { loadObjectStoreConfig } from "../src/pilot/config"
-import { computeResultObjectKey, createRetainedDecisionEnvelope, retainedComputeResultDigest, type RetainedObservationReceipt } from "../src/pilot/governed-compute"
+import { computeResultObjectKey, createOperationsRequestObservation, createRetainedDecisionEnvelope, retainedComputeResultDigest, type RetainedObservationReceipt } from "../src/pilot/governed-compute"
 import { PilotObjectStore } from "../src/pilot/object-store"
-import { executeTransformation } from "../src/pilot/runtime-handlers"
+import { executeNodeTransformationIsolated } from "../src/pilot/node-kernel-process"
+import { isOperationsTransformation } from "../src/pilot/operations-compute"
+import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
+import { validateTransformationResult } from "../src/pilot/runtime-handlers"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
-import { TransformationRegistry } from "../src/scaling/contracts"
+import { TransformationRegistry, type RegisteredTransformation } from "../src/scaling/contracts"
 import { PostgresComputeStore } from "../src/scaling/postgres"
 import { ComputeWorker } from "../src/scaling/worker"
 import { repoRoot } from "./support"
@@ -96,7 +99,17 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
       deployment: "immutable-image",
       imageDigest: `sha256:${"8".repeat(64)}`,
     })).spec
-    await store.replaceWorkerContractBindings([spec, settlementSpec])
+    const operationsSpecs: RegisteredTransformation[] = []
+    for (const candidate of scalingTransformationCatalog(repoRoot).filter((item) => isOperationsTransformation(item.id))) {
+      operationsSpecs.push((await store.registerTransformation({
+        ...candidate,
+        resources: { ...candidate.resources, timeoutMs: 30_000 },
+        deployment: "immutable-image",
+        imageDigest: `sha256:${"7".repeat(64)}`,
+      })).spec)
+    }
+    assert.equal(operationsSpecs.length, 5)
+    await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
 
@@ -231,6 +244,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
 
     const registry = new TransformationRegistry()
     registry.register(spec)
+    for (const operationSpec of operationsSpecs) registry.register(operationSpec)
     const contentValueA = { candidate: "a" }
     const contentValueB = { candidate: "b" }
     const contentKeyA = `compute/${submittedBody.job.id}/content-addressed/${retainedComputeResultDigest(contentValueA)}.json`
@@ -244,13 +258,13 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     assert.equal((await objects.getJson<{ candidate: string }>("tenant-a", contentKeyB)).candidate, "b")
     const workerId = "pilot-worker-node:compute-e2e"
     const worker = new ComputeWorker({
-      lease: () => store.lease(workerId, { runtime: "node", transformations: [spec], leaseMs: 30_000 }),
+      lease: () => store.lease(workerId, { runtime: "node", transformations: [spec, ...operationsSpecs], leaseMs: 30_000 }),
       heartbeat: (jobId, owner, leaseToken) => store.heartbeat(jobId, owner, leaseToken, { leaseMs: 30_000 }),
       complete: (jobId, owner, leaseToken, output) => store.complete(jobId, owner, leaseToken, output),
       fail: (jobId, owner, leaseToken, failure) => store.fail(jobId, owner, leaseToken, failure),
     }, registry, workerId)
-    worker.register(spec.id, spec.version, async ({ job, spec: registered, signal }) => {
-      const output = await executeTransformation(job, registered, signal)
+    for (const workerSpec of [spec, ...operationsSpecs]) worker.register(workerSpec.id, workerSpec.version, async ({ job, spec: registered, signal }) => {
+      const output = validateTransformationResult(job, registered, await executeNodeTransformationIsolated(job, registered, signal))
       const resultEnvelope = {
         jobId: job.id,
         contractId: registered.id,
@@ -309,6 +323,118 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
       assert.equal(event.detail.standing, "UNADMITTED")
       assert.equal(event.detail.authoritative, false)
     }
+
+    // Each donor-inspired operation uses the same real API, PostgreSQL leases,
+    // secret-free Node child, supervisor validation, encrypted store and read custody.
+    const operationEvidence = new Map<string, RetainedObservationReceipt>()
+    const cases = operationsRehearsalCases()
+    assert.deepEqual(new Set(cases.map((item) => item.transformationId)), new Set(operationsSpecs.map((item) => item.id)))
+    for (const [index, item] of cases.entries()) {
+      const operationSpec = operationsSpecs.find((candidate) => candidate.id === item.transformationId)
+      assert.ok(operationSpec)
+      const operationPayload = structuredClone(item.payload) as Record<string, unknown>
+      operationPayload.tenantId = "tenant-a"
+      if (item.transformationId === "fleet.dispatch-feasibility") {
+        const order = operationPayload.order as Record<string, unknown>
+        order.tenantId = "tenant-a"
+        for (const candidate of operationPayload.candidates as Record<string, unknown>[]) candidate.tenantId = "tenant-a"
+      }
+      const declaredSources = operationPayload.inputObservationIds as string[]
+      for (const sourceId of declaredSources) {
+        if (operationEvidence.has(sourceId)) continue
+        const response = await retainObservation(observationRequest(token, "tenant-a", {
+          id: sourceId, tenantId: "tenant-a", contract: "pilot.synthetic-source.v1",
+          note: "Synthetic end-to-end fixture; identity custody does not attest measurement support.",
+        }))
+        assert.ok(response.status === 200 || response.status === 201, `${item.transformationId}: source retention ${response.status}`)
+        operationEvidence.set(sourceId, await response.json() as RetainedObservationReceipt)
+      }
+      const retainedRequest = await retainObservation(observationRequest(token, "tenant-a", createOperationsRequestObservation(
+        `obs-e2e-request-${index}`, "tenant-a", operationPayload,
+      )))
+      assert.ok(retainedRequest.status === 200 || retainedRequest.status === 201, `${item.transformationId}: request retention ${retainedRequest.status}`)
+      const requestReceipt = await retainedRequest.json() as RetainedObservationReceipt
+      const references = declaredSources.map((sourceId) => {
+        const receipt = operationEvidence.get(sourceId)!
+        return { observationId: receipt.observationId, observationDigest: receipt.observationDigest }
+      }).sort((left, right) => left.observationId.localeCompare(right.observationId))
+      const requestEvidence = {
+        observationId: requestReceipt.observationId, observationDigest: requestReceipt.observationDigest,
+      }
+      const requestBody = {
+        contractId: operationSpec.id, contractVersion: operationSpec.version,
+        idempotencyKey: `operations-e2e-${index}`, payload: operationPayload, sourceEvidence: references, requestEvidence,
+      }
+      if (item.transformationId === "logistics.supply-chain-risk") {
+        const changed = structuredClone(operationPayload)
+        changed.asOf = "2026-10-27T12:00:01.000Z"
+        const tampered = await submitCompute(computeRequest(token, { ...requestBody, idempotencyKey: "operations-e2e-tampered-request", payload: changed }))
+        assert.equal(tampered.status, 409)
+        assert.equal((await tampered.json() as { error: string }).error, "compute-request-evidence")
+        assert.equal((await store.pool.query(
+          "SELECT 1 FROM scale_runtime.compute_job WHERE tenant_id = 'tenant-a' AND idempotency_key = 'operations-e2e-tampered-request'",
+        )).rowCount, 0, "A changed request snapshot must be rejected before database enqueue.")
+      }
+      const accepted = await submitCompute(computeRequest(token, requestBody))
+      const acceptedBody = await accepted.json() as { job: { id: string; inputDigest: string; inputObservationIds: string[] } }
+      assert.equal(accepted.status, 202, `${item.transformationId}: ${JSON.stringify(acceptedBody)}`)
+      assert.equal(acceptedBody.job.inputDigest, hashCanonical({ payload: operationPayload, sourceEvidence: references.map((reference) => ({ ...reference, objectKey: operationEvidence.get(reference.observationId)!.objectKey })), requestEvidence: { ...requestEvidence, objectKey: requestReceipt.objectKey } }))
+      assert.deepEqual([...acceptedBody.job.inputObservationIds].sort(), [...declaredSources].sort())
+      const operationExecution = await worker.runOnce()
+      assert.equal(operationExecution.status, "succeeded", `${item.transformationId}: ${JSON.stringify(operationExecution)}`)
+      if (operationExecution.status !== "succeeded") assert.fail(`Operational worker failed ${item.transformationId}`)
+      assert.equal(operationExecution.job.id, acceptedBody.job.id)
+      assert.deepEqual(operationExecution.job.outputObservationIds, [])
+      assert.equal(operationExecution.job.outputArtifactIds.length, 1)
+
+      const operationRead = await readCompute(new Request(`https://pilot.example/api/pilot/compute?jobId=${encodeURIComponent(acceptedBody.job.id)}&include=result`, {
+        headers: { authorization: `Bearer ${token}`, "x-tenant-id": "tenant-a", "x-read-purpose": "compute-result-inspection" },
+      }))
+      const operationReadBody = await operationRead.json() as {
+        job: { outputArtifactIds: string[]; outputObservationIds: string[]; outputDigest: string; admission: string }
+        result: { jobId: string; contractId: string; contractVersion: string; imageDigest: string; admission: string; value: Record<string, unknown> }
+      }
+      assert.equal(operationRead.status, 200, `${item.transformationId}: ${JSON.stringify(operationReadBody)}`)
+      assert.match(operationRead.headers.get("x-read-receipt-hash") ?? "", /^[a-f0-9]{64}$/)
+      assert.equal(operationRead.headers.get("x-result-digest"), operationExecution.job.outputDigest)
+      assert.equal(operationReadBody.result.contractId, operationSpec.id)
+      assert.equal(operationReadBody.result.contractVersion, operationSpec.version)
+      assert.equal(operationReadBody.result.imageDigest, operationSpec.imageDigest)
+      assert.equal(operationReadBody.result.admission, "UNADMITTED")
+      assert.equal(operationReadBody.job.admission, "UNADMITTED")
+      assert.deepEqual(operationReadBody.job.outputArtifactIds, operationExecution.job.outputArtifactIds)
+      assert.deepEqual(operationReadBody.job.outputObservationIds, [])
+      const value = operationReadBody.result.value
+      assert.equal(value.contract, operationSpec.outputSchema)
+      assert.equal(value.tenantId, "tenant-a")
+      assert.equal(value.standing, "UNADMITTED")
+      assert.equal(value.authoritative, false)
+      assert.equal(value.sourceLinkage, "DECLARED_REFERENCES")
+      assert.equal(value.measurementSupportEstablished, false)
+      assert.deepEqual([...(value.sourceObservationIds as string[])].sort(), [...declaredSources].sort())
+      const requestDigest = value.requestDigest ?? value.inputDigest
+      assert.ok(requestDigest === hashCanonical(operationPayload) || requestDigest === `sha256:${hashCanonical(operationPayload)}`)
+      const { contentDigest, ...receiptBody } = value
+      assert.ok(contentDigest === hashCanonical(receiptBody) || contentDigest === `sha256:${hashCanonical(receiptBody)}`)
+      assert.deepEqual(await objects.getJson("tenant-a", computeResultObjectKey(operationExecution.job.id, operationExecution.job.outputDigest!)), operationReadBody.result)
+
+      const edges = await store.pool.query<{ input_observation_id: string; output_artifact_id: string }>(
+        "SELECT input_observation_id, output_artifact_id FROM scale_runtime.compute_artifact_lineage WHERE job_id = $1 ORDER BY input_observation_id", [operationExecution.job.id],
+      )
+      assert.deepEqual(edges.rows.map((edge) => edge.input_observation_id), [...declaredSources].sort())
+      assert.ok(edges.rows.every((edge) => edge.output_artifact_id === operationExecution.job.outputArtifactIds[0]))
+      const durableOperation = await store.pool.query<{ outbox_count: string; observation_edges: string; read_receipts: string; enqueue_audits: string; read_audits: string }>(
+        `SELECT
+          (SELECT count(*)::text FROM scale_runtime.compute_outbox WHERE job_id = $1 AND topic = 'compute.completed') AS outbox_count,
+          (SELECT count(*)::text FROM scale_runtime.compute_lineage WHERE job_id = $1) AS observation_edges,
+          (SELECT count(*)::text FROM scale_runtime.read_receipt WHERE tenant_id = 'tenant-a' AND resource = $2 AND result_digest = $3 AND result_count = 1) AS read_receipts,
+          (SELECT count(*)::text FROM scale_runtime.audit_log WHERE tenant_id = 'tenant-a' AND resource = $1 AND action = 'compute.enqueue') AS enqueue_audits,
+          (SELECT count(*)::text FROM scale_runtime.audit_log WHERE tenant_id = 'tenant-a' AND resource = $1 AND action = 'compute.read') AS read_audits`,
+        [operationExecution.job.id, `compute/${operationExecution.job.id}`, operationExecution.job.outputDigest],
+      )
+      assert.deepEqual(durableOperation.rows[0], { outbox_count: "1", observation_edges: "0", read_receipts: "1", enqueue_audits: "1", read_audits: "1" })
+    }
+    assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.compute_job WHERE tenant_id = 'tenant-a' AND state = 'succeeded'")).rowCount, 6)
   } finally {
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.close()

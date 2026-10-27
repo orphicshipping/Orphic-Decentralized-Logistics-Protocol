@@ -87,7 +87,7 @@ function job(contractId: string, contractVersion: string, payload: unknown): Com
     idempotencyKey: `rehearsal-${contractId}`,
     inputDigest: hashCanonical(payload),
     parameterDigest: hashCanonical({ rehearsal: true, contractId }),
-    inputObservationIds: ["obs-pilot-rehearsal-source"],
+    inputObservationIds: (payload as { inputObservationIds?: string[] }).inputObservationIds ?? ["obs-pilot-rehearsal-source"],
     payload,
     payloadBytes: Buffer.byteLength(JSON.stringify(payload)),
     priority: 0,
