@@ -2228,6 +2228,31 @@ BEGIN
         ))
         OR (action_value = 'twin.projection.read' AND outcome_value = 'allowed' AND resource_value LIKE 'twin/projections/%')
         OR (
+          action_value = 'instrumentation.catalog.read' AND outcome_value = 'allowed'
+          AND resource_value = 'instrumentation/catalog'
+          AND detail_value ->> 'resultDigest' ~ '^[0-9a-f]{64}$'
+          AND detail_value ->> 'transformationCount' ~ '^[0-9]{1,5}$'
+          AND detail_value ->> 'systemCount' ~ '^[0-9]{1,4}$'
+          AND detail_value ->> 'readReceiptHash' ~ '^[0-9a-f]{64}$'
+          AND jsonb_typeof(detail_value -> 'transformationCount') = 'number'
+          AND jsonb_typeof(detail_value -> 'systemCount') = 'number'
+          AND EXISTS (
+            SELECT 1 FROM ${SCALE_SCHEMA}.read_receipt receipt
+            WHERE receipt.tenant_id = tenant_id_value AND receipt.subject = actor_id_value
+              AND receipt.surface = 'api' AND receipt.purpose = 'instrumentation-catalog-inspection'
+              AND receipt.resource = resource_value AND receipt.decision = 'ALLOWED'
+              AND receipt.result_digest = detail_value ->> 'resultDigest'
+              AND receipt.result_count::text = detail_value ->> 'transformationCount'
+              AND receipt.receipt_hash = detail_value ->> 'readReceiptHash'
+          )
+          AND detail_value = jsonb_build_object(
+            'resultDigest', detail_value ->> 'resultDigest',
+            'transformationCount', detail_value -> 'transformationCount',
+            'systemCount', detail_value -> 'systemCount',
+            'readReceiptHash', detail_value ->> 'readReceiptHash'
+          )
+        )
+        OR (
           action_value = 'observation.retain'
           AND outcome_value = 'succeeded'
           AND resource_value ~ '^observations/by-digest/[0-9a-f]{64}\\.json$'
@@ -2342,6 +2367,8 @@ BEGIN
           WHERE job.tenant_id = tenant_id_value AND job.id = substring(resource_value FROM 9)
         ))
         OR (purpose_value = 'twin-inspection' AND resource_value LIKE 'twin/projections/%')
+        OR (purpose_value = 'instrumentation-catalog-inspection'
+          AND resource_value = 'instrumentation/catalog' AND result_count_value <= 10000)
       )
     THEN
       RAISE EXCEPTION 'The API read receipt is not bound to an allowed read purpose and resource.' USING ERRCODE = '42501';

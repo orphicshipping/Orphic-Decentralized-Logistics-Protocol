@@ -18,6 +18,7 @@ export default defineConfig({
         twin: resolve(process.cwd(), 'index.html'),
         scene: resolve(process.cwd(), 'scene.html'),
         industrial: resolve(process.cwd(), 'industrial.html'),
+        instruments: resolve(process.cwd(), 'instrument-workbench.html'),
       },
     },
   },

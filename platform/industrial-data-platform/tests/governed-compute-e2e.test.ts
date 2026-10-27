@@ -13,7 +13,8 @@ import { loadObjectStoreConfig } from "../src/pilot/config"
 import { computeResultObjectKey, createOperationsRequestObservation, createRetainedDecisionEnvelope, retainedComputeResultDigest, type RetainedObservationReceipt } from "../src/pilot/governed-compute"
 import { PilotObjectStore } from "../src/pilot/object-store"
 import { executeNodeTransformationIsolated } from "../src/pilot/node-kernel-process"
-import { isOperationsTransformation } from "../src/pilot/operations-compute"
+import { executeOperationsTransformation, isOperationsTransformation } from "../src/pilot/operations-compute"
+import { createReplayOriginalSummary, type InstrumentReplayRequest } from "../src/pilot/instrument-replay"
 import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
 import { validateTransformationResult } from "../src/pilot/runtime-handlers"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
@@ -109,7 +110,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         imageDigest: `sha256:${"7".repeat(64)}`,
       })).spec)
     }
-    assert.equal(operationsSpecs.length, 41)
+    assert.equal(operationsSpecs.length, 48)
     await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
@@ -333,16 +334,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     for (const [index, item] of cases.entries()) {
       const operationSpec = operationsSpecs.find((candidate) => candidate.id === item.transformationId)
       assert.ok(operationSpec)
-      const operationPayload = structuredClone(item.payload) as Record<string, unknown>
-      operationPayload.tenantId = "tenant-a"
-      if (item.transformationId === "fleet.dispatch-feasibility") {
-        const order = operationPayload.order as Record<string, unknown>
-        order.tenantId = "tenant-a"
-        for (const candidate of operationPayload.candidates as Record<string, unknown>[]) candidate.tenantId = "tenant-a"
-      }
-      if (item.transformationId === "instrumentation.investigate") {
-        for (const step of operationPayload.steps as { payload: Record<string, unknown> }[]) step.payload.tenantId = "tenant-a"
-      }
+      const operationPayload = syntheticRequestForTenant(item.payload, "tenant-a")
       const declaredSources = operationPayload.inputObservationIds as string[]
       for (const sourceId of declaredSources) {
         if (operationEvidence.has(sourceId)) continue
@@ -445,11 +437,15 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     assert.equal((await readInstruments(instrumentRequest(missingRetentionRole))).status, 403)
     assert.equal((await readInstruments(instrumentRequest(token, "tenant-b"))).status, 403)
     assert.equal((await readInstruments(instrumentRequest(token, "tenant-a", "wrong-purpose"))).status, 403)
+    await store.pool.query("ALTER ROLE pilot_api PASSWORD 'closure-runtime-role-password'")
+    const catalogConnection = new URL(databaseUrl!)
+    catalogConnection.username = "pilot_api"; catalogConnection.password = "closure-runtime-role-password"
+    process.env.PILOT_DATABASE_URL = catalogConnection.toString()
     const instrumentResponse = await readInstruments(instrumentRequest(token))
     assert.equal(instrumentResponse.status, 200)
     const instrumentBody = await instrumentResponse.json() as { systems: unknown[]; transformations: { id: string; network: string; outputAdmission: string }[]; executionAuthorized: boolean; tenantId: string }
     assert.equal(instrumentBody.systems.length, 29)
-    assert.equal(instrumentBody.transformations.length, 52)
+    assert.equal(instrumentBody.transformations.length, 59)
     assert.ok(instrumentBody.transformations.every((item) => item.network === "none" && item.outputAdmission === "UNADMITTED"))
     assert.equal(instrumentBody.tenantId, "tenant-a")
     assert.equal(instrumentBody.executionAuthorized, false)
@@ -466,6 +462,30 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     Object.assign(process.env, priorEnv)
   }
 })
+
+/** Rebind only trusted synthetic fixtures; production requests remain server-selected and verified. */
+function syntheticRequestForTenant(input: unknown, tenantId: string): Record<string, unknown> {
+  const payload = structuredClone(input) as Record<string, unknown>
+  const visit = (value: unknown): void => {
+    if (!value || typeof value !== "object") return
+    if (Array.isArray(value)) { value.forEach(visit); return }
+    for (const [key, child] of Object.entries(value)) {
+      if (key === "tenantId") (value as Record<string, unknown>)[key] = tenantId
+      else visit(child)
+    }
+  }
+  visit(payload)
+  if (payload.contract === "instrumentation.replay-check.request.v1") {
+    const replay = payload as InstrumentReplayRequest
+    const binding = replay.original.summary.resultBinding
+    assert.ok(isOperationsTransformation(binding.contractId))
+    const retained = { jobId: replay.original.jobId, ...binding, admission: "UNADMITTED" as const,
+      value: executeOperationsTransformation(binding.contractId, replay.original.payload, tenantId) }
+    replay.original.resultDigest = retainedComputeResultDigest(retained)
+    replay.original.summary = createReplayOriginalSummary(retained, replay.original.payload)
+  }
+  return payload
+}
 
 async function signedToken(
   privateKey: CryptoKey,

@@ -1,0 +1,10 @@
+# This artifact-only context overrides the source build's root allowlist.
+*
+!dist
+!dist/**
+!deploy
+!deploy/twin
+!deploy/twin/nginx.conf
+!deploy/twin/instrument-api.inc
+!deploy/twin/Dockerfile.prebuilt
+!deploy/twin/Dockerfile.prebuilt.dockerignore

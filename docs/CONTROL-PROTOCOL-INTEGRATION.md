@@ -3,8 +3,8 @@
 The Control Protocol atlas now maps to local Orphic mechanisms. Twenty-two new
 Node transformations extend the existing governed platform: twenty numerical or
 domain methods, one exact rational constraint method and one bounded investigation
-composition. There are **52 registered transformations: 49 Node, one Python, one
-Rust and one Julia**, with **41 operational contracts** using exact retained
+composition. The current catalogue has **59 registered transformations: 56 Node, one Python, one
+Rust and one Julia**, with **48 operational contracts** using exact retained
 request custody. The new implementations load no donor service, plugin or remote
 numerical endpoint. Existing PostgreSQL and encrypted object storage remain the
 shared persistence services.
@@ -117,11 +117,11 @@ can fail during admission before any job is queued; earlier temporary calculatio
 are not independently retained. Content equality, source-version metadata,
 independent scientific verification and physical validity remain separate claims.
 
-## Verification at this revision
+## Initial integration verification at revision 911d6f3
 
 The integrated Node suite passed **545 tests**, with **two expected native
 Rust/Julia checks skipped**, using real temporary PostgreSQL and S3-compatible
-services. It includes all 41 operational handlers and authenticated catalogue
+services. It included all 41 operational handlers and authenticated catalogue
 inspection. The frontend passed **326 tests**. Independent checks passed **153
 tests under Node 22.23.4** and the actual rehearsal CLI executed **all 49 Node
 contracts** from a fresh production-dependency worker payload. That staged

@@ -1,0 +1,36 @@
+import { hashCanonical } from "../foundation/canonical"
+import type { PilotRehearsalCase } from "./rehearsal"
+import type { CalibratedProcessRequest, IdentifiedDesignRequest } from "./instrument-workflows"
+
+export function instrumentWorkflowRehearsalCases(): PilotRehearsalCase[] {
+  const tenantId = "pilot-huron-south", sources = ["obs-pilot-calibrated-process"], source = { sourceObservationIds: sources, partial: false, conflictsWith: [] }
+  const declaration = { id: "pilot-two-reservoir-model", clock: "pilot-process-seconds", frame: "pilot-mass-state", quantityIds: ["tank-1", "tank-2"] as [string, string], units: ["kg", "kg"] as ["kg", "kg"], transition: [[1, 0], [0, 1]], observationMatrix: [[1, 0], [0, 1]], processCovariance: [[0, 0], [0, 0]], timePolicy: "stationary-hold-retained-time-uncertainty" as const }
+  const monitor = { nisThreshold: 9.21, scalarChannel: 1, cusum: { drift: 0.5, threshold: 3, positive: 0, negative: 0, sampleCount: 0, resetOnAlarm: false } }
+  const calibrated: CalibratedProcessRequest = {
+    contract: "instrumentation.calibrated-process.request.v1", tenantId, workflowId: "pilot-calibrated-process", inputObservationIds: sources, source,
+    model: { ...declaration, contentDigest: `sha256:${hashCanonical(declaration)}` },
+    channels: [0, 1].map((i) => ({ quantityId: declaration.quantityIds[i], clock: { contract: "measurement.clock-affine.request.v1" as const, tenantId, operationId: `pilot-channel-${i}-clock`, inputObservationIds: sources, source, model: { sourceClock: `pilot-device-${i}`, referenceClock: declaration.clock, deviceOriginS: i === 0 ? 1000 : 2000, referenceOriginS: 0, validDeviceIntervalS: i === 0 ? [1000, 1010] as [number, number] : [2000, 2010] as [number, number] }, jointValues: [i === 0 ? 1005 : 2005, 1, 0] as [number, number, number], jointCovariance: [[0.01, 0, 0], [0, 0, 0], [0, 0, 0]] }, calibration: { contract: "measurement.calibration-affine.request.v1" as const, tenantId, operationId: `pilot-channel-${i}-calibration`, inputObservationIds: sources, source, profile: { profileId: `pilot-calibration-${i}`, sensorId: `pilot-loadcell-${i}`, quantity: "mass", inputUnit: "kg", outputUnit: "kg", validAcquisitionIntervalS: [0, 10] as [number, number], indicatedRange: [0, 100] as [number, number], gain: 1, offset: 1, coefficientCovariance: [[0, 0], [0, 0]] }, acquisitionTimeS: 5, sensorId: `pilot-loadcell-${i}`, quantity: "mass", inputUnit: "kg", outputUnit: "kg", rawValue: i === 0 ? 51 : 45, jointValues: [i === 0 ? 51 : 45, 1, 1] as [number, number, number], jointCovariance: [[1, 0, 0], [0, 0, 0], [0, 0, 0]] } })) as unknown as CalibratedProcessRequest["channels"],
+    calibratedCovariance: [[1, 0.25], [0.25, 1]], calibratedCovarianceDeclaration: { policy: "caller-declared-full-post-calibration", sourceObservationIds: sources, contentDigest: `sha256:${hashCanonical({ policy: "caller-declared-full-post-calibration", matrix: [[1, 0.25], [0.25, 1]], sourceObservationIds: sources, quantityIds: declaration.quantityIds, units: declaration.units })}` },
+    snapshot: { contract: "measurement.reservoir-linear.request.v1", tenantId, operationId: "pilot-calibrated-snapshot", inputObservationIds: sources, source, clock: declaration.clock, sampleTimeS: 5, arrivalTimeS: 6, unit: "kg", reservoirIds: declaration.quantityIds, priorValues: [50, 50], measurementValues: [52, 46], jointCovariance: [[0.25, 0, 0, 0], [0, 0.25, 0, 0], [0, 0, 1, 0.25], [0, 0, 0.25, 1]] },
+    observability: { horizon: 2, stateScales: [1, 1], rankRelativeTolerance: 1e-10, conditionLimit: 100 }, conservation: { totalKg: 100, normalizedResidualHoldAbove: 10 }, monitor,
+  }
+  const trainingSource = "obs-pilot-identified-training", holdoutSource = "obs-pilot-identified-holdout", candidateSource = "obs-pilot-identified-candidates", designSources = [...sources, trainingSource, holdoutSource, candidateSource]
+  const trajectory = (initial: number[], controls: number[], start: number, prefix: string, ref: string) => {
+    const states = [initial]
+    for (const u of controls) { const x = states.at(-1)!; states.push([0.9 * x[0] + 0.1 * x[1] + 0.05 * u, 0.1 * x[0] + 0.9 * x[1] - 0.05 * u]) }
+    return { states, inputs: controls.map((u) => [u]), times: states.map((_, i) => start + i), sampleIds: states.map((_, i) => `${prefix}-${i}`), sourceObservationIds: [ref] }
+  }
+  const identified: IdentifiedDesignRequest = {
+    contract: "instrumentation.identified-design.request.v1", tenantId, workflowId: "pilot-identified-design", inputObservationIds: designSources, source: { sourceObservationIds: designSources, partial: false, conflictsWith: [] }, calibratedProcess: calibrated,
+    identification: { contract: "estimation.linear-fit.request.v1", tenantId, modelId: "pilot-identified-model", inputObservationIds: [trainingSource, holdoutSource], coordinates: { frame: declaration.frame, names: declaration.quantityIds, units: declaration.units }, inputCoordinates: { frame: "pilot-transfer-input", names: ["u"], units: ["kg"] }, clockFrame: declaration.clock, sampleInterval: 1, conditionLimit: 10000, training: trajectory([40, 60], [1, -1, 2, 0, 3], -20, "pilot-training", trainingSource), holdout: trajectory([45, 55], [0.5, -0.5, 1], -10, "pilot-holdout", holdoutSource) },
+    prediction: { processCovariance: [[0.01, 0], [0, 0.01]], processNoisePolicy: "declared-independent-of-upstream", nextInput: [0] },
+    design: { horizon: 2, stateScales: [1, 1], rankRelativeTolerance: 1e-10, conditionLimit: 100, costUnit: "observation-credit", observationBudget: 5, candidates: [
+      { id: "standard-tank-1", observationMatrix: [[1, 0]], noiseCovariance: [[0.25]], priorNoisePolicy: "declared-independent", cost: 2, costUnit: "observation-credit", partial: false, conflictsWith: [], sourceObservationIds: [candidateSource], computation: { tokens: 3, computeMillis: 20 } },
+      { id: "precise-tank-2", observationMatrix: [[0, 1]], noiseCovariance: [[0.01]], priorNoisePolicy: "declared-independent", cost: 4, costUnit: "observation-credit", partial: false, conflictsWith: [], sourceObservationIds: [candidateSource], computation: { tokens: 4, computeMillis: 20 } },
+      { id: "sum-only", observationMatrix: [[1, 1]], noiseCovariance: [[0.1]], priorNoisePolicy: "declared-independent", cost: 1, costUnit: "observation-credit", partial: false, conflictsWith: [], sourceObservationIds: [candidateSource], computation: { tokens: 1, computeMillis: 10 } },
+      { id: "premium-two-channel", observationMatrix: [[1, 0], [0, 1]], noiseCovariance: [[0.001, 0], [0, 0.001]], priorNoisePolicy: "declared-independent", cost: 10, costUnit: "observation-credit", partial: false, conflictsWith: [], sourceObservationIds: [candidateSource], computation: { tokens: 8, computeMillis: 30 } },
+    ] },
+    holdoutInnovation: { transitionIndex: 0, covariance: [[0.1, 0], [0, 0.1]], monitor }, computationBudget: { caps: { tokens: 10, computeMillis: 100 }, previouslySpent: { tokens: 0, computeMillis: 0 }, previouslyReserved: { tokens: 0, computeMillis: 0 } },
+  }
+  return [{ transformationId: "instrumentation.calibrated-process", outputKind: "artifact", payload: JSON.parse(JSON.stringify(calibrated)) }, { transformationId: "instrumentation.identified-design", outputKind: "artifact", payload: JSON.parse(JSON.stringify(identified)) }]
+}

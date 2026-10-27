@@ -9,6 +9,7 @@ import {
   verifyRetainedSourceEvidence,
 } from "@/pilot/governed-compute"
 import { PilotObjectStore } from "@/pilot/object-store"
+import { computeSubmissionCustodyKey, createComputeSubmissionCustody, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, validateComputeSubmissionCustody } from "@/pilot/instrument-replay"
 import { readPilotRequest } from "@/pilot/request-json"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
@@ -69,6 +70,12 @@ export async function POST(request: Request) {
         retainedObjectDigest: retainedInputs[0]!.digest,
       })
     }
+    // This immutable copy supplies future explicit replay with the exact digest
+    // bindings. It is replay custody, not an additional execution/admission gate.
+    // If storage fails after enqueue, retrying the same key recovers this copy.
+    const custodyKey = computeSubmissionCustodyKey(storedJob.id, storedJob.inputDigest)
+    const custody = await objects.putJson(principal.tenantId, custodyKey, createComputeSubmissionCustody(storedJob, submission))
+    validateComputeSubmissionCustody(await objects.getJson(principal.tenantId, custodyKey, undefined, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES), storedJob)
     const job = governedComputeJobView(storedJob)
     await store.recordAudit({
       tenantId: principal.tenantId,
@@ -84,6 +91,7 @@ export async function POST(request: Request) {
         inputObservationCount: submission.inputObservationIds.length,
         verifiedSourceEvidenceCount: verifiedSources.length,
         retainedInputDigests: retainedInputs.map((item) => item.digest),
+        submissionCustodyDigest: custody.digest,
         duplicate: enqueued.duplicate,
         admission: "UNADMITTED",
       },

@@ -24,6 +24,10 @@ import { GEOMETRY_TRANSFORMATIONS, executeGeometryInstrumentation } from "../sci
 import { DOMAIN_TRANSFORMATIONS, executeDomainInstrumentation } from "../scientific/domain-instrumentation"
 import { INVESTIGATION_TRANSFORMATIONS, executeInstrumentationInvestigation } from "./instrumentation-investigation"
 import { RATIONAL_RECONCILIATION_TRANSFORMATIONS, executeRationalReconciliation } from "../scientific/rational-reconciliation"
+import { DYNAMICS_REFERENCE_TRANSFORMATIONS, executeDynamicsReference } from "../scientific/dynamics-reference"
+import { EXCHANGE_TRANSFORMATIONS, executeInstrumentExchange } from "../scientific/instrument-exchange"
+import { WORKFLOW_TRANSFORMATIONS, executeInstrumentWorkflow } from "./instrument-workflows"
+import { REPLAY_TRANSFORMATIONS, executeInstrumentReplay } from "./instrument-replay"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
@@ -33,6 +37,10 @@ export const OPERATIONS_TRANSFORMATIONS = {
   ...DOMAIN_TRANSFORMATIONS,
   ...INVESTIGATION_TRANSFORMATIONS,
   ...RATIONAL_RECONCILIATION_TRANSFORMATIONS,
+  ...DYNAMICS_REFERENCE_TRANSFORMATIONS,
+  ...EXCHANGE_TRANSFORMATIONS,
+  ...WORKFLOW_TRANSFORMATIONS,
+  ...REPLAY_TRANSFORMATIONS,
   "logistics.supply-chain-risk": {
     version: "logistics.supply-chain-risk.v1", entrypoint: "src/logistics/donor-risk.ts",
     inputSchema: "logistics.supply-chain-risk.request.v1", outputSchema: "logistics.supply-chain-risk.v1",
@@ -118,6 +126,7 @@ export const OPERATIONS_PACKAGE_LIBRARIES: Readonly<Record<string, Readonly<Reco
   "spatial.crs-project": { proj4: "2.22.0" },
   "spatial.geofence-evidence": { "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
   "instrumentation.investigate": { proj4: "2.22.0", "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
+  "instrumentation.replay-check": { proj4: "2.22.0", "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
 }
 
 export const OPERATIONS_COMPUTE_CONTRACTS = Object.fromEntries(
@@ -129,6 +138,15 @@ export function isOperationsTransformation(id: string): id is OperationsTransfor
 }
 
 export function executeOperationsTransformation(id: OperationsTransformationId, payload: unknown, tenantId: string): unknown {
+  return executeLocalOperation(id, payload, tenantId, [])
+}
+
+function executeLocalOperation(id: OperationsTransformationId, payload: unknown, tenantId: string, active: readonly string[]): unknown {
+  if (active.length >= 4 || active.includes(id)) throw new FoundationError("compute-recursion", "Local compositions require an acyclic call chain of at most four operation levels.")
+  const executeChild = (childId: string, childPayload: unknown, childTenant: string): unknown => {
+    if (!isOperationsTransformation(childId) || childTenant !== tenantId) throw new FoundationError("compute-contract", "Compositions require registered local operations in the same tenant.")
+    return executeLocalOperation(childId, childPayload, childTenant, [...active, id])
+  }
   if (!payload || typeof payload !== "object" || Array.isArray(payload)
     || (payload as Record<string, unknown>).tenantId !== tenantId) {
     throw new FoundationError("compute-tenant", "The operational request must match the authenticated or leased tenant.", 403)
@@ -158,10 +176,14 @@ export function executeOperationsTransformation(id: OperationsTransformationId, 
   else if (Object.hasOwn(GEOMETRY_TRANSFORMATIONS, id)) value = executeGeometryInstrumentation(id, payload)
   else if (Object.hasOwn(DOMAIN_TRANSFORMATIONS, id)) value = executeDomainInstrumentation(id, payload)
   else if (id === "reconciliation.rational-constraints") value = executeRationalReconciliation(payload)
+  else if (Object.hasOwn(DYNAMICS_REFERENCE_TRANSFORMATIONS, id)) value = executeDynamicsReference(id, payload)
+  else if (Object.hasOwn(EXCHANGE_TRANSFORMATIONS, id)) value = executeInstrumentExchange(id, payload)
+  else if (Object.hasOwn(WORKFLOW_TRANSFORMATIONS, id)) value = executeInstrumentWorkflow(id, payload, tenantId, executeChild, OPERATIONS_TRANSFORMATIONS)
+  else if (id === "instrumentation.replay-check") value = executeInstrumentReplay(payload, tenantId, OPERATIONS_TRANSFORMATIONS, executeChild)
   else if (id === "instrumentation.investigate") value = executeInstrumentationInvestigation(payload, tenantId, OPERATIONS_TRANSFORMATIONS,
     (childId, childPayload, childTenant) => {
       if (!isOperationsTransformation(childId) || childId === "instrumentation.investigate") throw new FoundationError("compute-contract", "Investigation requires a nonrecursive registered local operation.")
-      return executeOperationsTransformation(childId, childPayload, childTenant)
+      return executeChild(childId, childPayload, childTenant)
     })
   else throw new FoundationError("worker-handler-missing", "No operational transformation handler is available.")
   const output = value as Record<string, unknown>

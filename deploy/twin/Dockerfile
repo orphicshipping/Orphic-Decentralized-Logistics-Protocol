@@ -26,7 +26,9 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
     set -eu; \
     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
     npm ci --no-audit --no-fund --prefer-offline --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4
-COPY index.html tsconfig.json vite.config.ts ./
+COPY index.html instrument-workbench.html tsconfig.json vite.config.ts ./
+COPY scripts ./scripts
+COPY tests ./tests
 COPY public ./public
 COPY src ./src
 RUN npm run build
@@ -34,6 +36,7 @@ RUN npm run build
 FROM ${NGINX_IMAGE}
 USER root
 COPY --chmod=644 deploy/twin/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=644 deploy/twin/instrument-api.inc /etc/nginx/instrument-api.inc
 COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
 RUN chmod -R a=rX /usr/share/nginx/html
 USER 101

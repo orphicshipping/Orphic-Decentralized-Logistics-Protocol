@@ -69,6 +69,12 @@ export function createCommandBar(api: AppApi): { el: HTMLElement } {
     tabButtons.set(p.id, b);
     tabs.appendChild(b);
   }
+  const instruments = document.createElement('a');
+  instruments.className = 'pe-cb-tab';
+  instruments.href = './instrument-workbench.html';
+  instruments.textContent = 'INSTRUMENTS';
+  instruments.setAttribute('aria-label', 'Open the instrument workbench');
+  tabs.appendChild(instruments);
 
   const syncTabs = (active: ViewPreset): void => {
     for (const [id, b] of tabButtons) b.classList.toggle('active', id === active);

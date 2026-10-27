@@ -261,7 +261,14 @@ read -r table_count contract_count current_catalog_count tenant_count audit_coun
               'retrieval.retained-candidate-rank',
               'workload.yield-budget',
               'instrumentation.investigate',
-              'reconciliation.rational-constraints'
+              'reconciliation.rational-constraints',
+              'simulation.oscillator',
+              'geometry.curvature-transfer',
+              'exchange.inspect-artifact',
+              'exchange.map-measurement',
+              'instrumentation.calibrated-process',
+              'instrumentation.identified-design',
+              'instrumentation.replay-check'
             ])),
        (SELECT count(*) FROM scale_runtime.tenant_quota),
        (SELECT count(*) FROM scale_runtime.audit_log),
@@ -274,8 +281,8 @@ read -r table_count contract_count current_catalog_count tenant_count audit_coun
        (SELECT COALESCE(MAX(version), '') FROM scale_runtime.schema_version)"
 )
 
-if [[ "${schema_version}" != "0005" || "${table_count}" -lt 15 || "${current_catalog_count}" -ne 52 || "${tenant_count}" -lt 1 || "${audit_count}" -lt 1 || "${metrics_function_count}" -ne 2 ]]; then
-  printf 'Restore validation failed: schema=%s tables=%s contracts=%s currentCatalog=%s tenants=%s audit=%s metricsFunctions=%s. Required: schema 0005, at least 15 tables, all 52 current contracts, one tenant, one audit record, and both hardened metrics functions.\n' \
+if [[ "${schema_version}" != "0005" || "${table_count}" -lt 15 || "${current_catalog_count}" -ne 59 || "${tenant_count}" -lt 1 || "${audit_count}" -lt 1 || "${metrics_function_count}" -ne 2 ]]; then
+  printf 'Restore validation failed: schema=%s tables=%s contracts=%s currentCatalog=%s tenants=%s audit=%s metricsFunctions=%s. Required: schema 0005, at least 15 tables, all 59 current contracts, one tenant, one audit record, and both hardened metrics functions.\n' \
     "${schema_version}" "${table_count}" "${contract_count}" "${current_catalog_count}" "${tenant_count}" "${audit_count}" "${metrics_function_count}" >&2
   exit 1
 fi

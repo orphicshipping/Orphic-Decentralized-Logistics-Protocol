@@ -75,9 +75,20 @@ jobs:
       - run: python3 -m pip install -r python/requirements.txt
       - run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
       - run: npm ci
+      - name: Prepare isolated API, replay and catalogue integration services
+        run: bash scripts/prepare-ci-integration-services.sh
+        env:
+          PGPASSWORD: closure-rehearsal
       - run: npm run lint
       - run: npm run ci
         env:
           NEXT_TELEMETRY_DISABLED: "1"
           CLOSURE_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_rehearsal
+          CLOSURE_E2E_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_api_rehearsal
+          CLOSURE_REPLAY_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_replay_rehearsal
+          CLOSURE_CATALOG_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_catalog_rehearsal
+          CLOSURE_E2E_S3_ENDPOINT: http://127.0.0.1:59000
       - run: npm audit --omit=dev --audit-level=high
+      - name: Remove disposable object service
+        if: always()
+        run: docker rm -fv closure-ci-s3 || true

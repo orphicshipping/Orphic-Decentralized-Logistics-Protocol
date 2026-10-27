@@ -96,3 +96,5 @@ Spectral indices, WGS84/ECEF/ENU, local ordinary kriging, movement-event evidenc
 Imagery candidate screening, RTKLIB solution exports, Turf geofences and actual Proj4 projections add four further operations. Exact package pins, corrected production rehearsal lineage and spatial/time/rights limits are documented in [IMAGERY-GNSS-SPATIAL-TOOLKIT.md](./IMAGERY-GNSS-SPATIAL-TOOLKIT.md).
 
 The [built-in instrumentation integration](./CONTROL-PROTOCOL-INTEGRATION.md) adds twenty-two local methods and composition contracts over the same retained-request, worker and evidence boundary. The [29-system register](./CONTROL-PROTOCOL-INTEGRATION-REGISTER.md) records pinned source identity, local bindings and the distinction between bounded implementations and remaining upstream capabilities.
+
+The [retained instrument workbench](./RETAINED-INSTRUMENT-WORKBENCH.md) connects oscillator playback, explicit exchange inspection/mapping, named calibrated and identified-design workflows, and fresh durable replay to a shared browser inspection and review surface. Its catalogue, evidence and compute APIs use the existing tenant, role, custody and audit boundaries.

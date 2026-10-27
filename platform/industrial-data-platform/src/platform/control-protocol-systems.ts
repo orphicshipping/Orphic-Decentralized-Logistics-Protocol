@@ -47,17 +47,25 @@ const systems: ControlProtocolSystem[] = [
     "localPaths": [
       "src/pilot/instrumentation-investigation.ts",
       "src/pilot/governed-compute.ts",
-      "src/scaling/worker.ts"
+      "src/scaling/worker.ts",
+      "src/scientific/dynamics-reference.ts",
+      "src/pilot/instrument-workflows.ts",
+      "src/pilot/instrument-replay.ts"
     ],
     "transformationIds": [
-      "instrumentation.investigate"
+      "instrumentation.investigate",
+      "simulation.oscillator",
+      "instrumentation.calibrated-process",
+      "instrumentation.identified-design",
+      "instrumentation.replay-check"
     ],
-    "implementedScope": "Tenant-bound local investigation DAG with explicit JSON-pointer bindings, declared interpretations and deterministic child recomputation; successful intermediates are retained in one outer result.",
+    "implementedScope": "Bounded local investigations, oscillator playback data, named calibrated/identified workflows and explicit fresh-invocation replay through shared retained-request, job and result services. Browser inspection consumes their retained records.",
     "remainingGaps": [
       "No execution of donor Python session, Godot client or arbitrary operation manifest.",
       "No generic equipment gateway or claim that all donor workflows compose.",
       "Bindings are structural, not automatic scientific unit or semantic compatibility checks.",
-      "No durable per-step journal or donor save/reopen and failed-occurrence custody: child failures can abort without a retained outer result."
+      "No durable per-step journal or donor save/reopen and failed-occurrence custody: child failures can abort without a retained outer result.",
+      "Historical jobs without the new exact submission-custody manifest remain readable but cannot be replayed through the new API without recoverable original bindings."
     ],
     "sourceExecution": "NOT_EXECUTED",
     "authority": "EXISTING_ORPHIC_BOUNDARIES"
@@ -228,10 +236,12 @@ const systems: ControlProtocolSystem[] = [
       "src/instrument_chain/ciw_adapter_v2.py"
     ],
     "localPaths": [
-      "src/scientific/measurement-instrumentation.ts"
+      "src/scientific/measurement-instrumentation.ts",
+      "src/pilot/instrument-workflows.ts"
     ],
     "transformationIds": [
-      "measurement.calibration-affine"
+      "measurement.calibration-affine",
+      "instrumentation.calibrated-process"
     ],
     "implementedScope": "Declared affine measurement profile applicability with correlated first-order uncertainty and retained raw value.",
     "remainingGaps": [
@@ -295,10 +305,13 @@ const systems: ControlProtocolSystem[] = [
       "src/geometric_state_inference/contracts.py"
     ],
     "localPaths": [
-      "src/scientific/estimation-instrumentation.ts"
+      "src/scientific/estimation-instrumentation.ts",
+      "src/pilot/instrument-workflows.ts"
     ],
     "transformationIds": [
-      "estimation.linear-gaussian"
+      "estimation.linear-gaussian",
+      "instrumentation.calibrated-process",
+      "instrumentation.identified-design"
     ],
     "implementedScope": "Finite Euclidean linear Gaussian prediction and Joseph covariance update under explicitly independent declared noise.",
     "remainingGaps": [
@@ -329,12 +342,15 @@ const systems: ControlProtocolSystem[] = [
       "state_estimation_testbed/replay.py"
     ],
     "localPaths": [
-      "src/scientific/estimation-instrumentation.ts"
+      "src/scientific/estimation-instrumentation.ts",
+      "src/scientific/instrument-exchange.ts"
     ],
     "transformationIds": [
-      "estimation.residual-replay"
+      "estimation.residual-replay",
+      "exchange.inspect-artifact",
+      "exchange.map-measurement"
     ],
-    "implementedScope": "Scoped retained residual recomputation, declared-reference bias/RMSE and available covariance diagnostics.",
+    "implementedScope": "Scoped retained residual arithmetic plus read-only inspection of three supported notation.instrument.* core profiles and explicitly ordered measurement/covariance mapping; producer identity conventions are not inferred.",
     "remainingGaps": [
       "No universal donor exchange validator, independent algorithm verification or source admission."
     ],
@@ -463,10 +479,12 @@ const systems: ControlProtocolSystem[] = [
       "src/oit/diagnostics.py"
     ],
     "localPaths": [
-      "src/scientific/estimation-instrumentation.ts"
+      "src/scientific/estimation-instrumentation.ts",
+      "src/pilot/instrument-workflows.ts"
     ],
     "transformationIds": [
-      "estimation.observability"
+      "estimation.observability",
+      "instrumentation.identified-design"
     ],
     "implementedScope": "Scaled finite-horizon LTI rank/nullspace diagnostics at an explicit numerical threshold.",
     "remainingGaps": [
@@ -496,10 +514,12 @@ const systems: ControlProtocolSystem[] = [
       "src/mcur/core.py"
     ],
     "localPaths": [
-      "src/scientific/measurement-instrumentation.ts"
+      "src/scientific/measurement-instrumentation.ts",
+      "src/pilot/instrument-workflows.ts"
     ],
     "transformationIds": [
-      "measurement.calibration-affine"
+      "measurement.calibration-affine",
+      "instrumentation.calibrated-process"
     ],
     "implementedScope": "Declared affine calibration, pinned coefficient covariance block, profile validity and first-order full joint propagation.",
     "remainingGaps": [
@@ -529,10 +549,12 @@ const systems: ControlProtocolSystem[] = [
       "src/sidt/declared.py"
     ],
     "localPaths": [
-      "src/scientific/estimation-instrumentation.ts"
+      "src/scientific/estimation-instrumentation.ts",
+      "src/pilot/instrument-workflows.ts"
     ],
     "transformationIds": [
-      "estimation.linear-fit"
+      "estimation.linear-fit",
+      "instrumentation.identified-design"
     ],
     "implementedScope": "Fully observed bounded discrete linear least-squares fitting with disjoint one-step holdout evaluation.",
     "remainingGaps": [
@@ -561,10 +583,13 @@ const systems: ControlProtocolSystem[] = [
       "src/fdir/diagnostics.py"
     ],
     "localPaths": [
-      "src/scientific/estimation-instrumentation.ts"
+      "src/scientific/estimation-instrumentation.ts",
+      "src/pilot/instrument-workflows.ts"
     ],
     "transformationIds": [
-      "instrumentation.innovation-monitor"
+      "instrumentation.innovation-monitor",
+      "instrumentation.calibrated-process",
+      "instrumentation.identified-design"
     ],
     "implementedScope": "Declared innovation whitening/NIS and bounded CUSUM diagnostics under explicit temporal independence declaration.",
     "remainingGaps": [
@@ -594,10 +619,12 @@ const systems: ControlProtocolSystem[] = [
       "src/edspt/budgeted.py"
     ],
     "localPaths": [
-      "src/scientific/estimation-instrumentation.ts"
+      "src/scientific/estimation-instrumentation.ts",
+      "src/pilot/instrument-workflows.ts"
     ],
     "transformationIds": [
-      "instrumentation.sensor-information"
+      "instrumentation.sensor-information",
+      "instrumentation.identified-design"
     ],
     "implementedScope": "Finite single-candidate conditional information/covariance improvement scoring under a fixed linear model.",
     "remainingGaps": [
@@ -737,10 +764,12 @@ const systems: ControlProtocolSystem[] = [
       "src/geodesic_testbed/engine/output_covariance.py"
     ],
     "localPaths": [
-      "src/scientific/geometry-instrumentation.ts"
+      "src/scientific/geometry-instrumentation.ts",
+      "src/scientific/dynamics-reference.ts"
     ],
     "transformationIds": [
-      "geometry.sphere-geodesic"
+      "geometry.sphere-geodesic",
+      "geometry.curvature-transfer"
     ],
     "implementedScope": "Explicit spherical great-circle geometry with bounded local sensitivities and conditional uncertainty.",
     "remainingGaps": [
@@ -1010,13 +1039,17 @@ const systems: ControlProtocolSystem[] = [
       "src/pilot/operations-compute.ts",
       "src/pilot/instrumentation-investigation.ts",
       "src/pilot/rehearsal.ts",
-      "src/scientific/estimation-instrumentation.ts"
+      "src/scientific/estimation-instrumentation.ts",
+      "src/scientific/instrument-exchange.ts",
+      "src/pilot/instrument-replay.ts"
     ],
     "transformationIds": [
       "instrumentation.investigate",
-      "estimation.residual-replay"
+      "estimation.residual-replay",
+      "exchange.inspect-artifact",
+      "instrumentation.replay-check"
     ],
-    "implementedScope": "Local deterministic supervisor recomputation, exact input/tenant/digest bindings, retained DAG results and declared-reference replay tests.",
+    "implementedScope": "Local supported-core exchange conformance, deterministic supervisor recomputation and new-invocation replay with original-result commitments; content equality, software bindings and verification remain separate.",
     "remainingGaps": [
       "Donor-specific compiled ICRH profiles, native runtime source/interpreter pins and foreign receipt wire formats are not implemented.",
       "Internal recomputation establishes neither independent verification nor physical truth."

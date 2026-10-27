@@ -67,11 +67,15 @@ function main(): void {
 }
 
 function appFiles(): string[] {
-  return ["/app/server.js", "/app/package.json", "/app/.next/static", "/app/public"]
+  return ["/app/server.js", "/app/package.json", "/app/.next/static", "/app/public",
+    "/app/src/pilot/operations-compute.ts", "/app/src/platform/control-protocol-systems.ts",
+    "/app/src/app/api/pilot/replay/route.ts", "/app/python/stac_observation.py",
+    "/app/rust/spatial-index/src/main.rs", "/app/julia/corridor_delay.jl"]
 }
 
 function twinFiles(): string[] {
-  return ["/etc/nginx/conf.d/default.conf", "/usr/share/nginx/html/index.html"]
+  return ["/etc/nginx/conf.d/default.conf", "/etc/nginx/instrument-api.inc",
+    "/usr/share/nginx/html/index.html", "/usr/share/nginx/html/instrument-workbench.html"]
 }
 
 function workerFiles(name: Exclude<ImageName, "app" | "twin">): string[] {

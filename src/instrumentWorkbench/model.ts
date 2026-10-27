@@ -1,0 +1,156 @@
+import type { Catalog, ComputeDraft, Inspection, InstrumentSpec, Json, JsonRecord, LoadedSource, NumericView, SourceReceipt, TracePoint } from './types';
+
+export const JSON_LIMITS = { bytes: 1_048_576, nodes: 20_000, depth: 24, array: 4096 } as const;
+const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$/;
+const HASH = /^(?:sha256:)?[a-f0-9]{64}$/i;
+export function requireValue(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
+export function record(value: unknown): JsonRecord { requireValue(value !== null && typeof value === 'object' && !Array.isArray(value), 'Expected a JSON object.'); return value as JsonRecord; }
+export function identifier(value: unknown): string { requireValue(typeof value === 'string' && ID.test(value), 'Enter a bounded identifier using letters, numbers, dots, colons, underscores or hyphens.'); return value; }
+function hash(value: unknown): value is string { return typeof value === 'string' && HASH.test(value); }
+function stringList(value: unknown): value is string[] { return Array.isArray(value) && value.length <= 512 && value.every(item => typeof item === 'string' && ID.test(item)) && new Set(value).size === value.length; }
+
+/** Bounded JSON reader that rejects duplicate members and ambiguous numeric input before rendering. */
+export function parseBoundedJson(source: string, maximumBytes: number = JSON_LIMITS.bytes): Json {
+  requireValue(new TextEncoder().encode(source).length <= maximumBytes, 'JSON exceeds the bounded import size.');
+  let index = 0, nodes = 0;
+  const ws = () => { while (/[\t\n\r ]/.test(source[index] ?? '') && index < source.length) index++; };
+  const string = (): string => {
+    const start = index; requireValue(source[index++] === '"', 'Expected a JSON string.');
+    let closed = false;
+    while (index < source.length) { const c = source[index++]; if (c === '\\') { index++; continue; } if (c === '"') { closed = true; break; } }
+    requireValue(closed, 'Unterminated JSON string.'); const value = JSON.parse(source.slice(start, index));
+    requireValue(typeof value === 'string' && value.length <= 65_536, 'JSON text field exceeds the display bound.'); return value;
+  };
+  const value = (depth: number): Json => {
+    requireValue(++nodes <= JSON_LIMITS.nodes && depth <= JSON_LIMITS.depth, 'JSON exceeds structural limits.'); ws();
+    if (source[index] === '"') return string();
+    if (source[index] === '{') {
+      index++; ws(); const out: JsonRecord = Object.create(null), seen = new Set<string>();
+      if (source[index] === '}') { index++; return out; }
+      while (index < source.length) {
+        ws(); const key = string(); requireValue(!seen.has(key), `Duplicate JSON member: ${key.slice(0,80)}`); seen.add(key); ws();
+        requireValue(source[index++] === ':', 'Expected a JSON member separator.'); out[key] = value(depth + 1); ws();
+        const next = source[index++]; if (next === '}') return out; requireValue(next === ',', 'Expected an object separator.');
+      }
+      throw new Error('Unterminated JSON object.');
+    }
+    if (source[index] === '[') {
+      index++; ws(); const out: Json[] = []; if (source[index] === ']') { index++; return out; }
+      while (index < source.length) { requireValue(out.length < JSON_LIMITS.array, 'JSON collection exceeds the display bound.'); out.push(value(depth + 1)); ws(); const next = source[index++]; if (next === ']') return out; requireValue(next === ',', 'Expected an array separator.'); }
+      throw new Error('Unterminated JSON array.');
+    }
+    for (const [literal, parsed] of [['true', true], ['false', false], ['null', null]] as const) if (source.startsWith(literal, index)) { index += literal.length; return parsed; }
+    const match = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(index));
+    requireValue(match, 'Expected a finite JSON value.'); index += match[0].length; const numeric = Number(match[0]);
+    requireValue(Number.isFinite(numeric), 'Non-finite JSON number.');
+    const mantissa = match[0].split(/[eE]/)[0]; requireValue(numeric !== 0 || !/[1-9]/.test(mantissa), 'Nonzero JSON number underflows binary64.'); return numeric;
+  };
+  const out = value(0); ws(); requireValue(index === source.length, 'Trailing or malformed JSON.'); return out;
+}
+
+export function validateCatalog(input: Json, tenantId: string): Catalog {
+  const raw = record(input);
+  requireValue(raw.contract === 'instrumentation.local-catalog.v1' && raw.tenantId === tenantId && raw.authority === 'DESCRIPTIVE_MANIFEST' && raw.executionAuthorized === false, 'Catalog identity or authority does not match this tenant.');
+  requireValue(Array.isArray(raw.transformations) && raw.transformations.length <= 256 && Array.isArray(raw.systems) && raw.systems.length <= 128, 'Invalid catalog collections.');
+  const ids = new Set<string>();
+  for (const item of raw.transformations) {
+    const spec = record(item); const id = identifier(spec.id); requireValue(!ids.has(id), 'Duplicate transformation identity.'); ids.add(id);
+    for (const key of ['version','runtime','inputSchema','outputSchema','entrypoint','network']) requireValue(typeof spec[key] === 'string' && (spec[key] as string).length <= 512, 'Invalid transformation metadata.');
+    requireValue(hash(spec.sourceDigest) && spec.outputAdmission === 'UNADMITTED', 'Transformation source binding or admission is invalid.'); record(spec.resources); record(spec.libraries);
+  }
+  return structuredClone(raw) as unknown as Catalog;
+}
+
+export function validateSource(input: Json, tenantId: string): LoadedSource {
+  const raw = record(input), envelope = raw.contract === 'pilot.retained-observation.v1';
+  if (envelope) requireValue(raw.tenantId === tenantId, 'Imported evidence belongs to another tenant.');
+  requireValue(raw.standing === 'UNADMITTED' && raw.authoritative === false, 'Evidence must retain unadmitted standing.');
+  const observationId = identifier(raw.observationId);
+  requireValue(typeof raw.observationDigest === 'string' && /^sha256:[a-f0-9]{64}$/.test(raw.observationDigest) && raw.objectKey === `observations/by-digest/${raw.observationDigest.slice(7)}.json`, 'Evidence needs the exact digest-addressed retained observation key.');
+  if (raw.retainedObjectDigest !== undefined) requireValue(hash(raw.retainedObjectDigest), 'Invalid retained-object digest.');
+  const observation = envelope ? record(raw.observation) : null;
+  if (observation) requireValue(observation.id === observationId && (observation.tenantId === undefined || observation.tenantId === tenantId), 'Retained observation identity mismatch.');
+  const receipt: SourceReceipt = { observationId, observationDigest: raw.observationDigest as string, objectKey: raw.objectKey, standing: 'UNADMITTED', authoritative: false };
+  if (typeof raw.retainedObjectDigest === 'string') receipt.retainedObjectDigest = raw.retainedObjectDigest;
+  if (typeof raw.auditEventHash === 'string' && hash(raw.auditEventHash)) receipt.auditEventHash = raw.auditEventHash;
+  return { receipt, observation: observation ? structuredClone(observation) : null, origin: 'imported', selected: true };
+}
+
+export function validateInspection(input: Json, tenantId: string, custody: Inspection['custody']): Inspection {
+  const raw = record(input), job = record(raw.job), transformation = record(job.transformation);
+  requireValue(job.contract === 'pilot.governed-compute-job.v1' && job.tenantId === tenantId && job.admission === 'UNADMITTED', 'Execution tenant, contract or admission mismatch.');
+  identifier(job.id); identifier(transformation.id); requireValue(typeof transformation.version === 'string' && transformation.version.length <= 128, 'Invalid operation version.');
+  requireValue(['queued','leased','retry','succeeded','dead-letter','cancelled'].includes(String(job.state)) && hash(job.inputDigest), 'Invalid execution state or input digest.');
+  for (const key of ['inputObservationIds','outputObservationIds','outputArtifactIds']) requireValue(stringList(job[key]), 'Invalid execution identity list.');
+  requireValue(job.outputDigest === null || hash(job.outputDigest), 'Invalid execution output digest.');
+  let artifact: Json = null, imageDigest: string | null = null;
+  if (raw.result !== undefined) {
+    const result = record(raw.result);
+    requireValue(job.state === 'succeeded' && result.jobId === job.id && result.contractId === transformation.id && result.contractVersion === transformation.version && result.admission === 'UNADMITTED' && Object.hasOwn(result, 'value'), 'Retained result does not match its execution.');
+    requireValue(result.imageDigest === null || hash(result.imageDigest), 'Invalid execution image digest.');
+    imageDigest = result.imageDigest as string | null; artifact = result.value;
+    if (artifact !== null && typeof artifact === 'object' && !Array.isArray(artifact)) {
+      requireValue(artifact.tenantId === undefined || artifact.tenantId === tenantId, 'Artifact tenant mismatch.');
+      requireValue(artifact.authoritative === undefined || artifact.authoritative === false, 'Artifact cannot claim authority.');
+      requireValue(artifact.standing === undefined || artifact.standing === 'UNADMITTED', 'Artifact admission is invalid.');
+    }
+  }
+  return { job: structuredClone(job) as unknown as Inspection['job'], artifact: structuredClone(artifact), imageDigest, custody: { ...custody } };
+}
+
+export function inspectNumeric(value: Json): NumericView {
+  const out: NumericView = { scalars: [], matrices: [], tables: [] };
+  const visit = (item: Json, path: string, depth: number) => {
+    if (depth > 10 || out.scalars.length >= 160) return;
+    if (item === null || typeof item !== 'object') { out.scalars.push({ path, value: item === null ? 'Unknown / absent' : String(item), kind: item === null ? 'missing' : typeof item }); return; }
+    if (Array.isArray(item)) {
+      if (item.length && item.length <= 16 && item.every(row => Array.isArray(row) && row.length > 0 && row.length <= 16 && row.every(v => v === null || typeof v === 'number')) && item.every(row => (row as Json[]).length === (item[0] as Json[]).length)) { out.matrices.push({ path, values: item as (number | null)[][] }); return; }
+      if (item.length && item.length <= 256 && item.every(row => row !== null && typeof row === 'object' && !Array.isArray(row))) {
+        const rows = item as JsonRecord[]; const columns = [...new Set(rows.flatMap(row => Object.keys(row)))].slice(0, 10);
+        out.tables.push({ path, columns, rows: rows.slice(0, 64) }); return;
+      }
+      item.slice(0, 32).forEach((child, i) => visit(child, `${path}/${i}`, depth + 1)); return;
+    }
+    for (const [key, child] of Object.entries(item)) visit(child, `${path}/${key}`, depth + 1);
+  };
+  visit(value, '', 0); return out;
+}
+
+/** Playback only recognizes an explicitly oscillator-labelled retained result with ordered sample times. */
+export function oscillatorTrace(artifact: Json): TracePoint[] {
+  if (artifact === null || typeof artifact !== 'object' || Array.isArray(artifact) || artifact.contract !== 'simulation.oscillator.receipt.v1') return [];
+  const body = artifact.result && typeof artifact.result === 'object' && !Array.isArray(artifact.result) ? artifact.result : artifact;
+  const units = body.units;
+  if (!units || typeof units !== 'object' || Array.isArray(units) || units.time !== 's' || !Array.isArray(units.state) || units.state.length !== 2 || units.state[0] !== 'm' || units.state[1] !== 'm/s') return [];
+  if (Array.isArray(body.timeSeconds) && Array.isArray(body.q) && Array.isArray(body.v)) {
+    const times = body.timeSeconds, q = body.q, v = body.v;
+    if (times.length < 2 || times.length > 4096 || q.length !== times.length || v.length !== times.length) return [];
+    if (!times.every((t, i) => typeof t === 'number' && Number.isFinite(t) && (!i || t > (times[i-1] as number))) || !q.every(x => typeof x === 'number' && Number.isFinite(x)) || !v.every(x => typeof x === 'number' && Number.isFinite(x))) return [];
+    if (!Number.isFinite((times[times.length-1] as number)-(times[0] as number))) return [];
+    return times.map((t, i) => ({ timeS: t as number, values: [q[i] as number, v[i] as number] }));
+  }
+  const rows = body.trace ?? body.samples; if (!Array.isArray(rows) || rows.length < 2 || rows.length > 4096) return [];
+  const points: TracePoint[] = [];
+  for (const item of rows) {
+    if (!item || typeof item !== 'object' || Array.isArray(item) || typeof item.timeS !== 'number' || !Number.isFinite(item.timeS)) return [];
+    const raw = item.state ?? item.position ?? item.values;
+    const values = typeof raw === 'number' ? [raw] : raw;
+    if (!Array.isArray(values) || !values.length || values.length > 8 || !values.every(v => typeof v === 'number' && Number.isFinite(v)) || points.length && item.timeS <= points[points.length-1].timeS) return [];
+    points.push({ timeS: item.timeS, values: values as number[] });
+  }
+  if (!Number.isFinite(points[points.length-1].timeS-points[0].timeS) || points.some(point=>point.values.length!==points[0].values.length)) return [];
+  return points;
+}
+
+export function prepareDraft(spec: InstrumentSpec, payload: Json, tenantId: string, sources: LoadedSource[], idempotencyKey: string, requestObservationId: string): ComputeDraft {
+  const input = record(payload); identifier(idempotencyKey); identifier(requestObservationId);
+  requireValue(input.contract === spec.inputSchema && input.tenantId === tenantId, 'Request schema and tenant must exactly match the selected operation.');
+  requireValue(stringList(input.inputObservationIds), 'Request needs unique inputObservationIds.');
+  const selected = sources.filter(source => source.selected);
+  requireValue(selected.length > 0 && selected.length <= 128 && new Set(selected.map(source => source.receipt.observationId)).size === selected.length, 'Select unique retained evidence receipts.');
+  requireValue(JSON.stringify([...input.inputObservationIds].sort()) === JSON.stringify(selected.map(source => source.receipt.observationId).sort()), 'Selected receipts must exactly match request inputObservationIds.');
+  requireValue(!input.inputObservationIds.includes(requestObservationId), 'The request observation must have its own distinct identity.');
+  requireValue(new TextEncoder().encode(JSON.stringify(input)).length <= 58 * 1024, 'Request is too large for retained custody.');
+  return { contractId: spec.id, contractVersion: spec.version, idempotencyKey, payload: structuredClone(input), requestObservationId,
+    sourceEvidence: selected.map(source => ({ observationId: source.receipt.observationId, observationDigest: source.receipt.observationDigest })) };
+}

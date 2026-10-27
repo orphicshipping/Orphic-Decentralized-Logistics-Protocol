@@ -13,6 +13,10 @@ import { geometryInstrumentationRehearsalCases } from "./geometry-instrumentatio
 import { domainInstrumentationRehearsalCases } from "./domain-instrumentation-rehearsal"
 import { instrumentationInvestigationRehearsalCases } from "./instrumentation-investigation-rehearsal"
 import { rationalReconciliationRehearsalCases } from "./rational-reconciliation-rehearsal"
+import { dynamicsReferenceRehearsalCases } from "./dynamics-reference-rehearsal"
+import { instrumentExchangeRehearsalCases } from "./instrument-exchange-rehearsal"
+import { instrumentWorkflowRehearsalCases } from "./instrument-workflows-rehearsal"
+import { instrumentReplayRehearsalCases } from "./instrument-replay-rehearsal"
 
 const TENANT = "pilot-huron-south"
 const AT = "2026-10-27T12:00:00.000Z"
@@ -34,6 +38,10 @@ export function operationsRehearsalCases(): PilotRehearsalCase[] {
     ...domainInstrumentationRehearsalCases(),
     ...instrumentationInvestigationRehearsalCases(),
     ...rationalReconciliationRehearsalCases(),
+    ...dynamicsReferenceRehearsalCases(),
+    ...instrumentExchangeRehearsalCases(),
+    ...instrumentWorkflowRehearsalCases(),
+    ...instrumentReplayRehearsalCases(),
   ]
 }
 
