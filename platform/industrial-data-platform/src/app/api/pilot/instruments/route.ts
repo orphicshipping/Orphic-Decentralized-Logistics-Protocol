@@ -3,6 +3,7 @@ import { FoundationError, hashCanonical, isFoundationError } from "@/foundation/
 import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
 import { CONTROL_PROTOCOL_SOURCE, CONTROL_PROTOCOL_SYSTEMS } from "@/platform/control-protocol-systems"
+import { NATIVE_DOMAIN_SOURCE_INVENTORY, NATIVE_DOMAIN_SOURCES } from "@/platform/native-domain-sources"
 import { scalingTransformationCatalog } from "@/scaling/catalog"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
@@ -21,9 +22,10 @@ export async function GET(request: Request) {
       inputSchema: item.inputSchema, outputSchema: item.outputSchema, sourceDigest: item.sourceDigest,
       network: item.network, libraries: item.libraries, resources: item.resources, outputAdmission: item.outputAdmission,
     }))
+    const systems = [...CONTROL_PROTOCOL_SYSTEMS, ...NATIVE_DOMAIN_SOURCES]
     const body = {
       contract: "instrumentation.local-catalog.v1", tenantId: principal.tenantId,
-      sourceInventory: CONTROL_PROTOCOL_SOURCE, systems: CONTROL_PROTOCOL_SYSTEMS, transformations,
+      sourceInventory: CONTROL_PROTOCOL_SOURCE, nativeSourceInventory: NATIVE_DOMAIN_SOURCE_INVENTORY, systems, transformations,
       executionSurface: "/api/pilot/compute", requestRetentionSurface: "/api/pilot/observations",
       authority: "DESCRIPTIVE_MANIFEST", executionAuthorized: false,
       limitations: ["Installed source capabilities are separate from deployed worker/image availability.",
@@ -38,7 +40,7 @@ export async function GET(request: Request) {
     await store.recordAudit({
       tenantId: principal.tenantId, actorId: principal.subject, serviceId: config.serviceId,
       action: "instrumentation.catalog.read", resource: "instrumentation/catalog", outcome: "allowed",
-      detail: { resultDigest, transformationCount: transformations.length, systemCount: CONTROL_PROTOCOL_SYSTEMS.length, readReceiptHash: receipt.receiptHash },
+      detail: { resultDigest, transformationCount: transformations.length, systemCount: systems.length, readReceiptHash: receipt.receiptHash },
     })
     return Response.json(body, { headers: {
       "cache-control": "no-store", "x-result-digest": resultDigest, "x-read-receipt-hash": receipt.receiptHash,

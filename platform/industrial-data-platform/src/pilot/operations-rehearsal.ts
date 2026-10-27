@@ -22,6 +22,12 @@ import { acquisitionPlanRehearsalCases } from "./acquisition-plans-rehearsal"
 import { acquisitionScienceRehearsalCases } from "./acquisition-science-rehearsal"
 import { acquisitionBridgeRehearsalCases } from "./acquisition-bridge-rehearsal"
 import { correctionImpactRehearsalCases } from "./correction-impact-rehearsal"
+import { topologyAnalysisRehearsalCases } from "./topology-analysis-rehearsal"
+import { graphDynamicsRehearsalCases } from "./graph-dynamics-rehearsal"
+import { windRouteRehearsalCases } from "./wind-route-rehearsal"
+import { cooperativeFleetRehearsalCases } from "./cooperative-fleet-rehearsal"
+import { telemetryAnalysisRehearsalCases } from "./telemetry-analysis-rehearsal"
+import { manifoldGeometryRehearsalCases } from "./manifold-geometry-rehearsal"
 
 const TENANT = "pilot-huron-south"
 const AT = "2026-10-27T12:00:00.000Z"
@@ -52,6 +58,12 @@ export function operationsRehearsalCases(): PilotRehearsalCase[] {
     ...acquisitionScienceRehearsalCases(),
     ...acquisitionBridgeRehearsalCases(),
     ...correctionImpactRehearsalCases(),
+    ...topologyAnalysisRehearsalCases(),
+    ...graphDynamicsRehearsalCases(),
+    ...windRouteRehearsalCases(),
+    ...cooperativeFleetRehearsalCases(),
+    ...telemetryAnalysisRehearsalCases(),
+    ...manifoldGeometryRehearsalCases(),
   ]
 }
 

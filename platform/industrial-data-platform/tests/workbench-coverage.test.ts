@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { hashCanonical } from "../src/foundation/canonical"
 import { CONTROL_PROTOCOL_SOURCE } from "../src/platform/control-protocol-systems"
+import { NATIVE_DOMAIN_SOURCE_INVENTORY, NATIVE_DOMAIN_SOURCES } from "../src/platform/native-domain-sources"
 import { createOperationsRequestObservation, createRetainedObservationEnvelope } from "../src/pilot/governed-compute"
 import { executeOperationsTransformation, OPERATIONS_TRANSFORMATIONS, type OperationsTransformationId } from "../src/pilot/operations-compute"
 import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
@@ -11,16 +12,26 @@ import { repoRoot } from "./support"
 const NEW_IDS = [
   "simulation.oscillator", "geometry.curvature-transfer", "exchange.inspect-artifact", "exchange.map-measurement",
   "instrumentation.calibrated-process", "instrumentation.identified-design", "instrumentation.replay-check",
+  "topology.graph-persistence",
+  "topology.descent-basins",
+  "science.manifold-graph-features",
+  "science.graph-attention-project",
+  "logistics.wind-route",
+  "fleet.cooperative-allocation",
+  "fleet.separation-assessment",
+  "telemetry.normalize-events",
+  "telemetry.window-assess",
+  "geometry.mesh-differential",
 ] as const
 
 function object(value: unknown): Record<string, unknown> { assert.ok(value !== null && typeof value === "object" && !Array.isArray(value)); return value as Record<string, unknown> }
 function digest(value: unknown): string { return `sha256:${hashCanonical(value)}` }
 
-test("seven additive workbench methods share actual versioned Node dispatch while old runtimes remain registered", () => {
+test("additive workbench methods share actual versioned Node dispatch while old runtimes remain registered", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.equal(catalog.length, 68)
-  assert.equal(catalog.filter((spec) => spec.runtime === "node").length, 65)
-  assert.equal(Object.keys(OPERATIONS_TRANSFORMATIONS).length, 57)
+  assert.equal(catalog.length, 78)
+  assert.equal(catalog.filter((spec) => spec.runtime === "node").length, 75)
+  assert.equal(Object.keys(OPERATIONS_TRANSFORMATIONS).length, 67)
   assert.deepEqual(catalog.filter((spec) => spec.runtime !== "node").map((spec) => [spec.id, spec.runtime]).sort(), [
     ["adapter.stac.pydantic", "python"], ["projection.corridor-delay.julia", "julia"], ["spatial.rtree", "rust"],
   ])
@@ -76,3 +87,28 @@ function assertNoNestedAuthority(value: unknown): void {
     assertNoNestedAuthority(child)
   }
 }
+
+
+test("six native domain source records distinguish exact uploaded bytes, unavailable sources and bounded local behavior", () => {
+  assert.equal(NATIVE_DOMAIN_SOURCES.length, 6)
+  assert.deepEqual(NATIVE_DOMAIN_SOURCE_INVENTORY, {
+    contract: "native-domain-source-inventory.v1", integrationDate: "2026-10-27",
+    uploadedArchives: 6, availableArchives: 4, unavailableArchives: 2,
+    sourceExecution: "NOT_EXECUTED", authority: "DESCRIPTIVE_MANIFEST",
+  })
+  const ids = NATIVE_DOMAIN_SOURCES.flatMap((source) => [...source.transformationIds])
+  assert.equal(ids.length, 10); assert.equal(new Set(ids).size, 10)
+  assert.equal(NATIVE_DOMAIN_SOURCES.filter((source) => source.archiveDigest !== null).length, 4)
+  for (const source of NATIVE_DOMAIN_SOURCES) {
+    assert.equal(source.status, "BUILT_IN_BOUNDED"); assert.equal(source.sourceExecution, "NOT_EXECUTED")
+    assert.equal(source.authority, "EXISTING_ORPHIC_BOUNDARIES"); assert.ok(source.remainingGaps.length > 0)
+    if (source.archiveDigest !== null) assert.match(source.archiveDigest, /^sha256:[a-f0-9]{64}$/)
+    else assert.equal(source.archiveFileCount, null)
+    for (const id of source.transformationIds) assert.ok(Object.hasOwn(OPERATIONS_TRANSFORMATIONS, id))
+  }
+  const unavailable = NATIVE_DOMAIN_SOURCES.find((source) => source.id === "DOMAIN-MANIFOLD")!
+  assert.equal(unavailable.repository, null); assert.equal(unavailable.sourceRevision, null)
+  const fallback = NATIVE_DOMAIN_SOURCES.find((source) => source.id === "DOMAIN-TELEMETRY")!
+  assert.equal(fallback.sourceEvidence, "PINNED_SOURCE_FALLBACK")
+  assert.equal(fallback.archiveDigest, null); assert.match(fallback.sourceRevision!, /^[a-f0-9]{40}$/)
+})

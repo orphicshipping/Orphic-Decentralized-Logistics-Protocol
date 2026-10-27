@@ -1,0 +1,68 @@
+/** Descriptive source custody only. These records neither load donor code nor grant execution rights. */
+export const NATIVE_DOMAIN_SOURCE_INVENTORY = {
+  contract: "native-domain-source-inventory.v1", integrationDate: "2026-10-27",
+  uploadedArchives: 6, availableArchives: 4, unavailableArchives: 2,
+  sourceExecution: "NOT_EXECUTED", authority: "DESCRIPTIVE_MANIFEST",
+} as const
+
+export const NATIVE_DOMAIN_SOURCES = [
+  {
+    id: "DOMAIN-MANIFOLD", title: "Discrete manifold geometry", group: "geometry", status: "BUILT_IN_BOUNDED",
+    archive: "Computational-Geometry-on-Manifolds-main.zip", archiveDigest: null, archiveFileCount: null,
+    sourceEvidence: "UNAVAILABLE_ARCHIVE", repository: null, sourceRevision: null,
+    localPaths: ["src/scientific/manifold-geometry.ts"], transformationIds: ["geometry.mesh-differential"],
+    implementedScope: "Independent bounded triangular-mesh differential operators over supplied geometry and scalar fields.",
+    remainingGaps: ["The uploaded ZIP exceeds the transfer limit and no unique source equivalent was identified; its contents and license remain unverified.", "No continuous geodesic solver, terrain survey, physical calibration or upstream implementation equivalence is established."],
+    sourceExecution: "NOT_EXECUTED", authority: "EXISTING_ORPHIC_BOUNDARIES",
+  },
+  {
+    id: "DOMAIN-TOPOLOGY", title: "Scalar graph topology", group: "geometry", status: "BUILT_IN_BOUNDED",
+    archive: "Topological-data-structures-Morse-Theory-main.zip",
+    archiveDigest: "sha256:0521404037a018a87a134f392cbd1382adef40c5b35216552cc43a10dd2c91d0", archiveFileCount: 52,
+    sourceEvidence: "UPLOADED_ARCHIVE", repository: null, sourceRevision: null,
+    localPaths: ["src/scientific/topology-analysis.ts"], transformationIds: ["topology.graph-persistence", "topology.descent-basins"],
+    implementedScope: "Graph lower-star zero-dimensional persistence and plateau-aware descent basins over explicitly supplied adjacency.",
+    remainingGaps: ["Graph topology depends on supplied adjacency, scalar support and edge conventions; it is not a continuous Morse-Smale complex.", "Native topopy/nglpy code is not installed or executed."],
+    sourceExecution: "NOT_EXECUTED", authority: "EXISTING_ORPHIC_BOUNDARIES",
+  },
+  {
+    id: "DOMAIN-GRAPH-DYNAMICS", title: "Supplied-model graph dynamics", group: "computation", status: "BUILT_IN_BOUNDED",
+    archive: "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main.zip",
+    archiveDigest: "sha256:89bae9466b5da27f143c4311a550c869ee1d11cb245b8ac33b2fa730f7e270af", archiveFileCount: 39,
+    sourceEvidence: "UPLOADED_ARCHIVE", repository: null, sourceRevision: null,
+    localPaths: ["src/scientific/graph-dynamics.ts"], transformationIds: ["science.manifold-graph-features", "science.graph-attention-project"],
+    implementedScope: "Original bounded geometry features and supplied-weight graph-attention field projection with explicit support.",
+    remainingGaps: ["No donor-trained weights, datasets, training pipeline, architecture equivalence or accuracy qualification.", "The supplied donor tree has no root license; no implementation code is copied or loaded."],
+    sourceExecution: "NOT_EXECUTED", authority: "EXISTING_ORPHIC_BOUNDARIES",
+  },
+  {
+    id: "DOMAIN-COOPERATIVE-FLEET", title: "Cooperative civilian fleet assessment", group: "operations", status: "BUILT_IN_BOUNDED",
+    archive: "ruv-drone-main.zip",
+    archiveDigest: "sha256:9d07b374e07dadd17e5d3612bf4b016fa022117880f2a5e2aa82264cd66fc597", archiveFileCount: 147,
+    sourceEvidence: "UPLOADED_ARCHIVE", repository: null, sourceRevision: null,
+    localPaths: ["src/logistics/cooperative-fleet.ts"], transformationIds: ["fleet.cooperative-allocation", "fleet.separation-assessment"],
+    implementedScope: "Bounded task allocation and finite-horizon separation projections using declared capability, energy, freshness and kinematics.",
+    remainingGaps: ["No autopilot gateway, equipment commands, radio mesh, cryptographic identity verification or certified collision avoidance.", "Advisory assignments are not flight authorization or proof of globally optimal allocation."],
+    sourceExecution: "NOT_EXECUTED", authority: "EXISTING_ORPHIC_BOUNDARIES",
+  },
+  {
+    id: "DOMAIN-TELEMETRY", title: "Retained operational telemetry", group: "operations", status: "BUILT_IN_BOUNDED",
+    archive: "OpenObserve-O2-main.zip", archiveDigest: null, archiveFileCount: null,
+    sourceEvidence: "PINNED_SOURCE_FALLBACK", repository: "https://github.com/orphicsystems/OpenObserve-O2",
+    sourceRevision: "1d7c192286a561c64ae2ae8f11c73c1f42ebbb5b",
+    localPaths: ["src/pilot/telemetry-analysis.ts"], transformationIds: ["telemetry.normalize-events", "telemetry.window-assess"],
+    implementedScope: "Allowlisted structured event normalization and finite-window workload summaries over retained supplied telemetry.",
+    remainingGaps: ["Uploaded ZIP bytes and equivalence to the pinned fallback are unverified.", "No OpenObserve server, general query engine, autonomous collector or continuous alert delivery is installed."],
+    sourceExecution: "NOT_EXECUTED", authority: "EXISTING_ORPHIC_BOUNDARIES",
+  },
+  {
+    id: "DOMAIN-WIND-ROUTE", title: "Wind-aware route comparison", group: "operations", status: "BUILT_IN_BOUNDED",
+    archive: "Geodesic-Flight-Path-main.zip",
+    archiveDigest: "sha256:6c3a1dc1427683b98e5c3a6bbe816efb86c276f0043139eab8689df829f57578", archiveFileCount: 26,
+    sourceEvidence: "UPLOADED_ARCHIVE", repository: null, sourceRevision: null,
+    localPaths: ["src/logistics/wind-route.ts"], transformationIds: ["logistics.wind-route"],
+    implementedScope: "Supplied spherical waypoint candidates evaluated against explicit per-leg winds and true airspeed, with infeasibility and unknown support retained.",
+    remainingGaps: ["No live climate acquisition, continuous Finsler optimizer, ellipsoid solver, altitude optimization or global optimality claim.", "Candidate comparison grants no dispatch, flight release, airworthiness or source data rights."],
+    sourceExecution: "NOT_EXECUTED", authority: "EXISTING_ORPHIC_BOUNDARIES",
+  },
+] as const

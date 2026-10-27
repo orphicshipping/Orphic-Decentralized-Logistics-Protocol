@@ -401,7 +401,7 @@ flowchart LR
 | SemSegBuoyShip source | ⚪ ABSENT | Upload exceeded the transfer limit; source, rights, model and accuracy unreviewed |
 | Autonomous-fleet and LiDAR super-resolution donors | ⚪ ABSENT | Three uploads exceeded transfer limits; contents and licensing remain unreviewed |
 
-See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 68 transformations, including 65 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
+See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 78 transformations, including 75 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
 
 The second group's [simulation/scientific integration](../../docs/SCIENTIFIC-SIMULATION-INTEGRATION.md) and [archive provenance](../../docs/DONOR-WAVE2-PROVENANCE.md) record the native runtime and source availability boundaries.
 

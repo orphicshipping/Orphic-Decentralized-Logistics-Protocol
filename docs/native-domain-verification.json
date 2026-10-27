@@ -1,0 +1,302 @@
+{
+  "contract": "native-domain-verification.v1",
+  "date": "2026-10-27",
+  "baseRevision": "3e1b074860b49b649aef475d1339a03b971ad044",
+  "scope": "Bounded native integration over this base; payload digest binds tested worker inputs. No production release or whole-donor port claim.",
+  "backend": {
+    "runtime": "Node22.23.4",
+    "tests": 793,
+    "passed": 791,
+    "skipped": 2,
+    "failed": 0,
+    "durationMs": 91116.246587,
+    "integration": "Real disposable PostgreSQL and encrypted SeaweedFS3.97 S3-compatible storage; every operational contract and isolated worker."
+  },
+  "frontend": {
+    "passed": 340,
+    "failed": 0,
+    "productionBuild": "passed"
+  },
+  "backendProductionBuild": "passed",
+  "standaloneEntrypoints": {
+    "checked": 78,
+    "missing": 0,
+    "changed": 0
+  },
+  "reportTestsPassed": 7,
+  "pythonTestsPassed": 2,
+  "nodeWorker": {
+    "result": "passed",
+    "node": "v22.23.4",
+    "nodeBinarySha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90",
+    "dockerBuildDefinitionSha256": {
+      "Dockerfile.node": "48f80674436dced30bc81083ec1ba7925fb1a2bcbe4db2d5615d776736f25e21",
+      ".dockerignore": "4dd4b9143ecd79aeb7a525d448783e26a74f8cd4d773da69dfb61dd540a07563"
+    },
+    "runtimePayloadSha256": "ad9540cee49ff45b0c1f9edfe13aefec029fdf7ec25da9f194ebfd13e4752361",
+    "runtimePayloadFileCount": 281,
+    "registeredNodeTransformationsPassed": 75,
+    "newNodeTransformationsPassed": [
+      "fleet.cooperative-allocation",
+      "fleet.separation-assessment",
+      "geometry.mesh-differential",
+      "logistics.wind-route",
+      "science.graph-attention-project",
+      "science.manifold-graph-features",
+      "telemetry.normalize-events",
+      "telemetry.window-assess",
+      "topology.descent-basins",
+      "topology.graph-persistence"
+    ],
+    "stagedPayloadUnchanged": true,
+    "repositoryRuntimePayloadMatchesStage": true,
+    "scope": "Fresh npmci --omit=dev closure and exact COPY-selected Dockerfile Node payload under actual Node22 CLI. This is not a built container, deployed fleet, native Python/Rust/Julia execution or live-system qualification."
+  },
+  "focusedWorkerTests": {
+    "passed": 96,
+    "skipped": 0,
+    "failed": 0,
+    "sourceSha256": {
+      "topology-analysis.test.ts": "8ad9d171ea79b7b742fbee13b352f3ecb99ff00e72226dcf3328f61e24d60005",
+      "graph-dynamics.test.ts": "bad2ab2bf8ba0d3b67eb30b59e4dbc30a866352d73da84bed25fcfc0754dfede",
+      "wind-route.test.ts": "a20325f92f946566ea955184cccad49bed11ec1dba0912cbe291d846c48a39e1",
+      "cooperative-fleet.test.ts": "90657d08c47a08023d83b7a376bf1248a8a591b05ad43ff3df926dffc1c5f792",
+      "telemetry-analysis.test.ts": "c9e0a73941bde9115e1548f1243574ef0a51ab167773da3946b0b2586b309767",
+      "manifold-geometry.test.ts": "0c4b274dcdc85bc76ea4a3b20a5d499a74378abce8321d38c054327dbf31d3b8"
+    }
+  },
+  "independentChecks": {
+    "topology": {
+      "result": "passed",
+      "reference": "independent F2 incidence-boundary-matrix reduction",
+      "exhaustiveGraphs": 5184,
+      "nodeCount": 4,
+      "scalarAlphabet": [
+        0,
+        1,
+        2
+      ],
+      "extraChecks": [
+        "1e-200 descent slope retained",
+        "true slope underflow refused",
+        "simultaneous bridges report final common elder"
+      ],
+      "scope": "Native graph H0 and scalar-descent code; no continuous Morse or donor execution claim"
+    },
+    "graphReference": {
+      "result": "passed",
+      "cases": 30,
+      "numericComparisons": 1224,
+      "maxAbsoluteError": 2.220446049250313e-16,
+      "scope": "Independent Python scalar-loop reference across varying spatial/feature/latent/token/output dimensions, Fourier frequency counts, graph masks and missing values; no donor code executed."
+    },
+    "graphAdversarial": {
+      "result": "passed",
+      "refusals": 20,
+      "angularUnderflowObservation": {
+        "frequency": 5e-324,
+        "normalizedCoordinate": 0.001,
+        "result": "refused"
+      }
+    },
+    "wind": {
+      "temporalSupportRegression": {
+        "status": "PARTIAL",
+        "reasons": [
+          "leg-1:WIND_INTERVAL_DOES_NOT_COVER_TRAVERSAL"
+        ],
+        "projectedFirstTo": "2026-10-27T12:18:31.951Z",
+        "projectedSecondFrom": "2026-10-27T12:18:31.950Z"
+      },
+      "independentVelocityRecoveryCases": 200,
+      "computed": 68,
+      "infeasible": 132,
+      "maxRecoveredAirspeedAbsoluteErrorMps": 1.4210854715202004e-13,
+      "scope": "Independent velocity-vector consistency and fractional-time support check; not physical flight qualification"
+    },
+    "mesh": {
+      "result": "passed",
+      "samples": 100,
+      "reference": "Independent NumPy linear-system barycentric basis; gradient, FEM stiffness/Mass Laplacian, Dirichlet energy and area",
+      "maxAbsoluteErrors": {
+        "gradient": 1.1686207557204398e-12,
+        "laplacian": 1.5944578990456648e-11,
+        "energy": 5.8121757406937036e-11,
+        "area": 3.552713678800501e-15
+      },
+      "runtime": "v22.23.4"
+    },
+    "fleet": {
+      "result": "passed",
+      "independentMethod": "NumPy + SciPy bounded minimization of squared separation, including both endpoints",
+      "cases": 200,
+      "maxDistanceOrLowerBoundErrorM": 4.547473508864641e-13,
+      "sourceSha256": "892ad72055ae211d24fa4ee4c4674217eb9ea9582db278af424c1fde8844b632",
+      "scope": "Arithmetic/model cross-check only, not physical calibration, interval certification, hardware or flight safety."
+    }
+  },
+  "sourceEntrypointSha256": {
+    "src/scientific/topology-analysis.ts": "fce6bf1cd134eec241dc84132c8d3db3e4d0f02a050a70d5a381896677903504",
+    "src/scientific/graph-dynamics.ts": "2471ae88a9ab57739da40126f7de0664cf69307e81e28d5a390cf295f5720f77",
+    "src/scientific/manifold-geometry.ts": "55e3bbbaf765a07c0291e1588729644b9d1bdae0fd744500b2ef3803371499cb",
+    "src/logistics/wind-route.ts": "1c64987e9427e549d3c8458ebe2a039162020d569033ae7dcb4d04c9da40498b",
+    "src/logistics/cooperative-fleet.ts": "892ad72055ae211d24fa4ee4c4674217eb9ea9582db278af424c1fde8844b632",
+    "src/pilot/telemetry-analysis.ts": "abb70c2bf6d317c4b0cc31a6493e0441e19d7ab487b51067165b46ff7a2e5ebe",
+    "src/platform/native-domain-sources.ts": "0f317f7ba064f351e09dcfc45bc796aaadc8e72268d2d4d517e5e52d1de090c2"
+  },
+  "browserIntegration": {
+    "result": "passed",
+    "checks": [
+      {
+        "id": "geometry.mesh-differential",
+        "outputSchema": "geometry.mesh-differential.receipt.v1",
+        "actualOutputSha256": "50bb5fedf406088eb770fe4807d9cfe8fa7c571a43c42d3628d070f24499e60f",
+        "wrapperSha256": "fa97fe7f17fcd95d270d85da7c63912d004da1be13f6017de395f89c960849a0",
+        "scalars": 46,
+        "matrices": 0,
+        "tables": 3,
+        "renderedNumericCells": 23,
+        "sourceReferences": 2,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "topology.graph-persistence",
+        "outputSchema": "topology.graph-persistence.receipt.v1",
+        "actualOutputSha256": "e20396b37ff041ef200a7c3472b95521571780018fe575ebd20eb4dbd63d9833",
+        "wrapperSha256": "6cd26829532c86d67693b82e1bd18c0997dfb243e69e7dab67476f1d548496e5",
+        "scalars": 38,
+        "matrices": 0,
+        "tables": 4,
+        "renderedNumericCells": 24,
+        "sourceReferences": 1,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "topology.descent-basins",
+        "outputSchema": "topology.descent-basins.receipt.v1",
+        "actualOutputSha256": "a642c89bb609e1e7b8a5e7545a3a1b7a1116ed6fa1a1c7fbab410ecdbe4c596d",
+        "wrapperSha256": "0b13914d05e97380f43d3ed739496d7b03a96d8f4e0a64f7e1448c652ffdd44f",
+        "scalars": 35,
+        "matrices": 0,
+        "tables": 4,
+        "renderedNumericCells": 11,
+        "sourceReferences": 1,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "science.manifold-graph-features",
+        "outputSchema": "science.manifold-graph-features.receipt.v1",
+        "actualOutputSha256": "0833c9f19b2e770af8a7441ee126cf2df6b2a7e49659c0a037a8e8a501553617",
+        "wrapperSha256": "c2b4c0c962260dddd4c114e8887294c18533527f14f19b5fd4d957da150cb1d8",
+        "scalars": 46,
+        "matrices": 0,
+        "tables": 2,
+        "renderedNumericCells": 24,
+        "sourceReferences": 4,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "science.graph-attention-project",
+        "outputSchema": "science.graph-attention-project.receipt.v1",
+        "actualOutputSha256": "da1cde828dcbe16a1b455f9e47c6378a707340545947eb73e5789c374c535bab",
+        "wrapperSha256": "ebc49331e4fbaa79b32246f5aaa1f88bb06c9649ebbb08230b2caaa47d7a88cf",
+        "scalars": 61,
+        "matrices": 3,
+        "tables": 4,
+        "renderedNumericCells": 33,
+        "sourceReferences": 5,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "fleet.cooperative-allocation",
+        "outputSchema": "fleet.cooperative-allocation.receipt.v1",
+        "actualOutputSha256": "2318b4c167f8f9fdaa331aba71ae0d22849578ea75818d2031d3e35a65213101",
+        "wrapperSha256": "dacf3649888ca46ac9d9127ebf5b59b3cc48395de9336e400377798a5a0df902",
+        "scalars": 33,
+        "matrices": 0,
+        "tables": 1,
+        "renderedNumericCells": 2,
+        "sourceReferences": 3,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "fleet.separation-assessment",
+        "outputSchema": "fleet.separation-assessment.receipt.v1",
+        "actualOutputSha256": "92607845e72956e2e39400aadb666378e0d6bee3f8e076d582feb832cd491cf1",
+        "wrapperSha256": "c7841e5098ca5ac52b520de32f5001f2af5d6be8d89430f233adb659b076b183",
+        "scalars": 31,
+        "matrices": 0,
+        "tables": 1,
+        "renderedNumericCells": 6,
+        "sourceReferences": 2,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "telemetry.normalize-events",
+        "outputSchema": "telemetry.normalize-events.receipt.v1",
+        "actualOutputSha256": "16258be948a3525d001cd3314c65e1c3162003b9ff682163144f753fbd7768ef",
+        "wrapperSha256": "3ece61fa8e05642ca1c0cca1a36c203132f3832b0b9fb5339c1beb03349956e7",
+        "scalars": 32,
+        "matrices": 0,
+        "tables": 1,
+        "renderedNumericCells": 4,
+        "sourceReferences": 1,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "telemetry.window-assess",
+        "outputSchema": "telemetry.window-assess.receipt.v1",
+        "actualOutputSha256": "a567a6aba072342ecebb15c210b343e44c01a10fd4775b79ca58cb68329a60ce",
+        "wrapperSha256": "58b5d6583a688ca50f0da0f0bc9f4d2d1875f3fd4300e1f8a1ffdb2bdacaf75e",
+        "scalars": 31,
+        "matrices": 0,
+        "tables": 2,
+        "renderedNumericCells": 10,
+        "sourceReferences": 1,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      },
+      {
+        "id": "logistics.wind-route",
+        "outputSchema": "logistics.wind-route.receipt.v1",
+        "actualOutputSha256": "9c217587edf2d069ca94246b54d0c953faaa657eab7df9f00852111fadd7d570",
+        "wrapperSha256": "ff35c2e2d89327c43dd46244987a34ff515d99f2d31e7d4675c7d801ce0dcdd8",
+        "scalars": 39,
+        "matrices": 0,
+        "tables": 2,
+        "renderedNumericCells": 8,
+        "sourceReferences": 3,
+        "standing": "UNADMITTED",
+        "origin": "imported",
+        "exactArtifactPreserved": true
+      }
+    ],
+    "pageErrors": [],
+    "outboundRequests": [],
+    "apiCalls": [],
+    "binding": {
+      "chromium": "154.0.8037.57",
+      "entrySha256": "16e062380987e0f5a6ec4eea8dc5f962c74363bf44a135835c992510dda74462",
+      "asset": "./assets/instruments-CbVgZdnI.js",
+      "assetSha256": "7f3f97e1c7a54b89ed55211d90be60ec58cadbd0cd211d43895d02b2640baac4"
+    },
+    "scope": "Actual source computations for all ten new methods rendered in the existing production-built INSTRUMENTS UI via local result-file import. Job/result envelopes are synthetic display fixtures with unauthenticated import custody, not live gateway/PostgreSQL/S3/worker or production deployment evidence. No source edits/builds/dependency installations."
+  }
+}

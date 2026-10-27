@@ -1,0 +1,1373 @@
+{
+  "contract": "native-domain-source-custody.v1",
+  "recordedAtDate": "2026-10-27",
+  "inspection": "Source inventory and structural inspection; donor code not executed.",
+  "available": [
+    {
+      "archive": "Topological-data-structures-Morse-Theory-main.zip",
+      "sha256": "0521404037a018a87a134f392cbd1382adef40c5b35216552cc43a10dd2c91d0",
+      "compressedBytes": 331414,
+      "expandedBytes": 555814,
+      "files": [
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/.coveragerc",
+          "bytes": 219,
+          "sha256": "75fa85b7b8aa7e7c13878832baa7ea4f15e09d6e3377525c65efb753235742fb"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/.flake8",
+          "bytes": 51,
+          "sha256": "0b5263b32955f69f1e4f883bb7620dcd975e0e82907f07899770d9f6a2081dbb"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/.github/workflows/publish.yaml",
+          "bytes": 1949,
+          "sha256": "a2dd3e516ddffb29eececc861f9de859d44132a61671ad3f606d65a7d97058de"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/.github/workflows/quality.yaml",
+          "bytes": 413,
+          "sha256": "00bfccb74f13c6f5955241b196a9d07719e59f23709268109c245122481dd0f6"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/.github/workflows/test.yaml",
+          "bytes": 1357,
+          "sha256": "98a1db05c53d6545806744b4f311606f87028f5ccee067af584be92e7c43be8e"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/.gitignore",
+          "bytes": 226,
+          "sha256": "b3b7ce082c2f12df3011ca32a2c5250ce7b734bc306d131673ff431748d38ce5"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/.pre-commit-config.yaml",
+          "bytes": 4312,
+          "sha256": "ef6988c74becb872c0c3e5351bb3d4fb725d86a65c9a09eb3057fed625a4b439"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/CHANGELOG.md",
+          "bytes": 1071,
+          "sha256": "e0d2034a3b7a282e96c023ba1ca2efcd10a327860ef970b8f3164a020a59fea1"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/LICENSE",
+          "bytes": 1512,
+          "sha256": "9a202d64631bc6331c7a090670d7920f94950cba6ee5294c97d34148acee1d02"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/MANIFEST.in",
+          "bytes": 79,
+          "sha256": "2145144f847ca9835bb4e6ac77c72da14e149e9b880686a2ea180bec0705ba6c"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/Makefile",
+          "bytes": 251,
+          "sha256": "bc1ff87555d4b6828b831b91f56ce35409ddd6ab6e5b248543a84e7bab21cce2"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/MergeTree.cpp",
+          "bytes": 5066,
+          "sha256": "b065f376dcfbdd6238d93ab7de4bf7e59db36f4a5597e79d908e05a4959b6457"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/MergeTree.h",
+          "bytes": 3526,
+          "sha256": "078b82ae1be97778fd9c4d323434a3de85181e7ac8decd512ec7f43b974c6357"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/MorseComplex.cpp",
+          "bytes": 19749,
+          "sha256": "714295be9d969fd6b2eeded080eeba6adbe46e464716d86e96cdee48ea15318a"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/MorseComplex.h",
+          "bytes": 7532,
+          "sha256": "9a1b35a17b18f5ee54c4c0fa6695585918650b560f27f10e868c1460d0224d89"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/NOTATIONS_ORGANIZATION.md",
+          "bytes": 1981,
+          "sha256": "d336fb6dae54877f65d6dc7513e6347087d96c5c9ea397d150a7fc790a181872"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/README.rst",
+          "bytes": 3993,
+          "sha256": "0a925c46edfaaf36d90aba44ef61f58f3f852ecdd93b47a2dca024683e07dd79"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/UnionFind.cpp",
+          "bytes": 2050,
+          "sha256": "516b4baf079b8d1ee725710374720c820b84e8064c9ee9fe93d689499e7663d6"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/UnionFind.h",
+          "bytes": 3393,
+          "sha256": "ed3034c72683a3b08734cb76afa0eb0a5d1d0bf06b6b008153531874ffdeec57"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/Makefile",
+          "bytes": 606,
+          "sha256": "7361ab92cd9d2011ac127ebc264e4394b48b52bf21d53b699a2fcbcfd7f9baeb"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/_static/background.png",
+          "bytes": 145694,
+          "sha256": "9fc44e1d2323673de2dcf5dfe40d5e403dbc6907bf023b41f1d3d06e42565594"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/_static/logo_generator.py",
+          "bytes": 9983,
+          "sha256": "b01ac8086ba3d4ce4f506f3c61deea8210ce1939ef9e172837a1f14ba8bb0191"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/_static/topopy.png",
+          "bytes": 114789,
+          "sha256": "872b86c3505e550d943f9d4cc62fbe6200a29b0bc608eb9cb14d11453620fad6"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/api.rst",
+          "bytes": 218,
+          "sha256": "29fa6d213def4eb1d6425991bc71c6a5491bbb7d6d92dd49d9d996c6166d93fe"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/conf.py",
+          "bytes": 5542,
+          "sha256": "6d3767252514fb43dc6db7999ceda1ff2bfadf814e02418cfd3cdf48ab0f7a9c"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/index.rst",
+          "bytes": 487,
+          "sha256": "887ba3dd609fed552747167bc748a86f5059504b19bbf8fe90f9b7de153cdc6c"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/install.rst",
+          "bytes": 87,
+          "sha256": "bb8bd22f21fc94a0ec6c628c6e65566cd28986cb92189394446041856e941fa9"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/license.rst",
+          "bytes": 40,
+          "sha256": "71cb8bb349763a8df243c50e3089a2d886dc93c244fea3ff7c268096f8af6bd0"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/make.bat",
+          "bytes": 768,
+          "sha256": "bdb635df7db543b28ddc01bb46fe2556d26ad8f46b031c164a1333c58c122ab7"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/docs/usage.rst",
+          "bytes": 73,
+          "sha256": "e23fe8e067edf85298baf12f27025f2e91a1ab585617f3700ef137826c8b18dc"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/pyproject.toml",
+          "bytes": 1722,
+          "sha256": "582902eb84c1a4e4b0c0df07f84f1a77eeed9b8d497b3cf5dd273008fe4fab3a"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/setup.cfg",
+          "bytes": 197,
+          "sha256": "d8691ff93ec518e67c61399c5680c5acf967389e5008fbd004b415f0b1ef971e"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/setup.py",
+          "bytes": 1080,
+          "sha256": "06325f88c4719d7a63130f96e1041a3380ed8c77ea59955a976a12bedd79059d"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topology.i",
+          "bytes": 1012,
+          "sha256": "0a27913cd9491bed39c71a0fc23ea15354b987446b8a72f31a32632f69e366bc"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/ContourTree.py",
+          "bytes": 17431,
+          "sha256": "b56d3fb4ae9b21ce999f91cbcd08cce1036163f456163453c84787b83299e950"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/MergeTree.py",
+          "bytes": 5065,
+          "sha256": "0a0b65d45c90abc73b334442a8c0112bc4f6f20cd0afbb061316e843fe397ad5"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/MorseComplex.py",
+          "bytes": 15662,
+          "sha256": "9c24a03275577bac9269dc2d820ab1e136fe276bd1afc2b25ab0360a7c30c108"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/MorseSmaleComplex.py",
+          "bytes": 16463,
+          "sha256": "d44f4c4c99ef57e5037a4a4a1cd64d73b4d23dd1bd68d605c2a0f1bf83ba4dd2"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/TopologicalObject.py",
+          "bytes": 14597,
+          "sha256": "5ca8172b7be3fa0efdfe305e91667197c7dce0e548b9b514fccbacafab06caaf"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/__init__.py",
+          "bytes": 770,
+          "sha256": "46448f51a6ad79593684c70b5fb29f02d9cec327d33b93c3f84b70db46fb1afc"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/mc_gold.json",
+          "bytes": 15479,
+          "sha256": "6f1ed895e203b311db7171b12b0b578dcf810a06b4c387b618bbe43c768240b1"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/msc_gold.json",
+          "bytes": 56401,
+          "sha256": "bdf67bfd477f37c01906c17df04945c28b879a9ef80654a57392b6704a2e9113"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/test_ct.py",
+          "bytes": 5182,
+          "sha256": "e12727212e01610e738fba0e03f08c9dbe3e25095b1137cf241094df700534ba"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/test_functions.py",
+          "bytes": 12798,
+          "sha256": "7b5037aa28eaa4497acca994c3a1a79f2d8229f78a8ae1e4c64768a698f894c2"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/test_mc.py",
+          "bytes": 14357,
+          "sha256": "c7e9e0311b983ff92794a9d27a7a8199717b4d81815ba7204cb2cdc88a859c0d"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/test_msc.py",
+          "bytes": 20308,
+          "sha256": "25196db4cb139db5b038bc87e12fad024f573e0b270e9a53592e18b83ce80bdb"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/test_mt.py",
+          "bytes": 2604,
+          "sha256": "784c6cffc05fb60b9b67375c96ff7aff7b9b92d92760d0add1df2ca9b4507d1b"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/topopy/tests/test_to.py",
+          "bytes": 14842,
+          "sha256": "14fea4027a43028973bebb384a3d1830a0e4306e11c1f16adf0f6d73b36ea8e2"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/tox.ini",
+          "bytes": 570,
+          "sha256": "69c4281e2468b07be87dbaf7d3fe6f8fbaf7cea02e3fbe59969111401d8d95a8"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/utils.cpp",
+          "bytes": 999,
+          "sha256": "20ed567494718e694be3a5ecac13ec69575a86d90bedb1c93f0fa8878b6f195f"
+        },
+        {
+          "path": "Topological-data-structures-Morse-Theory-main/utils.h",
+          "bytes": 1258,
+          "sha256": "3425dc530bcb8956a9e4fdc787953921580a2505909f14b1afd012f943da5391"
+        }
+      ],
+      "localId": "topology"
+    },
+    {
+      "archive": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main.zip",
+      "sha256": "89bae9466b5da27f143c4311a550c869ee1d11cb245b8ac33b2fa730f7e270af",
+      "compressedBytes": 11357594,
+      "expandedBytes": 12126712,
+      "files": [
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task1/infer.py",
+          "bytes": 5438,
+          "sha256": "78ff39782b39344bb0c7bf16fb8bc258e22b2acb894966f8468645022448a048"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task1/main.py",
+          "bytes": 7628,
+          "sha256": "6944077996c80a3b4655199e274007aa1d5896d8e41fd119c309cbaecd335d0b"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task1/src/atten.py",
+          "bytes": 2011,
+          "sha256": "a6cc53b0c4d072e7049e7cbb711a7d18553f467672e270dc44ccdec8281f1011"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task1/src/block.py",
+          "bytes": 4105,
+          "sha256": "ea07f1795fe447b5b1a68bf0836b606841ae6208f68f6006ab759dd5a4302ed6"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task1/src/model.py",
+          "bytes": 9421,
+          "sha256": "2b67b909e3f5a257ae9f62d35212b5149a51e95b3c660097b1da751fb606c51d"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task1/src/physGTO.py",
+          "bytes": 6175,
+          "sha256": "7c055918451b8831075fc9f6eec9ec1fd0d6ec6d55e588d43a666eaabf468f07"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task1/utils.py",
+          "bytes": 3723,
+          "sha256": "7eec2d430fc6861f32f3beac0b052eb99a68db5fb2398dcd6d7ef8cbdc438f93"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/config/physGTO_heat_flow.json",
+          "bytes": 1544,
+          "sha256": "371eb5ae871b26e4ea9c0b676e1bb87dab69338d04329af26de4577be6d718d5"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/infer.py",
+          "bytes": 14098,
+          "sha256": "d0eac6064dd2f751c6998d15bd519683ef826f7b69b92a5dd579e9352b51f66a"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/main.py",
+          "bytes": 14633,
+          "sha256": "502633e5f0b567ba2dc3f909c907f97aea21e7c75937ab9de258244c8a2c3321"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/run_infer.sh",
+          "bytes": 456,
+          "sha256": "7d52e2e9047daad2178a42a055d6d13d3b02456e377076fe3a81a257778df8d2"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/run_train.sh",
+          "bytes": 371,
+          "sha256": "7692ae85f068f7b2c27e92f1c2ae59c285db60938d08253e0221cb2d7e15d32c"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/src/dataset/heat_flow.py",
+          "bytes": 8001,
+          "sha256": "8259dd25aa0bb5f50bc92f2333c707a003e6f87cc7777930a3eb1a6a84619284"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/src/model/PhysGTO.py",
+          "bytes": 8708,
+          "sha256": "9a8194acc12a601a69ac0aca2a061a528f8557256b3de58775cb6caaaa1d350e"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/src/model/atten.py",
+          "bytes": 2141,
+          "sha256": "0c4918b9b839abec924b67d347f33c850023de4bc43a20203f735435d5e711e3"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/src/model/block.py",
+          "bytes": 3040,
+          "sha256": "6efcd7c4af91bf38f13455625c428a94efd8b4c632376f112459567727680dac"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/src/train/all_loss.py",
+          "bytes": 6576,
+          "sha256": "b6b01b7dfa370dbfe24d4a889274f4c477964ece6428b0c28539dccfe8257198"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/src/train/train_heat_flow.py",
+          "bytes": 10373,
+          "sha256": "aa48c07729236785c33bdb1033653f966403952d8de932f65a71fd5aa1fc08d7"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task2/utils.py",
+          "bytes": 4631,
+          "sha256": "8e1a645fea2dd8f4f287d54456e8e79dc6bcbe02ba649fe026c2490927024188"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/config/physGTO_base.json",
+          "bytes": 798,
+          "sha256": "96b2b86888a5f7083b4df24fdc431cf3a229d72f1358eb60214b6203a55e0766"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/infer.py",
+          "bytes": 5309,
+          "sha256": "f9d0bb81d0be0f5f0a68380922295f09e7e85cec81f7b1756b6f3bc3d33470db"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/main.py",
+          "bytes": 15100,
+          "sha256": "32a98d4a7c15d080433d2f57236cc6d74beec50f53c57b612951550bdc580ac6"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/run_infer.sh",
+          "bytes": 54,
+          "sha256": "ec03d708a09fc38b6a96f635913dc2004496eda9e2ea00e9d734973d1ec7975a"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/run_train.sh",
+          "bytes": 372,
+          "sha256": "ef273a131946e9bf9952ba71c78fb0a88e82bfed955f676c8b4017cfca6dceb0"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/src/dataset.py",
+          "bytes": 4588,
+          "sha256": "3f22ed11f5e731400feb974949ab6d6bbd34ff5af1bc5cbe95675c1aed7e83d2"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/src/model/atten.py",
+          "bytes": 3060,
+          "sha256": "a8b3cd9b31cb4fd701629f34c9e354b77e80d635bd148a5adcd71f2851387013"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/src/model/block.py",
+          "bytes": 4107,
+          "sha256": "e8b62f39cae0e5246968a9ad1728fe0668650e9ef1dd231bbe36cd4af02c5e51"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/src/model/physGTO.py",
+          "bytes": 7242,
+          "sha256": "8ee3d3df3d5725353fd800cb2b16edc3d7e192444aa708c64d7aaeb5cf9d89de"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/src/sample.py",
+          "bytes": 4453,
+          "sha256": "dd856d2b0f1b0a1d30cd5d0d96099a11231ae87b23bc8ead4f6e4e5650a1f603"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/code/task3/src/utils.py",
+          "bytes": 5145,
+          "sha256": "379544b777f016f658dc1296df0c102306200b7ffe53360310f19150238e6ca5"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/figs/benchmark.jpg",
+          "bytes": 1722513,
+          "sha256": "e181927170573ad29cb0c9d587c5754362e56a4fb5b54dde43baa1b0efd31e45"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/figs/blood_v_gif.gif",
+          "bytes": 3207294,
+          "sha256": "ae0da9af7360a11eb81c6636ab43bddb1d0fc27728f6112c560ec5ade4323118"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/figs/cylinder_v_gif.gif",
+          "bytes": 6654601,
+          "sha256": "d50a084e964445e3ed151c48ee1471262d6c385fa0623445e6e0794806462e55"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/figs/result_1.jpg",
+          "bytes": 119796,
+          "sha256": "9f5ccf0d2efb7732f9e1bd9fff58319132695345ab93e4f376edda2f1ed5b006"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/figs/result_2.jpg",
+          "bytes": 86709,
+          "sha256": "db07552057796e5958439d303fe087fe1e7a4676b79b53805d344e9429f79f09"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/figs/result_3.jpg",
+          "bytes": 81144,
+          "sha256": "8118943983286705aa71390bb56b1890efbe34ea15bc8447b00e8140eb2e56a6"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/figs/result_4.jpg",
+          "bytes": 82640,
+          "sha256": "d0cd96f937160a352a7e40ff8d4ae5449c5c3b68627599a3902714544386881f"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/readme.md",
+          "bytes": 8588,
+          "sha256": "639949d971c956a941e1cbcb03786b950836bf6364f2a74f8da4085a5f0ba648"
+        },
+        {
+          "path": "Graph-Transformer-Operator-for-Learning-Physical-Dynamics-with-Manifolds-Embedding-main/requirements.txt",
+          "bytes": 126,
+          "sha256": "04968362b9e3fc1c026f9f96dd1f83ab0cc158824e40cb0198cbc27cc0be3d42"
+        }
+      ],
+      "localId": "dynamics"
+    },
+    {
+      "archive": "ruv-drone-main.zip",
+      "sha256": "9d07b374e07dadd17e5d3612bf4b016fa022117880f2a5e2aa82264cd66fc597",
+      "compressedBytes": 469465,
+      "expandedBytes": 1240097,
+      "files": [
+        {
+          "path": "ruv-drone-main/.github/workflows/ci.yml",
+          "bytes": 649,
+          "sha256": "e995a33acabd9b523401856af2e2336e92e3182b3bd7cf60426a5eebc250b495"
+        },
+        {
+          "path": "ruv-drone-main/.gitignore",
+          "bytes": 42,
+          "sha256": "4fe75541a7a74c2ceec2e4f8be87fb95908fd0f19a06b3dab2bd73a1fac5c94f"
+        },
+        {
+          "path": "ruv-drone-main/Cargo.lock",
+          "bytes": 82364,
+          "sha256": "6daab7a7dec6bbcbd93c463eaf9d05b9ed32e9f61e5704b914059b4d6e34c108"
+        },
+        {
+          "path": "ruv-drone-main/Cargo.toml",
+          "bytes": 3993,
+          "sha256": "5d39ee7b2654666fc287c617632e7afcb8b22b3504a80b76d4bd8af3a70539df"
+        },
+        {
+          "path": "ruv-drone-main/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "ruv-drone-main/NOTICE",
+          "bytes": 1437,
+          "sha256": "c35f2bda104dfe3cf2f3e5d3c448a91c09808cdea28273c42d79e30e792e5fb0"
+        },
+        {
+          "path": "ruv-drone-main/README.md",
+          "bytes": 15076,
+          "sha256": "ca7315646835657c8740f3c2853d60543f1d8c9cd3ecd16ced828854ddb16ea2"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.claude-plugin/plugin.json",
+          "bytes": 601,
+          "sha256": "730fb06890090f6ae2d1694fc87e0c1bf27c42f7e53452cfbe97860673ccfe86"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.claude/commands/doctor.md",
+          "bytes": 384,
+          "sha256": "2f1475fa0ed34729cb2ed9d6cecf29e99781da0a56afef133361e3ff0a17bb52"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.claude/commands/review-diff.md",
+          "bytes": 322,
+          "sha256": "2ab52f01487bfe67335f4de5193d7a6fb0f72f646411114613d8fa5da071ef2b"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.claude/settings.json",
+          "bytes": 683,
+          "sha256": "cb5a4fbf141b6954e795c5cc0e97c70ab21c8f82ca8796c9639d17ad0c5a55ff"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.claude/skills/plan-change/SKILL.md",
+          "bytes": 463,
+          "sha256": "84e1c44ca264b999ebf80cd8fa0e5ebf554275bbd8023b1530ad053a44482e30"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.codex/config.toml",
+          "bytes": 88,
+          "sha256": "fd6ba2bb7f2b4cea05403fbbaf890dd8aba60b7b7345490ccbca0bcfa6186a4b"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.github/actions/ruvdrone/action.yml",
+          "bytes": 356,
+          "sha256": "e62ad56cc6efb99c7f35cac3cfbac01431fd60693824874ff6fc114f0902aff4"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.github/copilot-instructions.md",
+          "bytes": 249,
+          "sha256": "fccc58a86d6d89fa1f885d24f151378206f33964961de3ea4705faab064fb1f9"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.github/workflows/ruvdrone.yml",
+          "bytes": 693,
+          "sha256": "cdefbdf86e9a1d8ad92a01f508bc56e12de372f7880898bb0c14987e525c3fa5"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.gitignore",
+          "bytes": 26,
+          "sha256": "e8e70120c7fb8891ed746bb896e739a62f7f6ea1df6225461506760c146f6614"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.harness/manifest.json",
+          "bytes": 2000,
+          "sha256": "4f48a72f244a2bf326c0d1dd114d2c1b0349c90d2bb841489ac6fffa07556584"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.harness/manifest.sha256",
+          "bytes": 65,
+          "sha256": "51422c805c6a40ec4ea0195bb8880f898c0021757aa752521d889a6348ae6b39"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.openclaw/openclaw.json",
+          "bytes": 229,
+          "sha256": "94b9c8ea8245f8b3c77839f0d859da854007a98cec517cebca863a4e56dcfddb"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.opencode/opencode.json",
+          "bytes": 412,
+          "sha256": "95a8379b07efe71c0332f4787f0b13b565d68ed9ef011f1d427b2072309133af"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/.vscode/mcp.json",
+          "bytes": 334,
+          "sha256": "68b3fde6b5977819d723902c6c4867750adac1d2add415f6d62d0cfad0a8e374"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/AGENTS.md",
+          "bytes": 177,
+          "sha256": "89f50fbe87678530879e9cfce18bfe8a0ea2baa95b2c39c11c2dd9b5a9df7164"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/CLAUDE.md",
+          "bytes": 2459,
+          "sha256": "c46a17641fe62e688d55a8a91fe1b6aa24d572a369413610022abf6b89321b72"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/README.md",
+          "bytes": 2878,
+          "sha256": "c4b63cbb9778599ac05cc15eda182430375f4cb12024f39b14586522d9b0c5cf"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/SYSTEM.md",
+          "bytes": 119,
+          "sha256": "71cb58e647a6f3acf0c928ca0c855baf244f7f814cc1293913b48c3fff01968d"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/__tests__/smoke.test.ts",
+          "bytes": 1422,
+          "sha256": "00af9467da32ceddc9a0b024a5ece5649d23354a812079ce13572c7f787d2625"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/bin/cli.js",
+          "bytes": 3663,
+          "sha256": "62061fee99f76ed2cb26e6396879c446177f3b566bcb0571a221a6401e416242"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/capability-table.json",
+          "bytes": 131,
+          "sha256": "6e868bc7e6a1c11232ab2c3c552056cff2066b32e013604522a2822b0934eff8"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/cli-config.yaml",
+          "bytes": 241,
+          "sha256": "b2285f65f0b6b82794f5da6ea275147ca8956c4e791e300c61d4a6e029a485a6"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/docs/hosts/copilot.md",
+          "bytes": 195,
+          "sha256": "0b7277fd41e968af07b567faf9c7100deb9d14a45cf0f7c86e1bd8ffa8407843"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/docs/hosts/github-actions.md",
+          "bytes": 333,
+          "sha256": "e335c6499b09ab1b360ed4de80d32c0912ede10b1113e83ffd23ba0eff2cac17"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/docs/hosts/opencode.md",
+          "bytes": 229,
+          "sha256": "608a78fc3cd95d491b40481d0bdfd46aaa68b2b75184fff7b015325c37a6a5b0"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/optional-mcps/ruvdrone.json",
+          "bytes": 130,
+          "sha256": "4b245fa42b4db621991f0030f00c2e3106ce17565366f8226d1eb6fd8e88cae3"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/package.json",
+          "bytes": 1948,
+          "sha256": "6d2d3d5ec5fcd2b70fe4c1fce1c651cb80c560d5604cb1604961517783c6cb51"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/rvm.manifest.toml",
+          "bytes": 71,
+          "sha256": "681ebc3394bad0e84612fa830168c19f5bdf8307ffc68dc770dba2383b4179b3"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/src/agents/architect.ts",
+          "bytes": 625,
+          "sha256": "6adb78346f90594a836377b1b38f3ac2f133e87e09b15f2e8c041e3e1e547b59"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/src/agents/implementer.ts",
+          "bytes": 572,
+          "sha256": "7c3cd36a940142762ede3de6f00428deb9fe5ac4436b55655a58d9d1c6db8b42"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/src/agents/reviewer.ts",
+          "bytes": 546,
+          "sha256": "86844d249c0166a408b26ba9287601360b2140580e963d1965a3da960446ba5b"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/src/agents/test-writer.ts",
+          "bytes": 542,
+          "sha256": "a830f842a98dffc8495b47b2a7772c19bb8b25d7a155dcf58256b6e897b43c57"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/src/init.ts",
+          "bytes": 674,
+          "sha256": "b8d06e4974faee1ffdc4ae0cf5ae5622194440100b17a6df945a77d8fbebd967"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/trust.json",
+          "bytes": 334,
+          "sha256": "90d74bf03004ed220fddad7fd62b8e6fad4456521b48cca07079e18604eebf22"
+        },
+        {
+          "path": "ruv-drone-main/agent-harness/tsconfig.json",
+          "bytes": 466,
+          "sha256": "8b4e730a1aa39162ac574455d7a98e1881f5313ca80ffe503b9652dcf0c76b9d"
+        },
+        {
+          "path": "ruv-drone-main/benches/latentmesh_bench.rs",
+          "bytes": 2838,
+          "sha256": "5ea436ddc8be909cad128961d172e3bf112960b5f97e022ff52c4247012dce7b"
+        },
+        {
+          "path": "ruv-drone-main/benches/ruforecast_bench.rs",
+          "bytes": 1676,
+          "sha256": "6efc18f4f1c96093502f56b1e70499241f7a2063e06ed8e4c8620ccb9d1e1cce"
+        },
+        {
+          "path": "ruv-drone-main/benches/swarm_bench.rs",
+          "bytes": 3139,
+          "sha256": "695453d9cc1eba73f2c071ebe8f839178f35259d78c1a1b211837eefce87341c"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/Cargo.toml",
+          "bytes": 799,
+          "sha256": "9d26eb7aae76919d8b5a350dc05688cf440a7975ceda1d68eb9e9167526dec5e"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/README.md",
+          "bytes": 3775,
+          "sha256": "8f4e1ecf990d453d42bf527065726c8856f1a4f366b00c6864bc4f38494b548d"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/src/bloom.rs",
+          "bytes": 13622,
+          "sha256": "59d10ca3ab4501a7dd91d92f06dfa42b854a9f02314a9211d9e52ec5954f04bc"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/src/controller.rs",
+          "bytes": 6692,
+          "sha256": "d85147493556b57c433e41eb8047be6f45f8ef4230e28da6dd098b9f33f80919"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/src/energy.rs",
+          "bytes": 7640,
+          "sha256": "5b16d89bec7cfa2cef3aaf6b31cd0cfd339a5f44935d17a5cb37664ef9e32f73"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/src/field.rs",
+          "bytes": 7028,
+          "sha256": "c4bd2c58db340f3d9352b8c7386efd04ddeb4ad26c518be3d4902621edf9bdcf"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/src/lib.rs",
+          "bytes": 2994,
+          "sha256": "10967d0afd289d52d42e21da095d940be3b0b30741fed6058793a6be73061d7d"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/src/pulse.rs",
+          "bytes": 10276,
+          "sha256": "088cd9e472214bd81aa5e89483f8fbcd1656fdea5214975f3155623ef63af022"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/src/vec3.rs",
+          "bytes": 3848,
+          "sha256": "46135f532c8e5992dc1048706122ec0c16b66475228506884787a699eae302eb"
+        },
+        {
+          "path": "ruv-drone-main/crates/ruv-jellyfish/tests/mission_arc.rs",
+          "bytes": 3103,
+          "sha256": "0e7d9b767cf40e8ff339ecd1d6d10fcc6966f435b6235dba911c71d96ad63576"
+        },
+        {
+          "path": "ruv-drone-main/docs/adr/ADR-172-jellyfish-swarm.md",
+          "bytes": 16133,
+          "sha256": "aa7f6d647cbdf69ad29649fdea0dce205bda66716ec977f70cdf2a4bf26cca90"
+        },
+        {
+          "path": "ruv-drone-main/docs/adr/ADR-173-latentmesh-comms-orchestration.md",
+          "bytes": 40305,
+          "sha256": "2ebb3d80ae3544f8703b343a20f3631ff92f11681417934c926128f9040a1aba"
+        },
+        {
+          "path": "ruv-drone-main/docs/adr/ADR-174-ruforecast-predictive-advisory.md",
+          "bytes": 5574,
+          "sha256": "444e407c2887f7fa6af18e992ca63baec3ccee29af71a935e505dbc12ddede4f"
+        },
+        {
+          "path": "ruv-drone-main/docs/assets/latentmesh-hero.webp",
+          "bytes": 117970,
+          "sha256": "af27eafa545e36d53a62532534c2f0995318666bb3bb3d3f42d84999f24c87d0"
+        },
+        {
+          "path": "ruv-drone-main/docs/benchmarks/ruforecast-integration.md",
+          "bytes": 3013,
+          "sha256": "c1989c57f77e4ad423bcccb66c243b32d74863380d994a77b039a4ab572a4892"
+        },
+        {
+          "path": "ruv-drone-main/docs/latentmesh-user-guide.md",
+          "bytes": 13663,
+          "sha256": "4a68f549580a53aba40e8a37fcd9ae554cc7812a78d8dc2b390fd14c4a7d6b3d"
+        },
+        {
+          "path": "ruv-drone-main/docs/ruforecast-user-guide.md",
+          "bytes": 2984,
+          "sha256": "2afd21f1e9ea2a98d706c22883aa60669652c5dab87cb3affe398eb869857113"
+        },
+        {
+          "path": "ruv-drone-main/docs/security/latentmesh-threat-model.md",
+          "bytes": 31873,
+          "sha256": "24e89dd33cf84b4d83176629b9260ee3672869c07263331e3bc2f2f76c3db249"
+        },
+        {
+          "path": "ruv-drone-main/docs/security/ruforecast-threat-model.md",
+          "bytes": 3745,
+          "sha256": "d3a3e31fbfe7b12da90e3c0dadfb4aaf911feaa692128831b9547f7ba0032517"
+        },
+        {
+          "path": "ruv-drone-main/evals/.gitkeep",
+          "bytes": 81,
+          "sha256": "9d2f72aa563ad37f71ca2e891626b01f84f0e18e26762c73f5c0e11a26d989ba"
+        },
+        {
+          "path": "ruv-drone-main/evals/RESULTS.md",
+          "bytes": 1726,
+          "sha256": "59dcb37cc14d8d922dd67ac0ed6aea0e935afffa4ba5fec91bdb28a0dd0bb3c4"
+        },
+        {
+          "path": "ruv-drone-main/examples/latentmesh_loopback.rs",
+          "bytes": 2945,
+          "sha256": "6bdcf7c6b5273f929715c944316056a183cc75a93a09dc9dc42d532b7abca5a1"
+        },
+        {
+          "path": "ruv-drone-main/src/allocation/auction.rs",
+          "bytes": 3808,
+          "sha256": "c3fbc0d69e79fe7bdfdd906dd206fa12515990bed0bc52c17d3de96c2739094a"
+        },
+        {
+          "path": "ruv-drone-main/src/allocation/fnn.rs",
+          "bytes": 2759,
+          "sha256": "799eaaf6098a5b8a3a24fa9e0a29f69831e9af6bc22bd7a38c64ff712a4fb2db"
+        },
+        {
+          "path": "ruv-drone-main/src/allocation/mod.rs",
+          "bytes": 417,
+          "sha256": "0e1a5f5af698ec8ade8f4aa3c3ff509232356a7d9bde6bfd32a1440e7979d0f8"
+        },
+        {
+          "path": "ruv-drone-main/src/bench_support.rs",
+          "bytes": 1444,
+          "sha256": "50a885b55ef33290649a3bb27fc626d998d1adf52b3c499638281e9a35c89c2c"
+        },
+        {
+          "path": "ruv-drone-main/src/bin/eval_swarm.rs",
+          "bytes": 3664,
+          "sha256": "3163f8e1f5d3b6b324aad3f31b19cec3fc337a21274f6d526ab3996971743d52"
+        },
+        {
+          "path": "ruv-drone-main/src/bin/train_marl.rs",
+          "bytes": 18872,
+          "sha256": "9801741f411047859d8447ac2dfaad61a4a7304459d9ab450c92307f98f7dddd"
+        },
+        {
+          "path": "ruv-drone-main/src/config/mod.rs",
+          "bytes": 6588,
+          "sha256": "5b882d8fcb0748cd918fa49a0c2c898ad719aba1f88fdfb40ceb28d1f4b5d1ae"
+        },
+        {
+          "path": "ruv-drone-main/src/demo/mod.rs",
+          "bytes": 369,
+          "sha256": "5bb2166298342d94b467cdce49248e1e1e1570953c5aec2189192aa654b4c51f"
+        },
+        {
+          "path": "ruv-drone-main/src/demo/scenario.rs",
+          "bytes": 5234,
+          "sha256": "a23ef67ee8a25adefac5e082716797245b957d382d07deb340b82ecd9d3e05ab"
+        },
+        {
+          "path": "ruv-drone-main/src/demo/synthetic_csi.rs",
+          "bytes": 4808,
+          "sha256": "53ae684940647899bbcbdbc23686d52654cbe45bec265a9a586d0b700b8542b9"
+        },
+        {
+          "path": "ruv-drone-main/src/evals/gdop.rs",
+          "bytes": 4234,
+          "sha256": "3539bde4dc0f0b4c4c83cc0b88d2558f6b076c5f655da637f39689102e4cf676"
+        },
+        {
+          "path": "ruv-drone-main/src/evals/metrics.rs",
+          "bytes": 5252,
+          "sha256": "7bde169517ce4ced772efa88d5d4a299c32f17ae2ca682196037fa237ab7fbd7"
+        },
+        {
+          "path": "ruv-drone-main/src/evals/mod.rs",
+          "bytes": 752,
+          "sha256": "8645402a6bd0b7be209c30351b09137b935fac7db5fe46b08205f2e8e1b0cc11"
+        },
+        {
+          "path": "ruv-drone-main/src/evals/report.rs",
+          "bytes": 4478,
+          "sha256": "0e31666c8e9010bdc55bfa288f186cfb7c4842c892eb2726c2189531357eddb3"
+        },
+        {
+          "path": "ruv-drone-main/src/evals/runner.rs",
+          "bytes": 13347,
+          "sha256": "eb6d0d5fa418d857d8ecbde622f9f8882474f0d6bee6a71fa2dcd0cbdab5fc68"
+        },
+        {
+          "path": "ruv-drone-main/src/evals/stats.rs",
+          "bytes": 6743,
+          "sha256": "0b4c8dd6623a3017125e03bd570db7a64be91307eef0f39c30f79efab89e8fc0"
+        },
+        {
+          "path": "ruv-drone-main/src/failsafe/mod.rs",
+          "bytes": 6468,
+          "sha256": "918c419c4715805db311137135a0d203a298f2bcc1a8eee9f81d5778c52261c9"
+        },
+        {
+          "path": "ruv-drone-main/src/forecast/mod.rs",
+          "bytes": 15883,
+          "sha256": "fd754e0292d45225a560cdfb21d79d91ecce1ba8976cc0ab3cca9cfb8f4d13e7"
+        },
+        {
+          "path": "ruv-drone-main/src/formation/leader_follower.rs",
+          "bytes": 2165,
+          "sha256": "2d30a55918948eb088941d7847582a653cd100645f5b4620498eb07a5d13515d"
+        },
+        {
+          "path": "ruv-drone-main/src/formation/mod.rs",
+          "bytes": 586,
+          "sha256": "2a5e23bc1dc02f8608b6fc69f7b6dc66bb0fc7c0ad8e0b65010543e26dc77f6c"
+        },
+        {
+          "path": "ruv-drone-main/src/formation/reynolds.rs",
+          "bytes": 3803,
+          "sha256": "275e3241168ea22ddfe0850664456c31085dff485b7aa6d17c0205f44e1ceda4"
+        },
+        {
+          "path": "ruv-drone-main/src/formation/virtual_structure.rs",
+          "bytes": 2645,
+          "sha256": "6e3effb2c2244c81cf3a3ec336afe367a5baccd1663bbab1db71497351f61c40"
+        },
+        {
+          "path": "ruv-drone-main/src/integration/flight_controller.rs",
+          "bytes": 3409,
+          "sha256": "736b7f81e14a3751f6344710e157e7130e9ee658e1b97c9c52990a55ba04389c"
+        },
+        {
+          "path": "ruv-drone-main/src/integration/mavlink_messages.rs",
+          "bytes": 8128,
+          "sha256": "fd80c83ecf25307c07e6a627b41caf411d2adbcb22164996d42524065804739d"
+        },
+        {
+          "path": "ruv-drone-main/src/integration/mission_report.rs",
+          "bytes": 3978,
+          "sha256": "a223f64fdd1ba47aaa3c41bf34c28935330bedebb3bce7c9a6afc34df400b23e"
+        },
+        {
+          "path": "ruv-drone-main/src/integration/mod.rs",
+          "bytes": 526,
+          "sha256": "a9563a3998120b5070bc81f61cd37c8375846579e166b4190eef90c82e7b5b70"
+        },
+        {
+          "path": "ruv-drone-main/src/integration/swarm_sim.rs",
+          "bytes": 19372,
+          "sha256": "fc43b90dad52b805f7da6b6785484204c3995a9aaa3a0407724602bce39cdf52"
+        },
+        {
+          "path": "ruv-drone-main/src/integration/telemetry.rs",
+          "bytes": 5853,
+          "sha256": "46e4b8044393f534723417c974490dea9ebac55db46dd427d6edafc7d8d317ea"
+        },
+        {
+          "path": "ruv-drone-main/src/latentmesh/metrics.rs",
+          "bytes": 9130,
+          "sha256": "5b7734a4a6bd0c9bb3b8a38d3350250dcc6638f85ba1d08efbed467a967328ec"
+        },
+        {
+          "path": "ruv-drone-main/src/latentmesh/mod.rs",
+          "bytes": 1468,
+          "sha256": "ddb50f480ca1e1c5e658a1a0d11f7d0bd2da875fdb7e5611645cb91032cd49f7"
+        },
+        {
+          "path": "ruv-drone-main/src/latentmesh/node.rs",
+          "bytes": 15034,
+          "sha256": "fd17c669d0fec7974c336806b02009adf2e6b3bc38732e3c8dd164b11539f02c"
+        },
+        {
+          "path": "ruv-drone-main/src/latentmesh/policy.rs",
+          "bytes": 42028,
+          "sha256": "27eafba115456e8c846f938993f7a9f335c50504c9288aee89482990948466bf"
+        },
+        {
+          "path": "ruv-drone-main/src/latentmesh/protocol.rs",
+          "bytes": 62852,
+          "sha256": "38f0386c5eb32d690da31c7fccd2c319abc1670e85f58bf1b76d7374c275fc38"
+        },
+        {
+          "path": "ruv-drone-main/src/latentmesh/state.rs",
+          "bytes": 14444,
+          "sha256": "8dfad80bc1cc8882179af22d7dcf244660619412880d0475cbfbda9105a7acdc"
+        },
+        {
+          "path": "ruv-drone-main/src/latentmesh/transport.rs",
+          "bytes": 6228,
+          "sha256": "2ae6c9248edc99d390eb5c5b9093b05911c87d275c7c4a39dfda1e26d792282c"
+        },
+        {
+          "path": "ruv-drone-main/src/lib.rs",
+          "bytes": 739,
+          "sha256": "910d276c9844499f2facbd9c4e1e0eac1bd8e06d11aff84327cccf2a5b1671f3"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/actor.rs",
+          "bytes": 6952,
+          "sha256": "074c2d0b3f54ffd8337233e81f4020069a925a089830a1f4e05e1288476bfb65"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/candle_ppo.rs",
+          "bytes": 9387,
+          "sha256": "42bb2fab637f82105f562cb2836589136e1523abfeb4f1b7d5ebe50f95b09c38"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/learning.rs",
+          "bytes": 11294,
+          "sha256": "05c73077dfd02ae11227bea4942b7ce059a999310df5de0474ccb91e17dd6686"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/mod.rs",
+          "bytes": 769,
+          "sha256": "0ce7ba437b65a65e52ce33ed8d3fb7c6736b227be07acee749c95b480698457d"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/observation.rs",
+          "bytes": 7862,
+          "sha256": "6a68e6c76546197266092718ea92070cce647434a0a398162c88fe197ef3e0b2"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/reward.rs",
+          "bytes": 4733,
+          "sha256": "e3f95dddf402c6dce87e2e853cf2bf58c758062d8dbcaa0845e3d6347fddc82f"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/role_attention.rs",
+          "bytes": 6352,
+          "sha256": "6ec0b0e3e2bb6edeeb4084746c2744e17e04af45366798eea8749abcf97447bb"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/trainer.rs",
+          "bytes": 4139,
+          "sha256": "00344b709979a5de14270e12e677dbeaf26adb68d9c43f0c18b63eaf78d12117"
+        },
+        {
+          "path": "ruv-drone-main/src/marl/training_loop.rs",
+          "bytes": 8952,
+          "sha256": "bf402b054d0349c6334c016a88a563bfa38c650ad72dfc0e12f826eb082fa35a"
+        },
+        {
+          "path": "ruv-drone-main/src/orchestrator/mod.rs",
+          "bytes": 23991,
+          "sha256": "9209f11f70b6e942ed2050ee02dc3bf3e3605a5e1059cfaceb6f33f2a9b82058"
+        },
+        {
+          "path": "ruv-drone-main/src/planning/coverage.rs",
+          "bytes": 3961,
+          "sha256": "3bc73862f67fe46a6a724ee25395cce6f5b639b60f19a776b8898ae946f4f268"
+        },
+        {
+          "path": "ruv-drone-main/src/planning/mod.rs",
+          "bytes": 356,
+          "sha256": "ca38230d20c4561d41590aa11a8fe8481d808b1be7d71bfdfc57606425c68b07"
+        },
+        {
+          "path": "ruv-drone-main/src/planning/patterns.rs",
+          "bytes": 15386,
+          "sha256": "a42ca3825616a6a6b56dae160a036ba809ba79bdac6a97b593e9663d51d6fe26"
+        },
+        {
+          "path": "ruv-drone-main/src/planning/pheromone.rs",
+          "bytes": 729,
+          "sha256": "f10f7a6b3d154e69d3752f12143ff76ce14f50e8a3df087c5433e914d3d822ed"
+        },
+        {
+          "path": "ruv-drone-main/src/planning/probability_grid.rs",
+          "bytes": 5475,
+          "sha256": "1b6280fffcdad3f7615bae59b330c3aff8be056b5bc76a8e55f8c066648fe6b5"
+        },
+        {
+          "path": "ruv-drone-main/src/planning/rrt_apf.rs",
+          "bytes": 6202,
+          "sha256": "bca4373a04a35f6a53f7320bd23e99d9529b46cbc62abad4df12673e748c324b"
+        },
+        {
+          "path": "ruv-drone-main/src/ruflo/backend.rs",
+          "bytes": 2702,
+          "sha256": "79b6c75ae690b5f4c418d4d4286f0ba6d1e1a24894065cf02ffb524e381ed65a"
+        },
+        {
+          "path": "ruv-drone-main/src/ruflo/http_backend.rs",
+          "bytes": 5681,
+          "sha256": "32278ff8dee3ec792439b38206b540bef06cb4775a34243957440d1d78742755"
+        },
+        {
+          "path": "ruv-drone-main/src/ruflo/mission_summary.rs",
+          "bytes": 4480,
+          "sha256": "1d48e91e5dc24d0e2a4a014d18ecefe72d29cf32f608d04462630f646b0ecd87"
+        },
+        {
+          "path": "ruv-drone-main/src/ruflo/mock_backend.rs",
+          "bytes": 5704,
+          "sha256": "d1a59487e7f0d0ba1df52844e54dfd027e50497fc889ca10a09c2d3cfb4240a6"
+        },
+        {
+          "path": "ruv-drone-main/src/ruflo/mod.rs",
+          "bytes": 807,
+          "sha256": "732b533bb26984124a041d73234993a02424b8390817da17a34107323f0e83ba"
+        },
+        {
+          "path": "ruv-drone-main/src/security/antijamming.rs",
+          "bytes": 7763,
+          "sha256": "261b4c01b45e82ee247cfb3ae4ab5021b16991b3fd6569e6eaff3d3c8851a3d5"
+        },
+        {
+          "path": "ruv-drone-main/src/security/geofence.rs",
+          "bytes": 6025,
+          "sha256": "67ef30c2b8cc95297e7cdeee5e0b0134996e3196c3d677ae05d7bd1d6a221d0d"
+        },
+        {
+          "path": "ruv-drone-main/src/security/mavlink_signing.rs",
+          "bytes": 3259,
+          "sha256": "1e9e36645fa5b64529ab253d776057802934c02dbd9f46ae72da2d3fc738ab19"
+        },
+        {
+          "path": "ruv-drone-main/src/security/mod.rs",
+          "bytes": 416,
+          "sha256": "cefcb47104c6bbdc29352fd73e9424e1d1c7ae6ab640914744dd648ad608c3e4"
+        },
+        {
+          "path": "ruv-drone-main/src/security/remote_id.rs",
+          "bytes": 5978,
+          "sha256": "15a93163137b1928e7346a4227652425dcf49882bb55d4396b9ad6b6355a5511"
+        },
+        {
+          "path": "ruv-drone-main/src/security/uwb_antispoofing.rs",
+          "bytes": 2849,
+          "sha256": "ce5020280838c622ee833c4734a8d5ceedf0645f1ed58aa345cfa25c4eca98f3"
+        },
+        {
+          "path": "ruv-drone-main/src/sensing/mod.rs",
+          "bytes": 240,
+          "sha256": "3e0ec8d02f116f92f204da893b9a69277ffc017a2a1a1851d8dcdaf5a0f0b3ad"
+        },
+        {
+          "path": "ruv-drone-main/src/sensing/multiview.rs",
+          "bytes": 9395,
+          "sha256": "cda2e6ebd44c11d7508acc40faeeb468fddae532a0563585636fba8974278c50"
+        },
+        {
+          "path": "ruv-drone-main/src/sensing/occworld_bridge.rs",
+          "bytes": 5500,
+          "sha256": "54bdf40996cb80efb4ef9f019b6056a2834650c3ba33e4e732cc30fc5b50c5be"
+        },
+        {
+          "path": "ruv-drone-main/src/sensing/payload.rs",
+          "bytes": 4805,
+          "sha256": "3f3553ede63744ca0e0de95604107df5824c38cae99d8ae92a251ffd7dbf1ab1"
+        },
+        {
+          "path": "ruv-drone-main/src/topology/gossip.rs",
+          "bytes": 2426,
+          "sha256": "6a1921c99f073bddd9e264dd411698908d079a3934e54fe762ebd6a3afdbbe3e"
+        },
+        {
+          "path": "ruv-drone-main/src/topology/mesh.rs",
+          "bytes": 2534,
+          "sha256": "b3b32ff89b0a2bf9d252f4a0195ef45825a4cbcc444f9f02715118bcf5af17c2"
+        },
+        {
+          "path": "ruv-drone-main/src/topology/mod.rs",
+          "bytes": 445,
+          "sha256": "4f39788a44d5883e0040a784d906a7e8d83155993d93defbd7c2cbae16e761b3"
+        },
+        {
+          "path": "ruv-drone-main/src/topology/raft.rs",
+          "bytes": 8846,
+          "sha256": "a6afe3f8e97bbac275ab0953ceeff659b36404a038611c91e94bd820c0e5af3b"
+        },
+        {
+          "path": "ruv-drone-main/src/types.rs",
+          "bytes": 4965,
+          "sha256": "1a01748aedea677ea110980a1844a63b3ee24ba7705444b7bf3f33d9f042c8b1"
+        },
+        {
+          "path": "ruv-drone-main/viz/sample_levy.jsonl",
+          "bytes": 50520,
+          "sha256": "b7a36561900b7a4afe0d6f175ca2b7a2ea285c8a596c7e62a31d27ed833fd7a7"
+        },
+        {
+          "path": "ruv-drone-main/viz/sample_pheromone.jsonl",
+          "bytes": 50664,
+          "sha256": "3806b066f0ccbb1ea725f4a6011fdf73f7a1f6c095a151b9065ef16573925828"
+        },
+        {
+          "path": "ruv-drone-main/viz/sample_potential.jsonl",
+          "bytes": 50902,
+          "sha256": "ae0fc817a2409435188209d858bb49b6da92b574b4b51da0b6a0f12cd7ec8af7"
+        },
+        {
+          "path": "ruv-drone-main/viz/sample_spiral.jsonl",
+          "bytes": 51068,
+          "sha256": "99940e86a466a16cf6743b73d3137927891b24b3e7b7ae27d766616c9cd81387"
+        },
+        {
+          "path": "ruv-drone-main/viz/sample_telemetry.jsonl",
+          "bytes": 45105,
+          "sha256": "8a23a977bdfd2d4cbc6eba8f462715085a8343719bd15e14cec93a13bfc7c327"
+        },
+        {
+          "path": "ruv-drone-main/viz/swarm_viz.html",
+          "bytes": 24591,
+          "sha256": "94159e649595cca2423ce404c9b911df19f06c6f7fcf9123c65ba8e0c63f7ca7"
+        }
+      ],
+      "localId": "drone"
+    },
+    {
+      "archive": "Geodesic-Flight-Path-main.zip",
+      "sha256": "6c3a1dc1427683b98e5c3a6bbe816efb86c276f0043139eab8689df829f57578",
+      "compressedBytes": 13833863,
+      "expandedBytes": 13993064,
+      "files": [
+        {
+          "path": "Geodesic-Flight-Path-main/.DS_Store",
+          "bytes": 6148,
+          "sha256": "fda35401128e860a60bdc25443fe051d067aceed6c3222843ed4f8c62bdc50a6"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/LICENSE",
+          "bytes": 1067,
+          "sha256": "7dd24006f1a9e90bf5ea5fe24e80c79f1902ce19a0bd7bf51b53269eae86b7eb"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/NOTATIONS_ORGANIZATION.md",
+          "bytes": 1892,
+          "sha256": "f66ec7807ef20d0d35fbf5bb8ef90a97ad02aae50c7f78f8850a5ab7a33d6da2"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/README.md",
+          "bytes": 5942,
+          "sha256": "bc1d2e672fd389f8c4ab36ef7009108af50878a7af91fe1f05a1925705ca577b"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/env.yaml",
+          "bytes": 541,
+          "sha256": "72e5e32bcc2618051e05fe48d1eab79a02b833bfb956c371dcca092c00690307"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/conversion.cpython-310.pyc",
+          "bytes": 1523,
+          "sha256": "f5509b46e34e07a7ddc7b4e61652eb60bb31051fef3c9c8a3c36596774501fb0"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/download_jet_streams.cpython-310.pyc",
+          "bytes": 3461,
+          "sha256": "7485d1f4aa64a9a153e758c7222aa44d2b3aee9878801536efc3ef12a21f3df7"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/geodesics.cpython-310.pyc",
+          "bytes": 8541,
+          "sha256": "cc45af29ef00644181f73b231e22f82e3b01311f17a72dae52815cf4ea9b6455"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/interpolation.cpython-310.pyc",
+          "bytes": 2681,
+          "sha256": "77cc8b8ef59e9d6cf6c07e30868d00eaea751dd1e026b8460543aef448836b65"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/line_search.cpython-310.pyc",
+          "bytes": 4476,
+          "sha256": "c7a3d2d99a074f0f0327c1eb8b182882a0ad9fb3faabec850f9d943cf520bfc3"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/manifold.cpython-310.pyc",
+          "bytes": 7587,
+          "sha256": "b341e284587a2accc8fee03c578bbc63bdbc5877246b52194669dca2b631b4e6"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/metrics.cpython-310.pyc",
+          "bytes": 3561,
+          "sha256": "9e7738823ded39c52ecf269a07b309033e847f446564114029ec5c0ec526910e"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/__pycache__/plotting.cpython-310.pyc",
+          "bytes": 11928,
+          "sha256": "c8a260bcfae1cea6a52993504ee2330ce7a205e44e9d5decdcbefad0d341fb89"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/conversion.py",
+          "bytes": 1731,
+          "sha256": "4d681808f42270c2a4579ae83f9801f169c762f4c7256f3c7c39ce035212d0a6"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/download_jet_streams.py",
+          "bytes": 4408,
+          "sha256": "5f7d59495f3581640786490cbc1262dde69c27c3f3795d5996f3cb680d172929"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/geodesics.py",
+          "bytes": 9434,
+          "sha256": "403477b82c89591d5e2fc7d063378d5c2e3a7afc85e3f30ba654b07ba8f19d68"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/interpolation.py",
+          "bytes": 2662,
+          "sha256": "046d0723cd417ffb8d7a45909192b37d0d7646660ff60b7f5ccedc645c6ea714"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/line_search.py",
+          "bytes": 5020,
+          "sha256": "ed1acf1959a8056ef8ec51a9b6652dea5f35d6fc61aab7ece7a44404afeb87fb"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/manifold.py",
+          "bytes": 11933,
+          "sha256": "b8d24424819203e7658c8dc2dcce6d88445ea1b4cd0ce69edf1db3ae6f927e54"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/metrics.py",
+          "bytes": 3620,
+          "sha256": "ac069fda7a4776895a43cd5c6f76be66f8cae6d80dc0d2b0f0395c892c0e3052"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_model/plotting.py",
+          "bytes": 18042,
+          "sha256": "b8aad9ef10f631885305ccd956e0f5f5d167f60e592ea460607fd4410be3a978"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/flight_ui_background_image.png",
+          "bytes": 13768892,
+          "sha256": "07630fce909f494659cccfd089181f997a59f411770dce44030a1d868d3c4bdc"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/gui_interface.py",
+          "bytes": 20125,
+          "sha256": "4c4da8305180e09265e390359e6f0f45cd6746119af88b5f206b24c4abf67252"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/main.py",
+          "bytes": 31889,
+          "sha256": "bf115c4b3318c29865770a949c28d36997b0a7d4178cce2aca174533622d1d45"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/main_evaluate.py",
+          "bytes": 31727,
+          "sha256": "8b8a522692dbf7b9a08d03ef79285479abdc013bc103d2186ca70b059eae267b"
+        },
+        {
+          "path": "Geodesic-Flight-Path-main/main_mean.py",
+          "bytes": 24233,
+          "sha256": "b20bafe1f6cbc4e10869b0d0f07c7f1050d746f4a8cc7deb9c7ac994d95f96e1"
+        }
+      ],
+      "localId": "flight"
+    }
+  ],
+  "unavailable": [
+    {
+      "archive": "Computational-Geometry-on-Manifolds-main.zip",
+      "reason": "Upload downloader exceeds 32 MiB transfer bound; no bytes or uniquely identifiable source equivalent."
+    },
+    {
+      "archive": "OpenObserve-O2-main.zip",
+      "reason": "Upload downloader exceeds 32 MiB transfer bound; selected pinned repository source reviewed separately, without archive equivalence."
+    }
+  ]
+}

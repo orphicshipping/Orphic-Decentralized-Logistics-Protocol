@@ -100,3 +100,5 @@ The [built-in instrumentation integration](./CONTROL-PROTOCOL-INTEGRATION.md) ad
 The [retained instrument workbench](./RETAINED-INSTRUMENT-WORKBENCH.md) connects oscillator playback, explicit exchange inspection/mapping, named calibrated and identified-design workflows, and fresh durable replay to a shared browser inspection and review surface. Its catalogue, evidence and compute APIs use the existing tenant, role, custody and audit boundaries.
 
 The [local acquisition integration](./LOCAL-ACQUISITION-INTEGRATION.md) adds reviewed NOAA/USGS payload capture and extraction, plan/checkpoint candidates, source-intent matching, explicit observation tables and covariance, instrument-batch projection and correction-impact tracing. Exact source-archive coverage and remaining provider/native boundaries are recorded alongside it.
+
+The [native manifold, topology, dynamics, fleet and telemetry integration](NATIVE-DOMAIN-INTEGRATION.md) extends the same compute and retained-result workbench with ten bounded methods and explicit uploaded-source custody.

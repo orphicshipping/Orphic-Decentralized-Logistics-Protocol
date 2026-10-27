@@ -19,7 +19,7 @@ function payload<T>(transformationId: string): T {
 test("operation rehearsals are deterministic, bounded, synthetic and independent across calls", () => {
   const first = operationsRehearsalCases()
   const second = operationsRehearsalCases()
-  assert.equal(first.length, 57)
+  assert.equal(first.length, 67)
   assert.deepEqual(first, second)
   assert.equal(new Set(first.map((item) => item.transformationId)).size, first.length)
   for (const item of first) {

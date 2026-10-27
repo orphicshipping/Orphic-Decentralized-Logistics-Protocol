@@ -33,6 +33,12 @@ import { PLAN_TRANSFORMATIONS, executeAcquisitionPlan } from "./acquisition-plan
 import { ACQUISITION_SCIENCE_TRANSFORMATIONS, executeAcquisitionScience } from "../scientific/acquisition-science"
 import { ACQUISITION_BRIDGE_TRANSFORMATIONS, executeAcquisitionBridge } from "../scientific/acquisition-bridge"
 import { CORRECTION_IMPACT_TRANSFORMATIONS, executeCorrectionImpact } from "../scientific/correction-impact"
+import { TOPOLOGY_TRANSFORMATIONS, executeTopologyAnalysis } from "../scientific/topology-analysis"
+import { GRAPH_DYNAMICS_TRANSFORMATIONS, executeGraphDynamics } from "../scientific/graph-dynamics"
+import { WIND_ROUTE_TRANSFORMATIONS, executeWindRoute } from "../logistics/wind-route"
+import { COOPERATIVE_FLEET_TRANSFORMATIONS, executeCooperativeFleet } from "../logistics/cooperative-fleet"
+import { TELEMETRY_ANALYSIS_TRANSFORMATIONS, executeTelemetryAnalysis } from "./telemetry-analysis"
+import { MANIFOLD_GEOMETRY_TRANSFORMATIONS, executeManifoldGeometry } from "../scientific/manifold-geometry"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
@@ -51,6 +57,12 @@ export const OPERATIONS_TRANSFORMATIONS = {
   ...ACQUISITION_SCIENCE_TRANSFORMATIONS,
   ...ACQUISITION_BRIDGE_TRANSFORMATIONS,
   ...CORRECTION_IMPACT_TRANSFORMATIONS,
+  ...TOPOLOGY_TRANSFORMATIONS,
+  ...GRAPH_DYNAMICS_TRANSFORMATIONS,
+  ...WIND_ROUTE_TRANSFORMATIONS,
+  ...COOPERATIVE_FLEET_TRANSFORMATIONS,
+  ...TELEMETRY_ANALYSIS_TRANSFORMATIONS,
+  ...MANIFOLD_GEOMETRY_TRANSFORMATIONS,
   "logistics.supply-chain-risk": {
     version: "logistics.supply-chain-risk.v1", entrypoint: "src/logistics/donor-risk.ts",
     inputSchema: "logistics.supply-chain-risk.request.v1", outputSchema: "logistics.supply-chain-risk.v1",
@@ -195,6 +207,12 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
   else if (Object.hasOwn(ACQUISITION_SCIENCE_TRANSFORMATIONS, id)) value = executeAcquisitionScience(id, payload)
   else if (Object.hasOwn(ACQUISITION_BRIDGE_TRANSFORMATIONS, id)) value = executeAcquisitionBridge(id, payload)
   else if (id === "evidence.correction-impact") value = executeCorrectionImpact(payload)
+  else if (Object.hasOwn(TOPOLOGY_TRANSFORMATIONS, id)) value = executeTopologyAnalysis(id, payload)
+  else if (Object.hasOwn(GRAPH_DYNAMICS_TRANSFORMATIONS, id)) value = executeGraphDynamics(id, payload)
+  else if (Object.hasOwn(WIND_ROUTE_TRANSFORMATIONS, id)) value = executeWindRoute(id, payload)
+  else if (Object.hasOwn(COOPERATIVE_FLEET_TRANSFORMATIONS, id)) value = executeCooperativeFleet(id, payload)
+  else if (Object.hasOwn(TELEMETRY_ANALYSIS_TRANSFORMATIONS, id)) value = executeTelemetryAnalysis(id, payload)
+  else if (Object.hasOwn(MANIFOLD_GEOMETRY_TRANSFORMATIONS, id)) value = executeManifoldGeometry(id, payload)
   else if (id === "instrumentation.investigate") value = executeInstrumentationInvestigation(payload, tenantId, OPERATIONS_TRANSFORMATIONS,
     (childId, childPayload, childTenant) => {
       if (!isOperationsTransformation(childId) || childId === "instrumentation.investigate") throw new FoundationError("compute-contract", "Investigation requires a nonrecursive registered local operation.")

@@ -1,8 +1,8 @@
 # Local acquisition and evidence integration
 
 Nine additional local operations connect the supplied Data Intake mechanisms to
-Orphic's existing retention, computation and workbench services. The catalogue
-now contains **68 transformations: 65 Node and three other runtimes**, with
+Orphic's existing retention, computation and workbench services. At integration commit `3e1b074`, the catalogue
+contained **68 transformations: 65 Node and three other runtimes**, with
 **57 operational contracts**. No donor plugin, external numerical service or
 automatic source-URL fetch is required by these new operations.
 
