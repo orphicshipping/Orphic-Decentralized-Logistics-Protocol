@@ -286,6 +286,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /PILOT_PYTHON_BASE_IMAGE:-python:3\.12\.12-slim-bookworm/, "The Python base must be pinned and explicitly overridable by immutable ID or digest.")
   assert.match(compose, /PILOT_RUST_BASE_IMAGE:-rust:1\.99\.1-slim-bookworm/, "The Rust base must be pinned and explicitly overridable by immutable ID or digest.")
   assert.match(compose, /PILOT_JULIA_BASE_IMAGE:-julia:1\.13\.2-bookworm/, "The Julia base must be pinned and explicitly overridable by immutable ID or digest.")
+  assert.match(compose, /-master\.volumePreallocate=false, -master\.volumeSizeLimitMB=64/, "The local object-store rehearsal must not preallocate multi-gigabyte volumes on bounded builders.")
+  assert.match(compose, /NO_PROXY: "\*"/, "The single-container object store must keep its internal control-plane traffic away from host proxies.")
   for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.match(source, /ARG NPM_CONFIG_REGISTRY/, "Every npm-consuming image must accept the locked registry override.")
     assert.match(source, /ARG NPM_CONFIG_REPLACE_REGISTRY_HOST/, "Every npm-consuming image must accept explicit registry-host replacement.")

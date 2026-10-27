@@ -7,6 +7,7 @@ import {
   GetObjectCommand,
   HeadBucketCommand,
   HeadObjectCommand,
+  ListObjectVersionsCommand,
   ListObjectsV2Command,
   PutObjectCommand,
   type S3Client,
@@ -69,6 +70,25 @@ test("object restore refuses tampered snapshots and conflicting target keys", as
   }
 })
 
+test("object-lock snapshots read exact current versions", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pilot-object-version-snapshot-"))
+  try {
+    const source = new FakeSnapshotS3()
+    source.set("tenants/a/current.bin", Buffer.from("retained-version"), {})
+    const exported = await exportObjectSnapshot(source as unknown as S3Client, {
+      ...config,
+      provider: "minio",
+      retentionMode: "object-lock",
+      retentionPolicyId: null,
+    }, root)
+    assert.equal(exported.objects, 1)
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8")) as SnapshotManifest
+    assert.equal(manifest.objects[0]?.key, "tenants/a/current.bin")
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 type Stored = { body: Buffer; metadata: Record<string, string>; contentType: string }
 
 class FakeSnapshotS3 {
@@ -86,6 +106,9 @@ class FakeSnapshotS3 {
     if (command instanceof HeadBucketCommand) return {}
     if (command instanceof ListObjectsV2Command) {
       return { IsTruncated: false, Contents: [...this.objects.keys()].map((Key) => ({ Key, ETag: `etag-${Key}`, LastModified: new Date("2026-10-26T00:00:00Z") })) }
+    }
+    if (command instanceof ListObjectVersionsCommand) {
+      return { IsTruncated: false, Versions: [...this.objects.keys()].map((Key) => ({ Key, VersionId: `version-${Key}`, IsLatest: true, ETag: `etag-${Key}`, LastModified: new Date("2026-10-26T00:00:00Z") })) }
     }
     if (command instanceof HeadObjectCommand) {
       const stored = this.objects.get(command.input.Key ?? "")

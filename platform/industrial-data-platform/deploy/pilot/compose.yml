@@ -131,7 +131,16 @@ services:
     profiles: [local-object-storage]
     image: ${PILOT_OBJECT_SERVER_IMAGE:-chrislusf/seaweedfs:3.97}
     restart: unless-stopped
-    command: [server, -s3, -s3.port=9000, -dir=/data]
+    environment:
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      ALL_PROXY: ""
+      NO_PROXY: "*"
+      http_proxy: ""
+      https_proxy: ""
+      all_proxy: ""
+      no_proxy: "*"
+    command: [server, -s3, -s3.port=9000, -dir=/data, -master.volumePreallocate=false, -master.volumeSizeLimitMB=64, -volume.max=64]
     volumes: [minio-data:/data]
     ports: ["127.0.0.1:59000:9000"]
     networks: [backend, edge]

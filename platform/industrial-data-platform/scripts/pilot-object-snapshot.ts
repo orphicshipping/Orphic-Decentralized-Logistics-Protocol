@@ -6,6 +6,7 @@ import {
   GetObjectCommand,
   HeadBucketCommand,
   HeadObjectCommand,
+  ListObjectVersionsCommand,
   ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
@@ -37,30 +38,47 @@ export async function exportObjectSnapshot(client: S3Client, config: SnapshotCon
   await client.send(new HeadBucketCommand({ Bucket: config.bucket }))
   fs.mkdirSync(directory, { recursive: true, mode: 0o700 })
   const entries: SnapshotEntry[] = []
-  let continuationToken: string | undefined
-  do {
-    const page = await client.send(new ListObjectsV2Command({ Bucket: config.bucket, ContinuationToken: continuationToken }))
-    for (const listed of page.Contents ?? []) {
-      if (!listed.Key) continue
-      const response = await client.send(new GetObjectCommand({ Bucket: config.bucket, Key: listed.Key }))
-      if (!response.Body) throw new Error(`Object ${listed.Key} has no body.`)
-      const bytes = Buffer.from(await response.Body.transformToByteArray())
-      const ciphertextSha256 = digest(bytes)
-      const file = `${digest(Buffer.from(listed.Key, "utf8"))}.bin`
-      fs.writeFileSync(path.join(directory, file), bytes, { mode: 0o600 })
-      entries.push({
-        key: listed.Key,
-        file,
-        bytes: bytes.length,
-        ciphertextSha256,
-        etag: response.ETag ?? listed.ETag ?? null,
-        lastModified: (response.LastModified ?? listed.LastModified)?.toISOString() ?? null,
-        contentType: response.ContentType ?? null,
-        metadata: response.Metadata ?? {},
-      })
-    }
-    continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined
-  } while (continuationToken)
+  if (config.retentionMode === "object-lock") {
+    let keyMarker: string | undefined
+    let versionIdMarker: string | undefined
+    do {
+      const page = await client.send(new ListObjectVersionsCommand({ Bucket: config.bucket, KeyMarker: keyMarker, VersionIdMarker: versionIdMarker }))
+      for (const listed of page.Versions?.filter((version) => version.IsLatest) ?? []) {
+        await retainListedObject(listed, listed.VersionId)
+      }
+      keyMarker = page.IsTruncated ? page.NextKeyMarker : undefined
+      versionIdMarker = page.IsTruncated ? page.NextVersionIdMarker : undefined
+      if (page.IsTruncated && !keyMarker) throw new Error("Versioned object listing was truncated without a continuation marker.")
+    } while (keyMarker)
+  } else {
+    let continuationToken: string | undefined
+    do {
+      const page = await client.send(new ListObjectsV2Command({ Bucket: config.bucket, ContinuationToken: continuationToken }))
+      for (const listed of page.Contents ?? []) await retainListedObject(listed)
+      continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined
+      if (page.IsTruncated && !continuationToken) throw new Error("Object listing was truncated without a continuation token.")
+    } while (continuationToken)
+  }
+
+  async function retainListedObject(listed: { Key?: string; ETag?: string; LastModified?: Date; Size?: number }, versionId?: string): Promise<void> {
+    if (!listed.Key) return
+    const response = await client.send(new GetObjectCommand({ Bucket: config.bucket, Key: listed.Key, VersionId: versionId }))
+    if (!response.Body) throw new Error(`Object ${listed.Key} has no body.`)
+    const bytes = Buffer.from(await response.Body.transformToByteArray())
+    const ciphertextSha256 = digest(bytes)
+    const file = `${digest(Buffer.from(listed.Key, "utf8"))}.bin`
+    fs.writeFileSync(path.join(directory, file), bytes, { mode: 0o600 })
+    entries.push({
+      key: listed.Key,
+      file,
+      bytes: bytes.length,
+      ciphertextSha256,
+      etag: response.ETag ?? listed.ETag ?? null,
+      lastModified: (response.LastModified ?? listed.LastModified)?.toISOString() ?? null,
+      contentType: response.ContentType ?? null,
+      metadata: response.Metadata ?? {},
+    })
+  }
   entries.sort((a, b) => a.key.localeCompare(b.key))
   const manifest: SnapshotManifest = {
     contract: "pilot.object-snapshot.v1",
