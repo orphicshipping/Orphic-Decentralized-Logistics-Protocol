@@ -3,6 +3,7 @@ import test from "node:test"
 import { hashCanonical } from "../src/foundation/canonical"
 import { CONTROL_PROTOCOL_SOURCE } from "../src/platform/control-protocol-systems"
 import { NATIVE_DOMAIN_SOURCE_INVENTORY, NATIVE_DOMAIN_SOURCES } from "../src/platform/native-domain-sources"
+import { FREIGHT_MARITIME_SOURCE_INVENTORY, FREIGHT_MARITIME_SOURCES } from "../src/platform/freight-maritime-sources"
 import { createOperationsRequestObservation, createRetainedObservationEnvelope } from "../src/pilot/governed-compute"
 import { executeOperationsTransformation, OPERATIONS_TRANSFORMATIONS, type OperationsTransformationId } from "../src/pilot/operations-compute"
 import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
@@ -22,6 +23,15 @@ const NEW_IDS = [
   "telemetry.normalize-events",
   "telemetry.window-assess",
   "geometry.mesh-differential",
+  "logistics.eta-window",
+  "logistics.geofence-transitions",
+  "facility.obj-profile",
+  "facility.render-brief",
+  "maritime.ship-domain",
+  "maritime.domain-encounters",
+  "carrier.safer-extract",
+  "maritime.replay-window",
+  "simulation.ship-step",
 ] as const
 
 function object(value: unknown): Record<string, unknown> { assert.ok(value !== null && typeof value === "object" && !Array.isArray(value)); return value as Record<string, unknown> }
@@ -29,9 +39,9 @@ function digest(value: unknown): string { return `sha256:${hashCanonical(value)}
 
 test("additive workbench methods share actual versioned Node dispatch while old runtimes remain registered", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.equal(catalog.length, 78)
-  assert.equal(catalog.filter((spec) => spec.runtime === "node").length, 75)
-  assert.equal(Object.keys(OPERATIONS_TRANSFORMATIONS).length, 67)
+  assert.equal(catalog.length, 87)
+  assert.equal(catalog.filter((spec) => spec.runtime === "node").length, 84)
+  assert.equal(Object.keys(OPERATIONS_TRANSFORMATIONS).length, 76)
   assert.deepEqual(catalog.filter((spec) => spec.runtime !== "node").map((spec) => [spec.id, spec.runtime]).sort(), [
     ["adapter.stac.pydantic", "python"], ["projection.corridor-delay.julia", "julia"], ["spatial.rtree", "rust"],
   ])
@@ -111,4 +121,20 @@ test("six native domain source records distinguish exact uploaded bytes, unavail
   const fallback = NATIVE_DOMAIN_SOURCES.find((source) => source.id === "DOMAIN-TELEMETRY")!
   assert.equal(fallback.sourceEvidence, "PINNED_SOURCE_FALLBACK")
   assert.equal(fallback.archiveDigest, null); assert.match(fallback.sourceRevision!, /^[a-f0-9]{40}$/)
+})
+
+
+test("five freight maritime facility archives retain exact source custody without approval or donor execution", () => {
+  assert.equal(FREIGHT_MARITIME_SOURCE_INVENTORY.availableArchives, 5)
+  assert.equal(FREIGHT_MARITIME_SOURCE_INVENTORY.unavailableArchives, 0)
+  assert.equal(FREIGHT_MARITIME_SOURCES.length, 5)
+  const ids = FREIGHT_MARITIME_SOURCES.flatMap((source) => [...source.transformationIds])
+  assert.equal(ids.length, 9); assert.equal(new Set(ids).size, 9)
+  for (const source of FREIGHT_MARITIME_SOURCES) {
+    assert.match(source.archiveDigest, /^sha256:[a-f0-9]{64}$/)
+    assert.equal(source.sourceRevision, null); assert.equal(source.sourceEvidence, "UPLOADED_ARCHIVE")
+    assert.equal(source.sourceExecution, "NOT_EXECUTED"); assert.equal(source.authority, "EXISTING_ORPHIC_BOUNDARIES")
+    assert.ok(source.remainingGaps.length > 0)
+    for (const id of source.transformationIds) assert.ok(Object.hasOwn(OPERATIONS_TRANSFORMATIONS, id))
+  }
 })

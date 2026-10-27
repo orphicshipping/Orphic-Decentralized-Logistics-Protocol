@@ -102,3 +102,5 @@ The [retained instrument workbench](./RETAINED-INSTRUMENT-WORKBENCH.md) connects
 The [local acquisition integration](./LOCAL-ACQUISITION-INTEGRATION.md) adds reviewed NOAA/USGS payload capture and extraction, plan/checkpoint candidates, source-intent matching, explicit observation tables and covariance, instrument-batch projection and correction-impact tracing. Exact source-archive coverage and remaining provider/native boundaries are recorded alongside it.
 
 The [native manifold, topology, dynamics, fleet and telemetry integration](NATIVE-DOMAIN-INTEGRATION.md) extends the same compute and retained-result workbench with ten bounded methods and explicit uploaded-source custody.
+
+The [native freight, carrier, facility and maritime integration](FREIGHT-MARITIME-INTEGRATION.md) adds nine bounded methods, retained SAFER HTML capture and a derived facility preview through the same workbench.

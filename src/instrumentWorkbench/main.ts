@@ -1,6 +1,6 @@
 import { runtimePlatformAccessTokenProvider } from '../data/platform/accessToken';
 import { InstrumentApi } from './api';
-import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, identifier, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, record, validateCatalog, validateInspection, validateSource } from './model';
+import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, facilityProjection, identifier, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, record, validateCatalog, validateInspection, validateSource } from './model';
 import type { Catalog, Inspection, InstrumentSpec, Json, LoadedSource, SourceReceipt } from './types';
 import './workbench.css';
 
@@ -61,15 +61,15 @@ replayPanel.append(node('p','Reading a result never runs it again. Review the or
 
 const resultPanel=node('section','','iw-panel iw-results');center.append(resultPanel);
 const playbackPanel=node('section','','iw-panel');center.append(playbackPanel);
-const acquisition=node('details','','iw-panel iw-advanced');acquisition.append(node('summary','Acquire source document'),node('p','Capture a local USGS GeoJSON or NOAA water-level JSON document, then queue its bounded extractor. Raw text is limited to 40 KiB; each encoded retained envelope must also fit 60 KiB, including JSON escaping and metadata. Oversized documents are refused without truncation. Coverage remains unknown / partial; capture does not establish licensing, physical validity or canonical admission.','iw-description'));
+const acquisition=node('details','','iw-panel iw-advanced');acquisition.append(node('summary','Acquire source document'),node('p','Capture a local USGS GeoJSON, NOAA water-level JSON or DOT SAFER HTML document, then queue its bounded extractor. Raw text is limited to 40 KiB; each encoded retained envelope must also fit 60 KiB, including JSON escaping and metadata. Oversized documents are refused without truncation. Coverage remains unknown / partial; capture does not establish licensing, physical validity or canonical admission.','iw-description'));
 const acquisitionFormat=node('select');acquisitionFormat.setAttribute('aria-label','Source document format');
-for(const [value,label]of [['','Choose document format…'],['USGS_GEOJSON','USGS GeoJSON'],['NOAA_WATER_LEVEL','NOAA water level']]){const option=node('option',label);option.value=value;acquisitionFormat.append(option);}
+for(const [value,label]of [['','Choose document format…'],['USGS_GEOJSON','USGS GeoJSON'],['NOAA_WATER_LEVEL','NOAA water level'],['DOT_SAFER_HTML','DOT SAFER company snapshot HTML']]){const option=node('option',label);option.value=value;acquisitionFormat.append(option);}
 const acquisitionSourceId=input('Acquisition source observation ID','Retained source observation ID');
 const acquisitionRequestId=input('Acquisition extraction request ID','Distinct extraction request observation ID');
 const acquisitionKey=input('Acquisition idempotency key','Acquisition idempotency key');
 const acquisitionReference=input('Declared source reference','Optional declared source reference · stored, never fetched');
-const acquisitionFile=node('input');acquisitionFile.type='file';acquisitionFile.accept='.json,application/json';acquisitionFile.setAttribute('aria-label','Load source JSON document');
-const acquisitionDocument=node('textarea');acquisitionDocument.rows=8;acquisitionDocument.spellcheck=false;acquisitionDocument.setAttribute('aria-label','Raw source document JSON');acquisitionDocument.placeholder='Paste a source JSON object, or load a local UTF-8 JSON file (40 KiB maximum). Loading a file never sends it.';
+const acquisitionFile=node('input');acquisitionFile.type='file';acquisitionFile.accept='.json,.html,.htm,.txt,application/json,text/html,text/plain';acquisitionFile.setAttribute('aria-label','Load source document');
+const acquisitionDocument=node('textarea');acquisitionDocument.rows=8;acquisitionDocument.spellcheck=false;acquisitionDocument.setAttribute('aria-label','Raw source document');acquisitionDocument.placeholder='Choose the format, then paste its source text or load a local UTF-8 file (40 KiB maximum). HTML is retained as text and never executed. Loading a file never sends it.';
 const acquisitionDocumentStatus=node('p','No source document loaded.','iw-description');
 let acquisitionOriginalText:string|null=null,acquisitionDisplayedText='';
 acquisitionDocument.addEventListener('input',()=>{acquisitionOriginalText=null;acquisitionDisplayedText='';acquisitionFile.value='';acquisitionDocumentStatus.textContent=`Edited document · ${new TextEncoder().encode(acquisitionDocument.value).length} UTF-8 bytes. Review preserves this text without reserializing it.`;});
@@ -77,7 +77,7 @@ acquisitionFile.addEventListener('change',()=>{const chosen=acquisitionFile.file
  acquisitionFile.disabled=true;void perform(async(current)=>{
   if(chosen.size>ACQUISITION_MAX_BYTES)throw new Error('Source document exceeds the 40 KiB acquisition limit.');
   const bytes=await chosen.arrayBuffer();current();
-  const raw=decodeAcquisitionDocument(new Uint8Array(bytes));record(parseBoundedJson(raw,ACQUISITION_MAX_BYTES));
+  const raw=decodeAcquisitionDocument(new Uint8Array(bytes));if(acquisitionFormat.value!=='DOT_SAFER_HTML')record(parseBoundedJson(raw,ACQUISITION_MAX_BYTES));
   acquisitionDocument.value=raw;acquisitionOriginalText=raw;acquisitionDisplayedText=acquisitionDocument.value;
   acquisitionDocumentStatus.textContent=`Loaded ${chosen.name} · ${bytes.byteLength} exact UTF-8 bytes. Original file line endings are retained until you edit the text.`;
   say('Source file loaded locally for review. Nothing was captured, fetched or queued.');
@@ -87,10 +87,14 @@ const acquisitionContextPanel=node('div','','iw-acquisition-context');acquisitio
 const acquisitionContext=node('textarea');acquisitionContext.rows=5;acquisitionContext.spellcheck=false;acquisitionContext.setAttribute('aria-label','Optional NOAA request context JSON');
 acquisitionContext.placeholder='Optional: {"stationId":null,"datum":null,"units":null,"timeZone":null,"product":null,"window":null}';
 acquisitionContextPanel.append(node('p','Optional NOAA request context. Omit unknown metadata, or declare null explicitly. Units: metric / english; timeZone: gmt / lst / lst_ldt; product: water_level. Window start/end use YYYY-MM-DD HH:mm in that declared time zone. No GMT, datum or unit is invented.','iw-description'),acquisitionContext);
-acquisitionFormat.addEventListener('change',()=>{acquisitionContextPanel.hidden=acquisitionFormat.value!=='NOAA_WATER_LEVEL';});
+const acquisitionDotPanel=node('div','','iw-acquisition-context');acquisitionDotPanel.hidden=true;
+const acquisitionExpectedUsdot=input('Optional expected USDOT number','Expected USDOT · one to nine digits, or blank for unknown');
+acquisitionExpectedUsdot.inputMode='numeric';
+acquisitionDotPanel.append(node('p','Bind the snapshot to an expected USDOT number, or leave it unknown. A source operating-status label is separate from carrier qualification or booking approval. The original HTML is retained as text.','iw-description'),acquisitionExpectedUsdot);
+acquisitionFormat.addEventListener('change',()=>{acquisitionContextPanel.hidden=acquisitionFormat.value!=='NOAA_WATER_LEVEL';acquisitionDotPanel.hidden=acquisitionFormat.value!=='DOT_SAFER_HTML';});
 const acquire=button('Review source capture + extraction…',()=>{
  const api=client();const raw=acquisitionOriginalText!==null&&acquisitionDocument.value===acquisitionDisplayedText?acquisitionOriginalText:acquisitionDocument.value;
- const draft=prepareAcquisitionDraft({format:acquisitionFormat.value,sourceId:acquisitionSourceId.value.trim(),documentJson:raw,requestId:acquisitionRequestId.value.trim(),idempotencyKey:acquisitionKey.value.trim(),sourceReference:acquisitionReference.value,requestContextJson:acquisitionFormat.value==='NOAA_WATER_LEVEL'?acquisitionContext.value:''});
+ const draft=prepareAcquisitionDraft({format:acquisitionFormat.value,sourceId:acquisitionSourceId.value.trim(),documentJson:raw,requestId:acquisitionRequestId.value.trim(),idempotencyKey:acquisitionKey.value.trim(),sourceReference:acquisitionReference.value,requestContextJson:acquisitionFormat.value==='NOAA_WATER_LEVEL'?acquisitionContext.value:'',...(acquisitionFormat.value==='DOT_SAFER_HTML'?{expectedUsdot:acquisitionExpectedUsdot.value.trim()}:{})});
  review('Review source capture and extraction',{tenantId:api.tenantId,rawUtf8Bytes:new TextEncoder().encode(draft.documentJson).length,action:draft},'Confirmation sends the exact source text to the same-origin acquisition API. It retains an unadmitted source observation and extraction request, then queues the extractor. A failure can leave earlier objects retained; retry with the same reviewed IDs and key. No external URL is fetched and no operating decision is authorized.',async(current)=>{
   const reply=await api.acquire(draft);current();
   const prior=sources.find(source=>source.receipt.observationId===reply.source.observationId);
@@ -99,7 +103,7 @@ const acquire=button('Review source capture + extraction…',()=>{
   renderSources();showSubmission(reply as unknown as Json);say(`${reply.duplicate?'Existing acquisition returned':'Source capture and extraction queued'} · inspect job ${reply.job.id} for its outcome. Source coverage and measurement validity remain unestablished.`);
  });
 },'iw-primary');
-acquisition.append(acquisitionFormat,acquisitionSourceId,acquisitionRequestId,acquisitionKey,acquisitionReference,acquisitionFile,acquisitionDocument,acquisitionDocumentStatus,acquisitionContextPanel,acquire);center.append(acquisition);
+acquisition.append(acquisitionFormat,acquisitionSourceId,acquisitionRequestId,acquisitionKey,acquisitionReference,acquisitionFile,acquisitionDocument,acquisitionDocumentStatus,acquisitionContextPanel,acquisitionDotPanel,acquire);center.append(acquisition);
 const advanced=node('details','','iw-panel iw-advanced'),advancedSummary=node('summary','Advanced · retain and submit an operator request');advanced.append(advancedSummary,node('p','Use an exact versioned request for the selected catalog operation. Select retained source receipts on the left. The server validates methods, roles, quotas and retained source bytes.','iw-description'));
 const payload=node('textarea');payload.setAttribute('aria-label','Exact operation request JSON');payload.placeholder='Paste the exact request contract, tenantId and inputObservationIds. No example data is submitted automatically.';payload.rows=11;payload.spellcheck=false;
 const keyInput=input('Submission idempotency key','New idempotency key'),requestId=input('Request observation ID','Distinct retained request observation ID');
@@ -119,7 +123,7 @@ const inspectReturnedJob=button('Inspect returned run status',()=>perform(async(
 submission.append(inspectReturnedJob,submissionBody);right.append(submission);
 const footer=node('footer','A local numerical result, export conformance, independent verification, physical validity, evidence admission and operational authorization are separate claims. Imported artifacts supply no execution capability.','iw-footer');host.append(footer);
 
-tenant.addEventListener('input',()=>{tenantGeneration++;for(const dialog of document.querySelectorAll<HTMLDialogElement>('.iw-dialog')){dialog.close();dialog.remove();}stopPlayback();catalog=null;selected=null;inspection=null;sources=[];catalogCustody='Tenant changed; inspect its catalog explicitly.';submission.hidden=true;submissionBody.textContent='';returnedJobId=null;inspectReturnedJob.disabled=true;jobInput.value='';payload.value='';keyInput.value='';requestId.value='';search.value='';file.value='';acquisitionFormat.value='';acquisitionSourceId.value='';acquisitionRequestId.value='';acquisitionKey.value='';acquisitionReference.value='';acquisitionFile.value='';acquisitionDocument.value='';acquisitionOriginalText=null;acquisitionDisplayedText='';acquisitionContext.value='';acquisitionContextPanel.hidden=true;acquisitionDocumentStatus.textContent='No source document loaded.';renderCatalog();renderSources();renderOperation();renderInspection();say('Tenant changed. Previous source selections, request drafts and inspected results were cleared.');});
+tenant.addEventListener('input',()=>{tenantGeneration++;for(const dialog of document.querySelectorAll<HTMLDialogElement>('.iw-dialog')){dialog.close();dialog.remove();}stopPlayback();catalog=null;selected=null;inspection=null;sources=[];catalogCustody='Tenant changed; inspect its catalog explicitly.';submission.hidden=true;submissionBody.textContent='';returnedJobId=null;inspectReturnedJob.disabled=true;jobInput.value='';payload.value='';keyInput.value='';requestId.value='';search.value='';file.value='';acquisitionFormat.value='';acquisitionSourceId.value='';acquisitionRequestId.value='';acquisitionKey.value='';acquisitionReference.value='';acquisitionFile.value='';acquisitionDocument.value='';acquisitionOriginalText=null;acquisitionDisplayedText='';acquisitionContext.value='';acquisitionContextPanel.hidden=true;acquisitionExpectedUsdot.value='';acquisitionDotPanel.hidden=true;acquisitionDocumentStatus.textContent='No source document loaded.';renderCatalog();renderSources();renderOperation();renderInspection();say('Tenant changed. Previous source selections, request drafts and inspected results were cleared.');});
 function client(){return new InstrumentApi({tenantId:tenant.value.trim(),origin:location.origin,accessToken:runtimePlatformAccessTokenProvider()});}
 function say(text:string,error=false){message.textContent=text;message.classList.toggle('iw-error',error);}
 function currentTenantGuard(){const generation=tenantGeneration,value=tenant.value.trim();return()=>{if(generation!==tenantGeneration||value!==tenant.value.trim())throw new Error('Tenant changed while this action was pending. The old response was discarded. A confirmed write already sent may still exist under its original tenant; inspect that invocation before retrying.');};}
@@ -142,13 +146,35 @@ function renderInspection(){resultPanel.replaceChildren(node('p','RETAINED RESUL
  const identities=node('div','','iw-identities');for(const[label,value]of [['Evidence',job.inputObservationIds.join(', ')||'None declared'],['Operation',`${job.transformation.id}@${job.transformation.version}`],['Execution',job.id],['Result',job.outputDigest??'Not available'],['Verification','No independent verification established']]){const cell=node('div');cell.append(node('span',label),node('strong',value));identities.append(cell);}resultPanel.append(identities);
  const custodyDetail=node('details');custodyDetail.append(node('summary','Input, result and read custody'),definition([['Input digest',job.inputDigest],['Result digest',job.outputDigest??'Unknown'],['Read receipt',custody.readReceiptHash??'Not supplied'],['Response digest',custody.resultDigest??'Not supplied'],['Image digest',inspection.imageDigest??'Not supplied'],['Attempt',`${job.attempt} / ${job.maxAttempts}`],['Error code',job.errorCode??'None reported'],['Updated at',job.updatedAt],['Artifacts',job.outputArtifactIds.join(', ')||'None declared']]));resultPanel.append(custodyDetail);
  if(artifact===null){resultPanel.append(node('p','No retained result content is present.','iw-empty'));}else{
-  const view=inspectNumeric(artifact);
+  const view=inspectNumeric(artifact);const facility=renderFacilityPreview(artifact);if(facility)resultPanel.append(facility);
   const scalar=node('details');scalar.open=true;scalar.append(node('summary',`Typed values and declarations (${view.scalars.length})`));const table=node('table');const head=node('tr');for(const name of ['Quantity / path','Value','Type'])head.append(node('th',name));const thead=node('thead');thead.append(head);table.append(thead);const body=node('tbody');for(const row of view.scalars){const line=node('tr');line.append(node('td',row.path||'/'),node('td',row.value),node('td',row.kind));body.append(line);}table.append(body);const wrap=node('div','','iw-table-wrap');wrap.append(table);scalar.append(wrap);resultPanel.append(scalar);
   for(const matrix of view.matrices){const section=node('details');section.open=/covariance|residual/i.test(matrix.path);section.append(node('summary',`${matrix.path} · ${matrix.values.length} × ${matrix.values[0].length}`));const wrap=node('div','','iw-table-wrap'),table=node('table');for(const row of matrix.values){const tr=node('tr');for(const value of row)tr.append(node('td',value===null?'Unknown':String(value)));table.append(tr);}wrap.append(table);section.append(wrap);resultPanel.append(section);}
   for(const data of view.tables){const section=node('details');section.append(node('summary',`${data.path} · ${data.rows.length} displayed records`));const wrap=node('div','','iw-table-wrap'),table=node('table'),head=node('tr');for(const column of data.columns)head.append(node('th',column));const thead=node('thead');thead.append(head);table.append(thead);for(const row of data.rows){const line=node('tr');for(const column of data.columns)line.append(node('td',format(row[column])));table.append(line);}wrap.append(table);section.append(wrap);resultPanel.append(section);}
   const raw=node('details');raw.append(node('summary','Exact inspected JSON'),node('pre',JSON.stringify(artifact,null,2)));resultPanel.append(raw);
  }
  replay.disabled=job.state!=='succeeded';renderPlayback();
+}
+function renderFacilityPreview(artifact:Json):HTMLElement|null {
+ const preview=facilityProjection(artifact);if(!preview)return null;
+ const section=node('section','','iw-facility-projection');section.setAttribute('aria-label','Derived facility projection');
+ section.append(node('p','DERIVED GEOMETRY / READ-ONLY','iw-eyebrow'),node('h3','Facility edge projections'),node('p',`${preview.partial?'Partial source support':'Declared source geometry'} · UNADMITTED · no occlusion or material rendering. These views do not establish survey accuracy or physical measurements.`,'iw-description'));
+ const views=node('div','','iw-facility-views');
+ for(const view of preview.views){
+  const card=node('figure','','iw-facility-view'),caption=node('figcaption',`${view.plane} · ${view.axes.join(' / ')} · ${view.coordinateUnit}`);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 1000 600');svg.setAttribute('role','img');svg.setAttribute('aria-label',`${view.plane} orthographic triangle-edge projection in ${view.coordinateUnit}, frame ${view.frame}. Derived display only.`);
+  const width=view.bounds.max[0]-view.bounds.min[0],height=view.bounds.max[1]-view.bounds.min[1],span=Math.max(width,height)||1;
+  const normalizedWidth=width/span,normalizedHeight=height/span;
+  const fit=Math.min(normalizedWidth?936/normalizedWidth:Infinity,normalizedHeight?520/normalizedHeight:Infinity);
+  const factor=Number.isFinite(fit)?fit:1,renderedWidth=normalizedWidth*factor,renderedHeight=normalizedHeight*factor;
+  const project=(point:[number,number])=>[32+(936-renderedWidth)/2+(point[0]-view.bounds.min[0])/span*factor,32+(520-renderedHeight)/2+renderedHeight-(point[1]-view.bounds.min[1])/span*factor];
+  for(const edge of view.segments){const from=project(edge.from),to=project(edge.to),line=document.createElementNS('http://www.w3.org/2000/svg','line');
+   for(const[name,value]of [['x1',from[0]],['y1',from[1]],['x2',to[0]],['y2',to[1]]]as const)line.setAttribute(name,String(value));
+   line.setAttribute('data-edge-id',edge.id);line.setAttribute('data-source-faces',edge.sourceFaceIds.join(' '));const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=`${edge.id} · ${edge.sourceFaceIds.join(', ')}`;line.append(title);svg.append(line);
+  }
+  card.append(caption,svg,node('p',`${view.frame} · ${view.segments.length} retained triangle edges`,'iw-description'));views.append(card);
+ }
+ section.append(views,node('p',`Source references: ${preview.sourceObservationIds.join(', ')}. Projection connects supplied triangle vertices; hidden edges remain visible.`,'iw-description'));
+ return section;
 }
 function stopPlayback(){playbackRunning=false;clearTimeout(playbackTimer);playbackIndex=0;}
 function renderPlayback(){playbackPanel.replaceChildren(node('p','RETAINED SERIES / PLAYBACK ONLY','iw-eyebrow'),node('h2','Oscillator trace'));const trace=inspection?oscillatorTrace(inspection.artifact):[];

@@ -1,0 +1,553 @@
+{
+  "contract": "freight-maritime-source-custody.v1",
+  "date": "2026-10-27",
+  "inspection": "Exact regular-file inventories and Python structural parsing without donor execution. Critical paths reviewed in linked audits.",
+  "available": [
+    {
+      "archive": "freight-eta-toolkit-main.zip",
+      "sha256": "22caa435ac084c138b976f54148845ae7947e6f2ed9c944ed192b6846c2a021a",
+      "compressedBytes": 11219,
+      "expandedBytes": 20707,
+      "pythonStructuralCount": 5,
+      "pythonErrors": [],
+      "files": [
+        {
+          "path": "freight-eta-toolkit-main/.env.example",
+          "bytes": 366,
+          "sha256": "f99957a47cdcee0e337e1ce6364c9bd1febcc5e5ec9de0afa5b4a8098a397689"
+        },
+        {
+          "path": "freight-eta-toolkit-main/.gitignore",
+          "bytes": 53,
+          "sha256": "d06e449a6c944bf5a3bdd961d904b2c50f2e777defa02d4de7b411c68209a4a5"
+        },
+        {
+          "path": "freight-eta-toolkit-main/LICENSE",
+          "bytes": 1075,
+          "sha256": "845481f32493656f83553885990fb241405627e962d849e6c782e83053ca0c31"
+        },
+        {
+          "path": "freight-eta-toolkit-main/README.md",
+          "bytes": 7117,
+          "sha256": "b41da46464e65497f7f26ab83b9ddf567e6dfbd77653f1fc5d71e6a2313a6740"
+        },
+        {
+          "path": "freight-eta-toolkit-main/examples/three_loads_demo.py",
+          "bytes": 2461,
+          "sha256": "4438920a9a33c13ae845faa74eaaeb6dcd28496e16c30baf30928d210ee79cca"
+        },
+        {
+          "path": "freight-eta-toolkit-main/requirements.txt",
+          "bytes": 17,
+          "sha256": "ed73ba11243a0099034f10ac500db984959bb8f37086532f864d75a3620916c8"
+        },
+        {
+          "path": "freight-eta-toolkit-main/src/geofence.py",
+          "bytes": 2648,
+          "sha256": "f5e19859151f398698feec73724f3d6d52c29487d088e34391fc1f151e05d5fa"
+        },
+        {
+          "path": "freight-eta-toolkit-main/src/geotab_client.py",
+          "bytes": 3075,
+          "sha256": "37e117db4da06be4385a87be0e559000886e7aa82aa40852c3d73fea00772927"
+        },
+        {
+          "path": "freight-eta-toolkit-main/src/samsara_client.py",
+          "bytes": 1898,
+          "sha256": "80d2d45b987a3ae57bac0c969ecd5278ff13894fc42dc63a43a42fb7d98a59be"
+        },
+        {
+          "path": "freight-eta-toolkit-main/src/twilio_alerts.py",
+          "bytes": 1997,
+          "sha256": "1172d864e9e20f85fae01f2295f89721ec9fc974515385813b4a9b0b59327282"
+        }
+      ]
+    },
+    {
+      "archive": "arch-render-ai-toolkit-main.zip",
+      "sha256": "d536710f4f270901ba1108dccc8a33be488b8adf2699fefa8fa85118545b1d41",
+      "compressedBytes": 7042,
+      "expandedBytes": 11802,
+      "pythonStructuralCount": 1,
+      "pythonErrors": [],
+      "files": [
+        {
+          "path": "arch-render-ai-toolkit-main/.gitignore",
+          "bytes": 4688,
+          "sha256": "48b33f9f89ef24f8a66f461ea9278e7ecf21b4660c26088989d231e53c578724"
+        },
+        {
+          "path": "arch-render-ai-toolkit-main/CONTRIBUTING.md",
+          "bytes": 661,
+          "sha256": "de0881256fa0e2f110970da577a22761ef371d2c7499b07947d1787843fb8593"
+        },
+        {
+          "path": "arch-render-ai-toolkit-main/LICENSE",
+          "bytes": 1068,
+          "sha256": "3c1e5fa16e79a6ee9682825de4ad4290445419b8a79e99c2b2112e0388e6853a"
+        },
+        {
+          "path": "arch-render-ai-toolkit-main/README.md",
+          "bytes": 3008,
+          "sha256": "04312275ab5f96d4b7fc166f13f6c7cd52dd0666cb4133c869b8e0280bcd3496"
+        },
+        {
+          "path": "arch-render-ai-toolkit-main/main.py",
+          "bytes": 2263,
+          "sha256": "388859bf65432b0c412685c3d4ea3e4e5b058cb9e1d5a9298291a97c441b3b41"
+        },
+        {
+          "path": "arch-render-ai-toolkit-main/requirements.txt",
+          "bytes": 114,
+          "sha256": "c9f34cc59c1db506649177795003648dd1f383049d6ee031fdb7ebcdc710986c"
+        }
+      ]
+    },
+    {
+      "archive": "MultiVessel_Simulation-main.zip",
+      "sha256": "180d446b6f0f58f266fcbf3c76f5a1d62736ecb81fdfb8dcdb55564651f234c4",
+      "compressedBytes": 3201643,
+      "expandedBytes": 5262670,
+      "pythonStructuralCount": 20,
+      "pythonErrors": [],
+      "files": [
+        {
+          "path": "MultiVessel_Simulation-main/README.md",
+          "bytes": 20961,
+          "sha256": "64a27be13611dcd48a345c170a929e9ef603727be7127be0051de23df55528f7"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/CMakeLists.txt",
+          "bytes": 7098,
+          "sha256": "79c114f295ba56027c674f40bc5400b6aa443a56ef31494aa3065e2cef066350"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/images/Screenshot from 2022-12-20 17-50-41.png",
+          "bytes": 315749,
+          "sha256": "ba360279f4adb0c696d57e7a942103e3e2cf3110c9ef8627c7425030caa477f0"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/images/multiVessel_block_diagram (3)-Page-7.drawio.png",
+          "bytes": 1483397,
+          "sha256": "1722a3e6548ae65c2a0c8cedd6ba3cea307d0efe759a27e90615f227764b4022"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/images/multiVessel_block_diagram (3)-Page-9.drawio.png",
+          "bytes": 1258847,
+          "sha256": "a0024ba32bb56894b9451d4c098e84703e389677bf52b875eaf5f54d21244297"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/images/multiVessel_block_diagram.png",
+          "bytes": 1523964,
+          "sha256": "da419c1899be4afdb57d4c5c3fb2136399753dd8b9149c9b31b4e23e5f590d6e"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/json_files/Global_Waypoints_userDefinedVessels.json",
+          "bytes": 2389,
+          "sha256": "10c6942a75b747ebcd4f248e2a59084820318500abc2824db17a9dbf20add1eb"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/json_files/Json_Global_Waypoints-2.json",
+          "bytes": 20495,
+          "sha256": "3ef3dce5e51f813a5e7d38fbb0829fee12fd87a4faaa3f68fb1bf6637fb27474"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/json_files/Json_Global_Waypoints.json",
+          "bytes": 94521,
+          "sha256": "2eda95056801670dbf6b21d8010c85d1f759f6659211fef4306b2ed0780c3d61"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/json_files/Json_Global_Waypoints_matlab.json",
+          "bytes": 53901,
+          "sha256": "2405c8e06009d8fb845b8ed64b6d24b0437efb8df01d698263d21f85702aa25d"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/json_files/config.json",
+          "bytes": 4675,
+          "sha256": "c3740396ce50835b804e4c320a44abd755b9f8b7ed54e83399f80a459c94b78c"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/json_files/config_user_defined.json",
+          "bytes": 1626,
+          "sha256": "04048412491e201bc7633ca0223b07769449851a779341a0d619296e496ab028"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/json_files/config_user_defined_vessels.json",
+          "bytes": 1626,
+          "sha256": "04048412491e201bc7633ca0223b07769449851a779341a0d619296e496ab028"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/launch/one_vessel.launch",
+          "bytes": 2275,
+          "sha256": "bca0c73ec5ecc8642878caebd547fd65080e48d55c102b60fb10ebf3a3a991c7"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/launch/vessels.launch",
+          "bytes": 3015,
+          "sha256": "4f6acd5a8a38048c139c4a4170541ebad3458966f1b062d9b3736a24f823441f"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/launch/vrx_multivessel_parametric.launch",
+          "bytes": 2146,
+          "sha256": "a97680b186d817059143ae61ce949562fd7ef29ff738298cbfd9877200d1c055"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/multiple_vessels_worlds/multiple_vessels (copy).world",
+          "bytes": 5134,
+          "sha256": "198f063e05caff52adecf3e00ed9fadad4dd5fee884bf37cd69600fa90ba388e"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/multiple_vessels_worlds/multiple_vessels.world",
+          "bytes": 4082,
+          "sha256": "cf9d5b029487bb71d941549034b8866e0d3776168251c8b9f153e89804640235"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/multivessel_msgs/CMakeLists.txt",
+          "bytes": 502,
+          "sha256": "6c473f69fc57c74b80060630fa234c2f54c83a4fa015c044124af01e4a0361a2"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/multivessel_msgs/msg/Perception.msg",
+          "bytes": 57,
+          "sha256": "65d6b4eca761fb5a8c1c21b29b62d517b752c222abbb071905d18caa4d4738b9"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/multivessel_msgs/msg/VesselDetails.msg",
+          "bytes": 307,
+          "sha256": "b3ac8a88ab1dd58522c83e99e998b343527fb64886d07df7bd324cd6d2d21619"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/multivessel_msgs/msg/VesselPose.msg",
+          "bytes": 173,
+          "sha256": "cec58f68adea16ea9fa2b97c14fab72b01e402beb34b80d6b3aef1b592247d90"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/multivessel_msgs/package.xml",
+          "bytes": 812,
+          "sha256": "1b03ea1da43a2282fb150607d972a14594626841ade7c9cb21d51d9fa4c26d5d"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/Perception_Distance_Measurement_List.json",
+          "bytes": 64,
+          "sha256": "14fa23b3f26500172d38e59e5827d0ee4a35c9459e2f1babce16152dcd753c17"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_controller_purePursuit.py",
+          "bytes": 14828,
+          "sha256": "c69d1fe308181453fd6d015158fbf4d734c0bdc173068e4b5a74de1fe91e3035"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_global_path_planner_node.py",
+          "bytes": 3113,
+          "sha256": "cd4f8ccebaa61082d556c9487fc36c3d1d0792ff25c2a60942f6f07ab9e53843"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_local_path_planner_RRT.py",
+          "bytes": 50959,
+          "sha256": "8c3b12f74e08f7500c2308396ed2a6667a9c8e5b92454be6d3947f5ae403a45f"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_node_starter (copy).py",
+          "bytes": 4678,
+          "sha256": "e73543e31335b99c50103bc98eb9c2bccd284ffe7670357219bffafcac6c71b0"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_node_starter.py",
+          "bytes": 4973,
+          "sha256": "6bf06d08183974bef2b3c3bf4860f2ea43d3d5e2fce4cc133b5b090de650b0f5"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_ship_domain_node.py",
+          "bytes": 9419,
+          "sha256": "de3b616a82aff6a1238ab9b900b0af69525a423ecb817be7ec128dc2fe9f159c"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_switch_mechanism.py",
+          "bytes": 29753,
+          "sha256": "fcc39e103ca4a27b60c3c7399a3142ea145f3c3c5fa6505f4724a175d81eb7cf"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/multiple_vessel_trajectory_tracker.py",
+          "bytes": 13484,
+          "sha256": "87dc1ef00f9384c08fdb651cc0221fd0addd6017f0ade55e7f46aeef9d9c3a04"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/perception_detect_vessels_in_sensing_range_node.py",
+          "bytes": 13274,
+          "sha256": "33350f9354cb7dbab2194f668b07c5fa50b61f806f6c69319ac3d32af0a66fa9"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/perception_pose_aggregator_node.py",
+          "bytes": 18041,
+          "sha256": "87be2207e96eb60155134972a78e800a2049389ef83720dd4f6a8f56db80bcf0"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/simulation_local_path_plotter_node.py",
+          "bytes": 41838,
+          "sha256": "7b869eef0ce2ffaa5d76f781a021a76c2468f23ef4d53e279c33efd3a004f4fd"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/simulation_logger_node.py",
+          "bytes": 36328,
+          "sha256": "3d06c62248e5d0b0ad3642a2d1b8b3a2bcb7fe38912df7b797f64da6687b3db0"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/test_orientation.py",
+          "bytes": 10265,
+          "sha256": "5615114fc8bacf89afe57d44c46f19894d873c1375ad3fb2851cec955d6a2661"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/user_defined_vessel_nodes/user_defined_controller_purePursuit.py",
+          "bytes": 14776,
+          "sha256": "eecb7ad79933c0c2a22fb753a8eb3cf547421b290c9e7137537c1d9be801d461"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/user_defined_vessel_nodes/user_defined_global_path_planner_node.py",
+          "bytes": 3307,
+          "sha256": "07d2aaeab54304e91c07d682a5ecadacd384c4ef5de6c9f14e6c3b54670ff6d5"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/user_defined_vessel_nodes/user_defined_local_path_planner_RRT.py",
+          "bytes": 52730,
+          "sha256": "d93582fe4095894b39e3a01581e63751ed6a9c4b91be1f5a8964e5fe4100dedd"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/user_defined_vessel_nodes/user_defined_perception.py",
+          "bytes": 8776,
+          "sha256": "7ace04d6851d05389a325028566f132795719d4dc561d596f21cd2882046696e"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/nodes/user_defined_vessel_nodes/user_defined_switch_mechanism.py",
+          "bytes": 30812,
+          "sha256": "868e005c9489313e87cb14ad1db4abfa22d4005645fd7519d183c342ac88efd0"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/package.xml",
+          "bytes": 2635,
+          "sha256": "c7cd70b9cc7126e35c888dfdbeee6cc7f3f546c8b40b042896d1ed67a44607a1"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/scripts/multiple_vessel_simulation_starter.py",
+          "bytes": 15620,
+          "sha256": "049cad1cc31c0ca9a5dfaf304a94b2bc92af2dc76edaa2ce71cb85d2ca5973f0"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/scripts/vessel_spawner.py",
+          "bytes": 12285,
+          "sha256": "268a1ce9786495699a86964c5f7cfabeb77d9ecc37e8d03fe93e5d00f9a4f1e9"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/simulation_log_files/logged_sim_data.csv",
+          "bytes": 50467,
+          "sha256": "df280437b18d6a16e4d11805e7388cdd358172058f88df64986be08b623c93ff"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/test/helpers.hh",
+          "bytes": 1558,
+          "sha256": "918ffb12b6a1d5d5e37d1dcf31bcd8afc747442c90fdaf45e8588e73ce05e280"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/test/sandisland.cc",
+          "bytes": 1730,
+          "sha256": "d6395c2249a9e459e58b2e97252048202de5186377ed9aa4a54906ac75dccd2a"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/test/sandisland.test",
+          "bytes": 211,
+          "sha256": "1428105a6174c586baac98e0e8f2cc2f09b76ce7081cea9f4bcccf90c9729360"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multiple_vessels/vessel_gazebo/vessel_gazebo.urdf.xacro",
+          "bytes": 7143,
+          "sha256": "89fb8e4ea01879437c209938d6f6627a87f1952c677e0b8525c1173a56ae0b30"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multivessel_msgs/CMakeLists.txt",
+          "bytes": 502,
+          "sha256": "6c473f69fc57c74b80060630fa234c2f54c83a4fa015c044124af01e4a0361a2"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multivessel_msgs/msg/Perception.msg",
+          "bytes": 57,
+          "sha256": "65d6b4eca761fb5a8c1c21b29b62d517b752c222abbb071905d18caa4d4738b9"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multivessel_msgs/msg/VesselDetails.msg",
+          "bytes": 307,
+          "sha256": "b3ac8a88ab1dd58522c83e99e998b343527fb64886d07df7bd324cd6d2d21619"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multivessel_msgs/msg/VesselPose.msg",
+          "bytes": 173,
+          "sha256": "cec58f68adea16ea9fa2b97c14fab72b01e402beb34b80d6b3aef1b592247d90"
+        },
+        {
+          "path": "MultiVessel_Simulation-main/multivessel_msgs/package.xml",
+          "bytes": 812,
+          "sha256": "1b03ea1da43a2282fb150607d972a14594626841ade7c9cb21d51d9fa4c26d5d"
+        }
+      ]
+    },
+    {
+      "archive": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master.zip",
+      "sha256": "b37a191c1621a3f24167628514248817e9ee9af42236879c801bd845e28c88ab",
+      "compressedBytes": 17535,
+      "expandedBytes": 45809,
+      "pythonStructuralCount": 8,
+      "pythonErrors": [],
+      "files": [
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/.github/workflows/pylint.yml",
+          "bytes": 539,
+          "sha256": "14dee32345710c7575a5fad3f7fbc2a1df12b164ee8f1a032abe9a12b7e7723b"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/.github/workflows/python-publish.yml",
+          "bytes": 1084,
+          "sha256": "a9e752e2ec2436b79c8596e1fe1624dda516fd56e47ffb1e5b7c14ae3648803b"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/.gitignore",
+          "bytes": 1440,
+          "sha256": "67133280a2f6d6af389a1990e805400c3296a52af8e1a17b36b686e527d4a707"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/.pylintrc",
+          "bytes": 107,
+          "sha256": "b47a8cf120a8020d26ab6191ab1a89a9e623dd2b62e8afa088a45e6b468d7a01"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/LICENSE",
+          "bytes": 1063,
+          "sha256": "cadc7ad1a941e99d6d2d879b2adbcf862e5c7a9b8772cef83de784d7e3207bc0"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/README.md",
+          "bytes": 5904,
+          "sha256": "9ad92f006a1179a8e2182ddf51b3cbeae06c01c8ef5c3738e45dd6e60eb27973"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/requirements.txt",
+          "bytes": 29,
+          "sha256": "b6f3b845ae13c4e0f79e5b14733ee8b6277e438821c446680c6276852192eb2d"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/safer/__init__.py",
+          "bytes": 36,
+          "sha256": "2fe04a5e6a1870c7c8f8897042fb34c6f0ed9c3f894f2f1764c904768bc5fe5b"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/safer/api.py",
+          "bytes": 1399,
+          "sha256": "e0d39b963a7dd63119425e3fae5471b61f2b5ec2082c5afed78d5d786f7f011e"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/safer/crawler.py",
+          "bytes": 498,
+          "sha256": "fbf1cca19ff8a7badea090e8766d20a1b101f21483dd1f4cf6de5ee1e4c0bb14"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/safer/exceptions.py",
+          "bytes": 240,
+          "sha256": "440c34ff009f843eb406246ed5547eaba559fe7c8cbb123f65546284ada05cd2"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/safer/html.py",
+          "bytes": 20055,
+          "sha256": "2c15b770c2a16eb9652b68169f60d645148d46776a16087c96f94d66fe4afb66"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/safer/results.py",
+          "bytes": 9023,
+          "sha256": "44d0d7f144cb4e89fc7a33cb9e7258ba3983916baeca231b098e01cd122e46f8"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/safer/search.py",
+          "bytes": 3579,
+          "sha256": "3adcbc8d4ffe24050c1eddeca6e7634b93191ec277076079ef4f8f769ccf82e8"
+        },
+        {
+          "path": "API-written-in-Python-to-fetch-data-from-the-Department-of-Transportation-s-master/setup.py",
+          "bytes": 813,
+          "sha256": "b92fa0ba5a522eaa960f00008b6bb22a365a3efacef44d0574da2b030d9b8a0d"
+        }
+      ]
+    },
+    {
+      "archive": "ShipNaviSim-main.zip",
+      "sha256": "700b0359189cb1cd9e077d229814cc437ad48eb6e994bb1d15b52765433cfc6e",
+      "compressedBytes": 155659,
+      "expandedBytes": 418628,
+      "pythonStructuralCount": 6,
+      "pythonErrors": [],
+      "files": [
+        {
+          "path": "ShipNaviSim-main/.gitignore",
+          "bytes": 3169,
+          "sha256": "9e34d1d6ac1bd24b37f21b7b58533748fedb9ed3dafeef9ba3c1a90356b9bca4"
+        },
+        {
+          "path": "ShipNaviSim-main/IL-BC.py",
+          "bytes": 11184,
+          "sha256": "8e1b1e0e0498a1698519285d34cbeb78ec8c4de332234e8c3f2c987b3dd238cf"
+        },
+        {
+          "path": "ShipNaviSim-main/LICENSE",
+          "bytes": 1069,
+          "sha256": "5169916bf5be51697c524fd7c8b12292702f18cddc5abcaccf5d4c208a094aa3"
+        },
+        {
+          "path": "ShipNaviSim-main/README.md",
+          "bytes": 18635,
+          "sha256": "aea1a85d93bb1ac2e07ce7094e1a59d345032c25e1f44a39c7a330ac18013331"
+        },
+        {
+          "path": "ShipNaviSim-main/det_bc.py",
+          "bytes": 34862,
+          "sha256": "0cfe7c23d97d913b6b3ee6217efd7ed0927d4bc535bf0c6d8f3b3dec7655a701"
+        },
+        {
+          "path": "ShipNaviSim-main/environment.yml",
+          "bytes": 5469,
+          "sha256": "dfdf3ed59c9040d627b16cd6eba10b1e106119621ff3b7305864950d0b3d0e90"
+        },
+        {
+          "path": "ShipNaviSim-main/raw_data/synthetic_ais_data.csv",
+          "bytes": 266614,
+          "sha256": "68ed6cfedc3c34009140b1db8697c41a165e7da62001ba39dbdaf00b0cf9cb3f"
+        },
+        {
+          "path": "ShipNaviSim-main/requirements.txt",
+          "bytes": 122,
+          "sha256": "40cacdedbd5085f2529d282d75016a8c0a7cd7570eb50f46c674a0765dec9515"
+        },
+        {
+          "path": "ShipNaviSim-main/ship_env.py",
+          "bytes": 42308,
+          "sha256": "91d993c5167b1ab60d808b89fe91fd0859e7c795d4eb5b9e824f9fce87380321"
+        },
+        {
+          "path": "ShipNaviSim-main/split_chunks.py",
+          "bytes": 1371,
+          "sha256": "0c2faf3fa49805169757978245c56ebbefe56bdc66e0001592d6ecc8e9c9b768"
+        },
+        {
+          "path": "ShipNaviSim-main/star-icon.jpg",
+          "bytes": 13379,
+          "sha256": "94321c64516948ed52d41dacd4950e02810b3fb871089ffebf92daff7b84faa1"
+        },
+        {
+          "path": "ShipNaviSim-main/test_env.py",
+          "bytes": 7192,
+          "sha256": "a7685b01ce7a4c43c786b54af25de1635f290689bdf5685a706dacd961378ebd"
+        },
+        {
+          "path": "ShipNaviSim-main/utils.py",
+          "bytes": 13254,
+          "sha256": "bff8836dc421bfca5e177de6e8979780ac1ec47d3843874bc6034f97b1d9fbdf"
+        }
+      ]
+    }
+  ],
+  "unavailable": []
+}

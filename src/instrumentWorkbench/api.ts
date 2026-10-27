@@ -44,7 +44,7 @@ export class InstrumentApi {
     const source = validateSource(reply.source, this.tenantId).receipt, request = validateSource(reply.request, this.tenantId).receipt;
     requireValue(source.observationId === draft.sourceId && request.observationId === draft.requestId, 'Acquisition receipt identities differ from the reviewed source and request.');
     const inspection = validateInspection({job:reply.job}, this.tenantId, {origin:'gateway',readReceiptHash:null,resultDigest:null});
-    const operation = draft.format === 'USGS_GEOJSON' ? 'acquisition.extract-usgs' : 'acquisition.extract-noaa';
+    const operation = draft.format === 'USGS_GEOJSON' ? 'acquisition.extract-usgs' : draft.format === 'NOAA_WATER_LEVEL' ? 'acquisition.extract-noaa' : 'carrier.safer-extract';
     requireValue(inspection.job.transformation.id === operation && inspection.job.transformation.version === `${operation}.v1`, 'Acquisition execution differs from the reviewed extractor.');
     requireValue(typeof reply.duplicate === 'boolean' && inspection.job.inputObservationIds.length === 1 && inspection.job.inputObservationIds[0] === source.observationId, 'Acquisition execution does not bind the exact retained source.');
     let rawUtf8Digest: string | null = null;

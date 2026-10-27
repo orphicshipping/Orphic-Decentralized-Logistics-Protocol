@@ -7,6 +7,7 @@ import { POST as acquire } from "../src/app/api/pilot/acquire/route"
 import { GET as readCompute } from "../src/app/api/pilot/compute/route"
 import { canonical, sha256 } from "../src/foundation/canonical"
 import { prepareAcquisitionCapture } from "../src/pilot/acquisition-capture"
+import { carrierSaferRehearsalCases } from "../src/pilot/carrier-safer-rehearsal"
 import { loadObjectStoreConfig } from "../src/pilot/config"
 import { computeResultObjectKey, createRetainedObservationEnvelope, retainedComputeResultDigest, type RetainedComputeResult, type RetainedObservationReceipt } from "../src/pilot/governed-compute"
 import { executeNodeTransformationIsolated } from "../src/pilot/node-kernel-process"
@@ -30,7 +31,7 @@ type FailedCapture = { error: string; phase: string; partialCapture: { source: R
 const usgsRaw = '{\r\n"type":"FeatureCollection",\r\n"features":[{"type":"Feature","id":"synthetic-event","properties":{"mag":4.5,"magType":"mw","time":1793098800000,"updated":1793102400000,"place":"Synthetic corridor","status":"reviewed"},"geometry":{"type":"Point","coordinates":[10,45,8]}}]\r\n}'
 const noaaRaw = '{\r\n"metadata":{"id":"synthetic-station","name":"Synthetic terminal","lat":"45","lon":"10"},\r\n"data":[{"t":"2026-10-27 00:00","v":"1.25","s":"0.02","f":"0,0,0,0","q":"v"}]\r\n}'
 
-test("actual pilot_api acquisition capture retains raw/source/request custody and drives USGS/NOAA through PostgreSQL isolated workers", { skip: !enabled, timeout: 120_000 }, async () => {
+test("actual pilot_api acquisition capture retains raw/source/request custody and drives USGS/NOAA/SAFER through PostgreSQL isolated workers", { skip: !enabled, timeout: 120_000 }, async () => {
   const owner = new PostgresComputeStore(databaseUrl!), priorEnv = { ...process.env }
   const { privateKey, publicKey } = await generateKeyPair("RS256")
   const key = { ...(await exportJWK(publicKey)), kid: "capture-e2e", alg: "RS256", use: "sig" }
@@ -57,7 +58,7 @@ test("actual pilot_api acquisition capture retains raw/source/request custody an
     await owner.resetForRehearsal()
     await owner.pool.query("ALTER ROLE pilot_api PASSWORD 'closure-runtime-role-password'")
     const registry = new TransformationRegistry(), specs: RegisteredTransformation[] = []
-    for (const id of ["acquisition.extract-usgs", "acquisition.extract-noaa"]) {
+    for (const id of ["acquisition.extract-usgs", "acquisition.extract-noaa", "carrier.safer-extract"]) {
       const candidate = scalingTransformationCatalog(repoRoot).find((spec) => spec.id === id); assert.ok(candidate)
       const spec = (await owner.registerTransformation({ ...candidate, deployment: "immutable-image", imageDigest: `sha256:${"6".repeat(64)}`, resources: { ...candidate.resources, timeoutMs: 30_000 } })).spec
       registry.register(spec); specs.push(spec)
@@ -140,6 +141,41 @@ test("actual pilot_api acquisition capture retains raw/source/request custody an
     assert.equal((fields.quality as { independentlyVerified: boolean }).independentlyVerified, false)
     assert.equal((fields.time as { utcInstant: string }).utcInstant, "2026-10-27T00:00:00.000Z")
 
+    const saferFixture = carrierSaferRehearsalCases()[0]!.payload as { rawDocumentHtml: string }
+    const saferRaw = "\ufeff" + saferFixture.rawDocumentHtml.replaceAll("><", ">\r\n<")
+    const saferInput = { ...base("safer", saferRaw), format: "DOT_SAFER_HTML", expectedUsdot: "1234567" }
+    const safer = await acquire(request(saferInput, token)), saferBody = await safer.json() as CaptureBody
+    assert.equal(safer.status, 202, JSON.stringify(saferBody)); assert.equal(saferBody.format, "DOT_SAFER_HTML")
+    const rawDigest = `sha256:${sha256(Buffer.from(saferRaw, "utf8"))}`
+    assert.equal(saferBody.rawUtf8Digest, rawDigest)
+    const saferSource = await objects.getJson(tenantId, saferBody.source.objectKey) as { observation: { rawDocumentHtml: string; expectedUsdot: string } }
+    assert.equal(saferSource.observation.rawDocumentHtml, saferRaw); assert.equal(saferSource.observation.expectedUsdot, "1234567")
+    const saferRequest = await objects.getJson(tenantId, saferBody.request.objectKey) as { observation: { request: { rawDocumentHtml: string; operationId: string; expectedUsdot: string } } }
+    assert.equal(saferRequest.observation.request.rawDocumentHtml, saferRaw)
+    assert.equal(saferRequest.observation.request.operationId, saferInput.requestId)
+    assert.equal(saferRequest.observation.request.expectedUsdot, "1234567")
+    const saferRetry = await acquire(request(saferInput, token)), saferRetryBody = await saferRetry.json() as CaptureBody
+    assert.equal(saferRetry.status, 200); assert.equal(saferRetryBody.duplicate, true)
+    assert.equal(saferRetryBody.job.id, saferBody.job.id)
+    const changedIdentity = await acquire(request({ ...saferInput, expectedUsdot: "7654321" }, token))
+    assert.equal(changedIdentity.status, 409)
+    assert.equal((await worker.runOnce()).status, "succeeded")
+    const saferRead = await readCompute(readRequest(saferBody.job.id, token))
+    const saferResult = await saferRead.json() as { result: RetainedComputeResult & { value: {
+      contract: string; document: { rawUtf8Digest: string; rawByteCount: number }; fields: { usdot: { value: string }; legalName: { value: string } }
+      identity: { binding: string; sourceIdentityAuthenticated: boolean }; sourceObservationIds: string[]; standing: string; authoritative: boolean; executionAuthorized: boolean
+    } } }
+    assert.equal(saferRead.status, 200); assert.equal(saferResult.result.value.contract, "carrier.safer-extract.receipt.v1")
+    assert.equal(saferResult.result.value.document.rawUtf8Digest, rawDigest)
+    assert.equal(saferResult.result.value.document.rawByteCount, Buffer.byteLength(saferRaw, "utf8"))
+    assert.equal(saferResult.result.value.fields.usdot.value, "1234567")
+    assert.equal(saferResult.result.value.fields.legalName.value, "SYNTHETIC TEST CARRIER")
+    assert.equal(saferResult.result.value.identity.binding, "MATCHED_DECLARATION")
+    assert.equal(saferResult.result.value.identity.sourceIdentityAuthenticated, false)
+    assert.deepEqual(saferResult.result.value.sourceObservationIds, [saferInput.sourceId])
+    assert.equal(saferResult.result.value.standing, "UNADMITTED")
+    assert.equal(saferResult.result.value.authoritative, false); assert.equal(saferResult.result.value.executionAuthorized, false)
+
     const beforeMalformed = await countJobs(), malformed = await acquire(request(base("malformed", '{"type":"FeatureCollection","features":['), token)), malformedBody = await malformed.json() as FailedCapture
     assert.equal(malformed.status, 400, JSON.stringify(malformedBody)); assert.equal(malformedBody.phase, "compute")
     assert.ok(malformedBody.partialCapture.source && malformedBody.partialCapture.request); assert.equal(malformedBody.jobMayExist, false)
@@ -149,7 +185,7 @@ test("actual pilot_api acquisition capture retains raw/source/request custody an
     const beforeOversize = await keys(), oversized = await acquire(request(base("oversize", JSON.stringify('"'.repeat(18_000))), token)), oversizedBody = await oversized.json() as FailedCapture
     assert.equal(oversized.status, 413, JSON.stringify(oversizedBody)); assert.equal(oversizedBody.phase, "validation")
     assert.deepEqual(oversizedBody.partialCapture, { source: null, request: null }); assert.deepEqual(await keys(), beforeOversize)
-    assert.equal(await countJobs(), 2)
+    assert.equal(await countJobs(), 3)
 
     const limitedTenant = "tenant-acquire-limited", limitedToken = await sign(roles, limitedTenant)
     await owner.setQuota({ tenantId: limitedTenant, maxQueued: 4, maxActive: 1, maxPayloadBytes: 128 })
@@ -175,10 +211,10 @@ test("actual pilot_api acquisition capture retains raw/source/request custody an
     assert.equal(recoveredBody.source.observationDigest, expectedOrphan.observationDigest)
     assert.equal((await worker.runOnce()).status, "succeeded")
     assert.equal((await readCompute(readRequest(recoveredBody.job.id, token))).status, 200)
-    assert.equal(calls, 3); assert.equal(await countJobs(), 3)
+    assert.equal(calls, 4); assert.equal(await countJobs(), 4)
     const lineage = await owner.pool.query<{ input_observation_id: string }>("SELECT input_observation_id FROM scale_runtime.compute_artifact_lineage WHERE job_id=$1", [firstBody.job.id])
     assert.deepEqual(lineage.rows.map((item) => item.input_observation_id), [firstInput.sourceId])
-    assert.equal((await owner.pool.query("SELECT 1 FROM scale_runtime.compute_outbox WHERE topic='compute.completed'")).rowCount, 3)
+    assert.equal((await owner.pool.query("SELECT 1 FROM scale_runtime.compute_outbox WHERE topic='compute.completed'")).rowCount, 4)
   } finally {
     await owner.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE"); await owner.close(); s3.destroy()
     await new Promise<void>((resolve) => jwks.close(() => resolve()))

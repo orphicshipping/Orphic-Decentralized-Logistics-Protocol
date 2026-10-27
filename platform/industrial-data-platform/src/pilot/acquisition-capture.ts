@@ -4,34 +4,41 @@ import { createOperationsRequestObservation, createRetainedObservationEnvelope }
 export const ACQUISITION_FORMATS = {
   USGS_GEOJSON: { id: "acquisition.extract-usgs", version: "acquisition.extract-usgs.v1" },
   NOAA_WATER_LEVEL: { id: "acquisition.extract-noaa", version: "acquisition.extract-noaa.v1" },
+  DOT_SAFER_HTML: { id: "carrier.safer-extract", version: "carrier.safer-extract.v1" },
 } as const
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/
 
 /** Prepare both immutable claims before any writes. Raw source bytes are represented by exact UTF-8 text. */
 export function prepareAcquisitionCapture(tenantId: string, input: Record<string, unknown>) {
   const required = ["format", "sourceId", "documentJson", "requestId", "idempotencyKey", "sourceReference"]
-  if (Object.keys(input).some((key) => ![...required, "requestContext"].includes(key)) || required.some((key) => !Object.hasOwn(input, key))) fail("Unknown or missing acquisition field.")
-  if (typeof input.format !== "string" || !Object.hasOwn(ACQUISITION_FORMATS, input.format)) fail("Choose one of the two registered acquisition formats.")
+  if (Object.keys(input).some((key) => ![...required, "requestContext", "expectedUsdot"].includes(key)) || required.some((key) => !Object.hasOwn(input, key))) fail("Unknown or missing acquisition field.")
+  if (typeof input.format !== "string" || !Object.hasOwn(ACQUISITION_FORMATS, input.format)) fail("Choose a registered acquisition format.")
   const format = input.format as keyof typeof ACQUISITION_FORMATS
   for (const key of ["sourceId", "requestId", "idempotencyKey"]) if (typeof input[key] !== "string" || !ID.test(input[key])) fail("Acquisition identities must use the bounded identifier grammar.")
   const sourceId = input.sourceId as string, requestId = input.requestId as string
   if (sourceId === requestId) fail("Source and extraction-request observations require distinct identities.")
-  if (typeof input.documentJson !== "string" || input.documentJson.length < 1 || Buffer.byteLength(input.documentJson, "utf8") > 40 * 1024) fail("Source text must contain one to 40 KiB of UTF-8 JSON.", 413)
+  if (typeof input.documentJson !== "string" || input.documentJson.length < 1 || Buffer.byteLength(input.documentJson, "utf8") > 40 * 1024) fail("Source text must contain one to 40 KiB of UTF-8 document text.", 413)
   assertUnicode(input.documentJson)
   if (input.sourceReference !== null && (typeof input.sourceReference !== "string" || input.sourceReference.trim().length === 0 || input.sourceReference.length > 2048 || /[\r\n]/.test(input.sourceReference))) fail("Source reference must be null or bounded nonempty single-line declared text.")
-  if (format === "USGS_GEOJSON" && input.requestContext !== undefined) fail("NOAA context cannot be applied to a USGS document.")
+  if (format !== "NOAA_WATER_LEVEL" && input.requestContext !== undefined) fail("NOAA context requires a NOAA document.")
+  if (format !== "DOT_SAFER_HTML" && Object.hasOwn(input, "expectedUsdot")) fail("USDOT identity binding requires a SAFER HTML document.")
+  const expectedUsdot = input.expectedUsdot ?? null
+  if (expectedUsdot !== null && (typeof expectedUsdot !== "string" || !/^[1-9][0-9]{0,8}$/.test(expectedUsdot))) fail("Expected USDOT must be null or a positive canonical one-to-nine digit identifier.")
   const context = format === "NOAA_WATER_LEVEL" ? noaaContext(input.requestContext) : null
   const rawDigest = `sha256:${sha256(Buffer.from(input.documentJson, "utf8"))}`
-  const sourceObservation = {
+  const sourceObservation: Record<string, unknown> = {
     id: sourceId, tenantId, contract: "pilot.acquired-document.v1", format,
-    sourceReference: input.sourceReference, rawDocumentJson: input.documentJson, rawUtf8Digest: rawDigest,
+    sourceReference: input.sourceReference, rawUtf8Digest: rawDigest,
+    ...(format === "DOT_SAFER_HTML" ? { rawDocumentHtml: input.documentJson, expectedUsdot } : { rawDocumentJson: input.documentJson }),
     requestContext: context, coverage: "PARTIAL_OR_UNKNOWN", sourceAuthenticityEstablished: false,
   }
   const spec = ACQUISITION_FORMATS[format]
-  const payload = {
-    contract: `${spec.id}.request.v1`, tenantId, extractionId: requestId,
+  const payload: Record<string, unknown> = {
+    contract: `${spec.id}.request.v1`, tenantId,
+    ...(format === "DOT_SAFER_HTML" ? { operationId: requestId } : { extractionId: requestId }),
     inputObservationIds: [sourceId], sourceObservationIds: [sourceId], conflictsWith: [], partial: true,
-    documentLocator: input.sourceReference, retrievedAt: null, rawDocumentJson: input.documentJson,
+    documentLocator: input.sourceReference, retrievedAt: null,
+    ...(format === "DOT_SAFER_HTML" ? { rawDocumentHtml: input.documentJson, expectedUsdot } : { rawDocumentJson: input.documentJson }),
     ...(format === "NOAA_WATER_LEVEL" ? { requestContext: context } : {}),
   }
   const requestObservation = createOperationsRequestObservation(requestId, tenantId, payload)

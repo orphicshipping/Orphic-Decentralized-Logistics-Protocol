@@ -45,8 +45,15 @@ export type NoaaRequestContext = {
   window: { start: string; end: string } | null;
 };
 export type AcquisitionDraft = {
-  format: 'USGS_GEOJSON' | 'NOAA_WATER_LEVEL'; sourceId: string; documentJson: string;
+  format: 'USGS_GEOJSON' | 'NOAA_WATER_LEVEL' | 'DOT_SAFER_HTML'; sourceId: string; documentJson: string;
   requestId: string; idempotencyKey: string; sourceReference: string | null;
   requestContext?: NoaaRequestContext;
+  expectedUsdot?: string | null;
 };
 export type AcquisitionResult = { source: SourceReceipt; request: SourceReceipt; job: Job; duplicate: boolean; rawUtf8Digest: string | null };
+export type FacilityProjectionView = {
+  id: string; plane: 'XY' | 'XZ' | 'YZ'; axes: [string, string]; frame: string;
+  coordinateUnit: 'm' | 'cm' | 'mm' | 'ft'; bounds: {min: [number, number]; max: [number, number]};
+  segments: {id: string; from: [number, number]; to: [number, number]; sourceFaceIds: string[]}[];
+};
+export type FacilityPreview = { partial: boolean; sourceObservationIds: string[]; views: FacilityProjectionView[] };

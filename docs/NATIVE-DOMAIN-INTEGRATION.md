@@ -1,7 +1,7 @@
 # Native geometry, topology, dynamics, fleet and telemetry integration
 
 Ten additional local methods use Orphic's existing compute, evidence and workbench
-services. The catalogue contains **78 transformations: 75 Node and three other
+services. At integration commit `24b249e`, the catalogue contained **78 transformations: 75 Node and three other
 runtimes**, including **67 operational contracts**. The authenticated catalogue
 also exposes six new descriptive source records, separately identified from the
 existing 29 Control Protocol source systems.

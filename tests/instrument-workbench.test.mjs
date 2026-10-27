@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import { InstrumentApi } from '../src/instrumentWorkbench/api.ts';
-import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, validateCatalog, validateInspection, validateSource } from '../src/instrumentWorkbench/model.ts';
+import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, facilityProjection, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, validateCatalog, validateInspection, validateSource } from '../src/instrumentWorkbench/model.ts';
 
 const tenant='pilot-huron-south',hash='a'.repeat(64),at='2026-10-27T12:00:00.000Z';
 const spec={id:'simulation.oscillator',version:'simulation.oscillator.v1',runtime:'node',inputSchema:'simulation.oscillator.request.v1',outputSchema:'simulation.oscillator.receipt.v1',sourceDigest:hash,entrypoint:'src/scientific/oscillator.ts',outputAdmission:'UNADMITTED',network:'none',resources:{cpuMillis:100},libraries:{original:'v1'}};
@@ -98,7 +98,7 @@ test('API fails closed on expired session, non-JSON gateway and oversized respon
 const acquisitionInput=()=>({format:'USGS_GEOJSON',sourceId:'obs-pilot-input',requestId:'obs-pilot-acquisition-request',idempotencyKey:'acquire-same-key',sourceReference:'https://source.example.test/event?query=declared-only',documentJson:'{\r\n  "type": "Feature", "properties": {"mag": null}, "id": "synthetic"\r\n}\r\n'});
 const acquisitionReply=(draft)=>{
  const receipt=id=>({observationId:id,observationDigest:`sha256:${hash}`,objectKey:`observations/by-digest/${hash}.json`,standing:'UNADMITTED',authoritative:false});
- const operation=draft.format==='USGS_GEOJSON'?'acquisition.extract-usgs':'acquisition.extract-noaa';
+ const operation=draft.format==='USGS_GEOJSON'?'acquisition.extract-usgs':draft.format==='NOAA_WATER_LEVEL'?'acquisition.extract-noaa':'carrier.safer-extract';
  return {contract:'pilot.acquisition-capture.v1',tenantId:tenant,format:draft.format,rawUtf8Digest:`sha256:${createHash('sha256').update(draft.documentJson,'utf8').digest('hex')}`,standing:'UNADMITTED',authoritative:false,sourceAuthenticityEstablished:false,measurementSupportEstablished:false,executionAuthorized:false,source:receipt(draft.sourceId),request:receipt(draft.requestId),job:{...result().job,id:'job-acquisition',transformation:{id:operation,version:`${operation}.v1`},state:'queued',outputDigest:null,outputArtifactIds:[]},duplicate:false};
 };
 
@@ -152,4 +152,54 @@ test('acquisition transport bounds its escaped envelope separately and never ass
  await api.acquire(draft);assert.ok(sentBytes>64*1024&&sentBytes<128*1024,'Escaped40KiB text may exceed the other API64KiB cap; server still preflights60KiB retention.');
  const failure=new InstrumentApi({tenantId:tenant,origin:'http://localhost',fetcher:async()=>Response.json({error:'source-retention-size'},{status:413})});
  await assert.rejects(()=>failure.acquire(draft),/HTTP 413/);
+});
+
+
+test('SAFER HTML capture preserves literal source bytes and explicit nullable carrier identity',()=>{
+ const raw='\ufeff<!doctype html>\r\n<table><tr><th>USDOT Number</th><td>001234</td></tr></table><script>fetch("https://never-fetch.example")</script>\r\n';
+ const draft=prepareAcquisitionDraft({...acquisitionInput(),format:'DOT_SAFER_HTML',documentJson:raw,expectedUsdot:'1234'});
+ assert.equal(draft.format,'DOT_SAFER_HTML');assert.equal(draft.documentJson,raw);assert.equal(draft.expectedUsdot,'1234');assert.equal(Object.hasOwn(draft,'requestContext'),false);
+ const unknown=prepareAcquisitionDraft({...acquisitionInput(),format:'DOT_SAFER_HTML',documentJson:raw,expectedUsdot:''});assert.equal(unknown.expectedUsdot,null);
+ for(const expectedUsdot of ['123x','1 2','-1','0','001234','12345678901'])assert.throws(()=>prepareAcquisitionDraft({...acquisitionInput(),format:'DOT_SAFER_HTML',documentJson:raw,expectedUsdot}));
+ assert.throws(()=>prepareAcquisitionDraft({...acquisitionInput(),expectedUsdot:'1234'}),/SAFER/);
+ assert.throws(()=>prepareAcquisitionDraft({...acquisitionInput(),format:'DOT_SAFER_HTML',documentJson:raw,requestContextJson:'{}'}),/NOAA/);
+ assert.throws(()=>prepareAcquisitionDraft({...acquisitionInput(),format:'DOT_SAFER_HTML',documentJson:'é'.repeat(20500)}),/size|KiB/);
+});
+
+const facilityArtifact=()=>({contract:'facility.render-brief.receipt.v1',tenantId:tenant,sourceLinkage:'DECLARED_REFERENCES',standing:'UNADMITTED',authoritative:false,measurementSupportEstablished:false,executionAuthorized:false,partial:true,sourceObservationIds:['obs-pilot-facility'],result:{projection:'ORTHOGRAPHIC_ALL_TRIANGLE_EDGES_NO_OCCLUSION',views:[{id:'view-xy',plane:'XY',axes:['x','y'],frame:'facility-local',coordinateUnit:'m',bounds:{min:[0,0],max:[2,1]},segments:[{id:'edge-1-2',from:[0,0],to:[2,1],sourceFaceIds:['face-1']}]}]}});
+
+test('facility preview retains bounded explicit orthographic geometry, frame and partial source context',()=>{
+ const artifact=facilityArtifact(),preview=facilityProjection(artifact);assert.equal(preview.partial,true);assert.deepEqual(preview.sourceObservationIds,['obs-pilot-facility']);
+ assert.deepEqual(preview.views,artifact.result.views);preview.views[0].segments[0].to[0]=99;assert.equal(artifact.result.views[0].segments[0].to[0],2);
+ const vertical=facilityArtifact();vertical.result.views[0].bounds={min:[2,0],max:[2,1]};vertical.result.views[0].segments[0].from=[2,0];vertical.result.views[0].segments[0].to=[2,1];assert.ok(facilityProjection(vertical));
+});
+
+test('facility preview refuses unknown contracts, authority amplification, unsupported frames and malformed geometry',()=>{
+ for(const edit of [
+  a=>a.contract='another.receipt.v1',a=>delete a.tenantId,a=>a.sourceLinkage='VERIFIED',a=>a.authoritative=true,a=>a.executionAuthorized=true,a=>a.standing='ACCEPTED',a=>delete a.partial,
+  a=>a.result.projection='PHOTOREALISTIC',a=>a.result.views[0].frame='<svg>',a=>a.result.views[0].coordinateUnit='degree',a=>a.result.views[0].axes=['y','x'],a=>a.result.views[0].id='view-xz',
+  a=>a.result.views[0].bounds.min=[3,0],a=>a.result.views[0].segments[0].from=[0,2],a=>a.result.views[0].segments[0].to=[Infinity,1],
+  a=>a.result.views[0].segments[0].href='https://never-fetch.example',a=>a.result.views.push(structuredClone(a.result.views[0])),
+  a=>a.result.views[0].segments[0].sourceFaceIds=[],a=>a.result.views[0].segments.push(structuredClone(a.result.views[0].segments[0])),
+ ]){const artifact=facilityArtifact();edit(artifact);assert.equal(facilityProjection(artifact),null);}
+ assert.equal(facilityProjection(null),null);assert.equal(facilityProjection({}),null);
+});
+
+
+test('SAFER transport binds its actual extractor, exact HTML and expected USDOT without issuing provider requests',async()=>{
+ const draft=prepareAcquisitionDraft({...acquisitionInput(),format:'DOT_SAFER_HTML',documentJson:'<!doctype html>\r\n<table><tr><th>USDOT Number</th><td>1234</td></tr></table>\r\n',expectedUsdot:'1234'}),calls=[];
+ const api=new InstrumentApi({tenantId:tenant,origin:'http://localhost',fetcher:async(url,options)=>{calls.push({url:String(url),body:JSON.parse(options.body)});return Response.json(acquisitionReply(draft));}});
+ const reply=await api.acquire(draft);assert.equal(reply.job.transformation.id,'carrier.safer-extract');assert.equal(calls.length,1);assert.equal(calls[0].url,'http://localhost/api/pilot/acquire');
+ assert.equal(calls[0].body.documentJson,draft.documentJson);assert.equal(calls[0].body.expectedUsdot,'1234');assert.equal(Object.hasOwn(calls[0].body,'requestContext'),false);
+ const wrong=new InstrumentApi({tenantId:tenant,origin:'http://localhost',fetcher:async()=>{const reply=acquisitionReply(draft);reply.job.transformation={id:'acquisition.extract-noaa',version:'acquisition.extract-noaa.v1'};return Response.json(reply);}});
+ await assert.rejects(()=>wrong.acquire(draft),/reviewed extractor/);
+});
+
+test('facility projection refuses accessor/prototype and sparse collections without reading executable properties',()=>{
+ let invoked=0;const accessor=facilityArtifact();Object.defineProperty(accessor.result.views[0],'frame',{enumerable:true,get(){invoked++;return 'facility-local';}});assert.equal(facilityProjection(accessor),null);assert.equal(invoked,0);
+ const sparse=facilityArtifact();delete sparse.result.views[0].segments[0];assert.equal(facilityProjection(sparse),null);
+ const extra=facilityArtifact();extra.result.views[0].segments.url='https://never-fetch.example';assert.equal(facilityProjection(extra),null);
+ const custom=facilityArtifact();Object.setPrototypeOf(custom.result.views[0],{inherited:true});assert.equal(facilityProjection(custom),null);
+ const symbol=facilityArtifact();symbol.result.views[0][Symbol('untrusted')]=true;assert.equal(facilityProjection(symbol),null);
+ const large=facilityArtifact();large.result.views[0].bounds.max[0]=1e100;assert.equal(facilityProjection(large),null);
 });

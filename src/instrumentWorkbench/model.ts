@@ -1,4 +1,4 @@
-import type { AcquisitionDraft, Catalog, ComputeDraft, Inspection, InstrumentSpec, Json, JsonRecord, LoadedSource, NoaaRequestContext, NumericView, SourceReceipt, TracePoint } from './types';
+import type { AcquisitionDraft, Catalog, ComputeDraft, FacilityPreview, FacilityProjectionView, Inspection, InstrumentSpec, Json, JsonRecord, LoadedSource, NoaaRequestContext, NumericView, SourceReceipt, TracePoint } from './types';
 
 export const JSON_LIMITS = { bytes: 1_048_576, nodes: 20_000, depth: 24, array: 4096 } as const;
 export const ACQUISITION_MAX_BYTES = 40 * 1024;
@@ -122,6 +122,68 @@ export function inspectNumeric(value: Json): NumericView {
   visit(value, '', 0); return out;
 }
 
+/** Recognize only the native derived edge-projection profile; imported markup is never rendered. */
+export function facilityProjection(artifact: Json): FacilityPreview | null {
+  try {
+    if (!previewRecord(artifact) || artifact.contract !== 'facility.render-brief.receipt.v1'
+      || typeof artifact.tenantId !== 'string' || !ID.test(artifact.tenantId) || artifact.sourceLinkage !== 'DECLARED_REFERENCES'
+      || artifact.standing !== 'UNADMITTED' || artifact.authoritative !== false
+      || artifact.measurementSupportEstablished !== false || artifact.executionAuthorized !== false
+      || typeof artifact.partial !== 'boolean' || !stringList(artifact.sourceObservationIds)
+      || artifact.sourceObservationIds.length === 0 || !previewRecord(artifact.result)) return null;
+    const result = artifact.result;
+    if (result.projection !== 'ORTHOGRAPHIC_ALL_TRIANGLE_EDGES_NO_OCCLUSION'
+      || !previewList(result.views, 1, 3)) return null;
+    const views: FacilityProjectionView[] = [], ids = new Set<string>();
+    for (const value of result.views) {
+      if (!previewRecord(value) || !previewKeys(value, ['id','plane','axes','frame','coordinateUnit','bounds','segments'])) return null;
+      const plane = value.plane;
+      if (plane !== 'XY' && plane !== 'XZ' && plane !== 'YZ' || value.id !== `view-${plane.toLowerCase()}` || ids.has(String(value.id))) return null;
+      ids.add(String(value.id));
+      const expectedAxes = plane.toLowerCase().split('');
+      if (!previewList(value.axes, 2, 2) || value.axes.some((axis, index) => axis !== expectedAxes[index])
+        || typeof value.frame !== 'string' || value.frame.length > 128 || !ID.test(value.frame)
+        || !['m','cm','mm','ft'].includes(String(value.coordinateUnit))
+        || !previewRecord(value.bounds) || !previewKeys(value.bounds, ['min','max'])
+        || !previewPoint(value.bounds.min) || !previewPoint(value.bounds.max)
+        || !previewList(value.segments, 1, 4096)) return null;
+      const min = value.bounds.min as [number, number], max = value.bounds.max as [number, number];
+      if (min.some((number,index)=>number>max[index]) || ![max[0]-min[0], max[1]-min[1]].every(Number.isFinite)) return null;
+      const segments: FacilityProjectionView['segments'] = [], edgeIds = new Set<string>();
+      for (const item of value.segments) {
+        if (!previewRecord(item) || !previewKeys(item, ['id','from','to','sourceFaceIds'])
+          || typeof item.id !== 'string' || !ID.test(item.id) || edgeIds.has(item.id)
+          || !previewPoint(item.from) || !previewPoint(item.to)
+          || !stringList(item.sourceFaceIds) || item.sourceFaceIds.length === 0) return null;
+        if ([item.from, item.to].some(point => point.some((number, index) => number < min[index] || number > max[index]))) return null;
+        edgeIds.add(item.id);
+        segments.push({id:item.id,from:[...item.from],to:[...item.to],sourceFaceIds:[...item.sourceFaceIds]});
+      }
+      views.push({id:String(value.id), plane, axes:[...expectedAxes] as [string, string],frame:value.frame,
+        coordinateUnit:value.coordinateUnit as FacilityProjectionView['coordinateUnit'],bounds:{min:[...min],max:[...max]},segments});
+    }
+    return {partial:artifact.partial,sourceObservationIds:[...artifact.sourceObservationIds],views};
+  } catch { return null; }
+}
+
+function previewRecord(value: Json): value is JsonRecord {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)
+    || ![Object.prototype, null].includes(Object.getPrototypeOf(value)) || Object.getOwnPropertySymbols(value).length !== 0) return false;
+  return Object.values(Object.getOwnPropertyDescriptors(value)).every(descriptor => Object.hasOwn(descriptor, 'value') && descriptor.enumerable);
+}
+function previewKeys(value: JsonRecord, keys: string[]): boolean {
+  return Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+}
+function previewList(value: Json, minimum: number, maximum: number): value is Json[] {
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype || value.length < minimum || value.length > maximum
+    || Object.getOwnPropertySymbols(value).length !== 0 || Object.getOwnPropertyNames(value).length !== value.length+1) return false;
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  return Array.from({length:value.length},(_, index)=>descriptors[String(index)]).every(descriptor => descriptor && Object.hasOwn(descriptor, 'value') && descriptor.enumerable);
+}
+function previewPoint(value: Json): value is [number, number] {
+  return previewList(value, 2, 2) && value.every(number => typeof number === 'number' && Number.isFinite(number) && Math.abs(number) <= 1e9);
+}
+
 /** Playback only recognizes an explicitly oscillator-labelled retained result with ordered sample times. */
 export function oscillatorTrace(artifact: Json): TracePoint[] {
   if (artifact === null || typeof artifact !== 'object' || Array.isArray(artifact) || artifact.contract !== 'simulation.oscillator.receipt.v1') return [];
@@ -162,20 +224,27 @@ export function prepareDraft(spec: InstrumentSpec, payload: Json, tenantId: stri
 }
 
 /** Syntax inspection does not replace source-specific extraction or qualify document claims. */
-export function prepareAcquisitionDraft(input: {format: string; sourceId: string; documentJson: string; requestId: string; idempotencyKey: string; sourceReference: string; requestContextJson?: string}): AcquisitionDraft {
-  requireValue(input.format === 'USGS_GEOJSON' || input.format === 'NOAA_WATER_LEVEL', 'Select a supported source document format.');
+export function prepareAcquisitionDraft(input: {format: string; sourceId: string; documentJson: string; requestId: string; idempotencyKey: string; sourceReference: string; requestContextJson?: string; expectedUsdot?: string | null}): AcquisitionDraft {
+  requireValue(input.format === 'USGS_GEOJSON' || input.format === 'NOAA_WATER_LEVEL' || input.format === 'DOT_SAFER_HTML', 'Select a supported source document format.');
   identifier(input.sourceId); identifier(input.requestId); identifier(input.idempotencyKey);
   requireValue(input.idempotencyKey.length <= 128, 'Acquisition idempotency keys are limited to 128 characters.');
   requireValue(input.sourceId !== input.requestId, 'Source and extraction request need distinct observation identities.');
-  requireValue(typeof input.documentJson === 'string' && input.documentJson.length > 0, 'Load or paste a source JSON document.');
+  requireValue(typeof input.documentJson === 'string' && input.documentJson.length > 0, 'Load or paste a source document.');
   for (let i=0;i<input.documentJson.length;i++) {
     const code=input.documentJson.charCodeAt(i);
     if (code>=0xd800&&code<=0xdbff) { const next=input.documentJson.charCodeAt(++i); requireValue(next>=0xdc00&&next<=0xdfff, 'Raw source text contains an unpaired UTF-16 surrogate.'); }
     else requireValue(code<0xdc00||code>0xdfff, 'Raw source text contains an unpaired UTF-16 surrogate.');
   }
-  record(parseBoundedJson(input.documentJson, ACQUISITION_MAX_BYTES));
+  requireValue(new TextEncoder().encode(input.documentJson).length <= ACQUISITION_MAX_BYTES, 'Source document exceeds the 40 KiB acquisition size limit.');
+  if (input.format !== 'DOT_SAFER_HTML') record(parseBoundedJson(input.documentJson, ACQUISITION_MAX_BYTES));
   requireValue(input.sourceReference.length <= 2048 && !/[\u0000-\u001f\u007f]/.test(input.sourceReference), 'The declared source reference must be bounded text without control characters.');
   const draft: AcquisitionDraft = {format: input.format, sourceId: input.sourceId, documentJson: input.documentJson, requestId: input.requestId, idempotencyKey: input.idempotencyKey, sourceReference: input.sourceReference || null};
+  requireValue(input.expectedUsdot === undefined || input.format === 'DOT_SAFER_HTML', 'Expected USDOT identity is supported only for SAFER HTML documents.');
+  if (input.format === 'DOT_SAFER_HTML') {
+    const expected = input.expectedUsdot ?? '';
+    requireValue(typeof expected === 'string' && (expected === '' || /^[1-9][0-9]{0,8}$/.test(expected)), 'Expected USDOT must be a canonical positive identifier of one to nine digits, or unknown.');
+    draft.expectedUsdot = expected || null;
+  }
   if (input.requestContextJson?.trim()) {
     requireValue(input.format === 'NOAA_WATER_LEVEL', 'Request context is supported only for NOAA documents.');
     const raw = record(parseBoundedJson(input.requestContextJson, 4096));

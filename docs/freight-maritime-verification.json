@@ -1,0 +1,354 @@
+{
+  "contract": "freight-maritime-verification.v1",
+  "date": "2026-10-27",
+  "baseRevision": "24b249ef4d267714ead761819d3a213ea2579581",
+  "scope": "Bounded native integration over this base, not a whole-donor port or production release. Payload digest binds exact tested worker inputs.",
+  "backend": {
+    "runtime": "Node22.23.4",
+    "tests": 894,
+    "passed": 892,
+    "skipped": 2,
+    "failed": 0,
+    "durationMs": 108325.733341,
+    "integration": "Real password-authenticated PostgreSQL16.10 and encrypted SeaweedFS3.97 S3-compatible storage; every operational contract and isolated worker.",
+    "captureFormats": [
+      "USGS_GEOJSON",
+      "NOAA_WATER_LEVEL",
+      "DOT_SAFER_HTML"
+    ]
+  },
+  "frontend": {
+    "passed": 345,
+    "failed": 0,
+    "productionBuild": "passed"
+  },
+  "backendProductionBuild": "passed",
+  "standaloneEntrypoints": {
+    "checked": 87,
+    "missing": 0,
+    "changed": 0
+  },
+  "reportsPassed": 7,
+  "pythonPassed": 2,
+  "nodeWorker": {
+    "result": "passed",
+    "node": "v22.23.4",
+    "nodeBinarySha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90",
+    "dockerBuildDefinitionSha256": {
+      "Dockerfile.node": "48f80674436dced30bc81083ec1ba7925fb1a2bcbe4db2d5615d776736f25e21",
+      ".dockerignore": "4dd4b9143ecd79aeb7a525d448783e26a74f8cd4d773da69dfb61dd540a07563"
+    },
+    "runtimePayloadSha256": "df77e462104e49d0633459a3d9e8cea373bf4c74e014ae350de1bcbd5ecfe6ea",
+    "runtimePayloadFileCount": 292,
+    "registeredNodeTransformationsPassed": 84,
+    "newNodeTransformationsPassed": [
+      "carrier.safer-extract",
+      "facility.obj-profile",
+      "facility.render-brief",
+      "logistics.eta-window",
+      "logistics.geofence-transitions",
+      "maritime.domain-encounters",
+      "maritime.replay-window",
+      "maritime.ship-domain",
+      "simulation.ship-step"
+    ],
+    "stagedPayloadUnchanged": true,
+    "repositoryRuntimePayloadMatchesStage": true,
+    "scope": "Fresh npmci --omit=dev closure and exact COPY-selected Dockerfile Node payload under actual Node22 CLI. This is not a built container, deployed fleet, native Python/Rust/Julia execution or live-system qualification."
+  },
+  "focusedWorkerTests": {
+    "passed": 96,
+    "failed": 0,
+    "skipped": 0,
+    "sourceSha256": {
+      "freight-eta.test.ts": "e8ad73e95a917e05e2bd2a193cf5d5f25ca5e4c0591e114a56f8100c05015966",
+      "facility-render.test.ts": "18230cbd1ad72153a74995eb9ffa3fd8ce531bf5f94b653c73925773e151b8d7",
+      "vessel-domain.test.ts": "b579d16651ba8e025936973ac75798f7c7320d61163353223d651d26a9066458",
+      "carrier-safer.test.ts": "e210bcdd57bd101fab0fa694684e8f6e50ce63e3b2e04b77543c2a1c08c44a85",
+      "ship-replay.test.ts": "6aa13b2c44ddeceaa79c45bf6590d5418166a0bdb935dc70dfe1db8353440a63",
+      "acquisition-capture.test.ts": "7b2ae8ad7ca5b5134f649a09daf479921a092b136ffd2797259834a3152cf74e"
+    }
+  },
+  "localTwinImage": {
+    "tag": "orphic-instrument-twin:freight-20261027",
+    "imageId": "sha256:a2030ddeea47919e539bb1798ae8fbee54473faf39ec15a8fe723b6273c44faf",
+    "user": "101",
+    "readOnlyNetworkNoneNginxCheck": "passed",
+    "workbenchAssetSha256": "571939d43c8e1bbd84bfd29b0b7f74bc4b3dc277f40a073367c642ca041f5b47",
+    "published": false,
+    "promoted": false
+  },
+  "independentChecks": {
+    "etaInteger": {
+      "result": "passed",
+      "cases": 300,
+      "reference": "Independent Python exact Fraction distance/speed/dwell arithmetic and integer calendar epochs",
+      "outwardCalendarBoundViolations": 0,
+      "maxEndpointExpansionMs": 1.0,
+      "runtime": "v22.23.4",
+      "scope": "Conditional numerical interval arithmetic only; no empirical ETA, carrier API or physical arrival qualification."
+    },
+    "etaBinary64": {
+      "result": "passed",
+      "cases": 400,
+      "reference": "Exact rational arithmetic over input binary64 values (fractions.Fraction); independent exact millisecond calendar offsets",
+      "maxOutwardSlackSeconds": 8.875019600153635e-11,
+      "failures": [],
+      "scope": "Conditional distance/speed/dwell arithmetic and outward endpoints, not calibrated ETA accuracy.",
+      "temporalConflictIndexRecheck": {
+        "result": "passed",
+        "earlierEventsBeforeInvalidFutureRecord": 2,
+        "earlierEventsAfterInvalidFutureRecord": 2,
+        "invalidRecordHeld": true
+      }
+    },
+    "vessel": {
+      "result": "passed",
+      "cases": 160,
+      "contacts": 36,
+      "reference": "Independent complex heading transform, NumPy quadratic boundary roots over all four asymmetric ellipses, and SciPy bounded scalar minimization",
+      "maxEndpointErrorSeconds": 6.536993168992922e-13,
+      "maxNormalizedMinimumError": 1.1368683772161603e-13,
+      "runtime": "v22.23.4",
+      "scope": "Finite declared point-domain geometry only; no continuous navigation, COLREG, vessel/hardware safety or physical measurement qualification."
+    },
+    "facility": {
+      "result": "passed",
+      "cases": 120,
+      "reference": "Independent NumPy cross-product area and direct axis/edge projection over random 3D triangles, including unused vertices and four declared units",
+      "maxAreaAbsoluteError": 1.8189894035458565e-12,
+      "projectedNumericComparisons": 5760,
+      "scope": "Numerical/profile cross-check only, not CAD topology, physical dimensions, image quality, structural safety or donor execution."
+    },
+    "ship": {
+      "result": "passed",
+      "reference": "Independent Python direct EN rotation and Euclidean kinematic/reward calculations",
+      "cases": 200,
+      "replayCases": 100,
+      "stepCases": 100,
+      "numericComparisons": 1000,
+      "maxAbsoluteError": 1.1368683772161603e-13,
+      "scope": "Model arithmetic reference only; no policy learning, physical dynamics, collision avoidance or sensor qualification."
+    },
+    "saferHtml": {
+      "result": "passed",
+      "rawContextFalseExtractionRegressions": [
+        {
+          "prefix": "<script>literal</ script>",
+          "refused": true,
+          "reason": "Unterminated inert raw-text block."
+        },
+        {
+          "prefix": "<script>literal< /script>",
+          "refused": true,
+          "reason": "Unterminated inert raw-text block."
+        },
+        {
+          "prefix": "<script>literal< / script>",
+          "refused": true,
+          "reason": "Unterminated inert raw-text block."
+        },
+        {
+          "prefix": "<template><script>const x=\"</template>\";",
+          "refused": true,
+          "reason": "Unterminated inert raw-text block."
+        },
+        {
+          "prefix": "<template><!-- hidden </template>",
+          "refused": true,
+          "reason": "Unterminated inert template comment."
+        },
+        {
+          "prefix": "<script><!--<script></script>",
+          "refused": true,
+          "reason": "Script escape/comment syntax exceeds the supported inert profile."
+        }
+      ],
+      "ordinaryProfile": "EXTRACTED",
+      "sourceSha256": "40c6ebc5e61ac90d2c101d46f901b6417123fb3b85686d0f297e7e8842184596",
+      "scope": "Independent native refutations checked against actual Chromium zero-table HTML contexts; no FMCSA provider or source-truth qualification."
+    }
+  },
+  "browser": {
+    "capturePreviewRaces": {
+      "result": "passed",
+      "checks": [
+        "local SAFER HTML load preserves BOM/CRLF text without executing markup, API calls or external fetches",
+        "capture review binds exact original bytes and expected USDOT; cancellation writes nothing",
+        "same-origin exact capture retains review after failure and reuses identical IDs/key/body on retry without automatic status polling",
+        "queued SAFER run is inspected only through an explicit scoped status read",
+        "unknown expected USDOT remains explicit null rather than guessed from HTML",
+        "all three actual native facility views render numeric SVG edges with frame/unit/source-face labels while exact artifact and unauthenticated import custody remain intact",
+        "facility projection and SAFER form fit 1500/390/320 pixel layouts without horizontal overflow",
+        "a late SAFER capture response cannot restore cleared facility geometry, old tenant receipts or source identity drafts",
+        "a pending HTML file read cannot restore source text after the tenant changes"
+      ],
+      "pageErrors": [],
+      "outboundRequests": [],
+      "binding": {
+        "chromium": "154.0.8037.57",
+        "asset": "./assets/instruments-BRg7iPdq.js",
+        "assetSha256": "571939d43c8e1bbd84bfd29b0b7f74bc4b3dc277f40a073367c642ca041f5b47"
+      },
+      "scope": "Actual source-computed facility receipt through local imported-result UI; controlled synthetic same-origin acquisition responses test client review/retry/format/byte binding. No live provider, PostgreSQL/S3 execution, tenant authentication or production deployment is established by this browser check.",
+      "apiCallCount": 4
+    },
+    "nativeReceipts": {
+      "result": "passed",
+      "checks": [
+        {
+          "id": "logistics.eta-window",
+          "outputSchema": "logistics.eta-window.receipt.v1",
+          "actualOutputSha256": "15db2a49baf5e13a2de2e8ddd6b1f1d2c0682eefab7bf4023e990fc28e92ec82",
+          "wrapperSha256": "e607e89b3dad2b0e5c5655f016a13cabc9f6fb0c1be83cb0a59e888ec722d036",
+          "scalars": 35,
+          "matrices": 0,
+          "tables": 0,
+          "renderedNumericCells": 4,
+          "sourceReferences": 1,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "logistics.geofence-transitions",
+          "outputSchema": "logistics.geofence-transitions.receipt.v1",
+          "actualOutputSha256": "9a21c183fd93f4148eead8a68b550759ddf63c79fa6bdb76f68a284e3d17c8af",
+          "wrapperSha256": "bc709ae1cd19055008dfad0412b2524199a66d984bb327c87e7a79857a4efdb3",
+          "scalars": 34,
+          "matrices": 0,
+          "tables": 2,
+          "renderedNumericCells": 0,
+          "sourceReferences": 4,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "facility.obj-profile",
+          "outputSchema": "facility.obj-profile.receipt.v1",
+          "actualOutputSha256": "d4cc56f8b7c35575cb5932e5ac4aa6871ff88d82f2af11bcea99eb62e395073c",
+          "wrapperSha256": "31ae233bfb9d7200eb953fb40c06839a64d367613dc62946898cda4da6c8a7db",
+          "scalars": 50,
+          "matrices": 1,
+          "tables": 1,
+          "renderedNumericCells": 24,
+          "sourceReferences": 1,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "facility.render-brief",
+          "outputSchema": "facility.render-brief.receipt.v1",
+          "actualOutputSha256": "d77112f2f5dc182479d4192a3b8f90f839441b0db432e2d2705e39f8512bcb00",
+          "wrapperSha256": "2aaaac1dc8ff1f7893589be7e678204c7c7fa92fb4d366c3be30869875b91175",
+          "scalars": 56,
+          "matrices": 1,
+          "tables": 3,
+          "renderedNumericCells": 30,
+          "sourceReferences": 2,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "maritime.ship-domain",
+          "outputSchema": "maritime.ship-domain.receipt.v1",
+          "actualOutputSha256": "a7e248cbaac12cee0cf4f53c2015d00e1703bf7da31b2cf630a5acfc95518655",
+          "wrapperSha256": "f604202980108250d0ce2e11812f828c0f3db826e0462c878478de6b8872f039",
+          "scalars": 45,
+          "matrices": 0,
+          "tables": 1,
+          "renderedNumericCells": 20,
+          "sourceReferences": 4,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "maritime.domain-encounters",
+          "outputSchema": "maritime.domain-encounters.receipt.v1",
+          "actualOutputSha256": "5dd421331c7e9bb6512d2213d6acaadaf2b5fbd5528ba589b313deb8d078b588",
+          "wrapperSha256": "40448c6a5a3236dad66829551ef400937c8160903b9c661763aa84d339629d5d",
+          "scalars": 45,
+          "matrices": 0,
+          "tables": 1,
+          "renderedNumericCells": 21,
+          "sourceReferences": 4,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "carrier.safer-extract",
+          "outputSchema": "carrier.safer-extract.receipt.v1",
+          "actualOutputSha256": "baf263179d51477a542aa744409699e742ff91dfec5a02d92bf49e9cb17b1ff1",
+          "wrapperSha256": "6018c24be68fd5229ca17c4bfd6cceb19f4b8082a8ba52014c9428bbb2970764",
+          "scalars": 68,
+          "matrices": 0,
+          "tables": 8,
+          "renderedNumericCells": 26,
+          "sourceReferences": 1,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "maritime.replay-window",
+          "outputSchema": "maritime.replay-window.receipt.v1",
+          "actualOutputSha256": "6f848efbc4a3aefd7dcc72801eab3dbd4d449c276da0be037c2da4ce955c52fd",
+          "wrapperSha256": "36b704c5cb725c67fe5e644cb3e842f53b2f791b44270a5f97bb5ee3033aa3a5",
+          "scalars": 38,
+          "matrices": 0,
+          "tables": 2,
+          "renderedNumericCells": 3,
+          "sourceReferences": 2,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        },
+        {
+          "id": "simulation.ship-step",
+          "outputSchema": "simulation.ship-step.receipt.v1",
+          "actualOutputSha256": "92e7abfc163ec09b81171baefcf378f0af5c078d1f4bafabfde7eafcffd763de",
+          "wrapperSha256": "08f2fcc77da4734c9d87f1634bbea1272b213481c1b1d45c93fe6645c45646e6",
+          "scalars": 78,
+          "matrices": 0,
+          "tables": 0,
+          "renderedNumericCells": 29,
+          "sourceReferences": 3,
+          "standing": "UNADMITTED",
+          "origin": "imported",
+          "exactArtifactPreserved": true
+        }
+      ],
+      "pageErrors": [],
+      "outboundRequests": [],
+      "binding": {
+        "chromium": "154.0.8037.57",
+        "nativeEntrypointSha256": {
+          "src/logistics/freight-eta.ts": "ea85a0d46c1328842ca2e8c8d00de8e406adb64df44157427b936d17284f3528",
+          "src/scientific/facility-render.ts": "5d90cdd7beda1cef47e381ef7f0421bc69f24dea426f24ff21911c9742c51dc6",
+          "src/logistics/vessel-domain.ts": "e27740b8bb374846ff6dfb71c16e80688b23552ce061bc334b00182443913fd9",
+          "src/logistics/carrier-safer.ts": "40c6ebc5e61ac90d2c101d46f901b6417123fb3b85686d0f297e7e8842184596",
+          "src/scientific/ship-replay.ts": "fed649aa07fc744da958c6b7502b717c308e71c22e5def033f089bb8e4332e58"
+        },
+        "entrySha256": "5b64d9ed82c00d74d52741296367511b4ece4bfe77bfdd3b6ffe12bc17ebfadc",
+        "asset": "./assets/instruments-BRg7iPdq.js",
+        "assetSha256": "571939d43c8e1bbd84bfd29b0b7f74bc4b3dc277f40a073367c642ca041f5b47"
+      },
+      "scope": "Actual source computations for all nine new methods rendered in the existing production-built INSTRUMENTS UI via local result-file import. Job/result envelopes are synthetic display fixtures with unauthenticated import custody, not live gateway/PostgreSQL/S3/worker or production deployment evidence. No source edits/builds/dependency installations.",
+      "apiCallCount": 0
+    }
+  },
+  "sourceEntrypointSha256": {
+    "src/logistics/freight-eta.ts": "ea85a0d46c1328842ca2e8c8d00de8e406adb64df44157427b936d17284f3528",
+    "src/scientific/facility-render.ts": "5d90cdd7beda1cef47e381ef7f0421bc69f24dea426f24ff21911c9742c51dc6",
+    "src/logistics/vessel-domain.ts": "e27740b8bb374846ff6dfb71c16e80688b23552ce061bc334b00182443913fd9",
+    "src/logistics/carrier-safer.ts": "40c6ebc5e61ac90d2c101d46f901b6417123fb3b85686d0f297e7e8842184596",
+    "src/scientific/ship-replay.ts": "fed649aa07fc744da958c6b7502b717c308e71c22e5def033f089bb8e4332e58",
+    "src/pilot/acquisition-capture.ts": "c5dcee1a15370e5c2744b0e7a116078332bd3bf3bb477f7b12e3d1654fc3b8cd",
+    "src/platform/freight-maritime-sources.ts": "2b01a5ec3c83fd5746421329c9dc0724c7807d97f090c1c11e1626481a72981f"
+  }
+}

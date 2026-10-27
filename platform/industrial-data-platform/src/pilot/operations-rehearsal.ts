@@ -28,6 +28,11 @@ import { windRouteRehearsalCases } from "./wind-route-rehearsal"
 import { cooperativeFleetRehearsalCases } from "./cooperative-fleet-rehearsal"
 import { telemetryAnalysisRehearsalCases } from "./telemetry-analysis-rehearsal"
 import { manifoldGeometryRehearsalCases } from "./manifold-geometry-rehearsal"
+import { freightEtaRehearsalCases } from "./freight-eta-rehearsal"
+import { facilityRenderRehearsalCases } from "./facility-render-rehearsal"
+import { vesselDomainRehearsalCases } from "./vessel-domain-rehearsal"
+import { carrierSaferRehearsalCases } from "./carrier-safer-rehearsal"
+import { shipReplayRehearsalCases } from "./ship-replay-rehearsal"
 
 const TENANT = "pilot-huron-south"
 const AT = "2026-10-27T12:00:00.000Z"
@@ -64,6 +69,11 @@ export function operationsRehearsalCases(): PilotRehearsalCase[] {
     ...cooperativeFleetRehearsalCases(),
     ...telemetryAnalysisRehearsalCases(),
     ...manifoldGeometryRehearsalCases(),
+    ...freightEtaRehearsalCases(),
+    ...facilityRenderRehearsalCases(),
+    ...vesselDomainRehearsalCases(),
+    ...carrierSaferRehearsalCases(),
+    ...shipReplayRehearsalCases(),
   ]
 }
 

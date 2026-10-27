@@ -39,6 +39,11 @@ import { WIND_ROUTE_TRANSFORMATIONS, executeWindRoute } from "../logistics/wind-
 import { COOPERATIVE_FLEET_TRANSFORMATIONS, executeCooperativeFleet } from "../logistics/cooperative-fleet"
 import { TELEMETRY_ANALYSIS_TRANSFORMATIONS, executeTelemetryAnalysis } from "./telemetry-analysis"
 import { MANIFOLD_GEOMETRY_TRANSFORMATIONS, executeManifoldGeometry } from "../scientific/manifold-geometry"
+import { FREIGHT_ETA_TRANSFORMATIONS, executeFreightEta } from "../logistics/freight-eta"
+import { FACILITY_RENDER_TRANSFORMATIONS, executeFacilityRender } from "../scientific/facility-render"
+import { VESSEL_DOMAIN_TRANSFORMATIONS, executeVesselDomain } from "../logistics/vessel-domain"
+import { CARRIER_SAFER_TRANSFORMATIONS, executeCarrierSafer } from "../logistics/carrier-safer"
+import { SHIP_REPLAY_TRANSFORMATIONS, executeShipReplay } from "../scientific/ship-replay"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
@@ -63,6 +68,11 @@ export const OPERATIONS_TRANSFORMATIONS = {
   ...COOPERATIVE_FLEET_TRANSFORMATIONS,
   ...TELEMETRY_ANALYSIS_TRANSFORMATIONS,
   ...MANIFOLD_GEOMETRY_TRANSFORMATIONS,
+  ...FREIGHT_ETA_TRANSFORMATIONS,
+  ...FACILITY_RENDER_TRANSFORMATIONS,
+  ...VESSEL_DOMAIN_TRANSFORMATIONS,
+  ...CARRIER_SAFER_TRANSFORMATIONS,
+  ...SHIP_REPLAY_TRANSFORMATIONS,
   "logistics.supply-chain-risk": {
     version: "logistics.supply-chain-risk.v1", entrypoint: "src/logistics/donor-risk.ts",
     inputSchema: "logistics.supply-chain-risk.request.v1", outputSchema: "logistics.supply-chain-risk.v1",
@@ -147,6 +157,7 @@ export type OperationsTransformationId = keyof typeof OPERATIONS_TRANSFORMATIONS
 export const OPERATIONS_PACKAGE_LIBRARIES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "spatial.crs-project": { proj4: "2.22.0" },
   "spatial.geofence-evidence": { "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
+  "logistics.geofence-transitions": { "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
   "instrumentation.investigate": { proj4: "2.22.0", "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
   "instrumentation.replay-check": { proj4: "2.22.0", "@turf/boolean-point-in-polygon": "7.4.0", "@turf/line-intersect": "7.4.0" },
 }
@@ -213,6 +224,11 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
   else if (Object.hasOwn(COOPERATIVE_FLEET_TRANSFORMATIONS, id)) value = executeCooperativeFleet(id, payload)
   else if (Object.hasOwn(TELEMETRY_ANALYSIS_TRANSFORMATIONS, id)) value = executeTelemetryAnalysis(id, payload)
   else if (Object.hasOwn(MANIFOLD_GEOMETRY_TRANSFORMATIONS, id)) value = executeManifoldGeometry(id, payload)
+  else if (Object.hasOwn(FREIGHT_ETA_TRANSFORMATIONS, id)) value = executeFreightEta(id, payload)
+  else if (Object.hasOwn(FACILITY_RENDER_TRANSFORMATIONS, id)) value = executeFacilityRender(id, payload)
+  else if (Object.hasOwn(VESSEL_DOMAIN_TRANSFORMATIONS, id)) value = executeVesselDomain(id, payload)
+  else if (Object.hasOwn(CARRIER_SAFER_TRANSFORMATIONS, id)) value = executeCarrierSafer(id, payload)
+  else if (Object.hasOwn(SHIP_REPLAY_TRANSFORMATIONS, id)) value = executeShipReplay(id, payload)
   else if (id === "instrumentation.investigate") value = executeInstrumentationInvestigation(payload, tenantId, OPERATIONS_TRANSFORMATIONS,
     (childId, childPayload, childTenant) => {
       if (!isOperationsTransformation(childId) || childId === "instrumentation.investigate") throw new FoundationError("compute-contract", "Investigation requires a nonrecursive registered local operation.")

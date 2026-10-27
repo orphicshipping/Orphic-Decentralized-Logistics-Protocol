@@ -33,6 +33,28 @@ test("NOAA capture retains explicitly unknown context without inventing UTC, dat
   assert.deepEqual(declared.payload.requestContext, context)
 })
 
+test("SAFER HTML capture preserves raw bytes and explicit carrier identity without interpreting markup", () => {
+  const raw = '\ufeff<!doctype html>\r\n<table><tr><th>USDOT Number:</th><td>1234567</td></tr></table>\r\n'
+  const input = { ...fixture(), format: "DOT_SAFER_HTML", documentJson: raw, expectedUsdot: "1234567" }
+  const before = structuredClone(input), result = prepareAcquisitionCapture("tenant-a", input)
+  assert.deepEqual(input, before)
+  assert.deepEqual(result, prepareAcquisitionCapture("tenant-a", input))
+  assert.equal(result.spec.id, "carrier.safer-extract")
+  assert.equal(result.sourceObservation.rawDocumentHtml, raw)
+  assert.equal(result.payload.rawDocumentHtml, raw)
+  assert.equal(result.payload.operationId, input.requestId)
+  assert.equal(result.payload.expectedUsdot, "1234567")
+  assert.equal(result.rawDigest, `sha256:${sha256(Buffer.from(raw, "utf8"))}`)
+  assert.equal(Object.hasOwn(result.payload, "rawDocumentJson"), false)
+  assert.equal(Object.hasOwn(result.payload, "extractionId"), false)
+  assert.equal(prepareAcquisitionCapture("tenant-a", { ...input, expectedUsdot: null }).payload.expectedUsdot, null)
+  for (const expectedUsdot of ["0", "01", "-1", "1.2", "1".repeat(10), 1234567, {}]) {
+    assert.throws(() => prepareAcquisitionCapture("tenant-a", { ...input, expectedUsdot }))
+  }
+  assert.throws(() => prepareAcquisitionCapture("tenant-a", { ...input, requestContext: {} }))
+  assert.throws(() => prepareAcquisitionCapture("tenant-a", { ...fixture(), expectedUsdot: "1234567" }))
+})
+
 test("capture rejects ambiguous source/request identity, foreign fields, metadata and malformed Unicode before retaining claims", () => {
   for (const fields of [
     { requestId: "obs-capture-source" }, { tenantId: "foreign-tenant" }, { format: "REMOTE_FETCH" },

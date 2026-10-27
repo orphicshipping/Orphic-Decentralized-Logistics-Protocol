@@ -4,6 +4,7 @@ import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
 import { CONTROL_PROTOCOL_SOURCE, CONTROL_PROTOCOL_SYSTEMS } from "@/platform/control-protocol-systems"
 import { NATIVE_DOMAIN_SOURCE_INVENTORY, NATIVE_DOMAIN_SOURCES } from "@/platform/native-domain-sources"
+import { FREIGHT_MARITIME_SOURCE_INVENTORY, FREIGHT_MARITIME_SOURCES } from "@/platform/freight-maritime-sources"
 import { scalingTransformationCatalog } from "@/scaling/catalog"
 import { PostgresComputeStore } from "@/scaling/postgres"
 
@@ -22,10 +23,10 @@ export async function GET(request: Request) {
       inputSchema: item.inputSchema, outputSchema: item.outputSchema, sourceDigest: item.sourceDigest,
       network: item.network, libraries: item.libraries, resources: item.resources, outputAdmission: item.outputAdmission,
     }))
-    const systems = [...CONTROL_PROTOCOL_SYSTEMS, ...NATIVE_DOMAIN_SOURCES]
+    const systems = [...CONTROL_PROTOCOL_SYSTEMS, ...NATIVE_DOMAIN_SOURCES, ...FREIGHT_MARITIME_SOURCES]
     const body = {
       contract: "instrumentation.local-catalog.v1", tenantId: principal.tenantId,
-      sourceInventory: CONTROL_PROTOCOL_SOURCE, nativeSourceInventory: NATIVE_DOMAIN_SOURCE_INVENTORY, systems, transformations,
+      sourceInventory: CONTROL_PROTOCOL_SOURCE, nativeSourceInventory: NATIVE_DOMAIN_SOURCE_INVENTORY, freightSourceInventory: FREIGHT_MARITIME_SOURCE_INVENTORY, systems, transformations,
       executionSurface: "/api/pilot/compute", requestRetentionSurface: "/api/pilot/observations",
       authority: "DESCRIPTIVE_MANIFEST", executionAuthorized: false,
       limitations: ["Installed source capabilities are separate from deployed worker/image availability.",

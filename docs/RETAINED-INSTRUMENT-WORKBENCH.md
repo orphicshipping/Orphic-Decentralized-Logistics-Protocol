@@ -3,8 +3,8 @@
 The pasted CIW specification now has seven additional built-in operations and a
 browser workbench over the existing Orphic evidence, computation and storage
 services. The oscillator belongs to CIW; it is not counted as another repository.
-The catalogue contains **78 transformations: 75 Node and three other runtimes**;
-**67 operational contracts** use exact retained request/source custody.
+The catalogue contains **87 transformations: 84 Node and three other runtimes**;
+**76 operational contracts** use exact retained request/source custody.
 
 Open `instrument-workbench.html` through the authenticated twin gateway, or choose
 **INSTRUMENTS** in the twin's command bar. Existing twin, scene and industrial
