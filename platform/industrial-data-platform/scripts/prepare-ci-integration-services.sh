@@ -22,15 +22,15 @@ BEGIN
   END IF;
 END $$;
 SELECT format('CREATE DATABASE %I', name)
-FROM unnest(ARRAY['ledger_api_rehearsal','ledger_replay_rehearsal','ledger_catalog_rehearsal']) AS name
+FROM unnest(ARRAY['ledger_api_rehearsal','ledger_replay_rehearsal','ledger_catalog_rehearsal','ledger_acquire_rehearsal']) AS name
 WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = name)
 \gexec
 SQL
 
 docker run -d --name closure-ci-s3 -p 127.0.0.1:59000:8333 \
-  --tmpfs /data:size=128m \
+  --tmpfs /data:size=256m \
   chrislusf/seaweedfs:3.97@sha256:bb05d66d2963b1cc48073190781c3dd29e2c4c88a2ae2986bf58e38c86d89c6e \
-  server -dir=/data -s3 -master.volumeSizeLimitMB=1 -volume.max=20 \
+  server -dir=/data -s3 -master.volumeSizeLimitMB=1 -volume.max=128 \
   -ip=127.0.0.1 -ip.bind=0.0.0.0 >/dev/null
 for attempt in {1..30}; do
   if curl --fail --silent --output /dev/null http://127.0.0.1:59000/; then exit 0; fi

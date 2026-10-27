@@ -69,7 +69,7 @@ function main(): void {
 function appFiles(): string[] {
   return ["/app/server.js", "/app/package.json", "/app/.next/static", "/app/public",
     "/app/src/pilot/operations-compute.ts", "/app/src/platform/control-protocol-systems.ts",
-    "/app/src/app/api/pilot/replay/route.ts", "/app/python/stac_observation.py",
+    "/app/src/app/api/pilot/replay/route.ts", "/app/src/app/api/pilot/acquire/route.ts", "/app/python/stac_observation.py",
     "/app/rust/spatial-index/src/main.rs", "/app/julia/corridor_delay.jl"]
 }
 

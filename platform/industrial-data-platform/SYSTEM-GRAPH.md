@@ -216,7 +216,7 @@ flowchart TD
 | Capability | State | Current evidence | Completion boundary |
 |---|---|---|---|
 | Transformation laws | ✅ PRESENT | Domain, result, provenance, invariants, and invalidation conditions are enforced | It is a concrete contract system, not a general theorem engine. |
-| Transformation registry | ✅ PRESENT | Fifty-nine Node, Python, Rust, and Julia contracts carry immutable versions, source/image digests, resource declarations, partial-input rules, and forced unadmitted outputs. Compose enforces runtime-level CPU, memory and process ceilings around single-job secret-free executors; contract `timeoutMs` is enforced per job. | `cpuMillis`, `memoryMiB`, and `maxConcurrency` remain scheduling/capacity declarations rather than exact per-process cgroups or local parallelism controls. Registry manifests, scans, signatures, and promotion remain unevidenced. |
+| Transformation registry | ✅ PRESENT | Sixty-eight Node, Python, Rust, and Julia contracts carry immutable versions, source/image digests, resource declarations, partial-input rules, and forced unadmitted outputs. Compose enforces runtime-level CPU, memory and process ceilings around single-job secret-free executors; contract `timeoutMs` is enforced per job. | `cpuMillis`, `memoryMiB`, and `maxConcurrency` remain scheduling/capacity declarations rather than exact per-process cgroups or local parallelism controls. Registry manifests, scans, signatures, and promotion remain unevidenced. |
 | Compute control plane | 🟡 BOUNDED | PostgreSQL leases, RLS, service roles, quotas, retries, dead letters, typed lineage, tenant-scoped cache, cost ledger, audit chain, outbox, and clean bootstrap are exercised; behavioral cross-tenant coverage exists for the quota/action/audit/review/read subset | A fresh all-policy probe, hosted sizing, multi-node load, and managed service configuration remain open. |
 | Python STAC bridge | ✅ PRESENT | Pydantic validates STAC and emits Observation v2 plus optional spatial bounds | Asset bytes remain separate from catalog metadata. |
 | Rust spatial index | ✅ PRESENT | `rstar` returns bounded, same-frame, lineage-preserving views | Views are explicitly non-authoritative. |
@@ -401,7 +401,7 @@ flowchart LR
 | SemSegBuoyShip source | ⚪ ABSENT | Upload exceeded the transfer limit; source, rights, model and accuracy unreviewed |
 | Autonomous-fleet and LiDAR super-resolution donors | ⚪ ABSENT | Three uploads exceeded transfer limits; contents and licensing remain unreviewed |
 
-See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 59 transformations, including 56 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
+See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 68 transformations, including 65 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
 
 The second group's [simulation/scientific integration](../../docs/SCIENTIFIC-SIMULATION-INTEGRATION.md) and [archive provenance](../../docs/DONOR-WAVE2-PROVENANCE.md) record the native runtime and source availability boundaries.
 

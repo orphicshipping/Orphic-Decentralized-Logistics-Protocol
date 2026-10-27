@@ -1,4 +1,4 @@
-# Included only by the four exact instrument API locations.
+# Included only by the five exact instrument API locations.
 if ($http_origin != $instrument_required_origin) { return 403; }
 if ($instrument_json_allowed = 0) { return 415; }
 

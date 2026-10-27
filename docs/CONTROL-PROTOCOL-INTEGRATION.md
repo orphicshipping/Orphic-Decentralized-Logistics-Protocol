@@ -3,8 +3,8 @@
 The Control Protocol atlas now maps to local Orphic mechanisms. Twenty-two new
 Node transformations extend the existing governed platform: twenty numerical or
 domain methods, one exact rational constraint method and one bounded investigation
-composition. The current catalogue has **59 registered transformations: 56 Node, one Python, one
-Rust and one Julia**, with **48 operational contracts** using exact retained
+composition. The current catalogue has **68 registered transformations: 65 Node, one Python, one
+Rust and one Julia**, with **57 operational contracts** using exact retained
 request custody. The new implementations load no donor service, plugin or remote
 numerical endpoint. Existing PostgreSQL and encrypted object storage remain the
 shared persistence services.

@@ -17,6 +17,11 @@ import { dynamicsReferenceRehearsalCases } from "./dynamics-reference-rehearsal"
 import { instrumentExchangeRehearsalCases } from "./instrument-exchange-rehearsal"
 import { instrumentWorkflowRehearsalCases } from "./instrument-workflows-rehearsal"
 import { instrumentReplayRehearsalCases } from "./instrument-replay-rehearsal"
+import { acquisitionExtractorRehearsalCases } from "./acquisition-extractors-rehearsal"
+import { acquisitionPlanRehearsalCases } from "./acquisition-plans-rehearsal"
+import { acquisitionScienceRehearsalCases } from "./acquisition-science-rehearsal"
+import { acquisitionBridgeRehearsalCases } from "./acquisition-bridge-rehearsal"
+import { correctionImpactRehearsalCases } from "./correction-impact-rehearsal"
 
 const TENANT = "pilot-huron-south"
 const AT = "2026-10-27T12:00:00.000Z"
@@ -42,6 +47,11 @@ export function operationsRehearsalCases(): PilotRehearsalCase[] {
     ...instrumentExchangeRehearsalCases(),
     ...instrumentWorkflowRehearsalCases(),
     ...instrumentReplayRehearsalCases(),
+    ...acquisitionExtractorRehearsalCases(),
+    ...acquisitionPlanRehearsalCases(),
+    ...acquisitionScienceRehearsalCases(),
+    ...acquisitionBridgeRehearsalCases(),
+    ...correctionImpactRehearsalCases(),
   ]
 }
 

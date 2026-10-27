@@ -39,3 +39,14 @@ export type ComputeDraft = {
   requestObservationId: string;
 };
 export type ReadResult = { value: Json; readReceiptHash: string | null; resultDigest: string | null };
+export type NoaaRequestContext = {
+  stationId: string | null; datum: string | null; units: 'metric' | 'english' | null;
+  timeZone: 'gmt' | 'lst' | 'lst_ldt' | null; product: 'water_level' | null;
+  window: { start: string; end: string } | null;
+};
+export type AcquisitionDraft = {
+  format: 'USGS_GEOJSON' | 'NOAA_WATER_LEVEL'; sourceId: string; documentJson: string;
+  requestId: string; idempotencyKey: string; sourceReference: string | null;
+  requestContext?: NoaaRequestContext;
+};
+export type AcquisitionResult = { source: SourceReceipt; request: SourceReceipt; job: Job; duplicate: boolean; rawUtf8Digest: string | null };

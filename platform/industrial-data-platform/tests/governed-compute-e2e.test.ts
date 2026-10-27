@@ -15,6 +15,8 @@ import { PilotObjectStore } from "../src/pilot/object-store"
 import { executeNodeTransformationIsolated } from "../src/pilot/node-kernel-process"
 import { executeOperationsTransformation, isOperationsTransformation } from "../src/pilot/operations-compute"
 import { createReplayOriginalSummary, type InstrumentReplayRequest } from "../src/pilot/instrument-replay"
+import { acquisitionCheckpointDigest, acquisitionRunReceiptDigest, type AcquisitionPlanRequest } from "../src/pilot/acquisition-plans"
+import { graphDigest, type SystemGraph } from "../src/scientific/system-graph"
 import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
 import { validateTransformationResult } from "../src/pilot/runtime-handlers"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
@@ -110,7 +112,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         imageDigest: `sha256:${"7".repeat(64)}`,
       })).spec)
     }
-    assert.equal(operationsSpecs.length, 48)
+    assert.equal(operationsSpecs.length, 57)
     await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
@@ -445,7 +447,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     assert.equal(instrumentResponse.status, 200)
     const instrumentBody = await instrumentResponse.json() as { systems: unknown[]; transformations: { id: string; network: string; outputAdmission: string }[]; executionAuthorized: boolean; tenantId: string }
     assert.equal(instrumentBody.systems.length, 29)
-    assert.equal(instrumentBody.transformations.length, 59)
+    assert.equal(instrumentBody.transformations.length, 68)
     assert.ok(instrumentBody.transformations.every((item) => item.network === "none" && item.outputAdmission === "UNADMITTED"))
     assert.equal(instrumentBody.tenantId, "tenant-a")
     assert.equal(instrumentBody.executionAuthorized, false)
@@ -475,6 +477,18 @@ function syntheticRequestForTenant(input: unknown, tenantId: string): Record<str
     }
   }
   visit(payload)
+  if (payload.contract === "acquisition.plan-assess.request.v1" || payload.contract === "acquisition.checkpoint-transition.request.v1") {
+    const plan = payload as unknown as AcquisitionPlanRequest
+    if (plan.priorCheckpoint) {
+      plan.priorCheckpoint.value.contentDigest = acquisitionCheckpointDigest(plan.priorCheckpoint.value)
+      plan.priorCheckpoint.expectedDigest = plan.priorCheckpoint.value.contentDigest
+      if (plan.run) {
+        plan.run.baseCheckpointDigest = plan.priorCheckpoint.value.contentDigest
+        plan.run.contentDigest = acquisitionRunReceiptDigest(plan.run)
+      }
+    }
+  }
+  if (payload.contract === "evidence.correction-impact.request.v1") payload.graphDigest = graphDigest(payload.graph as SystemGraph)
   if (payload.contract === "instrumentation.replay-check.request.v1") {
     const replay = payload as InstrumentReplayRequest
     const binding = replay.original.summary.resultBinding

@@ -54,6 +54,7 @@ test("actual pilot API replays a large retained identified workflow into distinc
       PILOT_OBJECT_FORCE_PATH_STYLE: "true", PILOT_LOCAL_REHEARSAL: "true",
     })
     await owner.resetForRehearsal()
+    await owner.pool.query("ALTER ROLE pilot_api PASSWORD 'closure-runtime-role-password'")
     const ids = ["instrumentation.identified-design", "instrumentation.replay-check", "spatial.crs-project"]
     const registry = new TransformationRegistry(), specs: RegisteredTransformation[] = []
     for (const id of ids) {

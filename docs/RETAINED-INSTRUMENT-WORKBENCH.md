@@ -3,8 +3,8 @@
 The pasted CIW specification now has seven additional built-in operations and a
 browser workbench over the existing Orphic evidence, computation and storage
 services. The oscillator belongs to CIW; it is not counted as another repository.
-The catalogue contains **59 transformations: 56 Node and three other runtimes**;
-**48 operational contracts** use exact retained request/source custody.
+The catalogue contains **68 transformations: 65 Node and three other runtimes**;
+**57 operational contracts** use exact retained request/source custody.
 
 Open `instrument-workbench.html` through the authenticated twin gateway, or choose
 **INSTRUMENTS** in the twin's command bar. Existing twin, scene and industrial
@@ -132,7 +132,7 @@ production image release, hardware acquisition, general GNSS/RTK processing,
 automatic equipment control or independent scientific qualification is asserted
 by this source integration.
 
-## Verification of this integration
+## Initial verification at revision 3af991c
 
 - Full backend suite: **603 passed**, two expected native Rust/Julia checks
   skipped, no failures; real temporary PostgreSQL/S3 services and restricted

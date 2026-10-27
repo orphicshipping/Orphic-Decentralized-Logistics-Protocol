@@ -210,7 +210,7 @@ test("operational request custody binds the exact immutable submitted claim sepa
     objects.put(reference.objectKey, snapshot)
 
     const changed = structuredClone(submission.payload)
-    const identity = ["assessmentId", "operationId", "requestId", "explanationId", "projectionId", "replayId", "importId", "transformationId", "estimationId", "searchId", "modelId", "investigationId", "systemId", "inspectionId", "mappingId", "workflowId", "invocationId"].find((key) => Object.hasOwn(changed, key))
+    const identity = ["assessmentId", "operationId", "requestId", "explanationId", "projectionId", "replayId", "importId", "transformationId", "estimationId", "searchId", "modelId", "investigationId", "systemId", "inspectionId", "mappingId", "workflowId", "invocationId", "extractionId", "batchId"].find((key) => Object.hasOwn(changed, key))
     assert.ok(identity, `${item.transformationId} must expose a request identity to test exact retained custody.`)
     changed[identity] = `${String(changed[identity])}-different-claim`
     const unretainedChange = prepareGovernedComputeSubmission({ ...input, payload: changed })

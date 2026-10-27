@@ -3,12 +3,13 @@ import { parseStrictJson } from "./strict-json"
 
 export const PILOT_REQUEST_MAX_BYTES = 65_536
 
-export async function readPilotRequest(request: Request): Promise<Record<string, unknown>> {
+export async function readPilotRequest(request: Request, maxBytes = PILOT_REQUEST_MAX_BYTES): Promise<Record<string, unknown>> {
+  validateLimit(maxBytes)
   const declaredHeader = request.headers.get("content-length")
   if (declaredHeader != null) {
     const declared = Number(declaredHeader)
     if (!Number.isSafeInteger(declared) || declared < 0) throw new FoundationError("pilot-json", "The pilot request content length is invalid.")
-    if (declared > PILOT_REQUEST_MAX_BYTES) throw new FoundationError("pilot-json", "The pilot request exceeds 64 KiB.", 413)
+    if (declared > maxBytes) throw new FoundationError("pilot-json", `The pilot request exceeds ${maxBytes / 1024} KiB.`, 413)
   }
   if (!request.body) throw new FoundationError("pilot-json", "The pilot request body is required.")
   const reader = request.body.getReader()
@@ -18,9 +19,9 @@ export async function readPilotRequest(request: Request): Promise<Record<string,
     const { done, value } = await reader.read()
     if (done) break
     total += value.byteLength
-    if (total > PILOT_REQUEST_MAX_BYTES) {
+    if (total > maxBytes) {
       await reader.cancel()
-      throw new FoundationError("pilot-json", "The pilot request exceeds 64 KiB.", 413)
+      throw new FoundationError("pilot-json", `The pilot request exceeds ${maxBytes / 1024} KiB.`, 413)
     }
     chunks.push(value)
   }
@@ -30,12 +31,13 @@ export async function readPilotRequest(request: Request): Promise<Record<string,
     bytes.set(chunk, offset)
     offset += chunk.byteLength
   }
-  return parsePilotRequestBytes(bytes)
+  return parsePilotRequestBytes(bytes, maxBytes)
 }
 
-export function parsePilotRequestBytes(bytes: Uint8Array): Record<string, unknown> {
+export function parsePilotRequestBytes(bytes: Uint8Array, maxBytes = PILOT_REQUEST_MAX_BYTES): Record<string, unknown> {
+  validateLimit(maxBytes)
   if (bytes.byteLength === 0) throw new FoundationError("pilot-json", "The pilot request body is required.")
-  if (bytes.byteLength > PILOT_REQUEST_MAX_BYTES) throw new FoundationError("pilot-json", "The pilot request exceeds 64 KiB.", 413)
+  if (bytes.byteLength > maxBytes) throw new FoundationError("pilot-json", `The pilot request exceeds ${maxBytes / 1024} KiB.`, 413)
   let source: string
   try {
     source = new TextDecoder("utf-8", { fatal: true }).decode(bytes)
@@ -53,4 +55,8 @@ export function parsePilotRequestBytes(bytes: Uint8Array): Record<string, unknow
     throw new FoundationError("pilot-json", "The pilot request must be a JSON object.")
   }
   return parsed as Record<string, unknown>
+}
+
+function validateLimit(maxBytes: number): void {
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > 128 * 1024) throw new FoundationError("pilot-json-limit", "The server request bound must be a positive integer no larger than 128 KiB.")
 }

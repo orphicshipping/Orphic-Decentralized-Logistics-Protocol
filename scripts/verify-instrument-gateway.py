@@ -122,7 +122,7 @@ def main():
             assert observed["cookie"] == "" and observed["tenant"] == "tenant-fixture"
             assert observed["purpose"] == "instrumentation-catalog-inspection"
             assert "HttpOnly" in headers["Set-Cookie"]
-            for route in ("observations", "compute", "replay"):
+            for route in ("observations", "compute", "replay", "acquire"):
                 path = "/api/pilot/" + route
                 write = {**session, "Origin": endpoint, "Content-Type": "application/json"}
                 _, body = check(route + " explicit same-origin JSON write", path, 200, "POST", write, b"{}")

@@ -96,13 +96,29 @@ const systems: ControlProtocolSystem[] = [
     "localPaths": [
       "src/foundation/foundation.ts",
       "src/pilot/object-store.ts",
-      "src/pilot/governed-compute.ts"
+      "src/pilot/governed-compute.ts",
+      "src/pilot/acquisition-capture.ts",
+      "src/app/api/pilot/acquire/route.ts",
+      "src/scientific/acquisition-extractors.ts",
+      "src/pilot/acquisition-plans.ts",
+      "src/scientific/acquisition-science.ts",
+      "src/scientific/acquisition-bridge.ts"
     ],
-    "transformationIds": [],
-    "implementedScope": "Existing immutable source capture, retained observation intake, digests, object custody and explicit source policy.",
+    "transformationIds": [
+      "acquisition.extract-usgs",
+      "acquisition.extract-noaa",
+      "acquisition.plan-assess",
+      "acquisition.checkpoint-transition",
+      "science.align-observations",
+      "science.replicate-covariance",
+      "acquisition.intent-match",
+      "acquisition.instrument-batch"
+    ],
+    "implementedScope": "Existing immutable intake plus authenticated local NOAA/USGS payload capture, extraction, due-plan/checkpoint-candidate assessment, exact intent matching, aligned observation tables, paired replicate scatter and explicit instrument-batch projection.",
     "remainingGaps": [
-      "Donor-specific Python extractors and acquisition catalog are not executed.",
-      "Source commercial rights remain separate from software license."
+      "No generic live acquisition bus, automatic provider fetching or installed upstream SCOUT/evidence submodule.",
+      "Plans and checkpoint transitions produce unadmitted immutable candidates; no autonomous scheduler or atomic global checkpoint head is installed.",
+      "Source rights, calibration applicability and physical validity are not established by payload capture or exchange conformance."
     ],
     "sourceExecution": "NOT_EXECUTED",
     "authority": "EXISTING_ORPHIC_BOUNDARIES"
@@ -168,10 +184,13 @@ const systems: ControlProtocolSystem[] = [
       "src/foundation/foundation.ts",
       "src/scaling/postgres.ts",
       "src/pilot/approval.ts",
-      "src/pilot/governed-compute.ts"
+      "src/pilot/governed-compute.ts",
+      "src/scientific/correction-impact.ts"
     ],
-    "transformationIds": [],
-    "implementedScope": "Existing append-only evidence/admission, exact-action reviews, durable tenant-isolated jobs and conservative release boundary.",
+    "transformationIds": [
+      "evidence.correction-impact"
+    ],
+    "implementedScope": "Existing governed observation, review, history and release boundary with bounded conditional correction-impact projections over explicitly supplied reliance edges; no history or delivery is rewritten by projection.",
     "remainingGaps": [
       "No second donor ledger is mounted; later donor demonstration/treasury/state-kernel paths are not wholesale imported.",
       "Donor tree has no root license; this inventory conveys no copying or commercial rights."

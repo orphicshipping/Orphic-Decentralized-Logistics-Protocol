@@ -1,6 +1,6 @@
 import { runtimePlatformAccessTokenProvider } from '../data/platform/accessToken';
 import { InstrumentApi } from './api';
-import { identifier, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareDraft, record, validateCatalog, validateInspection, validateSource } from './model';
+import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, identifier, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, record, validateCatalog, validateInspection, validateSource } from './model';
 import type { Catalog, Inspection, InstrumentSpec, Json, LoadedSource, SourceReceipt } from './types';
 import './workbench.css';
 
@@ -61,6 +61,45 @@ replayPanel.append(node('p','Reading a result never runs it again. Review the or
 
 const resultPanel=node('section','','iw-panel iw-results');center.append(resultPanel);
 const playbackPanel=node('section','','iw-panel');center.append(playbackPanel);
+const acquisition=node('details','','iw-panel iw-advanced');acquisition.append(node('summary','Acquire source document'),node('p','Capture a local USGS GeoJSON or NOAA water-level JSON document, then queue its bounded extractor. Raw text is limited to 40 KiB; each encoded retained envelope must also fit 60 KiB, including JSON escaping and metadata. Oversized documents are refused without truncation. Coverage remains unknown / partial; capture does not establish licensing, physical validity or canonical admission.','iw-description'));
+const acquisitionFormat=node('select');acquisitionFormat.setAttribute('aria-label','Source document format');
+for(const [value,label]of [['','Choose document format…'],['USGS_GEOJSON','USGS GeoJSON'],['NOAA_WATER_LEVEL','NOAA water level']]){const option=node('option',label);option.value=value;acquisitionFormat.append(option);}
+const acquisitionSourceId=input('Acquisition source observation ID','Retained source observation ID');
+const acquisitionRequestId=input('Acquisition extraction request ID','Distinct extraction request observation ID');
+const acquisitionKey=input('Acquisition idempotency key','Acquisition idempotency key');
+const acquisitionReference=input('Declared source reference','Optional declared source reference · stored, never fetched');
+const acquisitionFile=node('input');acquisitionFile.type='file';acquisitionFile.accept='.json,application/json';acquisitionFile.setAttribute('aria-label','Load source JSON document');
+const acquisitionDocument=node('textarea');acquisitionDocument.rows=8;acquisitionDocument.spellcheck=false;acquisitionDocument.setAttribute('aria-label','Raw source document JSON');acquisitionDocument.placeholder='Paste a source JSON object, or load a local UTF-8 JSON file (40 KiB maximum). Loading a file never sends it.';
+const acquisitionDocumentStatus=node('p','No source document loaded.','iw-description');
+let acquisitionOriginalText:string|null=null,acquisitionDisplayedText='';
+acquisitionDocument.addEventListener('input',()=>{acquisitionOriginalText=null;acquisitionDisplayedText='';acquisitionFile.value='';acquisitionDocumentStatus.textContent=`Edited document · ${new TextEncoder().encode(acquisitionDocument.value).length} UTF-8 bytes. Review preserves this text without reserializing it.`;});
+acquisitionFile.addEventListener('change',()=>{const chosen=acquisitionFile.files?.[0];if(!chosen)return;if(busy){acquisitionFile.value='';say('Another inspection is pending. Load the source document after it finishes.',true);return;}
+ acquisitionFile.disabled=true;void perform(async(current)=>{
+  if(chosen.size>ACQUISITION_MAX_BYTES)throw new Error('Source document exceeds the 40 KiB acquisition limit.');
+  const bytes=await chosen.arrayBuffer();current();
+  const raw=decodeAcquisitionDocument(new Uint8Array(bytes));record(parseBoundedJson(raw,ACQUISITION_MAX_BYTES));
+  acquisitionDocument.value=raw;acquisitionOriginalText=raw;acquisitionDisplayedText=acquisitionDocument.value;
+  acquisitionDocumentStatus.textContent=`Loaded ${chosen.name} · ${bytes.byteLength} exact UTF-8 bytes. Original file line endings are retained until you edit the text.`;
+  say('Source file loaded locally for review. Nothing was captured, fetched or queued.');
+ }).finally(()=>{acquisitionFile.disabled=false;});
+});
+const acquisitionContextPanel=node('div','','iw-acquisition-context');acquisitionContextPanel.hidden=true;
+const acquisitionContext=node('textarea');acquisitionContext.rows=5;acquisitionContext.spellcheck=false;acquisitionContext.setAttribute('aria-label','Optional NOAA request context JSON');
+acquisitionContext.placeholder='Optional: {"stationId":null,"datum":null,"units":null,"timeZone":null,"product":null,"window":null}';
+acquisitionContextPanel.append(node('p','Optional NOAA request context. Omit unknown metadata, or declare null explicitly. Units: metric / english; timeZone: gmt / lst / lst_ldt; product: water_level. Window start/end use YYYY-MM-DD HH:mm in that declared time zone. No GMT, datum or unit is invented.','iw-description'),acquisitionContext);
+acquisitionFormat.addEventListener('change',()=>{acquisitionContextPanel.hidden=acquisitionFormat.value!=='NOAA_WATER_LEVEL';});
+const acquire=button('Review source capture + extraction…',()=>{
+ const api=client();const raw=acquisitionOriginalText!==null&&acquisitionDocument.value===acquisitionDisplayedText?acquisitionOriginalText:acquisitionDocument.value;
+ const draft=prepareAcquisitionDraft({format:acquisitionFormat.value,sourceId:acquisitionSourceId.value.trim(),documentJson:raw,requestId:acquisitionRequestId.value.trim(),idempotencyKey:acquisitionKey.value.trim(),sourceReference:acquisitionReference.value,requestContextJson:acquisitionFormat.value==='NOAA_WATER_LEVEL'?acquisitionContext.value:''});
+ review('Review source capture and extraction',{tenantId:api.tenantId,rawUtf8Bytes:new TextEncoder().encode(draft.documentJson).length,action:draft},'Confirmation sends the exact source text to the same-origin acquisition API. It retains an unadmitted source observation and extraction request, then queues the extractor. A failure can leave earlier objects retained; retry with the same reviewed IDs and key. No external URL is fetched and no operating decision is authorized.',async(current)=>{
+  const reply=await api.acquire(draft);current();
+  const prior=sources.find(source=>source.receipt.observationId===reply.source.observationId);
+  if(prior&&prior.receipt.observationDigest!==reply.source.observationDigest)throw new Error('The acquisition response conflicts with a loaded source digest. Inspect retained custody before retrying.');
+  if(!prior)sources.push({receipt:reply.source,observation:null,origin:'retention-response',selected:true});else prior.selected=true;
+  renderSources();showSubmission(reply as unknown as Json);say(`${reply.duplicate?'Existing acquisition returned':'Source capture and extraction queued'} · inspect job ${reply.job.id} for its outcome. Source coverage and measurement validity remain unestablished.`);
+ });
+},'iw-primary');
+acquisition.append(acquisitionFormat,acquisitionSourceId,acquisitionRequestId,acquisitionKey,acquisitionReference,acquisitionFile,acquisitionDocument,acquisitionDocumentStatus,acquisitionContextPanel,acquire);center.append(acquisition);
 const advanced=node('details','','iw-panel iw-advanced'),advancedSummary=node('summary','Advanced · retain and submit an operator request');advanced.append(advancedSummary,node('p','Use an exact versioned request for the selected catalog operation. Select retained source receipts on the left. The server validates methods, roles, quotas and retained source bytes.','iw-description'));
 const payload=node('textarea');payload.setAttribute('aria-label','Exact operation request JSON');payload.placeholder='Paste the exact request contract, tenantId and inputObservationIds. No example data is submitted automatically.';payload.rows=11;payload.spellcheck=false;
 const keyInput=input('Submission idempotency key','New idempotency key'),requestId=input('Request observation ID','Distinct retained request observation ID');
@@ -74,10 +113,13 @@ const submit=button('Review retention + compute…',()=>{
   });
 },'iw-primary');
 advanced.append(payload,keyInput,requestId,submit);center.append(advanced);
-const submission=node('details','','iw-panel');submission.hidden=true;submission.append(node('summary','Latest submission response'));const submissionBody=node('pre');submission.append(submissionBody);right.append(submission);
+const submission=node('details','','iw-panel');submission.hidden=true;submission.append(node('summary','Latest submission response'));const submissionBody=node('pre');
+let returnedJobId:string|null=null;
+const inspectReturnedJob=button('Inspect returned run status',()=>perform(async(current)=>{if(!returnedJobId)throw new Error('No returned execution is available.');const loaded=await client().status(returnedJobId);current();stopPlayback();inspection=loaded;renderInspection();say('Returned execution status inspected. No extraction was replayed.');}));inspectReturnedJob.disabled=true;
+submission.append(inspectReturnedJob,submissionBody);right.append(submission);
 const footer=node('footer','A local numerical result, export conformance, independent verification, physical validity, evidence admission and operational authorization are separate claims. Imported artifacts supply no execution capability.','iw-footer');host.append(footer);
 
-tenant.addEventListener('input',()=>{tenantGeneration++;stopPlayback();catalog=null;selected=null;inspection=null;sources=[];catalogCustody='Tenant changed; inspect its catalog explicitly.';submission.hidden=true;submissionBody.textContent='';jobInput.value='';payload.value='';keyInput.value='';requestId.value='';search.value='';file.value='';renderCatalog();renderSources();renderOperation();renderInspection();say('Tenant changed. Previous source selections, request drafts and inspected results were cleared.');});
+tenant.addEventListener('input',()=>{tenantGeneration++;for(const dialog of document.querySelectorAll<HTMLDialogElement>('.iw-dialog')){dialog.close();dialog.remove();}stopPlayback();catalog=null;selected=null;inspection=null;sources=[];catalogCustody='Tenant changed; inspect its catalog explicitly.';submission.hidden=true;submissionBody.textContent='';returnedJobId=null;inspectReturnedJob.disabled=true;jobInput.value='';payload.value='';keyInput.value='';requestId.value='';search.value='';file.value='';acquisitionFormat.value='';acquisitionSourceId.value='';acquisitionRequestId.value='';acquisitionKey.value='';acquisitionReference.value='';acquisitionFile.value='';acquisitionDocument.value='';acquisitionOriginalText=null;acquisitionDisplayedText='';acquisitionContext.value='';acquisitionContextPanel.hidden=true;acquisitionDocumentStatus.textContent='No source document loaded.';renderCatalog();renderSources();renderOperation();renderInspection();say('Tenant changed. Previous source selections, request drafts and inspected results were cleared.');});
 function client(){return new InstrumentApi({tenantId:tenant.value.trim(),origin:location.origin,accessToken:runtimePlatformAccessTokenProvider()});}
 function say(text:string,error=false){message.textContent=text;message.classList.toggle('iw-error',error);}
 function currentTenantGuard(){const generation=tenantGeneration,value=tenant.value.trim();return()=>{if(generation!==tenantGeneration||value!==tenant.value.trim())throw new Error('Tenant changed while this action was pending. The old response was discarded. A confirmed write already sent may still exist under its original tenant; inspect that invocation before retrying.');};}
@@ -120,7 +162,7 @@ function renderPlayback(){playbackPanel.replaceChildren(node('p','RETAINED SERIE
  const tick=()=>{if(!playbackRunning)return;if(playbackIndex>=trace.length-1){playbackRunning=false;play.textContent='Play retained samples';return;}const delay=Math.min(5000,Math.max(40,(trace[playbackIndex+1].timeS-trace[playbackIndex].timeS)*1000/speed));playbackTimer=window.setTimeout(()=>{playbackIndex++;draw();tick();},delay);};
  scrub.addEventListener('input',()=>{playbackIndex=Number(scrub.value);draw();});const controls=node('div','','iw-playback-controls');controls.append(play,restart,rate);playbackPanel.append(canvas,label,scrub,controls,node('p','q and v use separate normalized display scales. Lines connect retained samples for viewing; no intermediate state is asserted. Playback never submits a job or advances hardware.','iw-description'));draw();
 }
-function showSubmission(value:Json){submission.hidden=false;submission.open=true;submissionBody.textContent=JSON.stringify(value,null,2);if(value&&typeof value==='object'&&!Array.isArray(value)){const job=value.job;if(job&&typeof job==='object'&&!Array.isArray(job)&&typeof job.id==='string')jobInput.value=job.id;}}
+function showSubmission(value:Json){submission.hidden=false;submission.open=true;submissionBody.textContent=JSON.stringify(value,null,2);returnedJobId=null;inspectReturnedJob.disabled=true;if(value&&typeof value==='object'&&!Array.isArray(value)){const job=value.job;if(job&&typeof job==='object'&&!Array.isArray(job)&&typeof job.id==='string'){returnedJobId=identifier(job.id);jobInput.value=returnedJobId;inspectReturnedJob.disabled=false;}}}
 function review(title:string,details:unknown,description:string,confirm:(current:()=>void)=>Promise<void>){
  try{const current=currentTenantGuard();const dialog=node('dialog','','iw-dialog');dialog.append(node('p','EXACT ACTION REVIEW','iw-eyebrow'),node('h2',title),node('p',description,'iw-description'),node('pre',JSON.stringify(details,null,2)));const actions=node('div','','iw-dialog-actions');const cancel=button('Cancel',()=>{dialog.close();dialog.remove();});const apply=button('Confirm this exact action',async()=>{apply.disabled=true;cancel.disabled=true;try{current();await confirm(current);dialog.close();dialog.remove();}catch(error){say(error instanceof Error?error.message:'Action failed.',true);apply.disabled=false;cancel.disabled=false;}},'iw-primary');actions.append(cancel,apply);dialog.append(actions);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove());dialog.showModal();cancel.focus();}catch(error){say(error instanceof Error?error.message:'Unable to review action.',true);}
 }

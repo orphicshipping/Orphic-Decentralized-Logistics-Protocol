@@ -1,6 +1,12 @@
-import type { Catalog, ComputeDraft, Inspection, InstrumentSpec, Json, JsonRecord, LoadedSource, NumericView, SourceReceipt, TracePoint } from './types';
+import type { AcquisitionDraft, Catalog, ComputeDraft, Inspection, InstrumentSpec, Json, JsonRecord, LoadedSource, NoaaRequestContext, NumericView, SourceReceipt, TracePoint } from './types';
 
 export const JSON_LIMITS = { bytes: 1_048_576, nodes: 20_000, depth: 24, array: 4096 } as const;
+export const ACQUISITION_MAX_BYTES = 40 * 1024;
+/** Decode exactly once without BOM stripping or replacement of invalid UTF-8. */
+export function decodeAcquisitionDocument(bytes: Uint8Array): string {
+  requireValue(bytes.byteLength <= ACQUISITION_MAX_BYTES, 'Source document exceeds the 40 KiB acquisition limit.');
+  return new TextDecoder('utf-8', {fatal:true,ignoreBOM:true}).decode(bytes);
+}
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$/;
 const HASH = /^(?:sha256:)?[a-f0-9]{64}$/i;
 export function requireValue(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
@@ -153,4 +159,46 @@ export function prepareDraft(spec: InstrumentSpec, payload: Json, tenantId: stri
   requireValue(new TextEncoder().encode(JSON.stringify(input)).length <= 58 * 1024, 'Request is too large for retained custody.');
   return { contractId: spec.id, contractVersion: spec.version, idempotencyKey, payload: structuredClone(input), requestObservationId,
     sourceEvidence: selected.map(source => ({ observationId: source.receipt.observationId, observationDigest: source.receipt.observationDigest })) };
+}
+
+/** Syntax inspection does not replace source-specific extraction or qualify document claims. */
+export function prepareAcquisitionDraft(input: {format: string; sourceId: string; documentJson: string; requestId: string; idempotencyKey: string; sourceReference: string; requestContextJson?: string}): AcquisitionDraft {
+  requireValue(input.format === 'USGS_GEOJSON' || input.format === 'NOAA_WATER_LEVEL', 'Select a supported source document format.');
+  identifier(input.sourceId); identifier(input.requestId); identifier(input.idempotencyKey);
+  requireValue(input.idempotencyKey.length <= 128, 'Acquisition idempotency keys are limited to 128 characters.');
+  requireValue(input.sourceId !== input.requestId, 'Source and extraction request need distinct observation identities.');
+  requireValue(typeof input.documentJson === 'string' && input.documentJson.length > 0, 'Load or paste a source JSON document.');
+  for (let i=0;i<input.documentJson.length;i++) {
+    const code=input.documentJson.charCodeAt(i);
+    if (code>=0xd800&&code<=0xdbff) { const next=input.documentJson.charCodeAt(++i); requireValue(next>=0xdc00&&next<=0xdfff, 'Raw source text contains an unpaired UTF-16 surrogate.'); }
+    else requireValue(code<0xdc00||code>0xdfff, 'Raw source text contains an unpaired UTF-16 surrogate.');
+  }
+  record(parseBoundedJson(input.documentJson, ACQUISITION_MAX_BYTES));
+  requireValue(input.sourceReference.length <= 2048 && !/[\u0000-\u001f\u007f]/.test(input.sourceReference), 'The declared source reference must be bounded text without control characters.');
+  const draft: AcquisitionDraft = {format: input.format, sourceId: input.sourceId, documentJson: input.documentJson, requestId: input.requestId, idempotencyKey: input.idempotencyKey, sourceReference: input.sourceReference || null};
+  if (input.requestContextJson?.trim()) {
+    requireValue(input.format === 'NOAA_WATER_LEVEL', 'Request context is supported only for NOAA documents.');
+    const raw = record(parseBoundedJson(input.requestContextJson, 4096));
+    const fields = ['stationId','datum','units','timeZone','product','window'];
+    requireValue(Object.keys(raw).length === fields.length && Object.keys(raw).every(key=>fields.includes(key)), 'NOAA context requires exactly stationId, datum, units, timeZone, product and window; use null for unknown fields.');
+    for (const key of ['stationId','datum']) requireValue(raw[key] === null || typeof raw[key] === 'string' && (raw[key] as string).length > 0 && (raw[key] as string).length <= 128 && !/[\u0000-\u001f\u007f]/.test(raw[key] as string), 'NOAA station and datum declarations must be bounded text or null.');
+    requireValue(raw.units === null || raw.units === 'metric' || raw.units === 'english', 'NOAA units must be metric, english or null.');
+    requireValue(raw.timeZone === null || ['gmt','lst','lst_ldt'].includes(String(raw.timeZone)), 'NOAA timeZone must be gmt, lst, lst_ldt or null.');
+    requireValue(raw.product === null || raw.product === 'water_level', 'NOAA product must be water_level or null.');
+    if (raw.window !== null) {
+      const window = record(raw.window);
+      requireValue(Object.keys(window).length === 2 && Object.hasOwn(window,'start') && Object.hasOwn(window,'end') && typeof window.start === 'string' && typeof window.end === 'string' && window.start.length > 0 && window.end.length > 0 && window.start.length <= 128 && window.end.length <= 128 && !/[\u0000-\u001f\u007f]/.test(window.start+window.end), 'NOAA window must contain explicit bounded start/end labels or be null.');
+      requireValue(noaaCalendarLabel(window.start) && noaaCalendarLabel(window.end), 'NOAA window labels must be valid YYYY-MM-DD HH:mm calendars in the declared timeZone; no UTC conversion is inferred.');
+    }
+    draft.requestContext = structuredClone(raw) as unknown as NoaaRequestContext;
+  }
+  return draft;
+}
+
+function noaaCalendarLabel(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(value); if (!match) return false;
+  const [year,month,day,hour,minute] = match.slice(1).map(Number);
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+  return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= days[month-1] && hour <= 23 && minute <= 59;
 }

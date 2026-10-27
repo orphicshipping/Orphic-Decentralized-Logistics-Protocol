@@ -28,6 +28,11 @@ import { DYNAMICS_REFERENCE_TRANSFORMATIONS, executeDynamicsReference } from "..
 import { EXCHANGE_TRANSFORMATIONS, executeInstrumentExchange } from "../scientific/instrument-exchange"
 import { WORKFLOW_TRANSFORMATIONS, executeInstrumentWorkflow } from "./instrument-workflows"
 import { REPLAY_TRANSFORMATIONS, executeInstrumentReplay } from "./instrument-replay"
+import { ACQUISITION_EXTRACTOR_TRANSFORMATIONS, executeAcquisitionExtractor } from "../scientific/acquisition-extractors"
+import { PLAN_TRANSFORMATIONS, executeAcquisitionPlan } from "./acquisition-plans"
+import { ACQUISITION_SCIENCE_TRANSFORMATIONS, executeAcquisitionScience } from "../scientific/acquisition-science"
+import { ACQUISITION_BRIDGE_TRANSFORMATIONS, executeAcquisitionBridge } from "../scientific/acquisition-bridge"
+import { CORRECTION_IMPACT_TRANSFORMATIONS, executeCorrectionImpact } from "../scientific/correction-impact"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
@@ -41,6 +46,11 @@ export const OPERATIONS_TRANSFORMATIONS = {
   ...EXCHANGE_TRANSFORMATIONS,
   ...WORKFLOW_TRANSFORMATIONS,
   ...REPLAY_TRANSFORMATIONS,
+  ...ACQUISITION_EXTRACTOR_TRANSFORMATIONS,
+  ...PLAN_TRANSFORMATIONS,
+  ...ACQUISITION_SCIENCE_TRANSFORMATIONS,
+  ...ACQUISITION_BRIDGE_TRANSFORMATIONS,
+  ...CORRECTION_IMPACT_TRANSFORMATIONS,
   "logistics.supply-chain-risk": {
     version: "logistics.supply-chain-risk.v1", entrypoint: "src/logistics/donor-risk.ts",
     inputSchema: "logistics.supply-chain-risk.request.v1", outputSchema: "logistics.supply-chain-risk.v1",
@@ -180,6 +190,11 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
   else if (Object.hasOwn(EXCHANGE_TRANSFORMATIONS, id)) value = executeInstrumentExchange(id, payload)
   else if (Object.hasOwn(WORKFLOW_TRANSFORMATIONS, id)) value = executeInstrumentWorkflow(id, payload, tenantId, executeChild, OPERATIONS_TRANSFORMATIONS)
   else if (id === "instrumentation.replay-check") value = executeInstrumentReplay(payload, tenantId, OPERATIONS_TRANSFORMATIONS, executeChild)
+  else if (Object.hasOwn(ACQUISITION_EXTRACTOR_TRANSFORMATIONS, id)) value = executeAcquisitionExtractor(id, payload)
+  else if (Object.hasOwn(PLAN_TRANSFORMATIONS, id)) value = executeAcquisitionPlan(id, payload)
+  else if (Object.hasOwn(ACQUISITION_SCIENCE_TRANSFORMATIONS, id)) value = executeAcquisitionScience(id, payload)
+  else if (Object.hasOwn(ACQUISITION_BRIDGE_TRANSFORMATIONS, id)) value = executeAcquisitionBridge(id, payload)
+  else if (id === "evidence.correction-impact") value = executeCorrectionImpact(payload)
   else if (id === "instrumentation.investigate") value = executeInstrumentationInvestigation(payload, tenantId, OPERATIONS_TRANSFORMATIONS,
     (childId, childPayload, childTenant) => {
       if (!isOperationsTransformation(childId) || childId === "instrumentation.investigate") throw new FoundationError("compute-contract", "Investigation requires a nonrecursive registered local operation.")

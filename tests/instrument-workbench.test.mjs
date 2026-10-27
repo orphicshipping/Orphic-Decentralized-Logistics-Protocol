@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import { InstrumentApi } from '../src/instrumentWorkbench/api.ts';
-import { inspectNumeric, oscillatorTrace, parseBoundedJson, prepareDraft, validateCatalog, validateInspection, validateSource } from '../src/instrumentWorkbench/model.ts';
+import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, validateCatalog, validateInspection, validateSource } from '../src/instrumentWorkbench/model.ts';
 
 const tenant='pilot-huron-south',hash='a'.repeat(64),at='2026-10-27T12:00:00.000Z';
 const spec={id:'simulation.oscillator',version:'simulation.oscillator.v1',runtime:'node',inputSchema:'simulation.oscillator.request.v1',outputSchema:'simulation.oscillator.receipt.v1',sourceDigest:hash,entrypoint:'src/scientific/oscillator.ts',outputAdmission:'UNADMITTED',network:'none',resources:{cpuMillis:100},libraries:{original:'v1'}};
@@ -92,4 +93,63 @@ test('API fails closed on expired session, non-JSON gateway and oversized respon
  await assert.rejects(()=>create(async()=>new Response('x'.repeat(1_048_577),{headers:{'content-type':'application/json'}})).catalog(),/bounded inspection/);
  await assert.rejects(()=>create(async()=>Response.json(result(),{headers:{'x-result-digest':hash}})).inspect('different-requested-job'),/differs from the requested/);
  await assert.rejects(()=>create(async()=>Response.json(result(),{headers:{'x-result-digest':'b'.repeat(64)}})).inspect('job-original'),/header differs/);
+});
+
+const acquisitionInput=()=>({format:'USGS_GEOJSON',sourceId:'obs-pilot-input',requestId:'obs-pilot-acquisition-request',idempotencyKey:'acquire-same-key',sourceReference:'https://source.example.test/event?query=declared-only',documentJson:'{\r\n  "type": "Feature", "properties": {"mag": null}, "id": "synthetic"\r\n}\r\n'});
+const acquisitionReply=(draft)=>{
+ const receipt=id=>({observationId:id,observationDigest:`sha256:${hash}`,objectKey:`observations/by-digest/${hash}.json`,standing:'UNADMITTED',authoritative:false});
+ const operation=draft.format==='USGS_GEOJSON'?'acquisition.extract-usgs':'acquisition.extract-noaa';
+ return {contract:'pilot.acquisition-capture.v1',tenantId:tenant,format:draft.format,rawUtf8Digest:`sha256:${createHash('sha256').update(draft.documentJson,'utf8').digest('hex')}`,standing:'UNADMITTED',authoritative:false,sourceAuthenticityEstablished:false,measurementSupportEstablished:false,executionAuthorized:false,source:receipt(draft.sourceId),request:receipt(draft.requestId),job:{...result().job,id:'job-acquisition',transformation:{id:operation,version:`${operation}.v1`},state:'queued',outputDigest:null,outputArtifactIds:[]},duplicate:false};
+};
+
+test('acquisition review preserves exact raw source text and explicit unknown NOAA context',()=>{
+ const input=acquisitionInput(),draft=prepareAcquisitionDraft(input);
+ assert.equal(draft.documentJson,input.documentJson);assert.equal(draft.documentJson.includes('\r\n'),true);assert.equal(draft.sourceReference,input.sourceReference);assert.equal(Object.hasOwn(draft,'requestContext'),false);
+ const unknown={stationId:null,datum:null,units:null,timeZone:null,product:null,window:null};
+ const noaa=prepareAcquisitionDraft({...input,format:'NOAA_WATER_LEVEL',documentJson:'{"metadata":{},"data":[]}',requestContextJson:JSON.stringify(unknown)});
+ assert.deepEqual(JSON.parse(JSON.stringify(noaa.requestContext)),unknown);
+ const context={...unknown,stationId:'9414290',datum:'NAVD88',units:'metric',timeZone:'lst_ldt',product:'water_level',window:{start:'2024-02-29 00:00',end:'2024-02-29 01:00'}};
+ assert.deepEqual(JSON.parse(JSON.stringify(prepareAcquisitionDraft({...input,format:'NOAA_WATER_LEVEL',requestContextJson:JSON.stringify(context)}).requestContext)),context);
+ assert.throws(()=>prepareAcquisitionDraft({...input,format:'NOAA_WATER_LEVEL',requestContextJson:JSON.stringify({...context,window:{start:'2024-02-30 00:00',end:'2024-03-01 00:00'}})}),/calendar/);
+ assert.throws(()=>prepareAcquisitionDraft({...input,requestContextJson:JSON.stringify(unknown)}),/only for NOAA/);
+ assert.throws(()=>prepareAcquisitionDraft({...input,format:'NOAA_WATER_LEVEL',requestContextJson:'{"units":"metric"}'}),/exactly/);
+ assert.throws(()=>prepareAcquisitionDraft({...input,format:'NOAA_WATER_LEVEL',requestContextJson:JSON.stringify({...unknown,timeZone:'UTC'})}),/timeZone/);
+});
+
+test('raw acquisition rejects oversized, malformed and ambiguous input without coercing missing metadata',()=>{
+ const input=acquisitionInput();assert.equal(ACQUISITION_MAX_BYTES,40960);
+ for(const patch of [{format:'REMOTE_URL'},{sourceId:input.requestId},{documentJson:'{"a":1,"a":2}'},{documentJson:'[]'},{documentJson:'{"v":1e-10000}'},{documentJson:JSON.stringify({v:'é'.repeat(20500)})},{sourceReference:'https://source.example\nrequest'},{idempotencyKey:'a'.repeat(129)}])assert.throws(()=>prepareAcquisitionDraft({...input,...patch}));
+ assert.throws(()=>prepareAcquisitionDraft({...input,documentJson:'{"v":"'+String.fromCharCode(0xd800)+'"}'}),/surrogate/);
+});
+
+test('source file decoding preserves BOM and CRLF bytes and refuses invalid UTF-8',()=>{
+ const bytes=new Uint8Array([0xef,0xbb,0xbf,...new TextEncoder().encode(acquisitionInput().documentJson)]);
+ const decoded=decodeAcquisitionDocument(bytes);assert.equal(decoded.charCodeAt(0),0xfeff);assert.equal(decoded.includes('\r\n'),true);assert.deepEqual(new TextEncoder().encode(decoded),bytes);
+ assert.throws(()=>prepareAcquisitionDraft({...acquisitionInput(),documentJson:decoded}),/JSON value/,'Unsupported BOM is refused rather than stripped to create a different retained document.');
+ assert.throws(()=>decodeAcquisitionDocument(new Uint8Array([0xc3,0x28])),/encoded data/);
+});
+
+test('acquisition uses the fixed same-origin write, binds receipts/extractor and leaves source references out of URLs',async()=>{
+ const draft=prepareAcquisitionDraft(acquisitionInput()),calls=[];
+ const api=new InstrumentApi({tenantId:tenant,origin:'https://workbench.example',fetcher:async(url,options)=>{calls.push({url:String(url),options,body:JSON.parse(options.body)});return Response.json(acquisitionReply(draft));}});
+ assert.equal(calls.length,0);const reply=await api.acquire(draft);assert.equal(reply.job.id,'job-acquisition');assert.equal(reply.source.authoritative,false);
+ assert.equal(calls[0].url,'https://workbench.example/api/pilot/acquire');assert.equal(new URL(calls[0].url).search,'');assert.equal(calls[0].body.documentJson,draft.documentJson);assert.equal(calls[0].body.sourceReference,draft.sourceReference);assert.equal(calls[0].options.credentials,'same-origin');assert.equal(calls[0].options.headers['content-type'],'application/json');assert.equal(calls[0].options.method,'POST');
+ const create=edit=>new InstrumentApi({tenantId:tenant,origin:'https://workbench.example',fetcher:async()=>{const result=acquisitionReply(draft);edit(result);return Response.json(result);}});
+ await assert.rejects(()=>create(reply=>reply.source.observationId='different').acquire(draft),/identities/);
+ await assert.rejects(()=>create(reply=>reply.request.observationId='different').acquire(draft),/identities/);
+ await assert.rejects(()=>create(reply=>reply.job.transformation.id='simulation.oscillator').acquire(draft),/extractor/);
+ await assert.rejects(()=>create(reply=>reply.job.inputObservationIds.push('undeclared')).acquire(draft),/exact retained source/);
+ await assert.rejects(()=>create(reply=>reply.job.tenantId='another-tenant').acquire(draft),/tenant/);
+ await assert.rejects(()=>create(reply=>reply.tenantId='another-tenant').acquire(draft),/tenant/);
+ await assert.rejects(()=>create(reply=>reply.format='NOAA_WATER_LEVEL').acquire(draft),/format/);
+ await assert.rejects(()=>create(reply=>reply.rawUtf8Digest=`sha256:${hash}`).acquire(draft),/raw UTF-8 digest/);
+ await assert.rejects(()=>create(reply=>reply.sourceAuthenticityEstablished=true).acquire(draft),/authority/);
+});
+
+test('acquisition transport bounds its escaped envelope separately and never assumes failed requests were rolled back',async()=>{
+ const raw='{"v":"'+'\\\\'.repeat(19000)+'"}',draft=prepareAcquisitionDraft({...acquisitionInput(),documentJson:raw});
+ let sentBytes=0;const api=new InstrumentApi({tenantId:tenant,origin:'http://localhost',fetcher:async(_url,options)=>{sentBytes=new TextEncoder().encode(options.body).length;return Response.json(acquisitionReply(draft));}});
+ await api.acquire(draft);assert.ok(sentBytes>64*1024&&sentBytes<128*1024,'Escaped40KiB text may exceed the other API64KiB cap; server still preflights60KiB retention.');
+ const failure=new InstrumentApi({tenantId:tenant,origin:'http://localhost',fetcher:async()=>Response.json({error:'source-retention-size'},{status:413})});
+ await assert.rejects(()=>failure.acquire(draft),/HTTP 413/);
 });

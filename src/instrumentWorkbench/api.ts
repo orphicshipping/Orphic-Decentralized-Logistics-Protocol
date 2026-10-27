@@ -1,5 +1,5 @@
 import { identifier, parseBoundedJson, record, requireValue, validateCatalog, validateInspection, validateSource } from './model.ts';
-import type { Catalog, ComputeDraft, Inspection, Json, JsonRecord, ReadResult, SourceReceipt } from './types';
+import type { AcquisitionDraft, AcquisitionResult, Catalog, ComputeDraft, Inspection, Json, JsonRecord, ReadResult, SourceReceipt } from './types';
 import type { PlatformAccessTokenProvider } from '../data/platform/accessToken';
 
 type Fetch = typeof fetch;
@@ -34,6 +34,28 @@ export class InstrumentApi {
   async replay(jobId: string, idempotencyKey: string): Promise<JsonRecord> {
     return record((await this.request('/api/pilot/replay', 'POST', null, { jobId: identifier(jobId), idempotencyKey: identifier(idempotencyKey) })).value);
   }
+  async acquire(draft: AcquisitionDraft): Promise<AcquisitionResult> {
+    const reply = record((await this.request('/api/pilot/acquire', 'POST', null, draft as unknown as Json)).value);
+    requireValue(reply.contract === undefined || reply.contract === 'pilot.acquisition-capture.v1', 'Unknown acquisition receipt contract.');
+    requireValue(reply.tenantId === undefined || reply.tenantId === this.tenantId, 'Acquisition receipt tenant mismatch.');
+    requireValue(reply.format === undefined || reply.format === draft.format, 'Acquisition receipt format mismatch.');
+    requireValue(reply.standing === undefined || reply.standing === 'UNADMITTED', 'Acquisition cannot admit its own source.');
+    for (const key of ['authoritative','measurementSupportEstablished','sourceAuthenticityEstablished','executionAuthorized']) requireValue(reply[key] === undefined || reply[key] === false, 'Acquisition receipt cannot establish authority or measurement support.');
+    const source = validateSource(reply.source, this.tenantId).receipt, request = validateSource(reply.request, this.tenantId).receipt;
+    requireValue(source.observationId === draft.sourceId && request.observationId === draft.requestId, 'Acquisition receipt identities differ from the reviewed source and request.');
+    const inspection = validateInspection({job:reply.job}, this.tenantId, {origin:'gateway',readReceiptHash:null,resultDigest:null});
+    const operation = draft.format === 'USGS_GEOJSON' ? 'acquisition.extract-usgs' : 'acquisition.extract-noaa';
+    requireValue(inspection.job.transformation.id === operation && inspection.job.transformation.version === `${operation}.v1`, 'Acquisition execution differs from the reviewed extractor.');
+    requireValue(typeof reply.duplicate === 'boolean' && inspection.job.inputObservationIds.length === 1 && inspection.job.inputObservationIds[0] === source.observationId, 'Acquisition execution does not bind the exact retained source.');
+    let rawUtf8Digest: string | null = null;
+    if (reply.rawUtf8Digest !== undefined) {
+      const bytes = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(draft.documentJson));
+      const expected = `sha256:${Array.from(new Uint8Array(bytes), value=>value.toString(16).padStart(2,'0')).join('')}`;
+      requireValue(reply.rawUtf8Digest === expected, 'Captured raw UTF-8 digest differs from the exact reviewed document.');
+      rawUtf8Digest = expected;
+    }
+    return {source,request,job:inspection.job,duplicate:reply.duplicate,rawUtf8Digest};
+  }
   async retainObservation(observation: JsonRecord): Promise<SourceReceipt> {
     requireValue(observation.tenantId === undefined || observation.tenantId === this.tenantId, 'Cannot retain another tenant’s observation.');
     const reply = await this.request('/api/pilot/observations', 'POST', null, { observation });
@@ -50,7 +72,7 @@ export class InstrumentApi {
     })).value);
   }
   private async request(path: string, method: 'GET' | 'POST', purpose: string | null, body?: Json): Promise<ReadResult> {
-    const allowed = path === '/api/pilot/instruments' || path === '/api/pilot/observations' || path === '/api/pilot/replay' || /^\/api\/pilot\/compute(?:\?jobId=[A-Za-z0-9%_.~-]+&include=(?:result|status))?$/.test(path);
+    const allowed = path === '/api/pilot/instruments' || path === '/api/pilot/observations' || path === '/api/pilot/replay' || path === '/api/pilot/acquire' || /^\/api\/pilot\/compute(?:\?jobId=[A-Za-z0-9%_.~-]+&include=(?:result|status))?$/.test(path);
     requireValue(allowed, 'Unsupported workbench API route.');
     const headers: Record<string, string> = { accept: 'application/json', 'x-tenant-id': this.tenantId };
     if (purpose) headers['x-read-purpose'] = purpose;
@@ -60,7 +82,8 @@ export class InstrumentApi {
       headers.authorization = `Bearer ${token}`;
     }
     const serialized = body === undefined ? undefined : JSON.stringify(body);
-    requireValue(serialized === undefined || new TextEncoder().encode(serialized).length <= 64 * 1024, 'Write exceeds the bounded API request size.');
+    const maximumWriteBytes = path === '/api/pilot/acquire' ? 128 * 1024 : 64 * 1024;
+    requireValue(serialized === undefined || new TextEncoder().encode(serialized).length <= maximumWriteBytes, 'Write exceeds the bounded API request size.');
     const response = await this.fetcher(new URL(path, this.origin), { method, credentials: 'same-origin', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', headers, body: serialized, signal: AbortSignal.timeout(20_000) });
     requireValue(response.headers.get('content-type')?.includes('application/json'), `Gateway returned non-JSON HTTP ${response.status}. Check the authenticated API route.`);
     const reader = response.body?.getReader(); requireValue(reader, 'Gateway response body is absent.');

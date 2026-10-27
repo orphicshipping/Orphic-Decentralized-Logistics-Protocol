@@ -87,6 +87,7 @@ jobs:
           CLOSURE_E2E_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_api_rehearsal
           CLOSURE_REPLAY_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_replay_rehearsal
           CLOSURE_CATALOG_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_catalog_rehearsal
+          CLOSURE_ACQUIRE_PG_URL: postgresql://closure:closure-rehearsal@127.0.0.1:55432/ledger_acquire_rehearsal
           CLOSURE_E2E_S3_ENDPOINT: http://127.0.0.1:59000
       - run: npm audit --omit=dev --audit-level=high
       - name: Remove disposable object service
