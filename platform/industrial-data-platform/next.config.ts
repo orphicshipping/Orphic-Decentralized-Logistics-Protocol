@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
+const hostBuild = process.env.ORPHIC_BUILD_TARGET === "host";
+if (process.env.ORPHIC_BUILD_TARGET && !["host", "container"].includes(process.env.ORPHIC_BUILD_TARGET)) throw new Error("ORPHIC_BUILD_TARGET must be host or container.");
+
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Host verification uses installed dependencies. Container builds retain the
+  // default standalone dependency bundle required by the existing Dockerfile.
+  output: hostBuild ? undefined : "standalone",
   outputFileTracingIncludes: {
     "/api/pilot/instruments": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl"],
     "/api/pilot/replay": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl"],

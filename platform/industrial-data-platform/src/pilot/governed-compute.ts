@@ -399,7 +399,7 @@ export function computeResultObjectKey(jobIdValue: string, digestValue: string):
   return `compute/${jobId}/results/${digestValue.toLowerCase()}.json`
 }
 
-function retainedObservationReferences(value: unknown): RetainedObservationReference[] {
+export function retainedObservationReferences(value: unknown): RetainedObservationReference[] {
   if (value == null) return []
   const entries = array(value, "sourceEvidence")
   if (entries.length > 1_000) throw new FoundationError("compute-source-evidence", "Source evidence exceeds the 1,000-observation boundary.")

@@ -353,8 +353,8 @@ export const CAPABILITIES: Capability[] = [
     where: "src/industrial/storage-design.ts",
     sourceFamilies: [],
     dependencies: ["domain-contracts"],
-    missing: "PostgreSQL schema 0005, isolated restore, encrypted object envelopes, Cloudflare R2 adapters, bucket-lock probes, and recovery-bucket tooling exist. Live R2 buckets and tokens, hosted database volumes, continuous backup, full object restore evidence, and remote custody are not configured.",
-    acceptance: "The design names journal failure recovery and supplies tenant-isolated durable compute leases, quotas, retries, lineage, review revocation, read receipts, deterministic cache metadata, and an outbox without adding a second authoritative journal.",
+    missing: "Schema 0006 adds durable temporal claims. Synthetic local encrypted database/object/journal recovery, including prior knowledge and corrections, is verified. Live R2, hosted volumes, continuous backup and deployment recovery remain unqualified.",
+    acceptance: "The existing coordination service supplies tenant-isolated temporal claim history, compute leases, quotas, retries, lineage, review revocation, read receipts, deterministic cache metadata and an outbox. Claims remain unadmitted; the authoritative journal is unchanged.",
     origin: "interface-only",
   },
   {

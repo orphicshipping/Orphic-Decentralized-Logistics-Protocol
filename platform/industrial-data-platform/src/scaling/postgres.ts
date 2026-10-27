@@ -3,13 +3,16 @@ import { randomUUID } from "node:crypto"
 import { Pool, type PoolClient } from "pg"
 
 import { FoundationError, hashCanonical } from "../foundation/canonical"
+import { temporalSchemaSql } from "../state/temporal-schema"
+import { prepareTemporalDraft, temporalRecordFromRow, type TemporalDraft, type TemporalRecord } from "../state/temporal-draft"
+import { temporalIdentifier, type TemporalClaim } from "../state/bitemporal"
 import type { ReadSurface } from "../governance/read"
 import { PILOT_APPROVALS, type PilotApprovalKind } from "../pilot/approval"
 import { registerTransformation, transformationKey, type RegisteredTransformation, type RuntimeKind, type TransformationSpec } from "./contracts"
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0005"
+export const SCALE_SCHEMA_VERSION = "0006"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -353,7 +356,7 @@ DO $typed_output_constraints_drop$
 DECLARE constraint_row record;
 BEGIN
   IF EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.schema_version WHERE version = '0004')
-    AND NOT EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.schema_version WHERE version = '${SCALE_SCHEMA_VERSION}') THEN
+    AND NOT EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.schema_version WHERE version = '0005') THEN
     FOR constraint_row IN
       SELECT conrelid::regclass AS table_name, conname
       FROM pg_constraint
@@ -383,7 +386,7 @@ SELECT job.id, job.output_observation_ids,
        'compute-result:legacy:' || encode(sha256(convert_to(job.id || ':' || job.output_digest, 'UTF8')), 'hex')
 FROM ${SCALE_SCHEMA}.compute_job job
 WHERE EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.schema_version WHERE version = '0004')
-  AND NOT EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.schema_version WHERE version = '${SCALE_SCHEMA_VERSION}')
+  AND NOT EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.schema_version WHERE version = '0005')
   AND job.state = 'succeeded'
   AND cardinality(job.output_artifact_ids) = 0
   AND (job.contract_id, job.contract_version) IN (
@@ -2226,6 +2229,17 @@ BEGIN
             AND proposal.action_type = 'shadow.evaluate'
             AND proposal.resource = 'shadow/' || resource_value
         ))
+        OR (action_value = 'state.claim.append' AND outcome_value = 'succeeded'
+          AND detail_value = jsonb_build_object('entityId', detail_value->>'entityId', 'standing', 'UNADMITTED', 'authoritative', false)
+          AND EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.temporal_claim claim
+            WHERE claim.tenant_id=tenant_id_value AND resource_value='state/claims/' || claim.claim_id
+              AND claim.entity_id=detail_value->>'entityId' AND claim.created_by=actor_id_value))
+        OR (action_value = 'state.read' AND outcome_value = 'allowed'
+          AND detail_value = jsonb_build_object('resultDigest',detail_value->>'resultDigest','readReceiptHash',detail_value->>'readReceiptHash')
+          AND EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.read_receipt receipt
+            WHERE receipt.tenant_id=tenant_id_value AND receipt.subject=actor_id_value AND receipt.surface='api'
+              AND receipt.purpose='temporal-state-inspection' AND receipt.resource=resource_value AND receipt.decision='ALLOWED'
+              AND receipt.result_digest=detail_value->>'resultDigest' AND receipt.receipt_hash=detail_value->>'readReceiptHash'))
         OR (action_value = 'twin.projection.read' AND outcome_value = 'allowed' AND resource_value LIKE 'twin/projections/%')
         OR (
           action_value = 'instrumentation.catalog.read' AND outcome_value = 'allowed'
@@ -2365,6 +2379,10 @@ BEGIN
         (purpose_value IN ('compute-status', 'compute-result-inspection') AND resource_value LIKE 'compute/%' AND EXISTS (
           SELECT 1 FROM ${SCALE_SCHEMA}.compute_job job
           WHERE job.tenant_id = tenant_id_value AND job.id = substring(resource_value FROM 9)
+        ))
+        OR (purpose_value = 'temporal-state-inspection' AND EXISTS (
+          SELECT 1 FROM ${SCALE_SCHEMA}.temporal_claim claim
+          WHERE claim.tenant_id=tenant_id_value AND resource_value='state/entities/' || claim.entity_id
         ))
         OR (purpose_value = 'twin-inspection' AND resource_value LIKE 'twin/projections/%')
         OR (purpose_value = 'instrumentation-catalog-inspection'
@@ -2648,6 +2666,8 @@ REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.reviewer_revoke_action_review_v1(text, bi
 REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.metrics_job_state_counts_v1() FROM PUBLIC;
 REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.metrics_current_month_costs_v1() FROM PUBLIC;
 
+${temporalSchemaSql(SCALE_SCHEMA)}
+
 ALTER TABLE ${SCALE_SCHEMA}.worker_contract_binding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.compute_job ENABLE ROW LEVEL SECURITY;
@@ -2903,6 +2923,8 @@ BEGIN
     REVOKE ALL ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} FROM pilot_api;
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.compute_job TO pilot_api;
+    GRANT SELECT ON ${SCALE_SCHEMA}.temporal_claim TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_append_temporal_claim_v1(text, text, jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_enqueue_compute_job_v1(text, text, text, text, text, text, text, text[], text, integer, integer) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_activate_retained_compute_job_v1(text, text, text, text, text) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_record_action_proposal_v1(text, text, text, text, text, text, text, text, jsonb, timestamptz) TO pilot_api;
@@ -2933,7 +2955,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -2946,6 +2968,44 @@ export class PostgresComputeStore {
 
   async install(): Promise<void> {
     await this.pool.query(SCALE_SCHEMA_SQL)
+  }
+
+  async appendTemporalClaim(input: { tenantId: string; subject: string; draft: TemporalDraft }): Promise<{ claim: TemporalClaim; duplicate: boolean }> {
+    const draft = prepareTemporalDraft(input.draft)
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{1,62}$/.test(input.tenantId) || !bounded(input.subject, 256)) throw new FoundationError("temporal-input", "A temporal append needs a tenant and authenticated subject.")
+    try {
+      return await this.transaction(async (client) => {
+        await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+        const result = await client.query<{ draft: unknown; recorded_at: Date; was_duplicate: boolean }>(
+          `SELECT * FROM ${SCALE_SCHEMA}.api_append_temporal_claim_v1($1,$2,$3::jsonb)`, [input.tenantId, input.subject, JSON.stringify(draft)])
+        const row = result.rows[0]
+        if (!row) throw new FoundationError("temporal-append", "The temporal append capability returned no row.", 500)
+        return { claim: temporalRecordFromRow(input.tenantId, row).claim, duplicate: row.was_duplicate }
+      })
+    } catch (error) {
+      const code = (error as { code?: string }).code
+      if (code === "P1101") throw new FoundationError("temporal-correction", "The correction target must already exist for this tenant, entity and predicate.", 409)
+      if (code === "P1102") throw new FoundationError("temporal-conflict", "The claim identity already has different immutable content.", 409)
+      if (code === "P1103") throw new FoundationError("temporal-size", "The entity history exceeds its 1000-claim bound.", 413)
+      if (code === "P1104") throw new FoundationError("temporal-clock", "The server recording clock has not progressed; no claim was appended.", 503)
+      if (code === "23503") throw new FoundationError("temporal-tenant", "Temporal claims require an installed tenant policy.", 409)
+      throw error
+    }
+  }
+
+  async temporalHistory(tenantId: string, entityId: string): Promise<TemporalClaim[]> {
+    return (await this.temporalRecords(tenantId, entityId)).map((record) => record.claim)
+  }
+
+  async temporalRecords(tenantId: string, entityId: string): Promise<TemporalRecord[]> {
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{1,62}$/.test(tenantId) || !temporalIdentifier(entityId)) throw new FoundationError("temporal-input", "Temporal history needs a bounded tenant and entity.")
+    return this.transaction(async (client) => {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId])
+      const result = await client.query<{ draft: unknown; recorded_at: Date }>(
+        `SELECT draft, recorded_at FROM ${SCALE_SCHEMA}.temporal_claim WHERE tenant_id=$1 AND entity_id=$2 ORDER BY recorded_at,claim_id LIMIT 1001`, [tenantId, entityId])
+      if (result.rows.length > 1000) throw new FoundationError("temporal-size", "Temporal history exceeds its reconstruction bound; no incomplete state is returned.", 413)
+      return result.rows.map((row) => temporalRecordFromRow(tenantId, row))
+    })
   }
 
   async resetForRehearsal(): Promise<void> {

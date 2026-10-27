@@ -1,0 +1,81 @@
+{
+  "contract": "engineering.local-verification.v1",
+  "generatedAt": "2026-10-27T17:46:45.459583+00:00",
+  "baselineCommit": "7b2bca0ed7c63a8c71a9132108f7610a072f5439",
+  "sourceDirty": true,
+  "scope": "Durable unadmitted temporal claims and authenticated reconstruction on local services; no production acceptance.",
+  "implementationFiles": {
+    "platform/industrial-data-platform/next.config.ts": "464ac9ac43321cff8d800d3fbfc6b3a30f5e1b5015af03d2d11d4367aa0ef557",
+    "platform/industrial-data-platform/package.json": "cc36732b9da7d11ce995840dfd1d6eaa9163a11bd8fa54d3352574880c4a6720",
+    "platform/industrial-data-platform/scripts/local-database-cleanup.ts": "06424ecbb10882fc206c7ec8216fd602a34144473f8a2cbd9d51d22a4ee15394",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "1980cbdff32c684988c18fa91270e1a375b460fa1cb7a1edfdeb96edc7782ff2",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "5ab354048599a3497396fef691eb1c644474787a098c498ad2d4642695621e07",
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "4461c7d05b550c0dd339b0bafe75ad892b6e46e6ea3894e193554811e01f4c27",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "fcbefd5c83d15ebbde5dcd17b3eb461cda0421f458fd43a982f4fe6ef3ae3ae1",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "7b1ab46381ed21db63d10e34a52e636cb9184e242251321ccf715f67a881a082",
+    "platform/industrial-data-platform/src/app/api/pilot/state/route.ts": "66225c0481d706e5b9207dba734d71f544ffcf8cfcce7090a3720397a238d823",
+    "platform/industrial-data-platform/src/architecture/construction.ts": "26871c63ecc498747a109c1141128cfaf2c786559ce455db34e51c1c039fbf16",
+    "platform/industrial-data-platform/src/industrial/storage-design.ts": "3a2f1ec179a0a775f3d57e2856a9bd8bebbf351f5240bcbd26de9e00f9ceffc9",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "ae1b4bd0effb3b64116605b175f1add46cc28fb2c5862871784bed503d846b71",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "b5bd6e93cb10bb44091261b4c4ae0002f861f46f3f1246edfd859af2a1987612",
+    "platform/industrial-data-platform/src/state/bitemporal.ts": "2df11ced47da093f2080e33a756bf02640ea2584d6b52d0ea739cdf2e83445ec",
+    "platform/industrial-data-platform/src/state/temporal-draft.ts": "f77a234b8b001fee790c1c1312b52047eaef1045fcb910a4b24843de5c27488c",
+    "platform/industrial-data-platform/src/state/temporal-schema.ts": "a0eae0b9389b604c585050db0fdd11d4c25d44197dc377e31ad6280c49497013",
+    "platform/industrial-data-platform/tests/local-database-cleanup.test.ts": "b9dd83764aedbc5598c0e4adf67578189ae391bd0c88a2a39f4ea52212b9386b",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "306221363399125cc67de2cb1225672146f8fa19f46ce2a53db5ff6ea7481cab",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "d372a251483ccd75c63ad93f32ecde19b441dc698b4c69237b97fe8f30a8a734",
+    "platform/industrial-data-platform/tests/temporal-api-e2e.test.ts": "948b26df541ccb2e931a5d6fb92f2372e1b6df7f69065c367582346d05a79049",
+    "platform/industrial-data-platform/tests/temporal-durable.test.ts": "016b146b8fa5aa93dd8d70ddc5269fbe88d912a3696d3cf3ced18b04af0965a7"
+  },
+  "backend": {
+    "tests": 906,
+    "passed": 905,
+    "failed": 0,
+    "skipped": 1
+  },
+  "backendCommand": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+  "backendEnvironmentEnabled": [
+    "CLOSURE_PG_URL",
+    "CLOSURE_E2E_PG_URL",
+    "CLOSURE_ACQUIRE_PG_URL",
+    "CLOSURE_REPLAY_PG_URL",
+    "CLOSURE_CATALOG_PG_URL",
+    "CLOSURE_TEMPORAL_PG_URL",
+    "CLOSURE_E2E_S3_ENDPOINT",
+    "CLOSURE_TEMPORAL_HTTP=true"
+  ],
+  "compiledHttpTemporalApi": "passed within full backend run",
+  "frontend": {
+    "tests": 345,
+    "passed": 345,
+    "failed": 0,
+    "skipped": 0
+  },
+  "hostBuild": "passed: npm run build:local",
+  "fullEslint": "passed",
+  "typescript": "passed within host build",
+  "shellSyntax": "passed",
+  "handoffInspection": "passed",
+  "cleanupRegression": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "scope": "Active local query survives cleanup; generated database drops only after connection closure; protected database name is refused."
+  },
+  "recoveryReceipt": {
+    "path": "docs/evidence/local-recovery-2026-10-27.json",
+    "sha256": "b2a5fcc133d92334b31a3985611433637254431f532abf82f2ef69324b7b4317"
+  },
+  "limitations": [
+    "Julia runtime bridge skipped because Julia is not installed.",
+    "Physical six-image release set remains unqualified.",
+    "Claims remain UNADMITTED. No production or physical operational authority."
+  ],
+  "postIntegrationFocused": {
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Current compiled HTTP state API, durable persistence, cleanup regression and architecture/storage consumers."
+  }
+}

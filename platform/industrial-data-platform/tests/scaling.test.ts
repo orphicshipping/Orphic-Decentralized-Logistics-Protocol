@@ -170,8 +170,8 @@ test("the scaling catalog pins every implemented compute runtime by source diges
   assert.equal(registry.list().length, 87)
 })
 
-test("schema 0005 separates artifact lineage and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
-  assert.equal(SCALE_SCHEMA_VERSION, "0005")
+test("schema 0006 retains artifact lineage and temporal history and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
+  assert.equal(SCALE_SCHEMA_VERSION, "0006")
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_proposal/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review_revocation/)
@@ -1940,13 +1940,14 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       "compute_lineage_isolation",
       "compute_outbox_isolation",
       "read_receipt_isolation",
+      "temporal_claim_isolation",
       "tenant_budget_isolation",
       "tenant_quota_isolation",
       "transformation_cache_isolation",
       "worker_contract_binding_session",
     ])
     const versions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(versions.rows.map((row) => row.version), ["0005"])
+    assert.deepEqual(versions.rows.map((row) => row.version), ["0005", "0006"])
 
     const readMixedOutputState = async () => {
       const job = await store.pool.query<{ output_observation_ids: string[]; output_artifact_ids: string[] }>(
@@ -1981,7 +1982,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     assert.equal(mixedBeforeReinstall.observationLineage.length, 2)
     assert.equal(mixedBeforeReinstall.artifactLineage.length, 2)
     await store.install()
-    assert.deepEqual(await readMixedOutputState(), mixedBeforeReinstall, "Reinstalling 0005 must preserve valid typed mixed outputs and both lineage kinds.")
+    assert.deepEqual(await readMixedOutputState(), mixedBeforeReinstall, "Reinstalling 0006 must preserve valid typed mixed outputs and both lineage kinds.")
 
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.pool.query(SCALE_SCHEMA_0004_SQL)
@@ -2194,10 +2195,10 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       [longLegacyJobId, migratedLongArtifactId],
     )).rowCount, 1)
     const migratedVersions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005"])
+    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005", "0006"])
     await store.install()
     await assertRuntimeRolePrivileges()
-    assert.equal((await metricsRuntimeStore.stateCounts()).succeeded, 2, "Reinstalling 0005 must preserve data and the metrics capability boundary.")
+    assert.equal((await metricsRuntimeStore.stateCounts()).succeeded, 2, "Reinstalling 0006 must preserve data and the metrics capability boundary.")
     await store.pool.query("DO $grant$ BEGIN EXECUTE format('GRANT CREATE ON DATABASE %I TO pilot_api', current_database()); END $grant$")
     try {
       await store.pool.query("DROP SCHEMA scale_runtime CASCADE")

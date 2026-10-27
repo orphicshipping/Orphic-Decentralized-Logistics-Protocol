@@ -24,6 +24,8 @@ import { computeResultObjectKey, createOperationsRequestObservation, createRetai
 import { exportObjectSnapshot, importObjectSnapshot, type SnapshotConfig, type SnapshotManifest } from "./pilot-object-snapshot"
 import { exportJournalSnapshot, verifyJournalSnapshot } from "./pilot-journal-snapshot"
 import { encrypt, decrypt } from "./pilot-crypt"
+import { reconstructState } from "../src/state/bitemporal"
+import { dropLocalRehearsalDatabase } from "./local-database-cleanup"
 
 function loopback(raw: string, protocol: string[]) {
   const url = new URL(raw)
@@ -50,6 +52,7 @@ async function main() {
   const objectConfig = { ...config, provider: "r2" as const, encryptionKey: randomBytes(32), kmsKeyId: null }
   const started = Date.now()
   let succeeded = false
+  let publishReceipt: (() => void) | null = null
   const connection = (database: string) => { const url = new URL(adminUrl); url.pathname = `/${database}`; return url.href }
   const pgEnv = { ...process.env, PGHOST: adminUrl.hostname, PGPORT: adminUrl.port || "5432", PGUSER: decodeURIComponent(adminUrl.username), PGPASSWORD: decodeURIComponent(adminUrl.password) }
   try {
@@ -114,6 +117,11 @@ async function main() {
     const sourceResult = await loadRetainedComputeResult(sourceJob, (objectKey) => objects.getJson(tenant, objectKey))
     const read = await source.recordReadReceipt({ tenantId: tenant, subject: "recovery-reader", surface: "api", purpose: "compute-result-inspection",
       resource: `compute/${sourceJob.id}`, decision: "ALLOWED", resultDigest: sourceJob.outputDigest!, resultCount: 1 })
+    const draft = { id: "recovery-state-old", entityId: "synthetic-shipment", predicate: "eta", value: null,
+      valid: { from: "2026-10-26T00:00:00.000Z", to: null }, sourceEvidence: references, corrects: null, status: "ASSERTED" as const }
+    const oldClaim = await source.appendTemporalClaim({ tenantId: tenant, subject: "recovery-reader", draft })
+    await source.appendTemporalClaim({ tenantId: tenant, subject: "recovery-reader", draft: { ...draft, id: "recovery-state-correction", value: { partial: true, eta: null }, corrects: draft.id } })
+    const temporalBefore = await source.temporalHistory(tenant, draft.entityId)
     const journalBefore = await verifyJournalSnapshot(sourceJournal)
     const before = await state(source)
     const archive = path.join(work, "backup"); fs.mkdirSync(archive)
@@ -136,7 +144,7 @@ async function main() {
     const target = new PostgresComputeStore(connection(targetDb)); stores.push(target)
     const after = await state(target)
     assert.deepEqual(after, before); assert.equal(after.schemaVersion, SCALE_SCHEMA_VERSION)
-    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 15); assert.ok(after.auditRecords >= 1)
+    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 18); assert.ok(after.auditRecords >= 1)
     const restoreConfig = { ...config, bucket: targetBucket }
     const imported = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
     const repeated = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
@@ -153,6 +161,10 @@ async function main() {
     assert.deepEqual(restoredResult, sourceResult)
     assert.equal((await target.pool.query("SELECT receipt_hash FROM scale_runtime.read_receipt WHERE tenant_id=$1", [tenant])).rows[0]?.receipt_hash, read.receiptHash)
     assert.equal(after.succeededJobs, 1); assert.equal(after.publishedOutbox, 1); assert.ok(after.artifactLineage >= 1)
+    const temporalAfter = await target.temporalHistory(tenant, draft.entityId)
+    assert.deepEqual(temporalAfter, temporalBefore)
+    assert.equal(after.temporalClaims, 2)
+    assert.deepEqual(reconstructState(temporalAfter, { tenantId: tenant, validAt: draft.valid.from, knownAt: oldClaim.claim.recordedAt }).claims.map((claim) => claim.id), [draft.id])
     const journalAfter = await verifyJournalSnapshot(path.join(restore, "journal"))
     assert.equal(journalAfter.headHash, journalBefore.headHash)
     const manifest = JSON.parse(fs.readFileSync(path.join(restore, "objects/manifest.json"), "utf8")) as SnapshotManifest
@@ -161,23 +173,29 @@ async function main() {
     await assert.rejects(importObjectSnapshot(client, restoreConfig, path.join(restore, "objects")), /digest/i)
     fs.writeFileSync(firstFile, saved)
     const receipt = { contract: "pilot.local-recovery-rehearsal.v1", sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), sourceDirty: Boolean(execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim()),
-      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/postgres.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts"]
+      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/local-database-cleanup.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/postgres.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "src/state/temporal-schema.ts", "src/state/temporal-draft.ts", "src/state/bitemporal.ts"]
         .map((file) => [file, sha256(fs.readFileSync(file))])),
       generatedAt: new Date().toISOString(), result: "passed", schema: after, objectSnapshot: exported, objectRestore: imported,
       repeatedRestore: repeated, journalHeadPreserved: true, encryptedArchiveSha256: sha256(fs.readFileSync(encrypted)),
       authenticationFailureRefused: true, tamperedSnapshotRefused: true, foreignTenantObjectReadRefused: true,
       completedResultRestored: true, readCustodyPreserved: true, artifactLineagePreserved: true,
+      temporalHistoryRestored: true, previousKnowledgePreserved: true,
+      generatedResourcesRemoved: true,
       syntheticImageBindings: true,
       durationMs: Date.now() - started, productionQualified: false,
       limitations: ["Synthetic quiescent catalog, completed isolated Node job, encrypted source/request/result, read receipt and published journal/outbox. This is not live R2, hosted IAM/bucket-lock proof, a production Unix-socket/container topology, cross-region failure, PITR or production RPO/RTO acceptance."] }
     const output = path.resolve(process.argv[2] || path.join(work, "receipt.json"))
-    fs.writeFileSync(output, `${JSON.stringify(receipt, null, 2)}\n`, { mode: 0o600 })
-    console.log(JSON.stringify({ contract: receipt.contract, result: receipt.result, schemaVersion: after.schemaVersion, contracts: after.contracts, tables: after.tables, output }))
+    // Publish a passing receipt only after successful resource cleanup below.
+    publishReceipt = () => {
+      fs.writeFileSync(output, `${JSON.stringify(receipt, null, 2)}\n`, { mode: 0o600 })
+      console.log(JSON.stringify({ contract: receipt.contract, result: receipt.result, schemaVersion: after.schemaVersion, contracts: after.contracts, tables: after.tables, output }))
+    }
     succeeded = true
   } finally {
-    for (const store of stores) await store.close()
-    for (const database of [sourceDb, targetDb]) await admin.query(`DROP DATABASE IF EXISTS "${database}" WITH (FORCE)`)
-    await admin.end()
+    const cleanupErrors: unknown[] = []
+    for (const store of stores) { try { await store.close() } catch (error) { cleanupErrors.push(error) } }
+    for (const database of [sourceDb, targetDb]) { try { await dropLocalRehearsalDatabase(admin, database) } catch (error) { cleanupErrors.push(error) } }
+    try { await admin.end() } catch (error) { cleanupErrors.push(error) }
     for (const bucket of [sourceBucket, targetBucket]) {
       try {
         let token: string | undefined
@@ -187,12 +205,14 @@ async function main() {
           token = page.IsTruncated ? page.NextContinuationToken : undefined
         } while (token)
         await client.send(new DeleteBucketCommand({ Bucket: bucket }))
-      } catch { /* Only uniquely owned synthetic buckets; cleanup failure never implies recovery success. */ }
+      } catch (error) { cleanupErrors.push(error) }
     }
     client.destroy()
+    if (cleanupErrors.length) throw new AggregateError(cleanupErrors, `Local recovery resource cleanup failed; scratch retained at ${work}.`)
     if (succeeded && process.argv[2]) fs.rmSync(work, { recursive: true, force: true })
     else console.error(`Recovery scratch retained: ${work}`)
   }
+  publishReceipt?.()
 }
 
 async function state(store: PostgresComputeStore) {
@@ -203,8 +223,9 @@ async function state(store: PostgresComputeStore) {
     (SELECT count(*)::int FROM scale_runtime.audit_log) AS "auditRecords",
     (SELECT count(*)::int FROM scale_runtime.compute_job WHERE state='succeeded') AS "succeededJobs",
     (SELECT count(*)::int FROM scale_runtime.compute_outbox WHERE published_at IS NOT NULL) AS "publishedOutbox",
-    (SELECT count(*)::int FROM scale_runtime.compute_artifact_lineage) AS "artifactLineage"`)
-  return query.rows[0] as { schemaVersion: string; tables: number; contracts: number; tenants: number; auditRecords: number; succeededJobs: number; publishedOutbox: number; artifactLineage: number }
+    (SELECT count(*)::int FROM scale_runtime.compute_artifact_lineage) AS "artifactLineage",
+    (SELECT count(*)::int FROM scale_runtime.temporal_claim) AS "temporalClaims"`)
+  return query.rows[0] as { schemaVersion: string; tables: number; contracts: number; tenants: number; auditRecords: number; succeededJobs: number; publishedOutbox: number; artifactLineage: number; temporalClaims: number }
 }
 function required(name: string) { const value = process.env[name]; if (!value) throw new Error(`${name} is required.`); return value }
 main().catch((error) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1 })

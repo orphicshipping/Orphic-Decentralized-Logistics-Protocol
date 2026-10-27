@@ -29,16 +29,25 @@ npm run pilot:rehearse-recovery -- /tmp/orphic-local-recovery.json
 
 The PG identity needs database creation and schema installation privileges on the disposable cluster. The object identity needs bucket creation/deletion for the generated fixture buckets. Local R2 wire-profile emulation does not verify Cloudflare bucket locks, IAM, geographical recovery, continuous backup, PITR or operational RPO/RTO acceptance.
 
+## Durable temporal claim history — verified locally
+
+[Schema `0006` and the authenticated state API](DURABLE-TEMPORAL-STATE.md) persist tenant claims, corrections and retractions without overwriting history. Recording times come from PostgreSQL; prior known-at views survive later corrections and database restore. Purpose-bound reads persist exact scoped receipts and audits. All claims remain unadmitted.
+
+The host production build and a real HTTP/OIDC test through the compiled app passed. Durable tests cover reopen, concurrent idempotency, clock regression, direct-mutation denial, actual RLS and explicit overflow refusal. The updated recovery receipt verifies 18 tables and the original/corrected temporal history. Full backend regression: 906 tests, 905 passed, zero failures, one Julia runtime skip. Full ESLint passed. The earlier 0005 receipt has been superseded for current-source qualification.
+
+The [verification record](evidence/local-temporal-verification-2026-10-27.json) binds the changed implementation files and current recovery receipt. The frontend seam, provenance checks and all 345 frontend tests passed. A separate cleanup regression verifies that a real in-flight query survives fixture cleanup until its connection closes.
+
+T12 is complete for this bounded local claim-history contract; canonical admission remains T11. The current task overlay is **11 completed locally, 14 partial, 5 latent and 7 requiring initiation**. The original audit preserves its baseline; its JSON includes this follow-up overlay.
+
 ## Next local queue
 
 Advance this list sequentially. Keep completed primitives distinct from a working durable integration; retain failures and explicit limitations instead of converting them into green status.
 
-1. Durable tenant-scoped bitemporal claims and valid-at/known-at reads, including correction history, source custody, restart/recovery and denied foreign-tenant access (T12).
-2. Durable package, recipient, delivery, correction and acknowledgement integration through existing governance (T13/T14).
-3. Fenced acquisition scheduling/checkpoints and bounded retry/backpressure (T15).
-4. Semantic workflow handoffs and retained per-step successes/failures (T17).
-5. Continuous local telemetry intake, query/retention and alert-delivery rehearsal (T18).
-6. Remaining native runtime, coherent physical image set and supervised browser-to-worker/storage qualification; local fault, load and recovery exercises (T01/T07/T09/T10).
-7. Reconcile the full [audit task register](SYSTEM-AUDIT-TASKS-2026-10-27.md) against fresh evidence. No overall 100% completion or zero-failure guarantee is asserted by this checkpoint.
+1. Durable package, recipient, delivery, correction and acknowledgement integration through existing governance (T13/T14).
+2. Fenced acquisition scheduling/checkpoints and bounded retry/backpressure (T15).
+3. Semantic workflow handoffs and retained per-step successes/failures (T17).
+4. Continuous local telemetry intake, query/retention and alert-delivery rehearsal (T18).
+5. Remaining native runtime, coherent physical image set and supervised browser-to-worker/storage qualification; local fault, load and recovery exercises (T01/T07/T09/T10).
+6. Reconcile the full [audit task register](SYSTEM-AUDIT-TASKS-2026-10-27.md) against fresh evidence. No overall 100% completion or zero-failure guarantee is asserted by this checkpoint.
 
 Hosted identity, live Cloudflare storage, real source rights, named acceptance and hardware field qualification remain outside this local sequence. Do not request them as prerequisites for the work above.
