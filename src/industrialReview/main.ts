@@ -66,3 +66,4 @@ async function start(){
   document.getElementById('loading')?.remove();
 }
 void start().catch((error:unknown)=>{const loading=document.getElementById('loading');if(loading)loading.textContent='REVIEW UNAVAILABLE — '+(error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:'LOCAL_DATA_OR_RENDERER_FAILURE')+'. No synthetic fallback loaded.';});
+import '../controlPanel/embedded';

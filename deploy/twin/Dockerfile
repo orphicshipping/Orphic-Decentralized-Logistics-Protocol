@@ -26,12 +26,20 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
     set -eu; \
     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
     npm ci --no-audit --no-fund --prefer-offline --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4
-COPY index.html instrument-workbench.html tsconfig.json vite.config.ts ./
+COPY index.html twin.html scene.html industrial.html instrument-workbench.html scene-models.json tsconfig.json vite.config.ts ./
 COPY scripts ./scripts
 COPY tests ./tests
 COPY public ./public
 COPY src ./src
-RUN npm run build
+# Node's built-in fetch uses the inherited build proxy and the same verified
+# certificate roots as dependency installation. Pinned GLB bytes are checked by
+# the existing installer before any scene assets enter the distributable.
+RUN --mount=type=secret,id=proxy_ca,required=false \
+    set -eu; \
+    if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
+    export NODE_USE_ENV_PROXY=1; \
+    npm run scene:assets; \
+    npm run build
 
 FROM ${NGINX_IMAGE}
 USER root

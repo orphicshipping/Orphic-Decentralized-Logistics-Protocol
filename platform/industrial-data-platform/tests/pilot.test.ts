@@ -69,6 +69,9 @@ test("pilot configuration reads secrets from files and refuses weak boundaries",
       PILOT_OBJECT_SECRET_KEY_FILE: write(root, "object", values.object),
       PILOT_OBJECT_ENCRYPTION_KEY_FILE: write(root, "encryption", values.encryption),
       PILOT_SERVICE_ID: "pilot-test",
+      // This fixture tests production URL boundaries even when the runner uses
+      // local services for other suites. The explicit rehearsal opt-in is tested below.
+      PILOT_LOCAL_REHEARSAL: "false",
       PILOT_OIDC_ISSUER: "https://identity.example.test/",
       PILOT_OIDC_AUDIENCE: "pilot",
       PILOT_OBJECT_ENDPOINT: "http://minio:9000",

@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/orphicsystems/Notations-Compute-Runtime",
+  "revision": "b40abcc2160de5c91d98dd6eeb2ffd0615426fa1",
+  "rootLicense": "Apache-2.0",
+  "upstreamCargoWorkspaceLicense": "MIT",
+  "licenseDiscrepancy": "The pinned root LICENSE and upstream Cargo workspace metadata disagree. Both are preserved; no broader upstream licensing conclusion is asserted.",
+  "files": [
+    {
+      "upstreamPath": "crates/execution-serialization/Cargo.toml",
+      "path": "vendor/notations/execution-serialization/Cargo.toml",
+      "gitBlob": "738d8109043d3f1b1e95291369bd8f1dbca3dee7"
+    },
+    {
+      "upstreamPath": "crates/execution-serialization/src/lib.rs",
+      "path": "vendor/notations/execution-serialization/src/lib.rs",
+      "gitBlob": "73882c8541f836b561abcbacdfeddd19dd798a63"
+    },
+    {
+      "upstreamPath": "crates/execution-commitment/Cargo.toml",
+      "path": "vendor/notations/execution-commitment/Cargo.toml",
+      "gitBlob": "d68e602e9907158f1af8dca80c9e4599768ffe25"
+    },
+    {
+      "upstreamPath": "crates/execution-commitment/src/lib.rs",
+      "path": "vendor/notations/execution-commitment/src/lib.rs",
+      "gitBlob": "0daa6469b98f83dec06b1ee0bb11d65c60f173f8"
+    },
+    {
+      "upstreamPath": "crates/execution-commitment/src/sha256.rs",
+      "path": "vendor/notations/execution-commitment/src/sha256.rs",
+      "gitBlob": "2c97ffb2b4700f14c428e3fc38dedfa80eae895e"
+    },
+    {
+      "upstreamPath": "LICENSE",
+      "path": "vendor/notations/LICENSE",
+      "gitBlob": "b678792486d61680b0be7655b7ecfa82e1a45436"
+    }
+  ],
+  "reuse": "Unmodified execution-serialization and execution-commitment sources. Orphic CUDA, inertial and energy code is newly implemented."
+}

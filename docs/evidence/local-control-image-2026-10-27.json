@@ -1,0 +1,264 @@
+{
+  "contract": "orphic.frontend-image-verification.v1",
+  "generatedAt": "2026-10-27T20:44:30.363439+00:00",
+  "result": "passed",
+  "localTag": "orphic-control-panel:local-20261027-00880b223a11",
+  "imageId": "sha256:d56d06ad5426cfe8ed930609f0b2b3611fe5e89c4b17482dd73f4691b2cdba89",
+  "imageUser": "101",
+  "baselineCommit": "a694e0981e9b177d9f4b20e53ef27dfb5d8a08eb",
+  "sourceDirty": true,
+  "sourceDigest": "00880b223a11bce1f5cddff94f4f983b4dc0c123a6fee10bc0d996cb431dbb49",
+  "inputFiles": {
+    ".dockerignore": "a93aaaf194fa41aac9ee63b60d6d295f36dee4fcd30929fdf7596e3ed5d51f98",
+    "deploy/twin/Dockerfile": "6c79d659f7540406aaf49e75995c2314df11e5519f6206e91093f7076f99aeea",
+    "deploy/twin/instrument-api.inc": "1d87fc9807ec789eab10e0a2a9cf28f052fe6913cff06383160cf788dd96b879",
+    "deploy/twin/nginx.conf": "897de5c9f2059c7ef35010e493a30f145ba6c8fc5f36d39f4576fee687af1c78",
+    "index.html": "58a6c81f96bc7d3ee26f1d2f84a16a43b87734f732ffa7864c75af6f475f56ca",
+    "industrial.html": "e4e8a7818787ab1aae42397540594c6dddb8b1c13d7f4656b8493720cac0a499",
+    "instrument-workbench.html": "b09d3239ad48e64beaf66a9056369c87ecf545b5a379f2f8c5c3c6a4ec352e63",
+    "package-lock.json": "775d4307b2d365132b06fdf6673275d4b9f8326c31ead1acccaaa06e7171d845",
+    "package.json": "9e2406423b99e79da06fd00492a233bd0920c6dc1b86e4c8257cb2e15caece87",
+    "public/data/countries-110m.json": "2516c915867c7baf18ddec727aec46c315541a07cfb3d79a6559b05d5e94eee8",
+    "public/data/land-50m.json": "619477ff690c086885e45cb91707d783805561bd75ae8e437b7d4694b0204e0f",
+    "scene-models.json": "c46cd98b0efdb42d629c6f57803b8df921e26a74f3f5d6fb56623a78259ec9ac",
+    "scene.html": "3513ca312e1842c9a3e710bb0681ddaac2808117fde6b5041a6116ea087a0d6d",
+    "scripts/check-seam.mjs": "1dc41d207b63f171b46e41e6d8c006207b69d4d9cd756f187f248841ae6e1023",
+    "scripts/fetch-scene-models.mjs": "7251ad911bdd64b3fc00ec6974a6a4301ce824281781a98b09cb2b6ff2ee5984",
+    "scripts/validate-provenance.mjs": "82ce14d9990ab348b0f9c84b24da1e75e03f5506fba1239baf3cc4dd4d54de36",
+    "src/app/api.ts": "8392f9a51063e1638c2fbbc86f011660f824f72211a081c3d9d7e559c039c87c",
+    "src/app/app.ts": "4773feebdb479c5df3f372b8833f5bf3b929b50d3a278dedf9bcc3993395b6da",
+    "src/app/commands.ts": "ef87805efba1b096b755c16178bb1ffb05936623f71e0aafeae33308d31bf89e",
+    "src/app/palette.ts": "9459de16a6483e096c84500534eb5684e2513b6135891950b9d3ce6d9473d77d",
+    "src/app/presentation.ts": "ecd594daa071984eec64966d9cf1e94cd26bfa305dc0ceccea5f0f51051ee6b0",
+    "src/app/toolSurface.ts": "f57d1e8f5f3823661dc5f79830cfb0ec7512bc4d621c88c805e87771662b0599",
+    "src/controlPanel/api.ts": "b179470b530cc209805556f01784b2fa4299f9776beb69b0d6b6d7d561f88947",
+    "src/controlPanel/embedded.ts": "dd92f26d79c541ee6b6da489a6f8e1b09c6f52022526a4333312e19ebc8f0273",
+    "src/controlPanel/main.ts": "65928e674761fa49f5e266d8137fcdc0931e30a0ae1aeb284a0a42affe872ff8",
+    "src/controlPanel/model.ts": "1450ad5c246598508f5eba3183e638c08a87e2e2591c2e2bdbfcfbd8c6409f24",
+    "src/controlPanel/panel.css": "44469a8454716bad3ef9b5167e3ace89acc6d6113cf48c90f45b52aa869b7cb1",
+    "src/core/cameraController.ts": "362f394d6c22709ddfc17c09553225ef110ed87d395776c8eba5b2360068dce2",
+    "src/core/engine.ts": "0d62e904cb082aa5dfe8203b584d8d09e3eb50adb2b4fdd64c214c95abea76c4",
+    "src/core/events.ts": "04dbe6c19e700813900c04cf210e3a2d7a026e0761911ba8aeea2f6de0285406",
+    "src/core/renderBudget.ts": "08291ec5b17f4bd42db99cac6d4fff80d45a946410dbf81266a66875bbf1d981",
+    "src/core/time.ts": "bdfd2860bef40f47b971831e03f4f49f0a166312cb5fb8958a84cb6f15641b3f",
+    "src/data/configuredProvider.ts": "5e5c474209f4fec0c72bf74f1eafc8528fc6006cc761a3c147ba85b89380bfc2",
+    "src/data/contracts.ts": "0ad6f3b9a48a7e16ce91c1df7a1611515c7632d1dae2f1e2ae9c171ef4228a81",
+    "src/data/platform/accessToken.ts": "94fd3d18e7beddaba46626b28bc6237bed9afb84f3c74d0c1422e605b00b21c5",
+    "src/data/platform/provider.ts": "d435789f0fb15a994a06ded72994bc8703eeb92e879da9412d02fcf3b0e5618e",
+    "src/data/provider.ts": "5c96069e97363b71a9e6eade40fd7d512a162f0cfbc8ecd93a297fd7d7822fec",
+    "src/data/store.ts": "0b316d25d5e82dc72963cbca7e6dbcbdebde66d568498d66c84ddda5668d872a",
+    "src/data/synthetic/provider.ts": "6831e44ebf135e6c43ab5a18b4cac791f1c58834c37b7e82c2ebd278a6c71e04",
+    "src/data/synthetic/world.ts": "678d58e644a66a1c4bcbc451bf31111a4e479fceed4e30555b1035124f3037f3",
+    "src/data/validation.ts": "9d3d948be2837d07f33b9ec02c81b1e1aa07a2229dfede93cba1da6db240de4d",
+    "src/earth/atmosphere.ts": "1e819b2d28f93affae9517502a76eed9b5987f6e61e0f081f1e000d8e97977ac",
+    "src/earth/globe.ts": "b16e1dde04635ca51bcdd706b771d06c66784f044a828358ad6855eea9d8a5d8",
+    "src/earth/graticule.ts": "595b1a5a166fd6bc37f7a83b40c0e33e507c44698a67ee04cdc5eba22f2212fa",
+    "src/earth/stars.ts": "b80fb4e2d6873ecdbee23e325ea26692805c060da3834154c86a61b0b2dd1863",
+    "src/geo/countries.ts": "7ff422fa8c47530bb39331288f247b2b5a281299272276ce9a6ed9c831510f87",
+    "src/geo/projection.ts": "7e1d9939f786ed729bca4a9bcab5d449e557287c8368cbe872141d83850194b3",
+    "src/geo/referenceFrames.ts": "a3e95553a76c148344dba0018060344cec1bd23c906692b24c41ddf7e00547b3",
+    "src/geo/texture.ts": "12d72e806c55745c05eff38fdf82507597532ce4785445e5b89cbf2c69150ca0",
+    "src/industrialReview/accessPanel.ts": "9cfa837585c31dd2307153490b965962ab5db5591e58924902a0037fbf94a3c0",
+    "src/industrialReview/contract.ts": "5c56de02f010bba1cadd1b9c8ee77a24f52580017cbbdf3c785d5c3fb5cff911",
+    "src/industrialReview/delivery.ts": "22b4e395683fb6baecb718aedc827fab5650c7baf95f7b0cd8ddc9b11ad27ca3",
+    "src/industrialReview/main.ts": "b9d3cd2d14e85d323c76960dec205011db5105af4f147d5f2d98c943fc3532cc",
+    "src/industrialReview/review.css": "fd7ab6dcc5c2e41abafb92c5ed505d9cfb40267d469087beb5ca3b838a46b582",
+    "src/industrialReview/session.ts": "cf67f8ad5944201eb9b11c890487cc635ce7fccf4e3e2581717e94af53592060",
+    "src/industrialReview/terrainLayer.ts": "e846ffc84fd50613aa4ce265bfdc2f489335d5807eabd278b457248ccadebba9",
+    "src/industrialReview/types.ts": "2f438f7e78590d02e4e8f1d8058d44468ae2c6363d010b6e4e664b2348074b33",
+    "src/instrumentWorkbench/api.ts": "1155ce271fdd3f6a9c56b03b4710adcc503bd2ed77e78f7ff7e55d7c79601cf6",
+    "src/instrumentWorkbench/main.ts": "7ab1710fb97034fbd61ea16f8eb25825fa39eb50f440de948841ea107cd3915b",
+    "src/instrumentWorkbench/model.ts": "f68c38ce1edafc8f367fb5edb63ce53f0e044aa0608aa5bf9885089a485aaec8",
+    "src/instrumentWorkbench/types.ts": "5dfee4d0acf8d2a33e734fb702070eb206c819ca35ed0866b5846e00bd8ed65e",
+    "src/instrumentWorkbench/workbench.css": "f2a1af11b67257f81fbffd8b1fc721345b47dc011883bf6590eab5d0a35a5f9c",
+    "src/interaction/followTheLoad.ts": "c8064707586b91e39261a68a3078a6ed7283ee5d8d692b4b87228b4ea4ba8125",
+    "src/interaction/selection.ts": "c2fc956cbcad300390b7ae9a43bce465c664b6a719d13a50cb62b3e81510cca9",
+    "src/layers/flowsLayer.ts": "1cf21649d9bb4cfaa8cd8c79314d69ab2611b6d23ddee20045c34ac307ab2fa1",
+    "src/layers/labelsLayer.ts": "e40914c204f37e02d18271779d48c5c491c5a6b1de4361da825fae767275bdd7",
+    "src/layers/layerManager.ts": "b690192db878a2ce5ad9f482ce68a6f64e64e6e4455f885a3f33fd6653e4d040",
+    "src/layers/nodesLayer.ts": "84e17aef2ec9202b957648f6a6dd434958b4fad46eeee93f847991bd05d160de",
+    "src/layers/routesLayer.ts": "dca66b41978b42d540e57d19190f1e05cac4f8e6f31835c9df1992756b21d228",
+    "src/main.ts": "38182522616aefbf6fb62c27b9e5e4ac882129acfb81934512f351af5f93880b",
+    "src/sceneWorkspace/demo.ts": "2831af9b827160b9a1d21535f864cc2c808a07d4e791211048f2e0186f53ed4e",
+    "src/sceneWorkspace/draftGeometry.ts": "a0a45a6c2afcd7c4d799936a1e07eda80a0b74b9cef3a19cecdbc0243f78ced8",
+    "src/sceneWorkspace/main.ts": "d03998746d154c6f7054c579cfaff9f704b4bfbb1c674515b7b296885306a5af",
+    "src/sceneWorkspace/model.ts": "5dc3501ed526acba8c711c58a729225dfb5949028215e67c1732bcfe0a719123",
+    "src/sceneWorkspace/panel.ts": "084952b7cea04ee02494659d03f5b4bae5d5e3dd1935303b584d1566068c19d4",
+    "src/sceneWorkspace/runtime.ts": "871316d0e969ef8bce2506229cc558ad8f20d5bc11156395caad8f52dc2461cc",
+    "src/sceneWorkspace/styles.ts": "99a0080e2971a1cafdb1ca68278311e0ce216072aa0b2c61bc64708373ea2369",
+    "src/sceneWorkspace/workspace.css": "74424c5d70fb1fcf161c2ad30f209a2b9d0662c8224e07ee9ecb80b18c09473b",
+    "src/ui/commandBar.ts": "4740c3333e5301ea0c8ca00becb43d656bd36fa11c6d1d7899ce5462169c7656",
+    "src/ui/exhibition.css": "25dfed6112e79975031d1cda3cdb276f5bcbcd6a45ac429d4be752ec5a21ca9b",
+    "src/ui/exhibition.ts": "d11bd61c3729b3b72076829261b362df128c0300b5e7eafc9ad68a031a16bb93",
+    "src/ui/infoPanel.ts": "d5c7ee8952aec0b0ca5a466c08c71fec8cd5d0a47592c963df440f7c3a48b0f9",
+    "src/ui/inspect.css": "d04992b49dde80b1ac74d4fb2df2000ff398395551a21a272679edc950a1188b",
+    "src/ui/layerPanel.ts": "b204f1bb0e8edd34007be74dd0f82980b5c777c845c83bbc4e7593953af3c32f",
+    "src/ui/responsive.css": "c08e3f2073c9b959e04f947a7ef8d75fbd8c4087794669fa63af152bd5f69513",
+    "src/ui/sparkline.ts": "5610f46f3ad42ee1cb7312a19cf5a496343e567695eb1351146be42af3263c80",
+    "src/ui/statusBar.ts": "721bf9962dcf3cbfdbe7de57891bd0deba2fb3b716a37353989546de001f46fd",
+    "src/ui/theme.css": "28f0e95d83c7f5687873cceb94ae11c70218346f385be18960e2945649190b19",
+    "src/ui/timeline.ts": "91bf82b0713b7f4855dda3ee860b67a8c384cbd7d7962ae41e50d7b315512382",
+    "src/ui/toasts.ts": "3ff34e7c469220587e04bcbd158c18f885515e21426bb2f8ae9520aa92229c06",
+    "tests/configured-provider-auth.test.mjs": "3c5e406560370d211f0cec0668a0bec1c9184863d0c67d475de043bea97c0060",
+    "tests/control-panel.test.mjs": "fe0f62c7c4c340507758d4d2b39bfc84eabe1e16232f7bc659044f309b72034c",
+    "tests/exhibition.test.mjs": "0560c19c77a3270383b0f50311ea45b01b9545ec0277654368cf581739876bbb",
+    "tests/fixtures/industrial-review.mjs": "88af84aeaba7c11872e8ad1d79cb3b7b5e48004003c33f8ec8a98f4ad144bc36",
+    "tests/industrial-auth-transport.test.mjs": "e7f119366099bec25d095c6825f41bf09920f5b1a0bd61ebc8bf8cb30ebdc45d",
+    "tests/industrial-recheck.test.mjs": "85da558c39d18c46ed299ee7d33225e84708be147c3fdeabaf04f315d8591664",
+    "tests/industrial-review.test.mjs": "da99d5cf1892453e3bb09575c712b142855def89d71b802b5a8ee9823bb827c4",
+    "tests/instrument-workbench.test.mjs": "08876c9d3dd282b1389421d46b1bc6429159669244759516ac9b7a7628e3c116",
+    "tests/platform-provider.test.mjs": "47b0dfeb14a75f93abdddedbd0535e8b8eed2b3510f166b9d6eba2ef9c5e21c2",
+    "tests/provider-boundary.test.mjs": "e404fb41d0b40256c5616bc99b3e72b7f56f1fc540c018479f5cfeb460afb5e3",
+    "tests/reference-frames.test.mjs": "6fe2ab4c045bb4951bb24f1d009517ec1519b08e0701c81d4bfeaa513ff0ac13",
+    "tests/render-budget.test.mjs": "5758815528a16a6309979058fc99702c1150150471925e08a4101f59d159b9d3",
+    "tests/responsive-ui.test.mjs": "c73e1df1ffeb0207b96649c47a47eecb7f17e21cd55741f2ee56e10ad1496a11",
+    "tests/scene-geometry.test.mjs": "dcee6782075947a23cc2e1d3742edfaabf91695bf490d0ea6337e2cdddfe7db7",
+    "tests/scene-workspace.test.mjs": "816601752d56e5d810684e7a3017c19b3b34dd5c5d2484e9742c05600856ed15",
+    "tests/seam.test.mjs": "224838d68acd2e94b17d160e33ecafffc808c3186c3061821e05223dd98960db",
+    "tests/view-tools.test.mjs": "591228bdacb50faea242427355ec3beae19c220ca1f7d70b404e9f49a9a67dd0",
+    "tsconfig.json": "5c11760d33fee96176fb5c4f1f4a4b6eb4d8ac38430cd59c0d2d6d27fc240209",
+    "twin.html": "c1bbdc0c6f9a18091067229bf5a7b7d18a09ff54937b773f2b397c74c2ca6665",
+    "vite.config.ts": "3e99c18df649372b37b87da83f056ec6d2e276174925d37722e80d4fa1da438c"
+  },
+  "sourceInputsUnchangedAfterBuild": true,
+  "entrypoints": [
+    {
+      "file": "index.html",
+      "sha256": "e2f1e9cb0aa78de4da0b164f55ccf3d91eb6edfb2f216276a506ebf26e0fb11c",
+      "bytes": 1070,
+      "compiledResources": [
+        "./assets/control-Czfj2Xj8.js",
+        "./assets/accessToken-B7pnIiU3.js",
+        "./assets/model-Bfrl51eQ.js",
+        "./assets/control-B9XNrlxm.css"
+      ]
+    },
+    {
+      "file": "twin.html",
+      "sha256": "4fc2006d9e91787120c742aa9402b2a8e757b71adf8fc4fc5bc0a507f5bfdc41",
+      "bytes": 1570,
+      "compiledResources": [
+        "./assets/twin-CikloGwn.js",
+        "./assets/accessToken-B7pnIiU3.js",
+        "./assets/projection-Bmdu6zo8.js",
+        "./assets/world-CTG3pC0Q.js",
+        "./assets/embedded-Dow13Tnt.js",
+        "./assets/world-WR66pcQr.css",
+        "./assets/twin-C_IBGsDP.css"
+      ]
+    },
+    {
+      "file": "scene.html",
+      "sha256": "9dc79947f08e5823585598abfbdfaa0fd723ba9de9020431d0459ca97b1273b3",
+      "bytes": 1195,
+      "compiledResources": [
+        "./assets/scene-BdOtgOdg.js",
+        "./assets/accessToken-B7pnIiU3.js",
+        "./assets/projection-Bmdu6zo8.js",
+        "./assets/world-CTG3pC0Q.js",
+        "./assets/embedded-Dow13Tnt.js",
+        "./assets/OrbitControls-D2ode4U6.js",
+        "./assets/world-WR66pcQr.css",
+        "./assets/scene-ZlAWS0tX.css"
+      ]
+    },
+    {
+      "file": "industrial.html",
+      "sha256": "fa3d4d2a2aa941e08dec4e70fc6fe8f18c95c2a4373043cbdfef7c74f145bcf9",
+      "bytes": 918,
+      "compiledResources": [
+        "./assets/industrial-BcTukO9c.js",
+        "./assets/accessToken-B7pnIiU3.js",
+        "./assets/projection-Bmdu6zo8.js",
+        "./assets/OrbitControls-D2ode4U6.js",
+        "./assets/embedded-Dow13Tnt.js",
+        "./assets/industrial-B2L9cvAn.css"
+      ]
+    },
+    {
+      "file": "instrument-workbench.html",
+      "sha256": "805194a384c097b6d20bb4e8bfb832059759e46804a3f1cc5abba138813bd6c4",
+      "bytes": 868,
+      "compiledResources": [
+        "./assets/instruments-DWfze1oJ.js",
+        "./assets/accessToken-B7pnIiU3.js",
+        "./assets/model-Bfrl51eQ.js",
+        "./assets/embedded-Dow13Tnt.js",
+        "./assets/instruments-BL_7OGOV.css"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "file": "b789.glb",
+      "bytes": 470200,
+      "gitBlob": "be9849d742e9d9a101f5a0d1661ced051f5a3261",
+      "sha256": "182963a700f02102c8aa3a11e467a33df383cdf1c58418e561104439dfec61af"
+    },
+    {
+      "file": "atr72.glb",
+      "bytes": 263948,
+      "gitBlob": "8946dc39c5761efc87973f4b42060a30e5a8a701",
+      "sha256": "4641e4cd87015dfcbd94d6ec2f1f0a1d6423d814413ce6df8e8f874cb96b1915"
+    },
+    {
+      "file": "citation2.glb",
+      "bytes": 562036,
+      "gitBlob": "2ec47d6dcdaac64895b11684db50d853ecf69061",
+      "sha256": "5c8a7a98cdbb24faac928370df7f3adc03da8388663a6bb856b59366d271af1e"
+    },
+    {
+      "file": "bell206.glb",
+      "bytes": 320788,
+      "gitBlob": "029fe13398f900291f105185e629b02758e45635",
+      "sha256": "6a47c8b2c13106e40219483598ef772da35b63261688406f427f24c5a8f92027"
+    },
+    {
+      "file": "mq9.glb",
+      "bytes": 542880,
+      "gitBlob": "47bc21f91b83f3f1624440fb6dfed376f1c3170b",
+      "sha256": "18e8588f44ed4522f838b5d1ce1ead6ef4c08dc5536e21cf7f2d8e60b045ad35"
+    }
+  ],
+  "attribution": "ExactPinnedSceneManifest",
+  "runtimeConfiguration": "ExactCurrentNginxAndFixedUpstreamInclude",
+  "nginxSyntax": {
+    "result": "passed",
+    "exitCode": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "logSha256": "d44c3cde2a266f1a0274cb7f85b2add3816c8d2b2630b2f41dc3ae81108a761b",
+    "frontendTests": {
+      "tests": 352,
+      "pass": 352,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "limitations": [
+    "This is a local dirty-source frontend image only; no registry push, signature, vulnerability scan or six-image release qualification.",
+    "Nginx syntax and copied payload verification do not prove live OIDC, PostgreSQL, object storage or physical worker operation.",
+    "The separate real gateway smoke uses synthetic service peers, not production identity or database authorization."
+  ],
+  "sourceInputSetUnchangedAfterBuild": true,
+  "supersedes": {
+    "imageId": "sha256:8ee4902fcb47508b39b1bd1037a99c124b16a61c4d0e5abddba05452a04977ff",
+    "sourceDigest": "ce4c630d846af83900dbaef3da257dc3eced1e7b9f83a8f92a337fe8c439675a",
+    "reason": "Current Vite development asset serving configuration is included in the rebuilt source snapshot.",
+    "changedInputs": [
+      "vite.config.ts"
+    ],
+    "compiledEntrypointsAndModelsUnchanged": true
+  },
+  "baseImages": {
+    "build": {
+      "reference": "node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8",
+      "localImageId": "sha256:63277db82ca185691372a65fa6a721cf0ab49fad63d54204ed92283c7de30e75"
+    },
+    "runtime": {
+      "reference": "nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6",
+      "localImageId": "sha256:7312fa98595737958df41e20f21a2880dd9775f455c6bf76e638024dc755d201"
+    }
+  }
+}

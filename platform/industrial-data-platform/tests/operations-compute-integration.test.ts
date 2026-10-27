@@ -22,6 +22,8 @@ import { ReferenceComputeQueue, type ComputeJob } from "../src/scaling/queue"
 import { ComputeWorker } from "../src/scaling/worker"
 import { repoRoot } from "./support"
 
+import { bindNativeRehearsalSources } from "../src/pilot/native-modules-rehearsal"
+
 const TENANT = "pilot-huron-south"
 
 /** In-memory retained bytes are explicit test storage; all admission/kernel/worker code is real. */
@@ -45,7 +47,7 @@ function retainedObjects() {
 }
 
 function preparation(item: ReturnType<typeof operationsRehearsalCases>[number]) {
-  const payload = item.payload as { inputObservationIds: string[]; tenantId: string }
+  const payload = structuredClone(item.payload) as { inputObservationIds: string[]; tenantId: string }
   const objects = retainedObjects()
   const references = payload.inputObservationIds.map((id) => {
     const envelope = createRetainedObservationEnvelope(TENANT, {
@@ -54,19 +56,20 @@ function preparation(item: ReturnType<typeof operationsRehearsalCases>[number]) 
     objects.put(envelope.objectKey, envelope)
     return { observationId: envelope.observationId, observationDigest: envelope.observationDigest }
   })
+  bindNativeRehearsalSources(payload, references)
   const registry = new TransformationRegistry()
   const candidate = scalingTransformationCatalog(repoRoot).find((spec) => spec.id === item.transformationId)
   assert.ok(candidate)
   const spec = registry.register(candidate).spec
   const requestEnvelope = createRetainedObservationEnvelope(TENANT,
-    createOperationsRequestObservation(`request-${spec.id}`, TENANT, item.payload))
+    createOperationsRequestObservation(`request-${spec.id}`, TENANT, payload))
   objects.put(requestEnvelope.objectKey, requestEnvelope)
   const input = {
     tenantId: TENANT,
     contractId: spec.id,
     contractVersion: spec.version,
     idempotencyKey: `operations-${spec.id}`,
-    payload: item.payload,
+    payload,
     sourceEvidence: references,
     requestEvidence: { observationId: requestEnvelope.observationId, observationDigest: requestEnvelope.observationDigest },
   }
@@ -210,7 +213,7 @@ test("operational request custody binds the exact immutable submitted claim sepa
     objects.put(reference.objectKey, snapshot)
 
     const changed = structuredClone(submission.payload)
-    const identity = ["assessmentId", "operationId", "requestId", "explanationId", "projectionId", "replayId", "importId", "transformationId", "estimationId", "searchId", "modelId", "investigationId", "systemId", "inspectionId", "mappingId", "workflowId", "invocationId", "extractionId", "batchId"].find((key) => Object.hasOwn(changed, key))
+    const identity = ["assessmentId", "operationId", "requestId", "explanationId", "projectionId", "replayId", "importId", "transformationId", "estimationId", "searchId", "modelId", "investigationId", "systemId", "inspectionId", "mappingId", "workflowId", "invocationId", "extractionId", "batchId", "indexId"].find((key) => Object.hasOwn(changed, key))
     assert.ok(identity, `${item.transformationId} must expose a request identity to test exact retained custody.`)
     changed[identity] = `${String(changed[identity])}-different-claim`
     const unretainedChange = prepareGovernedComputeSubmission({ ...input, payload: changed })

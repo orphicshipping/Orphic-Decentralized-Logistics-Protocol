@@ -16,6 +16,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         twin: resolve(process.cwd(), 'index.html'),
+        geographic: resolve(process.cwd(), 'twin.html'),
         scene: resolve(process.cwd(), 'scene.html'),
         industrial: resolve(process.cwd(), 'industrial.html'),
         instruments: resolve(process.cwd(), 'instrument-workbench.html'),

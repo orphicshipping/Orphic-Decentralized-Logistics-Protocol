@@ -241,6 +241,26 @@ export async function verifyRetainedSourceEvidence(
       validateRetainedObservationEnvelope(await load(reference.objectKey), tenantId, reference)
     ))))
   }
+  if (submission.contractId === "twin.spatial-neighborhood" || submission.contractId === "physical-ai.clip-custody") {
+    const digests = new Map(verified.map((item) => [item.observationId, item.observationDigest]))
+    const references: unknown[] = []
+    if (submission.contractId === "twin.spatial-neighborhood") {
+      for (const value of array(submission.payload.points, "payload.points")) references.push(record(value, "payload.point").source)
+    } else {
+      references.push(submission.payload.clipEvidence)
+      for (const value of array(submission.payload.frames, "payload.frames")) {
+        const frame = record(value, "payload.frame")
+        references.push(frame.source)
+        if (frame.calibration !== null) references.push(record(frame.calibration, "payload.frame.calibration").source)
+      }
+    }
+    for (const value of references) {
+      const reference = record(value, "payload.retainedReference")
+      if (digests.get(String(reference.observationId)) !== reference.observationDigest) {
+        throw new FoundationError("compute-source-evidence", "Declared source digest differs from its exact retained observation.", 409)
+      }
+    }
+  }
   if (isOperationsTransformation(submission.contractId)) {
     const reference = submission.parameters.requestEvidence
     if (!reference) throw new FoundationError("compute-request-evidence", "Operational compute requires a separately retained exact request snapshot.", 409)

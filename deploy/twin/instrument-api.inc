@@ -1,4 +1,4 @@
-# Included only by the five exact instrument API locations.
+# Included only by exact admitted control/instrument API locations.
 if ($http_origin != $instrument_required_origin) { return 403; }
 if ($instrument_json_allowed = 0) { return 415; }
 
@@ -10,7 +10,7 @@ add_header Set-Cookie $refreshed_session_cookie always;
 client_max_body_size 256k;
 client_body_timeout 10s;
 resolver 127.0.0.11 valid=10s ipv6=off;
-set $platform_api http://app:4317;
+set $platform_api $instrument_api_upstream;
 proxy_pass $platform_api;
 proxy_http_version 1.1;
 proxy_set_header Host $host;

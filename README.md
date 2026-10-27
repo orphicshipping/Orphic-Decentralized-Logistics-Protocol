@@ -1,10 +1,27 @@
-# Orphic Real-Time System
+# Orphic Systems Operating Workspace
+
+The default entry is now **one control panel and query/command terminal**. It connects the geographic twin, 3D scenes, scientific instruments, temporal state, package delivery/corrections, action reviews and run inspection through the existing governed backend. The retained geographic client is available at `twin.html`.
+
+The shared catalog currently declares **97 versioned methods**. Runtime, retained source, tenant, permission and review checks still determine whether a particular invocation can execute or release data. Model-generated, simulated and observed records keep their separate provenance. This is locally verified development/pilot machinery; production qualification remains open.
+
+Start with the [unified operating model and command reference](docs/UNIFIED-OPERATING-WORKSPACE.md), [local completion register](docs/LOCAL-COMPLETION.md), [archive comparison](docs/UPLOADED-SYSTEM-COMPARISON.md) and [gateway contract](docs/CONTROL-PANEL-GATEWAY.md).
+
+```bash
+npm ci
+npm run scene:assets
+npm run dev
+# Open the local address Vite prints. The root page is the control panel.
+```
+
+Development API routes proxy only to loopback backend port 4317 and the separate reviewer on 4318. Those services need their configured local PostgreSQL, object storage and authenticated runtime/session. The production gateway uses its existing OIDC cookie session and server-supplied tokens. Opening the control panel makes no backend requests. Static hosting includes all visual workspaces and pinned display models; authenticated APIs require the server stack.
+
+Try `help`, `catalog`, `open twin`, `method <operation-id>` or `status <job-id>`. `stage <target>` previews the exact JSON editor body. Package delivery is also previewed because its GET records a release. Every action retains the existing server authority checks.
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
 [Diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
-**Read-only system twin and control panel for governed geographic entities, routes, flows, and temporal state.**
+**The geographic view remains a read-only projection. The shared control panel reaches explicit governed API actions.**
 
 The repository mounts the governed Industrial Data Platform under `platform/industrial-data-platform`, preserving both Git histories. A validated `twin.world-projection.v1` seam connects encrypted tenant projections to this browser without granting the visualization evidence, admission, review, or execution authority. See the [integrated system contract](docs/INTEGRATED-SYSTEM.md), [macro system model](docs/MACRO-SYSTEM-MODEL.md), [next-gen UX study](docs/NEXT-GEN-UX-STUDY.md), [3D pipeline reference study](docs/3D-GEOSPATIAL-REFERENCE-STUDY.md), and [three-geospatial rendering study](docs/THREE-GEOSPATIAL-STUDY.md).
 
@@ -24,10 +41,9 @@ supervised platform services, and a containerized same-origin twin are implement
 Production identity, storage, source rights, recovery evidence, monitoring evidence,
 and pilot acceptance must still be supplied in a deployed environment.
 
-## Hosted read-only twin
+## Static hosting
 
-The GitHub Pages deployment publishes the synthetic system twin and scene
-workspace at:
+The GitHub Pages workflow builds the shared control panel and retained visual workspaces for:
 
 <https://orphicsystems.github.io/Orphic-Real-Time-System/>
 

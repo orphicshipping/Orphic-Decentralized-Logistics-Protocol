@@ -1,6 +1,7 @@
 /** Separate opt-in entry, composed from the existing GSV engine/globe primitives. */
 import '../ui/theme.css';
 import './workspace.css';
+import '../controlPanel/embedded';
 import {Engine} from '../core/engine';
 import {Countries} from '../geo/countries';
 import {generateEarthTextures} from '../geo/texture';

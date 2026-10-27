@@ -1,0 +1,27 @@
+[package]
+name = "orphic-compute-energy"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+execution-commitment = { path = "vendor/notations/execution-commitment" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+
+[workspace]
+resolver = "2"
+members = ["vendor/notations/execution-commitment", "vendor/notations/execution-serialization"]
+
+# Preserve the declarations inherited by the unmodified upstream manifests.
+# The upstream root LICENSE is Apache-2.0; see vendor/notations/PROVENANCE.json.
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+overflow-checks = true

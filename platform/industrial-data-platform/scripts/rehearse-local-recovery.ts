@@ -26,6 +26,8 @@ import { exportJournalSnapshot, verifyJournalSnapshot } from "./pilot-journal-sn
 import { encrypt, decrypt } from "./pilot-crypt"
 import { reconstructState } from "../src/state/bitemporal"
 import { dropLocalRehearsalDatabase } from "./local-database-cleanup"
+import { PILOT_APPROVALS } from "../src/pilot/approval"
+import { assemblePackageBundle, packageSourceLoader, preparePackageDraft, resolvePackageDraft, verifyPackageEvidence } from "../src/products/package-custody"
 
 function loopback(raw: string, protocol: string[]) {
   const url = new URL(raw)
@@ -122,6 +124,32 @@ async function main() {
     const oldClaim = await source.appendTemporalClaim({ tenantId: tenant, subject: "recovery-reader", draft })
     await source.appendTemporalClaim({ tenantId: tenant, subject: "recovery-reader", draft: { ...draft, id: "recovery-state-correction", value: { partial: true, eta: null }, corrects: draft.id } })
     const temporalBefore = await source.temporalHistory(tenant, draft.entityId)
+    const correctedClaim = temporalBefore.find((claim) => claim.id === "recovery-state-correction")!
+    const productDraft = preparePackageDraft({ id: "recovery-dossier", version: "1", members: [
+      { id: "source", dependsOn: [], source: { kind: "observation", observationId: references[0].observationId, observationDigest: references[0].observationDigest } },
+      { id: "result", dependsOn: ["source"], source: { kind: "compute-result", jobId: sourceJob.id, outputDigest: sourceJob.outputDigest } },
+      { id: "claim", dependsOn: ["source"], source: { kind: "temporal-claim", entityId: draft.entityId, claimId: correctedClaim.id, claimDigest: correctedClaim.digest } },
+    ] })
+    const retainedProduct = await source.createProductPackage({ tenantId: tenant, subject: "recovery-custodian",
+      draft: await resolvePackageDraft(tenant, productDraft, packageSourceLoader(tenant, source, objects)) })
+    await verifyPackageEvidence(tenant, references[0], objects)
+    const grant = await source.proposeProductGrant({ tenantId: tenant, subject: "recovery-custodian", draft: { id: "recovery-grant", packageId: productDraft.id, version: "1", recipientId: "recovery-recipient", purpose: "local-recovery", expiresAt: new Date(Date.now() + 3600_000).toISOString(), evidence: references[0] } })
+    // These are explicit synthetic protocol reviews, never commercial approval.
+    for (const kind of PILOT_APPROVALS) await source.recordActionReview({ tenantId: tenant, actionDigest: grant.action.actionDigest, kind, decision: "APPROVED", approvedBy: "synthetic-recovery-reviewer", approverRole: "pilot:review", evidenceDigest: references[0].observationDigest.slice(7), expiresAt: new Date(Date.now() + 3600_000) })
+    const bundleBefore = await assemblePackageBundle({ package: retainedProduct.package, recipientId: "recovery-recipient", grantId: "recovery-grant", deliveryId: "recovery-delivery" }, packageSourceLoader(tenant, source, objects))
+    const delivery = await source.commitProductDelivery({ tenantId: tenant, subject: "recovery-recipient", grantId: "recovery-grant", deliveryId: "recovery-delivery", purpose: "local-recovery", bundleDigest: sha256(canonical(bundleBefore)) })
+    await source.acknowledgeProductDelivery({ tenantId: tenant, subject: "recovery-recipient", deliveryId: "recovery-delivery", receiptDigest: delivery.receipt.digest })
+    const correctionDraft = { id: "recovery-correction-closed", packageId: productDraft.id, version: "1", correctedMemberIds: ["source"], replacementPackage: null, evidence: references[0] }
+    await source.createProductCorrection({ tenantId: tenant, subject: "recovery-custodian", draft: correctionDraft })
+    const pending = await source.getProductCorrection(tenant, "recovery-custodian", correctionDraft.id)
+    assert.equal(pending.notificationClosure.closed, false)
+    await source.acknowledgeProductCorrection({ tenantId: tenant, subject: "recovery-recipient", correctionId: correctionDraft.id, deliveryId: "recovery-delivery", noticeDigest: pending.notices[0].digest as string })
+    await source.createProductCorrection({ tenantId: tenant, subject: "recovery-custodian", draft: { ...correctionDraft, id: "recovery-correction-open" } })
+    await source.revokeProductGrant({ tenantId: tenant, subject: "recovery-custodian", grantId: "recovery-grant", reason: "Synthetic recovery permission withdrawn." })
+    const closedBefore = await source.getProductCorrection(tenant, "recovery-custodian", correctionDraft.id)
+    const openBefore = await source.getProductCorrection(tenant, "recovery-custodian", "recovery-correction-open")
+    assert.equal(closedBefore.notificationClosure.closed, true); assert.equal(openBefore.notificationClosure.closed, false)
+    const readChainBefore = (await source.pool.query("SELECT receipt_hash FROM scale_runtime.read_receipt WHERE tenant_id=$1 ORDER BY seq", [tenant])).rows
     const journalBefore = await verifyJournalSnapshot(sourceJournal)
     const before = await state(source)
     const archive = path.join(work, "backup"); fs.mkdirSync(archive)
@@ -144,7 +172,7 @@ async function main() {
     const target = new PostgresComputeStore(connection(targetDb)); stores.push(target)
     const after = await state(target)
     assert.deepEqual(after, before); assert.equal(after.schemaVersion, SCALE_SCHEMA_VERSION)
-    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 18); assert.ok(after.auditRecords >= 1)
+    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 26); assert.ok(after.auditRecords >= 1)
     const restoreConfig = { ...config, bucket: targetBucket }
     const imported = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
     const repeated = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
@@ -159,12 +187,23 @@ async function main() {
     await assert.rejects(target.tenantJob("foreign-tenant", sourceJob.id), /tenant-bound compute job does not exist/)
     const restoredResult = await loadRetainedComputeResult(restoredJob, (objectKey) => restoredObjects.getJson(tenant, objectKey))
     assert.deepEqual(restoredResult, sourceResult)
-    assert.equal((await target.pool.query("SELECT receipt_hash FROM scale_runtime.read_receipt WHERE tenant_id=$1", [tenant])).rows[0]?.receipt_hash, read.receiptHash)
+    const readChainAfter = (await target.pool.query("SELECT receipt_hash FROM scale_runtime.read_receipt WHERE tenant_id=$1 ORDER BY seq", [tenant])).rows
+    assert.deepEqual(readChainAfter, readChainBefore); assert.ok(readChainAfter.some((entry) => entry.receipt_hash === read.receiptHash))
     assert.equal(after.succeededJobs, 1); assert.equal(after.publishedOutbox, 1); assert.ok(after.artifactLineage >= 1)
     const temporalAfter = await target.temporalHistory(tenant, draft.entityId)
     assert.deepEqual(temporalAfter, temporalBefore)
     assert.equal(after.temporalClaims, 2)
     assert.deepEqual(reconstructState(temporalAfter, { tenantId: tenant, validAt: draft.valid.from, knownAt: oldClaim.claim.recordedAt }).claims.map((claim) => claim.id), [draft.id])
+    const restoredProduct = await target.getProductPackage(tenant, "recovery-custodian", productDraft.id, "1")
+    assert.deepEqual(restoredProduct, retainedProduct.package)
+    const bundleAfter = await assemblePackageBundle({ package: restoredProduct, recipientId: "recovery-recipient", grantId: "recovery-grant", deliveryId: "recovery-delivery" }, packageSourceLoader(tenant, target, restoredObjects))
+    assert.deepEqual(bundleAfter, bundleBefore)
+    assert.deepEqual(await target.getProductCorrection(tenant, "recovery-custodian", correctionDraft.id), closedBefore)
+    assert.deepEqual(await target.getProductCorrection(tenant, "recovery-custodian", "recovery-correction-open"), openBefore)
+    await assert.rejects(target.authorizeProductDelivery(tenant, "recovery-recipient", "recovery-grant"), (error: unknown) => (error as { http: number }).http === 403)
+    await assert.rejects(target.getProductPackage("foreign-tenant", "recovery-custodian", productDraft.id, "1"), (error: unknown) => (error as { http: number }).http === 404)
+    assert.equal(after.productPackages, 1); assert.equal(after.productGrants, 1); assert.equal(after.productDeliveries, 1)
+    assert.equal(after.productCorrections, 2); assert.equal(after.productCorrectionAcks, 1); assert.equal(after.productGrantRevocations, 1)
     const journalAfter = await verifyJournalSnapshot(path.join(restore, "journal"))
     assert.equal(journalAfter.headHash, journalBefore.headHash)
     const manifest = JSON.parse(fs.readFileSync(path.join(restore, "objects/manifest.json"), "utf8")) as SnapshotManifest
@@ -173,17 +212,19 @@ async function main() {
     await assert.rejects(importObjectSnapshot(client, restoreConfig, path.join(restore, "objects")), /digest/i)
     fs.writeFileSync(firstFile, saved)
     const receipt = { contract: "pilot.local-recovery-rehearsal.v1", sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), sourceDirty: Boolean(execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim()),
-      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/local-database-cleanup.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/postgres.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "src/state/temporal-schema.ts", "src/state/temporal-draft.ts", "src/state/bitemporal.ts"]
+      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/local-database-cleanup.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/postgres.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "src/state/temporal-schema.ts", "src/state/temporal-draft.ts", "src/state/bitemporal.ts", "src/products/schema.ts", "src/products/delivery.ts", "src/products/package-custody.ts", "src/products/corrections.ts", "src/pilot/review-state-sql.ts"]
         .map((file) => [file, sha256(fs.readFileSync(file))])),
       generatedAt: new Date().toISOString(), result: "passed", schema: after, objectSnapshot: exported, objectRestore: imported,
       repeatedRestore: repeated, journalHeadPreserved: true, encryptedArchiveSha256: sha256(fs.readFileSync(encrypted)),
       authenticationFailureRefused: true, tamperedSnapshotRefused: true, foreignTenantObjectReadRefused: true,
       completedResultRestored: true, readCustodyPreserved: true, artifactLineagePreserved: true,
       temporalHistoryRestored: true, previousKnowledgePreserved: true,
+      packageMembershipRestored: true, revokedGrantDeniedAfterRestore: true, correctionAcknowledgementsRestored: true, independentCorrectionClosurePreserved: true,
       generatedResourcesRemoved: true,
       syntheticImageBindings: true,
+      syntheticReviewRecords: true,
       durationMs: Date.now() - started, productionQualified: false,
-      limitations: ["Synthetic quiescent catalog, completed isolated Node job, encrypted source/request/result, read receipt and published journal/outbox. This is not live R2, hosted IAM/bucket-lock proof, a production Unix-socket/container topology, cross-region failure, PITR or production RPO/RTO acceptance."] }
+      limitations: ["Synthetic quiescent catalog, isolated Node job, encrypted sources/results, temporal history, reviewed product custody and per-correction acknowledgements. Review records here are synthetic protocol fixtures, not commercial approvals. This is not live R2, hosted IAM/bucket-lock proof, a production container topology, cross-region failure, PITR or operational RPO/RTO acceptance."] }
     const output = path.resolve(process.argv[2] || path.join(work, "receipt.json"))
     // Publish a passing receipt only after successful resource cleanup below.
     publishReceipt = () => {
@@ -224,8 +265,14 @@ async function state(store: PostgresComputeStore) {
     (SELECT count(*)::int FROM scale_runtime.compute_job WHERE state='succeeded') AS "succeededJobs",
     (SELECT count(*)::int FROM scale_runtime.compute_outbox WHERE published_at IS NOT NULL) AS "publishedOutbox",
     (SELECT count(*)::int FROM scale_runtime.compute_artifact_lineage) AS "artifactLineage",
-    (SELECT count(*)::int FROM scale_runtime.temporal_claim) AS "temporalClaims"`)
-  return query.rows[0] as { schemaVersion: string; tables: number; contracts: number; tenants: number; auditRecords: number; succeededJobs: number; publishedOutbox: number; artifactLineage: number; temporalClaims: number }
+    (SELECT count(*)::int FROM scale_runtime.temporal_claim) AS "temporalClaims",
+    (SELECT count(*)::int FROM scale_runtime.product_package) AS "productPackages",
+    (SELECT count(*)::int FROM scale_runtime.product_grant) AS "productGrants",
+    (SELECT count(*)::int FROM scale_runtime.product_delivery) AS "productDeliveries",
+    (SELECT count(*)::int FROM scale_runtime.product_correction) AS "productCorrections",
+    (SELECT count(*)::int FROM scale_runtime.product_correction_ack) AS "productCorrectionAcks",
+    (SELECT count(*)::int FROM scale_runtime.product_grant_revocation) AS "productGrantRevocations"`)
+  return query.rows[0] as { schemaVersion: string; tables: number; contracts: number; tenants: number; auditRecords: number; succeededJobs: number; publishedOutbox: number; artifactLineage: number; temporalClaims: number; productPackages: number; productGrants: number; productDeliveries: number; productCorrections: number; productCorrectionAcks: number; productGrantRevocations: number }
 }
 function required(name: string) { const value = process.env[name]; if (!value) throw new Error(`${name} is required.`); return value }
 main().catch((error) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1 })

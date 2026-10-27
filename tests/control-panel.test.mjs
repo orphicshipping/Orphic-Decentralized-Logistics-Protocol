@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseCommand, stageRequest, WorkspaceSession, framePath } from '../src/controlPanel/model.ts';
+import { ControlApi } from '../src/controlPanel/api.ts';
+import { parseBoundedJson } from '../src/instrumentWorkbench/model.ts';
+
+const hash='a'.repeat(64), origin='https://orphic.example', tenantId='tenant-a';
+test('terminal maps explicit time, recipient and exact action scopes to bounded existing APIs',()=>{
+  const state=parseCommand('state shipment-1 2026-10-27T12:00:00Z 2026-10-27T13:00:00.000Z');
+  const url=new URL(state.request.path,origin);
+  assert.equal(url.pathname,'/api/pilot/state');assert.equal(url.searchParams.get('knownAt'),'2026-10-27T13:00:00.000Z');assert.equal(state.request.purpose,'temporal-state-inspection');
+  assert.equal(parseCommand(`reviews ${hash.toUpperCase()}`).request.purpose,'review-action-status');
+  for(const command of ['status job-1','result job-1','package dossier 1','correction correction-1','notice correction-1 delivery-1'])assert.equal(parseCommand(command).request.effect,'inspect');
+  const delivery=parseCommand('delivery grant-1 delivery-1 margin-review').request;
+  assert.equal(delivery.method,'GET');assert.equal(delivery.effect,'release');assert.equal(delivery.purpose,'margin-review');
+  assert.equal(framePath('twin'),'twin.html');assert.equal(framePath('state'),null);
+});
+test('terminal refuses ambiguous dates, extra arguments, arbitrary URLs and shell dispatch',()=>{
+  for(const command of ['rm -rf /','curl https://bad.invalid','https://bad.invalid','open ../../etc','status job-1 extra','reviews xyz','delivery grant delivery','state id 2026-02-30T00:00:00Z 2026-10-27T00:00:00Z','help\nopen twin'])assert.throws(()=>parseCommand(command),command);
+  assert.deepEqual(parseCommand('OPEN TWIN'),{kind:'open',view:'twin'});
+  assert.deepEqual(parseCommand('twin find Rotterdam'),{kind:'twin',text:'find Rotterdam'});
+  assert.deepEqual(parseCommand('scene help'),{kind:'scene',text:'help'});
+});
+test('staged requests preserve zero/null/absence and refuse duplicate or foreign tenant data',()=>{
+  const request=stageRequest('state','{"value":{"known":0,"unknown":null},"id":"claim-1"}',tenantId);
+  assert.equal(request.path,'/api/pilot/state');assert.equal(request.effect,'change');assert.deepEqual(JSON.parse(JSON.stringify(request.body)),{value:{known:0,unknown:null},id:'claim-1'});
+  assert.equal(Object.hasOwn(request.body.value,'missing'),false);
+  for(const body of ['{"id":1,"id":2}','{"value":1e-9999}','{"tenantId":"tenant-b"}','{"payload":{"tenantId":"tenant-b"}}'])assert.throws(()=>stageRequest('compute',body,tenantId));
+  assert.throws(()=>stageRequest('__proto__','{}',tenantId));
+});
+test('tenant epochs abort pending work and reject even an A→B→A response',()=>{
+  const session=new WorkspaceSession();session.change(tenantId);const captured=session.capture();session.change('tenant-b');session.change(tenantId);
+  assert.equal(captured.signal.aborted,true);assert.throws(captured.assertCurrent,/Tenant changed/);assert.equal(session.capture().tenantId,tenantId);
+});
+test('constructing and staging a control client makes no requests; actual requests rotate identity and bind purpose',async()=>{
+  const calls=[];let tokens=0;
+  const api=new ControlApi({origin,tenantId,accessToken:()=>`fixture-${++tokens}`,fetcher:async(url,options)=>{calls.push({url:String(url),options});return Response.json({tenantId,value:0,absent:null},{headers:{'x-read-receipt-hash':hash,'x-result-digest':hash}});}});
+  const staged=stageRequest('state','{"id":"claim-1"}',tenantId);assert.equal(calls.length,0);
+  await api.request(parseCommand('status job-1').request);await api.request(staged);
+  assert.equal(calls[0].options.headers['x-read-purpose'],'compute-status');assert.equal(calls[1].options.method,'POST');assert.equal(calls[1].options.headers.authorization,'Bearer fixture-2');
+  for(const call of calls){assert.equal(new URL(call.url).origin,origin);assert.equal(call.options.credentials,'same-origin');assert.equal(call.options.redirect,'error');assert.equal(call.options.cache,'no-store');}
+});
+test('client refuses unsafe destinations, hidden read bodies, delivery without release intent and foreign responses',async()=>{
+  let calls=0;const api=new ControlApi({origin,tenantId,fetcher:async()=>{calls++;return Response.json({tenantId:'tenant-b'});}});
+  for(const path of ['https://outside.invalid/api/pilot/state','/api/pilot/metrics','/api/pilot/compute/extra','/oauth2/callback'])await assert.rejects(()=>api.request({path,method:'GET',effect:'inspect',purpose:null}));
+  await assert.rejects(()=>api.request({...parseCommand('delivery grant delivery purpose').request,effect:'inspect'}),/release/);
+  await assert.rejects(()=>api.request({...parseCommand('status job').request,body:{hidden:true}}),/hidden/);
+  assert.equal(calls,0);await assert.rejects(()=>api.request(parseCommand('status job').request),/Response tenant/);
+});
+test('delivery inspection accepts its bounded payload while other views retain smaller limits and error sessions stay explicit',async()=>{
+  const delivery=parseCommand('delivery grant delivery exact-purpose').request;
+  const document={tenantId,bundle:{tenantId,values:Array(6000).fill(0),text:'x'.repeat(100_000)},unknown:null};
+  const api=new ControlApi({origin,tenantId,fetcher:async()=>Response.json(document)});
+  const response=await api.request(delivery);assert.equal(response.value.bundle.values.length,6000);assert.equal(response.value.unknown,null);
+  assert.throws(()=>parseBoundedJson(JSON.stringify(document)),/collection|text field/);
+  const refused=new ControlApi({origin,tenantId,fetcher:async()=>Response.json({error:'unauthenticated'},{status:401})});
+  await assert.rejects(()=>refused.request(delivery),/HTTP 401/);
+  const html=new ControlApi({origin,tenantId,fetcher:async()=>new Response('<html>Sign in</html>',{headers:{'content-type':'text/html'}})});
+  await assert.rejects(()=>html.request(delivery),/non-JSON/);
+});

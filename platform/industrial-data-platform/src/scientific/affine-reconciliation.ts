@@ -1,6 +1,8 @@
 import { FoundationError, hashCanonical } from "../foundation/canonical"
 import {
   covarianceArtifactDigest,
+  checkedLinearDotProduct,
+  pushforwardCovarianceMatrix,
   validateCovarianceArtifact,
   type CovarianceArtifact,
 } from "./covariance-propagation"
@@ -105,10 +107,10 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
   const rightHandSide = request.constraints.map((constraint) => constraint.rightHandSide)
   const residual = subtract(multiplyVector(constraintMatrix, request.estimate), rightHandSide)
   const covarianceMatrix = covariance.matrix.map((row) => [...row])
-  const innovationCovariance = multiply(multiply(constraintMatrix, covarianceMatrix), transpose(constraintMatrix))
+  const innovationCovariance = pushforwardCovarianceMatrix(constraintMatrix, covarianceMatrix)
   const innovationInverse = inverse(innovationCovariance)
   const normalizedResidual = dot(residual, multiplyVector(innovationInverse, residual)) / request.constraints.length
-  if (!Number.isFinite(normalizedResidual)) throw new FoundationError("affine-number", "The normalized residual is not finite.")
+  if (!Number.isFinite(normalizedResidual) || normalizedResidual < 0) throw new FoundationError("affine-number", "The normalized residual must be finite and non-negative.")
   const sourceObservationIds = [...new Set([
     ...covariance.sourceObservationIds,
     ...request.constraints.flatMap((constraint) => constraint.sourceObservationIds),
@@ -129,6 +131,7 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
     limitations: [
       "Constraint validity is declared by the caller and is not established by reconciliation.",
       "Only exact affine constraints are represented; uncertain or nonlinear laws need another versioned method.",
+      "Binary64 projection retains small states, residuals and variances without magnitude clipping. Nonrepresentable arithmetic is refused; innovation rank is tested in dimensionless correlation coordinates.",
     ],
     standing: "UNADMITTED" as const,
     authoritative: false as const,
@@ -138,10 +141,12 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
   }
 
   const gain = multiply(multiply(covarianceMatrix, transpose(constraintMatrix)), innovationInverse)
-  const correction = multiplyVector(gain, residual).map((value) => -value)
-  const estimate = request.estimate.map((value, index) => value + correction[index]!)
-  const reconciledMatrix = subtractMatrices(covarianceMatrix, multiply(multiply(gain, constraintMatrix), covarianceMatrix))
-  cleanSymmetry(reconciledMatrix)
+  const correction = multiplyVector(gain, residual).map((value) => value === 0 ? 0 : -value)
+  const estimate = request.estimate.map((value, index) => finiteResult(value + correction[index]!))
+  const projection = subtractMatrices(covarianceMatrix.map((row, i) => row.map((_, j) => Number(i === j))), multiply(gain, constraintMatrix))
+  // Algebraically equivalent to C-KAC under the declared exact constraint,
+  // with the shared pushforward retaining PSD and legitimate small variance.
+  const reconciledMatrix = pushforwardCovarianceMatrix(projection, covarianceMatrix)
   const reconciledCovariance: CovarianceArtifact = {
     ...covariance,
     id: request.outputCovarianceId,
@@ -151,14 +156,14 @@ export function reconcileAffineState(request: AffineReconciliationRequest): Affi
     assumptions: [...covariance.assumptions],
   }
   validateCovarianceArtifact(reconciledCovariance)
-  const postResidual = subtract(multiplyVector(constraintMatrix, estimate), rightHandSide).map(cleanNumber)
+  const postResidual = subtract(multiplyVector(constraintMatrix, estimate), rightHandSide)
   return {
     ...base,
     status: "ACCEPTED",
     postResidual,
-    correction: correction.map(cleanNumber),
+    correction,
     reconciled: {
-      estimate: estimate.map(cleanNumber),
+      estimate,
       covariance: reconciledCovariance,
       covarianceDigest: covarianceArtifactDigest(reconciledCovariance),
     },
@@ -176,9 +181,7 @@ function transpose(matrix: readonly (readonly number[])[]): number[][] {
 function multiply(left: readonly (readonly number[])[], right: readonly (readonly number[])[]): number[][] {
   if (left[0]!.length !== right.length) throw new FoundationError("affine-shape", "Matrix multiplication boundaries do not match.")
   return left.map((row) => Array.from({ length: right[0]!.length }, (_, column) => {
-    let value = 0
-    for (let k = 0; k < right.length; k += 1) value += row[k]! * right[k]![column]!
-    return value
+    return dot(row, right.map((values) => values[column]!))
   }))
 }
 
@@ -189,57 +192,61 @@ function multiplyVector(matrix: readonly (readonly number[])[], vector: readonly
 
 function dot(left: readonly number[], right: readonly number[]): number {
   if (left.length !== right.length) throw new FoundationError("affine-shape", "Vector boundaries do not match.")
-  return left.reduce((total, value, index) => total + value * right[index]!, 0)
+  return checkedLinearDotProduct(left, right)
 }
 
 function subtract(left: readonly number[], right: readonly number[]): number[] {
   if (left.length !== right.length) throw new FoundationError("affine-shape", "Vector boundaries do not match.")
-  return left.map((value, index) => value - right[index]!)
+  return left.map((value, index) => finiteResult(value - right[index]!))
 }
 
 function subtractMatrices(left: readonly (readonly number[])[], right: readonly (readonly number[])[]): number[][] {
   if (left.length !== right.length || left.some((row, index) => row.length !== right[index]!.length)) throw new FoundationError("affine-shape", "Matrix boundaries do not match.")
-  return left.map((row, rowIndex) => row.map((value, columnIndex) => value - right[rowIndex]![columnIndex]!))
+  return left.map((row, rowIndex) => row.map((value, columnIndex) => finiteResult(value - right[rowIndex]![columnIndex]!)))
 }
 
 function inverse(matrix: readonly (readonly number[])[]): number[][] {
   const size = matrix.length
   if (size === 0 || matrix.some((row) => row.length !== size)) throw new FoundationError("affine-invert", "Constraint innovation covariance must be square.")
-  const scale = Math.max(1, ...matrix.flatMap((row) => row.map(Math.abs)))
-  const augmented = matrix.map((row, index) => [
+  const scales = matrix.map((row, i) => {
+    if (!Number.isFinite(row[i]) || row[i]! <= 0) throw new FoundationError("affine-singular", "Constraint covariance is singular; no correction was manufactured.")
+    return Math.sqrt(row[i]!)
+  })
+  // The scalar reciprocal needs no equilibration, and preserves exactly
+  // representable simple fixtures without a sqrt/divide round trip.
+  if (size === 1) return [[quotient(1, matrix[0]![0]!)]]
+  const normalized = matrix.map((row, i) => row.map((value, j) => i === j ? 1 : quotient(quotient(value, Math.max(scales[i]!, scales[j]!)), Math.min(scales[i]!, scales[j]!))))
+  const augmented = normalized.map((row, index) => [
     ...row,
     ...Array.from({ length: size }, (_, column) => index === column ? 1 : 0),
   ])
   for (let column = 0; column < size; column += 1) {
     let pivotRow = column
     for (let row = column + 1; row < size; row += 1) if (Math.abs(augmented[row]![column]!) > Math.abs(augmented[pivotRow]![column]!)) pivotRow = row
-    if (Math.abs(augmented[pivotRow]![column]!) <= PIVOT_TOLERANCE * scale) {
+    if (Math.abs(augmented[pivotRow]![column]!) <= PIVOT_TOLERANCE) {
       throw new FoundationError("affine-singular", "Constraint covariance is singular or constraints are redundant; no correction was manufactured.")
     }
     ;[augmented[column], augmented[pivotRow]] = [augmented[pivotRow]!, augmented[column]!]
     const pivot = augmented[column]![column]!
-    augmented[column] = augmented[column]!.map((value) => value / pivot)
+    augmented[column] = augmented[column]!.map((value) => quotient(value, pivot))
     for (let row = 0; row < size; row += 1) {
       if (row === column) continue
       const factor = augmented[row]![column]!
-      augmented[row] = augmented[row]!.map((value, index) => value - factor * augmented[column]![index]!)
+      augmented[row] = augmented[row]!.map((value, index) => dot([value, -factor], [1, augmented[column]![index]!]))
     }
   }
-  return augmented.map((row) => row.slice(size))
+  return augmented.map((row, i) => row.slice(size).map((value, j) => i === j ? quotient(value, matrix[i]![i]!) : quotient(quotient(value, Math.max(scales[i]!, scales[j]!)), Math.min(scales[i]!, scales[j]!))))
 }
 
-function cleanSymmetry(matrix: number[][]): void {
-  for (let row = 0; row < matrix.length; row += 1) {
-    for (let column = row; column < matrix.length; column += 1) {
-      const value = cleanNumber((matrix[row]![column]! + matrix[column]![row]!) / 2)
-      matrix[row]![column] = value
-      matrix[column]![row] = value
-    }
-  }
+function finiteResult(value: number): number {
+  if (!Number.isFinite(value)) throw new FoundationError("affine-number", "Affine arithmetic exceeded the finite binary64 envelope.")
+  return value === 0 ? 0 : value
 }
 
-function cleanNumber(value: number): number {
-  return Math.abs(value) < 1e-12 ? 0 : value
+function quotient(numerator: number, denominator: number): number {
+  const value = numerator / denominator
+  if (!Number.isFinite(value) || numerator !== 0 && value === 0) throw new FoundationError("affine-number", "A nonzero affine quotient underflowed or overflowed binary64.")
+  return value === 0 ? 0 : value
 }
 
 function bounded(value: unknown, maximum = 256): value is string {

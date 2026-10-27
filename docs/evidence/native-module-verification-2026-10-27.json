@@ -1,0 +1,85 @@
+{
+  "contract": "engineering.local-verification.v1",
+  "generatedAt": "2026-10-27T20:20:23.638459+00:00",
+  "baselineCommit": "a694e0981e9b177d9f4b20e53ef27dfb5d8a08eb",
+  "sourceDirty": true,
+  "scope": "Ten bounded native methods connected to the existing operations control plane; no model execution, hardware or production qualification.",
+  "catalog": {
+    "total": 97,
+    "node": 94,
+    "operations": 86,
+    "python": 1,
+    "rust": 1,
+    "julia": 1
+  },
+  "implementationFiles": {
+    "platform/industrial-data-platform/src/logistics/freight-portfolio.ts": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412",
+    "platform/industrial-data-platform/src/scientific/inference-time-integration.ts": "1a2133dd45ff55514e8404e682aee620e18120ac2a725d80b6033089e27a0a18",
+    "platform/industrial-data-platform/src/scientific/industrial-observations.ts": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583",
+    "platform/industrial-data-platform/src/scientific/twin-spatial-index.ts": "28a31912cf3c494d80582cf781f4bdc2860a66f692be86bef9837fdd93a7adaf",
+    "platform/industrial-data-platform/src/scientific/physical-ai-custody.ts": "825e9e85837ccc8db464ae2a690a1d70dbfe1db748b2b405b43e6909d6fb06ac",
+    "platform/industrial-data-platform/src/pilot/operations-compute.ts": "c701e03bfbab2c14464922bfe83d1edd8377f05a17c48c0b4b95bd2276ef45ba",
+    "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts": "343b71e6cecc7099efb2b900fa3bd124c89ec16777c0e326f42e44a20a36f6bb",
+    "platform/industrial-data-platform/src/pilot/native-modules-rehearsal.ts": "b035cc159d0f2e0292703f43cf1e23705be8d0f5fb3ce2cfaa18ab8ca950de92",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "1666f1963d5235cb09e6a912d5c0b993f3060a782564fd028ded7892a75fdc27"
+  },
+  "checks": {
+    "focused": {
+      "tests": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    },
+    "sourceBindingAndDispatch": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedWorkerSelected": {
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "storage": "explicit in-memory retained bytes",
+      "queue": "ReferenceComputeQueue",
+      "kernel": "actual isolated Node process",
+      "supervisor": "actual deterministic recomputation"
+    },
+    "typescript": "passed: tsc --noEmit --incremental false",
+    "eslint": "passed for changed source/tests",
+    "diffWhitespace": "passed"
+  },
+  "commandLogs": {
+    "native-all-focused.log": {
+      "sha256": "eef190222f9604c4c8db6e85dff50da8110f77deb6c7230e50ab33775afb59f1",
+      "bytes": 4961
+    },
+    "native-source-custody.log": {
+      "sha256": "443dc4a51bbcd4fff2f984634ab1bd388067514506a3c5baf250c0403afa61ba",
+      "bytes": 529
+    },
+    "native-worker-selected.log": {
+      "sha256": "30b39c319d14ded23fc50854ba548bb436e0d283aff99ade15e3dda8826a7ca0",
+      "bytes": 1597
+    },
+    "native-tsc.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-eslint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-integration-eslint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "limits": [
+    "Current combined PostgreSQL/S3/API and final current-source build/recovery are coordinator gates, not established by the selected reference-queue run.",
+    "Julia runtime remains outside this native Node qualification.",
+    "Clip artifact bytes are not decoded or verified by the metadata selection operation.",
+    "Outputs remain UNADMITTED, with no physical or commercial authority."
+  ]
+}

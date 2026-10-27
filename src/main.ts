@@ -7,6 +7,7 @@ import './ui/theme.css';
 import './ui/inspect.css';
 import './ui/responsive.css';
 import './ui/exhibition.css';
+import './controlPanel/embedded';
 import { readPresentation } from './app/presentation';
 import { mountExhibitionControls } from './ui/exhibition';
 import { App } from './app/app';

@@ -1,0 +1,265 @@
+{
+  "contract": "engineering.local-unified-verification.v1",
+  "generatedAt": "2026-10-27T20:57:12.283484+00:00",
+  "baselineCommit": "a694e0981e9b177d9f4b20e53ef27dfb5d8a08eb",
+  "sourceDirty": true,
+  "scope": "Current shared control panel, registered97-method application and durable product/state path, with separately qualified opt-in CPU prototype. Not production, device or commercial acceptance.",
+  "sourceFiles": {
+    ".dockerignore": "a93aaaf194fa41aac9ee63b60d6d295f36dee4fcd30929fdf7596e3ed5d51f98",
+    "README.md": "3bd94670181ee28c11cb3c4bd46ed6ea1f59814ff979bea03783af6f0d5cf8fa",
+    "deploy/twin/Dockerfile": "6c79d659f7540406aaf49e75995c2314df11e5519f6206e91093f7076f99aeea",
+    "deploy/twin/instrument-api.inc": "1d87fc9807ec789eab10e0a2a9cf28f052fe6913cff06383160cf788dd96b879",
+    "deploy/twin/nginx.conf": "897de5c9f2059c7ef35010e493a30f145ba6c8fc5f36d39f4576fee687af1c78",
+    "docs/CONTROL-PANEL-GATEWAY.md": "c0ef3fa6335d34cb1682ea550ff19247e42b6d9e9c82a4e1979ecaeda335f98c",
+    "docs/DURABLE-PRODUCT-CUSTODY.md": "b311733756e304a6a854b976b79c3b926624e391420d1e2526966dac62f234f7",
+    "docs/EXPERIMENTAL-COMPUTE-ENERGY.md": "fb2ef420f5f1e64289afd1c3529826050c33199d704eb72e1c87fc398e103cac",
+    "docs/LOCAL-COMPLETION.md": "e445ce2eb7fb8bf2e9d44df86430db576efa9d4260004bf963f31db42a47e1f0",
+    "docs/UNIFIED-OPERATING-WORKSPACE.md": "352834c37c940e2b2fb3739861667af89d90156c731d9783857def0095a8f4b3",
+    "docs/UPLOADED-SYSTEM-COMPARISON.md": "5d35bd16005cd6795b488d906d7827c372cf294e0a13a6a7150170f728e9b7f5",
+    "docs/studies/FREIGHT-ENTERPRISE-DESIGN.md": "5c7120737e9815e26fea20997106a250e92a4a625241c89b971d2ca87d5d8360",
+    "docs/studies/NATIVE-MODULE-COHERENCE.md": "d4f649bad22eb8286fb7f1942c06aad4ef3168ef950b4dc187dfd6dfea15dc22",
+    "docs/studies/PHYSICAL-AI-SOURCE-AUDIT.md": "8215e28f76622f6f67f480cae162b011dbff1bdec7c2a8e9729a32251cbde89d",
+    "docs/studies/SURFACE-RUNTIME-ENTERPRISE.md": "c3ce56e988e7fc0e65d62d21279e4f8bbba86a595f7bc77b2098ec3f7d93a26c",
+    "index.html": "58a6c81f96bc7d3ee26f1d2f84a16a43b87734f732ffa7864c75af6f475f56ca",
+    "platform/industrial-data-platform/rust/compute-energy/.gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "platform/industrial-data-platform/rust/compute-energy/Cargo.lock": "973cf03a27ad22170299b0f874d69165c15fea7eb665ad9c7dec6bb8969fcaa2",
+    "platform/industrial-data-platform/rust/compute-energy/Cargo.toml": "a2ca09d10874267095792f490ff68aff24877dce339917c42539218be33e02a2",
+    "platform/industrial-data-platform/rust/compute-energy/QUALIFICATION-2026-10-27.json": "2343f4de5e3d4e9dd64141ae87355f4e790af9ac6cec9b27d915b622cf5e891d",
+    "platform/industrial-data-platform/rust/compute-energy/README.md": "8c8dc85e7b2df7f5a7d708e6e36499e594037e049d82b5f0cb403861d710427f",
+    "platform/industrial-data-platform/rust/compute-energy/examples/pipeline.json": "160c4b444dc800c06b29e4814340d4efd58a9980026b082c51c8875b7f85f31e",
+    "platform/industrial-data-platform/rust/compute-energy/rust-toolchain.toml": "9cbde07377abdce69bc9580adb0315d52e2a09d6494a2005550a7e6733d9688b",
+    "platform/industrial-data-platform/rust/compute-energy/src/cuda.rs": "837e088be91680c9e198ad724f4aa9a6e59aa1750fa40d6c2a5bba813a0df623",
+    "platform/industrial-data-platform/rust/compute-energy/src/energy.rs": "65894c55c5721156bf69a1f9a1d8e590a9682882503651c39a0681fb893023d1",
+    "platform/industrial-data-platform/rust/compute-energy/src/kernels.ptx": "b7c6994d811f3669133264cdd49b80c3271cdf7fbcb730e60e31891af56402b7",
+    "platform/industrial-data-platform/rust/compute-energy/src/lib.rs": "95622b2ad14f9c78d4717c46c6b6d94f0b82cc0a5dacdea56435020f4d4fe51d",
+    "platform/industrial-data-platform/rust/compute-energy/src/main.rs": "b0551c5ecf047fcfbbc9b04b99b65df29c01fe11661c4d6c28f80bce3a5d9449",
+    "platform/industrial-data-platform/rust/compute-energy/tests/pipeline.rs": "a86388e9d4d3ceab1014d9583a7bb2b448d9c7acbcf4ef31d63b05e0a8a8f6ef",
+    "platform/industrial-data-platform/rust/compute-energy/vendor/notations/LICENSE": "44ee6937c3736ac3e355bf1d980d171d74ba49d3cda10bb1b7c1d5d2d7e6c885",
+    "platform/industrial-data-platform/rust/compute-energy/vendor/notations/PROVENANCE.json": "a74a7b4516ce17dbe1f50be84b63a6dbf5b614c3e6aa65545d3e923065f3f1ab",
+    "platform/industrial-data-platform/rust/compute-energy/vendor/notations/execution-commitment/Cargo.toml": "25489a1e260c8b81ef176caba1c61029d1bd69743daa47566eab3d738498fd7a",
+    "platform/industrial-data-platform/rust/compute-energy/vendor/notations/execution-commitment/src/lib.rs": "3f7a76429c4216299788cef7d1d85a68ce8d2fa5b08d87e0bbd8836c431e58ae",
+    "platform/industrial-data-platform/rust/compute-energy/vendor/notations/execution-commitment/src/sha256.rs": "396a9254b6f27b51236c4afd71e3d59d26d077585f4fe9d5cbe4abc8433fa072",
+    "platform/industrial-data-platform/rust/compute-energy/vendor/notations/execution-serialization/Cargo.toml": "d886d11831fce5eb1c6ea53f2f3b768734d01832361b4daca628c01cf02f0d25",
+    "platform/industrial-data-platform/rust/compute-energy/vendor/notations/execution-serialization/src/lib.rs": "6e3ac98f1a34d2d0882e3bdb2ec7e42e7b8014a295b94027b7ff8da82c493845",
+    "platform/industrial-data-platform/scripts/local-database-cleanup.ts": "d834e8889b1257df8aff1c65d2d12408d911110ab4dbb6e9433234ced15ca716",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "773ce12dc7174d2535b27635a201578c07c88f9db5bd8e581e9ba1cfae3317f3",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "e047c0dea8d63bb7e9c3fed3e1e122b52b243750b8aebf2a5cdc499ecaf032d2",
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "71d41a92ea5ea288fe1d5ddb121c9f1d99a29cdb380d2810768f6af44c9af8fd",
+    "platform/industrial-data-platform/scripts/rehearse-compute-energy.sh": "83c9900c7355739bab38d7438e309aac757c40602e9f75a04ed017b501e8e3aa",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "892108c65ba1eb64b0c44e7080f2459ab2ac16815cd0a205052c51ef40fe7dec",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "98590c5b31ab537f9e773020eaeab319663f95c7714b1042899dd49e9518c483",
+    "platform/industrial-data-platform/src/app/api/pilot/packages/route.ts": "6a8ab09225f371565a75df7ad4b1737d45cdf93654c9d724cff0e019e1c9c5a2",
+    "platform/industrial-data-platform/src/architecture/construction.ts": "e1bfc765b292ef6aad80c54b5a129fcd07b5441c9c0291d32dbaf5b3ed3505d7",
+    "platform/industrial-data-platform/src/industrial/storage-design.ts": "23386b7d892ab4799d2bf18345885b759d0d17f564642c020eb93276c8e618ab",
+    "platform/industrial-data-platform/src/logistics/freight-portfolio.ts": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412",
+    "platform/industrial-data-platform/src/pilot/compute-energy.ts": "2055e1744ca4dcf148c28968f7bf92ce3c603dd5e133ba2567abbc4daa7472bb",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "1666f1963d5235cb09e6a912d5c0b993f3060a782564fd028ded7892a75fdc27",
+    "platform/industrial-data-platform/src/pilot/native-modules-rehearsal.ts": "b035cc159d0f2e0292703f43cf1e23705be8d0f5fb3ce2cfaa18ab8ca950de92",
+    "platform/industrial-data-platform/src/pilot/operations-compute.ts": "c701e03bfbab2c14464922bfe83d1edd8377f05a17c48c0b4b95bd2276ef45ba",
+    "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts": "343b71e6cecc7099efb2b900fa3bd124c89ec16777c0e326f42e44a20a36f6bb",
+    "platform/industrial-data-platform/src/pilot/review-state-sql.ts": "4e993c597070f626aa2952c9819039266fb086de7d4bbb6e355a6d03b476e93f",
+    "platform/industrial-data-platform/src/products/corrections.ts": "952dcfe8ddad284831ace809bfec7b722ed6c467b6c7e3b18b26c4a942791a28",
+    "platform/industrial-data-platform/src/products/delivery.ts": "ae64159d263c5c056110524b09b5979ab19fb8f33fbba53a434c9549b8645123",
+    "platform/industrial-data-platform/src/products/package-custody.ts": "761a9f148c9e5846fe1817339273158e2e8c224b07dc8c8da082266291ebfab8",
+    "platform/industrial-data-platform/src/products/schema.ts": "e667d0a315282725acb0ff48dde1358d83861abfe3fced835cca0b12fbf8f966",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "83bbeaad9fe9a4d28ee359cc77bc95440873ca6f69857371bdf2627301f4fd5c",
+    "platform/industrial-data-platform/src/scientific/affine-reconciliation.ts": "73ef5a42a42709536a18198f23962607ceb414a6a5877ca58b91e02972bf96bc",
+    "platform/industrial-data-platform/src/scientific/covariance-propagation.ts": "9f9465521fec7254fe213730152bbb73cf46d3c91904b876f2c9dd4dd5c605fe",
+    "platform/industrial-data-platform/src/scientific/industrial-observations.ts": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583",
+    "platform/industrial-data-platform/src/scientific/inference-time-integration.ts": "1a2133dd45ff55514e8404e682aee620e18120ac2a725d80b6033089e27a0a18",
+    "platform/industrial-data-platform/src/scientific/physical-ai-custody.ts": "825e9e85837ccc8db464ae2a690a1d70dbfe1db748b2b405b43e6909d6fb06ac",
+    "platform/industrial-data-platform/src/scientific/twin-spatial-index.ts": "28a31912cf3c494d80582cf781f4bdc2860a66f692be86bef9837fdd93a7adaf",
+    "platform/industrial-data-platform/tests/affine-scale.test.ts": "d4b659f6492631e8c4fb139ba50548e6030e4e57da29415ffb7d97f9cfede610",
+    "platform/industrial-data-platform/tests/compute-energy.test.ts": "9c19cc36faa65f24832134cd5339711ce3fbea2d769c81ccebd2b99b7942a1c0",
+    "platform/industrial-data-platform/tests/covariance-scale.test.ts": "952cf83c33459b5e1d092ee4d810cc0f6df0dec3b1d62d09f878c218e9d1b478",
+    "platform/industrial-data-platform/tests/freight-portfolio.test.ts": "f56712403ac71599c9c2d9c12f4dbd2780cad72606c73e3021d5dd9990e95e33",
+    "platform/industrial-data-platform/tests/governed-compute-e2e.test.ts": "7b86b805284366118aa4ae60fa2b53e2ab8ecd20ff0a4355347da1b836d9bd34",
+    "platform/industrial-data-platform/tests/industrial-observations.test.ts": "de15acc12389ae3f3f2f0f45ca0c0bb9b2756b41fb6e1a7e14963619b096de57",
+    "platform/industrial-data-platform/tests/inference-time-integration.test.ts": "2802ef7be4dde775629fa4a2e80e597428635e028fbfeacd81e9e8e6e3c46841",
+    "platform/industrial-data-platform/tests/native-modules-integration.test.ts": "de97656a605386125b4ae1849d5660168d47413c1e67a876d5f3dd668be5eeaa",
+    "platform/industrial-data-platform/tests/operations-compute-integration.test.ts": "baa8da1dfada87b928058042c31679e182462804ca0596c2ce9203dfb9287538",
+    "platform/industrial-data-platform/tests/operations-rehearsal.test.ts": "b4f433c87f6a3a7d0e1c303c431b8a02bf2928436b74609187c42b5df4907441",
+    "platform/industrial-data-platform/tests/package-custody.test.ts": "2a0ce66fc992a3c5b4ba55c294d92a36d848552a0dff68a02446d3b186934e52",
+    "platform/industrial-data-platform/tests/physical-ai-custody.test.ts": "bc3d6e9c49f0bab89be6931e3f2132cbe4d61a12dc9ce4e34c1ef043c7cd8352",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "8633a4809149a87a80b1dca3b6d86f42e61fe911ad31e8665ed1c30adbed23e3",
+    "platform/industrial-data-platform/tests/pilot.test.ts": "bd21f9b42f9eb93fea6b543e17c166185a9db2c18102be98ade4355d8bf48c85",
+    "platform/industrial-data-platform/tests/product-api-e2e.test.ts": "62d3b9c770c9cae7949920f5a8f14426de1d8c5ee18e48486e8a00d6833de249",
+    "platform/industrial-data-platform/tests/product-delivery.test.ts": "870049efdcc1c51342007d14c0b580b119b1bff4490ada1f3c0cd2318e1346ac",
+    "platform/industrial-data-platform/tests/product-persistence.test.ts": "493e3fdd8cf6854df75227c30bf32f1f560ee7d9f0a35db4e3ad81c8a76da8af",
+    "platform/industrial-data-platform/tests/product-review-concurrency.test.ts": "5e267f74068e75e981f3ac1f531040159a62133bd8ff4cf56fa53685a21075be",
+    "platform/industrial-data-platform/tests/product-test-fixture.ts": "583d7ef71d3d3da195a7fd55afb8ccbdb79a182f9ed4c839a3a992967cda5525",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "044ce94561b25de28ef8c3cedb1b6a2d558a0b038731d502229d77d9da46e397",
+    "platform/industrial-data-platform/tests/twin-spatial-index.test.ts": "52ad03c6151a3a95661433356531a42fce1884d885b5b615daba8138adf7d3d3",
+    "platform/industrial-data-platform/tests/workbench-coverage.test.ts": "9199c6d4b259f2ad2e093658d042105d5d0411f2e72c288c40cd60f3eb8d8812",
+    "scripts/rehearse-control-panel.ts": "06f02d7454474ff6adb21b8017fd2c96de5d19486743c8e7435157849fe93ae3",
+    "scripts/verify-instrument-gateway.py": "a285e845549e9f98cdbdc3da319472d92d8ed071ef361153ed0a40ea64dbc454",
+    "scripts/verify-pages-build.mjs": "28bce79e357e4beec21dcf05c0b351f85cc794cc1a10c8d09b76467720ab6e23",
+    "src/controlPanel/api.ts": "b179470b530cc209805556f01784b2fa4299f9776beb69b0d6b6d7d561f88947",
+    "src/controlPanel/embedded.ts": "dd92f26d79c541ee6b6da489a6f8e1b09c6f52022526a4333312e19ebc8f0273",
+    "src/controlPanel/main.ts": "65928e674761fa49f5e266d8137fcdc0931e30a0ae1aeb284a0a42affe872ff8",
+    "src/controlPanel/model.ts": "1450ad5c246598508f5eba3183e638c08a87e2e2591c2e2bdbfcfbd8c6409f24",
+    "src/controlPanel/panel.css": "44469a8454716bad3ef9b5167e3ace89acc6d6113cf48c90f45b52aa869b7cb1",
+    "src/industrialReview/main.ts": "b9d3cd2d14e85d323c76960dec205011db5105af4f147d5f2d98c943fc3532cc",
+    "src/instrumentWorkbench/main.ts": "7ab1710fb97034fbd61ea16f8eb25825fa39eb50f440de948841ea107cd3915b",
+    "src/instrumentWorkbench/model.ts": "f68c38ce1edafc8f367fb5edb63ce53f0e044aa0608aa5bf9885089a485aaec8",
+    "src/main.ts": "38182522616aefbf6fb62c27b9e5e4ac882129acfb81934512f351af5f93880b",
+    "src/sceneWorkspace/main.ts": "d03998746d154c6f7054c579cfaff9f704b4bfbb1c674515b7b296885306a5af",
+    "src/ui/commandBar.ts": "4740c3333e5301ea0c8ca00becb43d656bd36fa11c6d1d7899ce5462169c7656",
+    "tests/control-panel.test.mjs": "fe0f62c7c4c340507758d4d2b39bfc84eabe1e16232f7bc659044f309b72034c",
+    "tests/industrial-review.test.mjs": "da99d5cf1892453e3bb09575c712b142855def89d71b802b5a8ee9823bb827c4",
+    "tests/scene-workspace.test.mjs": "816601752d56e5d810684e7a3017c19b3b34dd5c5d2484e9742c05600856ed15",
+    "twin.html": "c1bbdc0c6f9a18091067229bf5a7b7d18a09ff54937b773f2b397c74c2ca6665",
+    "vite.config.ts": "3e99c18df649372b37b87da83f056ec6d2e276174925d37722e80d4fa1da438c",
+    "vite.pages.config.ts": "8b23a632b5ee0a006b2bf502b8bdd2cd56d7761f4e43a047a9b48a6ed26042b7"
+  },
+  "archive": {
+    "file": "Orphic-Real-Time-System-main.zip",
+    "sha256": "3b6cdb2b817a66ff134270b52ed7015a01ec87e33b5163e1928dd2c787f55e5f",
+    "regularFiles": 800,
+    "matchesCommit": "4ed1877f34ab90b7bca708fecb5040d82a0fa584",
+    "overwroteLocalFiles": false
+  },
+  "frontend": {
+    "tests": 352,
+    "passed": 352,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "passed",
+    "defaultBuild": "passed",
+    "pagesBuildAndVerification": "passed",
+    "actualDefaultDevelopmentServerChecks": 12
+  },
+  "completedBackendRun": {
+    "tests": 985,
+    "passed": 979,
+    "failed": 0,
+    "skipped": 6,
+    "command": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "enabled": [
+      "CLOSURE_PG_URL",
+      "CLOSURE_E2E_PG_URL",
+      "CLOSURE_ACQUIRE_PG_URL",
+      "CLOSURE_REPLAY_PG_URL",
+      "CLOSURE_CATALOG_PG_URL",
+      "CLOSURE_TEMPORAL_PG_URL",
+      "CLOSURE_PRODUCT_PG_URL",
+      "CLOSURE_E2E_S3_ENDPOINT",
+      "CLOSURE_TEMPORAL_HTTP=true",
+      "CLOSURE_PRODUCT_HTTP=true",
+      "native-runtime PATH/depot activation"
+    ],
+    "skips": "Only six conditional compute-energy native-binary tests. All977 registered-application/core tests including Julia bridge executed.",
+    "logSha256": "b918f2a8cf6d667d65561e5ecdd38ab075930aae2c64a0b5ca5e67978cf1ea7f"
+  },
+  "prototypeAffectedSuite": {
+    "nodeTests": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "rustPassed": 22,
+    "rustHardwareIgnored": 2,
+    "defaultCudaProbeFiltered": 1,
+    "actualCompiler": "rustc/cargo1.99.1 debug profile",
+    "declaredRust1_90Requalified": false,
+    "sourceReport": "docs/EXPERIMENTAL-COMPUTE-ENERGY.md",
+    "registered": false,
+    "cudaExecuted": false,
+    "binarySha256": "d1b7cd0898dcc82670c4996b883182f82359447dd2129a2e75341a42442954b6",
+    "programDigest": "7acf87fa0321fa7267d4c5cb5399fada00c35762c6188e588e1f4ef13e2ce9c1"
+  },
+  "verificationHistory": [
+    {
+      "result": "failed fixture isolation",
+      "tests": 977,
+      "passed": 975,
+      "failed": 1,
+      "skipped": 1,
+      "resolution": "pilot.test fixture now explicitly sets PILOT_LOCAL_REHEARSAL=false for production URL boundary assertions;14tests then passed under globally enabled rehearsal."
+    },
+    {
+      "result": "later all-enabled rerun interrupted",
+      "countedAsPass": false,
+      "evidence": "/tmp/orphic-final-complete-backend.log ended without summary; executor session disappeared (unknown process65898). No OOM events observed. No root cause or completion is asserted. Completed core suite and subsequently changed prototype suite are reported separately."
+    }
+  ],
+  "backendStatic": {
+    "hostBuild": "passed",
+    "fullEslint": "passed",
+    "typescript": "passed",
+    "handoffInspection": "passed"
+  },
+  "browser": {
+    "checks": 23,
+    "actualApiRequests": 29,
+    "pageErrors": 0,
+    "profile": "built frontend, compiled separate API/reviewer, actual PostgreSQL, encrypted S3-compatible storage and isolated Node kernel",
+    "syntheticFixtureIdentities": true,
+    "productionCookieGatewayExercisedByThisBrowserRun": false
+  },
+  "gateway": {
+    "actualNginxChecks": 87,
+    "syntheticAuthAndApiPeers": true
+  },
+  "recovery": {
+    "schemaVersion": "0007",
+    "runtimeTables": 26,
+    "contracts": 97,
+    "result": "passed",
+    "encryptedDumpObjectsAndJournal": true
+  },
+  "nativeHost": {
+    "pythonPassed": 2,
+    "rustPassed": 2,
+    "juliaPassed": 12,
+    "juliaNodeBridgePassed": 2,
+    "hostHandlerRehearsals": {
+      "python": "passed",
+      "rust": "passed",
+      "julia": "passed"
+    }
+  },
+  "frontendImage": {
+    "id": "sha256:d56d06ad5426cfe8ed930609f0b2b3611fe5e89c4b17482dd73f4691b2cdba89",
+    "sourceInputDigest": "00880b223a11bce1f5cddff94f4f983b4dc0c123a6fee10bc0d996cb431dbb49",
+    "verifiedInputCount": 110,
+    "result": "passed",
+    "completeSixImageReleaseQualified": false
+  },
+  "receipts": {
+    "local-control-browser-2026-10-27.json": {
+      "path": "docs/evidence/local-control-browser-2026-10-27.json",
+      "sha256": "57d2f4d1350273ccda1d18d04d605400efd2949784e9b302584621ac0e930dcd"
+    },
+    "local-control-gateway-2026-10-27.json": {
+      "path": "docs/evidence/local-control-gateway-2026-10-27.json",
+      "sha256": "36c03dee2c209a30827f00c06768dade2c58d62591c59bb29a10053aa2d01232"
+    },
+    "local-control-image-2026-10-27.json": {
+      "path": "docs/evidence/local-control-image-2026-10-27.json",
+      "sha256": "91205bbe3034e2c50f6b5dad5df1cb29958e6e610a2cacea01ace4f84fde2787"
+    },
+    "local-product-verification-2026-10-27.json": {
+      "path": "docs/evidence/local-product-verification-2026-10-27.json",
+      "sha256": "969f8b85488cde1c994509f4d9e8628f2665b211a34cc46b1575fab3776fb45b"
+    },
+    "local-recovery-2026-10-27.json": {
+      "path": "docs/evidence/local-recovery-2026-10-27.json",
+      "sha256": "825031b8480e36fa222ddb5097372d4e0075d37cfeddb772e211b765cc135164"
+    },
+    "native-module-verification-2026-10-27.json": {
+      "path": "docs/evidence/native-module-verification-2026-10-27.json",
+      "sha256": "13aa657eeb874a255a03eeb5177bee1f3288b768bf6133ebcc1cdff9c1160990"
+    },
+    "native-runtime-verification-2026-10-27.json": {
+      "path": "docs/evidence/native-runtime-verification-2026-10-27.json",
+      "sha256": "39498b8f3c879ea0d2cec3655f54dd665d2e6557d3226bbf6b59a2d56cead909"
+    }
+  },
+  "limits": [
+    "Whole-suite run with enabled prototype binary was interrupted and is not represented as a successful988-test run. Completed core and affected prototype suites provide separate evidence.",
+    "Two experimental GPU hardware tests remain ignored and a CUDA availability probe was filtered; no CUDA inference, physical AV control or device-energy accuracy is qualified.",
+    "First headless SwiftShader actionability timeout is disclosed in browser evidence; rendering performance is unqualified.",
+    "CohesiveUI and host execution do not qualify all six immutable services, continuous feeds, wider read surfaces, operational telemetry, commercial rights or field acceptance.",
+    "Cosmos/Nemotron and earlier oversized donors remain uninspected where the32MiB file transfer limit applied; no foundation-model weights or inference are claimed."
+  ]
+}

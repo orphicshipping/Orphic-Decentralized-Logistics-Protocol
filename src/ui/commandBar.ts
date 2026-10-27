@@ -75,6 +75,7 @@ export function createCommandBar(api: AppApi): { el: HTMLElement } {
   instruments.textContent = 'INSTRUMENTS';
   instruments.setAttribute('aria-label', 'Open the instrument workbench');
   tabs.appendChild(instruments);
+  const control = document.createElement('a'); control.className = 'pe-cb-tab'; control.href = './index.html'; control.textContent = 'CONTROL PANEL'; control.setAttribute('aria-label', 'Open the shared Orphic control panel'); tabs.appendChild(control);
 
   const syncTabs = (active: ViewPreset): void => {
     for (const [id, b] of tabButtons) b.classList.toggle('active', id === active);

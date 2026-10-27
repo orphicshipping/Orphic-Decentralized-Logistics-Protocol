@@ -1,0 +1,24 @@
+{
+  "contract": "orphic.compute-energy.request.v1",
+  "tenantId": "synthetic-compute-rehearsal",
+  "requestId": "synthetic-affine-inertial",
+  "inputFrame": "sensor-local",
+  "outputFrame": "world-local",
+  "units": "m",
+  "sources": [{"observationId": "synthetic-imu", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],
+  "backend": "cpu",
+  "deviceIndex": 0,
+  "limits": {
+    "maxSamples": 32768,
+    "maxStages": 64,
+    "maxDeviceBytes": 8388608,
+    "maxSampleStages": 2097152,
+    "maxElapsedMs": 30000,
+    "maxDeviceEnergyMillijoules": null
+  },
+  "stages": [
+    {"kind": "affine3", "fromFrame": "sensor-local", "toFrame": "world-local", "linear": [[0,-1,0],[1,0,0],[0,0,1]], "translation": [100,200,300]},
+    {"kind": "inertial-step3", "frame": "world-local", "dtSeconds": 0.5, "bias": [0,0,0], "gravity": [0,0,-9.80665]}
+  ],
+  "samples": [[1,2,3,4,5,6,0,0,9.80665]]
+}

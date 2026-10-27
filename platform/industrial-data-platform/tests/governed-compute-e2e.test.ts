@@ -1,3 +1,4 @@
+import { bindNativeRehearsalSources } from "../src/pilot/native-modules-rehearsal"
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
 import test from "node:test"
@@ -112,7 +113,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         imageDigest: `sha256:${"7".repeat(64)}`,
       })).spec)
     }
-    assert.equal(operationsSpecs.length, 76)
+    assert.equal(operationsSpecs.length, 86)
     await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
@@ -347,6 +348,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         assert.ok(response.status === 200 || response.status === 201, `${item.transformationId}: source retention ${response.status}`)
         operationEvidence.set(sourceId, await response.json() as RetainedObservationReceipt)
       }
+      bindNativeRehearsalSources(operationPayload, [...operationEvidence.values()])
       const retainedRequest = await retainObservation(observationRequest(token, "tenant-a", createOperationsRequestObservation(
         `obs-e2e-request-${index}`, "tenant-a", operationPayload,
       )))
@@ -447,7 +449,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     assert.equal(instrumentResponse.status, 200)
     const instrumentBody = await instrumentResponse.json() as { systems: unknown[]; transformations: { id: string; network: string; outputAdmission: string }[]; executionAuthorized: boolean; tenantId: string }
     assert.equal(instrumentBody.systems.length, 40)
-    assert.equal(instrumentBody.transformations.length, 87)
+    assert.equal(instrumentBody.transformations.length, 97)
     assert.ok(instrumentBody.transformations.every((item) => item.network === "none" && item.outputAdmission === "UNADMITTED"))
     assert.equal(instrumentBody.tenantId, "tenant-a")
     assert.equal(instrumentBody.executionAuthorized, false)

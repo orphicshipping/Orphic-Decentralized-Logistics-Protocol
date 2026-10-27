@@ -162,16 +162,16 @@ test("worker contract authorization refuses local-rehearsal specifications", asy
 
 test("the scaling catalog pins every implemented compute runtime by source digest", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", ...Array<string>(84).fill("node"), "python", "rust"])
+  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", ...Array<string>(94).fill("node"), "python", "rust"])
   assert.equal(catalog.every((item) => /^[a-f0-9]{64}$/.test(item.sourceDigest)), true)
   assert.equal(catalog.every((item) => item.outputAdmission === "UNADMITTED" && item.deployment === "local-rehearsal"), true)
   const registry = new TransformationRegistry()
   for (const spec of catalog) registry.register(spec)
-  assert.equal(registry.list().length, 87)
+  assert.equal(registry.list().length, 97)
 })
 
-test("schema 0006 retains artifact lineage and temporal history and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
-  assert.equal(SCALE_SCHEMA_VERSION, "0006")
+test("schema 0007 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
+  assert.equal(SCALE_SCHEMA_VERSION, "0007")
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_proposal/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review_revocation/)
@@ -1053,7 +1053,9 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     assert.equal(refused.ready, false)
     assert.deepEqual(refused.refused, ["security-review"])
     assert.equal((await store.revokeActionReview({ tenantId: "tenant-a", reviewSeq: refusal.seq, revokedBy: "security-owner", reason: "Superseded test refusal.", at: new Date(start.getTime() + 103) })).duplicate, false)
-    assert.equal((await store.actionReviewStatus("tenant-a", proposal.actionDigest, new Date(start.getTime() + 104))).ready, true)
+    assert.equal((await store.actionReviewStatus("tenant-a", proposal.actionDigest, new Date(start.getTime() + 104))).ready, false, "Withdrawing a latest refusal must require a fresh disposition, not revive an older approval.")
+    await store.recordActionReview({ tenantId: "tenant-a", actionDigest: proposal.actionDigest, kind: "security-review", decision: "APPROVED", approvedBy: "security-owner", approverRole: "pilot:review", evidenceDigest: "f".repeat(64), reviewedAt: new Date(start.getTime() + 105), expiresAt: reviewExpiry })
+    assert.equal((await store.actionReviewStatus("tenant-a", proposal.actionDigest, new Date(start.getTime() + 106))).ready, true)
     const receiptA = await store.recordReadReceipt({ tenantId: "tenant-a", subject: "reviewer-1", surface: "api", purpose: "review-action-status", resource: `actions/${proposal.actionDigest}`, decision: "ALLOWED", resultDigest: "a".repeat(64), resultCount: reviews.length, at: new Date(start.getTime() + 105) })
     const receiptB = await store.recordReadReceipt({ tenantId: "tenant-a", subject: "reviewer-1", surface: "api", purpose: "review-action-status", resource: `actions/${proposal.actionDigest}`, decision: "ALLOWED", resultDigest: "b".repeat(64), resultCount: reviews.length, at: new Date(start.getTime() + 106) })
     assert.notEqual(receiptA.receiptHash, receiptB.receiptHash)
@@ -1939,6 +1941,14 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       "compute_job_isolation",
       "compute_lineage_isolation",
       "compute_outbox_isolation",
+      "product_correction_ack_isolation",
+      "product_correction_isolation",
+      "product_correction_notice_isolation",
+      "product_delivery_ack_isolation",
+      "product_delivery_isolation",
+      "product_grant_isolation",
+      "product_grant_revocation_isolation",
+      "product_package_isolation",
       "read_receipt_isolation",
       "temporal_claim_isolation",
       "tenant_budget_isolation",
@@ -1947,7 +1957,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       "worker_contract_binding_session",
     ])
     const versions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(versions.rows.map((row) => row.version), ["0005", "0006"])
+    assert.deepEqual(versions.rows.map((row) => row.version), ["0005", "0006", "0007"])
 
     const readMixedOutputState = async () => {
       const job = await store.pool.query<{ output_observation_ids: string[]; output_artifact_ids: string[] }>(
@@ -1982,7 +1992,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     assert.equal(mixedBeforeReinstall.observationLineage.length, 2)
     assert.equal(mixedBeforeReinstall.artifactLineage.length, 2)
     await store.install()
-    assert.deepEqual(await readMixedOutputState(), mixedBeforeReinstall, "Reinstalling 0006 must preserve valid typed mixed outputs and both lineage kinds.")
+    assert.deepEqual(await readMixedOutputState(), mixedBeforeReinstall, "Reinstalling 0007 must preserve valid typed mixed outputs and both lineage kinds.")
 
     await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.pool.query(SCALE_SCHEMA_0004_SQL)
@@ -2195,10 +2205,10 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       [longLegacyJobId, migratedLongArtifactId],
     )).rowCount, 1)
     const migratedVersions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005", "0006"])
+    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005", "0006", "0007"])
     await store.install()
     await assertRuntimeRolePrivileges()
-    assert.equal((await metricsRuntimeStore.stateCounts()).succeeded, 2, "Reinstalling 0006 must preserve data and the metrics capability boundary.")
+    assert.equal((await metricsRuntimeStore.stateCounts()).succeeded, 2, "Reinstalling 0007 must preserve data and the metrics capability boundary.")
     await store.pool.query("DO $grant$ BEGIN EXECUTE format('GRANT CREATE ON DATABASE %I TO pilot_api', current_database()); END $grant$")
     try {
       await store.pool.query("DROP SCHEMA scale_runtime CASCADE")

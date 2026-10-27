@@ -6,6 +6,10 @@
 !package.json
 !package-lock.json
 !index.html
+!twin.html
+!scene.html
+!industrial.html
+!scene-models.json
 !instrument-workbench.html
 !tsconfig.json
 !vite.config.ts
@@ -17,6 +21,7 @@
 !tests/**
 !scripts
 !scripts/check-seam.mjs
+!scripts/fetch-scene-models.mjs
 !scripts/validate-provenance.mjs
 !deploy
 !deploy/twin

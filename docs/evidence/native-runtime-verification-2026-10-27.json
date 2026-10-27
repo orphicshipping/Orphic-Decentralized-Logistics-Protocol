@@ -1,0 +1,193 @@
+{
+  "contract": "engineering.native-runtime-verification.v1",
+  "generatedAt": "2026-10-27T20:38:09.632882+00:00",
+  "baselineCommit": "a694e0981e9b177d9f4b20e53ef27dfb5d8a08eb",
+  "sourceDirty": true,
+  "scope": "Existing Python, Rust and Julia native checks and host runtime-handler executions. No production source or tracked lockfile was changed for this recovery.",
+  "implementationFiles": {
+    "platform/industrial-data-platform/python/requirements.txt": "3af49e6f294463d79c63b4bb5622ba559f781d2a3661699fd53a55ab7075ccdf",
+    "platform/industrial-data-platform/python/stac_observation.py": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361",
+    "platform/industrial-data-platform/rust-toolchain.toml": "7c3650fd9cfa530cec6a61d25602726381988a08b5ebf118fa1ef2b35d5cf609",
+    "platform/industrial-data-platform/rust/spatial-index/Cargo.toml": "3275ad2db0c4ef86919b2e797f92a2a89a5cf862dfa86631107bd69343c62c48",
+    "platform/industrial-data-platform/rust/spatial-index/Cargo.lock": "61417d464c671c07b824e25e0395a526ad84e49396518648867834bf97946d2e",
+    "platform/industrial-data-platform/rust/spatial-index/src/main.rs": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275",
+    "platform/industrial-data-platform/julia/Project.toml": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15",
+    "platform/industrial-data-platform/julia/Manifest.toml": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8",
+    "platform/industrial-data-platform/julia/corridor_delay.jl": "aea9d235545653a10dcd739eb0ae3bfc49549d43733c1a3372d3de5b966198a3",
+    "platform/industrial-data-platform/scripts/check-native-runtime.ts": "40fca29ce855dfe3710734086c8ab43e6c362bfaa394991c58312b6581120cb1",
+    "platform/industrial-data-platform/scripts/rehearse-pilot-runtime.ts": "1e483737403044d58e6ec9616885df86482a9aa67fcb5621ca6aa79b2fbfdb9f",
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "bda94615aa7988c0e28862b7e8b89840573d6a72a1162074e0a88fb7613430b4",
+    "platform/industrial-data-platform/tests/julia-bridge.test.ts": "463acbcebcc5b503bc620005e6e170c833823123988996c600acff9a73ba4dc0",
+    "platform/industrial-data-platform/julia/test/runtests.jl": "8f5baaecb3c499f791a3aae4b43adc3ff83846e8ae6a18b0749b39e7774c3655"
+  },
+  "python": {
+    "runtime": "3.12.14",
+    "pydantic": "2.13.4",
+    "command": "npm run test:python",
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "logSha256": "aef4f095610cb04c7069dfd0c70ef5b44827222fc11543facd36251e678b2395",
+    "imageTargetVersion": "3.12.12; native checks ran the installed 3.12.14 host, not that image."
+  },
+  "rust": {
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "command": "npm run test:rust",
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "lockedBuild": "passed",
+    "logSha256": "ff170bdf05595a1cea471f45a4b9155d6b3e3f2498ef2ec3c46608564cd7d6dc",
+    "rustfmt": "1.10.0-stable (58cf8f9c35 2026-10-13)",
+    "formatCheck": "cargo fmt --manifest-path rust/spatial-index/Cargo.toml --check: passed",
+    "componentInstallation": {
+      "channelManifestSha256": "fb152be80975c194aa5fc684b2aec3a6e14e2b855efe2faa4e5f8ae6e590f463",
+      "channelManifestChecksumVerified": true,
+      "componentArchiveSha256": "e3b36c4c7ec3486c059d8067ff48787676612007123aad7a4e8ec12c48ee9ba2",
+      "componentArchiveChecksumVerified": true,
+      "source": "Official static.rust-lang.org 1.99.1 distribution; installed into ignored .tools."
+    }
+  },
+  "julia": {
+    "runtime": "1.13.2",
+    "sourceImage": "julia:1.13.2-bookworm@sha256:7e2b2359be87df80d90cdd3190ca9c9b4c81f3699f1c60f8d22694f43a499a3a",
+    "imageDigestVerified": true,
+    "installation": "Recovered unchanged /usr/local/julia from the pinned image into ignored .tools/julia-1.13.2.",
+    "registryCommit": "8934855e6ad585e46686d4d4841e7f05b32a7e1b",
+    "registryArchiveSha256": "b195a52a7b7947c12bd2dc804e37deb8fff089bb93b525fceb67f182ee4a4b32",
+    "manifestSha256": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8",
+    "manifestUnchanged": true,
+    "dependencies": "Pkg.instantiate and Pkg.precompile completed on an exact copied project/manifest in ignored .tools, using manifest-verified Git trees through permitted official GitHub repositories.",
+    "defaultPackageServer": "Proxy CONNECT403; not retried or bypassed. Used supported direct permitted GitHub package sources with TLS verification.",
+    "command": "npm run test:julia",
+    "assertions": 12,
+    "passed": 12,
+    "failed": 0,
+    "logSha256": "ef1d43351a69d3bdd9c1ebc38ac2edc93b458aa43bca1046d19a653febf0403e",
+    "bridge": {
+      "command": "node --import tsx --test tests/julia-bridge.test.ts",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "801cc32ba053e1d6afe28709fad0163ec711d4f316ef20d6c5d50b0c29a4e9ce"
+    }
+  },
+  "preparedReports": {
+    "command": "npm run test:reports",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "de5e30ee3b046be53ea9d522367a20083e42c19e506bec154c43b8740e668bb4"
+  },
+  "hostHandlerRehearsals": {
+    "python": {
+      "command": "node --import tsx scripts/rehearse-pilot-runtime.ts python",
+      "scope": "Existing host handler executes the actual native binary and validates declared output lineage; this is not physical immutable worker-image qualification.",
+      "report": {
+        "contract": "pilot.runtime-image-rehearsal.v2",
+        "runtime": "python",
+        "transformationCount": 1,
+        "transformations": [
+          {
+            "transformation": {
+              "id": "adapter.stac.pydantic",
+              "version": "1.0.0",
+              "sourceDigest": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361"
+            },
+            "outputKind": "observation",
+            "outputDigest": "b7779cb45c56f7b0031044fce646e3ce51848c8bb6f9c6479b920db1efdb52cc",
+            "outputObservationIds": [
+              "obs-stac-huron-south-thermal"
+            ],
+            "outputArtifactIds": [],
+            "durationMs": 459.70728299999996,
+            "result": "passed"
+          }
+        ],
+        "durationMs": 460.841492,
+        "network": "none",
+        "admission": "UNADMITTED",
+        "authoritative": false,
+        "result": "passed"
+      },
+      "logSha256": "4d5fea6af617d7f15453308ae8e2cda0061452ed42281e5e92c05269275817bb"
+    },
+    "rust": {
+      "command": "node --import tsx scripts/rehearse-pilot-runtime.ts rust",
+      "scope": "Existing host handler executes the actual native binary and validates declared output lineage; this is not physical immutable worker-image qualification.",
+      "report": {
+        "contract": "pilot.runtime-image-rehearsal.v2",
+        "runtime": "rust",
+        "transformationCount": 1,
+        "transformations": [
+          {
+            "transformation": {
+              "id": "spatial.rtree",
+              "version": "spatial.rtree.v1",
+              "sourceDigest": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275"
+            },
+            "outputKind": "artifact",
+            "outputDigest": "4b29033a2d515016da6ac3c63513bf6939cb0fa9dbbd64c268e6b177bc56be9b",
+            "outputObservationIds": [],
+            "outputArtifactIds": [
+              "artifact:spatial.rtree:4b29033a2d515016da6ac3c63513bf6939cb0fa9dbbd64c268e6b177bc56be9b"
+            ],
+            "durationMs": 17.630033000000026,
+            "result": "passed"
+          }
+        ],
+        "durationMs": 39.124461,
+        "network": "none",
+        "admission": "UNADMITTED",
+        "authoritative": false,
+        "result": "passed"
+      },
+      "logSha256": "990a3e456ccaee604dc1e6d5acff0ff13894729e563b292c9e6a2968c59d42eb"
+    },
+    "julia": {
+      "command": "node --import tsx scripts/rehearse-pilot-runtime.ts julia",
+      "scope": "Existing host handler executes the actual native binary and validates declared output lineage; this is not physical immutable worker-image qualification.",
+      "report": {
+        "contract": "pilot.runtime-image-rehearsal.v2",
+        "runtime": "julia",
+        "transformationCount": 1,
+        "transformations": [
+          {
+            "transformation": {
+              "id": "projection.corridor-delay.julia",
+              "version": "projection.corridor-delay.julia.v1",
+              "sourceDigest": "aea9d235545653a10dcd739eb0ae3bfc49549d43733c1a3372d3de5b966198a3"
+            },
+            "outputKind": "observation",
+            "outputDigest": "94f8ce19885cb61c6c52f4e6749d32d0b0dd46e9f451b0a1a1232503c12122c9",
+            "outputObservationIds": [
+              "obs-pilot-corridor-delay-rehearsal"
+            ],
+            "outputArtifactIds": [],
+            "durationMs": 8333.740360999998,
+            "result": "passed"
+          }
+        ],
+        "durationMs": 8334.614214,
+        "network": "none",
+        "admission": "UNADMITTED",
+        "authoritative": false,
+        "result": "passed"
+      },
+      "logSha256": "cf8d3f7d6e6fa57f4d7bfc51fd4c60e8b8fef966af34b1d8043d9277ceff19d7"
+    }
+  },
+  "localActivation": {
+    "path": ".tools/activate-native.sh",
+    "sha256": "f1fb14ad67bf3dfed12a515b044317663eb03a25819c2fd09773b1a350ed67db",
+    "effect": "Sets PATH/Cargo cache/Julia depot/systemCA and package offline mode for local qualification. It contains no credentials and is ignored, not a committed runtime artifact."
+  },
+  "limits": [
+    "Host native qualification does not establish a coherent six-image release set, immutable deployment, live-provider rights or physical/AV operation authority.",
+    "Julia/Python/Rust script reports use a runtime-image-rehearsal contract name; these runs used host binaries and do not attest physical image contents.",
+    "All generated observations/artifacts remain unadmitted and non-authoritative.",
+    "The unknown rust/compute-energy crate was not created, changed or qualified by this task."
+  ]
+}

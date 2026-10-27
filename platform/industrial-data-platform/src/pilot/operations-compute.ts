@@ -45,8 +45,19 @@ import { VESSEL_DOMAIN_TRANSFORMATIONS, executeVesselDomain } from "../logistics
 import { CARRIER_SAFER_TRANSFORMATIONS, executeCarrierSafer } from "../logistics/carrier-safer"
 import { SHIP_REPLAY_TRANSFORMATIONS, executeShipReplay } from "../scientific/ship-replay"
 
+import { FREIGHT_PORTFOLIO_TRANSFORMATIONS, assessSatelliteActivity, assessTerminalReadiness, allocateTerminalLoads } from "../logistics/freight-portfolio"
+import { INFERENCE_TIME_TRANSFORMATIONS, executeClockAlignedHeading, executeTrajectoryPrefix } from "../scientific/inference-time-integration"
+import { INDUSTRIAL_OBSERVATION_TRANSFORMATIONS, executeIndustrialObservations } from "../scientific/industrial-observations"
+import { PHYSICAL_AI_CUSTODY_TRANSFORMATION, selectPhysicalAiClip } from "../scientific/physical-ai-custody"
+import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientific/twin-spatial-index"
+
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...FREIGHT_PORTFOLIO_TRANSFORMATIONS,
+  ...INFERENCE_TIME_TRANSFORMATIONS,
+  ...INDUSTRIAL_OBSERVATION_TRANSFORMATIONS,
+  ...TWIN_SPATIAL_TRANSFORMATIONS,
+  [PHYSICAL_AI_CUSTODY_TRANSFORMATION.id]: PHYSICAL_AI_CUSTODY_TRANSFORMATION,
   ...MEASUREMENT_TRANSFORMATIONS,
   ...ESTIMATION_TRANSFORMATIONS,
   ...GEOMETRY_TRANSFORMATIONS,
@@ -185,7 +196,15 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
     throw new FoundationError("compute-tenant", "The operational request must match the authenticated or leased tenant.", 403)
   }
   let value: unknown
-  if (id === "logistics.supply-chain-risk") value = assessSupplyChainRisk(payload as Parameters<typeof assessSupplyChainRisk>[0])
+  if (id === "logistics.satellite-activity") value = assessSatelliteActivity(payload as Parameters<typeof assessSatelliteActivity>[0])
+  else if (id === "logistics.terminal-readiness") value = assessTerminalReadiness(payload as Parameters<typeof assessTerminalReadiness>[0])
+  else if (id === "logistics.terminal-allocation") value = allocateTerminalLoads(payload as Parameters<typeof allocateTerminalLoads>[0])
+  else if (id === "inference.clock-heading") value = executeClockAlignedHeading(payload)
+  else if (id === "inference.trajectory-prefix") value = executeTrajectoryPrefix(payload)
+  else if (Object.hasOwn(INDUSTRIAL_OBSERVATION_TRANSFORMATIONS, id)) value = executeIndustrialObservations(payload)
+  else if (id === "physical-ai.clip-custody") value = selectPhysicalAiClip(payload)
+  else if (id === "twin.spatial-neighborhood") value = queryTwinNeighborhood(payload as Parameters<typeof queryTwinNeighborhood>[0])
+  else if (id === "logistics.supply-chain-risk") value = assessSupplyChainRisk(payload as Parameters<typeof assessSupplyChainRisk>[0])
   else if (id === "fleet.dispatch-feasibility") value = assessFleetDispatch(payload as Parameters<typeof assessFleetDispatch>[0])
   else if (id === "booking.intent-check") value = assessBookingHandoff(payload as Parameters<typeof assessBookingHandoff>[0])
   else if (id === "decision.explain-additive") value = explainDecision(payload as Parameters<typeof explainDecision>[0])

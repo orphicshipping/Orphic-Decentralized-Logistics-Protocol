@@ -34,6 +34,8 @@ import { vesselDomainRehearsalCases } from "./vessel-domain-rehearsal"
 import { carrierSaferRehearsalCases } from "./carrier-safer-rehearsal"
 import { shipReplayRehearsalCases } from "./ship-replay-rehearsal"
 
+import { nativeModulesRehearsalCases } from "./native-modules-rehearsal"
+
 const TENANT = "pilot-huron-south"
 const AT = "2026-10-27T12:00:00.000Z"
 
@@ -74,6 +76,7 @@ export function operationsRehearsalCases(): PilotRehearsalCase[] {
     ...vesselDomainRehearsalCases(),
     ...carrierSaferRehearsalCases(),
     ...shipReplayRehearsalCases(),
+    ...nativeModulesRehearsalCases(),
   ]
 }
 

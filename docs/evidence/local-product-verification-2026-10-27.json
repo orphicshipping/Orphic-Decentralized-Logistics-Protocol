@@ -1,0 +1,106 @@
+{
+  "contract": "engineering.local-verification.v1",
+  "generatedAt": "2026-10-27T20:22:49.284105+00:00",
+  "baselineCommit": "a694e0981e9b177d9f4b20e53ef27dfb5d8a08eb",
+  "sourceDirty": true,
+  "scope": "Durable unadmitted package delivery and correction custody on real disposable local services. Shared-control UI, new scientific methods and production deployment require their own qualification.",
+  "implementationFiles": {
+    "platform/industrial-data-platform/scripts/local-database-cleanup.ts": "d834e8889b1257df8aff1c65d2d12408d911110ab4dbb6e9433234ced15ca716",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "773ce12dc7174d2535b27635a201578c07c88f9db5bd8e581e9ba1cfae3317f3",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "e047c0dea8d63bb7e9c3fed3e1e122b52b243750b8aebf2a5cdc499ecaf032d2",
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "71d41a92ea5ea288fe1d5ddb121c9f1d99a29cdb380d2810768f6af44c9af8fd",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "892108c65ba1eb64b0c44e7080f2459ab2ac16815cd0a205052c51ef40fe7dec",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "98590c5b31ab537f9e773020eaeab319663f95c7714b1042899dd49e9518c483",
+    "platform/industrial-data-platform/src/app/api/pilot/packages/route.ts": "6a8ab09225f371565a75df7ad4b1737d45cdf93654c9d724cff0e019e1c9c5a2",
+    "platform/industrial-data-platform/src/pilot/review-state-sql.ts": "4e993c597070f626aa2952c9819039266fb086de7d4bbb6e355a6d03b476e93f",
+    "platform/industrial-data-platform/src/products/delivery.ts": "ae64159d263c5c056110524b09b5979ab19fb8f33fbba53a434c9549b8645123",
+    "platform/industrial-data-platform/src/products/corrections.ts": "952dcfe8ddad284831ace809bfec7b722ed6c467b6c7e3b18b26c4a942791a28",
+    "platform/industrial-data-platform/src/products/package-custody.ts": "761a9f148c9e5846fe1817339273158e2e8c224b07dc8c8da082266291ebfab8",
+    "platform/industrial-data-platform/src/products/schema.ts": "e667d0a315282725acb0ff48dde1358d83861abfe3fced835cca0b12fbf8f966",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "83bbeaad9fe9a4d28ee359cc77bc95440873ca6f69857371bdf2627301f4fd5c",
+    "platform/industrial-data-platform/src/architecture/construction.ts": "e1bfc765b292ef6aad80c54b5a129fcd07b5441c9c0291d32dbaf5b3ed3505d7",
+    "platform/industrial-data-platform/src/industrial/storage-design.ts": "23386b7d892ab4799d2bf18345885b759d0d17f564642c020eb93276c8e618ab",
+    "platform/industrial-data-platform/tests/package-custody.test.ts": "2a0ce66fc992a3c5b4ba55c294d92a36d848552a0dff68a02446d3b186934e52",
+    "platform/industrial-data-platform/tests/product-delivery.test.ts": "870049efdcc1c51342007d14c0b580b119b1bff4490ada1f3c0cd2318e1346ac",
+    "platform/industrial-data-platform/tests/product-api-e2e.test.ts": "62d3b9c770c9cae7949920f5a8f14426de1d8c5ee18e48486e8a00d6833de249",
+    "platform/industrial-data-platform/tests/product-persistence.test.ts": "493e3fdd8cf6854df75227c30bf32f1f560ee7d9f0a35db4e3ad81c8a76da8af",
+    "platform/industrial-data-platform/tests/product-review-concurrency.test.ts": "5e267f74068e75e981f3ac1f531040159a62133bd8ff4cf56fa53685a21075be",
+    "platform/industrial-data-platform/tests/product-test-fixture.ts": "583d7ef71d3d3da195a7fd55afb8ccbdb79a182f9ed4c839a3a992967cda5525",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "8633a4809149a87a80b1dca3b6d86f42e61fe911ad31e8665ed1c30adbed23e3",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "044ce94561b25de28ef8c3cedb1b6a2d558a0b038731d502229d77d9da46e397"
+  },
+  "verificationRuns": [
+    {
+      "name": "product-and-legacy-focused",
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "30 sequential product, package-custody, real persistence/API, reviewer serialization, recovery guards, scaling and generated-resource cleanup checks. Later typed expiry mapping additionally requalified below.",
+      "logSha256": "fd07e8083d83e71778d9fc80399cc05eb6564aa2f39b0eb917ee96d2d388771e"
+    },
+    {
+      "name": "final-reviewer-concurrency",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Final typed expiry error mapping, blocked actual reviewer session, server clock/expiry after lock, no stale approval insertion and all-eight-table capability denial.",
+      "logSha256": "42fb9827e3aebd776221a2b42250161ec11e7090cdf90a7ba8439e3f30f3d818"
+    },
+    {
+      "name": "compiled-http-and-concurrency",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Current compiled app and reviewer HTTP services, OIDC identities, actual pilot_api/pilot_reviewer/pilot_worker_node roles, encrypted source/result retention, reviewed delivery, revocation and correction-specific acknowledgements, plus final concurrency regression.",
+      "logSha256": "62b672457613a9de72a6ef794802222c306f12a3def417f6dc0d840e7fa42dd0"
+    }
+  ],
+  "command": "node --import tsx --test --test-concurrency=1 <selected test files>",
+  "environmentEnabled": [
+    "CLOSURE_PG_URL",
+    "CLOSURE_PRODUCT_PG_URL",
+    "CLOSURE_E2E_S3_ENDPOINT",
+    "CLOSURE_PRODUCT_HTTP=true for the compiled HTTP run"
+  ],
+  "reviewOrderingRegression": {
+    "baselineResult": "failed as expected",
+    "baselineFailure": "Current-review ready remained true after a queued refusal was persisted behind an intervening approval timestamp.",
+    "baselineLogSha256": "598616104c6047b82af2a291be6b1fe731b212e985309c30b755d7d78293add5",
+    "fix": "Timestamp review/revocation after acquiring shared proposal lock; recheck expiry and return typed HTTP409 without a review row."
+  },
+  "localServices": {
+    "postgres": "16.10",
+    "postgresImage": "postgres@sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+    "s3Server": "SeaweedFS3.97",
+    "s3Image": "chrislusf/seaweedfs@sha256:bb05d66d2963b1cc48073190781c3dd29e2c4c88a2ae2986bf58e38c86d89c6e",
+    "postgresClient": "16.10, copied from cached Debian PostgreSQL image; pg_dump/pg_restore executed on host"
+  },
+  "hostBuild": {
+    "command": "npm run build:local",
+    "result": "passed",
+    "logSha256": "cf48499813c908541ec98b8ae902c966eaf3c38c9c03cb1fd49c94cd07b0dc64"
+  },
+  "typescript": "passed within final host production build",
+  "changedFileEslint": "passed",
+  "shellSyntax": "passed for both changed restore scripts",
+  "handoffInspection": "passed",
+  "recoveryReceipt": {
+    "path": "docs/evidence/local-recovery-2026-10-27.json",
+    "sha256": "825031b8480e36fa222ddb5097372d4e0075d37cfeddb772e211b765cc135164",
+    "schemaVersion": "0007",
+    "tables": 26,
+    "contracts": 97,
+    "result": "passed"
+  },
+  "limits": [
+    "Repeated tests are recorded by run rather than added into a misleading unique-test total.",
+    "One exploratory two-file test invocation omitted sequential scheduling and collided on cluster-global role reconciliation. The final required invocations ran sequentially and passed.",
+    "Synthetic review/image fixture records establish protocol and custody behavior, not commercial approval or physical image qualification.",
+    "Review service-role separation does not require distinct human identities. Correction closure follows only declared dependencies. Delivery custody and recipient acknowledgement remain separate.",
+    "Hosted identity, live R2 IAM/bucket-lock controls, customer distribution, external notifications, production rights and physical operations remain unqualified by these local checks.",
+    "No claim of overall-system 100% completion or zero-failure production operation."
+  ]
+}

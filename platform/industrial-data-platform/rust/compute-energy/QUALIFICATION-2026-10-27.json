@@ -1,0 +1,84 @@
+{
+  "contract": "orphic.compute-energy.local-qualification.v1",
+  "verifiedAt": "2026-10-27T16:40:10.045080-04:00",
+  "status": "LOCAL_CPU_VERIFIED_CUDA_ASSEMBLED_HARDWARE_PENDING",
+  "sourceRepository": "https://github.com/orphicsystems/Notations-Compute-Runtime",
+  "upstreamRevision": "b40abcc2160de5c91d98dd6eeb2ffd0615426fa1",
+  "canonicalRepositoryBase": "a694e0981e9b177d9f4b20e53ef27dfb5d8a08eb",
+  "nativeBinary": {
+    "localPath": "/tmp/orphic-compute-target/release/orphic-compute-energy",
+    "sha256": "128630bd7d51e8bbd6f4cd431e19f5925f2c2d9ba3284ef3f5bda4a89b0806d8",
+    "programDigest": "d2534341993521c1c8e1b5eebdcb68d7a4d51b67fbf3c33a4108d3e0706fa044",
+    "toolchain": "rustc 1.90.0",
+    "profile": "release",
+    "lockfile": true
+  },
+  "checks": {
+    "rustPassed": 21,
+    "rustHardwareIgnored": 2,
+    "bridgePassed": 9,
+    "bridgeSkipped": 0,
+    "clippy": "passed with -D warnings",
+    "typescript": "passed: --noEmit --incremental false",
+    "eslint": "passed for new bridge and tests",
+    "shellSyntax": "passed",
+    "ptxAssembly": {
+      "status": "passed",
+      "tool": "NVIDIA ptxas 12.9.86",
+      "architecture": "sm_60"
+    },
+    "vendoredSourceIntegrity": "all six Git blobs match upstream"
+  },
+  "example": {
+    "standing": "UNADMITTED",
+    "executionAuthorized": false,
+    "samples": [
+      [
+        95.5,
+        203.0,
+        306.0,
+        -5.0,
+        4.0,
+        6.0,
+        0.0,
+        0.0,
+        9.80665
+      ]
+    ],
+    "deviceEnergyMillijoules": null
+  },
+  "testedIntegration": "Native Rust subprocess with existing ReferenceComputeQueue, ComputeWorker, retained observation validation and retained result digest contracts; in-memory retention port.",
+  "notVerified": [
+    "NVIDIA device execution and parity",
+    "NVML on physical hardware",
+    "Measured speedup or energy saving",
+    "PostgreSQL/S3 or authenticated HTTP for these new operations",
+    "Immutable container packaging and rollout"
+  ],
+  "activation": "Opt-in specification/handler and direct Rust library; existing application catalog, API and deployment startup are unchanged.",
+  "subagents": "Unavailable in side conversation; none launched or contacted.",
+  "files": {
+    "rust/compute-energy/.gitignore": "32612892f1c9e15fe772b8034945f8072b83e025153aef597e45d5eccbe98c43",
+    "rust/compute-energy/Cargo.lock": "973cf03a27ad22170299b0f874d69165c15fea7eb665ad9c7dec6bb8969fcaa2",
+    "rust/compute-energy/Cargo.toml": "18335e143d750d0f0a9a680e31a34523087894fd8a248ab9fbbf2c378b59dc3a",
+    "rust/compute-energy/README.md": "8c8dc85e7b2df7f5a7d708e6e36499e594037e049d82b5f0cb403861d710427f",
+    "rust/compute-energy/examples/pipeline.json": "160c4b444dc800c06b29e4814340d4efd58a9980026b082c51c8875b7f85f31e",
+    "rust/compute-energy/rust-toolchain.toml": "6356fd14d77c5609a6acebe1712316d68b7ec52adb21f2601a07849bb0485a8f",
+    "rust/compute-energy/src/cuda.rs": "837e088be91680c9e198ad724f4aa9a6e59aa1750fa40d6c2a5bba813a0df623",
+    "rust/compute-energy/src/energy.rs": "65894c55c5721156bf69a1f9a1d8e590a9682882503651c39a0681fb893023d1",
+    "rust/compute-energy/src/kernels.ptx": "b7c6994d811f3669133264cdd49b80c3271cdf7fbcb730e60e31891af56402b7",
+    "rust/compute-energy/src/lib.rs": "7b62add17c5a1e27677bdd9f650e02d78aee02bfc5e8da0a2c980811049aa891",
+    "rust/compute-energy/src/main.rs": "b0551c5ecf047fcfbbc9b04b99b65df29c01fe11661c4d6c28f80bce3a5d9449",
+    "rust/compute-energy/tests/pipeline.rs": "1a00d08b0ae421fd9a3be5fb114d01233f416d48db7b85cb1ee892273b6eb979",
+    "rust/compute-energy/vendor/notations/LICENSE": "44ee6937c3736ac3e355bf1d980d171d74ba49d3cda10bb1b7c1d5d2d7e6c885",
+    "rust/compute-energy/vendor/notations/PROVENANCE.json": "a74a7b4516ce17dbe1f50be84b63a6dbf5b614c3e6aa65545d3e923065f3f1ab",
+    "rust/compute-energy/vendor/notations/execution-commitment/Cargo.toml": "25489a1e260c8b81ef176caba1c61029d1bd69743daa47566eab3d738498fd7a",
+    "rust/compute-energy/vendor/notations/execution-commitment/src/lib.rs": "3f7a76429c4216299788cef7d1d85a68ce8d2fa5b08d87e0bbd8836c431e58ae",
+    "rust/compute-energy/vendor/notations/execution-commitment/src/sha256.rs": "396a9254b6f27b51236c4afd71e3d59d26d077585f4fe9d5cbe4abc8433fa072",
+    "rust/compute-energy/vendor/notations/execution-serialization/Cargo.toml": "d886d11831fce5eb1c6ea53f2f3b768734d01832361b4daca628c01cf02f0d25",
+    "rust/compute-energy/vendor/notations/execution-serialization/src/lib.rs": "6e3ac98f1a34d2d0882e3bdb2ec7e42e7b8014a295b94027b7ff8da82c493845",
+    "scripts/rehearse-compute-energy.sh": "83c9900c7355739bab38d7438e309aac757c40602e9f75a04ed017b501e8e3aa",
+    "src/pilot/compute-energy.ts": "80968a9fdd358f7a70ec52ad502ee5f555b07145d41f9e841cf2ef4c0733c774",
+    "tests/compute-energy.test.ts": "afd4a9ada87aa3173711fd079d984cbfcf87c2bc7a0fdcf455be80b933ac5e4d"
+  }
+}

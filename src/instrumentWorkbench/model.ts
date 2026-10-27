@@ -16,8 +16,10 @@ function hash(value: unknown): value is string { return typeof value === 'string
 function stringList(value: unknown): value is string[] { return Array.isArray(value) && value.length <= 512 && value.every(item => typeof item === 'string' && ID.test(item)) && new Set(value).size === value.length; }
 
 /** Bounded JSON reader that rejects duplicate members and ambiguous numeric input before rendering. */
-export function parseBoundedJson(source: string, maximumBytes: number = JSON_LIMITS.bytes): Json {
+export function parseBoundedJson(source: string, maximumBytes: number = JSON_LIMITS.bytes, profile?: { nodes?: number; array?: number; string?: number }): Json {
   requireValue(new TextEncoder().encode(source).length <= maximumBytes, 'JSON exceeds the bounded import size.');
+  const limits = { nodes: profile?.nodes ?? JSON_LIMITS.nodes, array: profile?.array ?? JSON_LIMITS.array, string: profile?.string ?? 65_536 };
+  requireValue(Object.values(limits).every(value => Number.isSafeInteger(value) && value > 0 && value <= 5 * 1024 * 1024), 'Invalid JSON inspection profile.');
   let index = 0, nodes = 0;
   const ws = () => { while (/[\t\n\r ]/.test(source[index] ?? '') && index < source.length) index++; };
   const string = (): string => {
@@ -25,10 +27,10 @@ export function parseBoundedJson(source: string, maximumBytes: number = JSON_LIM
     let closed = false;
     while (index < source.length) { const c = source[index++]; if (c === '\\') { index++; continue; } if (c === '"') { closed = true; break; } }
     requireValue(closed, 'Unterminated JSON string.'); const value = JSON.parse(source.slice(start, index));
-    requireValue(typeof value === 'string' && value.length <= 65_536, 'JSON text field exceeds the display bound.'); return value;
+    requireValue(typeof value === 'string' && value.length <= limits.string, 'JSON text field exceeds the display bound.'); return value;
   };
   const value = (depth: number): Json => {
-    requireValue(++nodes <= JSON_LIMITS.nodes && depth <= JSON_LIMITS.depth, 'JSON exceeds structural limits.'); ws();
+    requireValue(++nodes <= limits.nodes && depth <= JSON_LIMITS.depth, 'JSON exceeds structural limits.'); ws();
     if (source[index] === '"') return string();
     if (source[index] === '{') {
       index++; ws(); const out: JsonRecord = Object.create(null), seen = new Set<string>();
@@ -42,7 +44,7 @@ export function parseBoundedJson(source: string, maximumBytes: number = JSON_LIM
     }
     if (source[index] === '[') {
       index++; ws(); const out: Json[] = []; if (source[index] === ']') { index++; return out; }
-      while (index < source.length) { requireValue(out.length < JSON_LIMITS.array, 'JSON collection exceeds the display bound.'); out.push(value(depth + 1)); ws(); const next = source[index++]; if (next === ']') return out; requireValue(next === ',', 'Expected an array separator.'); }
+      while (index < source.length) { requireValue(out.length < limits.array, 'JSON collection exceeds the display bound.'); out.push(value(depth + 1)); ws(); const next = source[index++]; if (next === ']') return out; requireValue(next === ',', 'Expected an array separator.'); }
       throw new Error('Unterminated JSON array.');
     }
     for (const [literal, parsed] of [['true', true], ['false', false], ['null', null]] as const) if (source.startsWith(literal, index)) { index += literal.length; return parsed; }

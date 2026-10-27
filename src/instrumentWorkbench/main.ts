@@ -3,6 +3,7 @@ import { InstrumentApi } from './api';
 import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, facilityProjection, identifier, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, record, validateCatalog, validateInspection, validateSource } from './model';
 import type { Catalog, Inspection, InstrumentSpec, Json, LoadedSource, SourceReceipt } from './types';
 import './workbench.css';
+import '../controlPanel/embedded';
 
 const host = document.getElementById('workbench')!;
 const node = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') => { const item = document.createElement(tag); item.textContent = text; if (className) item.className = className; return item; };
@@ -17,14 +18,15 @@ let catalogCustody = 'No catalog read recorded.';
 const header = node('header', '', 'iw-header'), brand = node('a', 'ORPHIC', 'iw-brand'); brand.href = './index.html';
 const heading = node('div'); heading.append(node('p', 'OPERATIONS / SCIENTIFIC INSTRUMENTS', 'iw-eyebrow'), node('h1', 'Instrument workbench'));
 const nav = node('nav'); nav.setAttribute('aria-label', 'System surfaces');
-for (const [label, url] of [['System twin','./index.html'],['Scene workspace','./scene.html'],['Industrial review','./industrial.html']]) { const a = node('a', label); a.href = url; nav.append(a); }
+for (const [label, url] of [['Control panel','./index.html'],['System twin','./twin.html'],['Scene workspace','./scene.html'],['Industrial review','./industrial.html']]) { const a = node('a', label); a.href = url; nav.append(a); }
 header.append(brand, heading, nav); host.append(header);
 const authority = node('div', '', 'iw-authority'); authority.append(node('span', 'UNADMITTED', 'iw-badge'), node('span', 'Inspect evidence. Evaluate declared models. Review each new execution.'), node('span', 'Physical validity · independent verification · operating authority remain separate.', 'iw-muted')); host.append(authority);
 const connection = node('section', '', 'iw-connection'); connection.setAttribute('aria-label', 'Authenticated workspace connection');
 const tenant = input('Tenant ID', 'Tenant ID'); const queryTenant = new URLSearchParams(location.search).get('tenant');
 if (queryTenant) { try { tenant.value = identifier(queryTenant); } catch { /* Invalid URL values never become an API boundary. */ } }
+if (queryTenant && new URLSearchParams(location.search).get('embed') === '1' && window.parent !== window) { tenant.readOnly = true; tenant.title = 'Tenant is selected by the parent control panel.'; }
 const connect = button('Inspect catalog', () => perform(async (current) => {
-  const api = client(); const reply = await api.catalog(); current(); catalog = reply.catalog; selected = null;
+  const api = client(); const reply = await api.catalog(); current(); catalog = reply.catalog; selected = catalog.transformations.find(item => item.id === new URLSearchParams(location.search).get('operation')) ?? null;
   catalogCustody = reply.custody.readReceiptHash ? `Gateway read receipt ${reply.custody.readReceiptHash}` : 'Gateway response; no read-receipt header supplied.';
   renderCatalog(); renderOperation(); say(`Inspected ${catalog.transformations.length} operations for ${catalog.tenantId}. No computation was submitted.`);
 }), 'iw-primary');

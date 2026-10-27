@@ -26,7 +26,7 @@ export type RecoveryReceipt = {
   journalCorpusSha256: string
   journalReplayed: true
   postgresTables: number
-  schemaVersion: "0006"
+  schemaVersion: "0007"
   objectFiles: number
   restoredObjectFiles: number
   duplicateObjectFiles: number
@@ -56,7 +56,7 @@ export function buildRecoveryReceipt(input: {
   archivePlaintextSha256: unknown
   archiveCiphertextSha256: unknown
 }): RecoveryReceipt {
-  if (!positiveInteger(input.postgresTables) || input.postgresTables < 18 || input.schemaVersion !== "0006"
+  if (!positiveInteger(input.postgresTables) || input.postgresTables < 26 || input.schemaVersion !== "0007"
     || !nonnegativeInteger(input.objectFiles) || !bounded(input.recoveryBucket, 255)) {
     throw new Error("Recovery receipt inputs are invalid.")
   }
@@ -125,7 +125,7 @@ export function buildRecoveryReceipt(input: {
     journalCorpusSha256: verification.journalCorpusSha256,
     journalReplayed: true,
     postgresTables: input.postgresTables,
-    schemaVersion: "0006",
+    schemaVersion: "0007",
     objectFiles: input.objectFiles,
     restoredObjectFiles: object.restored,
     duplicateObjectFiles: object.duplicates,

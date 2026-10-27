@@ -1705,7 +1705,7 @@
       "priority": "P2",
       "area": "Customer-backed shadow pilot",
       "evidence": "Only fixed synthetic Huron South workflow is approved",
-      "acceptance": "After T01–T06, define one customer/corridor workflow, actual outcomes, acceptance metrics and exception/support procedures."
+      "acceptance": "After T01\u2013T06, define one customer/corridor workflow, actual outcomes, acceptance metrics and exception/support procedures."
     },
     {
       "id": "T20",
@@ -1769,7 +1769,7 @@
       "priority": "P2",
       "area": "Full hosted browser-to-production-storage qualification",
       "evidence": "Fresh browser uses controlled gateway peers; backend uses disposable local real services",
-      "acceptance": "Exercise one continuous browser → real IdP → gateway → API → supervisor/executor → PostgreSQL/R2 → governed read path on approved hosted staging."
+      "acceptance": "Exercise one continuous browser \u2192 real IdP \u2192 gateway \u2192 API \u2192 supervisor/executor \u2192 PostgreSQL/R2 \u2192 governed read path on approved hosted staging."
     }
   ],
   "scope": "All tracked file paths and Markdown links inventoried; targeted critical-path source/doc review, not equal-depth line review of all files. No production code repaired.",
@@ -1814,7 +1814,7 @@
       }
     },
     "limits": [
-      "Browser capture responses use controlled same-origin gateway peers; backend uses real disposable local services. No continuous hosted browser→realIdP→gateway→API→R2 deployment was exercised.",
+      "Browser capture responses use controlled same-origin gateway peers; backend uses real disposable local services. No continuous hosted browser\u2192realIdP\u2192gateway\u2192API\u2192R2 deployment was exercised.",
       "No current restore, production load/soak, image signature/scan or external alert delivery exercised.",
       "No dependency installation, production fix or deployment performed."
     ],
@@ -1831,17 +1831,28 @@
     "date": "2026-10-27",
     "scope": "Current local overlay; original audit findings and verification above remain the baseline.",
     "statusOverrides": {
-      "T12": "COMPLETE_LOCAL"
+      "T12": "COMPLETE_LOCAL",
+      "T13": "COMPLETE_LOCAL"
     },
     "counts": {
-      "COMPLETE_LOCAL": 11,
-      "PARTIAL": 14,
+      "COMPLETE_LOCAL": 12,
+      "PARTIAL": 13,
       "NOT_STARTED": 7,
       "LATENT": 5
     },
-    "evidence": "docs/evidence/local-temporal-verification-2026-10-27.json",
-    "completedScope": "Tenant-scoped append-only unadmitted claims, exact source custody, server-selected times, valid-at/known-at API views, corrections/retractions/conflicts, runtime-role isolation, replay/reopen and encrypted restore.",
-    "nextLocalTask": "T13",
-    "externalSetup": "Deferred until locally constructible work is complete."
+    "evidence": "docs/evidence/local-unified-verification-2026-10-27.json",
+    "completedScope": "T12 immutable tenant temporal history; T13 immutable packages/grants/releases/correction-specific notice custody; shared control panel and typed terminal; ten additional registered native methods. See each bounded proof and separate broad operational backlog.",
+    "nextLocalTask": "T14 permissioned read-surface coverage, then T15 acquisition scheduling",
+    "externalSetup": "Deferred until locally constructible work is complete.",
+    "additionalLocalWork": {
+      "controlPanel": "default root entry, four isolated retained views, fixed command grammar and exact preview before writes/releases",
+      "methodCatalog": 97,
+      "schemaVersion": "0007",
+      "runtimeTables": 26,
+      "nativeRuntimes": "Python/Rust/Julia numerical tests and host bridges executed; full image set remains separate",
+      "browserEvidence": "docs/evidence/local-control-browser-2026-10-27.json",
+      "imageEvidence": "docs/evidence/local-control-image-2026-10-27.json",
+      "limits": "No overall 100% completion, production authorization, field-model accuracy or complete immutable release qualification is inferred."
+    }
   }
 }

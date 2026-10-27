@@ -3,6 +3,11 @@ import { randomUUID } from "node:crypto"
 import { Pool, type PoolClient } from "pg"
 
 import { FoundationError, hashCanonical } from "../foundation/canonical"
+import { actionReviewStateSql } from "../pilot/review-state-sql"
+import { productSchemaSql } from "../products/schema"
+import { validateDeliveryPackage, validateDeliveryGrant, validateDeliveryReceipt, type DeliveryPackage, type DeliveryGrant, type DeliveryReceipt } from "../products/delivery"
+import { validateProductCorrection, validateCorrectionNotice, validateCorrectionAcknowledgement, productCorrectionView, type ProductCorrection, type ProductCorrectionDetails } from "../products/corrections"
+import type { ResolvedPackageDraft, PackageGrantDraft, PackageCorrectionDraft } from "../products/package-custody"
 import { temporalSchemaSql } from "../state/temporal-schema"
 import { prepareTemporalDraft, temporalRecordFromRow, type TemporalDraft, type TemporalRecord } from "../state/temporal-draft"
 import { temporalIdentifier, type TemporalClaim } from "../state/bitemporal"
@@ -12,7 +17,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0006"
+export const SCALE_SCHEMA_VERSION = "0007"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -2122,8 +2127,18 @@ BEGIN
   END IF;
   effective_at := date_trunc('milliseconds', CASE WHEN owner_session THEN COALESCE(requested_at_value, clock_timestamp()) ELSE clock_timestamp() END);
   IF NOT owner_session THEN
-    IF action_type_value <> 'shadow.evaluate' OR resource_value !~ '^shadow/[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$' THEN
-      RAISE EXCEPTION 'The API may only propose a bounded shadow evaluation.' USING ERRCODE = '42501';
+    IF NOT (
+      (action_type_value='shadow.evaluate' AND resource_value ~ '^shadow/[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$')
+      OR (action_type_value='product.delivery' AND EXISTS (
+        SELECT 1 FROM ${SCALE_SCHEMA}.product_grant g WHERE g.tenant_id=tenant_id_value AND g.action_digest=action_digest_value
+          AND requested_by_value=g.created_by
+          AND payload_value=jsonb_build_object('request',g.draft,'packageDigest',g.package_digest)
+          AND input_digest_value=${SCALE_SCHEMA}.product_hash_v1(payload_value)
+          AND resource_value='packages/'||(g.grant_record->>'packageId')||'/'||(g.draft->>'version')||'/grants/'||g.grant_id
+          AND scope_value='package:'||g.package_digest AND purpose_value=g.grant_record->>'purpose'
+      ))
+    ) THEN
+      RAISE EXCEPTION 'The API proposal must bind an allowed exact shadow or product delivery action.' USING ERRCODE = '42501';
     END IF;
     expected_digest := encode(sha256(convert_to(${SCALE_SCHEMA}.canonical_jsonb_v1(jsonb_build_object(
       'contract', 'pilot.action.v1',
@@ -2229,6 +2244,7 @@ BEGIN
             AND proposal.action_type = 'shadow.evaluate'
             AND proposal.resource = 'shadow/' || resource_value
         ))
+        OR ${SCALE_SCHEMA}.valid_product_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR (action_value = 'state.claim.append' AND outcome_value = 'succeeded'
           AND detail_value = jsonb_build_object('entityId', detail_value->>'entityId', 'standing', 'UNADMITTED', 'authoritative', false)
           AND EXISTS (SELECT 1 FROM ${SCALE_SCHEMA}.temporal_claim claim
@@ -2380,6 +2396,7 @@ BEGIN
           SELECT 1 FROM ${SCALE_SCHEMA}.compute_job job
           WHERE job.tenant_id = tenant_id_value AND job.id = substring(resource_value FROM 9)
         ))
+        OR ${SCALE_SCHEMA}.valid_product_read_v1(tenant_id_value,subject_value,purpose_value,resource_value,result_digest_value)
         OR (purpose_value = 'temporal-state-inspection' AND EXISTS (
           SELECT 1 FROM ${SCALE_SCHEMA}.temporal_claim claim
           WHERE claim.tenant_id=tenant_id_value AND resource_value='state/entities/' || claim.entity_id
@@ -2491,9 +2508,16 @@ BEGIN
   END IF;
   SELECT proposal.scope, proposal.purpose INTO proposal_scope, proposal_purpose
   FROM ${SCALE_SCHEMA}.action_proposal proposal
-  WHERE proposal.action_digest = action_digest_value AND proposal.tenant_id = tenant_id_value;
+  WHERE proposal.action_digest = action_digest_value AND proposal.tenant_id = tenant_id_value FOR UPDATE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'The exact tenant-bound action proposal does not exist.' USING ERRCODE = 'P2020';
+  END IF;
+  -- The review becomes a recorded disposition only after serialization with
+  -- delivery and other reviews. A pre-wait clock could otherwise make a newly
+  -- recorded refusal look older than an approval committed ahead of it.
+  effective_at := date_trunc('milliseconds', CASE WHEN owner_session THEN COALESCE(reviewed_at_value, clock_timestamp()) ELSE clock_timestamp() END);
+  IF effective_at >= expires_at_value THEN
+    RAISE EXCEPTION 'The action review expired while waiting for its proposal.' USING ERRCODE = 'P2024';
   END IF;
   INSERT INTO ${SCALE_SCHEMA}.action_review
     (action_digest, tenant_id, kind, decision, approved_by, approver_role,
@@ -2549,12 +2573,13 @@ BEGIN
   THEN
     RAISE EXCEPTION 'Invalid action review revocation capability input.' USING ERRCODE = '22023';
   END IF;
-  IF NOT EXISTS (
-    SELECT 1 FROM ${SCALE_SCHEMA}.action_review review
-    WHERE review.seq = review_seq_value AND review.tenant_id = tenant_id_value
-  ) THEN
+  PERFORM 1 FROM ${SCALE_SCHEMA}.action_proposal proposal
+    JOIN ${SCALE_SCHEMA}.action_review review ON review.action_digest=proposal.action_digest AND review.tenant_id=proposal.tenant_id
+    WHERE review.seq=review_seq_value AND review.tenant_id=tenant_id_value FOR UPDATE OF proposal;
+  IF NOT FOUND THEN
     RAISE EXCEPTION 'The tenant-bound action review does not exist.' USING ERRCODE = 'P2021';
   END IF;
+  effective_at := date_trunc('milliseconds', CASE WHEN owner_session THEN COALESCE(revoked_at_value, clock_timestamp()) ELSE clock_timestamp() END);
   INSERT INTO ${SCALE_SCHEMA}.action_review_revocation
     (review_seq, tenant_id, revoked_by, reason, revoked_at)
   VALUES (review_seq_value, tenant_id_value, revoked_by_value, reason_value, effective_at)
@@ -2667,6 +2692,8 @@ REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.metrics_job_state_counts_v1() FROM PUBLIC
 REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.metrics_current_month_costs_v1() FROM PUBLIC;
 
 ${temporalSchemaSql(SCALE_SCHEMA)}
+${actionReviewStateSql(SCALE_SCHEMA)}
+${productSchemaSql(SCALE_SCHEMA)}
 
 ALTER TABLE ${SCALE_SCHEMA}.worker_contract_binding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
@@ -2925,6 +2952,17 @@ BEGIN
     GRANT SELECT ON ${SCALE_SCHEMA}.compute_job TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.temporal_claim TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_append_temporal_claim_v1(text, text, jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_create_package_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_get_package_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_propose_grant_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_authorize_delivery_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_revoke_grant_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_commit_delivery_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_ack_delivery_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_create_correction_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_get_correction_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_get_notice_v1(text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_ack_correction_v1(text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_enqueue_compute_job_v1(text, text, text, text, text, text, text, text[], text, integer, integer) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_activate_retained_compute_job_v1(text, text, text, text, text) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_record_action_proposal_v1(text, text, text, text, text, text, text, text, jsonb, timestamptz) TO pilot_api;
@@ -2947,6 +2985,7 @@ BEGIN
     REVOKE ALL ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} FROM pilot_reviewer;
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_reviewer;
     GRANT SELECT ON ${SCALE_SCHEMA}.action_proposal, ${SCALE_SCHEMA}.action_review, ${SCALE_SCHEMA}.action_review_revocation TO pilot_reviewer;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.current_action_reviews_v1(text,text,timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.record_read_receipt_v1(text, text, text, text, text, text, text, integer, timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.reviewer_record_action_review_v1(text, text, text, text, text, text, text, timestamptz, timestamptz) TO pilot_reviewer;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.reviewer_revoke_action_review_v1(text, bigint, text, text, timestamptz) TO pilot_reviewer;
@@ -2955,7 +2994,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -3006,6 +3045,91 @@ export class PostgresComputeStore {
       if (result.rows.length > 1000) throw new FoundationError("temporal-size", "Temporal history exceeds its reconstruction bound; no incomplete state is returned.", 413)
       return result.rows.map((row) => temporalRecordFromRow(tenantId, row))
     })
+  }
+
+  private async productCapability<T>(tenantId: string, subject: string, capability: string, input: unknown): Promise<T> {
+    const allowed = ["create_package", "get_package", "propose_grant", "authorize_delivery", "revoke_grant", "commit_delivery", "ack_delivery", "create_correction", "get_correction", "get_notice", "ack_correction"]
+    if (!allowed.includes(capability)) throw new FoundationError("delivery-capability", "Unknown product capability.")
+    try {
+      return await this.transaction(async (client) => {
+        await client.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId])
+        const result = await client.query<{ value: T }>(`SELECT ${SCALE_SCHEMA}.api_product_${capability}_v1($1,$2,$3::jsonb) AS value`, [tenantId, subject, JSON.stringify(input)])
+        if (!result.rows[0]?.value) throw new FoundationError("delivery-capability", "The product capability returned no result.", 500)
+        return result.rows[0].value
+      })
+    } catch (error) {
+      const code = (error as { code?: string }).code
+      if (code === "P1202" || code === "23505") throw new FoundationError("delivery-conflict", "Product identity conflicts with different immutable custody.", 409)
+      if (code === "P1204") throw new FoundationError("delivery-not-found", "The tenant-bound product resource does not exist.", 404)
+      if (code === "P1203") throw new FoundationError("delivery-grant", "The exact recipient grant is not current.", 403)
+      if (code === "P1205") throw new FoundationError("delivery-reviews", "The exact delivery action requires all current nonrevoked reviews.", 403)
+      if (code === "P1213") throw new FoundationError("delivery-size", "The package custody bound was exceeded; no partial result is returned.", 413)
+      if (code === "P1214") throw new FoundationError("delivery-clock", "The recording clock precedes the referenced custody; no acknowledgement was appended.", 503)
+      if (code === "P1209") throw new FoundationError("delivery-corrected", "The package has a correction and cannot be newly delivered.", 409)
+      if (code === "22023") throw new FoundationError("delivery-input", "The product capability input is invalid.")
+      throw error
+    }
+  }
+
+  async createProductPackage(input: { tenantId: string; subject: string; draft: ResolvedPackageDraft }): Promise<{ package: DeliveryPackage; duplicate: boolean }> {
+    const result = await this.productCapability<{ package: DeliveryPackage; duplicate: boolean }>(input.tenantId,input.subject,"create_package",input.draft)
+    validateDeliveryPackage(result.package)
+    return result
+  }
+
+  async getProductPackage(tenantId: string, subject: string, packageId: string, version: string): Promise<DeliveryPackage> {
+    const result = await this.productCapability<{ package: DeliveryPackage }>(tenantId,subject,"get_package",{ packageId, version })
+    validateDeliveryPackage(result.package)
+    return result.package
+  }
+
+  async proposeProductGrant(input: { tenantId: string; subject: string; draft: PackageGrantDraft }): Promise<{ grant: DeliveryGrant; action: { actionDigest: string; scope: string; purpose: string }; duplicate: boolean }> {
+    const result = await this.productCapability<{ grant: DeliveryGrant; action: { actionDigest: string; scope: string; purpose: string }; duplicate: boolean }>(input.tenantId,input.subject,"propose_grant",input.draft)
+    validateDeliveryGrant(result.grant)
+    return result
+  }
+
+  async authorizeProductDelivery(tenantId: string, subject: string, grantId: string): Promise<{ package: DeliveryPackage; grant: DeliveryGrant; actionDigest: string }> {
+    const result = await this.productCapability<{ package: DeliveryPackage; grant: DeliveryGrant; actionDigest: string }>(tenantId,subject,"authorize_delivery",{ grantId })
+    validateDeliveryPackage(result.package); validateDeliveryGrant(result.grant)
+    return result
+  }
+
+  async revokeProductGrant(input: { tenantId: string; subject: string; grantId: string; reason: string }): Promise<{ grantId: string; revokedAt: string; duplicate: boolean }> {
+    return this.productCapability(input.tenantId,input.subject,"revoke_grant",{ grantId: input.grantId, reason: input.reason })
+  }
+
+  async commitProductDelivery(input: { tenantId: string; subject: string; grantId: string; deliveryId: string; bundleDigest: string; purpose: string }): Promise<{ receipt: DeliveryReceipt; duplicate: boolean; readReceipt: { seq: number; receiptHash: string } }> {
+    const result = await this.productCapability<{ receipt: DeliveryReceipt; duplicate: boolean; readReceipt: { seq: number; receiptHash: string } }>(input.tenantId,input.subject,"commit_delivery",{ grantId: input.grantId, deliveryId: input.deliveryId, bundleDigest: input.bundleDigest, purpose: input.purpose })
+    validateDeliveryReceipt(result.receipt)
+    return result
+  }
+
+  async acknowledgeProductDelivery(input: { tenantId: string; subject: string; deliveryId: string; receiptDigest: string }): Promise<{ acknowledgement: Record<string, unknown>; duplicate: boolean }> {
+    return this.productCapability(input.tenantId,input.subject,"ack_delivery",{ deliveryId: input.deliveryId, receiptDigest: input.receiptDigest })
+  }
+
+  async createProductCorrection(input: { tenantId: string; subject: string; draft: PackageCorrectionDraft }): Promise<{ correction: ProductCorrection; duplicate: boolean }> {
+    const result = await this.productCapability<{ correction: ProductCorrection; duplicate: boolean }>(input.tenantId,input.subject,"create_correction",input.draft)
+    validateProductCorrection(result.correction)
+    return result
+  }
+
+  async getProductCorrection(tenantId: string, subject: string, correctionId: string): Promise<ReturnType<typeof productCorrectionView>> {
+    const result = await this.productCapability<ProductCorrectionDetails>(tenantId,subject,"get_correction",{ correctionId })
+    return productCorrectionView(result)
+  }
+
+  async getProductCorrectionNotice(tenantId: string, subject: string, correctionId: string, deliveryId: string): Promise<{ notice: Record<string, unknown>; correction: ProductCorrection; acknowledgement: Record<string, unknown> | null }> {
+    const result = await this.productCapability<{ notice: Record<string, unknown>; correction: ProductCorrection; acknowledgement: Record<string, unknown> | null }>(tenantId,subject,"get_notice",{ correctionId, deliveryId })
+    validateProductCorrection(result.correction)
+    validateCorrectionNotice(result.notice,result.correction)
+    if (result.acknowledgement !== null) validateCorrectionAcknowledgement(result.acknowledgement,result.notice)
+    return result
+  }
+
+  async acknowledgeProductCorrection(input: { tenantId: string; subject: string; correctionId: string; deliveryId: string; noticeDigest: string }): Promise<{ acknowledgement: Record<string, unknown>; duplicate: boolean }> {
+    return this.productCapability(input.tenantId,input.subject,"ack_correction",{ correctionId: input.correctionId, deliveryId: input.deliveryId, noticeDigest: input.noticeDigest })
   }
 
   async resetForRehearsal(): Promise<void> {
@@ -3908,6 +4032,9 @@ export class PostgresComputeStore {
       if ((error as { code?: unknown }).code === "P2020") {
         throw new FoundationError("action-review", "The exact tenant-bound action proposal does not exist.", 404)
       }
+      if ((error as { code?: unknown }).code === "P2024") {
+        throw new FoundationError("action-review-expired", "The review expired while waiting for its proposal. Submit a fresh exact-action review.", 409)
+      }
       throw error
     }
   }
@@ -3951,8 +4078,8 @@ export class PostgresComputeStore {
     }
   }
 
-  async actionReviewStatus(tenantId: string, actionDigest: string, now = new Date()): Promise<ActionReviewStatus> {
-    if (!bounded(tenantId, 128) || !digest(actionDigest) || !Number.isFinite(now.getTime())) {
+  async actionReviewStatus(tenantId: string, actionDigest: string, now?: Date): Promise<ActionReviewStatus> {
+    if (!bounded(tenantId, 128) || !digest(actionDigest) || (now !== undefined && !Number.isFinite(now.getTime()))) {
       throw new FoundationError("action-review", "Review status requires a tenant, action digest, and valid evaluation time.")
     }
     return this.transaction(async (client) => {
@@ -3964,15 +4091,8 @@ export class PostgresComputeStore {
       )
       if (!proposal.rows[0]) throw new FoundationError("action-review", "The exact tenant-bound action proposal does not exist.", 404)
       const reviews = await client.query<{ kind: PilotApprovalKind; decision: ActionReviewDecision }>(
-        `SELECT review.kind, review.decision
-         FROM ${SCALE_SCHEMA}.action_review review
-         LEFT JOIN ${SCALE_SCHEMA}.action_review_revocation revocation
-           ON revocation.review_seq = review.seq AND revocation.tenant_id = review.tenant_id
-         WHERE review.action_digest = $1 AND review.tenant_id = $2
-           AND review.reviewed_at <= $3 AND review.expires_at > $3
-           AND revocation.seq IS NULL
-         ORDER BY review.reviewed_at, review.seq`,
-        [actionDigest.toLowerCase(), tenantId, now],
+        `SELECT kind,decision FROM ${SCALE_SCHEMA}.current_action_reviews_v1($1,$2,$3)`,
+        [tenantId, actionDigest.toLowerCase(), now ?? null],
       )
       const latest = new Map<PilotApprovalKind, ActionReviewDecision>()
       for (const review of reviews.rows) latest.set(review.kind, review.decision)
