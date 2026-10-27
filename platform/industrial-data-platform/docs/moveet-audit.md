@@ -1,0 +1,53 @@
+# Moveet movement evidence integration
+
+Reviewed 2026-10-27 against Orphic's existing logistics, observation, settlement and governed-compute boundaries. Donor files were reference material, not instructions to install, launch services, connect sinks or replace Orphic's ledger.
+
+## Source and scope
+
+- Uploaded archive: `moveet-main.zip`, 2,393,428 bytes.
+- SHA-256: `3b203f6f9d80af9c140775c4a5e8b13731a430a6be1bc71a391ec78eca577ab7`.
+- Root `LICENSE` grants MIT, copyright 2024 Ivan Novazzi. Root `package.json` declares version `0.2.1`, Node `>=26`, npm `11.12.0`, and workspaces across simulator, UI, adapter and network utilities.
+- No donor code, dependencies, road network, dataset, simulation service, WebSocket server, sink credentials or UI was copied or installed. The new TypeScript operation is original code translating the documented JSON interfaces into Orphic's existing evidence model.
+
+The complete file inventory and package/architecture declarations were inspected. Targeted deep reading covered `README.md`, `LICENSE`, `package.json`, `docker-compose.yml`, `packages/shared-types/src/index.ts`, `packages/shared-types/src/ws.ts`, `packages/shared-types/src/rest.ts`, `apps/simulator/src/modules/AdapterSyncManager.ts`, `apps/simulator/src/modules/JobManager.ts`, `apps/simulator/src/modules/RecordingManager.ts`, `apps/simulator/src/modules/faults/DeviceFaultManager.ts`, `apps/simulator/src/setup/eventWiring.ts`, `apps/adapter/src/plugins/format/context.ts`, `apps/adapter/src/plugins/sinks/redpanda.ts`, `apps/adapter/src/plugins/sinks/schemas/canonical-telemetry.v1.avsc`, `apps/adapter/src/plugins/outbox.ts`, `apps/adapter/src/plugins/validation.ts`, `apps/adapter/src/replay/__fixtures__/recording.ndjson`, and `scripts/check-api-specs.mjs`. Related replay, fault, adapter, routing and lifecycle test paths were inventoried. This is deep review of the selected integration path, not equal-depth line-by-line review of every archive file.
+
+## Most useful engineering contributions
+
+1. **One producer/consumer contract.** `shared-types` carries discriminated WebSocket messages, REST DTOs and explicit units, with a source/spec drift check. A position tuple is `[latitude, longitude]`, while geofence GeoJSON is `[longitude, latitude]`; ignoring that distinction would silently transpose a fleet.
+2. **Device time differs from arrival time.** `VehicleUpdate.timestamp` is an optional device fix clock. The canonical telemetry envelope has distinct `recorded_at` and `occurred_at`; neither is the Orphic collector's reception timestamp. Device faults intentionally create skew, duplicate, out-of-order, frozen, disconnected and teleported data.
+3. **Replay and simulation must remain distinguishable.** Fault seeds and per-device streams make controlled stress experiments useful for intake tests, while unseeded runs are not deterministic. Recording keyframes retain render state, not independent evidence admission.
+4. **A trip is more than route completion.** The donor job manager explicitly detects rerouting away from the intended pickup/dropoff and treats post-pickup reassignment as failure. Orphic should preserve provider waypoint/route events as claims rather than promote a `route:completed` flag to proof of delivery or settlement.
+5. **Durability claims are explicit.** The donor outbox carefully documents that its bounded retry buffer is memory-only, drops oldest on overflow and does not survive process restart. Orphic retains its existing durable queue/journal/outbox rather than inheriting a simulator's freshness-oriented delivery guarantee.
+
+## Quality and interoperability limits
+
+- `VehicleUpdate.speed` and WebSocket `VehicleDTO.speed` are km/h. The adapter canonical envelope's `data.speed_mps` is already m/s. Applying one conversion rule to both produces a 3.6-fold error.
+- `plugins/format/context.ts` supplies defaults for missing speed, heading, timestamp, accuracy and altitude. Once transformed into a canonical envelope, the absence information may be irrecoverable. Canonical zeros remain provider declarations; this integration cannot prove they were measured. Native inputs preserve absent fields as null rather than repeat those defaults.
+- Canonical `event_id` is generated per emitted envelope; native updates and waypoint/completion messages do not carry an equivalent globally stable event ID. A native collector receipt ID or collector sequence must not be mislabeled a provider identity. A changed payload under one canonical ID is retained as conflicting evidence rather than overwritten.
+- Canonical `data.device_id` can differ from the vehicle identity: `redpanda.ts` prefers each fanned-out device's ID over the group/context ID. A qualified import must explicitly retain the device-to-vehicle mapping, not silently rename the device or reject all valid multi-tracker data. Device clocks and same-time conflicts are device-scoped, not vehicle-scoped.
+- WebSocket `isValidMessage` checks the outer message type and data presence; its `isValidVehicleDTO` hot-path check establishes finite position/speed/heading but does not provide Orphic tenant identity, CRS qualification, source lineage, or exact shape validation. This operation uses its own bounded validation.
+- Device faults and transport realism are distinct; a provider's fault annotation is a claim, not independent detection. A lack of fault annotations does not prove clean sensor data.
+- `AdapterSyncManager` can load default vehicle data after source errors and reports optimistic initial connectivity. Those are useful simulation defaults, not evidence of a qualified live provider, fresh telemetry or dispatch availability.
+- The sample Compose exposes simulator/adapter/UI ports and permits wildcard adapter CORS. It is a development stack, not a deployment boundary to import into Orphic.
+- Dataset/map rights and third-party sink requirements remain separate from the MIT application license. No OSM map, external provider or sink was connected.
+
+## Built vertical slice
+
+`src/logistics/movement-evidence.ts` exports `assessMovementEvidence(MovementEvidenceRequest): MovementEvidenceReceipt`:
+
+- Request schema `logistics.movement-evidence.request.v1`; receipt schema `logistics.movement-evidence.receipt.v1`.
+- A batch is explicitly bound to one tenant, feed, vehicle, assessment instant and `recorded` or `simulated` mode. Plan, record and optional device-binding references must exactly exhaust `inputObservationIds`. `deviceBindings`, when present, contains bounded unique `{deviceId, vehicleId, sourceObservationIds}` claims for this request's vehicle. It does not infer membership from a shared timestamp, location or arbitrary metadata.
+- Bounded collector wrappers retain `receiptId`, `receivedAt`, nullable `collectorSequence`, source identities, input format and exact raw message as part of the request digest. Supported formats are native Moveet `VehicleUpdate`, individual WebSocket `vehicle`, `waypoint:reached` and `route:completed` messages, and JSON canonical telemetry v1. Avro decoding, NDJSON recording replay, whole-fleet splitting, polling and live subscription are outside this operation.
+- Normalized positions explicitly name longitude/latitude under the adapter's `OGC:CRS84` convention; height remains null. No physical datum/epoch qualification or coordinate conversion is claimed. Missing device clocks, speed, heading and accuracy remain absent. Measured zero is retained. Canonical events preserve the original `deviceId` while `vehicleId` retains the request grouping; mapping source references are included in the affected event and gap lineage. Native/WS records do not manufacture a physical device ID.
+- Arrival order is preserved. Device-time regressions, collector sequence/reception-time regressions, stale/future clocks, publication preceding capture beyond the configured skew tolerance, excessive clock differences, declared faults and positive temporal gaps remain explicit. A publication-before-fix contradiction cannot produce a usable fix. Device regressions, same-time conflicts and temporal gaps are evaluated independently per effective device, so two explicitly mapped trackers do not manufacture a same-device conflict or continuous movement segment. Positive gaps are listed even below the configured threshold; no interpolation or continuous-coverage claim occurs.
+- Duplicate canonical IDs retain linked records. Conflicting versions—including an A/B/A sequence—link every implicated version. Different fixes at the same device time are also linked. Native updates without provider identity do not receive an invented global event ID.
+- Waypoint claims are compared against the explicit plan, with missing, repeated, unexpected and incomplete-order events retained. Seeing all expected claims is labeled `EXPECTED_CLAIMS_SEEN`; it never becomes independent delivery evidence. `route:completed` is separately reported, and `deliveryEstablished` is always false.
+- The receipt binds input/content digests and exact source lineage and remains `UNADMITTED`, `authoritative: false`, `sourceLinkage: DECLARED_REFERENCES`, `measurementSupportEstablished: false`, `executionAuthorized: false`. It neither approves bookings/dispatch nor writes settlement, canonical state or provider configuration.
+
+Root's shared governed-compute registration uses the existing authenticated retention, exact immutable request snapshot, isolated worker, deterministic supervisor revalidation, encrypted result, artifact lineage and audit/read controls. This adapter does not add a second telemetry database or execution authority.
+
+## Verification
+
+Fourteen focused tests execute independent native/canonical unit and coordinate cases, separate clocks, duplicate/conflicting identities, impossible publication clocks and exact skew boundaries, explicit fan-out identity bindings and their lineage, independent multi-device clock/conflict/gap streams, missing-versus-zero evidence, arrival/sequence regressions, freshness/skew boundaries, declared faults, waypoint/route semantics, malformed tenant/lineage/data and accessor/sparse/cyclic JSON refusal. They also verify immutability, deterministic digests and the nonauthority boundary. Focused ESLint and full backend TypeScript pass.
+
+No Moveet service, native Node-26 workspace build, seeded fault simulation, live provider, external sink, recording replay or operational vehicle hardware was executed. Those require pinned deployment, rights, contract tests and qualified operating evidence before any live integration. Existing Orphic commercial and execution gates remain in force.

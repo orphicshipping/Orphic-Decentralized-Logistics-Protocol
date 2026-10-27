@@ -354,7 +354,7 @@ This appendix mirrors the finer-grained architecture registry so that identified
 
 ## Operational donor additions
 
-Ten original operational kernels extend the existing compute rail. These are implemented and tested, bounded analytical operations; their source references remain declared and their measurement support is unestablished. No operation grants admission, booking, dispatch or physical execution authority.
+Fifteen original operational kernels extend the existing compute rail. These are implemented and tested, bounded analytical operations; their source references remain declared and their measurement support is unestablished. No operation grants admission, booking, dispatch or physical execution authority.
 
 ```mermaid
 flowchart LR
@@ -387,14 +387,21 @@ flowchart LR
 | Calibrated frame chains | 🟡 BOUNDED | 3D m/mm transforms, inverse and conditional covariance; no geodetic CRS conversion or calibration estimation |
 | Environmental ensemble exposure | 🟡 BOUNDED | Frozen-grid adapter at stationary samples; no installed ocean/climate/grid solver or live forecast |
 | Typed evidence table joins | 🟡 BOUNDED | Many-to-one cardinality and missingness preserved; no replacement database |
+| Spectral NDVI/NDWI/NBR | 🟡 BOUNDED | Calibrated same-support reflectance intervals; masks/gaps unavailable; no scene or sensor certification |
+| WGS84 ECEF and local ENU | 🟡 BOUNDED | Explicit ellipsoidal height and partiality; no geoid, physical datum realization or epoch correction |
+| Local ordinary kriging | 🟡 BOUNDED | Fixed covariance/noise/neighborhood; conditional model variance, no calibrated confidence |
+| Movement-event evidence | 🟡 BOUNDED | Native/WebSocket/canonical export adapters, clock/identity/conflict checks; no live feed or delivery authority |
+| Resource-aware route search | 🟡 BOUNDED | Frozen simple-path graph model, explicit turns/budgets/unknowns; no money, legal-route or physical reachability claim |
 | Retained analytical report preparation | ✅ PRESENT | Node adapter verifies result/tenant/job/digest and preserves unknown intervals |
 | Makie renderer and JETLS launcher | 🟡 BOUNDED | Opt-in scripts/profile written; native Julia installation, rendering and diagnostics remain unexecuted |
 | SemSegBuoyShip source | ⚪ ABSENT | Upload exceeded the transfer limit; source, rights, model and accuracy unreviewed |
 | Autonomous-fleet and LiDAR super-resolution donors | ⚪ ABSENT | Three uploads exceeded transfer limits; contents and licensing remain unreviewed |
 
-See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 21 transformations, including 18 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
+See [integration and verification boundaries](../../docs/OPERATIONS-DONOR-INTEGRATION.md) and [source provenance](../../docs/DONOR-ARCHIVE-PROVENANCE.md). The catalog contains 26 transformations, including 23 Node kernels; synthetic image rehearsal covers every catalogued Node operation.
 
 The second group's [simulation/scientific integration](../../docs/SCIENTIFIC-SIMULATION-INTEGRATION.md) and [archive provenance](../../docs/DONOR-WAVE2-PROVENANCE.md) record the native runtime and source availability boundaries.
+
+The third group's [geospatial/routing integration](../../docs/GEOSPATIAL-ROUTING-INTEGRATION.md) and [archive provenance](../../docs/DONOR-WAVE3-PROVENANCE.md) record spectral, geodetic, estimation, telemetry and route-search behavior, duplicate GeoStats handling and native runtime limits.
 
 ## Source-of-truth files
 

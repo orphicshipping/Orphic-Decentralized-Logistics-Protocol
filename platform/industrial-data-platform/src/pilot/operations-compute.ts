@@ -9,6 +9,11 @@ import { importGraphifyEvidence } from "../scientific/graphify-import"
 import { transformFrameChain } from "../scientific/frame-transform"
 import { leftJoinEvidenceTables } from "../scientific/evidence-table"
 import { assessEnvironmentalExposure } from "../scientific/environmental-exposure"
+import { assessSpectralIndices } from "../scientific/spectral-indices"
+import { projectGeodeticCoordinates } from "../scientific/geodetic-coordinates"
+import { estimateSpatialField } from "../scientific/spatial-estimation"
+import { assessMovementEvidence } from "../logistics/movement-evidence"
+import { searchRouteCandidates } from "../logistics/route-search"
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
@@ -52,6 +57,26 @@ export const OPERATIONS_TRANSFORMATIONS = {
     version: "environmental.corridor-exposure.v1", entrypoint: "src/scientific/environmental-exposure.ts",
     inputSchema: "environmental.corridor-exposure.request.v1", outputSchema: "environmental.corridor-exposure.receipt.v1",
   },
+  "sensing.spectral-indices": {
+    version: "sensing.spectral-indices.v1", entrypoint: "src/scientific/spectral-indices.ts",
+    inputSchema: "sensing.spectral-indices.request.v1", outputSchema: "sensing.spectral-indices.receipt.v1",
+  },
+  "spatial.geodetic-coordinates": {
+    version: "spatial.geodetic-coordinates.v1", entrypoint: "src/scientific/geodetic-coordinates.ts",
+    inputSchema: "spatial.geodetic-coordinates.request.v1", outputSchema: "spatial.geodetic-coordinates.receipt.v1",
+  },
+  "spatial.kriging-ordinary": {
+    version: "spatial.kriging-ordinary.v1", entrypoint: "src/scientific/spatial-estimation.ts",
+    inputSchema: "spatial.ordinary-kriging.request.v1", outputSchema: "spatial.ordinary-kriging.receipt.v1",
+  },
+  "logistics.movement-evidence": {
+    version: "logistics.movement-evidence.v1", entrypoint: "src/logistics/movement-evidence.ts",
+    inputSchema: "logistics.movement-evidence.request.v1", outputSchema: "logistics.movement-evidence.receipt.v1",
+  },
+  "routing.route-search": {
+    version: "routing.route-search.v1", entrypoint: "src/logistics/route-search.ts",
+    inputSchema: "routing.route-search.request.v1", outputSchema: "routing.route-search.receipt.v1",
+  },
 } as const
 
 export type OperationsTransformationId = keyof typeof OPERATIONS_TRANSFORMATIONS
@@ -80,6 +105,11 @@ export function executeOperationsTransformation(id: OperationsTransformationId, 
   else if (id === "spatial.frame-transform") value = transformFrameChain(payload as Parameters<typeof transformFrameChain>[0])
   else if (id === "transformation.evidence-table-join") value = leftJoinEvidenceTables(payload as Parameters<typeof leftJoinEvidenceTables>[0])
   else if (id === "environmental.corridor-exposure") value = assessEnvironmentalExposure(payload as Parameters<typeof assessEnvironmentalExposure>[0])
+  else if (id === "sensing.spectral-indices") value = assessSpectralIndices(payload as Parameters<typeof assessSpectralIndices>[0])
+  else if (id === "spatial.geodetic-coordinates") value = projectGeodeticCoordinates(payload as Parameters<typeof projectGeodeticCoordinates>[0])
+  else if (id === "spatial.kriging-ordinary") value = estimateSpatialField(payload as Parameters<typeof estimateSpatialField>[0])
+  else if (id === "logistics.movement-evidence") value = assessMovementEvidence(payload as Parameters<typeof assessMovementEvidence>[0])
+  else if (id === "routing.route-search") value = searchRouteCandidates(payload as Parameters<typeof searchRouteCandidates>[0])
   else throw new FoundationError("worker-handler-missing", "No operational transformation handler is available.")
   const output = value as Record<string, unknown>
   const inputSources = (payload as Record<string, unknown>).inputObservationIds
