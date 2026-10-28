@@ -1,0 +1,237 @@
+{
+  "contract": "pilot.controller-endpoint-independent-scope-probe.v1",
+  "result": "passed-pure-real-config-loaders",
+  "passedCases": 39,
+  "outcomes": [
+    {
+      "kind": "acq",
+      "case": "actual-parsed-canonical-endpoint-accepted",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:3000/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4318/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app.evil:4317/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app.:4317/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://localhost:4317/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://169.254.169.254/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://10.0.0.1:4317/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://[::1]:4317/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://user:pass@app:4317/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4317/api/pilot/acquisition?program=other",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4317/api/pilot/acquisition#fragment",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4317/api/pilot/acquisition/extra",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "existing-loopback-or-https-scope-preserved",
+      "endpoint": "http://127.0.0.1:59999/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "existing-loopback-or-https-scope-preserved",
+      "endpoint": "https://service.example.invalid/api/pilot/acquisition",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "optin-or-tenant-denial",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "optin-or-tenant-denial",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "optin-or-tenant-denial",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "actual-parsed-canonical-endpoint-accepted",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:3000/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4318/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app.evil:4317/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app.:4317/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://localhost:4317/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://169.254.169.254/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://10.0.0.1:4317/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://[::1]:4317/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://user:pass@app:4317/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4317/api/pilot/workflows?program=other",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4317/api/pilot/workflows#fragment",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "unsafe-scope-refused",
+      "endpoint": "http://app:4317/api/pilot/workflows/extra",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "existing-loopback-or-https-scope-preserved",
+      "endpoint": "http://127.0.0.1:59999/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "existing-loopback-or-https-scope-preserved",
+      "endpoint": "https://service.example.invalid/api/pilot/workflows",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "optin-or-tenant-denial",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "optin-or-tenant-denial",
+      "passed": true
+    },
+    {
+      "kind": "wf",
+      "case": "optin-or-tenant-denial",
+      "passed": true
+    },
+    {
+      "kind": "acq",
+      "case": "private-api-allowance-does-not-expand-synthetic-source-scope",
+      "passed": true
+    }
+  ],
+  "actualHttpInvoked": false,
+  "actualDockerInvoked": false,
+  "actualDatabaseInvoked": false,
+  "networkInvoked": false,
+  "productionAuthorized": false
+}

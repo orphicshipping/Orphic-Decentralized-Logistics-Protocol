@@ -1,0 +1,16 @@
+{
+  "source": {
+    "platform/industrial-data-platform/tests/controller-compose-endpoints.test.ts": {
+      "sha256": "215c42d09d2fb64e6ceee4be416c6fa686910bb38af789b08995b8abc552d029",
+      "copy": "/tmp/orphic-controller-port-before-controller-compose-endpoints.test.ts.txt",
+      "custody": "Recovered exact original bytes by removing the one NODE_ENV addition; SHA256 matches independently captured original seven-file snapshot."
+    },
+    "platform/industrial-data-platform/tests/acquisition-control.test.ts": {
+      "sha256": "f37974465dff6ac5e17b72c791f9d6d738e8ed92efbb2bc437f321a5915e802c",
+      "copy": "/tmp/orphic-controller-port-before-acquisition-control.test.ts.txt"
+    }
+  },
+  "compilerLog": "/tmp/orphic-controller-port-independent-tsc.log",
+  "focusedLog": "/tmp/orphic-controller-port-independent-tests.log",
+  "scope": "Independent actual compiler and test failures; original seven-file snapshot retained separately."
+}

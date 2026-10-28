@@ -28,7 +28,7 @@ export function loadAcquisitionControllerConfig(env: NodeJS.ProcessEnv = process
 function endpoint(value: string | undefined, local: boolean, pathname: string, privateLocalApi = false): string {
   if (!value || value.length > 2048) throw new Error("A fixed bounded acquisition endpoint is required.")
   const url = new URL(value)
-  const localHttp = local && url.protocol === "http:" && (url.hostname === "127.0.0.1" || privateLocalApi && url.hostname === "app" && url.port === "3000")
+  const localHttp = local && url.protocol === "http:" && (url.hostname === "127.0.0.1" || privateLocalApi && url.hostname === "app" && url.port === "4317")
   if (url.username || url.password || url.search || url.hash || url.pathname !== pathname || (url.protocol !== "https:" && !localHttp)) throw new Error("Acquisition endpoints require exact paths and HTTPS, or an explicitly local loopback/fixed private API endpoint.")
   return url.href
 }

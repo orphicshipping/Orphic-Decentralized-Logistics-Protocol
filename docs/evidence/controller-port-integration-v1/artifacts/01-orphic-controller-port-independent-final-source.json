@@ -1,0 +1,10 @@
+{
+  "platform/industrial-data-platform/deploy/pilot/.env.pilot.example": "7e840af07eb57b6665ae50b8615e87d472dfa36c76bb743ad731d802ac882022",
+  "platform/industrial-data-platform/deploy/pilot/compose.yml": "66d0ecbf1965be2e796272295ae94311555583fd6bdfafa335403dac5a2a579f",
+  "platform/industrial-data-platform/docs/local-release-attestation.md": "226ee7705e9e988e6eaa8421fefa07fd61a36de8e8204dc8ef904633e730aa9a",
+  "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "1ad02bb470bd3a958944365662434a537bcee6fdeab9fcdb3bbbf645243070a1",
+  "platform/industrial-data-platform/src/pilot/workflow-controller.ts": "2e92f5708a8430f573b5417010d272502d9e845e1ad909e2b78c9ee16a5e3bb9",
+  "platform/industrial-data-platform/tests/acquisition-control.test.ts": "05bec538d0952927a0a4f398ca636f30bb30b22bc4abdf2573e8135f3144f9b7",
+  "platform/industrial-data-platform/tests/controller-compose-endpoints.test.ts": "efc80cb18fc05e261b144ab6715c273887c3a38395735d9f24170aeab51ca7ca",
+  "platform/industrial-data-platform/tests/workflow-controller.test.ts": "2f6e9e7a0f1925c9a9ad6936f0948bb85d6b8b847a75bdc5f8c9c53f64ba066a"
+}

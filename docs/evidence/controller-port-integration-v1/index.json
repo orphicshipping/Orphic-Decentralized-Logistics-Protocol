@@ -1,0 +1,96 @@
+{
+  "contract": "orphic.controller-port-review-retention.v1",
+  "scope": "Canonical fixed private API port/configuration opt-in. No database or actual Docker/controller UI execution inferred.",
+  "files": [
+    {
+      "original": "/tmp/orphic-controller-port-independent-review.json",
+      "file": "independent-review.json",
+      "sha256": "ff4d89ad818ea32587bfddc6a1518e3a22cbdbd26a23c4120f0ded902f555b1d",
+      "bytes": 8106
+    },
+    {
+      "original": "/tmp/orphic-controller-port-independent-artifact-list.json",
+      "file": "original-artifact-list.json",
+      "sha256": "5059434dae472ad17211cf939693a76dc36fb70433b44aef0d9c1d7be56885d8",
+      "bytes": 2620
+    },
+    {
+      "original": "/tmp/orphic-controller-port-independent-source.json",
+      "file": "artifacts/00-orphic-controller-port-independent-source.json",
+      "sha256": "62f2aa7f7a6485601b19dad47fc52684057dfcf8a1bef0aa08b19717e6177d86",
+      "bytes": 989
+    },
+    {
+      "original": "/tmp/orphic-controller-port-independent-final-source.json",
+      "file": "artifacts/01-orphic-controller-port-independent-final-source.json",
+      "sha256": "72164423cf6ec541044fe52d2fb96dcdac7805aad07e37b5be33416c6cd38924",
+      "bytes": 1130
+    },
+    {
+      "original": "/tmp/orphic-controller-port-original-test-failures.json",
+      "file": "artifacts/02-orphic-controller-port-original-test-failures.json",
+      "sha256": "13cad642123c113d0983c4dbc0e05ee7e9ca9641ca7ec72ef619aca89f3e9e7c",
+      "bytes": 947
+    },
+    {
+      "original": "/tmp/orphic-controller-port-before-controller-compose-endpoints.test.ts.txt",
+      "file": "artifacts/03-orphic-controller-port-before-controller-compose-endpoints.test.ts.txt",
+      "sha256": "215c42d09d2fb64e6ceee4be416c6fa686910bb38af789b08995b8abc552d029",
+      "bytes": 2881
+    },
+    {
+      "original": "/tmp/orphic-controller-port-before-acquisition-control.test.ts.txt",
+      "file": "artifacts/04-orphic-controller-port-before-acquisition-control.test.ts.txt",
+      "sha256": "f37974465dff6ac5e17b72c791f9d6d738e8ed92efbb2bc437f321a5915e802c",
+      "bytes": 15081
+    },
+    {
+      "original": "/tmp/orphic-controller-port-independent-tests.log",
+      "file": "artifacts/05-orphic-controller-port-independent-tests.log",
+      "sha256": "e1fcac7d068e4fb75d3753647629b03c1f1ae33274a4ac0f7bc5e4da22734378",
+      "bytes": 3402
+    },
+    {
+      "original": "/tmp/orphic-controller-port-independent-tsc.log",
+      "file": "artifacts/06-orphic-controller-port-independent-tsc.log",
+      "sha256": "da86f0159ecbf4de2a286378c48e4afcbb14533fee61d5b7f0adabcc2acb9361",
+      "bytes": 2569
+    },
+    {
+      "original": "/tmp/orphic-controller-port-independent-fixed-tests.log",
+      "file": "artifacts/07-orphic-controller-port-independent-fixed-tests.log",
+      "sha256": "8b7e436d424ffee1275a74888844d753b70623b24e889ce11987e384406a8d4a",
+      "bytes": 2260
+    },
+    {
+      "original": "/tmp/orphic-controller-port-independent-fixed-tsc.log",
+      "file": "artifacts/08-orphic-controller-port-independent-fixed-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-controller-port-coupling-evidence.json",
+      "file": "artifacts/09-orphic-controller-port-coupling-evidence.json",
+      "sha256": "31e1596c341f4bc24b08f75e071a56fd611f3d5256cd6d29ff66b47da4d55c7b",
+      "bytes": 877
+    },
+    {
+      "original": "/tmp/orphic-controller-port-coupling-probe.py",
+      "file": "artifacts/10-orphic-controller-port-coupling-probe.py",
+      "sha256": "76248ae7f6ec7084c4441be2228676d55e5f04d40a13a68e0e4a562629fc93c6",
+      "bytes": 1761
+    },
+    {
+      "original": "/tmp/orphic-controller-port-scope-evidence.json",
+      "file": "artifacts/11-orphic-controller-port-scope-evidence.json",
+      "sha256": "6fa95d56b3ef37e73bb1e38e73a2434394cba7859c75aa3c7e8c1cf26db6b470",
+      "bytes": 6013
+    },
+    {
+      "original": "/tmp/orphic-controller-port-scope-probe.cjs",
+      "file": "artifacts/12-orphic-controller-port-scope-probe.cjs",
+      "sha256": "292dcdd83b8cf868e173fa7ee5de4186b2c82e09e75e53c47abacceeeabba20b",
+      "bytes": 3074
+    }
+  ]
+}

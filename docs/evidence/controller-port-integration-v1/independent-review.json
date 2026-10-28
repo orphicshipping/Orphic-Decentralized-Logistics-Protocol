@@ -1,0 +1,131 @@
+{
+  "contract": "pilot.controller-port-independent-delta-review.v1",
+  "recordedAt": "2026-10-28T12:47:50.754403+00:00",
+  "repository": "/workspace/orphic-real-time-system",
+  "baseCommit": "c7bee9d54c9a06ae70f0507baec3ccee4cffe0ec",
+  "scope": "Independent read-only review of the controller4317/app local-flag delta and required test corrections. Root composed harness changes excluded. No PostgreSQL or Docker invoked.",
+  "status": "PASS_IN_DECLARED_SOURCE_CONFIG_TEST_COMPILER_SCOPE",
+  "sourceSnapshot": {
+    "file": "/tmp/orphic-controller-port-independent-final-source.json",
+    "sha256": "72164423cf6ec541044fe52d2fb96dcdac7805aad07e37b5be33416c6cd38924",
+    "files": 8,
+    "sourceSha256": {
+      "platform/industrial-data-platform/deploy/pilot/.env.pilot.example": "7e840af07eb57b6665ae50b8615e87d472dfa36c76bb743ad731d802ac882022",
+      "platform/industrial-data-platform/deploy/pilot/compose.yml": "66d0ecbf1965be2e796272295ae94311555583fd6bdfafa335403dac5a2a579f",
+      "platform/industrial-data-platform/docs/local-release-attestation.md": "226ee7705e9e988e6eaa8421fefa07fd61a36de8e8204dc8ef904633e730aa9a",
+      "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "1ad02bb470bd3a958944365662434a537bcee6fdeab9fcdb3bbbf645243070a1",
+      "platform/industrial-data-platform/src/pilot/workflow-controller.ts": "2e92f5708a8430f573b5417010d272502d9e845e1ad909e2b78c9ee16a5e3bb9",
+      "platform/industrial-data-platform/tests/acquisition-control.test.ts": "05bec538d0952927a0a4f398ca636f30bb30b22bc4abdf2573e8135f3144f9b7",
+      "platform/industrial-data-platform/tests/controller-compose-endpoints.test.ts": "efc80cb18fc05e261b144ab6715c273887c3a38395735d9f24170aeab51ca7ca",
+      "platform/industrial-data-platform/tests/workflow-controller.test.ts": "2f6e9e7a0f1925c9a9ad6936f0948bb85d6b8b847a75bdc5f8c9c53f64ba066a"
+    },
+    "unchangedThroughFinalChecks": true,
+    "originalRequestedSourceCount": 7,
+    "addedFileReason": "Existing acquisition-control test still required old port3000 and needed a positive4317/negative3000 correction."
+  },
+  "implementationAssessment": {
+    "canonicalControllerEndpoints": [
+      "http://app:4317/api/pilot/acquisition",
+      "http://app:4317/api/pilot/workflows"
+    ],
+    "applicationListener": "Dockerfile PORT=4317 and EXPOSE4317; canonical app published target4317",
+    "appLocalFlags": [
+      "PILOT_LOCAL_REHEARSAL",
+      "PILOT_ACQUISITION_SYNTHETIC",
+      "PILOT_WORKFLOW_LOCAL"
+    ],
+    "appAndExampleDefaults": "false for all three; controller profile flags remain explicit local opt-ins",
+    "authorityChange": "No signed-role/tenant/plan/lease/handler-policy change; corrected fixed private HTTP port and propagated explicit workflow-local app opt-in.",
+    "scopePreserved": [
+      "Existing explicitly local numeric loopback HTTP fixtures still accepted",
+      "Existing configured HTTPS endpoints still accepted",
+      "Private app HTTP allowance does not widen synthetic acquisition source beyond numeric loopback"
+    ]
+  },
+  "findings": [
+    {
+      "id": "CTRL-R1",
+      "status": "RESOLVED",
+      "issue": "New coupling-test ProcessEnv objects omitted required NODE_ENV; full backend compiler failed four errors.",
+      "originalEvidence": "/tmp/orphic-controller-port-independent-tsc.log",
+      "fix": "NODE_ENV:test added to fixture base.",
+      "verification": "Full backend tsc --noEmit --incremental false exits0."
+    },
+    {
+      "id": "CTRL-R2",
+      "status": "RESOLVED",
+      "issue": "Existing acquisition config regression still asserted private app:3000 acceptance, leaving focused suite17/18.",
+      "originalEvidence": "/tmp/orphic-controller-port-independent-tests.log",
+      "fix": "Positive port4317 and explicit old3000 rejection.",
+      "verification": "Focused suite18/18 zero skipped."
+    }
+  ],
+  "independentlyExecuted": {
+    "sourceTests": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1725.960733,
+      "command": "node --import tsx --test --test-concurrency=1 tests/controller-compose-endpoints.test.ts tests/workflow-controller.test.ts tests/acquisition-control.test.ts",
+      "log": "/tmp/orphic-controller-port-independent-fixed-tests.log",
+      "scope": "Includes bounded loopback HTTP acquisition fixtures; no provider/network service qualification."
+    },
+    "backendCompiler": {
+      "exitCode": 0,
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "log": "/tmp/orphic-controller-port-independent-fixed-tsc.log",
+      "diagnosticBytes": 0
+    },
+    "actualParsedYamlCoupling": {
+      "result": "passed",
+      "parser": "PyYAML6.0.3 safe_load merged actual canonical service maps",
+      "evidence": "/tmp/orphic-controller-port-coupling-evidence.json"
+    },
+    "realLoaderCases": {
+      "passed": 39,
+      "evidence": "/tmp/orphic-controller-port-scope-evidence.json",
+      "negatives": [
+        "wrong/old/missing app HTTP port",
+        "host suffix/trailing-dot/localhost/metadata/privateIPv4/IPv6 host",
+        "userinfo/query/fragment/wrong path",
+        "missing local opt-ins and malformed tenant",
+        "private API allowance cannot become synthetic source allowance"
+      ]
+    },
+    "diffWhitespaceCheck": "passed",
+    "actualPostgresInvoked": false,
+    "actualDockerInvoked": false,
+    "boundedLoopbackHttpTestsInvoked": true,
+    "providerNetworkInvoked": false
+  },
+  "relationshipToCorridorProof": {
+    "priorFrozen21SourceSha256": "0bcdab294bb1cb1e7da6e39f7911e4e631123bcc35bea48963b20e99b9811718",
+    "priorIndependentReviewSha256": "9243a59f62b454ff34ded2c3db272aa84a30f34a07a64139df683c6fe0ff171c",
+    "relationship": "Separate later configuration delta; prior90second actualPG test was not rerun or claimed for this eight-file snapshot.",
+    "newSqlChanges": false
+  },
+  "limitations": [
+    "Pure/source and bounded-loopback tests only; no actual composed app/controller HTTP operation, signed service/session/browser flow, Docker/image build, PostgreSQL, S3 or restore qualification.",
+    "Root new composed harness is outside this report and was still being authored.",
+    "No scientific/domain/rights/admission/physical/action or production authorization granted."
+  ],
+  "unresolvedMaterialFindings": [],
+  "artifactSha256": {
+    "/tmp/orphic-controller-port-independent-source.json": "62f2aa7f7a6485601b19dad47fc52684057dfcf8a1bef0aa08b19717e6177d86",
+    "/tmp/orphic-controller-port-independent-final-source.json": "72164423cf6ec541044fe52d2fb96dcdac7805aad07e37b5be33416c6cd38924",
+    "/tmp/orphic-controller-port-original-test-failures.json": "13cad642123c113d0983c4dbc0e05ee7e9ca9641ca7ec72ef619aca89f3e9e7c",
+    "/tmp/orphic-controller-port-before-controller-compose-endpoints.test.ts.txt": "215c42d09d2fb64e6ceee4be416c6fa686910bb38af789b08995b8abc552d029",
+    "/tmp/orphic-controller-port-before-acquisition-control.test.ts.txt": "f37974465dff6ac5e17b72c791f9d6d738e8ed92efbb2bc437f321a5915e802c",
+    "/tmp/orphic-controller-port-independent-tests.log": "e1fcac7d068e4fb75d3753647629b03c1f1ae33274a4ac0f7bc5e4da22734378",
+    "/tmp/orphic-controller-port-independent-tsc.log": "da86f0159ecbf4de2a286378c48e4afcbb14533fee61d5b7f0adabcc2acb9361",
+    "/tmp/orphic-controller-port-independent-fixed-tests.log": "8b7e436d424ffee1275a74888844d753b70623b24e889ce11987e384406a8d4a",
+    "/tmp/orphic-controller-port-independent-fixed-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-controller-port-coupling-evidence.json": "31e1596c341f4bc24b08f75e071a56fd611f3d5256cd6d29ff66b47da4d55c7b",
+    "/tmp/orphic-controller-port-coupling-probe.py": "76248ae7f6ec7084c4441be2228676d55e5f04d40a13a68e0e4a562629fc93c6",
+    "/tmp/orphic-controller-port-scope-evidence.json": "6fa95d56b3ef37e73bb1e38e73a2434394cba7859c75aa3c7e8c1cf26db6b470",
+    "/tmp/orphic-controller-port-scope-probe.cjs": "292dcdd83b8cf868e173fa7ee5de4186b2c82e09e75e53c47abacceeeabba20b"
+  },
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false,
+  "admission": "UNADMITTED"
+}

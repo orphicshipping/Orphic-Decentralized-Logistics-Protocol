@@ -1,0 +1,26 @@
+✔ control revisions include enablement and interval without changing the existing acquired stream (8.212662ms)
+✔ unsupported adapter, arbitrary URL parameters, over-budget controls and unmatched evidence refuse (1.137076ms)
+✔ page custody preserves exact CRLF, zero and null and derives attempt-independent identities (3.337241ms)
+✔ only matching signed controller plan scope can operate a lease (0.312523ms)
+✔ controller configuration cannot enable external HTTP source URLs or inject endpoint query/path credentials (0.861705ms)
+✔ dedicated token file rotates, refuses links, unsafe modes and malformed/non-UTF8 bytes (36.536602ms)
+✔ controller resumes captured pages without refetch and completes after actual collaborator confirmation (3.633091ms)
+✔ budget exhaustion preserves head by reporting PARTIAL, and rate limiting records bounded retry without refetch (5.463625ms)
+✔ owned loopback source supplies deterministic bounded USGS pages through actual HTTP (68.028421ms)
+✔ actual HTTP retry classification keeps429/5xx transient even with HTML, but malformed successful UTF8/JSON is a permanent source rejection (33.577655ms)
+✔ controller reports the broker's terminal dead-letter state instead of claiming a further retry after its attempt budget (0.716165ms)
+✔ a successful HTTP completion reply cannot report success for the wrong run or a still-leased run (3.237304ms)
+✔ both canonical controller endpoints reach the declared application listener and pass their real configuration contracts (2.422852ms)
+✔ local workflow enablement reaches the application while each controller still rejects a missing local opt-in (0.375573ms)
+✔ fixed driver advances owned work and requires the durable two-child terminal outcome (4.546479ms)
+✔ wrong run, missing committed children, bad occurrence and changed leases never become a successful driver result (3.935385ms)
+✔ transient429 preserves one owned lease and obeys bounded retry while control fencing stops progression (2.84277ms)
+✔ held and failed outer occurrences stay distinct, and invalid local endpoint/scope configuration is refused (2.088992ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1725.960733

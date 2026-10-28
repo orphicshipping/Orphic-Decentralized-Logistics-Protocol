@@ -8,7 +8,7 @@ export type WorkflowControllerConfig={api:string;tokenFile:string;tenantId:strin
 export function loadWorkflowControllerConfig(env:NodeJS.ProcessEnv=process.env):WorkflowControllerConfig{
   if(env.PILOT_LOCAL_REHEARSAL!=="true"||env.PILOT_WORKFLOW_LOCAL!=="true")throw Error("The fixed workflow runner is an explicitly local profile.")
   const url=new URL(env.PILOT_WORKFLOW_API??"")
-  if(url.username||url.password||url.search||url.hash||url.pathname!=="/api/pilot/workflows"||(url.protocol!=="https:"&&!(url.protocol==="http:"&&(url.hostname==="127.0.0.1"||url.hostname==="app"&&url.port==="3000"))))throw Error("A fixed private/local workflow API path is required.")
+  if(url.username||url.password||url.search||url.hash||url.pathname!=="/api/pilot/workflows"||(url.protocol!=="https:"&&!(url.protocol==="http:"&&(url.hostname==="127.0.0.1"||url.hostname==="app"&&url.port==="4317"))))throw Error("A fixed private/local workflow API path is required.")
   const tokenFile=env.PILOT_WORKFLOW_TOKEN_FILE
   if(!tokenFile||!tokenFile.startsWith("/")||tokenFile.includes("\0"))throw Error("A dedicated absolute workflow service token-file path is required.")
   const tenantId=env.PILOT_TENANT_ID??"";if(!/^[A-Za-z0-9][A-Za-z0-9_-]{1,62}$/.test(tenantId))throw Error("A bounded configured workflow tenant is required.")

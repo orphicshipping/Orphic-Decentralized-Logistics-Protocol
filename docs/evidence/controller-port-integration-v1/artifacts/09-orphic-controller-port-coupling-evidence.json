@@ -1,0 +1,23 @@
+{
+  "contract": "pilot.controller-listener-independent-yaml-probe.v1",
+  "result": "passed-pure-source-coupling",
+  "applicationPort": "4317",
+  "endpoints": {
+    "acquisition-controller": {
+      "variable": "PILOT_ACQUISITION_API",
+      "api": "http://app:4317/api/pilot/acquisition"
+    },
+    "workflow-controller": {
+      "variable": "PILOT_WORKFLOW_API",
+      "api": "http://app:4317/api/pilot/workflows"
+    }
+  },
+  "applicationFlagDefaults": {
+    "PILOT_LOCAL_REHEARSAL": "false",
+    "PILOT_ACQUISITION_SYNTHETIC": "false",
+    "PILOT_WORKFLOW_LOCAL": "false"
+  },
+  "dockerfileSha256": "2ac1b24ff912ee0e20489ce5836521828197b37aa0c2bc87edfa3f53b1fd027e",
+  "composeSha256": "66d0ecbf1965be2e796272295ae94311555583fd6bdfafa335403dac5a2a579f",
+  "scope": "Actual PyYAML merged Compose service maps and Dockerfile source, no Compose engine/container/HTTP claim."
+}

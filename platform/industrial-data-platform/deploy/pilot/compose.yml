@@ -373,6 +373,7 @@ services:
       <<: *pilot-environment
       PILOT_LOCAL_REHEARSAL: ${PILOT_LOCAL_REHEARSAL:-false}
       PILOT_ACQUISITION_SYNTHETIC: ${PILOT_ACQUISITION_SYNTHETIC:-false}
+      PILOT_WORKFLOW_LOCAL: ${PILOT_WORKFLOW_LOCAL:-false}
       PILOT_SERVICE_ID: pilot-api
       PILOT_APP_DRAIN_MS: "20000"
       PILOT_DATABASE_URL_FILE: /run/secrets/postgres_api_url
@@ -681,7 +682,7 @@ services:
       PILOT_LOCAL_REHEARSAL: "true"
       PILOT_ACQUISITION_SYNTHETIC: "true"
       PILOT_ACQUISITION_BUILTIN_FIXTURE: "true"
-      PILOT_ACQUISITION_API: http://app:3000/api/pilot/acquisition
+      PILOT_ACQUISITION_API: http://app:4317/api/pilot/acquisition
       PILOT_ACQUISITION_TOKEN_FILE: /run/secrets/acquisition_controller_token
       PILOT_ACQUISITION_PLAN_ID: ${PILOT_ACQUISITION_PLAN_ID:-synthetic-huron-usgs}
       PILOT_TENANT_ID: ${PILOT_TENANT_ID:?set PILOT_TENANT_ID}
@@ -711,7 +712,7 @@ services:
     environment:
       PILOT_LOCAL_REHEARSAL: "true"
       PILOT_WORKFLOW_LOCAL: "true"
-      PILOT_WORKFLOW_API: http://app:3000/api/pilot/workflows
+      PILOT_WORKFLOW_API: http://app:4317/api/pilot/workflows
       PILOT_WORKFLOW_TOKEN_FILE: /run/secrets/workflow_controller_token
       PILOT_WORKFLOW_PLAN_ID: ${PILOT_WORKFLOW_PLAN_ID:-synthetic-loadcell-mass}
       PILOT_TENANT_ID: ${PILOT_TENANT_ID:?set PILOT_TENANT_ID}
