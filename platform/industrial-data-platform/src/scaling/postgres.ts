@@ -1,3 +1,5 @@
+import type { WorkflowEnqueueFence } from "../pilot/workflow-compute-binding"
+import { corridorWorkflowSchemaSql } from "../pilot/corridor-workflow-schema"
 import { workflowSchemaSql } from "../pilot/workflow-schema"
 import { computeAttemptSchemaSql } from "./attempt-schema"
 import type { ComputeAttemptEvent, ComputeAttemptHistory } from "./attempt-history"
@@ -24,7 +26,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0012"
+export const SCALE_SCHEMA_VERSION = "0013"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -2746,6 +2748,7 @@ ${observationReadSchemaSql(SCALE_SCHEMA)}
 ${surfaceReadSchemaSql(SCALE_SCHEMA)}
 ${readDenialSchemaSql(SCALE_SCHEMA)}
 ${computeAttemptSchemaSql(SCALE_SCHEMA)}
+${corridorWorkflowSchemaSql(SCALE_SCHEMA)}
 
 ALTER TABLE ${SCALE_SCHEMA}.worker_contract_binding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
@@ -3053,7 +3056,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('0010'), ('0011'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('0010'), ('0011'), ('0012'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -3475,6 +3478,7 @@ export class PostgresComputeStore {
     payload: unknown
     priority?: number
     maxAttempts?: number
+    workflowFence?: WorkflowEnqueueFence
     now?: Date
   }): Promise<{ duplicate: boolean; job: ComputeJob }> {
     const inputObservationIds = normalizeComputeInputIds(input.inputObservationIds)
@@ -3493,6 +3497,7 @@ export class PostgresComputeStore {
       try {
         return await this.transaction(async (client) => {
           await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+          await client.query("SELECT set_config('app.workflow_enqueue_fence', $1, true)", [input.workflowFence ? JSON.stringify(input.workflowFence) : ""])
           const result = await client.query(
             `SELECT capability.duplicate, (capability.job_record).*
              FROM ${SCALE_SCHEMA}.api_enqueue_compute_job_v1(
@@ -3518,6 +3523,9 @@ export class PostgresComputeStore {
         })
       } catch (error) {
         const code = (error as { code?: unknown }).code
+        if (code === "P1603") throw new FoundationError("workflow-stale-lease", "The exact parent lease cannot authorize this child insertion.", 409)
+        if (code === "P1602") throw new FoundationError("workflow-child-binding", "The corridor child selection or retained support differs.", 409)
+        if (code === "P1613") throw new FoundationError("workflow-budget", "The absolute corridor child reservation is exhausted.", 409)
         if (code === "P2001") throw new FoundationError("tenant-quota", `Tenant ${input.tenantId} has no compute quota.`)
         if (code === "P2002") throw new FoundationError("payload-limit", "The compute payload exceeds the tenant limit.", 413)
         if (code === "P2003") throw new FoundationError("backpressure", "The tenant compute queue is at its configured bound.", 429)
@@ -3529,6 +3537,7 @@ export class PostgresComputeStore {
     }
     return this.transaction(async (client) => {
       await client.query("SELECT set_config('app.tenant_id', $1, true)", [input.tenantId])
+          await client.query("SELECT set_config('app.workflow_enqueue_fence', $1, true)", [input.workflowFence ? JSON.stringify(input.workflowFence) : ""])
       await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [input.tenantId])
       const prior = await client.query(
         `SELECT * FROM ${SCALE_SCHEMA}.compute_job WHERE tenant_id = $1 AND idempotency_key = $2`,

@@ -1,0 +1,20 @@
+{
+  "contract": "pilot.corridor-completed-child-failure-independent-probe.v1",
+  "result": "fixed-in-declared-pure-scope",
+  "source": {
+    "path": "/workspace/orphic-capability-platform/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+    "sha256": "622034363151ff3d581acd48e6980b8d5a4df2e789f2e22864b10ef795544214"
+  },
+  "outcome": {
+    "declaredImage": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "selectedImage": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "validOuterResultDigest": true,
+    "parentAction": "fail-run",
+    "parentState": "failed",
+    "completedChildren": 1
+  },
+  "requestedFailureTransition": "fail-run",
+  "neededFailureTransition": "fail-run-preserving-completed-child",
+  "scope": "Actual copied broker/reference queue. Read port injects object-integrity after child completion; transition port models the installed SQL immutable-step refusal. No actual SQL rejection or persisted failure claimed.",
+  "productionAuthorized": false
+}

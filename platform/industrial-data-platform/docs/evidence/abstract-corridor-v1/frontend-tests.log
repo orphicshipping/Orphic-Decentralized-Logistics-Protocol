@@ -1,0 +1,22 @@
+✔ terminal maps explicit time, recipient and exact action scopes to bounded existing APIs (2.774161ms)
+✔ terminal refuses ambiguous dates, extra arguments, arbitrary URLs and shell dispatch (1.332773ms)
+✔ staged requests preserve zero/null/absence and refuse duplicate or foreign tenant data (1.603351ms)
+✔ tenant epochs abort pending work and reject even an A→B→A response (0.583336ms)
+✔ constructing and staging a control client makes no requests; actual requests rotate identity and bind purpose (31.899025ms)
+✔ client refuses unsafe destinations, hidden read bodies, delivery without release intent and foreign responses (1.401579ms)
+✔ delivery inspection accepts its bounded payload while other views retain smaller limits and error sessions stay explicit (17.637432ms)
+✔ fresh exports retain the exact inspected scope and recipient purpose without sending cached results (1.096685ms)
+✔ export confirmation performs a new authenticated read and refuses newly revoked access (1.480157ms)
+✔ read and MCP staging bind explicit purposes and MCP responses retain tenant checks (1.231707ms)
+✔ observation commands and fresh exports retain exact immutable identity without storage paths (0.952121ms)
+✔ a refused read reports its bounded custody reference without accepting a header as permission (0.642796ms)
+✔ acquisition control stays inside exact staged writes and purpose-bound plan inspection (0.944112ms)
+✔ fixed workflows are exposed as staged exact controls and purpose-bound plan/run inspection (1.012136ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.710148

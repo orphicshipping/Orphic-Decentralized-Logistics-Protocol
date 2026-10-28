@@ -1,0 +1,181 @@
+{
+  "report": "/tmp/orphic-corridor-independent-review.json",
+  "reportSha256": "9243a59f62b454ff34ded2c3db272aa84a30f34a07a64139df683c6fe0ff171c",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-corridor-frozen-source-final.json",
+      "sha256": "0bcdab294bb1cb1e7da6e39f7911e4e631123bcc35bea48963b20e99b9811718",
+      "bytes": 2825
+    },
+    {
+      "path": "/tmp/orphic-corridor-frozen-source-initial.json",
+      "sha256": "c3e92c3a5428a751198336a9bef0a817e3c27a453dc6cd0ba0b5d4376af66689",
+      "bytes": 2696
+    },
+    {
+      "path": "/tmp/orphic-corridor-independent-pg-source-freeze.json",
+      "sha256": "eb403a8ad7227a8280ced20885bbb3b493a8d727134e5e47aa578557462dee79",
+      "bytes": 2696
+    },
+    {
+      "path": "/tmp/orphic-corridor-independent-frozen-tests.log",
+      "sha256": "6522c6ab050a52d2d66ee486cbbeb66faa1c690073c87199cdbbb82d41110554",
+      "bytes": 2642
+    },
+    {
+      "path": "/tmp/orphic-corridor-independent-real-pg-tests.log",
+      "sha256": "e4b3305886a3304276e9f3100e6412acdfe1ee11654193f8b3c83b55124786ee",
+      "bytes": 1331
+    },
+    {
+      "path": "/tmp/orphic-corridor-independent-final21-native-tests.log",
+      "sha256": "a3cd9fabbd4a8263e3dc173a3aadfb7a71c9c8d5f782f27d44e3b02bf1fbee15",
+      "bytes": 2779
+    },
+    {
+      "path": "/tmp/orphic-corridor-independent-final90-pg-tests.log",
+      "sha256": "53b75cafe62e233040176b9c8deee69d9588ce57bfb483a127b032d6eb1b65ac",
+      "bytes": 1968
+    },
+    {
+      "path": "/tmp/orphic-corridor-independent-final-pg-postflight.json",
+      "sha256": "dd734e64580ef0d21558d25b548132a3a0c6fef697e0c4f80ef3204303c7893d",
+      "bytes": 2317
+    },
+    {
+      "path": "/tmp/orphic-corridor-independent-final-source-stability.json",
+      "sha256": "895be157b5a004fc3947f03088fedfb4a69ee81f09a57408f62977b4af251451",
+      "bytes": 151
+    },
+    {
+      "path": "/tmp/orphic-corridor-partial-before-evidence.json",
+      "sha256": "6f9fedf39a1fb4c8b8a41e3ac7f9938c8fe80d5313efe5a05f11ecde95be1b35",
+      "bytes": 851
+    },
+    {
+      "path": "/tmp/orphic-corridor-partial-before-probe.cjs",
+      "sha256": "b6edfeb238390cd34688bec24ab828f3b2d1d904ba8131f20467709f952f8643",
+      "bytes": 3173
+    },
+    {
+      "path": "/tmp/orphic-corridor-before-review.ts",
+      "sha256": "7d16ee9c4098ea76c8e01fbd9fd5d85e5f719cd18bb4720be1a016cb91ac5e0f",
+      "bytes": 17912
+    },
+    {
+      "path": "/tmp/orphic-corridor-before-source.json",
+      "sha256": "4c3ba604740415e9b6986088530fd921d0596815e1fd3a20e78140657ea378db",
+      "bytes": 344
+    },
+    {
+      "path": "/tmp/orphic-corridor-partial-fixed-evidence.json",
+      "sha256": "fd495f181e4527a451670b01666eae107b117ef99f4c9f101b3c68778df60e70",
+      "bytes": 692
+    },
+    {
+      "path": "/tmp/orphic-corridor-partial-fixed-probe.cjs",
+      "sha256": "2f5046321db8d3f0b559aa783c2929be8bb6270dd5978ee467ded87040187639",
+      "bytes": 3265
+    },
+    {
+      "path": "/tmp/orphic-corridor-enqueue-fence-evidence.json",
+      "sha256": "76925a8a0d2a53adde6b00d9a307c43998c479cec08fe44479c5469d9a2e95f3",
+      "bytes": 1151
+    },
+    {
+      "path": "/tmp/orphic-corridor-enqueue-fence-probe.cjs",
+      "sha256": "5953521e34c2e23c9b73520f757b9555008358062293b0cae37ff088e8ccc7e2",
+      "bytes": 3838
+    },
+    {
+      "path": "/tmp/orphic-corridor-missing-native-evidence.json",
+      "sha256": "313b24a0f37871e7aae12532933737c0975dedef9e71e0c388f857516dcbec9c",
+      "bytes": 1203
+    },
+    {
+      "path": "/tmp/orphic-corridor-missing-native-probe.cjs",
+      "sha256": "640eb9c8f1b8d74d60007f912698957aa8ea9906a349d83deb5d8f88f51b36de",
+      "bytes": 5876
+    },
+    {
+      "path": "/tmp/orphic-corridor-missing-native-final-probe.log",
+      "sha256": "286e1ec3512db54cf3f10e5d9d2db5d46b9e225a1fe8a0c2ad73a02b2437440f",
+      "bytes": 1068
+    },
+    {
+      "path": "/tmp/orphic-corridor-native-custody-evidence.json",
+      "sha256": "a09e67f42112230be61491b0bdb73975a1158ba80df569210e734b954d659254",
+      "bytes": 1404
+    },
+    {
+      "path": "/tmp/orphic-corridor-result-image-before-evidence.json",
+      "sha256": "43c9e8c942d8ce5f0cfa701240fd548e5128e0dba34c4c403ae114fba5e52e47",
+      "bytes": 1692
+    },
+    {
+      "path": "/tmp/orphic-corridor-result-image-before-probe.cjs",
+      "sha256": "7b8def7a2f3157ac8d69fa3aa0154d808713fa8b2bb07bc90b258afce2025f56",
+      "bytes": 4729
+    },
+    {
+      "path": "/tmp/orphic-corridor-before-image-broker.ts",
+      "sha256": "092e83529c986481c7a90c4088518618febe30deeb12529d9ca66ed3cc107e29",
+      "bytes": 11814
+    },
+    {
+      "path": "/tmp/orphic-corridor-before-image-source.json",
+      "sha256": "88ef53a07a3f8d7730f1f670fd324757bcbf4bbfd9b10cde872e76549c6e85e8",
+      "bytes": 313
+    },
+    {
+      "path": "/tmp/orphic-corridor-result-image-fixed-evidence.json",
+      "sha256": "a31d53878f7dcf39be8bef93e7d54969149b3eabe18d032b7182aa4f7190f262",
+      "bytes": 1591
+    },
+    {
+      "path": "/tmp/orphic-corridor-result-image-fixed-probe.cjs",
+      "sha256": "63ddc198a65c44a3ec02de498dac82f2893ad38756f23f16be5ca3bf43f1c2ae",
+      "bytes": 4974
+    },
+    {
+      "path": "/tmp/orphic-corridor-completed-failure-before-evidence.json",
+      "sha256": "eaa86875474ab0c5ca1afcf2d3c42a22c0f8a927645587efb8c694fdea7c58c4",
+      "bytes": 1180
+    },
+    {
+      "path": "/tmp/orphic-corridor-completed-failure-before-probe.cjs",
+      "sha256": "352dbb058af0cafae0e5a44ec076af03af3090774cef4b957747195f0501d3e9",
+      "bytes": 5484
+    },
+    {
+      "path": "/tmp/orphic-corridor-completed-failure-fixed-evidence.json",
+      "sha256": "5988a0573a8ba6f3337db50de60bfc7554228176e04014e8279e361fec84f244",
+      "bytes": 1060
+    },
+    {
+      "path": "/tmp/orphic-corridor-completed-failure-fixed-probe.cjs",
+      "sha256": "8f7151462331db792c345740e7fc834617d768334aae37f57dc83dca16b42a69",
+      "bytes": 5594
+    },
+    {
+      "path": "/tmp/orphic-corridor-author-pg-first.log",
+      "sha256": "0bd32f555b8a27ef9b2d7d90cc9af328da0c7475029c7447898b99fc483bd37f",
+      "bytes": 3859
+    },
+    {
+      "path": "/tmp/orphic-corridor-author-pg-second.log",
+      "sha256": "7e0944af1080096b8c668d029b39f9716693c2ef2060f0a59c7c89eb566304f0",
+      "bytes": 2033
+    },
+    {
+      "path": "/tmp/orphic-corridor-author-pg-third.log",
+      "sha256": "a1d32ef3441799fabde7a65cde0c33689e574eadc050fff4d9430643b8500fe0",
+      "bytes": 4162
+    },
+    {
+      "path": "/tmp/orphic-corridor-capability-census-evidence.json",
+      "sha256": "374e36c56e9dbe5fc16dd0b20bd67889d7a6a0eeaf5ef7785660234cc659d074",
+      "bytes": 945
+    }
+  ]
+}

@@ -167,6 +167,8 @@ function open(view: View, operation?: string): void {
       panel.append(el('h3', 'Exact-action review status'), digest, button('Inspect reviews', () => run(`reviews ${digest.value}`)), el('p', 'Review requests use the separate reviewer service and its authenticated role. Current policy separates service capabilities; it does not enforce distinct human reviewers.', 'os-note'));
       target.value = 'review'; panel.append(editorPanel);
     } else {
+      const plan = field('Workflow plan ID'), parentRun = field('Workflow run ID');
+      panel.append(el('h3', 'Parent workflow evidence'), plan, parentRun, button('Inspect parent evidence', () => run(`workflow-run ${plan.value} ${parentRun.value}`)), el('p', 'Inspect the retained parent definition, child jobs, handoffs and result/failure occurrences. Use each child job ID for its protected attempt history. Solver success, candidate checking, independent validation and admission remain separate. Fresh export rechecks the same parent scope.', 'os-note'));
       const job = field('Compute job ID'); panel.append(el('h3', 'Runs and service readiness'), job, button('Run status', () => run(`status ${job.value}`)), button('Retained result', () => run(`result ${job.value}`)), button('Gateway health', () => run('health')),
         el('p', 'Shadow evaluation is the existing bounded Huron South / PE-HD-4360 workflow. It stays held and does not authorize dispatch or universal corridor execution.', 'os-note'), editorPanel);
     }

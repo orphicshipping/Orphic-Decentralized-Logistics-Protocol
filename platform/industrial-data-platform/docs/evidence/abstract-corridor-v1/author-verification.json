@@ -1,0 +1,141 @@
+{
+  "contract": "capability.abstract-corridor-author-verification.v1",
+  "timestampUtc": "2026-10-28T12:27:15.647192+00:00",
+  "baseCommit": "caa82a2a2ac10f3d20a19564f055c362aa0d018f",
+  "sourceFreeze": {
+    "file": "frozen-source.json",
+    "files": 21,
+    "sha256": "0bcdab294bb1cb1e7da6e39f7911e4e631123bcc35bea48963b20e99b9811718"
+  },
+  "workflow": "abstract-corridor-assessment.v1",
+  "schemaVersion": "0013",
+  "catalog": {
+    "capabilityDefinitions": 99,
+    "implementationBindings": 100,
+    "enabledSemanticProfiles": 4,
+    "unresolvedSemanticProfiles": 95
+  },
+  "finalPolicy": {
+    "maximumDistinctChildJobs": 5,
+    "maximumAttemptsPerChild": 3,
+    "maximumTotalComputeAttempts": 15,
+    "cpuReservation": "3 * (sum(four declared stage CPU budgets) + largest stage CPU budget)",
+    "memoryReservation": "2 * largest stage memory budget, allowing one old unaccepted child to overlap its resumed generation",
+    "deadline": "Initial absolute run deadline; never refreshed on corridor resume",
+    "massResumeBehavior": "UNCHANGED",
+    "gpuAuthorization": false,
+    "sourceRights": "UNRESOLVED",
+    "independentValidation": "UNRESOLVED",
+    "domainQualification": "UNRESOLVED",
+    "admission": "UNADMITTED",
+    "physicalAuthorization": false
+  },
+  "checks": {
+    "ownedPostgresAndGuardedCpu": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": "author-real-deadline.log",
+      "genuinelyElapsedDeadlineMs": 90447,
+      "databaseTimestampsMutated": false,
+      "realFailedJuliaAttempts": 3,
+      "expiredAttempts": 3,
+      "expiredNumericalHandlersInvoked": 0,
+      "committedRustReruns": 0,
+      "orphanStanding": "UNACCEPTED",
+      "orphanRecoverySameJob": true,
+      "actualDistinctJobs": 5,
+      "sixthRequestActualGuards": [
+        "IDEMPOTENCY_DUPLICATE_REPLY",
+        "TERMINAL_PARENT_FENCE"
+      ],
+      "counterSaturationClaimed": false,
+      "staleEnqueueFenceRefusals": 4,
+      "expandedAttemptsRefused": true,
+      "expiredResumeRefused": true,
+      "committedRetainedCorruption": "PARENT_FAILED_WITH_EXISTING_COMPLETED_HISTORY_PRESERVED",
+      "scope": "Real PostgreSQL owners/queue/attempt ledger and guarded Rust/Julia/Node; immutable in-memory object port, no S3 or signed HTTP"
+    },
+    "compatibility": {
+      "passed": 79,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "Separate PostgreSQL scaling case not enabled in this no-DB suite",
+      "log": "author-compatibility.log",
+      "includesAllOriginal96NodeMethods": true,
+      "actualNativeRuntimes": [
+        "Python STAC",
+        "Rust AABB",
+        "Julia corridor",
+        "Julia covariance",
+        "Node isolated"
+      ]
+    },
+    "backendTypeScript": {
+      "exitCode": 0,
+      "log": "author-tsc.log"
+    },
+    "focusedBackendEslint": {
+      "exitCode": 0,
+      "maxWarnings": 0,
+      "log": "author-eslint.log"
+    },
+    "frontendTypeScript": {
+      "exitCode": 0,
+      "log": "frontend-tsc.log"
+    },
+    "frontendControlPanelTests": {
+      "passed": 14,
+      "failed": 0,
+      "log": "frontend-tests.log"
+    },
+    "frontendBorrowedBackendLint": {
+      "passed": false,
+      "preexistingUnusedWarnings": [
+        "active",
+        "result",
+        "Json"
+      ],
+      "log": "frontend-borrowed-lint-preexisting-warnings.log",
+      "unrelatedSourceCleanupPerformed": false
+    },
+    "gitDiffCheck": {
+      "exitCode": 0,
+      "scope": "All21 reviewed source files and other staged files, excluding three byte-exact raw assertion logs with emitted whitespace-only lines"
+    },
+    "postflight": {
+      "file": "author-pg-postflight.json",
+      "remainingGeneratedDatabases": 0,
+      "runtimeRolesUnprivileged": true,
+      "credentialsReadOrRotated": false
+    }
+  },
+  "reviewFixes": {
+    "retainedImage": {
+      "before": "image-regression-before.log",
+      "after": "image-regression-after.log",
+      "wrongOrNullImageWithValidRetainedOuterDigestRefused": true
+    },
+    "committedRetainedFailure": "Existing fail-run preserves prior COMPLETED steps; pending-child errors use fail-step",
+    "nativePartiality": "Actual Julia coverage and missing-source status propagate independently of original caller partiality",
+    "enqueueFence": "Parent token/owner/attempt is transaction-local, never part of immutable child payload or kernel input"
+  },
+  "history": "Historical c3e92/eb403 draft source receipts, original conservative8/24 proof, SQL/test-fixture failures and first90s assertion mismatch are retained separately. They do not qualify the final21-file5/15 implementation. The first90s run correctly refused resume but its test expected raw SQL text instead of the existing workflow-held error code; the final test repeated real elapsed time without shortcuts.",
+  "limits": [
+    "No Docker, S3, signed HTTP/browser-session, deployed-image, GPU, source-rights/domain/field qualification or physical action was exercised by this feature proof.",
+    "Resource reservations bind declared implementations and attempt counts/timeouts; they are not measured host CPU/RSS or image attestation.",
+    "Numerical feasibility and same-implementation candidate recomputation do not establish independent validation or admission.",
+    "Root owns fresh merged0013 backup/restore/image qualification; earlier0012 release receipts are not rewritten."
+  ],
+  "independentReview": {
+    "status": "PASS_WITHIN_DECLARED_SOURCE_HOST_AND_OWNED_POSTGRES_SCOPE",
+    "report": "independent-review.json",
+    "sha256": "9243a59f62b454ff34ded2c3db272aa84a30f34a07a64139df683c6fe0ff171c",
+    "finalSourceFiles": 21,
+    "sourceAndNativeTestsPassed": 21,
+    "ownedPostgresTestsPassed": 3,
+    "postgresSkipped": 0,
+    "genuinelyElapsedDeadlineTerminalProofMs": 90438
+  },
+  "production": "NO-GO"
+}

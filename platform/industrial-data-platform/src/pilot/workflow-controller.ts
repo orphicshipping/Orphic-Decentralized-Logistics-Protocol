@@ -1,3 +1,4 @@
+import { CORRIDOR_WORKFLOW } from "./corridor-workflow"
 import { setTimeout as delay } from "node:timers/promises"
 import { FoundationError } from "../foundation/canonical"
 import { callPilotService, PilotServiceHttpError } from "./acquisition-controller"
@@ -55,7 +56,7 @@ function assertRun(value:Record<string,unknown>,lease:WorkflowLease,states:strin
   if(run.state!=="leased"&&run.state!=="queued"&&(typeof run.latestOccurrenceDigest!=="string"||!/^sha256:[a-f0-9]{64}$/.test(run.latestOccurrenceDigest)))throw new FoundationError("workflow-driver-contract","A terminal workflow reply needs its durable occurrence digest.",409)
   if(run.state==="succeeded"){
     const steps=value.steps
-    if(!Array.isArray(steps)||[0,1].some(index=>!steps.some((raw:unknown)=>{if(!raw||typeof raw!=="object"||!("index"in raw)||raw.index!==index||!("stage"in raw)||raw.stage!=="COMPLETED"||!("body"in raw))return false;const body=workflowObject(raw.body);return typeof body.jobId==="string"&&typeof body.outputDigest==="string"&&/^[a-f0-9]{64}$/.test(body.outputDigest)&&Boolean(body.derived)})))throw new FoundationError("workflow-driver-contract","A successful workflow reply needs both committed child results.",409)
+    if(!Array.isArray(steps)||(workflowObject(value.definition).workflow===CORRIDOR_WORKFLOW?[0,1,2,3]:[0,1]).some(index=>!steps.some((raw:unknown)=>{if(!raw||typeof raw!=="object"||!("index"in raw)||raw.index!==index||!("stage"in raw)||raw.stage!=="COMPLETED"||!("body"in raw))return false;const body=workflowObject(raw.body);return typeof body.jobId==="string"&&typeof body.outputDigest==="string"&&/^[a-f0-9]{64}$/.test(body.outputDigest)&&Boolean(body.derived)})))throw new FoundationError("workflow-driver-contract","A successful workflow reply needs every fixed committed child result.",409)
   }
   if(run.state==="leased"){
     const current=validateWorkflowLease(value.lease)

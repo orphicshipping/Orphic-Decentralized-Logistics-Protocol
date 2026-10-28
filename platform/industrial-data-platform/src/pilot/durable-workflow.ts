@@ -1,3 +1,4 @@
+import { CORRIDOR_WORKFLOW, validateCorridorDefinition, type CorridorDefinition, type CorridorIndex } from "./corridor-workflow"
 import { canonical, FoundationError, hashCanonical } from "../foundation/canonical"
 import type { CalibrationAffineRequest, MeasurementInstrumentationReceipt } from "../scientific/measurement-instrumentation"
 import { MEASUREMENT_TRANSFORMATIONS } from "../scientific/measurement-instrumentation"
@@ -21,15 +22,16 @@ export type MassWorkflowDefinition = {
   sourceEvidence: WorkflowReference[]
 }
 export type WorkflowLease = { runId: string; revision: number; attempt: number; leaseToken: string }
-export type WorkflowStep = {
-  index: 0 | 1; generation: number; stage: "ENQUEUED" | "COMPLETED" | "FAILED"
+export type WorkflowDefinition = MassWorkflowDefinition | CorridorDefinition
+export type WorkflowStep<I extends number = 0 | 1> = {
+  index: I; generation: number; stage: "ENQUEUED" | "COMPLETED" | "FAILED"
   body: { jobId: string; request: WorkflowReference; sourceEvidence: WorkflowReference[]; payloadDigest: string; inputDigest: string; outputDigest?: string; derived?: WorkflowReference; scientificStatus?: string; handoffStatus?: string | null; errorCode?: string }
 }
 export type WorkflowRunState = "queued" | "leased" | "succeeded" | "held" | "failed" | "cancelled"
-export type WorkflowRunView = {
-  claimed?: boolean; reason?: string; definition: MassWorkflowDefinition; definitionDigest: string; declaration: WorkflowReference
-  lease: WorkflowLease | null; run: { runId: string; revision: number; attempt: number; generation: number; state: WorkflowRunState; latestOccurrenceDigest: string | null }
-  steps: WorkflowStep[]
+export type WorkflowRunView<D extends WorkflowDefinition = MassWorkflowDefinition> = {
+  claimed?: boolean; reason?: string; definition: D; definitionDigest: string; declaration: WorkflowReference
+  lease: WorkflowLease | null; run: { runId: string; revision: number; attempt: number; generation: number; state: WorkflowRunState; latestOccurrenceDigest: string | null; deadlineAt?: string }
+  steps: WorkflowStep<D extends MassWorkflowDefinition ? 0 | 1 : CorridorIndex>[]
 }
 export type WorkflowHandoff = { contract: "pilot.mass-handoff.v1"; definitionDigest: string; calibrationContentDigest: string | null; status: "READY" | "HELD"; reasons: string[]; correctedValue: number | null; correctedCovariance: number[][] | null; declaredCompatibilitySatisfied: boolean; physicalCompatibilityEstablished: false; measurementSupportEstablished: false; authoritative: false }
 export const workflowDigest = (value: unknown) => `sha256:${hashCanonical(value)}`
@@ -40,12 +42,16 @@ export function workflowKeys(value: unknown, required: readonly string[], option
   if (required.some(key => !Object.hasOwn(v, key)) || Object.keys(v).some(key => ![...required, ...optional].includes(key))) fail("shape", "Unknown or missing workflow field.")
   return v
 }
-export function validateWorkflowDefinition(tenantId: string, value: unknown): MassWorkflowDefinition {
+export function validateWorkflowDefinition(tenantId: string, value: MassWorkflowDefinition): MassWorkflowDefinition
+export function validateWorkflowDefinition(tenantId: string, value: CorridorDefinition): CorridorDefinition
+export function validateWorkflowDefinition(tenantId: string, value: unknown): WorkflowDefinition
+export function validateWorkflowDefinition(tenantId: string, value: unknown): WorkflowDefinition {
+  if(value && typeof value === "object" && (value as Record<string,unknown>).workflow === CORRIDOR_WORKFLOW) return validateCorridorDefinition(tenantId,value)
   // Retention preflight supplies the shared finite JSON/depth/descriptor/size
   // rules without creating storage or executing a numerical calculation.
   createRetainedObservationEnvelope(tenantId, { id: "workflow-definition-preflight", tenantId, definition: value })
   const v = workflowKeys(value, ["contract", "workflow", "planId", "enabled", "controllerServiceId", "calibration", "measurementSemantics", "model", "bounds", "sourceEvidence"])
-  if (v.contract !== "pilot.durable-workflow-definition.v1" || v.workflow !== MASS_WORKFLOW || typeof v.enabled !== "boolean") fail("contract", "Only the versioned fixed calibrated-mass workflow is installed.")
+  if (v.contract !== "pilot.durable-workflow-definition.v1" || v.workflow !== MASS_WORKFLOW || typeof v.enabled !== "boolean") fail("contract", "Only the installed closed workflow contracts are accepted.")
   workflowId(v.planId); workflowId(v.controllerServiceId)
   const sources = retainedObservationReferences(v.sourceEvidence)
   if (!sources.length || sources.length > 16) fail("sources", "A workflow requires one to16 exact retained sources.")

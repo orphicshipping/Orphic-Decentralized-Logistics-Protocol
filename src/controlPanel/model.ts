@@ -24,7 +24,7 @@ method <operation-id>         Inspect a loaded method and open its workbench
 status <job-id>               Read retained run status
 result <job-id>               Inspect a retained result; never replay it
 observation <id> <sha256:digest>   Inspect one exact retained observation
-workflow <plan-id>            Inspect the fixed workflow definition and recent run history
+workflow <plan-id>            Inspect an installed closed workflow definition and recent run history
 workflow-run <plan-id> <run-id>   Inspect durable child steps and failure/result occurrences
 acquisition <plan-id>         Inspect acquisition control, runs and installed checkpoints
 state <entity> <validAt> <knownAt>   Reconstruct state at two explicit UTC instants

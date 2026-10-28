@@ -1,0 +1,36 @@
+{
+  "contract": "pilot.corridor-result-image-independent-probe.v1",
+  "result": "fixed-in-declared-pure-scope",
+  "source": {
+    "path": "/workspace/orphic-capability-platform/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+    "sha256": "622034363151ff3d581acd48e6980b8d5a4df2e789f2e22864b10ef795544214"
+  },
+  "outcomes": [
+    {
+      "declaredImage": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selectedImage": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "validOuterResultDigest": true,
+      "parentAction": "complete-step",
+      "parentState": "leased",
+      "completedChildren": 1
+    },
+    {
+      "declaredImage": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "selectedImage": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "validOuterResultDigest": true,
+      "parentAction": "fail-step",
+      "parentState": "failed",
+      "completedChildren": 0
+    },
+    {
+      "declaredImage": null,
+      "selectedImage": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "validOuterResultDigest": true,
+      "parentAction": "fail-step",
+      "parentState": "failed",
+      "completedChildren": 0
+    }
+  ],
+  "scope": "Pure actual corridor broker and shared retained result validator, reference queue and reconstructed valid spatial fixture. Outer result digest is recomputed and queue-bound; no native execution or database tampering claimed.",
+  "productionAuthorized": false
+}

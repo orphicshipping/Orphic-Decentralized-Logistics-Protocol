@@ -1,0 +1,48 @@
+✖ schema0013 shared owner enforces actual corridor retries/resume/deadline/source reservations and retains0012 attempts (618.609645ms)
+{"case":"workflow-capability-and-quiescence","result":"passed","auditFailureRolledBackControlFenceAndOccurrence":true,"activeWritersDetected":1,"coordinationSourceReferencesOnly":true}
+{"case":"owned-workflow-capability-cleanup","databaseRemoved":true}
+✔ workflow capabilities enforce real fences, fixed method order, budget/shape refusal, atomic audit and complete backup quiescence (601.683052ms)
+{"case":"workflow-resume-admission-bound","result":"passed","activeLimit":8,"refusalAtomic":true,"resumeAfterCapacityReleased":true}
+✔ failed workflow resume shares the tenant active-run admission bound and refuses atomically (485.270443ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2764.775666
+
+✖ failing tests:
+
+test at tests/corridor-workflow-store.test.ts:2:1996
+✖ schema0013 shared owner enforces actual corridor retries/resume/deadline/source reservations and retains0012 attempts (618.609645ms)
+  error: operator does not exist: boolean -> unknown
+      at /tmp/orphic-backend-cache-20261028/node_modules/pg/lib/client.js:694:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async <anonymous> (/workspace/orphic-capability-platform/platform/industrial-data-platform/src/scaling/postgres.ts:3501:26)
+      at async PostgresComputeStore.transaction (/workspace/orphic-capability-platform/platform/industrial-data-platform/src/scaling/postgres.ts:4382:22)
+      at async PostgresComputeStore.enqueue (/workspace/orphic-capability-platform/platform/industrial-data-platform/src/scaling/postgres.ts:3498:16)
+      at async Object.submit (/workspace/orphic-capability-platform/platform/industrial-data-platform/tests/corridor-workflow-store.test.ts:49:315)
+      at async advanceCorridorWorkflow (/workspace/orphic-capability-platform/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts:53:20)
+      at async TestContext.<anonymous> (/workspace/orphic-capability-platform/platform/industrial-data-platform/tests/corridor-workflow-store.test.ts:56:8)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 1500,
+    severity: 'ERROR',
+    code: '42883',
+    detail: undefined,
+    hint: 'No operator matches the given name and argument types. You might need to add explicit type casts.',
+    position: undefined,
+    internalPosition: '116',
+    internalQuery: "jsonb_typeof(b->'supportingEvidence') IS DISTINCT FROM 'array' OR NOT(b->'supportingEvidence' @> refs AND refs @> b->'supportingEvidence')\n  OR EXISTS(SELECT 1 FROM jsonb_array_elements(b->'parameters'->'sourceEvidence') x WHERE NOT(b->'supportingEvidence' @> jsonb_build_array(x-'objectKey')))",
+    where: `PL/pgSQL function scale_runtime.guard_corridor_child_enqueue_v1() line 35 at IF\nSQL statement "INSERT INTO scale_runtime.compute_job\n    (id, tenant_id, contract_id, contract_version, idempotency_key, input_digest, parameter_digest,\n     input_observation_ids, payload, payload_bytes, input_ready, priority, state, attempt, max_attempts,\n     available_at, created_at, updated_at)\n  VALUES (\n    job_id_value, tenant_id_value, contract_id_value, contract_version_value,\n    idempotency_key_value, input_digest_value, parameter_digest_value,\n    input_observation_ids_value, payload_value, payload_bytes_value,\n    NOT (\n      contract_id_value = 'decision.settlement-capture'\n      AND contract_version_value = 'decision.settlement-capture.v1'\n    ),\n    priority_value,\n    'queued', 0, max_attempts_value, now_at, now_at, now_at\n  )\n  RETURNING *"\nPL/pgSQL function scale_runtime.api_enqueue_compute_job_v1(text,text,text,text,text,text,text,text[],text,integer,integer) line 116 at SQL statement`,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'parse_oper.c',
+    line: '647',
+    routine: 'op_error'
+  }

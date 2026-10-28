@@ -1,0 +1,22 @@
+{
+  "platform/industrial-data-platform/docs/abstract-corridor-workflow.md": "11fcefd01421e7e08f1aa9336a6d217bcf59cebc16be612d176e7608d72c6727",
+  "platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts": "cf811f912343c418176018bb03e90eca8e123f1589506bf27b1ee431d7439aa8",
+  "platform/industrial-data-platform/src/pilot/corridor-workflow-schema.ts": "4471b9b9f72329ab997cf03415a5d4ce076f22d10dc2b4e605f53295d6cf9225",
+  "platform/industrial-data-platform/src/pilot/corridor-workflow.ts": "7b4af168d33dfb04d30773b5eaf885f03cd03e5691b93c95e34f6e12b9fc65a1",
+  "platform/industrial-data-platform/src/pilot/durable-workflow.ts": "a281b34c495e7d718fd6ddc17e0cb23fc5fa981d154076001f1e62d8e4f58790",
+  "platform/industrial-data-platform/src/pilot/governed-compute.ts": "a04e178d0ecf72f7183f35c1d4d10445ec9b2cdf16d869b29992aacf4d48d917",
+  "platform/industrial-data-platform/src/pilot/governed-write.ts": "d9147c7a1baba31d6d8b275eacfc3200c6ab87ab75b3ea923ef32dbb6882f812",
+  "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "bfd13515bf070ffc47bba4ff8f9d3631dd44dc5b4a167d17f6cd9f7f7a2d12c7",
+  "platform/industrial-data-platform/src/pilot/workflow-broker.ts": "90459fc55368be0859e7f855eebe50fffe9ff3b2a2a4569fb88aabc18f98fbf1",
+  "platform/industrial-data-platform/src/pilot/workflow-compute-binding.ts": "6150e9a903d46103e1bf559ab9070e21be55c3ac83232486a56b06ab06d49013",
+  "platform/industrial-data-platform/src/pilot/workflow-controller.ts": "01199cdc78b585f583dbc878ca7802d55f9e46c7be52326813c6b02db452fde9",
+  "platform/industrial-data-platform/src/pilot/workflow-schema.ts": "7f51e5d96c094f62a45f4109bdb097b49f37293de1ef2280d2e55a85cdfceb9e",
+  "platform/industrial-data-platform/src/scaling/postgres.ts": "df515d57b644fdea243b704ddf40116ed179bbeeb874eb354d96e285ebe3fc90",
+  "platform/industrial-data-platform/src/scaling/worker.ts": "b4d12f502406d56e02754195ec7a42fc6373fe144e564ddd210d819fe9cae250",
+  "platform/industrial-data-platform/tests/corridor-workflow-store.test.ts": "bc3a4af3b9f82bb14cf402dd5ee917f1ac99711b622cccca0668eb5cff43cd0e",
+  "platform/industrial-data-platform/tests/corridor-workflow.test.ts": "9aeeed5239946e2c5b0371dd34b77057a94906a441a592b6d2f7cab2bab7e701",
+  "platform/industrial-data-platform/tests/fixtures/corridor-workflow.ts": "7b78f1f8494899ae082cfa91b404e3c99d6e72b162bf9aa6101a1b790516ad92",
+  "platform/industrial-data-platform/tests/workflow-store.test.ts": "6f3e41131dd34c5af70a14743f0dfc9666f757fdefe349a12c0daff612f1ff63",
+  "src/controlPanel/main.ts": "0b7c830b3ebe146c7ef42d89f90e259fd177aff00f5da3d7cb4454a86d848502",
+  "src/controlPanel/model.ts": "5e95823111bd3a756766963080b21229c56d61ac62b88698c3305f5ea22022c8"
+}

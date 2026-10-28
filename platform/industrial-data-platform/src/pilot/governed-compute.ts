@@ -277,12 +277,13 @@ export async function verifyRetainedSourceEvidence(
     const capability = capabilityJobBinding({ payload: submission.payload })
     const originalPayload = { ...submission.payload }
     delete originalPayload[CAPABILITY_MARKER]
+    delete originalPayload._workflow
     if (capability && canonical(capability.request.requestEvidence) !== canonical(reference)) {
       throw new FoundationError("compute-request-evidence", "Native capability request custody differs from its immutable retained reference.", 409)
     }
     const expected = capability
       ? { id: reference.observationId, contract: "pilot.capability-request.v1", tenantId, request: originalPayload }
-      : createOperationsRequestObservation(reference.observationId, tenantId, submission.payload)
+      : createOperationsRequestObservation(reference.observationId, tenantId, originalPayload)
     if (canonical(retained.observation) !== canonical(expected)) {
       throw new FoundationError("compute-request-evidence", "The submitted operational values differ from their immutable retained request claim.", 409)
     }

@@ -1,0 +1,25 @@
+{
+  "contract": "pilot.corridor-native-input-custody-independent.v1",
+  "actualRustBinary": {
+    "path": "/workspace/orphic-real-time-system/platform/industrial-data-platform/rust/spatial-index/target/debug/evidence-spatial-index",
+    "sha256": "544deb3dc5cc17de413439936366d9c0f61ec3bb2cf54efe26dffccd76549744",
+    "bytes": 1429008,
+    "sourceMatchesPrimary": {
+      "rust/spatial-index/Cargo.toml": true,
+      "rust/spatial-index/Cargo.lock": true,
+      "rust/spatial-index/src/main.rs": true
+    },
+    "buildReproductionClaimed": false
+  },
+  "juliaEntrySha256": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75",
+  "juliaProjectSha256": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15",
+  "juliaManifestSha256": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8",
+  "guardianSourceSha256": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+  "guardianCacheManifest": {
+    "contract": "pilot.process-guardian.v1",
+    "sourceSha256": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+    "binarySha256": "a05c08ebf2217f767dac4686ead7c9a622b24e760ca3a656882837283950eec6"
+  },
+  "guardianBinarySha256": "a05c08ebf2217f767dac4686ead7c9a622b24e760ca3a656882837283950eec6",
+  "scope": "Executed host binaries and unchanged source custody; no immutable image/reproducible-build or scientific qualification."
+}

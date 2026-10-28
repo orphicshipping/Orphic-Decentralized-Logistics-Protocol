@@ -1,0 +1,12 @@
+Warning: React version was set to "detect" in eslint-plugin-react settings, but the "react" package is not installed. Assuming latest React version for linting.
+
+/workspace/orphic-capability-platform/src/controlPanel/main.ts
+  20:5   warning  'active' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  20:81  warning  'result' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/orphic-capability-platform/src/controlPanel/model.ts
+  2:15  warning  'Json' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+
+ESLint found too many warnings (maximum: 0).

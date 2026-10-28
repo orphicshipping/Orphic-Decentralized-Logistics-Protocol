@@ -1,0 +1,28 @@
+✔ closed corridor retains compatible mass contract, exact scenario/mapping support and bounded installed stages (74.887388ms)
+✔ missing or incomplete explicit mappings hold without manufacturing samples, coordinates or route durations (29.531375ms)
+✔ partial/conflicting source claims survive the mapped routing handoff and cannot yield whole-model admission (18.344935ms)
+✔ actual native projection partiality remains distinct from caller declarations and holds the parent (11.236261ms)
+✔ missing mapping reaches a retained parent HELD outcome with no compute children and unresolved validation/admission (15.176143ms)
+✔ absolute deadline and all immutable child/runtime/support commitments refuse rebinding before numerical execution (15.417548ms)
+✔ an actually expired queued child never reaches a numerical handler; cancelled parents cannot advance (310.966542ms)
+✔ real guarded Rust/Julia/Node children produce one exact abstract parent assessment and retained candidate-check trail (10817.829652ms)
+✔ fixed workflow actually feeds retained affine correction and full variance into the existing Joseph estimator (9.238532ms)
+✔ missing/unknown unit, frame, clock, time, model and covariance semantics HOLD without creating an estimator request (15.258789ms)
+✔ calibration partiality, unknown inputs and explicit zero covariance remain retained and conservatively held (3.31902ms)
+✔ a handoff cannot be reused after its exact definition changes and receipts cannot replace source/result bindings (2.347257ms)
+✔ child custody identities survive lease restarts and distinguish only explicit failed-step retry generations (0.496938ms)
+✔ definitions reject arbitrary child graphs, foreign tenants, unrelated inputs and oversized structures (1.771091ms)
+✔ fixed driver advances owned work and requires the durable two-child terminal outcome (4.490407ms)
+✔ wrong run, missing committed children, bad occurrence and changed leases never become a successful driver result (3.424547ms)
+✔ transient429 preserves one owned lease and obeys bounded retry while control fencing stops progression (1.860781ms)
+✔ held and failed outer occurrences stay distinct, and invalid local endpoint/scope configuration is refused (3.059721ms)
+✔ workflow read/export/MCP preserve exact plan/run selectors and cannot bypass the source API or become an object/dossier/graph (2.715522ms)
+✔ invalid supervised workflow configuration exits promptly with nonzero status and no retained server handle (860.3057ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14707.185135

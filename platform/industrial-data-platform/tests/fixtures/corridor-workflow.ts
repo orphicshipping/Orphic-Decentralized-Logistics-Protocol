@@ -1,0 +1,24 @@
+import { configuredCapabilityRuntimeCatalog } from "../../src/capabilities/runtime-catalog"
+import { registerTransformation } from "../../src/scaling/contracts"
+import { CORRIDOR_STEPS, CORRIDOR_WORKFLOW, corridorBinding, corridorDigest, type CorridorDefinition, type CorridorScenario, type CorridorMapping } from "../../src/pilot/corridor-workflow"
+import { repoRoot } from "../support"
+
+export function corridorFixture(){
+ const tenantId="tenant-corridor",rawIds=["sample-left","sample-right"],unknown={datum:"UNKNOWN",height:"UNKNOWN",epoch:"UNKNOWN"} as const
+ const image=`sha256:${"a".repeat(64)}`,specs=configuredCapabilityRuntimeCatalog(repoRoot,{PILOT_NODE_IMAGE_DIGEST:image,PILOT_RUST_IMAGE_DIGEST:image,PILOT_JULIA_IMAGE_DIGEST:image})
+ const bindings=CORRIDOR_STEPS.map(stage=>corridorBinding(registerTransformation(specs.find(s=>s.id===stage.id)!)))
+ const source={sourceObservationIds:rawIds,partial:false,conflictsWith:[]}
+ const scenario:CorridorScenario={id:"abstract-scenario",tenantId,contract:"pilot.abstract-corridor-scenario.v1",source,
+  spatialSemantics:{scope:"ABSTRACT_2D_AABB",axisUnits:["abstract-coordinate","abstract-coordinate"],axes:["x","y"],frame:"ABSTRACT-2D:CORRIDOR",...unknown,time:"NOT_APPLICABLE_STATIC_BOUNDS",universeCoverage:"UNKNOWN"},
+  corridorSemantics:{scope:"SAMPLED_CORRIDOR_1D",positionUnit:"abstract-corridor-coordinate",utilizationUnit:"1",uncertaintyUnit:"1",delayUnit:"h",frame:"LINEAR-REFERENCE:ABSTRACT:CORRIDOR",...unknown,axes:"ONE_DECLARED_LINEAR_REFERENCE",time:"STATIC_SCENARIO_NO_EPOCH",support:"INTERPOLATE_ONLY_WITHIN_OBSERVED_SUPPORT"},
+  spatial:{frame:"ABSTRACT-2D:CORRIDOR",items:rawIds.map((sourceId,i)=>({id:`item-${i}`,frame:"ABSTRACT-2D:CORRIDOR",bounds:{minX:i,minY:0,maxX:i+1,maxY:1},sourceIds:[sourceId]})),query:{frame:"ABSTRACT-2D:CORRIDOR",bounds:{minX:0,minY:0,maxX:2,maxY:1}}},
+  corridor:{id:"delay-scenario",corridor:"abstract-route-scenario",frame:"LINEAR-REFERENCE:ABSTRACT:CORRIDOR",sourceIds:rawIds,observations:[{sourceId:rawIds[0],position:0,utilization:.5,uncertainty:0},{sourceId:rawIds[1],position:10,utilization:1,uncertainty:0}],targets:[5,10],parameters:{threshold:.5,feedback:0,exponent:2,baseDelayHours:1,ensembleSize:16,randomSeed:7}},
+  routing:{contract:"routing.vehicle-routing.request.v1",tenantId,operationId:"abstract-routing",action:"SEARCH",inputObservationIds:rawIds,measurementSupportEstablished:false,timeBasis:{originUTC:"2026-10-28T00:00:00.000Z",unit:"s",windows:"service-start-inclusive"},
+   matrix:{id:"scenario-duration-matrix",locationIds:["depot","delivery"],travelSeconds:[[{lower:0,upper:0},null],[null,{lower:0,upper:0}]],access:[["open","open"],["open","open"]],partial:false,sourceObservationIds:rawIds},
+   vehicles:[{id:"vehicle",startLocationId:"depot",endLocationId:"depot",departureSeconds:0,latestReturnSeconds:10000,capacity:{massG:100,volumeCm3:100},initialLoad:{massG:0,volumeCm3:0},capabilities:[],sourceObservationIds:rawIds}],
+   jobs:[{id:"delivery-job",locationId:"delivery",serviceSeconds:0,timeWindow:{start:0,end:5000},loadChange:{massG:0,volumeCm3:0},requiredCapabilities:[],sourceObservationIds:rawIds}],shipments:[],evidence:{partial:false,conflictsWith:[]},candidate:null,budget:{maxSearchNodes:1000}}}
+ const mapping:CorridorMapping={id:"abstract-mapping",tenantId,contract:"pilot.abstract-corridor-mapping.v1",scenarioDigest:corridorDigest(scenario),source:structuredClone(source),policy:"EXPLICIT_ABSTRACT_SCENARIO_P10_P90_OUTWARD_SECONDS_V1",spatialFrame:"ABSTRACT-2D:CORRIDOR",corridorFrame:"LINEAR-REFERENCE:ABSTRACT:CORRIDOR",...unknown,sampleItems:rawIds.map((sourceId,i)=>({itemId:`item-${i}`,sourceId})),targetArcs:[{target:5,from:"depot",to:"delivery"},{target:10,from:"delivery",to:"depot"}],interpretation:"DECLARED_SCENARIO_QUANTILE_BAND_NOT_PHYSICAL_OR_ROBUST_BOUND"}
+ const raw=rawIds.map(id=>({id,tenantId,partial:false,value:null})),scenarioRef={observationId:scenario.id,observationDigest:corridorDigest(scenario)},mappingRef={observationId:mapping.id,observationDigest:corridorDigest(mapping)}
+ const definition:CorridorDefinition={contract:"pilot.durable-workflow-definition.v1",workflow:CORRIDOR_WORKFLOW,planId:"abstract-corridor-plan",enabled:true,controllerServiceId:"workflow-controller",scenario:scenarioRef,mapping:mappingRef,acquisition:null,implementations:bindings,bounds:{maxLeaseAttempts:3,maxResumes:1,maxDurationMs:180000,maxChildJobs:5,maxComputeAttempts:15,reservedCpuMillis:3*(bindings.reduce((n,b)=>n+b.resources.cpuMillis,0)+Math.max(...bindings.map(b=>b.resources.cpuMillis))),peakMemoryMiB:2*Math.max(...bindings.map(b=>b.resources.memoryMiB))},sourceEvidence:[...raw.map(v=>({observationId:v.id,observationDigest:corridorDigest(v)})),scenarioRef,mappingRef].sort((a,b)=>a.observationId.localeCompare(b.observationId))}
+ return{tenantId,scenario,mapping,definition,raw,specs}
+}

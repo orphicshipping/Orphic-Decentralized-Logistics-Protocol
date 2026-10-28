@@ -1,3 +1,4 @@
+import { workflowAttemptTimeout } from "../pilot/workflow-compute-binding"
 import { FoundationError } from "../foundation/canonical"
 import { transformationKey, type RegisteredTransformation, type TransformationRegistry } from "./contracts"
 import type { ComputeJob } from "./queue"
@@ -56,7 +57,7 @@ export class ComputeWorker {
     try {
       if (!leaseToken) throw new FoundationError("compute-lease", "The compute queue returned a lease without a fencing token.", 409)
       const spec = this.registry.resolve(leased.contractId, leased.contractVersion)
-      const attemptTimeoutMs = capabilityAttemptTimeout(leased, spec)
+      const attemptTimeoutMs = Math.min(capabilityAttemptTimeout(leased, spec), workflowAttemptTimeout(leased, spec))
       const handler = this.handlers.get(transformationKey(spec.id, spec.version))
       if (!handler) throw new FoundationError("worker-handler-missing", `No handler is registered for ${spec.id}@${spec.version}.`)
       const heartbeat = beginLeaseHeartbeat(this.queue, leased.id, this.workerId, leaseToken, this.heartbeatIntervalMs)
@@ -72,6 +73,7 @@ export class ComputeWorker {
         await heartbeat.stop()
       }
       capabilityAttemptTimeout(leased, spec)
+      workflowAttemptTimeout(leased, spec)
       const completed = await boundedTransition(
         () => this.queue.complete(leased.id, this.workerId, leaseToken, output),
         this.transitionDeadlineMs,

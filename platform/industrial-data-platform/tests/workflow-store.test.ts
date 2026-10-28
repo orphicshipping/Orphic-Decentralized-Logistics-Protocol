@@ -5,7 +5,7 @@ import test from "node:test"
 import { Pool } from "pg"
 import { FoundationError } from "../src/foundation/canonical"
 import { workflowDigest, type MassWorkflowDefinition, type WorkflowRunView } from "../src/pilot/durable-workflow"
-import { PostgresComputeStore } from "../src/scaling/postgres"
+import { PostgresComputeStore, SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import { dropLocalRehearsalDatabase } from "../scripts/local-database-cleanup"
 import { massWorkflowFixture } from "./fixtures/durable-workflow"
 
@@ -61,7 +61,7 @@ test("workflow capabilities enforce real fences, fixed method order, budget/shap
   await assert.rejects(api.workflowControl(tenantId,subject,service,"enqueue-step",{planId,lease,index:1,generation:0,record}),code("workflow-held"))
   await assert.rejects(api.workflowControl(tenantId,subject,service,"enqueue-step",{planId,lease,index:0,generation:0,record}),code("workflow-conflict"))
   const backupSource=await readFile(new URL("../scripts/pilot-backup.sh",import.meta.url),"utf8"),checkpointSql=backupSource.match(/checkpoint_sql="([\s\S]*?)"\n\ncapture_checkpoint/)?.[1]!.replaceAll('\\"','"');assert.ok(checkpointSql)
-  const checkpoint=(await owner.pool.query(checkpointSql)).rows[0].json_build_object;assert.equal(checkpoint.contract,"pilot.backup-checkpoint.v4");assert.equal(checkpoint.schemaVersion,"0012");assert.equal(checkpoint.activeWorkflows,1);assert.equal(checkpoint.workflowDefinitionCount,2);assert.equal(checkpoint.workflowRunCount,1);assert.equal(checkpoint.workflowStepCount,0);assert.equal(checkpoint.workflowOccurrenceCount,1);assert.ok(checkpoint.workflowWatermark)
+  const checkpoint=(await owner.pool.query(checkpointSql)).rows[0].json_build_object;assert.equal(checkpoint.contract,"pilot.backup-checkpoint.v4");assert.equal(checkpoint.schemaVersion,SCALE_SCHEMA_VERSION);assert.equal(checkpoint.activeWorkflows,1);assert.equal(checkpoint.workflowDefinitionCount,2);assert.equal(checkpoint.workflowRunCount,1);assert.equal(checkpoint.workflowStepCount,0);assert.equal(checkpoint.workflowOccurrenceCount,1);assert.ok(checkpoint.workflowWatermark)
   const before=(await owner.pool.query("SELECT (SELECT count(*) FROM scale_runtime.workflow_definition_revision)::int definitions,(SELECT count(*) FROM scale_runtime.workflow_occurrence)::int occurrences,(SELECT count(*) FROM scale_runtime.audit_log)::int audits")).rows[0]
   await owner.pool.query("CREATE FUNCTION public.reject_workflow_audit() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN IF NEW.action='workflow.configure' THEN RAISE EXCEPTION 'fixture-audit-rejected';END IF;RETURN NEW;END$$;CREATE TRIGGER reject_workflow_audit BEFORE INSERT ON scale_runtime.audit_log FOR EACH ROW EXECUTE FUNCTION public.reject_workflow_audit()")
   definition.enabled=false;await assert.rejects(api.workflowControl(tenantId,subject,null,"configure",draft(definition,2)),/fixture-audit-rejected/)

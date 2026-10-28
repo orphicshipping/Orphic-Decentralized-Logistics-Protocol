@@ -1,4 +1,4 @@
-/** One fixed two-step workflow operating in the existing coordination schema. */
+/** Closed mass and abstract corridor workflows share the existing coordination authority. */
 export function workflowSchemaSql(s:string):string {
  if(s!=="scale_runtime")throw Error("Unexpected workflow schema.")
  return `
@@ -17,10 +17,12 @@ CREATE TABLE IF NOT EXISTS ${s}.workflow_run (
 );
 CREATE INDEX IF NOT EXISTS workflow_run_plan ON ${s}.workflow_run(tenant_id,plan_id,created_at DESC);
 CREATE TABLE IF NOT EXISTS ${s}.workflow_step (
- tenant_id text NOT NULL,run_id text NOT NULL,step_index integer NOT NULL CHECK(step_index IN (0,1)),generation integer NOT NULL CHECK(generation BETWEEN 0 AND 3),
+ tenant_id text NOT NULL,run_id text NOT NULL,step_index integer NOT NULL CHECK(step_index IN (0,1,2,3)),generation integer NOT NULL CHECK(generation BETWEEN 0 AND 3),
  stage text NOT NULL CHECK(stage IN ('ENQUEUED','COMPLETED','FAILED')),job_id text NOT NULL REFERENCES ${s}.compute_job(id),body jsonb NOT NULL,
  recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),PRIMARY KEY(tenant_id,run_id,step_index,generation,stage),FOREIGN KEY(tenant_id,run_id) REFERENCES ${s}.workflow_run(tenant_id,run_id)
 );
+ALTER TABLE ${s}.workflow_step DROP CONSTRAINT IF EXISTS workflow_step_step_index_check;
+ALTER TABLE ${s}.workflow_step ADD CONSTRAINT workflow_step_step_index_check CHECK(step_index IN (0,1,2,3));
 CREATE TABLE IF NOT EXISTS ${s}.workflow_occurrence (
  tenant_id text NOT NULL,run_id text NOT NULL,sequence integer NOT NULL CHECK(sequence BETWEEN 1 AND 32),kind text NOT NULL,
  value jsonb NOT NULL,digest text NOT NULL CHECK(digest~'^sha256:[a-f0-9]{64}$'),recorded_at timestamptz NOT NULL,
@@ -62,6 +64,9 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS
  'currentControl',(SELECT jsonb_build_object('revision',c.revision,'enabled',c.definition->'enabled','controllerServiceId',c.definition->'controllerServiceId') FROM ${s}.workflow_definition_revision c WHERE c.tenant_id=t AND c.plan_id=r.plan_id ORDER BY revision DESC LIMIT 1),
  'run',jsonb_build_object('runId',r.run_id,'revision',r.revision,'state',r.state,'attempt',r.attempt,'generation',r.generation,'createdAt',r.created_at,'updatedAt',r.updated_at,'deadlineAt',r.deadline_at,'leaseUntil',r.lease_until),
  'steps',COALESCE((SELECT jsonb_agg(jsonb_build_object('index',x.step_index,'generation',x.generation,'stage',x.stage,'body',x.body) ORDER BY x.step_index,x.generation,x.recorded_at,x.stage) FROM ${s}.workflow_step x WHERE x.tenant_id=t AND x.run_id=r.run_id),'[]'::jsonb),
+ 'childJobs',COALESCE((SELECT jsonb_agg(jsonb_build_object('jobId',j.id,'index',j.payload->'_workflow'->'index','generation',j.payload->'_workflow'->'generation','state',j.state,'attempt',j.attempt,'inputDigest',j.input_digest,'outputDigest',j.output_digest,
+ 'acceptance',CASE WHEN EXISTS(SELECT 1 FROM ${s}.workflow_step accepted WHERE accepted.tenant_id=t AND accepted.run_id=r.run_id AND accepted.job_id=j.id AND accepted.stage='COMPLETED') THEN 'ACCEPTED_CHILD' ELSE 'UNACCEPTED' END,
+ 'statusRead',jsonb_build_object('kind','compute','jobId',j.id,'include','status')) ORDER BY j.payload->'_workflow'->>'index',j.payload->'_workflow'->>'generation',j.id) FROM ${s}.compute_job j WHERE j.tenant_id=t AND j.payload->'_workflow'->>'runId'=r.run_id AND j.payload->'_workflow'->>'definitionDigest'=d.digest),'[]'::jsonb),
  'occurrences',COALESCE((SELECT jsonb_agg(x.value ORDER BY x.sequence) FROM ${s}.workflow_occurrence x WHERE x.tenant_id=t AND x.run_id=r.run_id),'[]'::jsonb),'standing','UNADMITTED','authoritative',false,'physicalCompatibilityEstablished',false,'executionAuthorized',false)
  FROM ${s}.workflow_run r JOIN ${s}.workflow_definition_revision d ON d.tenant_id=r.tenant_id AND d.plan_id=r.plan_id AND d.revision=r.revision WHERE r.tenant_id=t AND r.run_id=i) END
 $workflow_status$;
@@ -104,6 +109,37 @@ BEGIN
  IF op='configure' THEN
   IF NOT ${s}.product_keys_v1(v,ARRAY['declaration','definition','definitionDigest','expectedRevision','planId']) OR jsonb_typeof(v->'expectedRevision') IS DISTINCT FROM 'number' OR (v->'expectedRevision')::text!~'^[0-9]{1,4}$' THEN RAISE EXCEPTION 'Invalid workflow definition revision.' USING ERRCODE='22023';END IF;
   definition_value:=v->'definition';
+  IF definition_value->>'workflow'='abstract-corridor-assessment.v1' THEN
+   IF NOT ${s}.product_keys_v1(definition_value,ARRAY['acquisition','bounds','contract','controllerServiceId','enabled','implementations','mapping','planId','scenario','sourceEvidence','workflow'])
+    OR definition_value->>'contract' IS DISTINCT FROM 'pilot.durable-workflow-definition.v1' OR definition_value->>'planId' IS DISTINCT FROM p
+    OR jsonb_typeof(definition_value->'enabled') IS DISTINCT FROM 'boolean' OR COALESCE(definition_value->>'controllerServiceId','')!~'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$'
+    OR v->>'definitionDigest' IS DISTINCT FROM 'sha256:'||${s}.product_hash_v1(definition_value)
+    OR NOT ${s}.product_keys_v1(definition_value->'bounds',ARRAY['maxChildJobs','maxComputeAttempts','maxDurationMs','maxLeaseAttempts','maxResumes','peakMemoryMiB','reservedCpuMillis'])
+    OR EXISTS(SELECT 1 FROM jsonb_each(definition_value->'bounds') x WHERE jsonb_typeof(x.value)<>'number' OR x.value::text!~'^[0-9]{1,9}$')
+    OR (definition_value->'bounds'->>'maxLeaseAttempts')::integer NOT BETWEEN 1 AND 5
+    OR (definition_value->'bounds'->>'maxDurationMs')::integer NOT BETWEEN 90000 AND 900000
+    OR definition_value->'bounds'->>'maxResumes' IS DISTINCT FROM '1' OR definition_value->'bounds'->>'maxChildJobs' IS DISTINCT FROM '5' OR definition_value->'bounds'->>'maxComputeAttempts' IS DISTINCT FROM '15'
+    OR jsonb_typeof(definition_value->'sourceEvidence') IS DISTINCT FROM 'array' OR jsonb_typeof(definition_value->'implementations') IS DISTINCT FROM 'array' OR jsonb_array_length(definition_value->'implementations')<>4
+    OR NOT ${s}.product_keys_v1(v->'declaration',ARRAY['observationDigest','observationId']) OR COALESCE(v->'declaration'->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$'
+   THEN RAISE EXCEPTION 'Invalid closed corridor definition.' USING ERRCODE='22023';END IF;
+   IF EXISTS(SELECT 1 FROM jsonb_array_elements(definition_value->'implementations') WITH ORDINALITY b(value,n)
+    WHERE NOT ${s}.product_keys_v1(b.value,ARRAY['id','imageDigest','resources','runtime','specDigest','version'])
+    OR b.value->>'id' IS DISTINCT FROM (ARRAY['spatial.rtree','projection.corridor-delay.julia','routing.vehicle-routing','routing.vehicle-routing'])[b.n::integer]
+    OR b.value->>'version' IS DISTINCT FROM (ARRAY['spatial.rtree.v1','projection.corridor-delay.julia.v1','routing.vehicle-routing.v1','routing.vehicle-routing.v1'])[b.n::integer]
+    OR b.value->>'runtime' IS DISTINCT FROM (ARRAY['rust','julia','node','node'])[b.n::integer]
+    OR NOT EXISTS(SELECT 1 FROM ${s}.transformation_contract c WHERE c.contract_id=b.value->>'id' AND c.contract_version=b.value->>'version' AND c.spec_digest=b.value->>'specDigest'
+     AND c.spec->>'imageDigest'=b.value->>'imageDigest' AND c.spec->'resources'=b.value->'resources' AND c.spec->'resources'->>'gpuCount'='0' AND c.spec->>'network'='none'))
+    OR (definition_value->'bounds'->>'reservedCpuMillis')::bigint IS DISTINCT FROM (SELECT 3*(sum((x->'resources'->>'cpuMillis')::bigint)+max((x->'resources'->>'cpuMillis')::bigint)) FROM jsonb_array_elements(definition_value->'implementations') x)
+    OR (definition_value->'bounds'->>'peakMemoryMiB')::bigint IS DISTINCT FROM (SELECT 2*max((x->'resources'->>'memoryMiB')::bigint) FROM jsonb_array_elements(definition_value->'implementations') x)
+   THEN RAISE EXCEPTION 'Unregistered corridor implementation or resource reservation.' USING ERRCODE='P1602';END IF;
+   IF NOT ${s}.product_keys_v1(definition_value->'scenario',ARRAY['observationDigest','observationId'])
+    OR NOT(definition_value->'sourceEvidence' @> jsonb_build_array(definition_value->'scenario'))
+    OR(definition_value->'mapping'<>'null'::jsonb AND (NOT ${s}.product_keys_v1(definition_value->'mapping',ARRAY['observationDigest','observationId']) OR NOT(definition_value->'sourceEvidence' @> jsonb_build_array(definition_value->'mapping'))))
+    OR(definition_value->'acquisition'<>'null'::jsonb AND (NOT ${s}.product_keys_v1(definition_value->'acquisition',ARRAY['checkpointDigest','planId','revision','runId']) OR NOT EXISTS(
+     SELECT 1 FROM ${s}.acquisition_checkpoint a WHERE a.tenant_id=t AND a.plan_id=definition_value->'acquisition'->>'planId' AND a.digest=definition_value->'acquisition'->>'checkpointDigest'
+     AND a.value->>'runId'=definition_value->'acquisition'->>'runId' AND a.value->'revision'=definition_value->'acquisition'->'revision')))
+   THEN RAISE EXCEPTION 'Corridor scenario/mapping/acquisition custody differs.' USING ERRCODE='P1602';END IF;
+  ELSE
   IF NOT ${s}.product_keys_v1(definition_value,ARRAY['bounds','calibration','contract','controllerServiceId','enabled','measurementSemantics','model','planId','sourceEvidence','workflow'])
    OR definition_value->>'contract' IS DISTINCT FROM 'pilot.durable-workflow-definition.v1' OR definition_value->>'workflow' IS DISTINCT FROM 'calibrated-mass.v1'
    OR definition_value->>'planId' IS DISTINCT FROM p OR jsonb_typeof(definition_value->'enabled') IS DISTINCT FROM 'boolean'
@@ -116,6 +152,7 @@ BEGIN
    OR jsonb_typeof(definition_value->'calibration') NOT IN ('object','null') OR jsonb_typeof(definition_value->'sourceEvidence') IS DISTINCT FROM 'array'
    OR NOT ${s}.product_keys_v1(v->'declaration',ARRAY['observationDigest','observationId']) OR COALESCE(v->'declaration'->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$'
   THEN RAISE EXCEPTION 'Invalid workflow definition binding.' USING ERRCODE='22023';END IF;
+  END IF;
   IF jsonb_array_length(definition_value->'sourceEvidence') NOT BETWEEN 1 AND 16 OR EXISTS(SELECT 1 FROM jsonb_array_elements(definition_value->'sourceEvidence') x WHERE NOT ${s}.product_keys_v1(x,ARRAY['observationDigest','observationId']) OR COALESCE(x->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$' OR COALESCE(x->>'observationId','')!~'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$') THEN RAISE EXCEPTION 'Invalid workflow sources.' USING ERRCODE='22023';END IF;
   IF rev>0 AND d.digest=v->>'definitionDigest' AND d.declaration=v->'declaration' THEN RETURN jsonb_build_object('duplicate',true,'revision',d.revision,'definitionDigest',d.digest);END IF;
   IF (v->>'expectedRevision')::integer<>rev THEN RAISE EXCEPTION 'Workflow revision changed.' USING ERRCODE='P1601';END IF;
@@ -144,7 +181,7 @@ BEGIN
   IF (v->>'expectedRevision')::integer<>d.revision OR d.digest IS DISTINCT FROM v->>'expectedDefinitionDigest' OR d.definition->'enabled'<>'true'::jsonb THEN RAISE EXCEPTION 'Workflow is revised or disabled.' USING ERRCODE='P1601';END IF;
   IF(SELECT count(*) FROM ${s}.workflow_run WHERE tenant_id=t AND state IN ('queued','leased'))>=8 OR(SELECT count(*) FROM ${s}.workflow_run WHERE tenant_id=t AND plan_id=p)>=1024 THEN RAISE EXCEPTION 'Workflow admission bound reached.' USING ERRCODE='P1613';END IF;
   INSERT INTO ${s}.workflow_run(tenant_id,plan_id,run_id,revision,idempotency_key,state,deadline_at,created_at,updated_at) VALUES(t,p,v->>'runId',d.revision,v->>'idempotencyKey','queued',now_at+make_interval(secs=>(d.definition->'bounds'->>'maxDurationMs')::double precision/1000),now_at,now_at) RETURNING * INTO w;
-  occurrence_value:=${s}.workflow_append_occurrence_v1(t,w.run_id,'STARTED',jsonb_build_object('workflow','calibrated-mass.v1','definitionDigest',d.digest,'revision',d.revision),jsonb_build_array(d.declaration));
+  occurrence_value:=${s}.workflow_append_occurrence_v1(t,w.run_id,'STARTED',jsonb_build_object('workflow',d.definition->>'workflow','definitionDigest',d.digest,'revision',d.revision),jsonb_build_array(d.declaration));
   result:=jsonb_build_object('duplicate',false,'runId',w.run_id,'state',w.state,'occurrence',occurrence_value);
  ELSIF op IN ('resume','cancel') THEN
   IF NOT ${s}.product_keys_v1(v,ARRAY['expectedOccurrenceDigest','planId','runId']) OR COALESCE(v->>'runId','')!~'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$' OR COALESCE(v->>'expectedOccurrenceDigest','')!~'^sha256:[a-f0-9]{64}$' THEN RAISE EXCEPTION 'Invalid workflow transition.' USING ERRCODE='22023';END IF;
@@ -155,7 +192,8 @@ BEGIN
   IF op='resume' THEN
    IF w.state<>'failed' OR w.generation>=(d.definition->'bounds'->>'maxResumes')::integer OR d.definition->'enabled'<>'true'::jsonb THEN RAISE EXCEPTION 'This workflow cannot resume unchanged.' USING ERRCODE='P1605';END IF;
    IF(SELECT count(*) FROM ${s}.workflow_run WHERE tenant_id=t AND state IN ('queued','leased'))>=8 THEN RAISE EXCEPTION 'Workflow admission bound reached.' USING ERRCODE='P1613';END IF;
-   UPDATE ${s}.workflow_run SET state='queued',generation=generation+1,attempt=0,owner_id=NULL,lease_token=NULL,lease_until=NULL,deadline_at=now_at+make_interval(secs=>(d.definition->'bounds'->>'maxDurationMs')::double precision/1000),updated_at=now_at WHERE tenant_id=t AND run_id=w.run_id RETURNING * INTO w;
+   IF d.definition->>'workflow'='abstract-corridor-assessment.v1' AND w.deadline_at<=now_at THEN RAISE EXCEPTION 'The absolute corridor deadline cannot reset on resume.' USING ERRCODE='P1605';END IF;
+   UPDATE ${s}.workflow_run SET state='queued',generation=generation+1,attempt=0,owner_id=NULL,lease_token=NULL,lease_until=NULL,deadline_at=CASE WHEN d.definition->>'workflow'='abstract-corridor-assessment.v1' THEN deadline_at ELSE now_at+make_interval(secs=>(d.definition->'bounds'->>'maxDurationMs')::double precision/1000) END,updated_at=now_at WHERE tenant_id=t AND run_id=w.run_id RETURNING * INTO w;
    occurrence_value:=${s}.workflow_append_occurrence_v1(t,w.run_id,'RESUMED',jsonb_build_object('previousOccurrenceDigest',latest.digest,'generation',w.generation,'successfulStepsReused',true),jsonb_build_array(d.declaration));
   ELSE
    IF w.state NOT IN ('queued','leased') THEN RAISE EXCEPTION 'A terminal workflow cannot be cancelled.' USING ERRCODE='P1605';END IF;
@@ -186,17 +224,27 @@ BEGIN
     IF op='heartbeat' THEN UPDATE ${s}.workflow_run SET lease_until=LEAST(now_at+interval '60 seconds',deadline_at),updated_at=now_at WHERE tenant_id=t AND run_id=w.run_id RETURNING * INTO w;
     ELSIF op='yield' THEN UPDATE ${s}.workflow_run SET state='queued',lease_token=NULL,lease_until=NULL,updated_at=now_at WHERE tenant_id=t AND run_id=w.run_id RETURNING * INTO w;PERFORM ${s}.workflow_append_occurrence_v1(t,w.run_id,'YIELDED',jsonb_build_object('reason','bounded-driver-yield','completedStepHistoryPreserved',true),jsonb_build_array(d.declaration));END IF;
    ELSIF op IN ('enqueue-step','complete-step','fail-step') THEN
-    IF NOT ${s}.product_keys_v1(v,ARRAY['generation','index','lease','planId','record']) OR jsonb_typeof(v->'index') IS DISTINCT FROM 'number' OR v->>'index' NOT IN ('0','1') OR jsonb_typeof(v->'generation') IS DISTINCT FROM 'number' OR (v->>'generation')::integer<>w.generation THEN RAISE EXCEPTION 'Invalid workflow step identity.' USING ERRCODE='22023';END IF;
+    IF NOT ${s}.product_keys_v1(v,ARRAY['generation','index','lease','planId','record']) OR jsonb_typeof(v->'index') IS DISTINCT FROM 'number' OR (v->>'index' NOT IN ('0','1','2','3') OR(d.definition->>'workflow'<>'abstract-corridor-assessment.v1' AND v->>'index' NOT IN ('0','1'))) OR jsonb_typeof(v->'generation') IS DISTINCT FROM 'number' OR (v->>'generation')::integer<>w.generation THEN RAISE EXCEPTION 'Invalid workflow step identity.' USING ERRCODE='22023';END IF;
     idx:=(v->>'index')::integer;g:=(v->>'generation')::integer;record_value:=v->'record';
     IF record_value IS NULL OR jsonb_typeof(record_value)<>'object' OR octet_length(record_value::text)>16384 OR COALESCE(record_value->>'jobId','')!~'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$' THEN RAISE EXCEPTION 'Invalid workflow child record.' USING ERRCODE='22023';END IF;
     IF op='enqueue-step' THEN
      IF NOT ${s}.product_keys_v1(record_value,ARRAY['inputDigest','jobId','payloadDigest','request','sourceEvidence']) OR COALESCE(record_value->>'payloadDigest','')!~'^sha256:[a-f0-9]{64}$' OR COALESCE(record_value->>'inputDigest','')!~'^[a-f0-9]{64}$' THEN RAISE EXCEPTION 'Invalid workflow enqueue custody.' USING ERRCODE='22023';END IF;
      IF NOT ${s}.product_keys_v1(record_value->'request',ARRAY['observationDigest','observationId']) OR COALESCE(record_value->'request'->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$' OR jsonb_typeof(record_value->'sourceEvidence') IS DISTINCT FROM 'array' THEN RAISE EXCEPTION 'Invalid workflow retained request support.' USING ERRCODE='22023';END IF;
-     IF jsonb_array_length(record_value->'sourceEvidence') NOT BETWEEN 1 AND 18 OR EXISTS(SELECT 1 FROM jsonb_array_elements(record_value->'sourceEvidence') x WHERE NOT ${s}.product_keys_v1(x,ARRAY['observationDigest','observationId']) OR COALESCE(x->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$') THEN RAISE EXCEPTION 'Invalid workflow child source set.' USING ERRCODE='22023';END IF;
+     IF jsonb_array_length(record_value->'sourceEvidence') NOT BETWEEN 1 AND (CASE WHEN d.definition->>'workflow'='abstract-corridor-assessment.v1' THEN 20 ELSE 18 END) OR EXISTS(SELECT 1 FROM jsonb_array_elements(record_value->'sourceEvidence') x WHERE NOT ${s}.product_keys_v1(x,ARRAY['observationDigest','observationId']) OR COALESCE(x->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$') THEN RAISE EXCEPTION 'Invalid workflow child source set.' USING ERRCODE='22023';END IF;
      IF EXISTS(SELECT 1 FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND step_index=idx AND stage='COMPLETED') THEN RAISE EXCEPTION 'A committed successful child cannot rerun.' USING ERRCODE='P1602';END IF;
-     IF idx=1 AND NOT EXISTS(SELECT 1 FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND step_index=0 AND stage='COMPLETED' AND body->>'scientificStatus'='COMPUTED' AND body->>'handoffStatus'='READY') THEN RAISE EXCEPTION 'The source calibration/semantic handoff is held.' USING ERRCODE='P1605';END IF;
+     IF d.definition->>'workflow'<>'abstract-corridor-assessment.v1' AND idx=1 AND NOT EXISTS(SELECT 1 FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND step_index=0 AND stage='COMPLETED' AND body->>'scientificStatus'='COMPUTED' AND body->>'handoffStatus'='READY') THEN RAISE EXCEPTION 'The source calibration/semantic handoff is held.' USING ERRCODE='P1605';END IF;
+     IF d.definition->>'workflow'='abstract-corridor-assessment.v1' THEN
+      IF idx>0 AND NOT EXISTS(SELECT 1 FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND step_index=idx-1 AND stage='COMPLETED' AND body->>'handoffStatus'='READY') THEN RAISE EXCEPTION 'Corridor predecessor is unavailable or held.' USING ERRCODE='P1605';END IF;
+      key_value:=${s}.product_hash_v1(jsonb_build_object('runId',w.run_id,'name',(ARRAY['abstract-spatial-selection','sampled-delay','routing-search','routing-candidate-check'])[idx+1],'generation',g));
+      IF record_value->'request'->>'observationId' IS DISTINCT FROM 'workflow-request-'||key_value OR NOT EXISTS(SELECT 1 FROM ${s}.compute_job j WHERE j.tenant_id=t AND j.id=record_value->>'jobId'
+       AND j.idempotency_key='workflow-'||key_value AND j.payload->'_workflow'->>'runId'=w.run_id AND j.payload->'_workflow'->>'definitionDigest'=d.digest
+       AND j.payload->'_workflow'->>'index'=idx::text AND j.payload->'_workflow'->>'generation'=g::text
+       AND j.input_digest=record_value->>'inputDigest' AND record_value->>'payloadDigest'='sha256:'||${s}.product_hash_v1(j.payload-'_workflow')
+       AND j.input_observation_ids=ARRAY(SELECT x->>'observationId' FROM jsonb_array_elements(record_value->'sourceEvidence') x ORDER BY (x->>'observationId') COLLATE "C")) THEN RAISE EXCEPTION 'The exact corridor child binding differs.' USING ERRCODE='P1602';END IF;
+     ELSE
      key_value:=${s}.product_hash_v1(jsonb_build_object('runId',w.run_id,'name',CASE WHEN idx=0 THEN 'calibrate' ELSE 'estimate' END,'generation',g));
      IF record_value->'request'->>'observationId' IS DISTINCT FROM 'workflow-request-'||key_value OR NOT EXISTS(SELECT 1 FROM ${s}.compute_job j WHERE j.tenant_id=t AND j.id=record_value->>'jobId' AND j.contract_id=CASE WHEN idx=0 THEN 'measurement.calibration-affine' ELSE 'estimation.linear-gaussian' END AND j.contract_version=CASE WHEN idx=0 THEN 'measurement.calibration-affine.v1' ELSE 'estimation.linear-gaussian.v1' END AND j.idempotency_key='workflow-'||key_value AND j.input_digest=record_value->>'inputDigest' AND record_value->>'payloadDigest'='sha256:'||${s}.product_hash_v1(j.payload) AND j.input_observation_ids=ARRAY(SELECT x->>'observationId' FROM jsonb_array_elements(record_value->'sourceEvidence') x ORDER BY (x->>'observationId') COLLATE "C")) THEN RAISE EXCEPTION 'The exact child queue job binding differs.' USING ERRCODE='P1602';END IF;
+     END IF;
      SELECT * INTO existing_step FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND step_index=idx AND generation=g AND stage='ENQUEUED';
      IF FOUND AND existing_step.body<>record_value THEN RAISE EXCEPTION 'A workflow child identity conflicts.' USING ERRCODE='P1602';END IF;
      INSERT INTO ${s}.workflow_step(tenant_id,run_id,step_index,generation,stage,job_id,body) VALUES(t,w.run_id,idx,g,'ENQUEUED',record_value->>'jobId',record_value) ON CONFLICT DO NOTHING;
@@ -207,7 +255,7 @@ BEGIN
      IF op='complete-step' THEN
       IF NOT ${s}.product_keys_v1(record_value,ARRAY['derived','handoffStatus','inputDigest','jobId','outputDigest','payloadDigest','request','scientificStatus','sourceEvidence']) OR record_value-'derived'-'handoffStatus'-'outputDigest'-'scientificStatus'<>step.body OR COALESCE(record_value->>'outputDigest','')!~'^[a-f0-9]{64}$'
        OR NOT ${s}.product_keys_v1(record_value->'derived',ARRAY['observationDigest','observationId']) OR COALESCE(record_value->'derived'->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$'
-       OR COALESCE(record_value->>'scientificStatus','') NOT IN ('COMPUTED','HELD') OR(idx=1 AND record_value->>'scientificStatus'<>'COMPUTED') OR(idx=0 AND(COALESCE(record_value->>'handoffStatus','') NOT IN ('READY','HELD') OR record_value->>'scientificStatus'='HELD' AND record_value->>'handoffStatus'<>'HELD'))
+       OR COALESCE(record_value->>'scientificStatus','') NOT IN ('COMPUTED','HELD') OR(d.definition->>'workflow'<>'abstract-corridor-assessment.v1' AND idx=1 AND record_value->>'scientificStatus'<>'COMPUTED') OR((d.definition->>'workflow'='abstract-corridor-assessment.v1' OR idx=0) AND(COALESCE(record_value->>'handoffStatus','') NOT IN ('READY','HELD') OR record_value->>'scientificStatus'='HELD' AND record_value->>'handoffStatus'<>'HELD'))
        OR NOT EXISTS(SELECT 1 FROM ${s}.compute_job j WHERE j.tenant_id=t AND j.id=step.job_id AND j.state='succeeded' AND j.output_digest=record_value->>'outputDigest') THEN RAISE EXCEPTION 'Validated workflow result support differs.' USING ERRCODE='P1602';END IF;
       INSERT INTO ${s}.workflow_step(tenant_id,run_id,step_index,generation,stage,job_id,body) VALUES(t,w.run_id,idx,g,'COMPLETED',step.job_id,record_value);
      ELSE
@@ -224,16 +272,20 @@ BEGIN
    ELSIF op='finish' THEN
     IF NOT ${s}.product_keys_v1(v,ARRAY['lease','planId','result','state','summary']) OR COALESCE(v->>'state','') NOT IN ('succeeded','held') OR NOT ${s}.product_keys_v1(v->'result',ARRAY['observationDigest','observationId']) OR COALESCE(v->'result'->>'observationDigest','')!~'^sha256:[a-f0-9]{64}$' OR jsonb_typeof(v->'summary') IS DISTINCT FROM 'object' OR octet_length((v->'summary')::text)>32768 THEN RAISE EXCEPTION 'Invalid workflow completion.' USING ERRCODE='22023';END IF;
     state_value:=v->>'state';
+    IF d.definition->>'workflow'='abstract-corridor-assessment.v1' THEN
+     IF(state_value='succeeded' AND((SELECT count(DISTINCT step_index) FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND stage='COMPLETED' AND body->>'handoffStatus'='READY')<>4 OR v->'summary'->>'status' IS DISTINCT FROM 'ENGINEERING_ASSESSMENT_COMPUTED')) OR v->'summary'->>'independentValidation' IS DISTINCT FROM 'UNRESOLVED' OR v->'summary'->>'domainQualification' IS DISTINCT FROM 'UNRESOLVED' OR v->'summary'->>'admission' IS DISTINCT FROM 'UNADMITTED' THEN RAISE EXCEPTION 'Corridor assessment cannot claim unsupported validation or authority.' USING ERRCODE='P1605';END IF;
+    ELSE
     IF(state_value='succeeded' AND(SELECT count(DISTINCT step_index) FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND stage='COMPLETED')<>2)
      OR(state_value='held' AND NOT(d.definition->'calibration'='null'::jsonb OR EXISTS(SELECT 1 FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND step_index=0 AND stage='COMPLETED' AND body->>'handoffStatus'='HELD')))
      OR(state_value='held' AND EXISTS(SELECT 1 FROM ${s}.workflow_step WHERE tenant_id=t AND run_id=w.run_id AND step_index=1)) THEN RAISE EXCEPTION 'A workflow cannot finish without its exact predecessor support.' USING ERRCODE='P1605';END IF;
+    END IF;
     UPDATE ${s}.workflow_run SET state=state_value,lease_token=NULL,lease_until=NULL,updated_at=now_at WHERE tenant_id=t AND run_id=w.run_id RETURNING * INTO w;
     occurrence_value:=${s}.workflow_append_occurrence_v1(t,w.run_id,CASE WHEN state_value='succeeded' THEN 'COMPLETED' ELSE 'HELD' END,jsonb_build_object('result',v->'result','summary',v->'summary'),jsonb_build_array(d.declaration,v->'result'));
    ELSE RAISE EXCEPTION 'Unsupported workflow operation.' USING ERRCODE='22023';END IF;
   END IF;
   SELECT * INTO latest FROM ${s}.workflow_occurrence WHERE tenant_id=t AND run_id=w.run_id ORDER BY sequence DESC LIMIT 1;
   result:=jsonb_build_object('claimed',op='claim' AND w.state='leased','definition',d.definition,'definitionDigest',d.digest,'declaration',d.declaration,
-   'run',jsonb_build_object('runId',w.run_id,'revision',w.revision,'attempt',w.attempt,'generation',w.generation,'state',w.state,'latestOccurrenceDigest',latest.digest),
+   'run',jsonb_build_object('runId',w.run_id,'revision',w.revision,'attempt',w.attempt,'generation',w.generation,'state',w.state,'latestOccurrenceDigest',latest.digest,'deadlineAt',to_char(w.deadline_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')),
    'lease',CASE WHEN w.state='leased' THEN jsonb_build_object('runId',w.run_id,'revision',w.revision,'attempt',w.attempt,'leaseToken',w.lease_token) ELSE NULL END,
    'steps',COALESCE((SELECT jsonb_agg(jsonb_build_object('index',x.step_index,'generation',x.generation,'stage',x.stage,'body',x.body) ORDER BY x.step_index,x.generation,x.stage) FROM ${s}.workflow_step x WHERE x.tenant_id=t AND x.run_id=w.run_id),'[]'::jsonb));
   IF op='inspect' THEN RETURN result;END IF;

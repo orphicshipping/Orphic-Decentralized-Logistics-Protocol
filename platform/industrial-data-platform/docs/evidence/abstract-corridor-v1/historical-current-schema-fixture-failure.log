@@ -1,0 +1,110 @@
+✔ adapter.stac.pydantic: capability identity/core stays language independent while unapproved implementation variants cannot execute (309.30184ms)
+✔ adapter.stac.pydantic: exact advertised native selection prepares retained custody and stable leased/retry binding (79.925388ms)
+✔ adapter.stac.pydantic: wrong tenant, runtime image, request/source custody, deadline and GPU selection reject (226.218903ms)
+✔ adapter.stac.pydantic: no implicit units, clock, datum, height, epoch or physical-geography qualification (127.239841ms)
+✔ adapter.stac.pydantic: actual guarded native process preserves declared support, partiality and nonauthority (259.402172ms)
+✔ spatial.rtree: capability identity/core stays language independent while unapproved implementation variants cannot execute (104.117567ms)
+✔ spatial.rtree: exact advertised native selection prepares retained custody and stable leased/retry binding (73.066018ms)
+✔ spatial.rtree: wrong tenant, runtime image, request/source custody, deadline and GPU selection reject (171.329937ms)
+✔ spatial.rtree: no implicit units, clock, datum, height, epoch or physical-geography qualification (32.072105ms)
+✔ spatial.rtree: actual guarded native process preserves declared support, partiality and nonauthority (58.399798ms)
+✔ projection.corridor-delay.julia: capability identity/core stays language independent while unapproved implementation variants cannot execute (95.303886ms)
+✔ projection.corridor-delay.julia: exact advertised native selection prepares retained custody and stable leased/retry binding (62.88285ms)
+✔ projection.corridor-delay.julia: wrong tenant, runtime image, request/source custody, deadline and GPU selection reject (162.047265ms)
+✔ projection.corridor-delay.julia: no implicit units, clock, datum, height, epoch or physical-geography qualification (32.573751ms)
+✔ projection.corridor-delay.julia: actual guarded native process preserves declared support, partiality and nonauthority (8623.777487ms)
+✔ STAC source metadata must exactly match the retained document; malformed time and extra-dimensional bbox reject (225.342921ms)
+✔ STAC noncanonical point, interval and receipt timestamps reject before queueing (920.310404ms)
+✔ STAC canonical present point/interval/receipt timestamps retain exact custody through guarded Python (455.539782ms)
+✔ abstract AABB refuses physical frames, missing bounds, third axes and malformed declared support (231.865719ms)
+✔ sampled corridor refuses missing uncertainty, insufficient support, all-outside targets and unqualified time/units (389.049326ms)
+✔ capability catalog covers 100 implementations for 99 capabilities and seven source-backed bundles without domain qualifications (32.489356ms)
+✔ advertised capability definitions match all implementation bindings and roundtrip into governed submission (93.139236ms)
+✔ immutable capability request executes through existing queue/worker/runtime and retains legacy replay custody (13.169007ms)
+✔ tenant mismatch and wrong-tenant immutable request/source evidence are refused (4.117997ms)
+✔ capability bindings cross the existing guarded Node process with unchanged numerical schemas (1038.621253ms)
+✔ unknown or stale capability, implementation, runtime and source bindings fail closed (12.803264ms)
+✔ unknown units, coordinates, time and mismatched declarations cannot be supplied through labels (8.355611ms)
+✔ deadline, runtime resource ceiling, metadata and no-GPU budgets are checked before queueing (8.937882ms)
+✔ caller commands, paths, URLs, images and arbitrary inline payload cannot select executable code (1.740081ms)
+✔ retry reuses immutable binding; a changed binding with the same idempotency key cannot create another job (5.449439ms)
+✔ workers reject stale capability jobs before invoking handlers (3.445501ms)
+✔ runtime images require existing explicit deployment pins and never grant API database catalog access (99.419363ms)
+✔ execution, source rights, domain, independent validation, retention and physical authority remain separate gates (0.985934ms)
+✔ partial, failed and timed-out outcomes remain terminal and cannot authorize operational use (0.470688ms)
+✔ array artifact descriptors require bounded tenant/content identity and explicit dtype, endian and shape (1.076063ms)
+✔ closed corridor retains compatible mass contract, exact scenario/mapping support and bounded installed stages (108.655223ms)
+✔ missing or incomplete explicit mappings hold without manufacturing samples, coordinates or route durations (17.558501ms)
+✔ partial/conflicting source claims survive the mapped routing handoff and cannot yield whole-model admission (14.996638ms)
+✔ actual native projection partiality remains distinct from caller declarations and holds the parent (7.932984ms)
+✔ missing mapping reaches a retained parent HELD outcome with no compute children and unresolved validation/admission (22.828536ms)
+✔ absolute deadline and all immutable child/runtime/support commitments refuse rebinding before numerical execution (22.461563ms)
+✔ an actually expired queued child never reaches a numerical handler; cancelled parents cannot advance (319.842227ms)
+✔ real guarded Rust/Julia/Node children produce one exact abstract parent assessment and retained candidate-check trail (11983.310173ms)
+✔ one unchanged covariance capability has two explicit compatible implementations and keeps Node default (142.717251ms)
+✔ both choices refuse unset semantics and missing lineage; Julia refuses reference-invalid arithmetic before process start (208.316484ms)
+✔ guarded Node and isolated Julia retain identical rational-fixture receipt and actual Julia evidence through RPC/custody (2418.951585ms)
+✔ fixed workflow actually feeds retained affine correction and full variance into the existing Joseph estimator (9.2866ms)
+✔ missing/unknown unit, frame, clock, time, model and covariance semantics HOLD without creating an estimator request (12.26999ms)
+✔ calibration partiality, unknown inputs and explicit zero covariance remain retained and conservatively held (3.092819ms)
+✔ a handoff cannot be reused after its exact definition changes and receipts cannot replace source/result bindings (1.893951ms)
+✔ child custody identities survive lease restarts and distinguish only explicit failed-step retry generations (0.510567ms)
+✔ definitions reject arbitrary child graphs, foreign tenants, unrelated inputs and oversized structures (1.494065ms)
+✔ guarded Node executes retained source rather than a poisoned persistent tsx cache (1124.069078ms)
+✔ the real runtime image rehearsal entrypoint completes every Node contract with its declared lineage (909.495609ms)
+✔ the Node host rehearsal covers and executes every catalogued Node transformation (397.374374ms)
+✔ runtime rehearsal identifier verification refuses observation/artifact type confusion (5.713329ms)
+✔ runtime output validation binds the catalog schema before identifier extraction (6.725472ms)
+✔ runtime output validation refuses a digest-invalid Node result (11.85139ms)
+✔ the transformation registry makes versions immutable and keeps workers unadmitted (10.020501ms)
+✔ worker startup binds immutable local transformations to exact stored contracts (1.73758ms)
+✔ worker contract authorization refuses local-rehearsal specifications (1.082616ms)
+✔ the scaling catalog pins every implemented compute runtime by source digest (14.983048ms)
+✖ schema 0012 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role (9.625153ms)
+✔ the reference queue enforces quota, lease, retry, lineage, and outbox boundaries (6.313951ms)
+✔ lease fencing rejects stale work after the same worker identity reacquires an expired job (2.381318ms)
+✔ the compute worker dispatches only registered transformations and cannot self-admit (2.803008ms)
+✔ a timed-out worker waits for handler shutdown before recording the durable failure (106.858409ms)
+✔ an uncooperative handler cannot block timeout settlement past the cleanup grace (120.983052ms)
+✔ heartbeat failure aborts the handler and becomes a bounded durable failure (1.168195ms)
+✔ a synchronous heartbeat throw on a later pulse is contained by the supervisor (11.63607ms)
+✔ hung completion and failure transitions settle as bounded lease loss (40.556595ms)
+✔ lease loss becomes a bounded worker result instead of terminating the supervisor (0.734292ms)
+﹣ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (0.057865ms) # SKIP
+✔ fixed driver advances owned work and requires the durable two-child terminal outcome (4.068687ms)
+✔ wrong run, missing committed children, bad occurrence and changed leases never become a successful driver result (5.067404ms)
+✔ transient429 preserves one owned lease and obeys bounded retry while control fencing stops progression (1.408933ms)
+✔ held and failed outer occurrences stay distinct, and invalid local endpoint/scope configuration is refused (2.105465ms)
+✔ workflow read/export/MCP preserve exact plan/run selectors and cannot bypass the source API or become an object/dossier/graph (2.368685ms)
+✔ invalid supervised workflow configuration exits promptly with nonzero status and no retained server handle (303.314082ms)
+ℹ tests 79
+ℹ suites 0
+ℹ pass 77
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 36973.740649
+
+✖ failing tests:
+
+test at tests/scaling.test.ts:2:7942
+✖ schema 0012 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role (9.625153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '0013' !== '0012'
+  
+      at TestContext.<anonymous> (/workspace/orphic-capability-platform/platform/industrial-data-platform/tests/scaling.test.ts:174:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0013',
+    expected: '0012',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

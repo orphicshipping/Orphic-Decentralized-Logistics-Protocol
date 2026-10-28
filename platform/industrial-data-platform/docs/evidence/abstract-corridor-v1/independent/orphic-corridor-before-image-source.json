@@ -1,0 +1,6 @@
+{
+  "source": "/workspace/orphic-capability-platform/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+  "sha256": "cf811f912343c418176018bb03e90eca8e123f1589506bf27b1ee431d7439aa8",
+  "copy": "/tmp/orphic-corridor-before-image-broker.ts",
+  "rewrite": "Only import paths made absolute"
+}

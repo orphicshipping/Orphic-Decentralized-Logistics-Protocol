@@ -1,3 +1,7 @@
+import { CORRIDOR_WORKFLOW, CORRIDOR_STEPS, corridorBinding, type CorridorDefinition, type CorridorIndex } from "./corridor-workflow"
+import { advanceCorridorWorkflow, corridorRetainedEvidence, type CorridorWorkflowPorts } from "./corridor-workflow-broker"
+import { configuredCapabilityRuntimeCatalog } from "../capabilities/runtime-catalog"
+import { registerTransformation } from "../scaling/contracts"
 import { randomBytes, randomUUID } from "node:crypto"
 import { canonical, FoundationError } from "../foundation/canonical"
 import type { ComputeJob } from "../scaling/queue"
@@ -5,13 +9,13 @@ import { PostgresComputeStore } from "../scaling/postgres"
 import type { MeasurementInstrumentationReceipt } from "../scientific/measurement-instrumentation"
 import type { PilotPrincipal } from "./auth"
 import type { PilotConfig } from "./config"
-import { assessMassHandoff, estimationFromHandoff, requireWorkflowController, validateWorkflowChild, validateWorkflowDefinition, validateWorkflowLease, workflowCalibrationPayload, workflowDigest, workflowId, workflowKeys, workflowReferences, workflowRequestIdentity, WORKFLOW_STEPS, type MassWorkflowDefinition, type WorkflowHandoff, type WorkflowReference, type WorkflowRunView, type WorkflowStep } from "./durable-workflow"
+import { assessMassHandoff, estimationFromHandoff, requireWorkflowController, validateWorkflowChild, validateWorkflowDefinition, validateWorkflowLease, workflowCalibrationPayload, workflowDigest, workflowId, workflowKeys, workflowReferences, workflowRequestIdentity, WORKFLOW_STEPS, type WorkflowDefinition, type WorkflowHandoff, type WorkflowReference, type WorkflowRunView, type WorkflowStep } from "./durable-workflow"
 import { createOperationsRequestObservation, loadRetainedComputeResult, MAX_RETAINED_OBSERVATION_BYTES, prepareGovernedComputeSubmission, retainedObservationReferences, validateRetainedObservationEnvelope } from "./governed-compute"
 import { retainPilotObservation, submitPilotCompute } from "./governed-write"
 import { PilotObjectStore } from "./object-store"
 
 type Context = { config:PilotConfig;principal:PilotPrincipal;store:PostgresComputeStore;objects:PilotObjectStore }
-type DefinitionView = {definition:MassWorkflowDefinition;definitionDigest:string;revision:number;declaration:WorkflowReference}
+type DefinitionView = {definition:WorkflowDefinition;definitionDigest:string;revision:number;declaration:WorkflowReference}
 
 /** One fixed operating graph. Users never provide child IDs, bindings, result
  * bytes or jobs to accept. Children execute only through existing workers. */
@@ -26,6 +30,7 @@ export async function workflowBroker(config:PilotConfig,principal:PilotPrincipal
       if(!Number.isSafeInteger(raw.expectedRevision)||(raw.expectedRevision as number)<0)throw new FoundationError("workflow-revision","A nonnegative expected revision is required.")
       if(raw.expectedRevision===0&&definition.enabled)throw new FoundationError("workflow-enable","New workflows start disabled; enable a separate retained revision.",409)
       for(const reference of definition.sourceEvidence)await readObservation(context,reference)
+      if(definition.workflow===CORRIDOR_WORKFLOW){const ports=corridorPorts(context,definition);await corridorRetainedEvidence(ports,definition);for(const index of [0,1,2,3]as const)if(canonical(corridorBinding(ports.resolve(index)))!==canonical(definition.implementations[index]))throw new FoundationError("workflow-child-binding","Unapproved retained corridor runtime selection.",409)}
       const digest=workflowDigest(definition),declaration=await retainPilotObservation(config,principal,{observation:{id:`workflow-definition-${digest.slice(7)}`,tenantId:principal.tenantId,contract:"pilot.workflow-definition-observation.v1",definition,definitionDigest:digest,standing:"UNADMITTED",authoritative:false}})
       return await store.workflowControl(principal.tenantId,principal.subject,null,"configure",{planId:definition.planId,expectedRevision:raw.expectedRevision,definition,definitionDigest:digest,declaration:ref(declaration)})
     }
@@ -51,7 +56,7 @@ export async function workflowBroker(config:PilotConfig,principal:PilotPrincipal
       return await store.workflowControl(principal.tenantId,principal.subject,service,"claim",{planId,leaseToken:randomBytes(32).toString("hex")})
     }
     const lease=validateWorkflowLease(raw.lease),input={planId,lease}
-    const current=await store.workflowControl<WorkflowRunView>(principal.tenantId,principal.subject,service,"inspect",input)
+    const current=await store.workflowControl<WorkflowRunView<WorkflowDefinition>>(principal.tenantId,principal.subject,service,"inspect",input)
     validateWorkflowDefinition(principal.tenantId,current.definition)
     if(current.definitionDigest!==workflowDigest(current.definition))throw new FoundationError("workflow-definition-binding","The stored exact workflow definition digest differs.",409)
     if(operation==="heartbeat"||operation==="inspect"||operation==="yield"){
@@ -62,7 +67,9 @@ export async function workflowBroker(config:PilotConfig,principal:PilotPrincipal
     workflowKeys(raw,["operation","planId","lease"])
     try {
       await verifyDefinition(context,{...current,revision:current.run.revision})
-      return await advance(context,current,service)
+      return current.definition.workflow===CORRIDOR_WORKFLOW
+        ? await advanceCorridorWorkflow(corridorPorts(context,current.definition,service),current as WorkflowRunView<CorridorDefinition>)
+        : await advance(context,current as WorkflowRunView,service)
     } catch(error) {
       if(error instanceof FoundationError && ["object-not-found","object-integrity","workflow-definition-binding","workflow-child-contract","workflow-child-binding","workflow-handoff-binding","compute-result-integrity"].includes(error.code)) {
         return await store.workflowControl(principal.tenantId,principal.subject,service,"fail-run",{...input,reason:["object-not-found","object-integrity"].includes(error.code)?"retained-support-unavailable":"retained-result-binding-failed"})
@@ -153,4 +160,16 @@ async function finish(c:Context,view:WorkflowRunView,service:string,state:"succe
     childSupport:view.steps.filter(step=>step.stage==="COMPLETED").map(step=>({index:step.index,generation:step.generation,jobId:step.body.jobId,outputDigest:step.body.outputDigest,result:step.body.derived})),standing:"UNADMITTED",authoritative:false,physicalCompatibilityEstablished:false,measurementSupportEstablished:false,executionAuthorized:false}
   const result=await retainPilotObservation(c.config,c.principal,{observation:{id:`workflow-result-${workflowDigest(body).slice(7)}`,...body}})
   return c.store.workflowControl<WorkflowRunView>(c.principal.tenantId,c.principal.subject,service,"finish",{planId:view.definition.planId,lease:view.lease,state,summary,result:ref(result)})
+}
+
+/** The closed profile adapts to the same queue, object store, attempt ledger and fenced workflow transitions. */
+function corridorPorts(c:Context,d:CorridorDefinition,service:string|null=null):CorridorWorkflowPorts{
+ const specs=configuredCapabilityRuntimeCatalog(process.cwd())
+ return{tenantId:c.principal.tenantId,
+  read:async reference=>(await readObservation(c,reference)).observation,
+  retain:async observation=>ref(await retainPilotObservation(c.config,c.principal,{observation})),
+  resolve:(index:CorridorIndex)=>{const stage=CORRIDOR_STEPS[index],spec=specs.find(s=>s.id===stage.id&&s.version===stage.version);if(!spec)throw new FoundationError("workflow-child-binding","An installed corridor stage is unavailable.",409);return registerTransformation(spec)},
+  submit:async(raw,binding,fence)=>{const result=await submitPilotCompute(c.config,c.principal,raw,binding,fence);return{id:result.job.id,inputDigest:result.job.inputDigest}},
+  job:id=>c.store.tenantJob(c.principal.tenantId,id),result:job=>loadRetainedComputeResult(job,key=>c.objects.getJson(c.principal.tenantId,key)),attempts:id=>c.store.tenantAttemptHistory(c.principal.tenantId,id),
+  transition:(operation,raw)=>c.store.workflowControl<WorkflowRunView<CorridorDefinition>>(c.principal.tenantId,c.principal.subject,service,operation,{...raw,planId:d.planId})}
 }

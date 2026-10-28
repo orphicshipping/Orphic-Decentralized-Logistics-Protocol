@@ -1,0 +1,86 @@
+{
+  "contract": "pilot.corridor-independent-final-pg-postflight.v1",
+  "generatedOwnedNamespaceDatabases": 0,
+  "runtimeRoleFlags": [
+    {
+      "rolname": "pilot_api",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "pilot_metrics",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "pilot_publisher",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "pilot_reviewer",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "pilot_worker_julia",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "pilot_worker_node",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "pilot_worker_python",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    },
+    {
+      "rolname": "pilot_worker_rust",
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolinherit": false
+    }
+  ],
+  "databaseRolePasswordCatalogRead": false,
+  "existingFixtureCredentialsUsedForLocalConnection": true,
+  "credentialValuesPrinted": false,
+  "dockerInvoked": false,
+  "result": "passed",
+  "manualGlobalRoleOrCredentialMutationsPerformed": false,
+  "installerRoleScope": "Existing installer reasserts runtime role restrictions; final flags verified unprivileged.",
+  "runtimeRoleFlagsUnchangedFromPriorIndependentPostflight": true
+}

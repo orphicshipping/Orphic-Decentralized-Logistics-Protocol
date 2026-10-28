@@ -1,3 +1,4 @@
+import { projectWorkflowKernelJob } from "./workflow-compute-binding"
 import { canonical, FoundationError, hashCanonical } from "../foundation/canonical"
 import { acceptJuliaCorridorDelay, acceptRustSpatialView, acceptStacAdapterResult } from "../decision/native-bridge"
 import { projectVolumeCost } from "../decision/nonlinear-cost"
@@ -21,7 +22,7 @@ import { executeJuliaCovariance, JULIA_COVARIANCE_ID, JULIA_COVARIANCE_VERSION, 
 import type { TransformationOutput } from "./node-kernel-process"
 
 export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<TransformationOutput> {
-  const kernelJob = projectCatalogKernelJob(projectCapabilityKernelJob(job, spec))
+  const kernelJob = projectCatalogKernelJob(projectCapabilityKernelJob(projectWorkflowKernelJob(job, spec), spec))
   if (spec.id === JULIA_COVARIANCE_ID) {
     const executed = await executeJuliaCovariance(kernelJob, spec, signal)
     const value = validateTransformationOutput(job, spec, executed.value)
@@ -50,7 +51,7 @@ export function validateTransformationResult(
     throw new FoundationError("worker-output-contract", "The executor's output identities differ from the validated transformation contract.")
   }
   const implementationEvidence = spec.id === JULIA_COVARIANCE_ID
-    ? validateJuliaCovarianceEvidence(projectCapabilityKernelJob(job, spec), spec, value, result.implementationEvidence) : undefined
+    ? validateJuliaCovarianceEvidence(projectCapabilityKernelJob(projectWorkflowKernelJob(job, spec), spec), spec, value, result.implementationEvidence) : undefined
   if (spec.id !== JULIA_COVARIANCE_ID && result.implementationEvidence !== undefined) throw new FoundationError("worker-output-contract", "This implementation cannot supply optional Julia covariance evidence.")
   return { value, observationIds: [...expected.observationIds], artifactIds: [...expected.artifactIds], ...(implementationEvidence ? { implementationEvidence } : {}) }
 }
@@ -83,7 +84,7 @@ const OUTPUT_DECLARATIONS: Readonly<Record<string, OutputDeclaration>> = {
  * Node handlers pass through the same explicit contract boundary.
  */
 export function validateTransformationOutput(job: ComputeJob, spec: RegisteredTransformation, emitted: unknown): unknown {
-  job = projectCatalogKernelJob(projectCapabilityKernelJob(job, spec))
+  job = projectCatalogKernelJob(projectCapabilityKernelJob(projectWorkflowKernelJob(job, spec), spec))
   const declaration = OUTPUT_DECLARATIONS[spec.id]
   if (!declaration
     || declaration.version !== spec.version

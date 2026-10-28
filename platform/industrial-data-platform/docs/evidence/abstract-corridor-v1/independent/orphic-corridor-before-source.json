@@ -1,0 +1,6 @@
+{
+  "source": "/workspace/orphic-capability-platform/platform/industrial-data-platform/src/pilot/corridor-workflow.ts",
+  "sha256": "0d9ec5c7d156ce0f904b414f7ee749f06d3041b0de26b9b9ceb63bcdfc1ce113",
+  "copy": "/tmp/orphic-corridor-before-review.ts",
+  "imports": "Only import paths made absolute; original reviewed function bytes retained."
+}

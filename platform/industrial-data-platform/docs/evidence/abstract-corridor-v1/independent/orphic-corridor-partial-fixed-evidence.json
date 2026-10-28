@@ -1,0 +1,16 @@
+{
+  "contract": "pilot.corridor-partiality-independent-reproduction.v1",
+  "result": "fixed-in-declared-pure-scope",
+  "scope": "Pure manually declared partial Julia receipt isolates handoff handling; no native solver/DB/Docker execution claimed.",
+  "source": {
+    "path": "/workspace/orphic-capability-platform/platform/industrial-data-platform/src/pilot/corridor-workflow.ts",
+    "sha256": "8fbe1ca23b67520c89da18ef8607289aa83d70a1052ae601dce41d917bae3a2a"
+  },
+  "callerSourcePartial": false,
+  "actualProjectionPartial": true,
+  "routingEvidencePartial": true,
+  "handoffStatus": "READY",
+  "parentSummaryStatus": "HELD",
+  "admission": "UNADMITTED",
+  "productionAuthorized": false
+}

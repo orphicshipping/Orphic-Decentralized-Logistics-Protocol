@@ -1,0 +1,16 @@
+{
+  "contract": "pilot.corridor-unchanged-capability-census-independent.v1",
+  "implementations": 100,
+  "capabilities": 99,
+  "bundles": 7,
+  "sourceSha256": {
+    "src/scaling/catalog.ts": "a42591161f934f32ebc619318acb1ec0d8d34f0a3b89bcebf88c04a425ec33cf",
+    "src/capabilities/catalog.ts": "f75e464e1720e586e631cb8914a92c7e669124a65da9f237d3872135ff641242",
+    "src/capabilities/profiles.ts": "fef2155469e4e68ab2815527e2790adbaaec83a4ab8db91bfb61cb2d95dd8a8b",
+    "src/logistics/vehicle-routing.ts": "b194acacf668c46ad35812bf4f1426955be93cd2de5c115dca3ba0d08551ffe6",
+    "julia/corridor_delay.jl": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75",
+    "rust/spatial-index/src/main.rs": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275"
+  },
+  "scope": "Pure catalog census and unchanged source identities only; no capability/domain/scientific/hardware qualification.",
+  "productionAuthorized": false
+}

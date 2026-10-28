@@ -1,3 +1,4 @@
+import { bindWorkflowSubmission, WORKFLOW_MARKER, type WorkflowComputeBinding, type WorkflowEnqueueFence } from "./workflow-compute-binding"
 import { FoundationError } from "../foundation/canonical"
 import type { PilotPrincipal } from "./auth"
 import type { PilotConfig } from "./config"
@@ -13,14 +14,15 @@ import { resolveConfiguredCapabilityImplementation } from "../capabilities/runti
 /** Shared application writes. Only authenticated, explicitly authorized route
  * controllers call these; source retention, queue admission and audit remain
  * the existing authorities. This module neither mints nor promotes identities. */
-export async function submitPilotCompute(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>) {
+export async function submitPilotCompute(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>, workflow?: WorkflowComputeBinding, workflowFence?: WorkflowEnqueueFence) {
   const store = new PostgresComputeStore(config.databaseUrl)
   try {
     const objects = new PilotObjectStore(config.objectStore)
     if (raw.contract !== CAPABILITY_JOB_CONTRACT && raw.payload && typeof raw.payload === "object" && Object.hasOwn(raw.payload, CAPABILITY_MARKER)) {
       throw new FoundationError("capability-binding", "Capability bindings must be prepared from immutable request references by the capability adapter.", 409)
     }
-    const submission = raw.contract === CAPABILITY_JOB_CONTRACT ? await prepareCapabilitySubmission({
+    if (raw.payload && typeof raw.payload === "object" && Object.hasOwn(raw.payload, WORKFLOW_MARKER)) throw new FoundationError("workflow-compute-binding", "Workflow child bindings are server-owned.", 409)
+    let submission = raw.contract === CAPABILITY_JOB_CONTRACT ? await prepareCapabilitySubmission({
       tenantId: principal.tenantId, raw,
       resolveImplementation: (id, version, implementationId, implementationVersion) => resolveConfiguredCapabilityImplementation(process.cwd(), id, version, process.env,
         { id: implementationId, version: implementationVersion }),
@@ -39,6 +41,7 @@ export async function submitPilotCompute(config: PilotConfig, principal: PilotPr
       principal.tenantId,
       (key) => objects.getJson(principal.tenantId, key, undefined, MAX_RETAINED_OBSERVATION_BYTES),
     )
+    if (workflow) submission = bindWorkflowSubmission(submission, workflow)
     const enqueued = await store.enqueue({
       tenantId: principal.tenantId,
       contractId: submission.contractId,
@@ -48,6 +51,7 @@ export async function submitPilotCompute(config: PilotConfig, principal: PilotPr
       inputObservationIds: submission.inputObservationIds,
       parameters: submission.parameters,
       payload: submission.payload,
+      ...(workflow ? {workflowFence} : {}),
     })
     // Admission, quota, idempotency, and transformation checks happen before
     // immutable retained-input writes. Settlement jobs remain input_ready=false

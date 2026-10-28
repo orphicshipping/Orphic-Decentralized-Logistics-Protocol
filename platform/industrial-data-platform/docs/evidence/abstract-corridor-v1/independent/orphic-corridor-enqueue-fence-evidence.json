@@ -1,0 +1,40 @@
+{
+  "contract": "pilot.corridor-enqueue-fence-independent-adapter-probe.v1",
+  "result": "passed-in-client-stub-scope",
+  "outcomes": [
+    {
+      "case": "capability-enqueue-with-fence",
+      "passed": true,
+      "transactionLocal": true,
+      "fenceNotRetained": true,
+      "queries": 3
+    },
+    {
+      "case": "capability-enqueue-clears-fence",
+      "passed": true,
+      "transactionLocal": true,
+      "fenceNotRetained": true,
+      "queries": 3
+    },
+    {
+      "case": "explicit-now-with-fence",
+      "passed": true,
+      "transactionLocal": true,
+      "fenceNotRetained": true,
+      "queries": 8
+    },
+    {
+      "case": "explicit-now-clears-fence",
+      "passed": true,
+      "transactionLocal": true,
+      "fenceNotRetained": true,
+      "queries": 8
+    }
+  ],
+  "sourceSha256": "df515d57b644fdea243b704ddf40116ed179bbeeb874eb354d96e285ebe3fc90",
+  "scope": "Actual enqueue method with an in-memory transaction/query port. No PostgreSQL SQL/trigger execution or stale-fence rejection proof.",
+  "actualDatabaseInvoked": false,
+  "actualDockerInvoked": false,
+  "networkInvoked": false,
+  "productionAuthorized": false
+}
