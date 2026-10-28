@@ -1,0 +1,79 @@
+{
+  "contract": "orphic.physical-image-checkpoint.v1",
+  "generatedAt": "2026-10-28T03:01:04.922085+00:00",
+  "sourceCommit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+  "imageLock": {
+    "contract": "pilot.image-lock.v1",
+    "release": "local-144739f",
+    "generatedAt": "2026-10-28T02:45:41.730Z",
+    "source": {
+      "commit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+      "dirty": false
+    },
+    "images": {
+      "app": "sha256:ce612b913ed3457aee75394f8775b4b1817fa1c059cdb541e5bc445bb7b9df38",
+      "node": "sha256:6c3dcd9606f5316bc63655d835b80fd5746d3144934a894b70d8354cba495ad5",
+      "python": "sha256:76f80526b54ca5bd44dff96a13948463f91c97e7cc06cbe1d915111e71e9f286",
+      "rust": "sha256:5c53d5daa74b42428c5b8080a70a03ba076058083fc73f22b70eea6f4f2ac7f1",
+      "julia": "sha256:7829900d6a3a6562792505f0188953600c20bebff13a87d13b485c6f25e5a0eb",
+      "twin": "sha256:5937e6de74fab623a3b2612dd407fedec2b685bc92de05c1a6e0980087062d4a"
+    }
+  },
+  "result": "partial-valid-browser-session-redirect-loop",
+  "imageContent": "passed-all-six",
+  "runtimeUid": 10002,
+  "runtimeMethods": 99,
+  "packagedGuardianCases": 12,
+  "packagedStartupTests": 3,
+  "scan": {
+    "images": 6,
+    "high": 0,
+    "critical": 0,
+    "actualReportIdentityOsSectionsAndSboms": "independently-checked"
+  },
+  "actualStack": {
+    "allServicesHealthy": true,
+    "csrfMissingRejected": 403,
+    "missingCsrfCodeRedemptions": 0,
+    "correctlySignedWrongNonceRejected": 403,
+    "authenticatedSessionIssuedOnWrongNonce": false,
+    "validBrowserLogin": "failed redirect loop",
+    "operationalBrowserCases": "not yet reached",
+    "sourceUnchanged": true,
+    "cleanup": {
+      "composeRemoved": true,
+      "privateDirectoryRemoved": true
+    }
+  },
+  "startupWrapperCorrections": [
+    {
+      "attempt": 1,
+      "result": "failed expected-count assertion",
+      "cause": "Invoked one Python startup test file but expected two cases; Node1 and Python1 actually passed."
+    },
+    {
+      "attempt": 2,
+      "result": "failed before container execution",
+      "cause": "Attempted to overwrite retained read-only probe files; corrected to validate existing bytes."
+    },
+    {
+      "attempt": 3,
+      "result": "passed",
+      "cases": 3,
+      "change": "Python image runs both Node cache and Python user-site files; exact earlier 12-case guardian receipt was validated and retained, not rerun."
+    }
+  ],
+  "proofHashes": {
+    "docs/evidence/local-images-144739f-content.json": "4545a719de2c1314863c1bf9c2155372d852f7d18e72ed3090c58e3007a87eba",
+    "docs/evidence/local-images-144739f-runtime.json": "68c9aee12a7b53b835dc7bab221f64bba57f9afa68ca019fc1246ffd6288e8cf",
+    "docs/evidence/local-images-144739f-guardians.json": "64decd55df2c3e81f561d37c8c043f261c4ea6aaf740ddd362f12630d4ce070b",
+    "docs/evidence/local-images-144739f-startup.json": "16b3219081834340ffb0bdfc01a1b8060ef0deac47d8ade25d4657632dd02b5b",
+    "docs/evidence/local-images-144739f-scan.json": "c3b7a5ede6ff6fcb615f23d4af7746214b105b295633ba22ce157c7a03eda2e8",
+    "docs/evidence/local-images-144739f-scan-manual.json": "0d8bc7bd259c1ec779d6ac3c189abdbc8a2920f85e7d2cfa03837c2dd919130c"
+  },
+  "limits": [
+    "Six core application images only; vendor service image scans, alias bindings, hardened scan-wrapper failures and signatures remain local release work.",
+    "Julia package vulnerability coverage is not established by its SBOM inventory.",
+    "No valid browser session or whole operational end-to-end pass is claimed. No general security certification, production, hardware, scientific accuracy or zero-failure guarantee."
+  ]
+}

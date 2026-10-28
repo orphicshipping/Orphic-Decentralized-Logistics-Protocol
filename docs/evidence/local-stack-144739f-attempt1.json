@@ -1,0 +1,457 @@
+{
+  "contract": "orphic.local-immutable-image-stack-rehearsal.v2",
+  "generatedAt": "2026-10-28T02:54:31.565Z",
+  "completedAt": "2026-10-28T02:56:37.024Z",
+  "project": "orphic-local-mvritrwl-e532b0",
+  "sourceCommit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+  "sourceCustody": {
+    "contract": "orphic.rehearsal-source-custody.v2",
+    "harness": {
+      "root": "/workspace/orphic-release-144739f",
+      "commit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+      "commonDirectory": "/workspace/orphic-real-time-system/.git"
+    },
+    "application": {
+      "root": "/workspace/orphic-release-144739f",
+      "commit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+      "commonDirectory": "/workspace/orphic-real-time-system/.git"
+    },
+    "dependencyManifests": {
+      "platform/industrial-data-platform/package.json": "31df64a2ab9854d4e800f4af0a2618f14ae60c97ddc3b2cba787a6f5af77b0dd",
+      "platform/industrial-data-platform/package-lock.json": "031b264bfc03446823a791bd0611cad054014f07076488b98f03c0123b831f20"
+    },
+    "applicationInputs": {
+      "operations": {
+        "file": "/workspace/orphic-release-144739f/platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+        "sha256": "343b71e6cecc7099efb2b900fa3bd124c89ec16777c0e326f42e44a20a36f6bb"
+      },
+      "custody": {
+        "file": "/workspace/orphic-release-144739f/platform/industrial-data-platform/src/pilot/governed-compute.ts",
+        "sha256": "c07b6f15f92bc198ec9a87fb1c5dfdc4409322a9e48ca70757047ed2715f1cb1"
+      },
+      "approvals": {
+        "file": "/workspace/orphic-release-144739f/platform/industrial-data-platform/src/pilot/approval.ts",
+        "sha256": "bae1fb15c3c4eb27420c16d3848a95fde4bfd7fce31b322cde101c1532605ad4"
+      },
+      "rehearsal": {
+        "file": "/workspace/orphic-release-144739f/platform/industrial-data-platform/src/pilot/rehearsal.ts",
+        "sha256": "1d9a7ef29982069f79d039a9f1e5e1c223925619eafc85ea1a44953fc75af116"
+      },
+      "fixtures": {
+        "file": "/workspace/orphic-release-144739f/platform/industrial-data-platform/tests/catalog-public-fixture.ts",
+        "sha256": "faf195a0f2eca66254c0e6c448a6efcb89b0192560d4ff1a58b6ac85a73bec3d"
+      }
+    }
+  },
+  "imageLock": {
+    "contract": "pilot.image-lock.v1",
+    "release": "local-144739f",
+    "generatedAt": "2026-10-28T02:45:41.730Z",
+    "source": {
+      "commit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+      "dirty": false
+    },
+    "images": {
+      "app": "sha256:ce612b913ed3457aee75394f8775b4b1817fa1c059cdb541e5bc445bb7b9df38",
+      "node": "sha256:6c3dcd9606f5316bc63655d835b80fd5746d3144934a894b70d8354cba495ad5",
+      "python": "sha256:76f80526b54ca5bd44dff96a13948463f91c97e7cc06cbe1d915111e71e9f286",
+      "rust": "sha256:5c53d5daa74b42428c5b8080a70a03ba076058083fc73f22b70eea6f4f2ac7f1",
+      "julia": "sha256:7829900d6a3a6562792505f0188953600c20bebff13a87d13b485c6f25e5a0eb",
+      "twin": "sha256:5937e6de74fab623a3b2612dd407fedec2b685bc92de05c1a6e0980087062d4a"
+    }
+  },
+  "resolvedComposeSha256": "2735006ec63a374e1757d8710224dbf4209abb0d0fa3a6eaed6e6093423bcabc",
+  "sourceHashes": {
+    "scripts/rehearse-local-image-stack.ts": "bc0d77dc24f810ee459a97330bf941387026568eabbbe452c67235e63ffa6beb",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs": "4f2fefd7a940696aa97d8d3de2bfb13f80a67ac820139d14e9185d5b43f734d3",
+    "scripts/local-stack-rehearsal/inspect-storage.mjs": "a3925f5252f8a520a4374b907860a3d21bd65f998533c1410044d5d5d80e275e",
+    "scripts/local-stack-rehearsal/tsconfig.json": "24a7c429a455a22ac2eb7fcc0a5e5180dbe190429d7fea30e19a0f45555b9362",
+    "scripts/local-stack-rehearsal/advanced-methods.ts": "6e40258324c0aff87cb7642d57ceab349f59e71a695256b477b13a6c059eecee",
+    "scripts/local-stack-rehearsal/source-custody.ts": "c10f9584b4e7e9df8539712e014ef6f14388ea3c1f5e3bb8bf55f8f2b17de0ee"
+  },
+  "checks": [
+    {
+      "case": "Six physical immutable images match a clean source-bound lock",
+      "result": "passed"
+    },
+    {
+      "case": "Generated local override preserves production identities, isolated executors and private service ports",
+      "result": "passed"
+    },
+    {
+      "case": "Actual pinned PostgreSQL/S3 services install 99 contracts with the six-image runtime identities",
+      "result": "passed"
+    },
+    {
+      "case": "Four supervised executor pairs, outbox, API/reviewer, twin and real session gateway are healthy",
+      "result": "passed"
+    },
+    {
+      "case": "No-cookie forged identity, public OAuth auth endpoint and genuine callback without CSRF custody are refused before code redemption",
+      "result": "passed"
+    },
+    {
+      "case": "Actual gateway rejects a correctly signed wrong-nonce ID token after a valid CSRF and PKCE exchange",
+      "result": "passed"
+    }
+  ],
+  "checkCount": 6,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/oauth2/start",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/callback",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/oidc/authorize",
+      "status": 302
+    }
+  ],
+  "browserVersion": "154.0.8037.57",
+  "pageErrors": [],
+  "cleanup": {
+    "composeRemoved": true,
+    "privateDirectoryRemoved": true
+  },
+  "composeSourceFile": "/workspace/orphic-release-144739f/platform/industrial-data-platform/deploy/pilot/compose.yml",
+  "composeSourceSha256": "5df409e7ef3a2eca7da8a23d91e7f3c99859204e9cbeb9f417a0cd6d8db7867d",
+  "composeSnapshotSha256": "5df409e7ef3a2eca7da8a23d91e7f3c99859204e9cbeb9f417a0cd6d8db7867d",
+  "postgresBindSourceHashes": {
+    "010-runtime-roles.sh": "114839d83b3a5458054b61c48039669aa72f515c1aaefebe11e55294d9174c1c",
+    "healthcheck.sh": "ab48385290d3efef8516c0b2b51f9070b077a472b29819182b976d58859c8591"
+  },
+  "resolvedBaseComposeSha256": "ab32c4beb17e6a48fc22ceae92e020885ad7adff257570b6003b01fd6e9fd36f",
+  "capacityPreflight": {
+    "driver": "vfs",
+    "availableBytes": 17552392192,
+    "estimatedContainerCopiesBytes": 5999354607,
+    "requiredBytes": 8935967362
+  },
+  "localCaSha256": "85e0623cf37de16d265fdf1f9dc19d1a83f23c5a4ed171854e2d29512ade1043",
+  "localOrigin": "https://orphic-stack.test:40927",
+  "installedSchema": "0009",
+  "catalogCount": 99,
+  "capacityBeforeSupervisors": {
+    "availableBytes": 14897348608,
+    "requiredRemainingBytes": 8099128720
+  },
+  "gatewayDenials": {
+    "forgedNoCookie": 401,
+    "publicAuth": 404,
+    "malformedState": 500,
+    "genuineCallbackWithoutCsrf": 403,
+    "noCsrfCodeRedemptions": 0,
+    "upstreamMalformedStateConvention": "OAuth2 Proxy v7.12.0 decodeState returns 500; distinct from its missing-CSRF 403 boundary"
+  },
+  "nonceEnforcement": {
+    "status": 403,
+    "codeRedemptions": 1,
+    "correctlySignedWrongNonceTokens": 1,
+    "authenticatedSessionIssued": false
+  },
+  "failureServices": {
+    "app": {
+      "image": "sha256:ce612b913ed3457aee75394f8775b4b1817fa1c059cdb541e5bc445bb7b9df38",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "reviewer": {
+      "image": "sha256:ce612b913ed3457aee75394f8775b4b1817fa1c059cdb541e5bc445bb7b9df38",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "twin": {
+      "image": "sha256:5937e6de74fab623a3b2612dd407fedec2b685bc92de05c1a6e0980087062d4a",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "twin-auth": {
+      "image": "sha256:d7846f48bebb5ba9adcadf84c9a188ec2b7e022dc7f00ad5ff3acb9f2eaeab97",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": null
+    },
+    "twin-auth-session": {
+      "image": "sha256:5f703438f575677037751d8350dc8ca2b8a1075655247757048c8a86f0fb4f02",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "postgres": {
+      "image": "sha256:8ba5ca87c6a43b60d370510edff66a43c3c655961b68881590e06605335694cd",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "minio": {
+      "image": "sha256:ebb528e4b10c99974dbfbe0bb699f40e487c09346e324d5791ba05060c0eaac0",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "worker-node": {
+      "image": "sha256:6c3dcd9606f5316bc63655d835b80fd5746d3144934a894b70d8354cba495ad5",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": null
+    },
+    "worker-python": {
+      "image": "sha256:76f80526b54ca5bd44dff96a13948463f91c97e7cc06cbe1d915111e71e9f286",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": null
+    },
+    "worker-rust": {
+      "image": "sha256:5c53d5daa74b42428c5b8080a70a03ba076058083fc73f22b70eea6f4f2ac7f1",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": null
+    },
+    "worker-julia": {
+      "image": "sha256:7829900d6a3a6562792505f0188953600c20bebff13a87d13b485c6f25e5a0eb",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": null
+    },
+    "kernel-node": {
+      "image": "sha256:6c3dcd9606f5316bc63655d835b80fd5746d3144934a894b70d8354cba495ad5",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "kernel-python": {
+      "image": "sha256:76f80526b54ca5bd44dff96a13948463f91c97e7cc06cbe1d915111e71e9f286",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "kernel-rust": {
+      "image": "sha256:5c53d5daa74b42428c5b8080a70a03ba076058083fc73f22b70eea6f4f2ac7f1",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "kernel-julia": {
+      "image": "sha256:7829900d6a3a6562792505f0188953600c20bebff13a87d13b485c6f25e5a0eb",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": "healthy"
+    },
+    "outbox": {
+      "image": "sha256:6c3dcd9606f5316bc63655d835b80fd5746d3144934a894b70d8354cba495ad5",
+      "status": "running",
+      "exitCode": 0,
+      "restartCount": 0,
+      "health": null
+    }
+  },
+  "sourceUnchangedAtCompletion": true,
+  "result": "failed",
+  "failure": "page.goto: net::ERR_TOO_MANY_REDIRECTS at https://orphic-stack.test:40927/oauth2/start?rd=%2F%3Ftenant%3Dpilot-huron-south\nCall log:\n\u001b[2m  - navigating to \"https://orphic-stack.test:40927/oauth2/start?rd=%2F%3Ftenant%3Dpilot-huron-south\", waiting until \"load\"\u001b[22m\n\n    at <anonymous> (/workspace/orphic-release-144739f/scripts/rehearse-local-image-stack.ts:201:14)",
+  "limits": [
+    "Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification",
+    "Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.",
+    "One operational Node method and six catalog-input methods use actual supervised services; workbench DOM and control-panel export coverage are labelled separately; wider model/hardware qualification is separate",
+    "Synthetic exact-action reviews do not grant production or hardware operating authority",
+    "No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee"
+  ]
+}

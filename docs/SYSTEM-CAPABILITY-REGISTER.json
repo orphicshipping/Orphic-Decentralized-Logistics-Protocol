@@ -6454,8 +6454,8 @@
       "scope": "Source review only; no Bevy renderer, donor queue, external tool runner or generic MCP execution transplanted."
     },
     "physicalImageQualification": {
-      "status": "core_images_qualified_stack_cookie_configuration_repair_pending",
-      "executedSource": "670662f73e3d273a703aec8177a2fd8782e0b869",
+      "status": "core_images_qualified_browser_session_repair_pending",
+      "executedSource": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
       "executedImages": 6,
       "kernelUid": 10002,
       "runtimeFixturesPassed": 99,
@@ -6463,8 +6463,8 @@
       "packagedStartupCasesPassed": 3,
       "high": 0,
       "critical": 0,
-      "fullStackBrowser": "First attempt failed before browser: 45-byte cookie key; API, reviewer, all worker pairs and outbox healthy; scoped cleanup verified.",
-      "evidence": "docs/evidence/local-images-670662f-qualification.json",
+      "fullStackBrowser": "All services healthy; genuine missing-CSRF 403 before redemption and correctly signed wrong-nonce 403 passed. Valid Chromium callback/root redirect loop; scoped cleanup and source custody passed.",
+      "evidence": "docs/evidence/local-images-144739f-qualification.json",
       "corrections": "docs/LOCAL-IMAGE-QUALIFICATION.md",
       "limits": "Auxiliary vendor images, remaining bindings, scanner hardening, signatures and the whole browser path remain separate local gates. Julia package vulnerability coverage is not implied by SBOM inventory."
     }

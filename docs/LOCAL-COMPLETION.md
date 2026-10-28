@@ -81,6 +81,8 @@ The subsequent [physical `ecdb2cc` checkpoint](evidence/local-images-ecdb2cc-qua
 
 The [physical `670662f` checkpoint](evidence/local-images-670662f-qualification.json) subsequently passed all six content checks, all 99 UID 10002 fixtures, 12 guardian cases, three packaged startup/cache tests and final six-image scans with zero HIGH/CRITICAL findings. The first composed attempt reached healthy application/reviewer, worker pairs and outbox, then failed on the gateway cookie-key file format before browser operations. Cleanup passed. That failure is retained while the generator and rehearsal fixture are corrected; auxiliary-image coverage, signatures and full browser/storage qualification remain local work.
 
+The [physical `144739f` checkpoint](evidence/local-images-144739f-qualification.json) includes the raw cookie-key fix and explicit OIDC nonce enforcement. It passed the same six-image content/runtime/process/startup gates and scans with zero HIGH/CRITICAL findings. Its real gateway refused missing-CSRF and signed wrong-nonce callbacks as required; ordinary browser login then hit a redirect loop. Source custody and cleanup passed. The valid session handoff is the current local repair gate before operational browser coverage can advance.
+
 ## Next local queue
 
 Advance this list sequentially. Keep completed primitives distinct from a working durable integration; retain failures and explicit limitations instead of converting them into green status.

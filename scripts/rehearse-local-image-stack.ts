@@ -35,7 +35,7 @@ const pageErrors: string[] = [];
 const cleanup: { composeRemoved: boolean; privateDirectoryRemoved: boolean } = { composeRemoved: false, privateDirectoryRemoved: false };
 const check = (label: string) => { checks.push({ case: label, result: 'passed' }); console.log(label); };
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-let directory = '', override = '', envFile = '', selectedCompose = composeFile, browser: any = null, resourcesMayExist = false, shuttingDown = false;
+let directory = '', override = '', envFile = '', selectedCompose = composeFile, browser: any = null, browserContext: any = null, resourcesMayExist = false, shuttingDown = false;
 const cancellation = new AbortController();
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => cancellation.abort(new Error(`Rehearsal interrupted by ${signal}`)));
 const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/source-custody.ts'];
@@ -45,6 +45,12 @@ let sourceCustody: RehearsalSourceCustody | null = null;
 let failure: string | null = null, generatedAt = new Date().toISOString();
 const evidence: Record<string, unknown> = {};
 function redact(raw: string): string { let value = raw; for (const secret of secretValues) if (secret) value = value.split(secret).join('[REDACTED]'); return value.replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[REDACTED_JWT]').slice(0, 20_000); }
+function cookieMetadata(line: string) {
+  const [pair, ...attributes] = line.split(';'); const equal = pair.indexOf('=');
+  const name = pair.slice(0, equal); if (equal < 1 || !/^[A-Za-z0-9_-]{1,200}$/.test(name)) return null;
+  const flags = attributes.map(value => value.trim().toLowerCase());
+  return { name, valueLength: pair.length - equal - 1, secure: flags.includes('secure'), httpOnly: flags.includes('httponly'), rootPath: flags.includes('path=/'), hasDomain: flags.some(value => value.startsWith('domain=')), sameSite: flags.find(value => /^samesite=(lax|strict|none)$/.test(value))?.slice(9) || null };
+}
 async function command(program: string, values: string[], timeout = 120_000, cwd = root) {
   try { const result = await exec(program, values, { cwd, timeout, maxBuffer: 16 * 1024 * 1024, env: process.env, ...(!shuttingDown ? { signal: cancellation.signal } : {}) }); return result.stdout.trim(); }
   catch (error: any) { throw new Error(`${program} failed: ${redact(String(error.stderr || error.message))}`); }
@@ -193,10 +199,24 @@ try {
   const afterNonce = JSON.parse((await tlsCall(origin, ca, '/local-fixture/counters')).body); assert.equal(afterNonce.token, afterCsrf.token + 1); assert.equal(afterNonce.mismatchedNonceTokens, 1);
   evidence.nonceEnforcement = { status: rejectedNonce.status, codeRedemptions: afterNonce.token - afterCsrf.token, correctlySignedWrongNonceTokens: afterNonce.mismatchedNonceTokens, authenticatedSessionIssued: false };
   check('Actual gateway rejects a correctly signed wrong-nonce ID token after a valid CSRF and PKCE exchange');
+  const validAuthorization = await authorizationResponse(); const validCallback = await tlsCall(origin, ca, validAuthorization.path, 'GET', { cookie: validAuthorization.csrfCookie });
+  evidence.validCallback = { status: validCallback.status, cookies: (validCallback.headers['set-cookie'] || []).map(cookieMetadata) }; assert.equal(validCallback.status, 302);
+  const validSessionCookie = (validCallback.headers['set-cookie'] || []).find((value: string) => /^__Host-orphic_twin_session=[^;]/.test(value))?.split(';')[0]; assert.ok(validSessionCookie, 'A valid callback must issue its host session cookie.'); secretValues.push(validSessionCookie);
+  const validSessionRead = await tlsCall(origin, ca, '/api/pilot/instruments', 'GET', { cookie: validSessionCookie, 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': 'instrumentation-catalog-inspection' });
+  evidence.validSessionRead = { status: validSessionRead.status }; assert.equal(validSessionRead.status, 200, 'The issued host cookie must authenticate an immediate governed API read.'); check('A valid TLS/CSRF/PKCE/nonce callback issues a session that authenticates its immediate API read');
   const moduleName = process.env.ORPHIC_BROWSER_MODULE || '/tmp/orphic-read-browser/node_modules/playwright-core/index.mjs';
   const driver = await import(path.isAbsolute(moduleName) ? pathToFileURL(moduleName).href : moduleName);
   browser = await driver.chromium.launch({ executablePath: process.env.ORPHIC_CHROMIUM || '/usr/bin/chromium', headless: true, env: { ...process.env, HOME: home }, args: ['--no-sandbox', '--no-proxy-server', '--host-resolver-rules=MAP orphic-stack.test 127.0.0.1', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); browserVersion = await browser.version();
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1050 }, acceptDownloads: true }); const page = await context.newPage(); page.setDefaultTimeout(20_000); page.on('pageerror', (error: Error) => pageErrors.push(error.message));
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1050 }, acceptDownloads: true }); browserContext = context; const page = await context.newPage(); page.setDefaultTimeout(20_000); page.on('pageerror', (error: Error) => pageErrors.push(error.message));
+  const cookieDiagnostics: unknown[] = []; evidence.browserCookieDiagnostics = cookieDiagnostics;
+  const network = await context.newCDPSession(page); await network.send('Network.enable');
+  network.on('Network.responseReceivedExtraInfo', (event: any) => {
+    if (cookieDiagnostics.length >= 100) return;
+    const header = Object.entries(event.headers || {}).find(([name]) => name.toLowerCase() === 'set-cookie')?.[1];
+    const cookies = String(header || '').split('\n').filter(Boolean).map(cookieMetadata);
+    const blocked = (event.blockedCookies || []).map((entry: any) => ({ cookie: cookieMetadata(entry.cookieLine || ''), reasons: entry.blockedReasons }));
+    if (cookies.length || blocked.length) cookieDiagnostics.push({ status: event.statusCode, cookies, blocked });
+  });
   const privacyFailures: string[] = []; page.on('response', (response: any) => { void (async () => { const url = new URL(response.url()); if (url.origin !== origin) privacyFailures.push('unexpected outbound origin'); requests.push({ method: response.request().method(), path: url.pathname, status: response.status() }); const headers = await response.allHeaders(); for (const name of ['authorization', 'proxy-authorization', 'x-auth-request-access-token', 'x-forwarded-access-token', 'x-auth-request-authorization', 'x-forwarded-authorization']) if (headers[name]) privacyFailures.push(`credential response header ${name}`); })(); });
   await page.goto(`${origin}/oauth2/start?rd=${encodeURIComponent('/?tenant=pilot-huron-south')}`); await page.waitForURL((url: URL) => url.pathname === '/');
   await page.getByRole('heading', { name: 'Control panel', exact: true }).waitFor();
@@ -259,6 +279,9 @@ try {
   evidence.failureServices = states;
 }
 finally {
+  if (browserContext && typeof evidence.localOrigin === 'string') {
+    try { evidence.browserCookieStore = (await browserContext.cookies(evidence.localOrigin)).map((cookie: any) => ({ name: cookie.name, domain: cookie.domain, path: cookie.path, secure: cookie.secure, httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, valueLength: cookie.value.length })); } catch { /* Closing a failed browser may make metadata unavailable. */ }
+  }
   if (browser) await browser.close().catch(() => {});
   shuttingDown = true;
   if (!resourcesMayExist) cleanup.composeRemoved = true;

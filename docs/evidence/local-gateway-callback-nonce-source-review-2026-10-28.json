@@ -1,0 +1,114 @@
+{
+  "contract": "orphic.oauth-callback-and-nonce-source-review.v1",
+  "generatedAt": "2026-10-28T02:36:38.952967+00:00",
+  "readOnly": true,
+  "scope": "Pinned OAuth2 Proxy callback/default semantics and current narrow rehearsal/nonce-enforcement source changes. No broad audit.",
+  "upstream": {
+    "version": "v7.12.0",
+    "tagObject": "072480f486a68ad17c5aa05407c82ad99a7d5658",
+    "sourceCommit": "5082db0bec432132651cc62a9cecba8d9c718823",
+    "declaredImage": "quay.io/oauth2-proxy/oauth2-proxy:v7.12.0@sha256:786bed0f000c0f8a7b31619244ebab02406a8856a4faf3f5fb1df61fbd6c30ed",
+    "files": {
+      "oauthproxy.go": {
+        "sha256": "ccd5e5e4d8d3655932fd2837f6033eb992402b9f3f1f1635024a7e904ccb4f26",
+        "source": "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go"
+      },
+      "pkg/cookies/csrf.go": {
+        "sha256": "de26471f90f7d1a217e5d8148baa08186280f0d886bada1cc4ec7f59731bf405",
+        "source": "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/pkg/cookies/csrf.go"
+      },
+      "pkg/apis/options/options.go": {
+        "sha256": "a0cc8ea43cbf1d29b2518b4295949b338d941bf17bfe21ff2664b81233218be3",
+        "source": "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/pkg/apis/options/options.go"
+      },
+      "providers/oidc.go": {
+        "sha256": "227df443ff9360b2ce4a416e8316e347d59c79cff7d1401d45090874241c04ed",
+        "source": "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/providers/oidc.go"
+      },
+      "pkg/apis/options/legacy_options.go": {
+        "sha256": "4a2cd5123b6a909c06e3ec648323adf06e8a38a874b7b88bc26fcd424a6f2248",
+        "source": "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/pkg/apis/options/legacy_options.go"
+      }
+    }
+  },
+  "facts": [
+    {
+      "behavior": "Malformed state without nonce:redirect separator fails before CSRF cookie loading and returns500.",
+      "links": [
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L876",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L879",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L1262"
+      ]
+    },
+    {
+      "behavior": "Missing/unloadable CSRF cookie returns403 before redeemCode; this does not mean all state/nonce checks occur before redemption.",
+      "links": [
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L886",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L892",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L896",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L912",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/pkg/cookies/csrf.go#L77"
+      ]
+    },
+    {
+      "behavior": "Default insecure-oidc-skip-nonce is true; OIDC provider omits request nonce and skips ID-token nonce comparison unless explicitly disabled.",
+      "links": [
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/pkg/apis/options/legacy_options.go#L61",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/pkg/apis/options/legacy_options.go#L584",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/pkg/apis/options/legacy_options.go#L702",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/providers/oidc.go#L53",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/providers/oidc.go#L61",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/providers/oidc.go#L122"
+      ]
+    },
+    {
+      "behavior": "With nonce checking enabled, callback installs CSRF-bound session nonce, rejects provider.ValidateSession=false with403, and saves authenticated session only after validation.",
+      "links": [
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L918",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L921",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/oauthproxy.go#L936",
+        "https://github.com/oauth2-proxy/oauth2-proxy/blob/5082db0bec432132651cc62a9cecba8d9c718823/providers/oidc.go#L125"
+      ]
+    }
+  ],
+  "reviewedSourceHashes": {
+    "scripts/rehearse-local-image-stack.ts": "bc0d77dc24f810ee459a97330bf941387026568eabbbe452c67235e63ffa6beb",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs": "4f2fefd7a940696aa97d8d3de2bfb13f80a67ac820139d14e9185d5b43f734d3",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "5df409e7ef3a2eca7da8a23d91e7f3c99859204e9cbeb9f417a0cd6d8db7867d",
+    "platform/industrial-data-platform/tests/pilot.test.ts": "8a06f44a42281707d43f2187ad5b78d33d253128dfd4cc901b3204302184baab"
+  },
+  "sourceChangesReviewed": [
+    {
+      "case": "Malformed-state versus missing-cookie negative",
+      "result": "correct in source",
+      "details": "Malformed500 stays separately labelled. Missing-CSRF case uses actual start then same-origin authorize/callback locations with no cookie jar; requires403, no authenticated session cookie and unchanged token-redemption count."
+    },
+    {
+      "case": "Production nonce configuration",
+      "result": "fixed in source; actual release execution pending",
+      "details": "Canonical Compose explicitly sets --insecure-oidc-skip-nonce=false; deployment regression requires it. Strict fixture nonce requirement remains unchanged. New clean-source image/release identity required rather than silently overriding old C configuration."
+    },
+    {
+      "case": "Correctly signed wrong-nonce token",
+      "result": "fixture and negative oracle coherent in source; not executed by reviewer",
+      "details": "Synthetic-only one-shot fault binds to one generated authorization code, still verifies client/redirect/PKCE, changes only signed ID-token nonce. Harness sends genuine CSRF cookie and requires403/no authenticated session, one redemption and one mismatched token, followed by normal browser login."
+    },
+    {
+      "case": "Failure diagnostics",
+      "result": "bounded in source",
+      "details": "Only image ID, state status, exit code, restart count and health status are retained; raw logs, environment, callback queries and credentials are excluded."
+    }
+  ],
+  "observedPriorFailure": {
+    "receipt": "/tmp/orphic-local-image-stack-670662f-attempt2.json",
+    "result": "500versus403 assertion before browser; matches malformed-state branch, not a demonstrated authorization bypass",
+    "receiptSha256": "86dcce0ad648ed61cd79d5e01a61b90232148b07618ec235680ee8ccb74c8983"
+  },
+  "verdict": "no blocking source finding in the narrow final change; actual negative cases and full-stack path remain unexecuted by this reviewer",
+  "limits": [
+    "No source edits, Docker/pulls/builds, shared database/service changes or runtime OAuth2 Proxy execution occurred.",
+    "Source fetched at immutable upstream release commit; image build attestation/binary-source equivalence was not independently inspected in this read-only followup.",
+    "Root-reported27tests/typecheck/lint success is separate from this source review and is not relabelled as independently executed here.",
+    "No current browser-to-identity/API/supervisor/storage end-to-end pass, vulnerability absence or production/commercial authority is inferred."
+  ]
+}

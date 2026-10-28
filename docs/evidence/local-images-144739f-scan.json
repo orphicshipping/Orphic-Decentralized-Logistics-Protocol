@@ -1,0 +1,73 @@
+{
+  "contract": "pilot.image-security-scan.v1",
+  "generatedAt": "2026-10-28T02:52:52.303Z",
+  "release": "local-144739f",
+  "sourceCommit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+  "scanner": {
+    "image": "aquasec/trivy:0.67.2@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08",
+    "id": "sha256:02e41b284e4683df8bd9a24064278037008e6a9348b4f41c58a4633516a22b34",
+    "severities": [
+      "HIGH",
+      "CRITICAL"
+    ]
+  },
+  "images": [
+    {
+      "name": "app",
+      "image": "sha256:ce612b913ed3457aee75394f8775b4b1817fa1c059cdb541e5bc445bb7b9df38",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "vulnerabilityReportSha256": "2ae8e8d7d41c35f0bb7108f94006846353319bb84b2dfb23368279221e5c923a",
+      "sbomSha256": "86feb3be41a9fb66eaa29f23f56ea166903330a96b74cdf57204b4d57517988e"
+    },
+    {
+      "name": "node",
+      "image": "sha256:6c3dcd9606f5316bc63655d835b80fd5746d3144934a894b70d8354cba495ad5",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "vulnerabilityReportSha256": "788b8e5556b0d3fdfcef454b84fbaad211bf8d37ed113c3eca1744f19d50c58b",
+      "sbomSha256": "9a0c8f31b76f3039246ba90361dc3ddf69ba6db0329379879f26017ce479bf15"
+    },
+    {
+      "name": "python",
+      "image": "sha256:76f80526b54ca5bd44dff96a13948463f91c97e7cc06cbe1d915111e71e9f286",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "vulnerabilityReportSha256": "82cd360f9f4b526e59fea53bebbf689731dd8feff00fb75eaa50a8674af41c3f",
+      "sbomSha256": "5c42efac4c05ad505b1f53641e96255f8ee8aa752d281286ff4f0aae3edf2823"
+    },
+    {
+      "name": "rust",
+      "image": "sha256:5c53d5daa74b42428c5b8080a70a03ba076058083fc73f22b70eea6f4f2ac7f1",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "vulnerabilityReportSha256": "7f4185388e6228ea0f5d184319c096bfa9d3ad8ab0d0179d80d93c44228ddb4a",
+      "sbomSha256": "771aacc4c340d97babeb3a07b371ddedcb4834713dba732234061ba5e47b5a56"
+    },
+    {
+      "name": "julia",
+      "image": "sha256:7829900d6a3a6562792505f0188953600c20bebff13a87d13b485c6f25e5a0eb",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "vulnerabilityReportSha256": "f42370f8e779fabe6f218b0f725fd6f74956c0afaef0dd3b32b189fae43a91e7",
+      "sbomSha256": "280aebed2d3b90033c6a849780998d4166b1294a31eb4203a28df15304878f39"
+    },
+    {
+      "name": "twin",
+      "image": "sha256:5937e6de74fab623a3b2612dd407fedec2b685bc92de05c1a6e0980087062d4a",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "vulnerabilityReportSha256": "02315cd94938cd1fbc44cc356a4a0d08b5f85b0929742a21fbc01f84aed59d20",
+      "sbomSha256": "cb74c96c7073ff991da826be956526ff91cc5642bf399dd68afa18323372deb2"
+    }
+  ],
+  "blockerCount": 0,
+  "reportDirectory": "deploy/pilot/reports/local-144739f",
+  "result": "passed"
+}

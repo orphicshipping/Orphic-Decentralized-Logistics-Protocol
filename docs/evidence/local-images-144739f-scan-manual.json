@@ -1,0 +1,87 @@
+{
+  "contract": "orphic.image-report-manual-verification.v1",
+  "generatedAt": "2026-10-28T02:53:20.549739+00:00",
+  "sourceCommit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+  "scanner": {
+    "image": "aquasec/trivy:0.67.2@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08",
+    "id": "sha256:02e41b284e4683df8bd9a24064278037008e6a9348b4f41c58a4633516a22b34",
+    "severities": [
+      "HIGH",
+      "CRITICAL"
+    ]
+  },
+  "images": [
+    {
+      "name": "app",
+      "image": "sha256:ce612b913ed3457aee75394f8775b4b1817fa1c059cdb541e5bc445bb7b9df38",
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "osResults": 1,
+      "sbomComponents": 155,
+      "reportIdentityAndHashes": "passed"
+    },
+    {
+      "name": "node",
+      "image": "sha256:6c3dcd9606f5316bc63655d835b80fd5746d3144934a894b70d8354cba495ad5",
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "osResults": 1,
+      "sbomComponents": 131,
+      "reportIdentityAndHashes": "passed"
+    },
+    {
+      "name": "python",
+      "image": "sha256:76f80526b54ca5bd44dff96a13948463f91c97e7cc06cbe1d915111e71e9f286",
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "osResults": 1,
+      "sbomComponents": 143,
+      "reportIdentityAndHashes": "passed"
+    },
+    {
+      "name": "rust",
+      "image": "sha256:5c53d5daa74b42428c5b8080a70a03ba076058083fc73f22b70eea6f4f2ac7f1",
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "osResults": 1,
+      "sbomComponents": 131,
+      "reportIdentityAndHashes": "passed"
+    },
+    {
+      "name": "julia",
+      "image": "sha256:7829900d6a3a6562792505f0188953600c20bebff13a87d13b485c6f25e5a0eb",
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "osResults": 1,
+      "sbomComponents": 912,
+      "reportIdentityAndHashes": "passed"
+    },
+    {
+      "name": "twin",
+      "image": "sha256:5937e6de74fab623a3b2612dd407fedec2b685bc92de05c1a6e0980087062d4a",
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.2"
+      },
+      "osResults": 1,
+      "sbomComponents": 22,
+      "reportIdentityAndHashes": "passed"
+    }
+  ],
+  "result": "passed",
+  "limits": [
+    "This independently validates the actual six reports. It does not repair the current scan wrapper fail-open behavior for malformed reports or cover auxiliary vendor images.",
+    "Julia package inventory is present in the SBOM; Julia language vulnerability coverage is not asserted.",
+    "Only HIGH and CRITICAL scanner severities are gated; unknown vulnerabilities and broader security qualification remain outside this result."
+  ]
+}
