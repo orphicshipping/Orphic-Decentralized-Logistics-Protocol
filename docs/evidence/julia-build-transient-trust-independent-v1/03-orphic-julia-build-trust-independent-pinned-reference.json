@@ -1,0 +1,42 @@
+{
+  "contract": "orphic.julia-build-trust-independent-pinned-reference.v1",
+  "juliaVersion": "1.13.2",
+  "executedJulia": false,
+  "sourceOnlyReference": true,
+  "references": [
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/share/julia/stdlib/v1.13/NetworkOptions/src/ca_roots.jl",
+      "sha256": "db2d0aa8a4ee8e464d5d3c53f026eb7d6aa921853afd43b52c5a9b3d979ffcbe",
+      "bytes": 5053
+    },
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/share/julia/stdlib/v1.13/Downloads/src/Downloads.jl",
+      "sha256": "15f447c99ed2aefefcff4db289de464a2de62ef3ee03b3d7da529a24f376ba66",
+      "bytes": 21804
+    },
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/share/julia/stdlib/v1.13/LibGit2/src/LibGit2.jl",
+      "sha256": "2a6bf8b682c37953b97cd2e31677d8ad8c60cef1f22aafb1d944f87235b6cb61",
+      "bytes": 37642
+    },
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/share/julia/stdlib/v1.13/MozillaCACerts_jll/src/MozillaCACerts_jll.jl",
+      "sha256": "5ac550c92529101bf5b099b68f845923510a511429ba1f3841b66d53f630b5e3",
+      "bytes": 941
+    },
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/share/julia/cert.pem",
+      "sha256": "f66dff1bdf8f96060b8177976f8b7d9254bc89bc4db933d769f7384d28480bc9",
+      "bytes": 188900
+    }
+  ],
+  "bundledPublicRoots": 121,
+  "caPrecedenceFromActualSource": [
+    "JULIA_SSL_CA_ROOTS_PATH",
+    "SSL_CERT_FILE",
+    "SSL_CERT_DIR"
+  ],
+  "emptyJuliaOverrideSuppressesOthers": true,
+  "downloadUsesNetworkOptions": true,
+  "libgit2UsesNetworkOptions": true
+}

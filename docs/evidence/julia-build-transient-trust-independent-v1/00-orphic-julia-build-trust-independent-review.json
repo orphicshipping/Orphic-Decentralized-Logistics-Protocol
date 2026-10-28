@@ -1,0 +1,110 @@
+{
+  "contract": "orphic.julia-build-trust-independent-source-review.v1",
+  "generatedAt": "2026-10-28T17:25:39.651943+00:00",
+  "result": "passed",
+  "verdict": "NO_MATERIAL_SOURCE_FINDINGS_WITHIN_REVIEWED_SOURCE_AND_OFFLINE_SCOPE",
+  "reviewedCandidateCommit": "bcd0f32259ffad9bc657558361f0a5ee01e0c2b6",
+  "baseCommit": "83968ffbe47df4397ba4fca6cc67c98ead268bc0",
+  "sourceCensus": {
+    "path": "/tmp/orphic-julia-build-trust-independent-source-census.json",
+    "sha256": "4ee0fa2325e02be1739a379ccaeb8ca26a30c7682df9050485157556820d0139",
+    "bytes": 1939
+  },
+  "findings": [],
+  "observedProblem": "Actual root-owned canonical build reached Julia preparation but slim Node payload base has no old system CA installation directory/tooling. Merely creating that directory would not establish Julia trust or supply update-ca-certificates. Actual failure log remains root-owned evidence.",
+  "reviewedChange": "Optional proxy root is combined with the pinned Julia vendor public root corpus in a BuildKit tmpfs mount. Julia and SSL certificate file selectors point to the transient combined bundle; Node retains additive extra trust. No system trust store mutation, package installation, insecure TLS flags or final-stage environment change.",
+  "independentChecks": [
+    {
+      "scope": "new optional trust branch and existing source-bound guardian tests",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": "/tmp/orphic-julia-build-trust-independent-tests.log",
+        "sha256": "965ff92e46220adb137567e9ab693895641ed8f0a7dc2f0a31c5be7cd003cde2",
+        "bytes": 1702
+      }
+    },
+    {
+      "scope": "additional independent source/extracted-shell/offline TLS parser probes",
+      "cases": 5,
+      "passed": 5,
+      "failed": 0,
+      "proof": {
+        "path": "/tmp/orphic-julia-build-trust-independent-probe.json",
+        "sha256": "6af11f8b0ff05af7b62a4d6de78665e76a1718269830c588d9f386ad2fafb9c2",
+        "bytes": 1152
+      },
+      "log": {
+        "path": "/tmp/orphic-julia-build-trust-independent-probe.log",
+        "sha256": "fbf95e09b3e9831d83004037e139dcbc4e69403f5e4731e0b02d56c10ca653fa",
+        "bytes": 30
+      }
+    },
+    {
+      "scope": "full backend TypeScript noEmit incremental false",
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/orphic-julia-build-trust-independent-tsc.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "scope": "changed test ESLint",
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/orphic-julia-build-trust-independent-eslint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "scope": "Git diff check and exact committed source byte hashes",
+      "exitCode": 0
+    }
+  ],
+  "invariants": {
+    "strictTlsVerificationPreserved": true,
+    "bothExactPkgCommandsUnchanged": true,
+    "separateProjectAndManifestBytesUnchanged": true,
+    "entireFinalRuntimeStageUnchanged": true,
+    "readonlyVendorMountUnchanged": true,
+    "guardianCustodyBindingUnchanged": true,
+    "runtimeEnvironmentHasNoProxyTrustAddition": true,
+    "temporaryBundleOnDeclaredTmpfsOnly": true,
+    "allTrackedNonTrustRuntimeAndMethodSourcesUnchanged": true,
+    "frozenSourceFilesAndCommittedBlobsMatch": true,
+    "workingTreeClean": true
+  },
+  "pinnedTrustEvidence": {
+    "sourceOnlyReference": {
+      "path": "/tmp/orphic-julia-build-trust-independent-pinned-reference.json",
+      "sha256": "3b582275c5fd3ab1201aebf6cb0bf6f8bf09c91c8fb5e001ecd17120cb572908",
+      "bytes": 1626
+    },
+    "version": "Julia1.13.2",
+    "caVariablePrecedenceFromActualSource": [
+      "JULIA_SSL_CA_ROOTS_PATH",
+      "SSL_CERT_FILE",
+      "SSL_CERT_DIR"
+    ],
+    "downloadsAndLibGit2BothUseNetworkOptions": true,
+    "actualPublicRootsRetained": 121,
+    "independentExtraRootsTested": 2,
+    "staleCASelectorsOverriddenInProxyBranch": true
+  },
+  "verificationNotes": [
+    "Initial source census assumed only the precommit tracked Dockerfile change. The author committed the new test and documentation concurrently; census was rerun against final bcd0f322 commit and all expected implementation files and hashes matched. No product source correction was required by this review.",
+    "Focused test counts overlap author tests and other checks; they are not whole-system or image qualification coverage."
+  ],
+  "limits": [
+    "No Docker command/build, Julia execution, network service/call, native scientific worker, GPU or physical action occurred for this independent review.",
+    "BuildKit tmpfs declarations and CA precedence are verified at source/offline level. Actual pinned container preparation, library loading, TLS package acquisition, image contents and complete image release remain root-owned qualification gates.",
+    "A successful package installation is not scientific/domain validation or permission for physical dispatch.",
+    "No production, commercial or physical operating authority is granted."
+  ],
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false
+}

@@ -1,0 +1,33 @@
+{
+  "contract": "orphic.julia-build-trust-independent-pure-probes.v1",
+  "result": "passed",
+  "hostNode": "v24.19.0",
+  "cases": [
+    {
+      "name": "optional proxy overrides stale lower and higher CA environment selectors using Julia-preferred variable",
+      "passed": true
+    },
+    {
+      "name": "all 121 actual pinned Julia public roots and two extra roots retain exact ordered identities",
+      "passed": true,
+      "publicRoots": 121,
+      "extraRoots": 2
+    },
+    {
+      "name": "offline TLS parser accepts merged roots, transient output removed, mounted source unchanged",
+      "passed": true
+    },
+    {
+      "name": "entire final runtime stage and both exact Pkg commands identical to frozen baseline",
+      "passed": true
+    },
+    {
+      "name": "no TLS verification bypass; trust output confined to declared tmpfs mount",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No Docker build, Julia execution, native scientific worker, service, network or GPU operation.",
+    "Host pinned Julia source and CA corpus inspected read-only; actual container packaging/network behavior remains root qualification."
+  ]
+}

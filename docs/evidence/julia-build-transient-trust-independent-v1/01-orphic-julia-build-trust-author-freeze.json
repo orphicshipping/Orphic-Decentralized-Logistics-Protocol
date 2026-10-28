@@ -1,0 +1,8 @@
+{
+  "baseCommit": "83968ffbe47df4397ba4fca6cc67c98ead268bc0",
+  "worktree": "/workspace/orphic-julia-build-trust",
+  "files": {
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia": "a09bcc49b3944498b7d3e32ac801d117c9c5345b9593d21dbaf9c393e9dcacc0",
+    "platform/industrial-data-platform/tests/julia-build-trust.test.ts": "b4d6576fbd07f421c7442428c0e69ed46d05d06989611d5c3565d6d2f4b43cae"
+  }
+}

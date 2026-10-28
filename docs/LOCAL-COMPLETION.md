@@ -104,6 +104,8 @@ Schema `0013` retains immutable execution-attempt history and a bounded abstract
 
 The [frozen `15be755` regression](evidence/frozen-15be755-regression/README.md) passed 1,349 of 1,351 tests with zero failures. Two complete-image Docker gates were explicitly skipped. The separately [reviewed packaging change](evidence/julia-guardian-reuse-independent-v1/README.md) passed its focused checks; its physical build remains pending. The [supervisor/kernel image boundary](evidence/node-supervisor-boundary-independent-v1/README.md) and [owned-command/nested restore correction](evidence/producer-command-lifecycle-independent-v1/README.md) are now merged after independent source and pure checks. All 100 specifications remain unchanged. Their actual image, process, composed storage and recovery gates remain open. This overlay does not revise the historical task totals or turn source checks into release qualification.
 
+The actual `7b9a836` build completed four core images and verified guardian extraction, then failed before Julia package preparation on an unavailable system certificate-tool path. Its [exact failure and retirement record](evidence/source-7b9a836-build-failure/README.md) preserves all existing volumes and protected cache. The [transient trust correction](evidence/julia-build-transient-trust-independent-v1/README.md) is reviewed and merged; its complete corrected-source image qualification remains open.
+
 The immediate local sequence is:
 
 1. Freeze the merged application source containing the independently reviewed supervisor/kernel boundaries and owned-command/nested restore lifecycle corrections.

@@ -1,0 +1,46 @@
+{
+  "contract": "orphic.julia-build-trust-independent-source-census.v1",
+  "baseCommit": "83968ffbe47df4397ba4fca6cc67c98ead268bc0",
+  "reviewedCandidateCommit": "bcd0f32259ffad9bc657558361f0a5ee01e0c2b6",
+  "freezeSha256": "ae28e06344d776e0ad69e1c66fd47cac21d7cca5d725cbd896b3e6134bd1275b",
+  "frozenSourceHashesMatch": true,
+  "committedGitBlobsMatch": true,
+  "workingTreeClean": true,
+  "trackedImplementationChanges": [
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+    "platform/industrial-data-platform/tests/julia-build-trust.test.ts"
+  ],
+  "entireRuntimeStageUnchanged": true,
+  "bothPkgCommandsUnchanged": true,
+  "projectsAndManifestsUnchanged": true,
+  "files": {
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia": {
+      "sha256": "a09bcc49b3944498b7d3e32ac801d117c9c5345b9593d21dbaf9c393e9dcacc0",
+      "bytes": 3786
+    },
+    "platform/industrial-data-platform/tests/julia-build-trust.test.ts": {
+      "sha256": "b4d6576fbd07f421c7442428c0e69ed46d05d06989611d5c3565d6d2f4b43cae",
+      "bytes": 4673
+    },
+    "platform/industrial-data-platform/julia/Project.toml": {
+      "sha256": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15",
+      "bytes": 209,
+      "unchangedFromBase": true
+    },
+    "platform/industrial-data-platform/julia/Manifest.toml": {
+      "sha256": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8",
+      "bytes": 7878,
+      "unchangedFromBase": true
+    },
+    "platform/industrial-data-platform/julia/covariance/Project.toml": {
+      "sha256": "d3c3287a1f4166ea68c8f6ee764ff49cd760be18f528e8e7aa30e0443d7fc88a",
+      "bytes": 198,
+      "unchangedFromBase": true
+    },
+    "platform/industrial-data-platform/julia/covariance/Manifest.toml": {
+      "sha256": "2d4815ac3a0b1c47a12a56647a992a3b104245611f1be4d4bd1966665266c0bb",
+      "bytes": 3575,
+      "unchangedFromBase": true
+    }
+  }
+}

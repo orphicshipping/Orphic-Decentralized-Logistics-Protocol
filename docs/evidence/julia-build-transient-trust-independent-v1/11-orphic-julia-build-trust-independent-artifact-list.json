@@ -1,0 +1,60 @@
+{
+  "contract": "orphic.independent-review-artifacts.v1",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-review.json",
+      "sha256": "18e7e3cadf8ba2c0d48f1c06f9978f6951b288793156c7a018fb903024667c95",
+      "bytes": 5191
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-author-freeze.json",
+      "sha256": "ae28e06344d776e0ad69e1c66fd47cac21d7cca5d725cbd896b3e6134bd1275b",
+      "bytes": 421
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-source-census.json",
+      "sha256": "4ee0fa2325e02be1739a379ccaeb8ca26a30c7682df9050485157556820d0139",
+      "bytes": 1939
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-pinned-reference.json",
+      "sha256": "3b582275c5fd3ab1201aebf6cb0bf6f8bf09c91c8fb5e001ecd17120cb572908",
+      "bytes": 1626
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-tests.log",
+      "sha256": "965ff92e46220adb137567e9ab693895641ed8f0a7dc2f0a31c5be7cd003cde2",
+      "bytes": 1702
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-probe.mjs",
+      "sha256": "df3a1ed3abf57a40955dce67fea8eb39f90d87b712d1070b972acfdc6d010ade",
+      "bytes": 4409
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-probe.json",
+      "sha256": "6af11f8b0ff05af7b62a4d6de78665e76a1718269830c588d9f386ad2fafb9c2",
+      "bytes": 1152
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-probe.log",
+      "sha256": "fbf95e09b3e9831d83004037e139dcbc4e69403f5e4731e0b02d56c10ca653fa",
+      "bytes": 30
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-independent-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-julia-build-trust-write-independent-review.py",
+      "sha256": "0f3e0adbd67911b2696fadcdf9bb5d5fd305c2dc2cf39526a539bb080f7c91ea",
+      "bytes": 5165
+    }
+  ]
+}

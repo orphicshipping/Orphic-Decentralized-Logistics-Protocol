@@ -1,0 +1,96 @@
+{
+  "contract": "orphic.retained-julia-build-trust-independent-evidence.v1",
+  "authorCommit": "bcd0f32259ffad9bc657558361f0a5ee01e0c2b6",
+  "mergedCommit": "2f56f941c79cef123cb8ddcd3c6b064a61276a6d",
+  "mergedFocusedTests": {
+    "pass": 14,
+    "fail": 0,
+    "skip": 0
+  },
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-review.json",
+      "retained": "00-orphic-julia-build-trust-independent-review.json",
+      "bytes": 5191,
+      "sha256": "18e7e3cadf8ba2c0d48f1c06f9978f6951b288793156c7a018fb903024667c95"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-author-freeze.json",
+      "retained": "01-orphic-julia-build-trust-author-freeze.json",
+      "bytes": 421,
+      "sha256": "ae28e06344d776e0ad69e1c66fd47cac21d7cca5d725cbd896b3e6134bd1275b"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-source-census.json",
+      "retained": "02-orphic-julia-build-trust-independent-source-census.json",
+      "bytes": 1939,
+      "sha256": "4ee0fa2325e02be1739a379ccaeb8ca26a30c7682df9050485157556820d0139"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-pinned-reference.json",
+      "retained": "03-orphic-julia-build-trust-independent-pinned-reference.json",
+      "bytes": 1626,
+      "sha256": "3b582275c5fd3ab1201aebf6cb0bf6f8bf09c91c8fb5e001ecd17120cb572908"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-tests.log",
+      "retained": "04-orphic-julia-build-trust-independent-tests.log",
+      "bytes": 1702,
+      "sha256": "965ff92e46220adb137567e9ab693895641ed8f0a7dc2f0a31c5be7cd003cde2"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-probe.mjs",
+      "retained": "05-orphic-julia-build-trust-independent-probe.mjs",
+      "bytes": 4409,
+      "sha256": "df3a1ed3abf57a40955dce67fea8eb39f90d87b712d1070b972acfdc6d010ade"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-probe.json",
+      "retained": "06-orphic-julia-build-trust-independent-probe.json",
+      "bytes": 1152,
+      "sha256": "6af11f8b0ff05af7b62a4d6de78665e76a1718269830c588d9f386ad2fafb9c2"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-probe.log",
+      "retained": "07-orphic-julia-build-trust-independent-probe.log",
+      "bytes": 30,
+      "sha256": "fbf95e09b3e9831d83004037e139dcbc4e69403f5e4731e0b02d56c10ca653fa"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-tsc.log",
+      "retained": "08-orphic-julia-build-trust-independent-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-eslint.log",
+      "retained": "09-orphic-julia-build-trust-independent-eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-write-independent-review.py",
+      "retained": "10-orphic-julia-build-trust-write-independent-review.py",
+      "bytes": 5165,
+      "sha256": "0f3e0adbd67911b2696fadcdf9bb5d5fd305c2dc2cf39526a539bb080f7c91ea"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-independent-artifact-list.json",
+      "retained": "11-orphic-julia-build-trust-independent-artifact-list.json",
+      "bytes": 2143,
+      "sha256": "59d8f733727b40c08282b6a09f204c942a0a6d6c5935ec85771a0f062bc2f01b"
+    },
+    {
+      "original": "/tmp/orphic-julia-build-trust-committed-verification.json",
+      "retained": "12-orphic-julia-build-trust-committed-verification.json",
+      "bytes": 224,
+      "sha256": "6093aacb7aaea5323594e7be050715fe5e8812460b946859555a3fcec1958be2"
+    },
+    {
+      "original": "/tmp/orphic-merged-julia-build-trust-tests.log",
+      "retained": "13-orphic-merged-julia-build-trust-tests.log",
+      "bytes": 1699,
+      "sha256": "b68f49e2e2dfa6a4dfdc7e619dbe31b33b40b3cc6adc011fcabeb1507544a0a9"
+    }
+  ]
+}

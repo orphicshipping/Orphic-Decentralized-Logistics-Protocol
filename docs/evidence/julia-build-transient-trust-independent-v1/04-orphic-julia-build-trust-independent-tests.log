@@ -1,0 +1,22 @@
+✔ optional proxy trust preserves public roots, sets both Julia consumers and removes its transient bundle without system CA tools (20.679142ms)
+✔ an absent optional proxy does not replace default trust (4.162375ms)
+✔ an empty optional proxy does not replace default trust (4.718541ms)
+✔ missing vendor roots fail the optional proxy branch instead of substituting only the proxy (7.643395ms)
+✔ build-only trust uses tmpfs and retains both pinned Julia projects and the read-only vendor mount (1.178983ms)
+✔ same-source immutable Node selection produces only two byte-identical files and removes its unstarted copy container (6.703511ms)
+✔ mutable, option, zero and malformed selections refuse before any Docker call (6.298529ms)
+✔ source label alone cannot replace exact ID, platform, Node identity and volume checks (1.020406ms)
+✔ copied source/script/binary/manifest drift and unsafe copied links fail with owned cleanup (14.611522ms)
+✔ dirty/changed source, nonprivate workspaces and copy interruption refuse without publishing a context (13.476288ms)
+✔ the build-side verifier refuses foreign/malformed ELF, digest/manifest changes, extra/link/large/writable context files (5.739271ms)
+✔ canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit (145.258235ms)
+✔ the complete v3 lock retains actual guardian custody source digests and refuses each missing dependency (3.964539ms)
+✔ inactive raw Compose callers need no guardian selector and its existing fallback cannot qualify a Julia build (1.003618ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 415.687211
