@@ -163,3 +163,18 @@ test("the complete v3 lock retains actual guardian custody source digests and re
     assert.throws(() => createCompleteReleaseLock({ ...input, configurationFiles: missing }), /critical configuration/)
   }
 })
+
+test("inactive raw Compose callers need no guardian selector and its existing fallback cannot qualify a Julia build", () => {
+  const compose = fs.readFileSync("deploy/pilot/compose.yml", "utf8")
+  const fallback = /guardian_payload: "\$\{PILOT_JULIA_GUARDIAN_CONTEXT:-([^}]+)\}"/.exec(compose)?.[1]
+  assert.equal(fallback, "./workers")
+  assert.doesNotMatch(compose, /PILOT_JULIA_GUARDIAN_(?:CONTEXT|SHA256):\?/)
+  const directory = path.resolve("deploy/pilot", fallback!)
+  assert.equal(fs.statSync(directory).isDirectory(), true)
+  for (const digest of ["unprepared", "a".repeat(64)]) assert.throws(() => verifyGuardianContext(directory, "native/process-guardian.c", digest), /exactly two/)
+  // Canonical builds still overwrite caller selectors before the first Compose
+  // call, and only their successful Node extraction supplies the final digest.
+  const builder = fs.readFileSync("scripts/build-pilot-images.sh", "utf8")
+  assert.ok(builder.indexOf('export PILOT_JULIA_GUARDIAN_CONTEXT="${julia_guardian_work}/unprepared"') < builder.indexOf('docker compose -f "${compose_file}" build'))
+  assert.match(builder, /export PILOT_JULIA_GUARDIAN_SHA256=unprepared/)
+})

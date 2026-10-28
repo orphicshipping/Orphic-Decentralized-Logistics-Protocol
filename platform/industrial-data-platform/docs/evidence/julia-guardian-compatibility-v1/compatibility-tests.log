@@ -1,0 +1,25 @@
+✔ same-source immutable Node selection produces only two byte-identical files and removes its unstarted copy container (7.151834ms)
+✔ mutable, option, zero and malformed selections refuse before any Docker call (5.299319ms)
+✔ source label alone cannot replace exact ID, platform, Node identity and volume checks (1.271038ms)
+✔ copied source/script/binary/manifest drift and unsafe copied links fail with owned cleanup (17.849001ms)
+✔ dirty/changed source, nonprivate workspaces and copy interruption refuse without publishing a context (4.157278ms)
+✔ the build-side verifier refuses foreign/malformed ELF, digest/manifest changes, extra/link/large/writable context files (3.969016ms)
+✔ canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit (188.532655ms)
+✔ the complete v3 lock retains actual guardian custody source digests and refuses each missing dependency (6.547499ms)
+✔ inactive raw Compose callers need no guardian selector and its existing fallback cannot qualify a Julia build (1.050742ms)
+✔ complete inventory accounts for all28 services/11 artifact roles, including inactive profiles and vendor bindings (5.238363ms)
+✔ missing/extra roles, mutable IDs and forged vendor/platform/source provenance cannot form a complete release (1.517439ms)
+✔ every exact service/configuration binding is required; unsupported directives and missing inactive aliases refuse (9.631873ms)
+✔ resolved configuration evidence hashes secret-bearing input without returning raw environment or credentials (0.902367ms)
+✔ sealed launch checks every inactive service and overrides inherited image/context selectors without exposing operator values (211.61242ms)
+✔ all service images and build:null overlays are required in effective configuration (2353.685524ms)
+✔ historical default projects, profile/configuration/build overrides and unsafe generated files refuse before Docker (64.062522ms)
+✔ maintenance verifies the existing project's physical container images rather than trusting Compose text (387.990437ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4298.120858

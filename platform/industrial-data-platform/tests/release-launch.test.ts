@@ -37,7 +37,7 @@ function fixture() {
   // Docker, mounts a socket, starts containers or supplies runtime evidence.
   fs.writeFileSync(path.join(bin, "docker"), `#!${process.execPath}\nconst fs=require('node:fs'),a=process.argv.slice(2);fs.appendFileSync(process.env.SEALED_MARKER,JSON.stringify({args:a,host:process.env.DOCKER_HOST??null,context:process.env.DOCKER_CONTEXT??null,node:process.env.PILOT_NODE_IMAGE_DIGEST})+'\\n');if(a[0]!=='--host=unix:///var/run/docker.sock')process.exit(91);if(a.includes('config'))process.stdout.write(fs.readFileSync(process.env.SEALED_CONFIG));else if(a[1]==='ps')process.stdout.write(JSON.parse(fs.readFileSync(process.env.SEALED_CONTAINERS)).length?'abcdef123456\\n':'');else if(a[1]==='container')process.stdout.write(fs.readFileSync(process.env.SEALED_CONTAINERS));else process.exit(92);\n`, { mode: 0o700 })
   const original = { ...process.env }
-  const activate = () => Object.assign(process.env, { PATH: `${bin}${path.delimiter}${original.PATH}`, SEALED_MARKER: marker, SEALED_CONFIG: config, SEALED_CONTAINERS: containers, DOCKER_HOST: "tcp://foreign.invalid:2376", DOCKER_CONTEXT: "foreign", PILOT_NODE_IMAGE_DIGEST: "node:latest", COMPOSE_PROFILES: "setup,recovery", COMPOSE_FILE: "/tmp/foreign.yml", COMPOSE_ENV_FILES: "/tmp/foreign.env", COMPOSE_PROJECT_NAME: "foreign" })
+  const activate = () => Object.assign(process.env, { PATH: `${bin}${path.delimiter}${original.PATH}`, SEALED_MARKER: marker, SEALED_CONFIG: config, SEALED_CONTAINERS: containers, DOCKER_HOST: "tcp://foreign.invalid:2376", DOCKER_CONTEXT: "foreign", PILOT_NODE_IMAGE_DIGEST: "node:latest", PILOT_JULIA_GUARDIAN_CONTEXT: "/arbitrary/guardian", PILOT_JULIA_GUARDIAN_SHA256: "f".repeat(64), COMPOSE_PROFILES: "setup,recovery", COMPOSE_FILE: "/tmp/foreign.yml", COMPOSE_ENV_FILES: "/tmp/foreign.env", COMPOSE_PROJECT_NAME: "foreign" })
   const restore = () => { for (const key of Object.keys(process.env)) if (!(key in original)) delete process.env[key]; Object.assign(process.env, original) }
   const calls = () => fs.existsSync(marker) ? fs.readFileSync(marker, "utf8").trim().split("\n").map(line => JSON.parse(line)) as { args: string[]; host: string | null; context: string | null; node: string }[] : []
   return { directory, backend, deployment, lock, config, resolved, containers, activate, restore, calls, close: () => { restore(); fs.rmSync(directory, { recursive: true, force: true }) } }
@@ -52,6 +52,8 @@ test("sealed launch checks every inactive service and overrides inherited image/
     assert.equal(JSON.stringify(prepared.evidence).includes("must-not-enter-evidence"), false)
     for (const role of RELEASE_IMAGE_NAMES) assert.equal(prepared.environment[RELEASE_IMAGE_ENV[role]], f.lock.images[role])
     assert.equal(prepared.environment.COMPOSE_PROFILES, "")
+    assert.equal(prepared.environment.PILOT_JULIA_GUARDIAN_CONTEXT, f.deployment)
+    assert.equal(prepared.environment.PILOT_JULIA_GUARDIAN_SHA256, "unprepared")
     for (const key of ["COMPOSE_FILE", "COMPOSE_ENV_FILES", "COMPOSE_PROJECT_NAME"]) assert.equal(prepared.environment[key], undefined)
     assert.deepEqual(prepared.args.slice(-6), ["local-object-storage", "up", "--no-build", "--pull", "never", "-d"])
     assert.equal(f.calls().length, 1)

@@ -58,6 +58,7 @@ export function prepareSealedReleaseInvocation(rootValue: string, project: strin
   env.PILOT_SEAWEED_BUILD_CONTEXT = deployment
   env.PILOT_GATEWAY_BUILD_CONTEXT = deployment
   env.PILOT_JULIA_GUARDIAN_CONTEXT = deployment
+  env.PILOT_JULIA_GUARDIAN_SHA256 = "unprepared"
   const args = ["compose", "--project-name", project, "--project-directory", deployment, "--env-file", environmentFile, "--env-file", generatedFile, "-f", path.join(deployment, "compose.yml"), "-f", overlay]
   const original = { environment: digest(environment), generated: digest(generated), overlay: digest(overlayBytes), lock: release.sha256 }
   const validate = () => {

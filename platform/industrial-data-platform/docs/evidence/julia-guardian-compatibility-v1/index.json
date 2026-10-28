@@ -1,0 +1,43 @@
+{
+  "contract": "pilot.julia-guardian-compatibility-evidence-index.v1",
+  "baseCommit": "fc348204c1734f54eb26e01b866db17e65b93c3c",
+  "deltaInventorySha256": "ac5f8888f7b8022c0b1f123598b67b78684e97662dab1311a0d03cef95a477ea",
+  "combinedSourceInventorySha256": "2ca4b27dfb05b0e4f4fa621174e067e44a5c444b727625362dfe4a9714e6461e",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 1279,
+      "sha256": "952339e58500295d6347a0668be316e77c8a8f24abe484b12540f260e65e12c0"
+    },
+    {
+      "path": "compatibility-tests.log",
+      "bytes": 2204,
+      "sha256": "80c28a488c48b5947ffb7f8182f7f63d2a727353d41fe17f744efc472d699994"
+    },
+    {
+      "path": "lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proof.json",
+      "bytes": 2522,
+      "sha256": "760e204d76638289d6c324fb9029e09594359773ee3ac5bfcd51c4be01eb0681"
+    },
+    {
+      "path": "source-diff.json",
+      "bytes": 7429,
+      "sha256": "463e74af1829811e4e49e12acc00461680ae5b4774cbe3b93d9d9524f145e464"
+    },
+    {
+      "path": "source-freeze.json",
+      "bytes": 4030,
+      "sha256": "ccac8140dd3be3d35fdc88b7745fa5430783192e7096150dfdfe7a0704bdf89e"
+    },
+    {
+      "path": "typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

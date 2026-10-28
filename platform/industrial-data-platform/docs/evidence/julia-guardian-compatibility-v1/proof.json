@@ -1,0 +1,52 @@
+{
+  "contract": "pilot.julia-guardian-compatibility-proof.v1",
+  "baseCommit": "fc348204c1734f54eb26e01b866db17e65b93c3c",
+  "finding": "The required guardian additional-context selector in fc34820 prevents existing raw Compose rehearsal callers from interpolating inactive Julia build blocks before build:null overlays.",
+  "repair": [
+    "Use the stable existing ./workers inert fallback when the build-only guardian context is absent or empty.",
+    "The fallback is not a qualifying artifact context: the actual build-side verifier refuses its census with either unprepared or well-formed synthetic digest.",
+    "Canonical builder still overwrites both caller selectors with its fresh bootstrap and then independently validated source-bound context/digest after successful Node build.",
+    "Sealed launch now resets caller guardian digest to unprepared alongside its inert context. Existing build:null and no-build gates remain unchanged."
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/julia-guardian-build.test.ts tests/release-launch.test.ts tests/release-inventory.test.ts",
+      "passed": 17,
+      "skipped": 0,
+      "log": "compatibility-tests.log"
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "log": "typecheck.log"
+    },
+    {
+      "command": "./node_modules/.bin/eslint src/pilot/release-launch.ts tests/julia-guardian-build.test.ts tests/release-launch.test.ts",
+      "exitCode": 0,
+      "log": "lint.log"
+    },
+    {
+      "command": "bash -n scripts/build-pilot-images.sh",
+      "exitCode": 0
+    }
+  ],
+  "preservation": {
+    "originalCoreEvidenceUnchanged": true,
+    "producerVerifierJuliaDockerfileAndCanonicalBuilderUnchangedFromCoreCommit": true,
+    "modelRuntimeAlgorithmsCatalogAndResourcesUnchanged": true
+  },
+  "execution": {
+    "dockerInvoked": false,
+    "nativeBinaryExecuted": false,
+    "juliaExecuted": false,
+    "servicesOrDatabasesAccessed": false,
+    "externalNetworkInvoked": false,
+    "gpuInvoked": false,
+    "fixtures": "Pure source/strict-verifier checks and existing fake-Docker sealed launch fixtures."
+  },
+  "limits": [
+    "Actual Compose/Docker interpolation and image builds remain parent-owned physical checks; no new image or capacity results are claimed.",
+    "The fc34820 source freeze is historical; apply this four-file delta or use the explicit combined eleven-file current-source inventory."
+  ],
+  "productionAuthorized": false
+}

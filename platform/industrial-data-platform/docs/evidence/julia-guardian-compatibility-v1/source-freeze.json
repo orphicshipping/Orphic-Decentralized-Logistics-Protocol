@@ -1,0 +1,94 @@
+{
+  "contract": "pilot.julia-guardian-compatibility-freeze.v1",
+  "baseCommit": "fc348204c1734f54eb26e01b866db17e65b93c3c",
+  "originalTenFileInventorySha256": "448aefd9af87406282814dc05b556499418fa00a5476e7ee9514d43c8d6a4713",
+  "originalEvidenceIndexSha256": "00dc2b45e84e741e02fd3a8fb3d6d8be801969869c051897cd896853484ecf55",
+  "originalEvidenceUnchanged": true,
+  "deltaFileCount": 4,
+  "deltaFiles": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "bytes": 32717,
+      "sha256": "f66d8f17503dcbe7d72c17f55c4ef043016220cb406c8c15c60af52ccd50d454",
+      "beforeSha256": "b1cdf7703ee1e2bd424728041e144f7d250b2f6448c727908b01e348111646c0"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-launch.ts",
+      "bytes": 7937,
+      "sha256": "4e8f7442804b2623441634947266590b8724863e3cb49733a547a3328e2a7a0b",
+      "beforeSha256": "23b9ceff648aef96c95565e4cc4bd93f522769cc849967c9cd54a12aa28fc8de"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/julia-guardian-build.test.ts",
+      "bytes": 14530,
+      "sha256": "6174bbed0430189ee4e2c70b154ecdf9c7375a97455bf5c935931dce28a278ed",
+      "beforeSha256": "92a74f9bde7723174ad532ab06b2cbbb62b1a66440c00eeb0a74510509e79a9a"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/release-launch.test.ts",
+      "bytes": 9938,
+      "sha256": "739667914033cab21ef35a38084a18a6a62709e7bef7622a4e29248d2e9ccd1d",
+      "beforeSha256": "f48573ee553adb4097f7fe958f95cf83f4eef96cb640f94c1e69d1f302aa88b3"
+    }
+  ],
+  "deltaInventorySha256": "ac5f8888f7b8022c0b1f123598b67b78684e97662dab1311a0d03cef95a477ea",
+  "combinedSourceFileCount": 11,
+  "combinedSourceFiles": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "bytes": 32717,
+      "sha256": "f66d8f17503dcbe7d72c17f55c4ef043016220cb406c8c15c60af52ccd50d454"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+      "bytes": 3702,
+      "sha256": "cdf9ea4e4a08c0f1f00298724c8eb87519faa05b516288d2004aa667e9f46f3c"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/build-pilot-images.sh",
+      "bytes": 9457,
+      "sha256": "556c98d290334d226e197b0bf0642123f8d0659bd4e15770c08a8f213f8a2ccb"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/julia-guardian-context.mjs",
+      "bytes": 4240,
+      "sha256": "56bb832893b052a8538e31f6bbf9f2d8f9f24d0188ea8a898d180213f32a7b88"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/prepare-julia-guardian-context.ts",
+      "bytes": 468,
+      "sha256": "eb2cbdc5c86dc7898a8a8840f2410036d4f108f009e96bab7a58666093bebf55"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/release-build-plan.ts",
+      "bytes": 1740,
+      "sha256": "2f90896f95a835164c53c29cc8a0bf517025f547c65353aff20c36a5a4dc4354"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/julia-guardian-build.ts",
+      "bytes": 7893,
+      "sha256": "4f164e411bf93b5c1bbfa90b5810a4740c6c81226a1d5cbcf4a074d0b5761dfb"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-inventory.ts",
+      "bytes": 9230,
+      "sha256": "7e389e7b10a8ee5c2eb9827fadd862bbdcbbb9e41392e0dc41853ba650638264"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-launch.ts",
+      "bytes": 7937,
+      "sha256": "4e8f7442804b2623441634947266590b8724863e3cb49733a547a3328e2a7a0b"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/julia-guardian-build.test.ts",
+      "bytes": 14530,
+      "sha256": "6174bbed0430189ee4e2c70b154ecdf9c7375a97455bf5c935931dce28a278ed"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/release-launch.test.ts",
+      "bytes": 9938,
+      "sha256": "739667914033cab21ef35a38084a18a6a62709e7bef7622a4e29248d2e9ccd1d"
+    }
+  ],
+  "combinedSourceInventorySha256": "2ca4b27dfb05b0e4f4fa621174e067e44a5c444b727625362dfe4a9714e6461e"
+}

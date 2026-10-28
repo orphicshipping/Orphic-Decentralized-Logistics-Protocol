@@ -582,7 +582,7 @@ services:
         <<: *build-proxy
         GUARDIAN_BINARY_SHA256: ${PILOT_JULIA_GUARDIAN_SHA256:-unprepared}
       secrets: *build-secrets
-      additional_contexts: { guardian_payload: "${PILOT_JULIA_GUARDIAN_CONTEXT:?prepare the source-bound Node guardian context}" }
+      additional_contexts: { guardian_payload: "${PILOT_JULIA_GUARDIAN_CONTEXT:-./workers}" }
     image: idp-pilot-worker-julia:${PILOT_RELEASE:-local}
     environment:
       <<: *worker-environment
