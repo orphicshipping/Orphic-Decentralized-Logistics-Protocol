@@ -1,6 +1,7 @@
 import { FoundationError } from "../foundation/canonical"
 import { transformationKey, type RegisteredTransformation, type TransformationRegistry } from "./contracts"
 import type { ComputeJob } from "./queue"
+import { capabilityAttemptTimeout } from "../capabilities/execution"
 
 type Awaitable<T> = T | Promise<T>
 
@@ -55,13 +56,14 @@ export class ComputeWorker {
     try {
       if (!leaseToken) throw new FoundationError("compute-lease", "The compute queue returned a lease without a fencing token.", 409)
       const spec = this.registry.resolve(leased.contractId, leased.contractVersion)
+      const attemptTimeoutMs = capabilityAttemptTimeout(leased, spec)
       const handler = this.handlers.get(transformationKey(spec.id, spec.version))
       if (!handler) throw new FoundationError("worker-handler-missing", `No handler is registered for ${spec.id}@${spec.version}.`)
       const heartbeat = beginLeaseHeartbeat(this.queue, leased.id, this.workerId, leaseToken, this.heartbeatIntervalMs)
       let output: { digest: string; observationIds: string[]; artifactIds: string[] }
       try {
         output = await withTimeout(
-          spec.resources.timeoutMs,
+          attemptTimeoutMs,
           this.shutdownGraceMs,
           heartbeat.failure,
           (signal) => handler({ job: { ...leased, leaseToken: null }, spec, signal }),
@@ -69,6 +71,7 @@ export class ComputeWorker {
       } finally {
         await heartbeat.stop()
       }
+      capabilityAttemptTimeout(leased, spec)
       const completed = await boundedTransition(
         () => this.queue.complete(leased.id, this.workerId, leaseToken, output),
         this.transitionDeadlineMs,

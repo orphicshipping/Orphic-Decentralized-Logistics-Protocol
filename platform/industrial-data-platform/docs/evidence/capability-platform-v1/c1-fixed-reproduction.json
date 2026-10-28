@@ -1,0 +1,9 @@
+{
+  "result": "resolved-by-author-and-independently-retested",
+  "mismatches": 0,
+  "advertisedDefinitionDigest": "b57e63485151c71d9d8b64c5c7ab0753b62b6a2957382644dcea87c46c19b54f",
+  "implementationDefinitionDigest": "b57e63485151c71d9d8b64c5c7ab0753b62b6a2957382644dcea87c46c19b54f",
+  "adapterError": null,
+  "databaseUsed": false,
+  "dockerUsed": false
+}
