@@ -1,0 +1,11 @@
+{"contract":"pilot.native-runtime-check.v1","runtime":"rust","compiler":"rustc 1.99.1 (58cf8f9c3 2026-10-13)"}
+    Finished `test` profile [unoptimized] target(s) in 0.11s
+     Running unittests src/main.rs (rust/spatial-index/target/debug/deps/evidence_spatial_index-6bb965350fc6b934)
+
+running 2 tests
+test tests::mixed_frames_are_refused ... ok
+test tests::bounded_view_keeps_lineage_and_withholds_authority ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `dev` profile [unoptimized] target(s) in 0.02s

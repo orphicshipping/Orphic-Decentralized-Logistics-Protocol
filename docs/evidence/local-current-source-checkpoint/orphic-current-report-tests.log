@@ -1,0 +1,19 @@
+
+> huron-ledger@0.1.0 test:reports
+> node --import tsx --test scripts/optional-julia/prepare-report.test.ts
+
+✔ retained risk report preserves finite intervals and explicit missing derived values without zero fill (40.093206ms)
+✔ report refuses foreign tenant, wrong expected output hash, result tampering and promoted source claims (23.001104ms)
+✔ independently supplied report binding refuses null and non-string values without coercion (5.878688ms)
+✔ additive explanation report preserves unknown contributions rather than plotting zero (6.544191ms)
+✔ truck replay report displays model margins and missing samples independently without inferred continuity (2.897542ms)
+✔ environmental report retains partial model envelopes, not probabilities or zero-filled members (3.214555ms)
+✔ report CLI emits bounded prepared bytes and hashes without printing retained data (781.401982ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1513.820139

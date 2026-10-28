@@ -1,0 +1,6 @@
+Test Summary:                         | Pass  Total  Time
+partial nonlinear corridor projection |   10     10  5.9s
+Test Summary:     | Pass  Total  Time
+contract refusals |    2      2  0.2s
+Test Summary:                                            | Pass  Total  Time
+unknown uncertainty is never substituted with exact zero |   12     12  0.0s

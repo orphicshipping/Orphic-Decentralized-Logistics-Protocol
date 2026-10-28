@@ -1,0 +1,37 @@
+
+> huron-ledger@0.1.0 lint
+> eslint
+
+
+/workspace/orphic-release-38cb856/platform/industrial-data-platform/deploy/pilot/gateway/evidence/author/validate-scans.mts
+  11:76  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/workspace/orphic-release-38cb856/platform/industrial-data-platform/deploy/pilot/gateway/evidence/independent/orphic-gateway-independent-scan-probe.cjs
+  1:10   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  1:36   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  1:66   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  1:241  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+/workspace/orphic-release-38cb856/platform/industrial-data-platform/docs/evidence/covariance-interchange-v1/independent-probe.mts
+  14:131  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  15:111  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  16:130  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  20:39   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  24:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  25:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  26:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  28:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  29:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  31:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  32:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  34:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  35:4    error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:106  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:41   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  49:32   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 24 problems (24 errors, 0 warnings)
+

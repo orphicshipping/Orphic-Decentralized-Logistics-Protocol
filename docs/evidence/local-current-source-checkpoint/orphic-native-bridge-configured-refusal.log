@@ -1,0 +1,30 @@
+✖ a partial STAC item flows through Pydantic and the rstar bounded-view contract (219.343911ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 672.804556
+
+✖ failing tests:
+
+test at tests/native-bridges.test.ts:2:1402
+✖ a partial STAC item flows through Pydantic and the rstar bounded-view contract (219.343911ms)
+  AssertionError [ERR_ASSERTION]: The explicitly configured Rust bridge is absent; this is a failed configuration, not a native skip.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/native-bridges.test.ts:62:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
