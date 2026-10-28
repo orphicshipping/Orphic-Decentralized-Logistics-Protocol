@@ -58,10 +58,10 @@ function queue() {
   return value
 }
 
-test("capability catalog covers all 99 existing methods and seven source-backed bundles without domain or independent qualifications", () => {
+test("capability catalog covers 100 implementations for 99 capabilities and seven source-backed bundles without domain qualifications", () => {
   const existing = scalingTransformationCatalog(repoRoot), catalog = capabilityCatalog(existing)
-  assert.equal(existing.length, 99)
-  assert.equal(catalog.definitions.length, existing.length)
+  assert.equal(existing.length, 100)
+  assert.equal(catalog.definitions.length, 99)
   assert.equal(catalog.implementations.length, existing.length)
   assert.deepEqual(catalog.implementations.map(i => i.transformationId), existing.map(d => d.id))
   assert.equal(catalog.bundles.length, 7)

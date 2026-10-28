@@ -25,7 +25,7 @@ export function isCatalogInputContract(id: string): id is CatalogInputId {
 
 export function computeRequestProfile(id: string, inputSchema: string): ComputeRequestProfile {
   const kind = isCatalogInputContract(id) ? "CATALOG_INPUT"
-    : id === "uncertainty.covariance-propagate" ? "COVARIANCE"
+    : id === "uncertainty.covariance-propagate" || id === "uncertainty.covariance-propagate.julia" ? "COVARIANCE"
     : id === "reconciliation.affine-exact" ? "AFFINE"
     : id === "graph.retrieve-bounded" || id === "graph.kernel-eligibility" ? "GRAPH"
     : id === "decision.settlement-capture" ? "SETTLEMENT" : "OPERATIONAL"

@@ -18,6 +18,7 @@ export type TransformationOutput = {
   value: unknown
   observationIds: string[]
   artifactIds: string[]
+  implementationEvidence?: Record<string, unknown>
 }
 
 /**

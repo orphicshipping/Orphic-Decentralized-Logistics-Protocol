@@ -30,6 +30,7 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     PATH="/node-local/bin:$PATH" npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
     cp -R /context/julia /app/julia; \
     JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+    JULIA_DEPOT_PATH=/opt/julia-depot julia --startup-file=no --project=/app/julia/covariance -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
     cp -R /context/src /context/python /context/native /app/; \
     cp /guardian/* /app/bin/; \
     cp -R /context/rust/spatial-index /app/rust/; \

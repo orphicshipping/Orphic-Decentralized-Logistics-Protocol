@@ -9,6 +9,7 @@ export const GOVERNED_COMPUTE_CONTRACTS = {
   ...OPERATIONS_COMPUTE_CONTRACTS,
   ...CATALOG_INPUT_CONTRACTS,
   "uncertainty.covariance-propagate": "uncertainty.covariance-propagate.v1",
+  "uncertainty.covariance-propagate.julia": "uncertainty.covariance-propagate.julia.v1",
   "reconciliation.affine-exact": "reconciliation.affine-exact.v1",
   "graph.retrieve-bounded": "graph.retrieve-bounded.v1",
   "graph.kernel-eligibility": "graph.kernel-eligibility.v1",
@@ -97,6 +98,7 @@ export type RetainedComputeResult = {
   imageDigest: string | null
   admission: "UNADMITTED"
   value: unknown
+  implementationEvidence?: Record<string, unknown>
 }
 
 export function prepareGovernedComputeSubmission(input: {
@@ -409,6 +411,15 @@ export function validateRetainedComputeResult(value: unknown, job: ComputeJob): 
   ) {
     throw new FoundationError("compute-result-integrity", "The retained compute result does not match its tenant-bound job.", 409)
   }
+  if (job.contractId === "uncertainty.covariance-propagate.julia") {
+    const evidence = record(result.implementationEvidence, "Julia covariance implementation evidence")
+    const capability = capabilityJobBinding(job)
+    if (evidence.contract !== "capability.covariance-implementation-evidence.v1"
+      || hashCanonical(evidence.kernelOutput) !== evidence.kernelOutputCanonicalDigest
+      || capability && evidence.implementationSpecDigest !== capability.request.implementation.specDigest) {
+      throw new FoundationError("compute-result-integrity", "Julia covariance evidence is not bound to its retained kernel output and chosen implementation.", 409)
+    }
+  }
   if (!job.outputDigest || retainedComputeResultDigest(result) !== job.outputDigest) {
     throw new FoundationError("compute-result-integrity", "The retained compute result digest does not match the completed job.", 409)
   }
@@ -484,7 +495,7 @@ function governedContract(value: unknown): GovernedComputeContractId {
 function lineage(contractId: GovernedComputeContractId, payload: Record<string, unknown>, tenantId: string): string[] {
   if (isOperationsTransformation(contractId)) return operationsInputLineage(contractId, payload, tenantId)
   if (isCatalogInputContract(contractId)) return catalogInputLineage(contractId, record(payload.input, "catalog kernel input"), sourceIds(payload.inputObservationIds, "payload.inputObservationIds"))
-  if (contractId === "uncertainty.covariance-propagate") {
+  if (contractId === "uncertainty.covariance-propagate" || contractId === "uncertainty.covariance-propagate.julia") {
     requireContract(payload, "governed-covariance-propagation.request.v1")
     return uniqueSources(sourceIds(record(payload.input, "payload.input").sourceObservationIds, "payload.input.sourceObservationIds"))
   }

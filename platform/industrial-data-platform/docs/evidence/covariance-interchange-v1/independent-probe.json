@@ -1,0 +1,12 @@
+{
+  "contract": "independent.covariance-interchange-probes.v1",
+  "passed": true,
+  "refusals": 35,
+  "actualJuliaExecutions": 4,
+  "subnormalAndMaximumFiniteIdentityPreserved": true,
+  "submissionCustodyRoundtrip": true,
+  "repeatedExactOutput": true,
+  "sharedRequest": true,
+  "coreInvariant": true,
+  "scope": "CPU_GUARDED_PROCESS_AND_PURE_CUSTODY_NO_DOMAIN_OR_DEPLOYMENT_AUTHORITY"
+}

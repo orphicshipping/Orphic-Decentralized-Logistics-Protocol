@@ -8,9 +8,9 @@ const nextConfig: NextConfig = {
   // default standalone dependency bundle required by the existing Dockerfile.
   output: hostBuild ? undefined : "standalone",
   outputFileTracingIncludes: {
-    "/api/pilot/instruments": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl"],
-    "/api/pilot/replay": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl"],
-    "/api/pilot/acquire": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl"],
+    "/api/pilot/instruments": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl", "./julia/covariance/**/*"],
+    "/api/pilot/replay": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl", "./julia/covariance/**/*"],
+    "/api/pilot/acquire": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl", "./julia/covariance/**/*"],
   },
   turbopack: { root: process.cwd() },
   poweredByHeader: false,

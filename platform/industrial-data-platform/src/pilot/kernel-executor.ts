@@ -356,11 +356,13 @@ function failure(requestId: string, error: unknown): KernelResponse {
 }
 
 function transformationOutput(value: unknown): TransformationOutput {
-  if (!plain(value) || !exactKeys(value, new Set(["value", "observationIds", "artifactIds"]))
+  if (!plain(value) || !exactKeys(value, new Set(["value", "observationIds", "artifactIds", ...(Object.hasOwn(value, "implementationEvidence") ? ["implementationEvidence"] : [])]))
     || !boundedIds(value.observationIds) || !boundedIds(value.artifactIds)) {
     throw new FoundationError("kernel-response", "The kernel transformation output has an invalid shape.")
   }
-  return { value: structuredClone(value.value), observationIds: [...value.observationIds], artifactIds: [...value.artifactIds] }
+  if (value.implementationEvidence !== undefined && !plain(value.implementationEvidence)) throw new FoundationError("kernel-response", "Implementation evidence must be a bounded protocol object.")
+  return { value: structuredClone(value.value), observationIds: [...value.observationIds], artifactIds: [...value.artifactIds],
+    ...(value.implementationEvidence ? { implementationEvidence: structuredClone(value.implementationEvidence) as Record<string, unknown> } : {}) }
 }
 
 function decodeOne(bytes: Buffer, maximum: number, label: string): unknown {

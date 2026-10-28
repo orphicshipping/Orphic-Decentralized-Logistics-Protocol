@@ -1,0 +1,17 @@
+{
+  "contract": "capability.retained-independent-artifact-map.v1",
+  "originalPathsToRetainedFiles": {
+    "/tmp/orphic-covariance-independent-review.json": "independent-review.json",
+    "/tmp/orphic-covariance-independent-tests.log": "independent-tests.log",
+    "/tmp/orphic-covariance-independent-compat.log": "independent-compat.log",
+    "/tmp/orphic-covariance-independent-probe.mts": "independent-probe.mts",
+    "/tmp/orphic-covariance-independent-probe.json": "independent-probe.json",
+    "/tmp/orphic-covariance-independent-probe-errors.log": "independent-probe-errors.log",
+    "/tmp/orphic-covariance-independent-benchmark.json": "independent-benchmark.json",
+    "/tmp/orphic-covariance-independent-benchmark-errors.log": "independent-benchmark-errors.log",
+    "/tmp/orphic-covariance-independent-tsc.log": "independent-tsc.log",
+    "/tmp/orphic-covariance-independent-eslint.log": "independent-eslint.log"
+  },
+  "exactReportPreserved": true,
+  "sourceFreezeUnchanged": true
+}

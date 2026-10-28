@@ -62,12 +62,22 @@ const NATIVE_CORE = {
 export function nativeCapabilityCore(transformationId: string) {
   return Object.hasOwn(NATIVE_CORE, transformationId) ? NATIVE_CORE[transformationId as NativeTransformationId] : null
 }
+export function capabilityCore(transformationId: string) {
+  if (transformationId === "uncertainty.covariance-propagate" || transformationId === "uncertainty.covariance-propagate.julia") return {
+    id: "uncertainty.covariance-propagate", version: "uncertainty.covariance-propagate.v1", bundle: "analysis",
+    inputSchema: "governed-covariance-propagation.request.v1", outputSchema: "governed-covariance-propagation.receipt.v1", acceptsPartial: true,
+    preserves: ["ordered-quantities", "units", "frame", "basis", "source-lineage", "partial-coverage", "full-cross-covariance"].sort(),
+    invalidWhen: ["covariance-not-symmetric", "covariance-not-positive-semidefinite", "jacobian-shape-invalid", "model-digest-missing", "lineage-invalid"].sort(),
+  } as const
+  return nativeCapabilityCore(transformationId)
+}
 export function nativeTransformationForCapability(capabilityId: string): NativeTransformationId | null {
   return NATIVE_TRANSFORMATION_IDS.find(id => NATIVE_CORE[id].id === capabilityId) ?? null
 }
 export function isNativeCapability(id: string): boolean { return nativeTransformationForCapability(id) !== null }
 
 export function capabilityProfile(id: string) {
+  if (id === "uncertainty.covariance-propagate.julia") id = "uncertainty.covariance-propagate"
   id = nativeCapabilityCore(id)?.id ?? id
   if (id === "uncertainty.covariance-propagate") return {
     submission: "ABSTRACT_NUMERICAL_ONLY",

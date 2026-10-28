@@ -1,0 +1,23 @@
+{
+  "README.md": "02933e60d7cd01001a70a6cfb037565601a5c6f9e6152428a138ee4e202515e0",
+  "author-eslint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "author-tests.txt": "29dbec2dd97af364db0407b91ee8e16f79e685b87cd199e1ca4a7c19c8b5abaf",
+  "author-tsc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "author-verification-at-freeze.json": "760e67e36a05b0e259508ec3463e537455ea629f751609e2657e361b347e9326",
+  "author-verification.json": "730414233d88c72330fa1bb01e43d6e0120ca27d29f85143459355ac774f886d",
+  "final-benchmark.json": "d60d00e8e21818810d45ce9113a6205767253dd58d67134c6a3b80937e48061b",
+  "frozen-source-sha256.json": "441bb20f548e90ab93437746f0a07c6bf954691148990dd0c53d931b01df5e40",
+  "independent-benchmark-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent-benchmark.json": "9bfbe397f8544559e4546c4b5ab7f35609adbf866372ff9e0835bb7ac874dcf4",
+  "independent-compat.log": "8db9bb98983e371a46c6f98c88955bbbb34a2c72ff736f1c313e94748380e0f8",
+  "independent-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent-probe-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent-probe.json": "d8dd2cdfb488acffe64021a12ea41e249f1c3b6a98302aae471a326d16e9dd91",
+  "independent-probe.mts": "dce8356bbe7a4e49bff979bb8b1d0a894d841be9ddfdec65ce3d885d7e73b991",
+  "independent-review.json": "c830f84fdb4c3926959cb3ac7e244161289199bc45a9ca4592972a366cbdf21a",
+  "independent-tests.log": "78c87a8623293a1cae42ea55d174c4e5104c538567ee525926fdd321a98ae692",
+  "independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initial-benchmark.json": "459f9344d983c8cd7756878fe584c98fe8ed367a4dc46a7802fd249d72f19338",
+  "julia-host-rehearsal.json": "0afda20110ab21d73ba074afdba3d38d7aa5fe03e5b287c7b2aab4be91e09c87",
+  "retained-artifact-map.json": "72070aa8ef55b1fad59e865d09924ce9e3098f095917695a0f16ab182197d8a7"
+}

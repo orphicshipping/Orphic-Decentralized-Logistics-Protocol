@@ -87,6 +87,9 @@ export function pilotRehearsalCases(runtime: RuntimeKind): PilotRehearsalCase[] 
       targets: [0, 5, 10, 12],
       parameters: { threshold: 0.75, feedback: 3, exponent: 2, baseDelayHours: 1.5, ensembleSize: 128, randomSeed: 1701 },
     },
+  }, {
+    transformationId: "uncertainty.covariance-propagate.julia", outputKind: "artifact",
+    payload: nodeRehearsalCases().find(item => item.transformationId === "uncertainty.covariance-propagate")!.payload,
   }]
 }
 
@@ -136,7 +139,9 @@ export function verifyPilotRehearsalOutput(
     requireBoundary(output.contract === "spatial.rtree" && output.authoritative === false, transformationId)
     return
   }
-  requireBoundary(output.contract === "projection.corridor-delay.julia" && unadmitted(output, "admission"), transformationId)
+  requireBoundary(transformationId === "uncertainty.covariance-propagate.julia"
+    ? output.contract === "governed-covariance-propagation.receipt.v1" && unadmitted(output, "standing")
+    : output.contract === "projection.corridor-delay.julia" && unadmitted(output, "admission"), transformationId)
 }
 
 export function verifyPilotRehearsalIdentifiers(

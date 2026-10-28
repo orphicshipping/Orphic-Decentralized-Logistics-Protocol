@@ -4,6 +4,7 @@ import path from "node:path"
 import { sha256 } from "../foundation/canonical"
 import { SCALE_CONTRACT_VERSION, type RuntimeKind, type TransformationSpec } from "./contracts"
 import { OPERATIONS_PACKAGE_LIBRARIES, OPERATIONS_TRANSFORMATIONS } from "../pilot/operations-compute"
+import { JULIA_COVARIANCE_FILES, JULIA_COVARIANCE_ID, JULIA_COVARIANCE_VERSION } from "../pilot/julia-covariance"
 
 export function scalingTransformationCatalog(repoRoot: string): TransformationSpec[] {
   return [
@@ -109,6 +110,20 @@ export function scalingTransformationCatalog(repoRoot: string): TransformationSp
       invalidWhen: ["covariance-not-symmetric", "covariance-not-positive-semidefinite", "jacobian-shape-invalid", "model-digest-missing", "lineage-invalid"],
       libraries: { node: "22.23.4", typescript: "5.9.3" },
       resources: { cpuMillis: 1_000, memoryMiB: 256, gpuCount: 0, timeoutMs: 10_000, maxConcurrency: 8 },
+    }),
+    spec(repoRoot, {
+      id: JULIA_COVARIANCE_ID, version: JULIA_COVARIANCE_VERSION, runtime: "julia",
+      entrypoint: "julia/covariance/pushforward.jl",
+      inputSchema: "governed-covariance-propagation.request.v1", outputSchema: "governed-covariance-propagation.receipt.v1",
+      acceptsPartial: true,
+      preserves: ["ordered-quantities", "units", "frame", "basis", "source-lineage", "partial-coverage", "full-cross-covariance"],
+      invalidWhen: ["covariance-not-symmetric", "covariance-not-positive-semidefinite", "jacobian-shape-invalid", "model-digest-missing", "lineage-invalid"],
+      libraries: { Julia: "1.13.2", JSON: "1.12.2", LinearAlgebra: "1.13.0",
+        "project-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.project))),
+        "manifest-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.manifest))),
+        "reference-source-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.reference))),
+        "validator-source-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.validator))) },
+      resources: { cpuMillis: 8_000, memoryMiB: 512, gpuCount: 0, timeoutMs: 60_000, maxConcurrency: 2 },
     }),
     spec(repoRoot, {
       id: "reconciliation.affine-exact",

@@ -1,0 +1,130 @@
+{
+  "contract": "capability.covariance-interchange-author-verification.v1",
+  "baseCommit": "118f5e0",
+  "scope": "One abstract covariance capability with two real implementations. Source/pure and guarded host CPU/RPC/custody checks only. No PostgreSQL, Docker, provider network, GPU, deployment or physical action.",
+  "capability": {
+    "id": "uncertainty.covariance-propagate",
+    "version": "uncertainty.covariance-propagate.v1",
+    "implementations": [
+      "uncertainty.covariance-propagate:node",
+      "uncertainty.covariance-propagate.julia:julia"
+    ],
+    "default": "uncertainty.covariance-propagate:node",
+    "sameImmutableRequestSchema": true,
+    "sameScientificReceiptSchema": true,
+    "actualJuliaCellsRetained": true,
+    "independentExactRationalFixture": [
+      [
+        "1/2",
+        "-3/64"
+      ],
+      [
+        "-3/64",
+        "137/64"
+      ]
+    ],
+    "comparison": "EXACT_BINARY64_JSON_NORMAL_FORM",
+    "domainQualification": "UNRESOLVED",
+    "admission": "UNADMITTED"
+  },
+  "checks": {
+    "combinedTests": {
+      "passed": 106,
+      "failed": 0,
+      "skipped": 1,
+      "exitCode": 0,
+      "log": "author-tests.txt",
+      "skipReason": "PostgreSQL test intentionally not enabled",
+      "allOriginal96NodeMethods": true,
+      "guardedRuntimes": [
+        "node",
+        "python",
+        "rust",
+        "julia"
+      ]
+    },
+    "fullTypeScript": {
+      "exitCode": 0,
+      "log": "author-tsc.txt"
+    },
+    "focusedEslintMaxWarnings0": {
+      "exitCode": 0,
+      "log": "author-eslint.txt"
+    },
+    "diffCheck": {
+      "exitCode": 0
+    },
+    "fixedJuliaHostRehearsal": {
+      "transformations": 2,
+      "result": "passed",
+      "report": "julia-host-rehearsal.json",
+      "imageAttestation": false
+    }
+  },
+  "benchmark": {
+    "report": "final-benchmark.json",
+    "initialReport": "initial-benchmark.json",
+    "medians": [
+      {
+        "dimension": 2,
+        "implementation": "uncertainty.covariance-propagate:node",
+        "medianMs": 835.605654
+      },
+      {
+        "dimension": 2,
+        "implementation": "uncertainty.covariance-propagate.julia:julia",
+        "medianMs": 1360.1624929999998
+      },
+      {
+        "dimension": 8,
+        "implementation": "uncertainty.covariance-propagate:node",
+        "medianMs": 818.2851250000003
+      },
+      {
+        "dimension": 8,
+        "implementation": "uncertainty.covariance-propagate.julia:julia",
+        "medianMs": 1116.267416999999
+      }
+    ],
+    "scope": "HOST_CPU_GUARDED_PROCESS_ABSTRACT_NUMERICAL_ONLY",
+    "includes": [
+      "immutable in-memory request/source adapter",
+      "startup",
+      "serialization",
+      "IPC",
+      "kernel",
+      "parsing",
+      "checked reference validation",
+      "outer receipt digest"
+    ],
+    "excludes": [
+      "PostgreSQL",
+      "remote object-store IO",
+      "container/image attestation",
+      "GPU",
+      "energy measurement",
+      "physical/domain qualification"
+    ],
+    "accelerationClaimed": false,
+    "defaultChanged": false,
+    "cachesAndHardwareLimits": "Fresh child processes; host/package/file caches may be warm. No claim of isolated hardware or production throughput."
+  },
+  "currentCatalog": {
+    "capabilityDefinitions": 99,
+    "implementationBindings": 100,
+    "originalLegacyMethodsPreserved": 99,
+    "originalNodeMethodsPreserved": 96,
+    "submitEnabledProfiles": 4,
+    "unresolvedSemanticProfiles": 95
+  },
+  "outerImplementationEvidence": "Full actual kernel output and canonical digest; chosen spec; validator/reference source and model project/manifest pins. Scientific receipt unchanged. Legacy Node outer wrapper unchanged.",
+  "buildSourceOnly": [
+    "Separate Julia project instantiate/precompile",
+    "Next file tracing for model source/locks",
+    "Image content verifier required paths"
+  ],
+  "imageBuildOrQualificationRun": false,
+  "sourceHashes": "frozen-source-sha256.json",
+  "independentReview": "PENDING_READ_ONLY_REVIEW",
+  "production": "NO-GO"
+}

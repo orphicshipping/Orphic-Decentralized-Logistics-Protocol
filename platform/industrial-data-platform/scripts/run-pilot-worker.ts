@@ -91,6 +91,7 @@ async function main() {
         imageDigest: registered.imageDigest,
         admission: "UNADMITTED",
         value: output.value,
+        ...(output.implementationEvidence ? { implementationEvidence: output.implementationEvidence } : {}),
       } as const
       const expectedDigest = retainedComputeResultDigest(resultEnvelope)
       const resultKey = computeResultObjectKey(job.id, expectedDigest)
