@@ -1,0 +1,81 @@
+{
+  "contract": "orphic.unused-historical-build-image-retirement.v1",
+  "generatedAt": "2026-10-28T15:15:00.796630+00:00",
+  "scope": "Only exact task-owned rejected gateway/twin generations and unused vendor build-input images. Current auxiliary/candidate images and all containers/volumes retained. Immutable vendor inputs can be fetched again when their later build stage needs them.",
+  "freeBeforeBytes": 4773433344,
+  "containersChecked": 4,
+  "retired": [
+    {
+      "imageId": "sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60",
+      "repoTags": [
+        "idp-pilot-gateway:local-95ba817"
+      ],
+      "repoDigests": [],
+      "sizeBytes": 58130799,
+      "exitCode": 0,
+      "output": "Untagged: idp-pilot-gateway:local-95ba817\nDeleted: sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60\nDeleted: sha256:4add0bac60bdcf2bebfc856a92af614a16d99496b884565b0cd5b80e60a3c47c\nDeleted: sha256:7c56c1f9850fc5dc490eb28e343d5b052d24b50bb0a464e40bb063c023bb0d3f\nDeleted: sha256:404e6747ca2df50f4e22159022e42a89bfe1bcb3c4696fe583036c411f832784\n"
+    },
+    {
+      "imageId": "sha256:db40ef96e625bff240e27749cc134cb6c21ca945e7b58cbea8cfe74c30b4b4c6",
+      "repoTags": [],
+      "repoDigests": [],
+      "sizeBytes": 58130781,
+      "exitCode": 0,
+      "output": "Deleted: sha256:db40ef96e625bff240e27749cc134cb6c21ca945e7b58cbea8cfe74c30b4b4c6\nDeleted: sha256:212f68574f9e1b2e16bfff4ea97b16bab4ce61b8bf674c2c7d7f2e74019a6ae8\nDeleted: sha256:d64612fae332774c1da6e601c9128c848cb2ed1a92ae616e77f76bc98fb3846f\nDeleted: sha256:ec41aa03fdcf64b067da9fbdf07d2d25f006dfedb93abe1e1a06567473450093\n"
+    },
+    {
+      "imageId": "sha256:8c3820926424c647dbe0a4dec07b1ad1c440c7ff55d34250f5e050e5160f5425",
+      "repoTags": [
+        "idp-pilot-gateway:source-qualification"
+      ],
+      "repoDigests": [],
+      "sizeBytes": 58130799,
+      "exitCode": 0,
+      "output": "Untagged: idp-pilot-gateway:source-qualification\nDeleted: sha256:8c3820926424c647dbe0a4dec07b1ad1c440c7ff55d34250f5e050e5160f5425\nDeleted: sha256:c78347fb901d28a916b409190642f28ca1f42f8205e00c982edde3c992174128\nDeleted: sha256:0cbf64139fab0994895ed828ea42683dd972acec561f778bd584272d878f1d65\nDeleted: sha256:654f33836442f2ab3687255e4da52a21b05130c9970b8cdcec29101691369bd7\n"
+    },
+    {
+      "imageId": "sha256:7711465d275e68135e3fbf9d0ba33084211890800d56dfbfa8f2d5bfac079aad",
+      "repoTags": [
+        "orphic-real-time-twin:local-95ba817"
+      ],
+      "repoDigests": [],
+      "sizeBytes": 26540212,
+      "exitCode": 0,
+      "output": "Untagged: orphic-real-time-twin:local-95ba817\nDeleted: sha256:7711465d275e68135e3fbf9d0ba33084211890800d56dfbfa8f2d5bfac079aad\nDeleted: sha256:f2e6a2425dea148b25a3967434dde3516109b33034f7193aaa78126ea9b1a394\nDeleted: sha256:88c45eeb4945a7654c03f5d3d6736ae53152eccd352cbadf0e93ebc7d4a5cb80\nDeleted: sha256:d0f23acc38c7ffac903ef392220e8c8d8a68a4dc06fa0386346fd272d10c7301\nDeleted: sha256:d78623bf0998dd9db482d81939c090791b1cf542ab49b1c511084e2a16870bcc\n"
+    },
+    {
+      "imageId": "sha256:17804fb097257c8c8ca9d57338ff756ee1f4312f40e1e521d62c1a1f8614b203",
+      "repoTags": [],
+      "repoDigests": [
+        "chrislusf/seaweedfs@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860"
+      ],
+      "sizeBytes": 536372517,
+      "exitCode": 0,
+      "output": "Untagged: chrislusf/seaweedfs@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860\nDeleted: sha256:17804fb097257c8c8ca9d57338ff756ee1f4312f40e1e521d62c1a1f8614b203\n"
+    },
+    {
+      "imageId": "sha256:876ae6bcb0d6c9190d799e82c996fbe5faecdaaa0ec84f5e7dd272c0542ea63c",
+      "repoTags": [],
+      "repoDigests": [
+        "prom/prometheus@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2"
+      ],
+      "sizeBytes": 265666011,
+      "exitCode": 0,
+      "output": "Untagged: prom/prometheus@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2\nDeleted: sha256:876ae6bcb0d6c9190d799e82c996fbe5faecdaaa0ec84f5e7dd272c0542ea63c\n"
+    },
+    {
+      "imageId": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+      "repoTags": [],
+      "repoDigests": [
+        "postgres@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      ],
+      "sizeBytes": 294294546,
+      "exitCode": 0,
+      "output": "Untagged: postgres@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab\nDeleted: sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d\n"
+    }
+  ],
+  "freeAfterBytes": 5398536192,
+  "allVolumesRetained": true,
+  "volumeCount": 73,
+  "succeeded": 7
+}

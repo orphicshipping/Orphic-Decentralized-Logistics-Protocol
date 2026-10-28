@@ -1,0 +1,145 @@
+Reused exact previously completed same-source build: app
+Reused exact previously completed same-source build: worker-node
+Reused exact previously completed same-source build: worker-python
+Reused exact previously completed same-source build: worker-rust
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.51kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.julia
+#2 transferring dockerfile: 3.84kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#5 DONE 1.4s
+
+#6 [internal] load metadata for docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#6 DONE 1.5s
+
+#4 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#4 DONE 1.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 224B done
+#7 DONE 0.0s
+
+#8 [stage-3 1/7] FROM gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#8 DONE 0.0s
+
+#9 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#9 DONE 0.0s
+
+#10 [payload 1/3] FROM docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#10 resolve docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e 0.0s done
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 0B / 306.04MB 0.1s
+#10 sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e 3.90kB / 3.90kB done
+#10 sha256:605f429b384309f3c1a70484ec63b5b8a481feafa261d5424bd1066f6a5b1da8 1.74kB / 1.74kB done
+#10 sha256:9fe1d2c0ad8f2eba384660ef9db55b4252af43d600da3297592959434eff8f24 3.98kB / 3.98kB done
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0B / 29.84MB 0.1s
+#10 sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd 0B / 6.25MB 0.1s
+#10 ...
+
+#11 [internal] load build context
+#11 transferring context: 312.27kB 0.2s done
+#11 DONE 0.3s
+
+#10 [payload 1/3] FROM docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 7.34MB / 29.84MB 0.7s
+#10 sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd 2.10MB / 6.25MB 0.7s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 10.49MB / 29.84MB 0.8s
+#10 sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd 4.19MB / 6.25MB 0.8s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 18.87MB / 29.84MB 1.0s
+#10 sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd 6.25MB / 6.25MB 0.9s done
+#10 sha256:c00e7ff050edf5f852888343c83231563416e64983c139e581dbc40f0bb33bf8 0B / 373B 1.0s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 22.02MB / 29.84MB 1.1s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.36MB / 29.84MB 1.3s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.3s done
+#10 sha256:c00e7ff050edf5f852888343c83231563416e64983c139e581dbc40f0bb33bf8 373B / 373B 1.5s done
+#10 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 15.73MB / 306.04MB 1.6s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 31.46MB / 306.04MB 2.6s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 49.28MB / 306.04MB 3.7s
+#10 extracting sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 65.01MB / 306.04MB 4.6s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 84.93MB / 306.04MB 5.4s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 102.76MB / 306.04MB 6.1s
+#10 extracting sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd 2.0s done
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 118.49MB / 306.04MB 6.7s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 134.22MB / 306.04MB 7.4s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 149.95MB / 306.04MB 8.3s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 167.77MB / 306.04MB 9.3s
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 183.50MB / 306.04MB 10.0s
+#10 ...
+
+#12 [node 1/1] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#12 resolve docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 0.0s done
+#12 sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 5.18kB / 5.18kB done
+#12 sha256:93c4ef18bd9f668c013e8800677f6709fe426db3f29fe758d34dd72600018a7e 1.92kB / 1.92kB done
+#12 sha256:76cf041d2fd2b5fb0eee340990228d8d60bf75d2c6b235ad31d1ea43731dd92a 6.77kB / 6.77kB done
+#12 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.3s done
+#12 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 3.31kB / 3.31kB 1.7s done
+#12 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 49.93MB / 49.93MB 4.3s done
+#12 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 2.5s done
+#12 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.72MB / 1.72MB 2.1s done
+#12 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 448B / 448B 2.6s done
+#12 extracting sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 done
+#12 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 3.0s
+#12 ...
+
+#10 [payload 1/3] FROM docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#10 ...
+
+#9 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#9 resolve docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be done
+#9 sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be 6.52kB / 6.52kB done
+#9 sha256:04f6411f947b7caf4b10bbf28ce2716cae46013e690403c371076db598b2951e 1.37kB / 1.37kB done
+#9 sha256:6f88ab0c7ae8fd646cb8de372eaea069ed724db5fcad893035c18c0a14f02ed5 3.11kB / 3.11kB done
+#9 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 3.7s done
+#9 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 3.7s done
+#9 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 145.75MB / 292.43MB 10.0s
+#9 ...
+
+#12 [node 1/1] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#12 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 3.3s done
+#12 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072
+#12 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 2.0s done
+#12 extracting sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b done
+#12 DONE 14.0s
+
+#9 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#9 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 241.17MB / 292.43MB 13.8s
+#9 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 256.90MB / 292.43MB 14.4s
+#9 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 271.58MB / 292.43MB 14.9s
+#9 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 288.36MB / 292.43MB 15.5s
+#9 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 292.43MB / 292.43MB 15.7s done
+#9 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6
+#9 ...
+
+#10 [payload 1/3] FROM docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#10 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 306.04MB / 306.04MB 14.9s done
+#10 extracting sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 4.0s
+#10 ...
+
+#9 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#9 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 5.1s
+#9 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 8.9s done
+#9 DONE 25.6s
+
+#10 [payload 1/3] FROM docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#10 extracting sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 9.5s
+#10 extracting sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 12.2s done
+#10 extracting sha256:c00e7ff050edf5f852888343c83231563416e64983c139e581dbc40f0bb33bf8 done
+#10 ...
+
+#13 [guardian 2/2] RUN --mount=type=bind,source=native,target=/guardian-src,ro     sh /guardian-src/build-process-guardian.sh /guardian-src/process-guardian.c /guardian
+#13 DONE 5.7s
+
+#10 [payload 1/3] FROM docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+
+Build worker-julia failed after 1 attempts.

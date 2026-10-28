@@ -1,0 +1,40 @@
+{
+  "contract": "orphic.pure-api-runtime-boundary-owned-dependency-cleanup.v1",
+  "timestamp": "2026-10-28T14:31:47.661276+00:00",
+  "root": "/workspace/orphic-pure-api-runtime-boundary",
+  "head": "6780330d36efa53db5d496411df0246c3da4d700",
+  "ownedPath": "/workspace/orphic-pure-api-runtime-boundary/platform/industrial-data-platform/node_modules",
+  "before": {
+    "device": 27,
+    "inode": 1185948,
+    "ordinaryDirectory": true,
+    "symlink": false
+  },
+  "after": {
+    "symlink": true,
+    "linkTarget": "/tmp/orphic-backend-cache-20261028/node_modules",
+    "resolvedTarget": "/tmp/orphic-backend-cache-20261028/node_modules"
+  },
+  "sameUserProcessesInspected": 3959,
+  "busyProcesses": [],
+  "physicalFreeBytesBefore": 4538232832,
+  "physicalFreeBytesAfter": 5394722816,
+  "observedFreeDeltaBytes": 856489984,
+  "cacheMetadataBefore": {
+    "entries": 43332,
+    "metadataSha256": "03b81d7a5edc55ab08a697974f7d095fe002c40d66df33df359de253393e0690"
+  },
+  "cacheMetadataAfter": {
+    "entries": 43332,
+    "metadataSha256": "03b81d7a5edc55ab08a697974f7d095fe002c40d66df33df359de253393e0690"
+  },
+  "cacheUnchanged": true,
+  "nextBuildRetained": {
+    "inode": 1181041,
+    "buildIdSha256": "c6e9b833cba9c56158e57da8f8bf1bcfbcafd12b23081d624d5ae27faaf7b45b"
+  },
+  "sourceFreeze11Unchanged": true,
+  "sourceEvidenceGitStatusClean": true,
+  "deletedOnlyOwnedOrdinaryNodeModules": true,
+  "dockerServicesBuildsOrTestsRun": false
+}

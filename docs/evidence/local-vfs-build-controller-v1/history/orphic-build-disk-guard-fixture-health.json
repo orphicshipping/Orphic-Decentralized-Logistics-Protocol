@@ -1,0 +1,11 @@
+{
+  "contract": "orphic.local-fixture-health-after-build-disk-guard.v1",
+  "databaseRead": {
+    "ok": 1,
+    "recovery": false
+  },
+  "authenticatedObjectListing": true,
+  "bucketCount": 3,
+  "mutationsPerformed": 0,
+  "scope": "Read-only fixture availability checks, not a complete recovery exercise"
+}

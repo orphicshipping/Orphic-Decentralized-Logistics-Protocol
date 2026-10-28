@@ -1,0 +1,16 @@
+...Reused exact previously completed same-source build: app
+Reused exact previously completed same-source build: app
+F
+======================================================================
+FAIL: test_seed_positive_and_independent_negative_custody (__main__.Review.test_seed_positive_and_independent_negative_custody) (kind='registry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/orphic-budget-build-independent-tests.py", line 24, in test_seed_positive_and_independent_negative_custody
+    with self.assertRaises((AssertionError,RuntimeError)):c.main(['compose','build','app'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'RuntimeError'>) not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (failures=1)

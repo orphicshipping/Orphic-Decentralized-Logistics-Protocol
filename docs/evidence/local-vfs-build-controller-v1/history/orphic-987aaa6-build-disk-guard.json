@@ -1,0 +1,15 @@
+{
+  "scope": "Owned local-987aaa6 build disk reserve guard",
+  "availableBytes": 0,
+  "reserveBytes": 2500000000,
+  "matchedBuildPids": [
+    749459
+  ],
+  "cancelled": true,
+  "reason": "Preserve shared filesystem reserve; retire only proven task-owned unused build cache before resume.",
+  "descendantClientPidsSignalled": [
+    750514,
+    750489,
+    750472
+  ]
+}

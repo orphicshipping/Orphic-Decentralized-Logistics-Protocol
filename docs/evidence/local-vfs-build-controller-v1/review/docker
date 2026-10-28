@@ -1,0 +1,5 @@
+#!/bin/sh
+case "${1:-}" in
+  --host=*|--host|-H) exec env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH /usr/local/bin/docker "$@" ;;
+  *) exec env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH /usr/local/bin/docker --host=unix:///var/run/docker.sock "$@" ;;
+esac

@@ -1,0 +1,20 @@
+{
+  "scope": "Pure in-memory owned-child lifecycle failure reproductions; no Docker invocation or real child launched.",
+  "results": [
+    {
+      "case": "operator-interrupt",
+      "exception": "KeyboardInterrupt",
+      "signals": [],
+      "SIGKILLSent": false
+    },
+    {
+      "case": "low-space-child-ignores-INT-TERM",
+      "exception": "TimeoutExpired",
+      "signals": [
+        2,
+        15
+      ],
+      "SIGKILLSent": false
+    }
+  ]
+}

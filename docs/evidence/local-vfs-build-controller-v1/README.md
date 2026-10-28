@@ -1,0 +1,7 @@
+# Local VFS build controller and rejected attempts
+
+This is a local qualification tool, not another product service or a production scheduler. It delegates the unchanged canonical build commands, binds same-source image reuse to exact IDs and a raw immutable transcript, checks selected build inputs, preserves the original 95 cache identities, and only prunes new unused nonshared cache leaves. Reserve cancellation is not a universal Docker daemon transaction guarantee. Both original and corrected findings remain unchanged in the review artifacts.
+
+The first immutable-only cleanup attempted 14 cache IDs but reclaimed no space; the subsequent leaf cleanup actually removed seven owned entries. No image or volume was removed by those cache operations. A separate explicit image-retirement record later removed seven unused historical images and preserved all 73 volumes. PostgreSQL and authenticated object-storage read checks passed after the original full-disk incident.
+
+Four 987aaa6 images were built; Julia remained blocked by its packaging footprint. These incomplete build attempts never published a complete image lock or acquired runtime qualification. The subsequent Julia packaging correction requires a fresh source build. The checkpoint in the review is the initial two-image snapshot; its live state intentionally advanced afterward. Original raw progress bytes are retained, including the rejected normalized-text seed digest history.

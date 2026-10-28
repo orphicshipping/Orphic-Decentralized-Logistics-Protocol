@@ -1,0 +1,273 @@
+{
+  "contract": "orphic.owned-build-reserve-recovery.v1",
+  "generatedAt": "2026-10-28T14:36:41.454574+00:00",
+  "scope": "Only unused nonshared immutable BuildKit cache IDs created since the exclusive task baseline; active/shared entries, all images and all volumes preserved. Build was cancelled first.",
+  "capacityBeforeBytes": 0,
+  "baselineCacheEntries": 95,
+  "retired": [
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:01:17.747454166 +0000 UTC",
+        "Description": "mount / from exec /bin/sh -c set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     npm install --global npm@11.9.0 --no-audit --no-fund;     npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4",
+        "ID": "u44i17dtrh9i7o9czwevhpbrv",
+        "LastUsedAt": "About a minute ago",
+        "Mutable": false,
+        "Parents": [
+          "fcvi5dtonguhue30vm08doxgi"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "736.6MB",
+        "Type": "regular",
+        "UsageCount": 2
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:33:27.754665982 +0000 UTC",
+        "Description": "[build 1/2] COPY . .",
+        "ID": "hk5osohffpsl8woo58hg5ur5a",
+        "LastUsedAt": "About a minute ago",
+        "Mutable": false,
+        "Parents": [
+          "u44i17dtrh9i7o9czwevhpbrv"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "41.98MB",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:00:42.472846652 +0000 UTC",
+        "Description": "[dependencies 3/4] COPY package.json package-lock.json ./",
+        "ID": "fcvi5dtonguhue30vm08doxgi",
+        "LastUsedAt": "34 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "p9bism75rlpku1et32q9mqglt"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "393.7kB",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:00:39.661752927 +0000 UTC",
+        "Description": "pulled from docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+        "ID": "87z7qvdmrig018akeyevb4079",
+        "LastUsedAt": "35 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "ihxf8009c4x7qew5apx7oqflr"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:00:39.682123651 +0000 UTC",
+        "Description": "pulled from docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+        "ID": "ar51zzxzz6x4ufccyza1j2d91",
+        "LastUsedAt": "55 seconds ago",
+        "Mutable": false,
+        "Parents": [
+          "tyhlzmb0wdk5v8w45a6ekobhb"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 3
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:00:39.646313131 +0000 UTC",
+        "Description": "pulled from docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+        "ID": "d9ntf0h6qay6dpun7f969dswu",
+        "LastUsedAt": "About a minute ago",
+        "Mutable": false,
+        "Parents": null,
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 2
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:35:21.771820365 +0000 UTC",
+        "Description": "pulled from docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e",
+        "ID": "eo1jsps44a20r73hni9egd4r5",
+        "LastUsedAt": "55 seconds ago",
+        "Mutable": false,
+        "Parents": [
+          "ul8qzyer238jz0xszfv5mgusl"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\teo1jsps44a20r73hni9egd4r5\nParent:\t\tul8qzyer238jz0xszfv5mgusl\nCreated at:\t2026-10-28 14:35:21.771820365 +0000 UTC\nMutable:\tfalse\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t0B\nDescription:\tpulled from docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e\nUsage count:\t1\nLast used:\tAbout a minute ago\n\nTotal:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:00:39.654116889 +0000 UTC",
+        "Description": "pulled from docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+        "ID": "ihxf8009c4x7qew5apx7oqflr",
+        "LastUsedAt": "35 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "d9ntf0h6qay6dpun7f969dswu"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:34:59.534963966 +0000 UTC",
+        "Description": "pulled from docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be",
+        "ID": "kl9qwni4calmc53ywtjq9j3d8",
+        "LastUsedAt": "About a minute ago",
+        "Mutable": false,
+        "Parents": [
+          "uguy8n34je5b8ah3tvzi7ip7n"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:00:41.049519051 +0000 UTC",
+        "Description": "[dependencies 2/4] WORKDIR /app",
+        "ID": "p9bism75rlpku1et32q9mqglt",
+        "LastUsedAt": "34 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "ar51zzxzz6x4ufccyza1j2d91"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:00:39.671130084 +0000 UTC",
+        "Description": "pulled from docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+        "ID": "tyhlzmb0wdk5v8w45a6ekobhb",
+        "LastUsedAt": "35 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "87z7qvdmrig018akeyevb4079"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:34:59.529977162 +0000 UTC",
+        "Description": "pulled from docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be",
+        "ID": "uguy8n34je5b8ah3tvzi7ip7n",
+        "LastUsedAt": "About a minute ago",
+        "Mutable": false,
+        "Parents": null,
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "Total:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:35:21.765143541 +0000 UTC",
+        "Description": "pulled from docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e",
+        "ID": "ul8qzyer238jz0xszfv5mgusl",
+        "LastUsedAt": "About a minute ago",
+        "Mutable": false,
+        "Parents": [
+          "z9tpdm4lf6i29tidhqv1rut4u"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\tul8qzyer238jz0xszfv5mgusl\nParent:\t\tz9tpdm4lf6i29tidhqv1rut4u\nCreated at:\t2026-10-28 14:35:21.765143541 +0000 UTC\nMutable:\tfalse\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t0B\nDescription:\tpulled from docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e\nUsage count:\t1\nLast used:\tAbout a minute ago\n\nTotal:\t0B\n"
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:35:21.757984703 +0000 UTC",
+        "Description": "pulled from docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e",
+        "ID": "z9tpdm4lf6i29tidhqv1rut4u",
+        "LastUsedAt": "About a minute ago",
+        "Mutable": false,
+        "Parents": [
+          "d9ntf0h6qay6dpun7f969dswu"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\tz9tpdm4lf6i29tidhqv1rut4u\nParent:\t\td9ntf0h6qay6dpun7f969dswu\nCreated at:\t2026-10-28 14:35:21.757984703 +0000 UTC\nMutable:\tfalse\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t0B\nDescription:\tpulled from docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e\nUsage count:\t1\nLast used:\tAbout a minute ago\n\nTotal:\t0B\n"
+    }
+  ],
+  "capacityAfterBytes": 0,
+  "baselineRetained": true
+}

@@ -1,0 +1,110 @@
+{
+  "contract": "orphic.local-build-budget-tool-independent-artifacts.v1",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-budget-build-independent-final-review.json",
+      "sha256": "0f1088ae9492a92475a7dbd97b7d90322b709fd4424ed3697c8fab2d32b79e07",
+      "bytes": 6341
+    },
+    {
+      "path": "/tmp/orphic-budget-build-controller-final-freeze.json",
+      "sha256": "1cfde47eed759f6c6c4a28639c2d9ac4d2a69d14e93075ae3dce221baad09232",
+      "bytes": 1280
+    },
+    {
+      "path": "/tmp/orphic-budget-build-bin/docker",
+      "sha256": "6aa802a95e126e9297dae31b1abb9eea2b6cb25a39446cebab263ce5581332ce",
+      "bytes": 9898
+    },
+    {
+      "path": "/tmp/orphic-budget-build-controller-test.py",
+      "sha256": "d5e42cde963860aaa5e979d5c1c5739b971a7364819fdfff70e01bc41504eb83",
+      "bytes": 7401
+    },
+    {
+      "path": "/tmp/orphic-budget-build-controller-tests-final.log",
+      "sha256": "685cc14125e46191fb02aa73aa957e492d74d3ac33f62af59f092a1742a0f76a",
+      "bytes": 161
+    },
+    {
+      "path": "/tmp/orphic-budget-build-state-987aaa6/state.json",
+      "sha256": "14d8f703d9613e6ca945f4840816c9c8ff7e5b9f447a4b7d1ac9d7c77806342f",
+      "bytes": 2523
+    },
+    {
+      "path": "/tmp/orphic-budget-build-state-987aaa6/seed-build.log",
+      "sha256": "f8e11e7350e52d1d4a75f00d66912a64bf868ebfa295ec20dc9d61e55cba078f",
+      "bytes": 22690
+    },
+    {
+      "path": "/tmp/orphic-b50ae22-build-cache-before.jsonl",
+      "sha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+      "bytes": 31315
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-tests.py",
+      "sha256": "f1bda25190f953df03849427f601f3ea88e151e403350e11e0e94559a8e32915",
+      "bytes": 8378
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-final-tests.log",
+      "sha256": "236e022a803bd9884c334e42ab9980e0c3d673efa72df515edeca91cec511d59",
+      "bytes": 162
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-author-tests-final.log",
+      "sha256": "275f2d246889a213b5b3352235ccef3e8cce3e2503362a73ba944b3f291db4f6",
+      "bytes": 161
+    },
+    {
+      "path": "/tmp/orphic-budget-build-controller-initial.py",
+      "sha256": "19fc5c0db7e446bf205c6d32bff131fde33e7eddeef77b7bf2b84c788c44089e",
+      "bytes": 6832
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-lifecycle-probe.py",
+      "sha256": "6a004ada6d66b84fd1ec22177addc8f5ecb0043901e7a1c072c991e929884de2",
+      "bytes": 1455
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-lifecycle-before.json",
+      "sha256": "4e17534600cfbe4d42a8d32b47ce693e11ee49d390e31e7f808c7250eeac6738",
+      "bytes": 455
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-author-tests-initial.log",
+      "sha256": "1b2cad3c1df7d48283142ff84782ec91534b59973604c17d7c1e363fd02f9081",
+      "bytes": 159
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-settings-before.log",
+      "sha256": "c6b65ab822bf7123f584863b60db8d886e7fc3422b5dcbf472e95482c69db044",
+      "bytes": 905
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-initial-findings.json",
+      "sha256": "331dbc07d4b2e0b5d9e6418a52eb05434afc4705fe8820bd6603704efe05a381",
+      "bytes": 2440
+    },
+    {
+      "path": "/tmp/orphic-budget-build-state-987aaa6/state-rejected-normalized-seed-digest.json",
+      "sha256": "d655107299e26324313bd147b26237633b8f13541da1133fb264b490e93e95d1",
+      "bytes": 1260
+    },
+    {
+      "path": "/tmp/orphic-release-bin/docker",
+      "sha256": "49a0e36370af48a2996b1cd0dd25297e97f087de73ab134ec21cd695bac2e242",
+      "bytes": 348
+    },
+    {
+      "path": "/workspace/orphic-release-platform/platform/industrial-data-platform/scripts/build-pilot-images.sh",
+      "sha256": "132db8c714a6a5832586e85e63ee79fc92203790369b15b5df6309abe5764645",
+      "bytes": 7680
+    },
+    {
+      "path": "/workspace/orphic-release-platform/platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "sha256": "66d0ecbf1965be2e796272295ae94311555583fd6bdfafa335403dac5a2a579f",
+      "bytes": 32412
+    }
+  ]
+}

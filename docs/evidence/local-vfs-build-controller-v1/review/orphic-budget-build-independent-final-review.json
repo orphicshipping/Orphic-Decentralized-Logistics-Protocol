@@ -1,0 +1,105 @@
+{
+  "contract": "orphic.local-build-budget-tool-independent-review.v1",
+  "verdict": "PASS_WITHIN_FIXED_CANONICAL_LOCAL_INVOCATION_SCOPE",
+  "sourceCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+  "frozenInputs": {
+    "path": "/tmp/orphic-budget-build-controller-final-freeze.json",
+    "sha256": "1cfde47eed759f6c6c4a28639c2d9ac4d2a69d14e93075ae3dce221baad09232",
+    "bytes": 1280
+  },
+  "reviewedTool": {
+    "path": "/tmp/orphic-budget-build-bin/docker",
+    "sha256": "6aa802a95e126e9297dae31b1abb9eea2b6cb25a39446cebab263ce5581332ce",
+    "bytes": 9898
+  },
+  "canonicalSourceBindings": [
+    {
+      "path": "/workspace/orphic-release-platform/platform/industrial-data-platform/scripts/build-pilot-images.sh",
+      "sha256": "132db8c714a6a5832586e85e63ee79fc92203790369b15b5df6309abe5764645",
+      "bytes": 7680,
+      "committedGitBlobExact": true
+    },
+    {
+      "path": "/workspace/orphic-release-platform/platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "sha256": "66d0ecbf1965be2e796272295ae94311555583fd6bdfafa335403dac5a2a579f",
+      "bytes": 32412,
+      "committedGitBlobExact": true
+    }
+  ],
+  "fixedDockerDelegate": {
+    "path": "/tmp/orphic-release-bin/docker",
+    "sha256": "49a0e36370af48a2996b1cd0dd25297e97f087de73ab134ec21cd695bac2e242",
+    "bytes": 348
+  },
+  "review": {
+    "reuse": "Private state names only two seeded roles; exact IDs/tag/source metadata match retained raw transcript markers. Wrapper now verifies immutable rawseed hash before reuse,8 base refs/effective tenant/projection/npm selectors, clean fullstate/source/env equality, and live inspected tag must equal retained ID. Docker inspection is mocked in reviewer tests; physical image provenance remains root author evidence.",
+    "cleanup": "Own cleanup path can issue only fixed buildx prune command with one selected ID absent protected95baseline, reclaimable, nonshared and leaf of current reported cache graph; baseline-loss refusal independently exercised. No image/volume cleanup command exists in own cleanup path.",
+    "cancellation": "Fixed owned new-session process group. Linux proc selector checks PG+session and excludes zombies; bounded INT/TERM/KILL continues after CLI leader exits, finally cleans on interruption and restores original signal handlers. Cancellation remains nonzero.",
+    "failure": "Reserve underREADY refuses before build; failed child never records/inspects successful result. Successful child must have expected immutable Linuxamd64 image tag before recording. Canonical writer must still publish full lock.",
+    "authority": "Tool is a local build custody adapter; it grants no runtime qualification or production authority."
+  },
+  "findingsResolved": [
+    {
+      "id": "BLD-R1",
+      "original": "Operator interrupt could leave owned child; reserve cancellation ended after TERMtimeout.",
+      "final": "finally/signal cleanup plus bounded owned PG/session INT/TERM/KILL/reaping; own interrupt, stubborn-group and exited-leader cases pass."
+    },
+    {
+      "id": "BLD-R2",
+      "original": "Recordedseed hash normalized3CRLF bytes; rawtranscript mismatch; no seed digest validation.",
+      "final": "Mode0400 single-link rawseedcopy, SHA256verified before reuse; rejected normalized digest state retained verbatim."
+    },
+    {
+      "id": "BLD-R3",
+      "original": "Intermediate settings bound wrongnpm variable selectors.",
+      "final": "ActualPILOTnpm variables/defaults and projectionID plus8pins+tenant bound; actualselector mutation now refused."
+    }
+  ],
+  "openFindings": [],
+  "independentChecks": {
+    "authorFinalSuiteReplay": {
+      "passed": 6,
+      "failed": 0,
+      "log": {
+        "path": "/tmp/orphic-budget-build-independent-author-tests-final.log",
+        "sha256": "275f2d246889a213b5b3352235ccef3e8cce3e2503362a73ba944b3f291db4f6",
+        "bytes": 161
+      }
+    },
+    "ownPureSuite": {
+      "passed": 7,
+      "failed": 0,
+      "log": {
+        "path": "/tmp/orphic-budget-build-independent-final-tests.log",
+        "sha256": "236e022a803bd9884c334e42ab9980e0c3d673efa72df515edeca91cec511d59",
+        "bytes": 162
+      },
+      "cases": [
+        "positive seeded reuse and8custody refusals including rawseed/baseline/source/tenant/projection/npm/pin/image mutations",
+        "failed build cannot record or inspect a completed result",
+        "insufficient READYreserve cannot launch build",
+        "operator interrupt and stubborn group requireKILL/restoredhandlers/non-success",
+        "reaped leader cannot hide living group",
+        "exact newleaf-only prune and baseline-loss refusal",
+        "LinuxPG/session/zombie selector cases"
+      ]
+    },
+    "frozenInputHashes": "6/6match postflight after pure replay",
+    "baseline": "95unique IDs/rawSHA match seedstate",
+    "seedFileMode": "0400",
+    "cleanCanonicalSource": true,
+    "pythonOptimizeFlag": 0,
+    "environmentPythonOptimize": null
+  },
+  "invocationScope": [
+    "Use only unchanged canonical builder from exact clean987aaa65 checkout, matching retained release local-987aaa6 and fixed socket. Keep wrapper PATH scoped to this build.",
+    "Exclusive local build/cache ownership is assumed as authorized by root; nonbaseline new IDs belong to this isolated build epoch. Generic nonbuild commands delegate unchanged to fixedDockerCLI for canonical builder; wrapper is not a general destructive-command firewall.",
+    "Run Python normally with assertions enabled (reviewed optimizationflag0). Private state is trusted local operator custody, not remote untrusted input."
+  ],
+  "limits": [
+    "No Docker command, build, imageinspect, cacheprune, service, database, S3, native kernel, network or GPU operation executed by reviewer. All command and process lifecycle probes used in-memory mocks; local Git/read-only file checks executed.",
+    "2seeded image IDs and actual prior build provenance are root-owned evidence, not independently rebuilt/inspected here. Both roles remain runtimeUNQUALIFIED; no complete11role lock or current releasequalification claimed.",
+    "0.2s reserve monitoring is best-effort cancellation, not atomic diskspace reservation. No claim of wholeDockerdaemon cancellation, atomicimage publication, process isolation qualification or scientific/production readiness."
+  ],
+  "productionAuthorized": false
+}

@@ -1,0 +1,36 @@
+{
+  "contract": "orphic.local-build-controller-freeze.v1",
+  "scope": "Local qualification controller; source987 unchanged;6pure author tests only, actualnextbuildnotstarted",
+  "files": [
+    {
+      "path": "/tmp/orphic-budget-build-bin/docker",
+      "sha256": "6aa802a95e126e9297dae31b1abb9eea2b6cb25a39446cebab263ce5581332ce",
+      "bytes": 9898
+    },
+    {
+      "path": "/tmp/orphic-budget-build-controller-test.py",
+      "sha256": "d5e42cde963860aaa5e979d5c1c5739b971a7364819fdfff70e01bc41504eb83",
+      "bytes": 7401
+    },
+    {
+      "path": "/tmp/orphic-budget-build-controller-tests-final.log",
+      "sha256": "685cc14125e46191fb02aa73aa957e492d74d3ac33f62af59f092a1742a0f76a",
+      "bytes": 161
+    },
+    {
+      "path": "/tmp/orphic-budget-build-state-987aaa6/state.json",
+      "sha256": "14d8f703d9613e6ca945f4840816c9c8ff7e5b9f447a4b7d1ac9d7c77806342f",
+      "bytes": 2523
+    },
+    {
+      "path": "/tmp/orphic-budget-build-state-987aaa6/seed-build.log",
+      "sha256": "f8e11e7350e52d1d4a75f00d66912a64bf868ebfa295ec20dc9d61e55cba078f",
+      "bytes": 22690
+    },
+    {
+      "path": "/tmp/orphic-b50ae22-build-cache-before.jsonl",
+      "sha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+      "bytes": 31315
+    }
+  ]
+}

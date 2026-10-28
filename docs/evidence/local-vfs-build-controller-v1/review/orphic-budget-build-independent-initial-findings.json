@@ -1,0 +1,62 @@
+{
+  "contract": "orphic.local-build-budget-tool-independent-initial-findings.v1",
+  "scope": "Read-only review and pure mocked lifecycle/custody checks; no Docker invocation, services or repository edits.",
+  "findings": [
+    {
+      "id": "BLD-R1",
+      "status": "author-fix-in-progress",
+      "description": "Operator interruption leaves owned new-session child running; reserve cancellation lacks SIGKILL after stubborn child exceeds TERM wait."
+    },
+    {
+      "id": "BLD-R2",
+      "status": "author-fix-in-progress",
+      "description": "Seed transcript hash used newline-normalized text instead of rawbytes; originalwrapper did not check it. Raw bytes contain3CRLF sequences. Rejectednormalizeddigest preserved."
+    },
+    {
+      "id": "BLD-R3",
+      "status": "author-fix-in-progress",
+      "description": "Build-settings intermediate fix bound NPM_CONFIG variables, while actual Compose selectors use PILOT_NPM_REGISTRY/PILOT_NPM_REPLACE_REGISTRY_HOST; own actual-selector mutation failed to refuse."
+    }
+  ],
+  "initialFacts": {
+    "baselineUniqueIds": 95,
+    "cleanSourceCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+    "recordedImageRoles": [
+      "app",
+      "worker-node"
+    ],
+    "runtimeQualified": false
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-budget-build-controller-initial.py",
+      "sha256": "19fc5c0db7e446bf205c6d32bff131fde33e7eddeef77b7bf2b84c788c44089e",
+      "bytes": 6832
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-lifecycle-probe.py",
+      "sha256": "6a004ada6d66b84fd1ec22177addc8f5ecb0043901e7a1c072c991e929884de2",
+      "bytes": 1455
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-lifecycle-before.json",
+      "sha256": "4e17534600cfbe4d42a8d32b47ce693e11ee49d390e31e7f808c7250eeac6738",
+      "bytes": 455
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-author-tests-initial.log",
+      "sha256": "1b2cad3c1df7d48283142ff84782ec91534b59973604c17d7c1e363fd02f9081",
+      "bytes": 159
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-settings-before.log",
+      "sha256": "c6b65ab822bf7123f584863b60db8d886e7fc3422b5dcbf472e95482c69db044",
+      "bytes": 905
+    },
+    {
+      "path": "/tmp/orphic-budget-build-state-987aaa6/state-rejected-normalized-seed-digest.json",
+      "sha256": "d655107299e26324313bd147b26237633b8f13541da1133fb264b490e93e95d1",
+      "bytes": 1260
+    }
+  ]
+}

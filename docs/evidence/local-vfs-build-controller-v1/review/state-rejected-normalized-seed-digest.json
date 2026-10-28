@@ -1,0 +1,25 @@
+{
+  "contract": "orphic.local-partial-build-custody.v1",
+  "sourceCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+  "release": "local-987aaa6",
+  "cacheBaselineSha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+  "seedBuildLogSha256": "0152b69b11afea2505ac8db7765447e0808a361bfe231cda30a3658a24975a7c",
+  "completed": {
+    "app": {
+      "imageId": "sha256:121e733f22d4fbca7459299dcadc333fd8632d5691a13bca3f4dc49394f09934",
+      "operation": "completed-actual-build-before-reserve-cancel",
+      "sourceCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+      "tag": "idp-pilot-app:local-987aaa6",
+      "runtimeQualification": "PENDING"
+    },
+    "worker-node": {
+      "imageId": "sha256:cd1f484290a0b637125282ab4e1cab51cb3e618bbb92b78cdf1aab2561adc607",
+      "operation": "completed-actual-build-before-reserve-cancel",
+      "sourceCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+      "tag": "idp-pilot-worker-node:local-987aaa6",
+      "runtimeQualification": "PENDING"
+    }
+  },
+  "completeImageLock": false,
+  "scope": "Two actual successful builds before cancellation; no image or runtime qualification claimed. Future exactimage reuse is source-bound; the canonical writer must still publish all11roles."
+}

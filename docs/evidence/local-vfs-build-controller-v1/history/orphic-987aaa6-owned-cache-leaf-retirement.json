@@ -1,0 +1,157 @@
+{
+  "contract": "orphic.owned-build-cache-leaf-retirement.v1",
+  "generatedAt": "2026-10-28T14:39:45.211737+00:00",
+  "scope": "Unused owned BuildKit leaves after build cancellation. Mutable denotes a cache representation, not a running operation; Reclaimable and nonshared are rechecked each step. No pre-existing cache IDs, image or volume is selected.",
+  "capacityBeforeBytes": 0,
+  "attempts": [
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:33:35.018647555 +0000 UTC",
+        "Description": "mount / from exec /bin/sh -c npm run build && node --import tsx scripts/prepare-pilot-standalone.ts",
+        "ID": "zmaf6ujq4ygxo3v1u2vmqwygr",
+        "LastUsedAt": "5 minutes ago",
+        "Mutable": true,
+        "Parents": [
+          "hk5osohffpsl8woo58hg5ur5a"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "161.7MB",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\tzmaf6ujq4ygxo3v1u2vmqwygr\nParent:\t\thk5osohffpsl8woo58hg5ur5a\nCreated at:\t2026-10-28 14:33:35.018647555 +0000 UTC\nMutable:\ttrue\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t161.7MB\nDescription:\tmount / from exec /bin/sh -c npm run build && node --import tsx scripts/prepare-pilot-standalone.ts\nUsage count:\t1\nLast used:\t5 minutes ago\n\nTotal:\t161.7MB\n",
+      "capacityAfterBytes": 990736384
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:35:05.5464098 +0000 UTC",
+        "Description": "mount / from exec /bin/sh -c sh /guardian-src/build-process-guardian.sh /guardian-src/process-guardian.c /guardian",
+        "ID": "orrkujn0gzq7h6s97a04gpz5t",
+        "LastUsedAt": "4 minutes ago",
+        "Mutable": true,
+        "Parents": [
+          "kl9qwni4calmc53ywtjq9j3d8"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "22.05kB",
+        "Type": "regular",
+        "UsageCount": 2
+      },
+      "exitCode": 0,
+      "output": "ID:\t\torrkujn0gzq7h6s97a04gpz5t\nParent:\t\tkl9qwni4calmc53ywtjq9j3d8\nCreated at:\t2026-10-28 14:35:05.5464098 +0000 UTC\nMutable:\ttrue\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t22.05kB\nDescription:\tmount / from exec /bin/sh -c sh /guardian-src/build-process-guardian.sh /guardian-src/process-guardian.c /guardian\nUsage count:\t2\nLast used:\t4 minutes ago\n\nTotal:\t22.05kB\n",
+      "capacityAfterBytes": 1917956096
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:34:59.534963966 +0000 UTC",
+        "Description": "pulled from docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be",
+        "ID": "kl9qwni4calmc53ywtjq9j3d8",
+        "LastUsedAt": "4 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "uguy8n34je5b8ah3tvzi7ip7n"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\tkl9qwni4calmc53ywtjq9j3d8\nParent:\t\tuguy8n34je5b8ah3tvzi7ip7n\nCreated at:\t2026-10-28 14:34:59.534963966 +0000 UTC\nMutable:\tfalse\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t0B\nDescription:\tpulled from docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be\nUsage count:\t1\nLast used:\t4 minutes ago\n\nTotal:\t0B\n",
+      "capacityAfterBytes": 2845179904
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:34:59.529977162 +0000 UTC",
+        "Description": "pulled from docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be",
+        "ID": "uguy8n34je5b8ah3tvzi7ip7n",
+        "LastUsedAt": "4 minutes ago",
+        "Mutable": false,
+        "Parents": null,
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "0B",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\tuguy8n34je5b8ah3tvzi7ip7n\nCreated at:\t2026-10-28 14:34:59.529977162 +0000 UTC\nMutable:\tfalse\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t0B\nDescription:\tpulled from docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be\nUsage count:\t1\nLast used:\t4 minutes ago\n\nTotal:\t0B\n",
+      "capacityAfterBytes": 2930737152
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:35:07.843237723 +0000 UTC",
+        "Description": "mount / from exec /bin/sh -c set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     mkdir -p /app/bin /app/scripts /app/rust;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/src /context/python /context/julia /context/native /app/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /guardian/* /app/bin/;     cp /context/scripts/initialize-local-object-storage.ts /context/scripts/initialize-pilot-volumes.mjs /context/scripts/install-pilot.ts /context/scripts/pilot-journal-snapshot.ts /context/scripts/pilot-object-snapshot.ts /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-outbox-publisher.ts /context/scripts/run-pilot-worker.ts /context/scripts/run-acquisition-controller.ts /context/scripts/run-workflow-controller.ts /context/scripts/verify-r2-storage.ts /app/scripts/;     chown -R 10001:10001 /app; chmod -R a=rX /app",
+        "ID": "se14e5l4zlyt7i0o7jbcztd3s",
+        "LastUsedAt": "4 minutes ago",
+        "Mutable": true,
+        "Parents": [
+          "ar51zzxzz6x4ufccyza1j2d91"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "34.66MB",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\tse14e5l4zlyt7i0o7jbcztd3s\nParent:\t\tar51zzxzz6x4ufccyza1j2d91\nCreated at:\t2026-10-28 14:35:07.843237723 +0000 UTC\nMutable:\ttrue\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t34.66MB\nDescription:\tmount / from exec /bin/sh -c set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     mkdir -p /app/bin /app/scripts /app/rust;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/src /context/python /context/julia /context/native /app/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /guardian/* /app/bin/;     cp /context/scripts/initialize-local-object-storage.ts /context/scripts/initialize-pilot-volumes.mjs /context/scripts/install-pilot.ts /context/scripts/pilot-journal-snapshot.ts /context/scripts/pilot-object-snapshot.ts /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-outbox-publisher.ts /context/scripts/run-pilot-worker.ts /context/scripts/run-acquisition-controller.ts /context/scripts/run-workflow-controller.ts /context/scripts/verify-r2-storage.ts /app/scripts/;     chown -R 10001:10001 /app; chmod -R a=rX /app\nUsage count:\t1\nLast used:\t4 minutes ago\n\nTotal:\t34.66MB\n",
+      "capacityAfterBytes": 3230224384
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:33:27.754665982 +0000 UTC",
+        "Description": "[build 1/2] COPY . .",
+        "ID": "hk5osohffpsl8woo58hg5ur5a",
+        "LastUsedAt": "5 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "u44i17dtrh9i7o9czwevhpbrv"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "41.98MB",
+        "Type": "regular",
+        "UsageCount": 1
+      },
+      "exitCode": 0,
+      "output": "ID:\t\thk5osohffpsl8woo58hg5ur5a\nParent:\t\tu44i17dtrh9i7o9czwevhpbrv\nCreated at:\t2026-10-28 14:33:27.754665982 +0000 UTC\nMutable:\tfalse\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t41.98MB\nDescription:\t[build 1/2] COPY . .\nUsage count:\t1\nLast used:\t5 minutes ago\n\nTotal:\t41.98MB\n",
+      "capacityAfterBytes": 4385878016
+    },
+    {
+      "entry": {
+        "CreatedAt": "2026-10-28 14:01:17.747454166 +0000 UTC",
+        "Description": "mount / from exec /bin/sh -c set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     npm install --global npm@11.9.0 --no-audit --no-fund;     npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4",
+        "ID": "u44i17dtrh9i7o9czwevhpbrv",
+        "LastUsedAt": "5 minutes ago",
+        "Mutable": false,
+        "Parents": [
+          "fcvi5dtonguhue30vm08doxgi"
+        ],
+        "Reclaimable": true,
+        "Shared": false,
+        "Size": "736.6MB",
+        "Type": "regular",
+        "UsageCount": 2
+      },
+      "exitCode": 0,
+      "output": "ID:\t\tu44i17dtrh9i7o9czwevhpbrv\nParent:\t\tfcvi5dtonguhue30vm08doxgi\nCreated at:\t2026-10-28 14:01:17.747454166 +0000 UTC\nMutable:\tfalse\nReclaimable:\ttrue\nShared:\t\tfalse\nSize:\t\t736.6MB\nDescription:\tmount / from exec /bin/sh -c set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     npm install --global npm@11.9.0 --no-audit --no-fund;     npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4\nUsage count:\t2\nLast used:\t5 minutes ago\n\nTotal:\t736.6MB\n",
+      "capacityAfterBytes": 5489459200
+    }
+  ],
+  "capacityAfterBytes": 5489459200,
+  "baseline95EntriesPreserved": true,
+  "removedIds": [
+    "kl9qwni4calmc53ywtjq9j3d8",
+    "uguy8n34je5b8ah3tvzi7ip7n",
+    "se14e5l4zlyt7i0o7jbcztd3s",
+    "hk5osohffpsl8woo58hg5ur5a",
+    "u44i17dtrh9i7o9czwevhpbrv",
+    "orrkujn0gzq7h6s97a04gpz5t",
+    "zmaf6ujq4ygxo3v1u2vmqwygr"
+  ]
+}
