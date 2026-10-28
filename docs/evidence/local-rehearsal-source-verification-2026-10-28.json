@@ -1,0 +1,53 @@
+{
+  "contract": "orphic.local-rehearsal-source-verification.v2",
+  "generatedAt": "2026-10-28T02:23:50.272557+00:00",
+  "baseCommit": "670662f73e3d273a703aec8177a2fd8782e0b869",
+  "sourceDirty": true,
+  "sourceHashes": {
+    "scripts/rehearse-local-image-stack.ts": "01eb3421d71182b5a1974dfd082fe05149c19a6ec5bdb79646a0630b3ff96614",
+    "scripts/local-stack-rehearsal/source-custody.ts": "c10f9584b4e7e9df8539712e014ef6f14388ea3c1f5e3bb8bf55f8f2b17de0ee",
+    "scripts/local-stack-rehearsal/advanced-methods.ts": "6e40258324c0aff87cb7642d57ceab349f59e71a695256b477b13a6c059eecee",
+    "platform/industrial-data-platform/tests/rehearsal-source-custody.test.ts": "11860d019c64b802fc64b9016317ed8d9e92e66d2f928dad6886ea39c28bee77",
+    "platform/industrial-data-platform/tests/gateway-cookie-secret.test.ts": "6472234759a288502755aa26093a07530f50a1186018dfa5288a007a64119e16",
+    "platform/industrial-data-platform/scripts/create-pilot-secrets.sh": "67a8943bc5ff2e8244a80f4be7f7fd5d1b44bf03489ed129b00f1ac0e7f1ff27"
+  },
+  "changes": [
+    "Generate exact raw 32-byte gateway key files; preserve accepted existing formats and fail safely on malformed/link/race paths.",
+    "Separate clean harness and original clean image-source identities; same Git common directory and backend dependency manifests required.",
+    "Import only fixed application helpers from original image-source checkout; compare all tracked bytes/types/executable modes to unreplaced Git blobs and reject hidden index flags at capture and completion."
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test tests/rehearsal-source-custody.test.ts tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "0c6fdc228788276b240a04c4b74a4b2d391c7187a3c470e54e7fd7c81c502901"
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "scope": "Full backend project"
+    },
+    {
+      "command": "./node_modules/.bin/tsc -p ../../scripts/local-stack-rehearsal/tsconfig.json",
+      "exitCode": 0
+    },
+    {
+      "command": "./node_modules/.bin/eslint tests/rehearsal-source-custody.test.ts tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0
+    }
+  ],
+  "imageSourceCommit": "670662f73e3d273a703aec8177a2fd8782e0b869",
+  "imageRebuild": false,
+  "limits": [
+    "Source and component checks do not qualify a composed browser workflow.",
+    "An upcoming harness run against original C images cannot qualify the later production secrets generator or a later application image.",
+    "Tracked source custody does not establish arbitrary development dependency integrity; matching lockfiles and installed test tooling remain explicit host qualification prerequisites."
+  ],
+  "fixtureCorrections": [
+    "The additional stat-cache test first used a racy current mtime, so Git detected the change before blob comparison; a fixed old timestamp now reproduces the intended false-clean condition.",
+    "The hidden-index fixture now restores exact HEAD bytes explicitly rather than relying on a stat-sensitive git restore. The final seven custody and six cookie cases pass."
+  ]
+}

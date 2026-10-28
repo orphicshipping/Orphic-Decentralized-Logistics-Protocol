@@ -13,10 +13,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { operationsRehearsalCases } from '../platform/industrial-data-platform/src/pilot/operations-rehearsal';
-import { createOperationsRequestObservation } from '../platform/industrial-data-platform/src/pilot/governed-compute';
-import { PILOT_APPROVALS } from '../platform/industrial-data-platform/src/pilot/approval';
 import { rehearseAdvancedMethods } from './local-stack-rehearsal/advanced-methods';
+import { captureRehearsalSource, importApplicationInput, verifyRehearsalSource, type RehearsalSourceCustody } from './local-stack-rehearsal/source-custody';
 
 const exec = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,9 +38,10 @@ const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 let directory = '', override = '', envFile = '', selectedCompose = composeFile, browser: any = null, resourcesMayExist = false, shuttingDown = false;
 const cancellation = new AbortController();
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => cancellation.abort(new Error(`Rehearsal interrupted by ${signal}`)));
-const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'platform/industrial-data-platform/tests/catalog-public-fixture.ts'];
+const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/source-custody.ts'];
 const initialHarnessHashes = Object.fromEntries(await Promise.all(harnessFiles.map(async file => [file, sha(await readFile(path.join(root, file)))])));
 let lock: any = null, configurationDigest: string | null = null, browserVersion: string | null = null;
+let sourceCustody: RehearsalSourceCustody | null = null;
 let failure: string | null = null, generatedAt = new Date().toISOString();
 const evidence: Record<string, unknown> = {};
 function redact(raw: string): string { let value = raw; for (const secret of secretValues) if (secret) value = value.split(secret).join('[REDACTED]'); return value.replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[REDACTED_JWT]').slice(0, 20_000); }
@@ -71,8 +70,11 @@ async function tlsCall(origin: string, ca: string, route: string, method = 'GET'
 
 try {
   assert.equal(process.env.ORPHIC_LOCAL_IMAGE_STACK, 'true', 'Set ORPHIC_LOCAL_IMAGE_STACK=true to create this disposable local project.');
-  assert.equal(await realpath(source), await realpath(root), 'Run the rehearsal from the same clean release checkout that supplied the images.');
   lock = JSON.parse(await readFile(path.join(backend, 'deploy/pilot/image-lock.json'), 'utf8'));
+  sourceCustody = captureRehearsalSource(await realpath(root), await realpath(source), lock);
+  const [{ operationsRehearsalCases }, { createOperationsRequestObservation }, { PILOT_APPROVALS }] = await Promise.all([
+    importApplicationInput(sourceCustody, 'operations'), importApplicationInput(sourceCustody, 'custody'), importApplicationInput(sourceCustody, 'approvals'),
+  ]);
   assert.equal(lock.contract, 'pilot.image-lock.v1'); assert.equal(lock.source.dirty, false);
   assert.equal(lock.source.commit, await command('git', ['rev-parse', 'HEAD'], 10_000, source));
   assert.equal(await command('git', ['status', '--porcelain'], 10_000, source), '', 'The image source checkout must remain clean.');
@@ -93,14 +95,18 @@ try {
   evidence.postgresBindSourceHashes = bindSourceHashes;
   // Host directory 0700 protects these files; each container receives only its
   // named read-only secret mounts. 0444 permits the production UID 10001.
-  const values: Record<string, string> = {};
-  const putSecret = async (name: string, value: string) => { values[name] = value; secretValues.push(value); await writeFile(path.join(secrets, name), value + '\n', { mode: 0o444 }); await chmod(path.join(secrets, name), 0o444); };
+  const secretNames = new Set<string>();
+  const putSecret = async (name: string, value: string) => { secretNames.add(name); secretValues.push(value); await writeFile(path.join(secrets, name), value, { mode: 0o444 }); await chmod(path.join(secrets, name), 0o444); };
   for (const role of ['admin', 'worker_node', 'worker_python', 'worker_rust', 'worker_julia', 'publisher', 'api', 'metrics', 'reviewer']) {
     const password = randomBytes(24).toString('hex'); await putSecret(`postgres_${role}_password`, password);
     await putSecret(`postgres_${role}_url`, `postgres://pilot_${role}:${password}@postgres:5432/pilot`);
   }
   for (const name of ['object_access_key', 'object_secret_key', 'restore_object_access_key', 'restore_object_secret_key', 'metrics_token', 'minio_root_user', 'minio_root_password', 'twin_oidc_client_secret']) await putSecret(name, randomBytes(24).toString('hex'));
-  for (const name of ['object_encryption_key', 'backup_encryption_key', 'twin_cookie_secret']) await putSecret(name, randomBytes(32).toString('base64'));
+  for (const name of ['object_encryption_key', 'backup_encryption_key']) await putSecret(name, randomBytes(32).toString('base64'));
+  // OAuth2 Proxy reads key-file bytes directly; a textual encoding plus LF is
+  // not interchangeable with a 32-byte AES key. Keep other secrets textual.
+  const cookieKey = randomBytes(32); secretNames.add('twin_cookie_secret'); secretValues.push(cookieKey.toString('base64'), cookieKey.toString('hex'));
+  await writeFile(path.join(secrets, 'twin_cookie_secret'), cookieKey, { mode: 0o444 }); await chmod(path.join(secrets, 'twin_cookie_secret'), 0o444);
   const port = await randomPort(), origin = `https://orphic-stack.test:${port}`;
   const caKey = path.join(directory, 'ca-key.pem'), caFile = path.join(directory, 'ca.pem');
   await command('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-sha256', '-nodes', '-days', '2', '-keyout', caKey, '-out', caFile, '-subj', `/CN=Orphic synthetic local stack ${project}`, '-addext', 'basicConstraints=critical,CA:TRUE']);
@@ -130,7 +136,7 @@ try {
   serviceOverrides['local-inspect'] = { image: lock.images.node, profiles: ['local-inspection'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only' }, command: ['node', '/local/inspect-storage.mjs'], volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, 'pilot-journal:/journal:ro'], secrets: ['postgres_admin_url', 'object_access_key', 'object_secret_key', 'object_encryption_key'], networks: ['backend'], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'] };
   const lines = [`name: ${project}`, 'services:'];
   for (const [name, body] of Object.entries(serviceOverrides)) { lines.push(`  ${name}:`); for (const [key, value] of Object.entries(body)) lines.push(`    ${key}: ${JSON.stringify(value)}`); if (['app', 'reviewer', 'twin'].includes(name)) lines.push('    ports: !override []'); }
-  lines.push('  minio:', '    ports: !override []', 'secrets:'); for (const name of Object.keys(values)) lines.push(`  ${name}:`, `    file: ${JSON.stringify(path.join(secrets, name))}`);
+  lines.push('  minio:', '    ports: !override []', 'secrets:'); for (const name of secretNames) lines.push(`  ${name}:`, `    file: ${JSON.stringify(path.join(secrets, name))}`);
   override = path.join(directory, 'local.override.yml'); await writeFile(override, lines.join('\n') + '\n', { mode: 0o600 });
   const resolved = await compose(['config', '--format', 'json']); configurationDigest = sha(resolved); const configuration = JSON.parse(resolved);
   for (const runtime of ['node', 'python', 'rust', 'julia']) { const kernel = configuration.services[`kernel-${runtime}`]; assert.equal(kernel.network_mode, 'none'); assert.equal(kernel.secrets, undefined); assert.equal(kernel.read_only, true); assert.equal(kernel.image, lock.images[runtime]); }
@@ -179,7 +185,7 @@ try {
   const stage = async (target: string, body: unknown, status = 201) => { await page.locator('nav [data-view="operations"]').click(); if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click(); await page.getByLabel('Request target', { exact: true }).selectOption(target); await page.getByLabel('Exact request JSON', { exact: true }).fill(JSON.stringify(body)); if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click(); await page.getByRole('button', { name: 'Review exact request…', exact: true }).click(); const route = target === 'observation' ? '/api/pilot/observations' : target === 'package' ? '/api/pilot/packages' : `/api/pilot/${target}`; const waiting = page.waitForResponse((r: any) => new URL(r.url()).pathname === route && r.request().method() === 'POST'); await page.getByRole('button', { name: 'Confirm this exact request', exact: true }).click(); const response = await waiting; assert.equal(response.status(), status, `Stage ${target}: ${await response.text()}`); await page.getByRole('dialog').waitFor({ state: 'detached' }); return read(); };
   const browserFetch = async (route: string, purpose: string, method = 'GET', body?: unknown) => page.evaluate(async (input: any) => { const response = await fetch(input.route, { method: input.method, credentials: 'same-origin', headers: { 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': input.purpose, ...(input.body === undefined ? {} : { 'content-type': 'application/json' }) }, ...(input.body === undefined ? {} : { body: JSON.stringify(input.body) }) }); return { status: response.status, headers: Object.fromEntries(response.headers), value: await response.json() }; }, { route, purpose, method, body });
   await run('catalog', '/api/pilot/instruments'); const catalog = await read(); assert.equal(catalog.transformations.length, 99); check('Built control panel reads all 99 catalog methods through its cookie gateway');
-  const item = operationsRehearsalCases().find(entry => entry.transformationId === 'acquisition.extract-usgs')!; const payload = structuredClone(item.payload) as any;
+  const item = operationsRehearsalCases().find((entry: { transformationId: string }) => entry.transformationId === 'acquisition.extract-usgs')!; const payload = structuredClone(item.payload) as any;
   const sourceId = payload.inputObservationIds[0]; const partial = { id: sourceId, tenantId: 'pilot-huron-south', synthetic: true, partial: true, zero: 0, unknown: null, coverage: { status: 'partial', fraction: 0.25 }, valid: { from: '2026-10-27T12:00:00.000Z', to: '2026-10-27T13:00:00.000Z' }, conflictsWith: ['synthetic-competing-capture'], rawDocumentJson: payload.rawDocumentJson };
   const retained = await stage('observation', { observation: partial }); assert.equal(retained.standing, 'UNADMITTED'); const reference = { observationId: retained.observationId, observationDigest: retained.observationDigest };
   await run(`observation ${reference.observationId} ${reference.observationDigest}`, '/api/pilot/observations'); assert.deepEqual((await read()).observation, partial); check('Panel retains and reads exact encrypted partial observation with zero, null, interval and conflict lineage');
@@ -210,7 +216,7 @@ try {
   let recovered: any; await waitFor('expired lease recovered after supervisor/executor fault', async () => { const response = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(retryId)}`, 'compute-status'); assert.equal(response.status, 200); recovered = response.value; if (recovered.job.state === 'dead-letter') throw new Error('Fault rehearsal dead-lettered'); return recovered.job.state === 'succeeded'; }, 120_000);
   assert.ok(recovered.job.attempt >= 2); const recoveredResult = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(retryId)}&include=result`, 'compute-result-inspection'); assert.equal(recoveredResult.status, 200); await waitFor('recovered outbox publication', async () => (await sql(`SELECT json_build_object('n',count(*)) FROM scale_runtime.compute_outbox WHERE job_id='${retryId}' AND published_at IS NOT NULL`)).n === 1); evidence.recoveredJob = JSON.parse(await compose(['run', '--rm', '--no-deps', 'local-inspect', 'node', '/local/inspect-storage.mjs', retryId])); check('Real supervisor/executor interruption recovers through lease expiry and publishes one fenced successful result');
   const duplicate = await browserFetch('/api/pilot/compute', '', 'POST', retrySubmission); assert.equal(duplicate.status, 200); assert.equal(duplicate.value.duplicate, true); assert.equal(duplicate.value.job.id, retryId); check('Retrying the same browser request returns its durable idempotent job');
-  evidence.advancedMethods = await rehearseAdvancedMethods({ page, images: lock.images, registered: installed.registered, stage, command: run, waitFor, check });
+  evidence.advancedMethods = await rehearseAdvancedMethods({ sourceCustody, page, images: lock.images, registered: installed.registered, stage, command: run, waitFor, check });
   const identities: Record<string, unknown> = {};
   for (const service of ['app', 'reviewer', 'twin', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox', 'postgres', 'minio', 'twin-auth', 'twin-auth-session']) { const state = await inspect(service); identities[service] = { imageId: state.Image, running: state.State.Running, restartCount: state.RestartCount, networkMode: state.HostConfig.NetworkMode, readOnly: state.HostConfig.ReadonlyRootfs, pidLimit: state.HostConfig.PidsLimit }; if (service.startsWith('kernel-')) { assert.equal(state.HostConfig.NetworkMode, 'none'); assert.ok(!state.Config.Env.some((value: string) => /(?:DATABASE|OBJECT_|OIDC|TOKEN|SECRET|PASSWORD)/i.test(value))); assert.ok(!state.Mounts.some((mount: any) => mount.Destination.startsWith('/run/secrets'))); } }
   evidence.serviceIdentities = identities; const counters = await tlsCall(origin, ca, '/local-fixture/counters'); evidence.identityCounters = JSON.parse(counters.body); assert.ok((evidence.identityCounters as any).token >= 1); assert.ok((evidence.identityCounters as any).jwks >= 1);
@@ -241,11 +247,12 @@ finally {
   const sourceHashes = initialHarnessHashes; const finalHarnessHashes = Object.fromEntries(await Promise.all(harnessFiles.map(async file => [file, sha(await readFile(path.join(root, file)))])));
   if (JSON.stringify(sourceHashes) !== JSON.stringify(finalHarnessHashes)) failure ||= 'Harness source changed during execution; this run cannot qualify the final harness bytes.';
   try {
+    assert.ok(sourceCustody, 'A complete rehearsal/application source identity is required.'); verifyRehearsalSource(sourceCustody);
     assert.equal(await command('git', ['rev-parse', 'HEAD'], 10_000, source), lock?.source?.commit);
     assert.equal(await command('git', ['status', '--porcelain'], 10_000, source), '');
     evidence.sourceUnchangedAtCompletion = true;
   } catch (error) { evidence.sourceUnchangedAtCompletion = false; failure ||= redact(String(error)); }
-  const result = { contract: 'orphic.local-immutable-image-stack-rehearsal.v1', generatedAt, completedAt: new Date().toISOString(), project, sourceCommit: lock?.source?.commit || null, imageLock: lock, resolvedComposeSha256: configurationDigest, sourceHashes, checks, checkCount: checks.length, requests, browserVersion, pageErrors, cleanup, ...evidence, result: failure ? 'failed' : 'passed', failure, limits: ['Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification', 'One operational Node method and six catalog-input methods use actual supervised services; workbench DOM and control-panel export coverage are labelled separately; wider model/hardware qualification is separate', 'Synthetic exact-action reviews do not grant production or hardware operating authority', 'No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee'] };
+  const result = { contract: 'orphic.local-immutable-image-stack-rehearsal.v2', generatedAt, completedAt: new Date().toISOString(), project, sourceCommit: lock?.source?.commit || null, sourceCustody, imageLock: lock, resolvedComposeSha256: configurationDigest, sourceHashes, checks, checkCount: checks.length, requests, browserVersion, pageErrors, cleanup, ...evidence, result: failure ? 'failed' : 'passed', failure, limits: ['Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification', 'Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.', 'One operational Node method and six catalog-input methods use actual supervised services; workbench DOM and control-panel export coverage are labelled separately; wider model/hardware qualification is separate', 'Synthetic exact-action reviews do not grant production or hardware operating authority', 'No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee'] };
   await mkdir(path.dirname(output), { recursive: true }); await writeFile(output, JSON.stringify(result, null, 2) + '\n', { mode: 0o600 });
   console.log(JSON.stringify({ result: result.result, checks: checks.length, output, cleanup })); if (failure) process.exitCode = 1;
 }

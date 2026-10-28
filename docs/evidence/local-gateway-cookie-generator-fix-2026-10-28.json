@@ -1,0 +1,148 @@
+{
+  "contract": "orphic.gateway-cookie-generator-fix.v1",
+  "generatedAt": "2026-10-28T02:18:37.423206+00:00",
+  "sourceCommit": "670662f73e3d273a703aec8177a2fd8782e0b869",
+  "sourceDirty": true,
+  "writeSet": {
+    "platform/industrial-data-platform/scripts/create-pilot-secrets.sh": "67a8943bc5ff2e8244a80f4be7f7fd5d1b44bf03489ed129b00f1ac0e7f1ff27",
+    "platform/industrial-data-platform/tests/gateway-cookie-secret.test.ts": "6472234759a288502755aa26093a07530f50a1186018dfa5288a007a64119e16"
+  },
+  "behavior": {
+    "newCookie": "32 raw random bytes written directly to a temporary file without an added LF or binary shell substitution",
+    "existingCookie": "Vendor-compatible raw and URL-safe-base64 keys are validated and preserved; malformed files, symlinks and publication races fail without a success receipt",
+    "publication": "Atomic hard link with GNU ln -T --, no target-directory following or clobber; EXIT removes unpublished temporary bytes",
+    "clientSecret": "Provided file and pre-existing file bytes preserved unchanged",
+    "dataKeys": "Object/backup encryption keys remain base64",
+    "hostDirectoryMode": "0700",
+    "composeSecretFileMode": "0644 inside private parent as before"
+  },
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/gateway-cookie-secret.test.ts (baseline production generator)",
+      "exitCode": 1,
+      "passed": 2,
+      "failed": 3,
+      "finding": "44-byte generated cookie and invalid/link paths falsely accepted"
+    },
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/gateway-cookie-secret.test.ts tests/pilot.test.ts",
+      "exitCode": 0,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --esModuleInterop --strict --moduleResolution bundler --module esnext --target es2017 --types node --skipLibCheck tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "bash -n scripts/create-pilot-secrets.sh",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check -- scripts/create-pilot-secrets.sh tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 /tmp/orphic-gateway-cookie-component-check.py",
+      "exitCode": 0,
+      "passed": 3,
+      "scope": "Actual pinned vendor AES/cookie-file startup boundary, network none, synthetic client; raw32 accepted, encoded+LF45 refused, URL-safe32 encoding accepted",
+      "cleanup": {
+        "containersRemoved": true,
+        "privateFixturesRemoved": true
+      }
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "scope": "Entire backend project including Next.js environment augmentation"
+    },
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "After test-only typing/environment correction"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0,
+      "scope": "After test-only typing/environment correction"
+    },
+    {
+      "command": "git diff --check -- scripts/create-pilot-secrets.sh tests/gateway-cookie-secret.test.ts",
+      "exitCode": 0,
+      "scope": "After test-only typing/environment correction"
+    }
+  ],
+  "artifacts": {
+    "/tmp/orphic-gateway-cookie-secret-baseline.log": "2398f9b608c6a12bb009ae94819bb91586d20c46426159e4f4deb5c57e47ae72",
+    "/tmp/orphic-gateway-cookie-secret-fixed.log": "ddcb2b6222517a680251f4ff15d138ead21d1a9be09fd10d2e63322b63b64f5b",
+    "/tmp/orphic-gateway-cookie-secret-affected.log": "b3bed220d81ebbd21583be4e27cd5534d256bd3fea2e58d464af0a7ed248bc53",
+    "/tmp/orphic-gateway-cookie-component-proof.json": "5ecdd321106c98b688e7791aa1682abb0b1e867fa1ee7be4508c4d9879840e45",
+    "/tmp/orphic-gateway-cookie-component-check.py": "a0ab0e8ea5ca21eb018ae22259bdc838c032eaf547d4f416d6d28e6ad0539796",
+    "/tmp/orphic-gateway-cookie-contract/component-tested-create-pilot-secrets.sh": "7b06bade4165953ec891aef91da7f340d5c85398d8fee8bfc648b43b7c4cb761",
+    "/tmp/orphic-gateway-cookie-full-backend-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-gateway-cookie-secret-type-fix.log": "143ed11cf251b5b6a37c50cc8296a80925999c1bea571df23b4bac767a601489",
+    "/tmp/orphic-gateway-cookie-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-gateway-cookie-generator-fix-proof-before-test-type-fix.json": "970eaa3e96b9813082045435374cb2a6048e99b42896712f9c51fb7739202879"
+  },
+  "officialSource": {
+    "pkg__validation__providers.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/validation/providers.go",
+      "sha256": "ef7d5bbc67bd9c07a093c6f1547f9621b22b2b7446f283395b8e5d16cc8f00cb"
+    },
+    "pkg__encryption__utils_test.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/encryption/utils_test.go",
+      "sha256": "2422ced9e03f209f4fdc11c213ea1463d5aba482aa9dd1a4c12ed5cbec448328"
+    },
+    "pkg__encryption__utils.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/encryption/utils.go",
+      "sha256": "e52c5860c99815d05f0fe6d1262100ae74c7fc2cc3956508ac3fa3ab25a21afc"
+    },
+    "pkg__apis__options__providers.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/apis/options/providers.go",
+      "sha256": "56aa8e3f0ed9058714b0bc8a44065594cb240d5497a1623093459cec3fd61ee1"
+    },
+    "pkg__validation__cookie_test.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/validation/cookie_test.go",
+      "sha256": "09e49fb4b8ba08020dfe1c98e5f59e8b7f7c31698057c62acabb5801310c1922"
+    },
+    "pkg__validation__cookie.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/validation/cookie.go",
+      "sha256": "ce989689274347219d4ab46e20887f7ab3ba4c14a9eeaf2ca070f45a1f05c394"
+    },
+    "pkg__validation__options.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/validation/options.go",
+      "sha256": "adc662f5dcc35c0f42f3e4769bf5bd0b1e95c1359037ade22b321d8b9e83b05f"
+    },
+    "pkg__apis__options__cookie.go": {
+      "url": "https://raw.githubusercontent.com/oauth2-proxy/oauth2-proxy/v7.12.0/pkg/apis/options/cookie.go",
+      "sha256": "4d91ae79ff9f71b7a38841828f52bd84211bc48fb26de9cce0acb66caa53ab6d"
+    }
+  },
+  "componentQualificationLimit": "The actual vendor component check used the retained preceding generator snapshot. The only subsequent production delta is ln -> ln -T -- for safer publication; format/validation/client-copy code is identical. Final publication behavior is exercised by the deterministic sixth race regression. This record does not rebind any C image or certify full-stack login, Redis sessions, a live IdP, or overall release readiness.",
+  "secrets": "Only isolated synthetic fixtures were used. No real keys, client credentials or private fixture bytes were logged or retained. All component fixtures/containers were removed. No current stack or shared volumes were modified.",
+  "committed": false,
+  "testOnlyFollowup": {
+    "reason": "The standalone single-file typecheck did not load Next.js required NODE_ENV augmentation. Full project checking found the test helper override and child-env types incomplete.",
+    "change": "Override parameter is now Partial<NodeJS.ProcessEnv>; the test helper merges process.env before its synthetic client-file override and explicit case overrides, preserving required NODE_ENV.",
+    "productionGeneratorChanged": false,
+    "relativeToVendorComponent": "This test-only typing/environment correction followed the three-case actual vendor check; it does not change key generation, validation, client copying, or gateway inputs.",
+    "supersedesProofSha256": "970eaa3e96b9813082045435374cb2a6048e99b42896712f9c51fb7739202879",
+    "freshValidation": {
+      "fullBackendTypecheckExit": 0,
+      "ownedTests": 6,
+      "ownedTestsFailed": 0,
+      "ownedTestsSkipped": 0,
+      "lintExit": 0,
+      "diffCheckExit": 0
+    }
+  }
+}

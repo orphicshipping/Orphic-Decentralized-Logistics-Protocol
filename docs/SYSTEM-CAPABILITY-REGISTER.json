@@ -6454,19 +6454,19 @@
       "scope": "Source review only; no Bevy renderer, donor queue, external tool runner or generic MCP execution transplanted."
     },
     "physicalImageQualification": {
-      "status": "blocked_os_package_scan_minimal_runtime_source_pending",
-      "executedSource": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+      "status": "core_images_qualified_stack_cookie_configuration_repair_pending",
+      "executedSource": "670662f73e3d273a703aec8177a2fd8782e0b869",
       "executedImages": 6,
       "kernelUid": 10002,
       "runtimeFixturesPassed": 99,
       "packagedGuardianCasesPassed": 12,
-      "high": 221,
+      "packagedStartupCasesPassed": 3,
+      "high": 0,
       "critical": 0,
-      "fullStackBrowser": "not executed",
-      "evidence": "docs/evidence/local-images-ecdb2cc-qualification.json",
-      "nextSource": "Minimal glibc CC base, shell-free initialization/probes and exact Python runtime/library custody; assembled images not yet built/qualified.",
+      "fullStackBrowser": "First attempt failed before browser: 45-byte cookie key; API, reviewer, all worker pairs and outbox healthy; scoped cleanup verified.",
+      "evidence": "docs/evidence/local-images-670662f-qualification.json",
       "corrections": "docs/LOCAL-IMAGE-QUALIFICATION.md",
-      "limits": "No final application/image pass is inferred from the clean candidate base or earlier source/API checks."
+      "limits": "Auxiliary vendor images, remaining bindings, scanner hardening, signatures and the whole browser path remain separate local gates. Julia package vulnerability coverage is not implied by SBOM inventory."
     }
   },
   "localDependencyQueue": [

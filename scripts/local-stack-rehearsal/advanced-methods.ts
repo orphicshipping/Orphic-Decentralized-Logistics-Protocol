@@ -4,12 +4,11 @@
  */
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { ids, setup } from '../../platform/industrial-data-platform/tests/catalog-public-fixture';
-import { createRetainedObservationEnvelope } from '../../platform/industrial-data-platform/src/pilot/governed-compute';
-import { verifyPilotRehearsalOutput } from '../../platform/industrial-data-platform/src/pilot/rehearsal';
 import type { RuntimeKind } from '../../platform/industrial-data-platform/src/scaling/contracts';
+import { importApplicationInput, type RehearsalSourceCustody } from './source-custody';
 
 type Options = {
+  sourceCustody: RehearsalSourceCustody;
   page: any;
   images: Record<string, string>;
   registered: { id: string; version: string; runtime: string; imageDigest: string }[];
@@ -21,6 +20,9 @@ type Options = {
 
 export async function rehearseAdvancedMethods(options: Options): Promise<Record<string, unknown>[]> {
   const { page, images, registered, stage, command, waitFor, check } = options;
+  const [{ ids, setup }, { createRetainedObservationEnvelope }, { verifyPilotRehearsalOutput }] = await Promise.all([
+    importApplicationInput(options.sourceCustody, 'fixtures'), importApplicationInput(options.sourceCustody, 'custody'), importApplicationInput(options.sourceCustody, 'rehearsal'),
+  ]);
   const tenant = 'pilot-huron-south';
   const outcomes: Record<string, unknown>[] = [];
   const writes: { path: string; body: any }[] = [];

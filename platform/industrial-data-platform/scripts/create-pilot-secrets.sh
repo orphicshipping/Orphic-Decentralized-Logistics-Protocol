@@ -7,6 +7,47 @@ mkdir -p "${secret_dir}"
 chmod 700 "${secret_dir}"
 umask 077
 
+# OAuth2 Proxy reads the cookie file as bytes without trimming line endings.
+# Preserve valid existing raw or URL-safe-base64 keys; never silently rotate a
+# session key. Validate it before writing any other missing secret files.
+validate_cookie_secret() {
+  node - "$1" <<'NODE'
+const fs = require("node:fs")
+const file = process.argv[2]
+try {
+  const stat = fs.lstatSync(file)
+  if (!stat.isFile() || stat.isSymbolicLink()) throw new Error()
+  const bytes = fs.readFileSync(file)
+  let valid = [16, 24, 32].includes(bytes.length)
+  // Match v7.12's SecretBytes: remove trailing padding before the decoder
+  // ignores CR/LF; standard-base64 '+' and '/' must not be accepted here.
+  const encoded = bytes.toString("latin1").replace(/=+$/, "").replace(/[\r\n]/g, "")
+  if (/^[A-Za-z0-9_-]*$/.test(encoded) && encoded.length % 4 !== 1) {
+    valid ||= [16, 24, 32].includes(Buffer.from(encoded, "base64url").length)
+  }
+  if (!valid) throw new Error()
+} catch {
+  console.error("twin_cookie_secret is invalid: expected a regular, non-symlink file containing 16, 24, or 32 raw key bytes or a vendor-compatible URL-safe encoding. Existing bytes were preserved; replace them only through an explicit key migration.")
+  process.exit(1)
+}
+NODE
+}
+
+cookie_secret_file="${secret_dir}/twin_cookie_secret"
+if [[ -e "${cookie_secret_file}" || -L "${cookie_secret_file}" ]]; then
+  validate_cookie_secret "${cookie_secret_file}"
+else
+  cookie_secret_temp="$(mktemp "${secret_dir}/.twin-cookie-XXXXXX")"
+  trap 'if [[ -n "${cookie_secret_temp:-}" ]]; then rm -f -- "${cookie_secret_temp}"; fi' EXIT
+  # Do not pass binary key bytes through command substitution or add a newline.
+  openssl rand 32 > "${cookie_secret_temp}"
+  validate_cookie_secret "${cookie_secret_temp}"
+  # Atomic no-clobber publication also refuses a key created during this run.
+  ln -T -- "${cookie_secret_temp}" "${cookie_secret_file}"
+  rm -f -- "${cookie_secret_temp}"
+  cookie_secret_temp=""
+fi
+
 write_secret() {
   local name="$1"
   local value="$2"
@@ -38,7 +79,6 @@ write_secret restore_object_secret_key "$(random_hex 32)"
 write_secret object_encryption_key "$(openssl rand -base64 32 | tr -d '\n')"
 write_secret backup_encryption_key "$(openssl rand -base64 32 | tr -d '\n')"
 write_secret metrics_token "$(random_hex 32)"
-write_secret twin_cookie_secret "$(openssl rand -base64 32 | tr -d '\n')"
 if [[ ! -e "${secret_dir}/twin_oidc_client_secret" ]]; then
   oidc_client_secret_source="${PILOT_TWIN_OIDC_CLIENT_SECRET_FILE:-}"
   if [[ -z "${oidc_client_secret_source}" || ! -r "${oidc_client_secret_source}" ]]; then

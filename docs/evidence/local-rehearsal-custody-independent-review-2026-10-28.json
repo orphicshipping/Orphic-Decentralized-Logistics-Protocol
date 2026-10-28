@@ -1,0 +1,126 @@
+{
+  "contract": "orphic.rehearsal-custody-independent-review.v1",
+  "generatedAt": "2026-10-28T02:22:53.739362+00:00",
+  "baselineCommit": "670662f73e3d273a703aec8177a2fd8782e0b869",
+  "readOnly": true,
+  "scope": "Current source-custody v2, dynamic application helper imports and raw-cookie fixture generation; independent lightweight checks only.",
+  "files": {
+    "scripts/rehearse-local-image-stack.ts": "01eb3421d71182b5a1974dfd082fe05149c19a6ec5bdb79646a0630b3ff96614",
+    "scripts/local-stack-rehearsal/source-custody.ts": "c10f9584b4e7e9df8539712e014ef6f14388ea3c1f5e3bb8bf55f8f2b17de0ee",
+    "scripts/local-stack-rehearsal/advanced-methods.ts": "6e40258324c0aff87cb7642d57ceab349f59e71a695256b477b13a6c059eecee",
+    "platform/industrial-data-platform/tests/rehearsal-source-custody.test.ts": "77835f160fd5ea71d6ef1d80f0445177fcf844b2ffee3aecfd1e10764552fc8d"
+  },
+  "findings": [
+    {
+      "id": "CUSTODY-GIT-INDEX-HINTS",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "status": "closed-independently-rechecked",
+      "beforeSourceSha256": "524fee9298b248bf4c11e25fd127536264731dd446c2059f6cd687018259cf4e",
+      "locationBefore": "scripts/local-stack-rehearsal/source-custody.ts checkout line32 and input capture line58",
+      "violation": "A clean Git status and matching HEAD did not establish that imported application bytes matched the locked Git commit.",
+      "reproduction": {
+        "statusReportedClean": true,
+        "actualMarker": "UNCOMMITTED_APPLICATION",
+        "expectedCommittedMarker": "COMMITTED_APPLICATION",
+        "verifyAccepted": true,
+        "recordedCommitMatchesLock": true,
+        "committedBytesSha256": "8b78272d458abb36c1b465d4ae727e854abdc4f7ccace81dc8d490496bf38264",
+        "capturedBytesSha256": "d59c7492f1fd5809bfb1ff6845e64f8047e46c9e96d0d90be611f3eed57c5c52"
+      },
+      "consequence": "Host qualification could execute uncommitted helper code while attributing it to the image-source commit; no production authorization or tenant bypass was demonstrated.",
+      "remediation": "Reject hidden index flags; independently hash every tracked regular file/symlink using Git blob headers against the un-replaced HEAD tree; validate type, executable state and real parent path.",
+      "independentRecheck": {
+        "statusReportedClean": true,
+        "captureRefused": true,
+        "uncommittedModuleNeverImported": true,
+        "reason": "hidden Git index flag rejected before import"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Original five source-custody tests",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Prior tests passed while the index-hint defect still reproduced; retained as historical evidence."
+    },
+    {
+      "name": "Final source-custody tests including direct/transitive/harness hidden-index cases",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "Independent original bypass recheck after remediation",
+      "result": "refused before import",
+      "actualSourceStillReportsClean": true
+    },
+    {
+      "name": "Exact baseline/current fixture byte generation",
+      "result": "passed",
+      "evidence": {
+        "baseline": "670662f",
+        "baselineCookieFileBytes": 45,
+        "currentCookieFileBytes": 32,
+        "rawBinaryEdgeBytesPreserved": true,
+        "keyEndingWithLFNotTrimmed": true,
+        "aes256KeyAccepted": true,
+        "textualSecretFilesWithoutAppendedLinebreak": 28,
+        "allSecretNamesRetained": true,
+        "sourceBlockSha256": "3696bb26c29344fb40a9107f79522a036de9736c66285ad46ca1d416ccdd0d23",
+        "scope": "Exact source secret-generation blocks; no OAuth2 Proxy process, browser, Docker or application authority exercised."
+      }
+    },
+    {
+      "name": "Final harness TypeScript",
+      "exitCode": 0
+    }
+  ],
+  "logSha256": {
+    "/tmp/orphic-custody-independent-tests.log": "7aef2cca11c89b6d61f978bf7b7c1bb478503db9b97910f7fba75e3818cb7fca",
+    "/tmp/orphic-custody-independent-review/fixed-tests.log": "cb364fcc4f343fd1c3fd07543b34cd35f3efb42d2c3ac85cc061c0818859a4aa",
+    "/tmp/orphic-custody-independent-review/assume-unchanged.json": "d96423f1c996ed6ef5279c760414c601325ba9803961a51c4fd85ddb503f2d69",
+    "/tmp/orphic-custody-independent-review/assume-unchanged-fixed.json": "2e631ed44ff04a4f01b7223f026be5cce5e0320861042b7e6d99dd15943fb220",
+    "/tmp/orphic-custody-independent-review/cookie-bytes.json": "132f1fa5a1a54e75039097e4d2e1e15824fcaa7b9759e2b69d00bcd51f69c5a6",
+    "/tmp/orphic-custody-independent-review/final-harness-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verdict": {
+    "specification": "passed-scoped-source-checks",
+    "engineering": "no unresolved material finding in reviewed change",
+    "fullStack": "unverified-by-this-review"
+  },
+  "limits": [
+    "No Docker pull/build/scan, database/service mutation, source edit, commit or deployment occurred in this review.",
+    "Cookie tests execute the exact current/baseline source-generation blocks with a deterministic binary edge-case key. They do not execute OAuth2 Proxy or the browser session.",
+    "Root-reported current immutable images,99kernels,guardian/startup/scanner results remain separate evidence, not independent results of this review.",
+    "No complete current browser-to-session/API/worker/storage path, overall100% completion, vulnerability absence, source rights or physical/commercial authority is inferred."
+  ],
+  "finalTestFollowUp": {
+    "at": "2026-10-28T02:24:32.820505+00:00",
+    "previousReviewSha256": "d64de3050be8c3bfab4177473b1106a5ea728a3ecccb972e59425ce85613e54b",
+    "productionReviewSourceHashesUnchanged": true,
+    "file": "platform/industrial-data-platform/tests/rehearsal-source-custody.test.ts",
+    "sha256": "11860d019c64b802fc64b9016317ed8d9e92e66d2f928dad6886ea39c28bee77",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "log": "/tmp/orphic-custody-independent-review/final-fixed-tests.log",
+    "logSha256": "19c61b12bdb540c90846b5b57eb9d1916a49710c1a7f73d39ca5818448e88b3d",
+    "precedingFixtureFailure": {
+      "tests": 7,
+      "passed": 6,
+      "failed": 1,
+      "log": "/tmp/orphic-custody-independent-review/final-tests.log",
+      "logSha256": "f2f239b8283fca630c32cde8c7c03654402ae3c2f64e43c4f8da788153010901",
+      "classification": "test fixture defect",
+      "reason": "Current mtime triggered Git racy-stat protection, so Git itself reported the changed file. The intended false-clean fixture had not been established.",
+      "correction": "Normalize old file mtime before index refresh, then make same-length mutation and restore that old mtime; source-custody implementation unchanged."
+    },
+    "scope": "Supersedes only the latest test file/result. Original source review, bypass/fix reproduction, raw-cookie evidence and preceding failure remain retained."
+  }
+}

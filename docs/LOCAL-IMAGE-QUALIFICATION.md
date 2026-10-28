@@ -35,18 +35,23 @@ The same review closed two persistent-scratch execution paths. Guarded processes
 
 ## Sequential physical gates
 
+The clean `670662f73e3d273a703aec8177a2fd8782e0b869` image set has now passed content checks, all 99 UID 10002 fixtures, 12 guardian cases, three packaged startup/cache regressions and final scans with zero HIGH/CRITICAL findings. All six report image identities, OS result sections and nonempty CycloneDX SBOMs were checked. The [physical checkpoint](evidence/local-images-670662f-qualification.json) keeps this coverage separate from auxiliary vendor services and scanner limits.
+
+Its first full-stack attempt installed 99 contracts and reached healthy API/reviewer, all four kernel/supervisor pairs and outbox. The gateway then refused its 45-byte textual cookie-secret file. The attempt failed before browser operations, removed its own project and private directory, and is [retained as failed](evidence/local-stack-670662f-attempt1.json). The generator now produces raw 32-byte keys, preserves existing accepted keys, and refuses invalid or linked paths. [Actual pinned-gateway tests](evidence/local-gateway-cookie-component-2026-10-28.json) verify accepted raw keys and refusal of the failing format; the source fix does not retroactively pass the failed attempt.
+
 1. Commit the reviewed source, create a clean release checkout and build all six images serially. Retain an exact current-commit image lock; never waive dirty/missing/stale-source rejection.
 2. Inspect final payloads, all 99 source bindings and UID 10002 readability. Execute all 99 fixtures and all four packaged process guardians, including success, cancellation and deadline cleanup.
 3. Generate pinned-scanner vulnerability reports and SBOMs for each final immutable image. Preserve scanner coverage limits and any remaining findings; an SBOM alone does not establish vulnerability coverage.
 4. With builds stopped and sufficient local disk, run the actual composed application, reviewer, all supervisors/executors, outbox, PostgreSQL, encrypted object store, Nginx and cookie/OIDC services. Exercise browser submission, retained results, current-permission export, exact-action package review and worker interruption/recovery.
 5. Retain exact source/image/configuration identities, failures, cleanup checks and scope. Then continue durable acquisition, semantic workflow and telemetry work.
 
-The repeatable harness is [rehearse-local-image-stack.ts](../scripts/rehearse-local-image-stack.ts). Run it from the same clean release checkout that supplied the images, using the backend's installed `tsx` loader. A different `--source-root` is rejected so imported code cannot come from another checkout:
+The repeatable harness is [rehearse-local-image-stack.ts](../scripts/rehearse-local-image-stack.ts). Version 2 records the clean rehearsal and clean image-source checkouts separately. They must share the same Git repository and backend dependency declarations. Every executable application helper is imported from the selected image-source tree through a fixed allowlist, with retained hashes. All tracked bytes and executable permissions are checked against committed Git blobs; flags that hide changes are refused. Both checkout identities and source cleanliness are rechecked at completion. Images remain bound to their original source commit. This permits correcting a test implementation without attributing old images to its later commit.
 
 ```bash
 ORPHIC_LOCAL_IMAGE_STACK=true node \
   --import ./platform/industrial-data-platform/node_modules/tsx/dist/loader.mjs \
   scripts/rehearse-local-image-stack.ts \
+  --source-root /absolute/path/to/clean-image-source-checkout \
   --output /tmp/orphic-local-image-stack-evidence.json
 ```
 

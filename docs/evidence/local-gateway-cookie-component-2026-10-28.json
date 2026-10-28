@@ -1,0 +1,56 @@
+{
+  "contract": "orphic.gateway-cookie-component.v1",
+  "sourceCommit": "670662f73e3d273a703aec8177a2fd8782e0b869",
+  "sourceDirty": true,
+  "sourceSha256": "7b06bade4165953ec891aef91da7f340d5c85398d8fee8bfc648b43b7c4cb761",
+  "image": "quay.io/oauth2-proxy/oauth2-proxy:v7.12.0@sha256:786bed0f000c0f8a7b31619244ebab02406a8856a4faf3f5fb1df61fbd6c30ed",
+  "network": "none",
+  "noExternalIdentity": true,
+  "cases": [
+    {
+      "name": "generated-raw32",
+      "inputBytes": 32,
+      "inputSha256": "bd08c2314522f168ec51e434cae0be4770260de738d817281505af8d81f3cef8",
+      "expectedAccepted": true,
+      "runningAfterBoundedStartup": true,
+      "exitCode": 0,
+      "cookieLengthRejected": false,
+      "configuredGoogle": true,
+      "logSha256": "fd9443f9cb2091370a4c83b6e4551a33f5c162b33e14656984d29553445f881a",
+      "passed": true
+    },
+    {
+      "name": "encoded-plus-lf45",
+      "inputBytes": 45,
+      "inputSha256": "8056ddd63386b6a59637a5d1273514b520019647c4d0797553de9290c8c304d4",
+      "expectedAccepted": false,
+      "runningAfterBoundedStartup": false,
+      "exitCode": 1,
+      "cookieLengthRejected": true,
+      "configuredGoogle": false,
+      "logSha256": "58397108fac91a60e7212ce62c6a90591839600ece9909e5d216413bfa331854",
+      "passed": true
+    },
+    {
+      "name": "existing-urlsafe32",
+      "inputBytes": 44,
+      "inputSha256": "457b796e45e696db6b684f29fbc3ba75109cdac17c5aa485743e285fbdd48b39",
+      "expectedAccepted": true,
+      "runningAfterBoundedStartup": true,
+      "exitCode": 0,
+      "cookieLengthRejected": false,
+      "configuredGoogle": true,
+      "logSha256": "243a2105008177150b1766729637423c33b9fbfccaf9dc36b3f0eed6fefd86d0",
+      "passed": true
+    }
+  ],
+  "imageId": "sha256:d7846f48bebb5ba9adcadf84c9a188ec2b7e022dc7f00ad5ff3acb9f2eaeab97",
+  "repoDigests": [
+    "quay.io/oauth2-proxy/oauth2-proxy@sha256:786bed0f000c0f8a7b31619244ebab02406a8856a4faf3f5fb1df61fbd6c30ed"
+  ],
+  "passed": true,
+  "cleanup": {
+    "containersRemoved": true,
+    "privateFixturesRemoved": true
+  }
+}

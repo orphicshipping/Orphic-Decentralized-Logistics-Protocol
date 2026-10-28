@@ -1,0 +1,128 @@
+{
+  "contract": "orphic.packaged-process-custody-set.v1",
+  "generatedAt": "2026-10-28T01:49:19.296320+00:00",
+  "sourceCommit": "670662f73e3d273a703aec8177a2fd8782e0b869",
+  "probeSha256": "cf717866a65df86c1813a3f58d6ca5d3cfb32ef25e0d82365c434294a79dd286",
+  "runtimes": [
+    {
+      "image": "sha256:e47ff6f9fb5eef0bb8d6e4c3e7de3d57c0e7d5315b168696909ac1a0f6de0e54",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "node",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:941268f6f50dd1998dc5b94b7b2fdb0e1aebd90c4a2de4165e662bf1e9ffc149",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "python",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:c30be4dee7a4704f196f0072c3d615078ec4a93300c629b5ceae110b95af101b",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "rust",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:46909fa25de6a8f8fa9a996768901522f641df66c921afe884b95b3703ff84fc",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "julia",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "limits": [
+    "Actual packaged guardian underUID10002; composed supervisor/RPC/browser fault recovery remains separate."
+  ]
+}

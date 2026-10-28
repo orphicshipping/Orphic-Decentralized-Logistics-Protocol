@@ -79,6 +79,8 @@ The earlier six-image set from `6ccd94b` was rejected for development-corpus inc
 
 The subsequent [physical `ecdb2cc` checkpoint](evidence/local-images-ecdb2cc-qualification.json) built and inspected all six images, ran all 99 fixtures at actual executor UID 10002 and passed 12 packaged descendant-cleanup cases. It remains blocked by 221 HIGH OS-package scanner findings, with zero CRITICAL findings. The minimal glibc runtime candidate is therefore a further source correction, not a completed release. Its base-only clean scan does not replace final assembled-image scans or the actual browser/session/supervisor/storage rehearsal.
 
+The [physical `670662f` checkpoint](evidence/local-images-670662f-qualification.json) subsequently passed all six content checks, all 99 UID 10002 fixtures, 12 guardian cases, three packaged startup/cache tests and final six-image scans with zero HIGH/CRITICAL findings. The first composed attempt reached healthy application/reviewer, worker pairs and outbox, then failed on the gateway cookie-key file format before browser operations. Cleanup passed. That failure is retained while the generator and rehearsal fixture are corrected; auxiliary-image coverage, signatures and full browser/storage qualification remain local work.
+
 ## Next local queue
 
 Advance this list sequentially. Keep completed primitives distinct from a working durable integration; retain failures and explicit limitations instead of converting them into green status.
