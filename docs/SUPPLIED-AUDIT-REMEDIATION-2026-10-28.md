@@ -6,6 +6,8 @@ Reviewed 28 October 2026. Baseline `4a13355`; verified implementation checkpoint
 
 The current change set is prepared on `fix/supplied-audit-20261028` for review. All13 branches returned `protected=false`; server-side enforcement and the scanning settings remain distinct from local fixes or policy documents. No unqualified release is tagged or merged by this record.
 
+Draft review: [PR #12](https://github.com/orphicsystems/Orphic-Real-Time-System/pull/12). No merge or production deployment is claimed. The [two observed PR-head Actions runs](evidence/supplied-audit-remediation-v1/hosted/orphic-supplied-audit-pr-actions.json) also ended in startup failure.
+
 ## Disposition key
 
 - **FIXED_LOCAL:** stated source behavior and relevant local checks passed; not deployed-image/field qualification.
@@ -41,6 +43,21 @@ The current change set is prepared on `fix/supplied-audit-20261028` for review. 
 | L5 | Low | `CONFIGURED_LOCAL` | CI PostgreSQL image now digest-pinned to the repository official16-alpine baseline and service port is loopback. Existing disposable CI fixture password is not a production secret and is not repeated in this record. Hosted service startup remains unverified. | [Record](../.github/workflows/ci.yml) |
 | L6 | Low | `FIXED_LOCAL` | Status bar constructs label/bold nodes once and updates textContent. Numeric/enum counterevidence means no pre-existing XSS exploit is claimed; labels and bold value structure are preserved. Root build/tests pass. | [Record](../src/ui/statusBar.ts) |
 | L7 | Low | `DOCUMENTED_SCOPE` | Backend AGENTS is intentional tracked policy; explicit ignore exception documents that. Stale-looking branches were not deleted without a work-disposition review. Branch protection remains H1. | [Record](../.gitignore) |
+
+## Commands and observed results
+
+| Gate | Command / scope | Result |
+| --- | --- | --- |
+| Baseline security trigger | `node --import tsx --test tests/fixture-boundary.test.ts` before patch | Failed on default route/cache refusal expectations; retained as before evidence. |
+| Source/type/lint | `npx tsc --noEmit --incremental false`, changed-file ESLint, then full backend `npm run lint` and `npm run inspect` | Passed after the recorded test-only environment typing correction. |
+| Boundary and legitimate controls | `node --import tsx --test tests/fixture-boundary.test.ts tests/http.test.ts tests/runtime.test.ts` | 15 passed, zero failed/skipped. Independent reviewer additionally exercised real opted-in fixture initialization/read/reset and denied modes. |
+| Real database limits/drain | `ORPHIC_PROBE_PG_TEST=true node --import tsx --test tests/probe-stores.test.ts`, with existing private local fixture environment | Six passed, zero failed/skipped. No URL or credential value is copied. |
+| Merged affected backend | Serial Node test run over fixture-boundary, http, runtime, pilot-auth-cache, api-runtime-boundary, probe-stores, content-security-policy and public-intelligence-intake tests, with existing PG/S3 and opt-ins enabled | 29 passed, zero failed/skipped; handler-level JWT/S3 intake is separate from the compiled host UI check. |
+| Production host UI | `ORPHIC_BUILD_TARGET=host NEXT_TELEMETRY_DISABLED=1 npm run build`; start loopback Next in production with fixture opt-in set and pilot flag false | Build passed after exact stylesheet retention; all tested fixture paths still404. Not a container build. |
+| Browser | `ORPHIC_BROWSER_EXECUTABLE=/usr/bin/chromium node scripts/test-platform-csp.mjs` | Passed nonce/hydration/navigation and negative inline-script/event checks. Two generated offering paths were also checked for matching script nonces. |
+| Root compatibility | `npm ci --no-fund`, `npm run build`, then `npm test` after the supported-mode-table test refinement | Clean install and build passed;376tests passed without skips/failures. |
+| Dependencies | `npm audit --json` and `npm sbom --sbom-format=cyclonedx` in both package directories | Zero reported advisories including dev; two installed-dependency snapshots retained. |
+| Workflow configuration | Parse all changed YAML; validate SHA-pinned actions, actual update directories and browser lock integrity | Passed locally; no hosted job execution is inferred. |
 
 ## Verification and limits
 

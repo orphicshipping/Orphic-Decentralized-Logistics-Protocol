@@ -297,8 +297,25 @@
     },
     {
       "path": "verification.json",
-      "bytes": 20364,
-      "sha256": "5166019bd9fe4d3a6367c9b856b3e26920fac3b5a85f365895bad66cb3d61db0"
+      "bytes": 20765,
+      "sha256": "a75fdb514c9c305a9d66951f52018022b17d9a4578d9f2cc6a372a57d6aab20c"
+    },
+    {
+      "sourcePath": "/tmp/orphic-supplied-audit-pr-state.json",
+      "path": "hosted/orphic-supplied-audit-pr-state.json",
+      "bytes": 261,
+      "sha256": "a6202bc2b07f24f75a811ea2fbbb1e636768acfdd2ca900a9f7cc83f78fd883e"
+    },
+    {
+      "sourcePath": "/tmp/orphic-supplied-audit-pr-actions.json",
+      "path": "hosted/orphic-supplied-audit-pr-actions.json",
+      "bytes": 335,
+      "sha256": "0eca6c3ac62c38379013f85a355bebfb58182504368aa47dda4d2365677946d6"
+    },
+    {
+      "path": "execution/offering-nonce-probe-transcript.json",
+      "bytes": 498,
+      "sha256": "696486ad35d66a5121cf0b13e33654c9615ea800656ad92f9fa1aaedde8d74f6"
     }
   ]
 }

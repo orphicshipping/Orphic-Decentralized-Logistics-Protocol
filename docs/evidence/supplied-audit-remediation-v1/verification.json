@@ -431,5 +431,14 @@
     "Shared Codex Security guidance/artifact references were unavailable; H3 received explicit policy/source review, focused dynamic validation and an independent engineering review,not a standard scan.",
     "Initial H3 failures, test-only readonly NODE_ENV type error, first CSS-removal build failure and stale regex root-test failure are retained alongside successful corrections.",
     "Stylesheet bytes match the original4.22.1 dependency tarball integrity; only CSS+MIT licence retained,not CLI JavaScript."
-  ]
+  ],
+  "delivery": {
+    "pullRequest": 12,
+    "url": "https://github.com/orphicsystems/Orphic-Real-Time-System/pull/12",
+    "draft": true,
+    "observedBranchHead": "e2ee530c7b3ba05d4723a8a87f089cbd22a62c00",
+    "observedRemoteMain": "4a133552b945252aadbcaf14b80ee0ba8a6f916c",
+    "merged": false,
+    "exactHeadActions": "Two observed runs both startup_failure; no green hosted result claimed."
+  }
 }

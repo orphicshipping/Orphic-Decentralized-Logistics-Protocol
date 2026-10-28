@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "docs/evidence/supplied-audit-remediation-v1/archive-manifest.json",
-      "bytes": 12123,
-      "sha256": "f7dd4482cd5cfec9bb702d7b341a90703c6d0dd02794b90441d3fc7304260844"
+      "bytes": 12787,
+      "sha256": "54fd580cef1685c81940cf8b90bb6e621ebfa1126f91849d419a201825a0abc8"
     },
     {
       "path": "docs/evidence/supplied-audit-remediation-v1/README.md",
@@ -18,8 +18,8 @@
     },
     {
       "path": "docs/SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md",
-      "bytes": 12154,
-      "sha256": "d2e2e8633fc967be6b1d37d0cc9aa1c4c42f342c5e40ca895b145a4068017af4"
+      "bytes": 14907,
+      "sha256": "4b9929aef07db29a8beeed11765a57b67902c4c91548dd27ebe9a1b2d4943f2c"
     }
   ]
 }

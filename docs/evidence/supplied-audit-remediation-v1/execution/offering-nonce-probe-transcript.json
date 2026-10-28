@@ -1,0 +1,17 @@
+{
+  "provenance": "Tool-output transcript of root-owned supplementary fetch probe, not a reconstructed raw stdout file.",
+  "origin": "http://127.0.0.1:4357",
+  "checks": [
+    {
+      "path": "/offering/services",
+      "inlineScripts": 15,
+      "allNoncesMatched": true
+    },
+    {
+      "path": "/offering/industries",
+      "inlineScripts": 6,
+      "allNoncesMatched": true
+    }
+  ],
+  "scope": "Actual loopback production host request/response nonce comparison; no current-image claim."
+}
