@@ -139,6 +139,7 @@ services:
     command:
       - --http-address=0.0.0.0:4180
       - --provider=oidc
+      - --insecure-oidc-skip-nonce=false
       - --oidc-issuer-url=${PILOT_OIDC_ISSUER:?set PILOT_OIDC_ISSUER}
       - --client-id=${PILOT_TWIN_OIDC_CLIENT_ID:?set PILOT_TWIN_OIDC_CLIENT_ID}
       - --client-secret-file=/run/secrets/twin_oidc_client_secret

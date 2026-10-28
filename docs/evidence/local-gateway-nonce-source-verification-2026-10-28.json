@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.gateway-nonce-source-verification.v1",
+  "generatedAt": "2026-10-28T02:34:06.322528+00:00",
+  "baseCommit": "b614a420cee17eaf9847e7aa84d2c923f4b557cf",
+  "sourceDirty": true,
+  "sourceHashes": {
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "5df409e7ef3a2eca7da8a23d91e7f3c99859204e9cbeb9f417a0cd6d8db7867d",
+    "platform/industrial-data-platform/tests/pilot.test.ts": "8a06f44a42281707d43f2187ad5b78d33d253128dfd4cc901b3204302184baab",
+    "scripts/rehearse-local-image-stack.ts": "bc0d77dc24f810ee459a97330bf941387026568eabbbe452c67235e63ffa6beb",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs": "4f2fefd7a940696aa97d8d3de2bfb13f80a67ac820139d14e9185d5b43f734d3"
+  },
+  "sourceFinding": "Pinned OAuth2 Proxy v7.12.0 defaults insecure-oidc-skip-nonce to true; canonical pilot previously inherited that default. No observed bypass is asserted.",
+  "correction": "Explicit --insecure-oidc-skip-nonce=false in canonical deployment; strict synthetic provider remains unchanged in its nonce requirement.",
+  "harnessCorrections": [
+    "Distinguish vendor malformed-state 500 from missing-CSRF 403; obtain a genuine local authorization response and discard its CSRF cookie. Require refusal before code redemption and no authenticated session.",
+    "One fixed synthetic provider fault creates a correctly signed wrong-nonce ID token after valid CSRF and PKCE; require actual gateway refusal before session issue, followed by ordinary valid browser login.",
+    "On failure retain only fixed service image/status/exit/restart/health fields before cleanup; no environment, raw logs, callback queries or credential bytes."
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test tests/pilot.test.ts tests/gateway-cookie-secret.test.ts tests/rehearsal-source-custody.test.ts",
+      "exitCode": 0,
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "746d7c61303be6b93bf2fc4ebc6b5ef210e20693ffda7459f069e522343a433e"
+    },
+    {
+      "command": "./node_modules/.bin/tsc -p ../../scripts/local-stack-rehearsal/tsconfig.json",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check ../../scripts/local-stack-rehearsal/identity-and-tls.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "scope": "Full backend project"
+    },
+    {
+      "command": "./node_modules/.bin/eslint tests/pilot.test.ts",
+      "exitCode": 0
+    }
+  ],
+  "runtimeQualification": "Not executed for these source changes. Earlier C attempt2 reached all services healthy but stopped at incorrect malformed callback status assertion; source custody and cleanup passed.",
+  "requires": "Fresh clean application image set and actual composed CSRF, nonce, browser and operational qualification."
+}

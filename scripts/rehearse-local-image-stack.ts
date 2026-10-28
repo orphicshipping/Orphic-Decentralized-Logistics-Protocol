@@ -166,7 +166,33 @@ try {
   for (const service of ['worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'outbox', 'twin-auth']) { const state = await inspect(service); assert.equal(state.State.Running, true); assert.equal(state.RestartCount, 0); }
   assert.equal((await tlsCall(origin, ca, '/health')).status, 200); check('Four supervised executor pairs, outbox, API/reviewer, twin and real session gateway are healthy');
   const unauthenticated = await tlsCall(origin, ca, '/api/pilot/instruments', 'GET', { 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': 'instrumentation-catalog-inspection', Authorization: 'Bearer attacker-controlled' }); assert.equal(unauthenticated.status, 401);
-  assert.equal((await tlsCall(origin, ca, '/oauth2/auth')).status, 404); assert.equal((await tlsCall(origin, ca, '/oauth2/callback?code=invalid&state=invalid')).status, 403); check('No-cookie forged identity, public OAuth auth endpoint and callback without CSRF custody are refused');
+  const publicAuth = await tlsCall(origin, ca, '/oauth2/auth'); assert.equal(publicAuth.status, 404);
+  // The pinned gateway returns 500 for undecodable state before checking CSRF.
+  // Exercise missing CSRF custody with a genuine authorization response instead.
+  const malformed = await tlsCall(origin, ca, '/oauth2/callback?code=invalid&state=invalid'); assert.equal(malformed.status, 500);
+  const beforeCsrf = JSON.parse((await tlsCall(origin, ca, '/local-fixture/counters')).body); assert.equal(typeof beforeCsrf.token, 'number');
+  const authorizationResponse = async () => {
+    const start = await tlsCall(origin, ca, '/oauth2/start?rd=%2F'); assert.equal(start.status, 302);
+    const authorization = new URL(start.headers.location, origin); assert.equal(authorization.origin, origin); assert.equal(authorization.pathname, '/oidc/authorize');
+    for (const name of ['state', 'nonce', 'code_challenge']) { const value = authorization.searchParams.get(name); assert.ok(value); secretValues.push(value); }
+    const csrfCookie = (start.headers['set-cookie'] || []).map((value: string) => value.split(';')[0]).join('; '); assert.ok(csrfCookie); secretValues.push(csrfCookie);
+    const authorized = await tlsCall(origin, ca, `${authorization.pathname}${authorization.search}`); assert.equal(authorized.status, 302);
+    const callback = new URL(authorized.headers.location, origin); assert.equal(callback.origin, origin); assert.equal(callback.pathname, '/oauth2/callback');
+    const code = callback.searchParams.get('code'); assert.ok(code); secretValues.push(code);
+    return { path: `${callback.pathname}${callback.search}`, csrfCookie };
+  };
+  // No cookie jar is used by tlsCall: deliberately discard the CSRF cookie.
+  const missingCsrf = await authorizationResponse(); const noCsrf = await tlsCall(origin, ca, missingCsrf.path); assert.equal(noCsrf.status, 403);
+  assert.ok(!(noCsrf.headers['set-cookie'] || []).some((value: string) => /^__Host-orphic_twin_session=[^;]/.test(value)), 'A callback without CSRF custody must not issue an authenticated session.');
+  const afterCsrf = JSON.parse((await tlsCall(origin, ca, '/local-fixture/counters')).body); assert.equal(afterCsrf.token, beforeCsrf.token, 'Missing CSRF custody must be rejected before code redemption.');
+  evidence.gatewayDenials = { forgedNoCookie: unauthenticated.status, publicAuth: publicAuth.status, malformedState: malformed.status, genuineCallbackWithoutCsrf: noCsrf.status, noCsrfCodeRedemptions: afterCsrf.token - beforeCsrf.token, upstreamMalformedStateConvention: 'OAuth2 Proxy v7.12.0 decodeState returns 500; distinct from its missing-CSRF 403 boundary' };
+  check('No-cookie forged identity, public OAuth auth endpoint and genuine callback without CSRF custody are refused before code redemption');
+  assert.equal((await tlsCall(origin, ca, '/local-fixture/nonce-mismatch-once', 'POST')).status, 200);
+  const wrongNonce = await authorizationResponse(); const rejectedNonce = await tlsCall(origin, ca, wrongNonce.path, 'GET', { cookie: wrongNonce.csrfCookie }); assert.equal(rejectedNonce.status, 403);
+  assert.ok(!(rejectedNonce.headers['set-cookie'] || []).some((value: string) => /^__Host-orphic_twin_session=[^;]/.test(value)), 'A correctly signed ID token with the wrong nonce must not issue an authenticated session.');
+  const afterNonce = JSON.parse((await tlsCall(origin, ca, '/local-fixture/counters')).body); assert.equal(afterNonce.token, afterCsrf.token + 1); assert.equal(afterNonce.mismatchedNonceTokens, 1);
+  evidence.nonceEnforcement = { status: rejectedNonce.status, codeRedemptions: afterNonce.token - afterCsrf.token, correctlySignedWrongNonceTokens: afterNonce.mismatchedNonceTokens, authenticatedSessionIssued: false };
+  check('Actual gateway rejects a correctly signed wrong-nonce ID token after a valid CSRF and PKCE exchange');
   const moduleName = process.env.ORPHIC_BROWSER_MODULE || '/tmp/orphic-read-browser/node_modules/playwright-core/index.mjs';
   const driver = await import(path.isAbsolute(moduleName) ? pathToFileURL(moduleName).href : moduleName);
   browser = await driver.chromium.launch({ executablePath: process.env.ORPHIC_CHROMIUM || '/usr/bin/chromium', headless: true, env: { ...process.env, HOME: home }, args: ['--no-sandbox', '--no-proxy-server', '--host-resolver-rules=MAP orphic-stack.test 127.0.0.1', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); browserVersion = await browser.version();
@@ -221,7 +247,17 @@ try {
   for (const service of ['app', 'reviewer', 'twin', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox', 'postgres', 'minio', 'twin-auth', 'twin-auth-session']) { const state = await inspect(service); identities[service] = { imageId: state.Image, running: state.State.Running, restartCount: state.RestartCount, networkMode: state.HostConfig.NetworkMode, readOnly: state.HostConfig.ReadonlyRootfs, pidLimit: state.HostConfig.PidsLimit }; if (service.startsWith('kernel-')) { assert.equal(state.HostConfig.NetworkMode, 'none'); assert.ok(!state.Config.Env.some((value: string) => /(?:DATABASE|OBJECT_|OIDC|TOKEN|SECRET|PASSWORD)/i.test(value))); assert.ok(!state.Mounts.some((mount: any) => mount.Destination.startsWith('/run/secrets'))); } }
   evidence.serviceIdentities = identities; const counters = await tlsCall(origin, ca, '/local-fixture/counters'); evidence.identityCounters = JSON.parse(counters.body); assert.ok((evidence.identityCounters as any).token >= 1); assert.ok((evidence.identityCounters as any).jwks >= 1);
   await pause(200); assert.deepEqual(privacyFailures, []); assert.deepEqual(pageErrors, []); check('Kernel containers retain no storage/identity credentials and browser responses expose no server-side token headers');
-} catch (error: any) { failure = redact(String(error?.stack || error)); console.error(failure); }
+} catch (error: any) {
+  failure = redact(String(error?.stack || error)); console.error(failure);
+  // Retain bounded service states before removing this disposable project.
+  // Never retain environment, raw logs, callback queries or credential bytes.
+  const states: Record<string, unknown> = {};
+  if (resourcesMayExist) for (const service of ['app', 'reviewer', 'twin', 'twin-auth', 'twin-auth-session', 'postgres', 'minio', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox']) {
+    try { const state = await inspect(service); states[service] = { image: state.Image, status: state.State.Status, exitCode: state.State.ExitCode, restartCount: state.RestartCount, health: state.State.Health?.Status || null }; }
+    catch { states[service] = { inspection: 'unavailable' }; }
+  }
+  evidence.failureServices = states;
+}
 finally {
   if (browser) await browser.close().catch(() => {});
   shuttingDown = true;

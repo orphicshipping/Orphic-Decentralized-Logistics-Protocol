@@ -19,7 +19,8 @@ const key = createPrivateKey(readFileSync('/local-tls/signing-key.pem'));
 const publicJwk = { ...createPublicKey(key).export({ format: 'jwk' }), kid: 'synthetic-local-1', use: 'sig', alg: 'RS256' };
 const codes = new Map();
 const issued = new Map();
-const counters = { discovery: 0, jwks: 0, authorize: 0, token: 0, userinfo: 0, proxied: 0 };
+let nextNonceMismatch = false;
+const counters = { discovery: 0, jwks: 0, authorize: 0, token: 0, userinfo: 0, proxied: 0, mismatchedNonceTokens: 0 };
 const roles = ['pilot:compute-read', 'pilot:compute', 'pilot:observation-retain', 'pilot:observation-read', 'pilot:state-read', 'pilot:state-write', 'pilot:package-write', 'pilot:package-govern', 'pilot:package-read', 'pilot:package-ack', 'pilot:export', 'pilot:review', 'pilot:agent-read', 'pilot:twin-read'];
 const subject = 'local-stack-operator';
 const user = { sub: subject, email: 'operator@synthetic.orphic.test', email_verified: true, preferred_username: subject, name: 'Synthetic local stack operator', tenant_id: 'pilot-huron-south', roles };
@@ -48,6 +49,11 @@ async function handle(req, res) {
   const url = new URL(req.url || '/', origin);
   if (url.pathname === '/local-fixture/health') { json(res, 200, { synthetic: true, ready: true }); return; }
   if (url.pathname === '/local-fixture/counters') { json(res, 200, counters); return; }
+  // One fixed synthetic fault, never part of the deployed application or IdP.
+  if (url.pathname === '/local-fixture/nonce-mismatch-once') {
+    assert.equal(req.method, 'POST'); assert.equal(nextNonceMismatch, false);
+    nextNonceMismatch = true; json(res, 200, { syntheticNonceMismatchQueued: true }); return;
+  }
   if (url.pathname === '/oidc/.well-known/openid-configuration') {
     counters.discovery++;
     json(res, 200, { issuer, authorization_endpoint: `${issuer}/authorize`, token_endpoint: `${issuer}/token`, jwks_uri: `${issuer}/jwks`, userinfo_endpoint: `${issuer}/userinfo`, response_types_supported: ['code'], subject_types_supported: ['public'], id_token_signing_alg_values_supported: ['RS256'], token_endpoint_auth_methods_supported: ['client_secret_basic', 'client_secret_post'], code_challenge_methods_supported: ['S256'], scopes_supported: ['openid', 'profile', 'email'] }); return;
@@ -61,7 +67,7 @@ async function handle(req, res) {
     const state = url.searchParams.get('state'); assert.ok(state && state.length <= 2048);
     const nonce = url.searchParams.get('nonce'); assert.ok(nonce && nonce.length <= 1024);
     const code = randomBytes(24).toString('base64url');
-    codes.set(code, { challenge, nonce, expires: Date.now() + 60_000, redirect: `${origin}/oauth2/callback` });
+    codes.set(code, { challenge, nonce, mismatch: nextNonceMismatch, expires: Date.now() + 60_000, redirect: `${origin}/oauth2/callback` }); nextNonceMismatch = false;
     res.writeHead(302, { location: `${origin}/oauth2/callback?${new URLSearchParams({ code, state })}`, 'cache-control': 'no-store' }); res.end(); return;
   }
   if (url.pathname === '/oidc/token') {
@@ -75,7 +81,8 @@ async function handle(req, res) {
     assert.equal(form.get('redirect_uri'), entry.redirect); assert.equal(createHash('sha256').update(form.get('code_verifier') || '').digest('base64url'), entry.challenge);
     const now = Math.floor(Date.now() / 1000); const common = { ...user, iss: issuer, iat: now, exp: now + 600 };
     const access = jwt({ ...common, aud: 'orphic-local-pilot' }); issued.set(access, { expires: Date.now() + 600_000 });
-    json(res, 200, { access_token: access, id_token: jwt({ ...common, aud: clientId, nonce: entry.nonce }), token_type: 'Bearer', expires_in: 600, scope: 'openid profile email' }); return;
+    if (entry.mismatch) counters.mismatchedNonceTokens++;
+    json(res, 200, { access_token: access, id_token: jwt({ ...common, aud: clientId, nonce: entry.mismatch ? `wrong-${entry.nonce}` : entry.nonce }), token_type: 'Bearer', expires_in: 600, scope: 'openid profile email' }); return;
   }
   if (url.pathname === '/oidc/userinfo') {
     counters.userinfo++; assert.ok(issued.has((req.headers.authorization || '').replace(/^Bearer /, ''))); json(res, 200, user); return;

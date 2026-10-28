@@ -368,6 +368,7 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /TWIN_NODE_BASE_IMAGE:-node:24\.12\.0-alpine@sha256:/, "Compose must not replace the twin's pinned build default with a mutable tag.")
   assert.ok(compose.includes(`TWIN_NGINX_BASE_IMAGE:-${twinRuntimeDefault[1]}}`), "Compose must preserve the exact Dockerfile runtime pin.")
   assert.match(compose, /oauth2-proxy\/oauth2-proxy:v7\.12\.0@sha256:[a-f0-9]{64}/, "The twin identity gateway must use an immutable multi-architecture image.")
+  assert.match(compose, /--insecure-oidc-skip-nonce=false/, "The pinned gateway defaults to skipping OIDC nonce checks; the pilot must explicitly enforce them.")
   assert.match(compose, /--client-secret-file=\/run\/secrets\/twin_oidc_client_secret/, "The OIDC client secret must enter through a mounted secret file.")
   assert.match(compose, /--cookie-secret-file=\/run\/secrets\/twin_cookie_secret/, "The session cookie key must enter through a mounted secret file.")
   assert.match(compose, /--pass-access-token=true/, "The gateway must expose the access token only to Nginx's internal auth subrequest.")
