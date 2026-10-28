@@ -1,0 +1,49 @@
+{
+  "contract": "orphic.merged-capability-attempt-verification.v1",
+  "generatedAt": "2026-10-28T10:45:05.669624+00:00",
+  "sourceCommit": "9a6acecd490e81bf16d3c7938495afa98e35bb95",
+  "sourceCleanBeforeEvidence": true,
+  "tests": {
+    "nativeBackend": {
+      "total": 63,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "19c1af68132922d0afcd76fb68b8b831f0e79463689b34c30aabeb0f91656e3f",
+      "scope": [
+        "Real PostgreSQL login roles and immutable attempt custody/restore",
+        "Guarded Node/Python/Rust/Julia capability profiles",
+        "Current99-method runtime contracts and legacy source/replay/cache boundaries",
+        "Fixed owned-database scaling lifecycle preserving attempt events and costs"
+      ]
+    },
+    "frontend": {
+      "passed": 375,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "8c23c6307f7c4aa4fb9d01f2817fb1e882804fb6666180da6d1b41bafd656c59",
+      "scope": "Same production source before test-only scaling cleanup follow-up"
+    },
+    "typeScript": {
+      "result": "passed",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Same production source before test-only scaling cleanup follow-up"
+    }
+  },
+  "sourceCounts": {
+    "capabilities": 99,
+    "implementations": 99,
+    "capabilitySubmissionProfiles": 4,
+    "unresolvedCapabilityProfiles": 95,
+    "runtimeTables": 35,
+    "schemaVersion": "0012"
+  },
+  "limits": [
+    "Optional second Julia covariance implementation and release-v3 tooling remain on separately reviewed integration branches.",
+    "Host/native and shared local synthetic services only; this proof does not qualify images, a whole composed deployment or GPU/hardware.",
+    "Earlier merged22-test run had21passes and one fixture cleanup FK failure. The test-only repair preserved the production custody restrictions and the fresh63-test run passed.",
+    "No source-rights, scientific domain/field, admission, physical-action or production authority is granted."
+  ],
+  "result": "passed",
+  "productionAuthorized": false
+}
