@@ -1,0 +1,8 @@
+{
+  "contract": "independent.attestation-count-reproduction.v1",
+  "validImplementationCount7Rejected": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n7 !== 6\n",
+  "incorrectCount6Accepted": true,
+  "profileImplementations": 7,
+  "profileDefinitions": 6,
+  "scope": "UNIT_CONTRACT_FIXTURE_ONLY_NOT_RUNTIME_EVIDENCE"
+}

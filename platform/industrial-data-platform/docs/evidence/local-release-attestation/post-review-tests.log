@@ -1,0 +1,16 @@
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (1004.751245ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (2473.783766ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (1379.842942ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (746.714012ms)
+✔ verification uses the current clock and exact frozen source (582.274644ms)
+✔ full unit contract closes only when both actual composed result identities survive restore (1966.521314ms)
+✔ a distinct clean attester commit preserves original application and producer identities (800.360712ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1211.006954ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10337.350308

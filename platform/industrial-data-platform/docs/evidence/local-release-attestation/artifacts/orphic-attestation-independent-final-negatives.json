@@ -1,0 +1,228 @@
+{
+  "contract": "independent.attestation-negative-probes.v1",
+  "passed": true,
+  "refusals": 55,
+  "cases": [
+    {
+      "case": "incomplete lock services",
+      "rejected": true
+    },
+    {
+      "case": "content dirty completion",
+      "rejected": true
+    },
+    {
+      "case": "gateway cleanup",
+      "rejected": true
+    },
+    {
+      "case": "auxiliary source provenance",
+      "rejected": true
+    },
+    {
+      "case": "empty required files",
+      "rejected": true
+    },
+    {
+      "case": "content source count",
+      "rejected": true
+    },
+    {
+      "case": "runtime absent",
+      "rejected": true
+    },
+    {
+      "case": "runtime duplicate",
+      "rejected": true
+    },
+    {
+      "case": "runtime source",
+      "rejected": true
+    },
+    {
+      "case": "runtime image",
+      "rejected": true
+    },
+    {
+      "case": "runtime unsafe controls",
+      "rejected": true
+    },
+    {
+      "case": "scanner image",
+      "rejected": true
+    },
+    {
+      "case": "scanner database stale",
+      "rejected": true
+    },
+    {
+      "case": "scanner database expired",
+      "rejected": true
+    },
+    {
+      "case": "scanner report byte digest",
+      "rejected": true
+    },
+    {
+      "case": "scanner physical coverage",
+      "rejected": true
+    },
+    {
+      "case": "scan extra image",
+      "rejected": true
+    },
+    {
+      "case": "receipt stale",
+      "rejected": true
+    },
+    {
+      "case": "production authority",
+      "rejected": true
+    },
+    {
+      "case": "first tenant missing",
+      "rejected": true
+    },
+    {
+      "case": "recovered identity alias",
+      "rejected": true
+    },
+    {
+      "case": "recovered attempt unreached",
+      "rejected": true
+    },
+    {
+      "case": "storage authentication",
+      "rejected": true
+    },
+    {
+      "case": "worker image",
+      "rejected": true
+    },
+    {
+      "case": "duplicate workflow",
+      "rejected": true
+    },
+    {
+      "case": "advanced export custody",
+      "rejected": true
+    },
+    {
+      "case": "service unknown",
+      "rejected": true
+    },
+    {
+      "case": "service stopped",
+      "rejected": true
+    },
+    {
+      "case": "kernel network",
+      "rejected": true
+    },
+    {
+      "case": "producer missing source",
+      "rejected": true
+    },
+    {
+      "case": "producer source changed",
+      "rejected": true
+    },
+    {
+      "case": "dependency bytes changed",
+      "rejected": true
+    },
+    {
+      "case": "source hidden index",
+      "rejected": true
+    },
+    {
+      "case": "private key permissions",
+      "rejected": true
+    },
+    {
+      "case": "private directory permissions",
+      "rejected": true
+    },
+    {
+      "case": "key nonignored directory",
+      "rejected": true
+    },
+    {
+      "case": "output preexists",
+      "rejected": true
+    },
+    {
+      "case": "output link",
+      "rejected": true
+    },
+    {
+      "case": "report parent link",
+      "rejected": true
+    },
+    {
+      "case": "shared scan hardlink",
+      "rejected": true
+    },
+    {
+      "case": "invalid UTF8",
+      "rejected": true
+    },
+    {
+      "case": "unicode escaped duplicate member",
+      "rejected": true
+    },
+    {
+      "case": "raw OS version",
+      "rejected": true
+    },
+    {
+      "case": "raw OS identity",
+      "rejected": true
+    },
+    {
+      "case": "raw scan HIGH finding",
+      "rejected": true
+    },
+    {
+      "case": "raw SBOM image",
+      "rejected": true
+    },
+    {
+      "case": "raw OS coverage absent",
+      "rejected": true
+    },
+    {
+      "case": "oversized report",
+      "rejected": true
+    },
+    {
+      "case": "restore foreign tenant",
+      "rejected": true
+    },
+    {
+      "case": "restore output substitution",
+      "rejected": true
+    },
+    {
+      "case": "restore API ACL absent",
+      "rejected": true
+    },
+    {
+      "case": "restore journal mismatch",
+      "rejected": true
+    },
+    {
+      "case": "restore object accounting",
+      "rejected": true
+    },
+    {
+      "case": "restore shared result",
+      "rejected": true
+    },
+    {
+      "case": "restore schema cutover",
+      "rejected": true
+    }
+  ],
+  "scope": "SYNTHETIC_UNIT_CONTRACTS_AND_REAL_FILESYSTEM_ONLY_NO_EXECUTION_OR_RECOVERY_FACTS"
+}
