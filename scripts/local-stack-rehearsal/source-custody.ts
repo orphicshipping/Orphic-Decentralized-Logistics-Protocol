@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { captureCleanReleaseSource, type ReleaseSourceCheckout } from '../../platform/industrial-data-platform/src/pilot/release-source';
 
 const applicationModules = {
   operations: 'src/pilot/operations-rehearsal.ts',
@@ -11,10 +11,11 @@ const applicationModules = {
   approvals: 'src/pilot/approval.ts',
   rehearsal: 'src/pilot/rehearsal.ts',
   fixtures: 'tests/catalog-public-fixture.ts',
+  releaseImages: 'src/pilot/release-readiness.ts',
 } as const;
 type ModuleKind = keyof typeof applicationModules;
 type ImageSource = { contract: string; source: { commit: string; dirty: boolean } };
-type Checkout = { root: string; commit: string; commonDirectory: string };
+type Checkout = ReleaseSourceCheckout;
 export type RehearsalSourceCustody = {
   contract: 'orphic.rehearsal-source-custody.v2';
   harness: Checkout;
@@ -23,41 +24,10 @@ export type RehearsalSourceCustody = {
   applicationInputs: Record<ModuleKind, { file: string; sha256: string }>;
 };
 const hash = (file: string) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-function git(root: string, args: string[]): string {
-  return execFileSync('git', ['--no-replace-objects', '-C', root, ...args], { encoding: 'utf8', timeout: 10_000, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-}
-function verifyTrackedBytes(root: string): void {
-  for (const entry of git(root, ['ls-files', '-v', '-z']).split('\0').filter(Boolean)) {
-    assert.equal(entry[0], 'H', 'Qualification checkouts must not hide tracked files with index flags.');
-  }
-  const algorithm = git(root, ['rev-parse', '--show-object-format']);
-  assert.ok(algorithm === 'sha1' || algorithm === 'sha256', 'Unsupported Git object format.');
-  for (const entry of git(root, ['ls-tree', '-r', '-z', 'HEAD']).split('\0').filter(Boolean)) {
-    const tab = entry.indexOf('\t');
-    const [mode, type, expected] = entry.slice(0, tab).split(' ');
-    assert.equal(type, 'blob', 'Qualification checkouts must contain retained source rather than unverified submodules.');
-    const file = path.join(root, entry.slice(tab + 1));
-    const stat = fs.lstatSync(file);
-    let bytes: Buffer;
-    if (mode === '120000') {
-      assert.ok(stat.isSymbolicLink(), 'A tracked source link changed type.');
-      bytes = fs.readlinkSync(file, { encoding: 'buffer' });
-    } else {
-      assert.ok(stat.isFile() && !stat.isSymbolicLink(), 'A tracked source file changed type.');
-      assert.equal(fs.realpathSync(file), file, 'Tracked source must not pass through a redirected directory.');
-      assert.equal(Boolean(stat.mode & 0o111), mode === '100755', 'Tracked source executable permissions changed.');
-      bytes = fs.readFileSync(file);
-    }
-    const actual: string = createHash(algorithm).update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
-    assert.equal(actual, expected, 'Tracked source bytes must match the committed Git blobs.');
-  }
-}
 function checkout(directory: string): Checkout {
-  const root = fs.realpathSync(directory);
-  assert.equal(fs.realpathSync(git(root, ['rev-parse', '--show-toplevel'])), root, 'An exact repository checkout root is required.');
-  assert.equal(git(root, ['status', '--porcelain']), '', 'Application and rehearsal checkouts must remain clean.');
-  verifyTrackedBytes(root);
-  return { root, commit: git(root, ['rev-parse', 'HEAD']), commonDirectory: fs.realpathSync(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir'])) };
+  const source = captureCleanReleaseSource(directory);
+  assert.equal(source.root, fs.realpathSync(directory), 'An exact repository checkout root is required.');
+  return source;
 }
 function moduleFile(application: Checkout, kind: ModuleKind): string {
   assert.ok(Object.hasOwn(applicationModules, kind), 'Only fixed application qualification modules may be imported.');
@@ -71,7 +41,7 @@ function moduleFile(application: Checkout, kind: ModuleKind): string {
  * Every executable application helper comes from the clean image-source tree;
  * no image is rebound to a later test-only commit. */
 export function captureRehearsalSource(harnessRoot: string, applicationRoot: string, lock: ImageSource): RehearsalSourceCustody {
-  assert.equal(lock.contract, 'pilot.image-lock.v1'); assert.equal(lock.source.dirty, false);
+  assert.equal(lock.contract, 'pilot.image-lock.v2', 'The complete seven-image lock contract is required.'); assert.equal(lock.source.dirty, false);
   const harness = checkout(harnessRoot), application = checkout(applicationRoot);
   assert.equal(harness.commonDirectory, application.commonDirectory, 'Rehearsal and application must belong to the same repository.');
   assert.equal(application.commit, lock.source.commit, 'The selected application must match the original image-source commit.');

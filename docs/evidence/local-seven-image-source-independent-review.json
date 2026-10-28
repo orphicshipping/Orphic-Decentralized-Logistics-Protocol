@@ -1,0 +1,110 @@
+{
+  "contract": "orphic.seven-image-root-integration-independent-source-review.v1",
+  "generatedAt": "2026-10-28T04:06:06.363574+00:00",
+  "sourceCommit": "18fb63ad758ef207dcbb1ea498642c5f97e9ff29",
+  "sourceDirty": true,
+  "result": "NO_UNRESOLVED_MATERIAL_SOURCE_FINDINGS_WITHIN_REVIEWED_SCOPE",
+  "filesSha256": {
+    "platform/industrial-data-platform/AGENTS.md": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0",
+    "platform/industrial-data-platform/src/pilot/release-readiness.ts": "fb111cf9f5b1ce8d589465559b37e9e6e1ab5fdc1bb0a33c37d7ce8d43953d30",
+    "platform/industrial-data-platform/src/pilot/release-source.ts": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+    "platform/industrial-data-platform/src/pilot/local-docker.ts": "5d9f7b47b86667c3e270745f5f162e04fe06106c4c9d2679f84a208557af6b85",
+    "platform/industrial-data-platform/scripts/write-image-lock.ts": "961ad65e687c82a49ff052c5b2d31a248644ffcc09635d9247a94d34da6bd657",
+    "platform/industrial-data-platform/scripts/build-pilot-images.sh": "fdbf4920c3f24fe0c944225f69138706341d6bcf5c81e3e43d025c7e1fa28ead",
+    "platform/industrial-data-platform/scripts/check-pilot-release.ts": "84ebb37ad44ec79abeaa73e2f73f7f2d1a03cd524ed4916bd70243912fa00187",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "ca8468db3b377b8529c3e7a9f688781793d9bd571749de260d274cd0b6bf8808",
+    "platform/industrial-data-platform/deploy/pilot/.env.pilot.example": "ac13c44d4c2040f158f062af8b5fe08c6b3369ada95e5853566ab9dfe73fb20b",
+    "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts": "a041d5e09bf488ee2c06128a2122fbf2936d0dfd3a046622482238f86cf68876",
+    "platform/industrial-data-platform/scripts/rehearse-pilot-images.ts": "8841da8eca2be75ee50cc964d84177840b3b53378039eddb1a2387b58b4a4540",
+    "platform/industrial-data-platform/scripts/scan-pilot-images.ts": "e940eb12b04d1b9cef209be325eb0003559289dd4f72903a808c81eb965c4676",
+    "platform/industrial-data-platform/tests/release-readiness.test.ts": "a8051788c3ab37a270d31855d3f1aabd57263f2b33fb49a5fc49882559fba31b",
+    "platform/industrial-data-platform/tests/rehearsal-source-custody.test.ts": "242558f5f56540251d5c765ccffc39b119e212ee13ed5c05b4d367f6224096f3",
+    "platform/industrial-data-platform/tests/local-docker.test.ts": "e96b83eda2d87a4444976e348c74ef4563e741c89fba25054f37fa1650ba2493",
+    "scripts/rehearse-local-image-stack.ts": "a1e7e423ad6547bcdb32a1e7a2dcef964ee642ee99abec2891a05bba9278b3c1",
+    "scripts/local-stack-rehearsal/source-custody.ts": "5c40822c4addf2dc212da1285ca429e27e102f95af685a59066d48692297cca4",
+    "scripts/local-stack-rehearsal/advanced-methods.ts": "6e40258324c0aff87cb7642d57ceab349f59e71a695256b477b13a6c059eecee",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs": "4f2fefd7a940696aa97d8d3de2bfb13f80a67ac820139d14e9185d5b43f734d3",
+    "scripts/local-stack-rehearsal/inspect-storage.mjs": "a3925f5252f8a520a4374b907860a3d21bd65f998533c1410044d5d5d80e275e",
+    "scripts/local-stack-rehearsal/tsconfig.json": "24a7c429a455a22ac2eb7fcc0a5e5180dbe190429d7fea30e19a0f45555b9362",
+    "platform/industrial-data-platform/src/pilot/release-artifacts.ts": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916",
+    "platform/industrial-data-platform/src/pilot/image-scan-report.ts": "13e6e6b6a3dcd1e7d03fc7cdee973403581a062d066c615f938c3735c0f65987",
+    "platform/industrial-data-platform/tests/runtime-image-lock-boundary.test.ts": "9e13a348636c96afff8320335c5d4d0c806b2161038de84076088b3613d3c8f1"
+  },
+  "reviewedFilesUnchangedDuringChecks": true,
+  "scope": [
+    "Root-owned seven-image/v2 lock emission, all21 source-built service bindings, immutable availability guards, fixed local Docker handling, shared clean tracked-blob source checking, source/lock-aware receipt-publication wiring",
+    "Pinned scanner image/socket receiver, bounded strict report reads and integration with identity/SBOM validator, advisory DB bootstrap/hash/freshness/unchanged-snapshot checks",
+    "Gateway verifier CLI caller/receipt binding only; selected-application source imports and current v2-only root rehearsal environment/cleanup/receipt flow"
+  ],
+  "resolvedFindings": [
+    {
+      "issue": "Scanner default receipt dirtied source after final check",
+      "resolution": "Content/runtime/scanner use publishReleaseEvidence with optional output and exact source/lock callbacks; ignored UUID defaults do not dirty source"
+    },
+    {
+      "issue": "Inherited Docker selectors could change scanner/qualifier/builder daemon",
+      "resolution": "Shared local helper clears five selectors and prefixes explicit local Unix host; Bash builder clears selectors and wraps every Docker call with same host"
+    },
+    {
+      "issue": "Rehearsal omitted seven Node aliases and inherited digest precedence could select stale images",
+      "resolution": "Selected-source RELEASE_SERVICES supplies all21 overrides and every resolved image is asserted; synthetic interpolation environment overrides inherited values"
+    },
+    {
+      "issue": "Runtime CLI allowed mutable/option/missing/zero image strings to reach Docker",
+      "resolution": "Shared assertLocalReleaseImages validates all7 syntax and exact local inspected IDs before any runtime/container execution; real CLI marker-stub regression passes"
+    },
+    {
+      "issue": "Content qualifier lacked physical ID checks before running images",
+      "resolution": "Content, runtime and scanner use the same all-seven physical inspection guard"
+    },
+    {
+      "issue": "Exclusive receipt publication conflicted with fixed default harness path",
+      "resolution": "Absent --output stays undefined so publisher produces unique ignored path; harness prints returned path and preserves existing explicit targets"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/local-docker.test.ts tests/release-readiness.test.ts tests/rehearsal-source-custody.test.ts tests/runtime-image-lock-boundary.test.ts",
+      "exitCode": 0,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "cwd": "platform/industrial-data-platform",
+      "exitCode": 0
+    },
+    {
+      "command": "node platform/industrial-data-platform/node_modules/typescript/bin/tsc -p scripts/local-stack-rehearsal/tsconfig.json",
+      "cwd": "repository root",
+      "exitCode": 0
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js src/pilot/release-readiness.ts src/pilot/release-source.ts src/pilot/local-docker.ts scripts/write-image-lock.ts scripts/check-pilot-release.ts scripts/verify-pilot-image-content.ts scripts/rehearse-pilot-images.ts scripts/scan-pilot-images.ts tests/runtime-image-lock-boundary.test.ts",
+      "cwd": "platform/industrial-data-platform",
+      "exitCode": 0
+    }
+  ],
+  "artifacts": {
+    "/tmp/orphic-seven-image-review-source-snapshot.json": "0d4e6cdb24c46e7b81e4941043ddfb47320dc82d7ff2ba04ac128d7ad2bbd257",
+    "/tmp/orphic-runtime-image-lock-boundary-proof.json": "bd992ccd578d252468de474625fe1da6ff10e64e88a9cd1e40111f40266fecb4",
+    "/tmp/orphic-seven-image-independent-final-tests.log": "514fd080a997dec6e71d47bcb1ab0031f40b91e017688b737edc7e50d7275ef2",
+    "/tmp/orphic-seven-image-independent-final-backend-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-seven-image-independent-final-harness-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-seven-image-independent-final-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "exclusions": [
+    "src/pilot/image-scan-report.ts and src/pilot/release-artifacts.ts were authored by this reviewer. Their bytes are bound as integration dependencies, but this proof does not claim an independent review of their internals.",
+    "tests/runtime-image-lock-boundary.test.ts was authored by this reviewer as the assigned regression and verified fresh; independent review claims apply to the root-owned implementation.",
+    "Gateway donor/vendor payload, gateway Dockerfile/source-builder/verifier internals and prototype execution belong to the other agent and were excluded. Parent confirms that verifier independently pins its nested Docker calls; that assertion was not re-executed here."
+  ],
+  "qualificationLimits": [
+    "SOURCE-ONLY review and isolated host checks. No real Docker invocation, image build/pull/scan, container/service/volume mutation, network fetching or shared PostgreSQL was performed.",
+    "The private Docker marker executable in CLI tests records arguments and synthetic inspections only; it never delegates to Docker.",
+    "Actual seven-image clean-release build, content checks, all99 UID10002 fixtures, guardian/startup cases, fresh scans and composed browser/worker/recovery qualification remain pending.",
+    "Previous six-image and vendor-candidate receipts remain historical evidence tied to their original images/source; they are not rebound or promoted by this review.",
+    "Other vendor services, signature custody, general scanner/advisory coverage, throughput/soak and production release authority are not established. No CVE count or zero-failure guarantee is predicted."
+  ],
+  "committedByReviewer": false
+}

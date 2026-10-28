@@ -1,0 +1,143 @@
+{
+  "contract": "orphic.image-scan-report-validator-implementation.v1",
+  "generatedAt": "2026-10-28T03:25:52.011725+00:00",
+  "sourceCommit": "18fb63ad758ef207dcbb1ea498642c5f97e9ff29",
+  "sourceDirty": true,
+  "writeSet": {
+    "platform/industrial-data-platform/src/pilot/image-scan-report.ts": "13e6e6b6a3dcd1e7d03fc7cdee973403581a062d066c615f938c3735c0f65987",
+    "platform/industrial-data-platform/tests/image-scan-report.test.ts": "015e293389a9222d19387cab8ee542a7f5df3430295b8f1529438ddbe7d63e89"
+  },
+  "api": "verifyImageScanReports(vulnerability:unknown,sbom:unknown,expected:{imageId:string,osFamily:\"debian\"|\"alpine\",architecture:\"amd64\"}) -> {high,critical,vulnerabilityIds,coverage:{osResults,languageResults,sbomComponents}}",
+  "semantics": {
+    "identity": "Schema2/container_image, ArtifactName and Metadata.ImageID equal nonzero physical expected config ID, linux/amd64 image configuration, expected Debian/Alpine family and nonempty OS name",
+    "scope": "Nonempty bounded Results; each result has target/type/known class; at least one matching OS package result; absent/null per-result Vulnerabilities means zero only after validating scope",
+    "findings": "Every finding has known assessed severity LOW/MEDIUM/HIGH/CRITICAL, nonempty ID/package/installed version; UNKNOWN/unrecognized severity throws. HIGH/CRITICAL counts retain every package record; returned IDs are unique sorted blocking IDs",
+    "sbom": "CycloneDX1.4/1.5/1.6; bound nonempty valid named components; container metadata type/name and exactly one aquasecurity:trivy:ImageID property match expected ID; duplicate ImageID even identical is refused; duplicate layer properties remain valid",
+    "bounds": {
+      "results": 10000,
+      "aggregateVulnerabilities": 100000,
+      "sbomComponents": 100000,
+      "containerProperties": 10000
+    },
+    "purity": "No IO, environment reads or mutations of retained input objects; coverage measures reported result scopes, not advisory-database support or release approval"
+  },
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/image-scan-report.test.ts",
+      "exitCode": 0,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Positive and adversarial matrices for identity/platform/OS/schema/results/finding fields/SBOM ambiguity/resource bounds"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "scope": "Full backend project"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js src/pilot/image-scan-report.ts tests/image-scan-report.test.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "node --import tsx /tmp/orphic-image-scan-report-actual-check.mts",
+      "exitCode": 0,
+      "retainedReportPairs": 7,
+      "retainedBytesUnchanged": true,
+      "observations": [
+        {
+          "name": "app",
+          "high": 0,
+          "critical": 0,
+          "coverage": {
+            "osResults": 1,
+            "languageResults": 4,
+            "sbomComponents": 155
+          }
+        },
+        {
+          "name": "node",
+          "high": 0,
+          "critical": 0,
+          "coverage": {
+            "osResults": 1,
+            "languageResults": 3,
+            "sbomComponents": 131
+          }
+        },
+        {
+          "name": "python",
+          "high": 0,
+          "critical": 0,
+          "coverage": {
+            "osResults": 1,
+            "languageResults": 4,
+            "sbomComponents": 143
+          }
+        },
+        {
+          "name": "rust",
+          "high": 0,
+          "critical": 0,
+          "coverage": {
+            "osResults": 1,
+            "languageResults": 3,
+            "sbomComponents": 131
+          }
+        },
+        {
+          "name": "julia",
+          "high": 0,
+          "critical": 0,
+          "coverage": {
+            "osResults": 1,
+            "languageResults": 84,
+            "sbomComponents": 912
+          }
+        },
+        {
+          "name": "twin",
+          "high": 0,
+          "critical": 0,
+          "coverage": {
+            "osResults": 1,
+            "languageResults": 0,
+            "sbomComponents": 22
+          }
+        },
+        {
+          "name": "gateway",
+          "high": 5,
+          "critical": 0,
+          "coverage": {
+            "osResults": 1,
+            "languageResults": 1,
+            "sbomComponents": 68
+          }
+        }
+      ]
+    },
+    {
+      "command": "node --import tsx /tmp/orphic-image-scan-report-fail-open-reproduction.mts",
+      "exitCode": 0,
+      "regressions": 4,
+      "scope": "Prior retained parser yields zero for missing Results, missing OS coverage, UNKNOWN severity and empty SBOM inventory; new validator rejects all four"
+    }
+  ],
+  "artifacts": {
+    "/tmp/orphic-image-scan-report-tests.log": "d883ed152f3eb4498c32f37065ed7f53038cdac696ec7e7b6726fce933a622a8",
+    "/tmp/orphic-image-scan-report-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-image-scan-report-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-image-scan-report-actual-proof.json": "df8c036d29df2989f1d3315533f042cac9a993f3aaa6c69bc3ea3bded6844da3",
+    "/tmp/orphic-image-scan-report-actual-check.mts": "6c599bdf37b3c6b28369cca48a1e8946af45465694bf4b4729d6e413934595ba",
+    "/tmp/orphic-image-scan-report-fail-open-reproduction.json": "abded4189e69a7c7796c3482190eac1d75d9de899aaca4fd6ec521b99d5eefba",
+    "/tmp/orphic-image-scan-report-fail-open-reproduction.mts": "607274859c20aed85d20ea0eaf96bbbdfb34831ba9fe6a6f3b3ad24ee52ee3ca"
+  },
+  "limits": [
+    "No Docker, image builds/pulls/scans, services, network requests, shared PostgreSQL or retained-report modifications were performed.",
+    "This is source validation plus validation of seven existing report pairs, not a new vulnerability scan, freshness claim or rewriting of prior qualification.",
+    "Strict JSON duplicate-key parsing, file byte bounds, scanner/tool and DB provenance/freshness, signatures, expected language advisory support and release policy remain caller responsibilities.",
+    "Retained gateway7.15.5 candidate remains blocked by its actual five HIGH findings; no thresholds/exemptions/package metadata were changed.",
+    "No source edits beyond the two assigned new files; no commit or push performed."
+  ]
+}

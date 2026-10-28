@@ -132,7 +132,14 @@ services:
       start_period: 10s
 
   twin-auth:
-    image: ${PILOT_TWIN_AUTH_IMAGE:-quay.io/oauth2-proxy/oauth2-proxy:v7.12.0@sha256:786bed0f000c0f8a7b31619244ebab02406a8856a4faf3f5fb1df61fbd6c30ed}
+    build:
+      context: ../..
+      dockerfile: deploy/pilot/gateway/Dockerfile
+      args:
+        <<: *build-proxy
+        GO_IMAGE: ${PILOT_GATEWAY_GO_IMAGE:-golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7}
+      secrets: *build-secrets
+    image: ${PILOT_TWIN_AUTH_IMAGE:-idp-pilot-gateway:${PILOT_RELEASE:-local}}
     restart: unless-stopped
     depends_on:
       twin-auth-session: { condition: service_healthy }

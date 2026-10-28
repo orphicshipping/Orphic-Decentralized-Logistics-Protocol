@@ -1,17 +1,21 @@
 import fs from "node:fs"
 import path from "node:path"
-import { execFileSync } from "node:child_process"
+import { captureCleanReleaseSource } from "../src/pilot/release-source"
+import { immutableReleaseImageIds } from "../src/pilot/release-readiness"
 
-const [release, app, node, python, rust, julia, twin] = process.argv.slice(2)
-if (![app, node, python, rust, julia, twin].every((value) => /^sha256:[a-f0-9]{64}$/i.test(value ?? ""))) throw new Error("Every image lock entry must be a sha256 image ID.")
+const [release, app, node, python, rust, julia, twin, gateway] = process.argv.slice(2)
+if (!release || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(release) || release.includes("..")) throw new Error("Invalid bounded release name.")
+immutableReleaseImageIds({ app, node, python, rust, julia, twin, gateway })
+const source = captureCleanReleaseSource(process.cwd())
+if (process.env.PILOT_BUILD_SOURCE_COMMIT && process.env.PILOT_BUILD_SOURCE_COMMIT !== source.commit) throw new Error("Source commit changed during image construction.")
 const value = {
-  contract: "pilot.image-lock.v1",
+  contract: "pilot.image-lock.v2",
   release,
   generatedAt: new Date().toISOString(),
   source: {
-    commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
-    dirty: execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim().length > 0,
+    commit: source.commit,
+    dirty: false,
   },
-  images: { app, node, python, rust, julia, twin },
+  images: { app, node, python, rust, julia, twin, gateway },
 }
 fs.writeFileSync(path.join(process.cwd(), "deploy/pilot/image-lock.json"), `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 })

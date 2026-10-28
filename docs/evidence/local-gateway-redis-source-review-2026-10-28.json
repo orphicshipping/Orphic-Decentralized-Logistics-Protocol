@@ -1,0 +1,223 @@
+{
+  "contract": "orphic/oauth-redis-secret-file-source-review/v1",
+  "generatedAt": "2026-10-28T03:07:45.394894+00:00",
+  "scope": "Read-only focused OAuth2 Proxy v7.12.0 Redis cookie-secret-file login-loop diagnosis; first fixed released tag and maintained official image compatibility. No application edits, Docker operations, database/service access, or new runtime qualification.",
+  "reviewedCheckout": {
+    "root": "/workspace/orphic-real-time-system",
+    "head": "18fb63ad758ef207dcbb1ea498642c5f97e9ff29",
+    "status": "",
+    "hashes": {
+      "scripts/rehearse-local-image-stack.ts": "ab315888b80d764705ea81445560b3de35f302207171991202901f8d21b4fdd6",
+      "scripts/local-stack-rehearsal/source-custody.ts": "c10f9584b4e7e9df8539712e014ef6f14388ea3c1f5e3bb8bf55f8f2b17de0ee",
+      "platform/industrial-data-platform/deploy/pilot/compose.yml": "5df409e7ef3a2eca7da8a23d91e7f3c99859204e9cbeb9f417a0cd6d8db7867d"
+    }
+  },
+  "observedRuntimeEvidence": {
+    "path": "/tmp/orphic-local-image-stack-144739f-attempt1.json",
+    "sha256": "348a7703327cf4cdf2c88ca5786ea042bdcd80e346deb4ade9375d67896671ab",
+    "applicationCommit": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
+    "outcome": "Actual gateway CSRF and wrong-nonce negatives passed; valid browser login reached ERR_TOO_MANY_REDIRECTS; cleanup complete. No full browser end-to-end pass claimed."
+  },
+  "finding": {
+    "id": "upstream-v7.12.0-redis-cookie-secret-file-signing-mismatch",
+    "upstreamCommit": "5082db0bec432132651cc62a9cecba8d9c718823",
+    "evidence": [
+      {
+        "path": "pkg/sessions/persistence/ticket.go",
+        "lines": [
+          234,
+          237
+        ],
+        "fact": "makeCookie signs with t.options.Secret directly."
+      },
+      {
+        "path": "pkg/sessions/persistence/ticket.go",
+        "lines": [
+          149,
+          153
+        ],
+        "fact": "decodeTicketFromRequest verifies with cookieOpts.GetSecret()."
+      },
+      {
+        "path": "pkg/apis/options/cookie.go",
+        "lines": [
+          68,
+          69,
+          73,
+          80
+        ],
+        "fact": "GetSecret reads SecretFile when Secret is empty, returns raw bytes as a string, and does not hydrate Secret."
+      },
+      {
+        "path": "pkg/cookies/csrf.go",
+        "lines": [
+          222,
+          226,
+          232,
+          237
+        ],
+        "fact": "CSRF signs and verifies using GetSecret consistently; passing CSRF does not establish a valid Redis ticket signature."
+      }
+    ],
+    "productionSourceSearch": "Searched every non-test production .go in the full pinned source archive, excluding vendor/mocks: no .Cookie.Secret= assignment, .SecretFile= assignment, or .Secret=...GetSecret hydration. GetSecret call sites are option implementation, CSRF, cookie session store, and persistence ticket validation.",
+    "mechanism": "With only --cookie-secret-file and Redis, issuance HMAC uses empty Secret while subsequent ticket verification uses the nonempty file secret, invalidating an otherwise correctly stored session cookie. This explains callback success followed by authentication redirect loops without weakening TLS or cookie attributes.",
+    "confirmation": "Official release v7.13.0 notes and PR3228 explicitly identify and repair the same defect."
+  },
+  "firstFixedRelease": {
+    "tag": "v7.13.0",
+    "publishedAt": "2025-11-08T13:36:25Z",
+    "commit": "082b49aaeb656fea23ad9accdc5a4be9218bb0d4",
+    "fixPR": "https://github.com/oauth2-proxy/oauth2-proxy/pull/3228",
+    "fixMergeCommit": "51e80f24ef25252d65476cf33e31242e43919af9",
+    "fixLines": [
+      236,
+      241
+    ],
+    "reference": "quay.io/oauth2-proxy/oauth2-proxy:v7.13.0@sha256:56e3daedf765c7a1eea6e366fbe684be7d3084830ade14b6174570d3c7960954",
+    "amd64ManifestDigest": "sha256:79d92ba1043c519d89e1069e365b69108c4516ecb3376c86d2f192188ddd7631",
+    "registryIndexByteHashVerified": true
+  },
+  "recommendedMaintainedRelease": {
+    "tag": "v7.15.5",
+    "publishedAt": "2026-10-01T09:05:48Z",
+    "commit": "bea3f04bf87b93f5354f392fe2216a88e6031350",
+    "reference": "quay.io/oauth2-proxy/oauth2-proxy:v7.15.5@sha256:8498b0d0ef0a7b29686414000a08aee467f02d0299c9ed1e006a8f33fc017916",
+    "amd64ManifestDigest": "sha256:0d989b27d90d5e527fb2b045d864c4001c3104bdd763b3211b7e9ba2110380ea",
+    "configDigest": "sha256:a593484f4f5708c85a62250eb9f5a042adb74904ad25c32aa31af9b57f287564",
+    "registryIndexManifestAndConfigByteHashesVerified": true,
+    "imageConfig": {
+      "architecture": "amd64",
+      "os": "linux",
+      "user": "65532",
+      "entrypoint": [
+        "/bin/oauth2-proxy"
+      ],
+      "versionLabel": "v7.15.5"
+    },
+    "fixSource": {
+      "path": "pkg/sessions/persistence/ticket.go",
+      "lines": [
+        238,
+        240,
+        245
+      ],
+      "sha256": "57cea0d2bfe1c14093a64d3169844a66a62441fe241d50605856efcdc5fe3e00",
+      "fact": "GetSecret errors are returned; the returned file secret is used for SignedValue."
+    },
+    "configurationCompatibility": {
+      "flagsCompared": 31,
+      "allStillRegisteredWithSameTypes": true,
+      "file": "/tmp/orphic-oauth-callback-review/v7.15.5-flag-compatibility.json",
+      "retainsExplicitNonceVerification": true,
+      "nonceSourceLines": [
+        62,
+        134,
+        138
+      ],
+      "malformedStateStill500SourceLines": [
+        928,
+        931
+      ],
+      "requiredSecretOrCookieWeakening": false
+    },
+    "limits": [
+      "Source/config compatibility and official registry byte identity are established; candidate runtime execution, vulnerability scan, and full application rehearsal are root-owned gates still required.",
+      "Official tag and registry metadata fetched over HTTPS; cryptographic publisher signatures were not verified. GitHub annotated tag API reports verification.verified=false.",
+      "Refresh-token semantics changed after v7.12.0; this scoped review establishes login-path flags and nonce checks, not long-lived refresh runtime qualification."
+    ]
+  },
+  "diagnosticPrivacyReview": {
+    "outcome": "No obvious credential disclosure in the reviewed new diagnostics. Cookie metadata is bounded and includes names, lengths, attributes and blocked reasons, with raw cookie values omitted; immediate cookie API probe keeps actual values internal/redacted.",
+    "limits": "Read-only source review; no browser output or new diagnostic receipt executed by this child."
+  },
+  "sourceArtifacts": {
+    "ticket.go": {
+      "path": "/tmp/orphic-oauth-callback-review/ticket.go",
+      "sha256": "859b788f14f118032c4fea8a94497f0f55101c3d8111dae28bbadff0c0ba76b9"
+    },
+    "cookie_options.go": {
+      "path": "/tmp/orphic-oauth-callback-review/cookie_options.go",
+      "sha256": "4d91ae79ff9f71b7a38841828f52bd84211bc48fb26de9cce0acb66caa53ab6d"
+    },
+    "csrf.pinned.go": {
+      "path": "/tmp/orphic-oauth-callback-review/csrf.pinned.go",
+      "sha256": "de26471f90f7d1a217e5d8148baa08186280f0d886bada1cc4ec7f59731bf405"
+    },
+    "upstream-5082.tar.gz": {
+      "path": "/tmp/orphic-oauth-callback-review/upstream-5082.tar.gz",
+      "sha256": "4098cb22b78f8c0b2afd7a132787a3ca68323097fc8b1b97e80eb0f224c22b01"
+    },
+    "v7.13.0-ticket.pinned.go": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.13.0-ticket.pinned.go",
+      "sha256": "26e898916fc5f389ac0014644aedb83944412c44c08583c6a3cf311b655222d0"
+    },
+    "v7.15.5-pkg-sessions-persistence-ticket.go": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-pkg-sessions-persistence-ticket.go",
+      "sha256": "57cea0d2bfe1c14093a64d3169844a66a62441fe241d50605856efcdc5fe3e00"
+    },
+    "v7.15.5-pkg-apis-options-cookie.go": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-pkg-apis-options-cookie.go",
+      "sha256": "acb7a14ebb2df6e3387d91f62aff4fd4a24415dfa8742a17047d583a4aef1042"
+    },
+    "v7.15.5-providers-oidc.go": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-providers-oidc.go",
+      "sha256": "c3f8f2b2b6d721b7b4e0872a563ac008f1526dca235f4578a1a9c1c103c77933"
+    },
+    "v7.15.5-pkg-cookies-csrf.go": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-pkg-cookies-csrf.go",
+      "sha256": "1e89e50f7709a89a04358ee4f8003696581c04a77b7c9ebe24756828e29616ec"
+    },
+    "v7.15.5-oauthproxy.go": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-oauthproxy.go",
+      "sha256": "0a583584f38d6a4f5603b8d1febcd54a4570495f2854e040e029e59176cde1de"
+    },
+    "upstream-bea3.tar.gz": {
+      "path": "/tmp/orphic-oauth-callback-review/upstream-bea3.tar.gz",
+      "sha256": "4b62ea81dce2014981fa62e19cf1c2c03400de1c3e6a8107b57cc6190285e133"
+    },
+    "official-releases.json": {
+      "path": "/tmp/orphic-oauth-callback-review/official-releases.json",
+      "sha256": "37bf7be89170521e78d06db11cb81e8eaa6d85faaffb7c830ce26255c467eb31"
+    },
+    "fix-pr-3228.json": {
+      "path": "/tmp/orphic-oauth-callback-review/fix-pr-3228.json",
+      "sha256": "d95f8436a8ad13506ca3e3939515441a7f3efb767e3e6bf620eff1f4d6cb50ec"
+    },
+    "v7.15.5-flag-compatibility.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-flag-compatibility.json",
+      "sha256": "7084fb3cc507ccb88f5713491a63ea85e24b13b202a3235b15c3500163b3b6b0"
+    },
+    "v7.13.0-ref.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.13.0-ref.json",
+      "sha256": "6de72693ed9c53ddd6b5050ab9e0bd47fe985691a3cf9c4c325eacf56fda4235"
+    },
+    "v7.13.0-tag.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.13.0-tag.json",
+      "sha256": "88112d634d2e3a7dca9bac7e76faee8b3ffb691d6bdb8eb0ade02280ece24f72"
+    },
+    "v7.15.5-ref.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-ref.json",
+      "sha256": "11b08c1bdaed65ee767831302d86480b0a54845db88c4cf09afc4430c322e43c"
+    },
+    "v7.15.5-tag.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-tag.json",
+      "sha256": "4dee81167e135d46d9992e2c67dcaf675b169c20686a4de4e5d58562327657f4"
+    },
+    "v7.13.0-registry-index.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.13.0-registry-index.json",
+      "sha256": "56e3daedf765c7a1eea6e366fbe684be7d3084830ade14b6174570d3c7960954"
+    },
+    "v7.15.5-registry-index.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-registry-index.json",
+      "sha256": "8498b0d0ef0a7b29686414000a08aee467f02d0299c9ed1e006a8f33fc017916"
+    },
+    "v7.15.5-registry-amd64.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-registry-amd64.json",
+      "sha256": "0d989b27d90d5e527fb2b045d864c4001c3104bdd763b3211b7e9ba2110380ea"
+    },
+    "v7.15.5-registry-config.json": {
+      "path": "/tmp/orphic-oauth-callback-review/v7.15.5-registry-config.json",
+      "sha256": "a593484f4f5708c85a62250eb9f5a042adb74904ad25c32aa31af9b57f287564"
+    }
+  }
+}

@@ -36,6 +36,8 @@ Completion is measured per bounded acceptance contract. Source inspection, execu
 
 File counts include tests/tools. Production PostgreSQL SQL lives in TypeScript schema generators; one `.sql` fixture does not describe its size. Python/Rust/Julia file counts are not provider counts.
 
+The current release overlay also includes **Go 1.26.10** for the internally built OIDC/Redis session gateway. Its retained upstream source and dependency delta live in [vendor/oauth2-proxy](../platform/industrial-data-platform/vendor/oauth2-proxy/); build, source/ELF/license verification and regressions live in [deploy/pilot/gateway](../platform/industrial-data-platform/deploy/pilot/gateway/). It contributes zero compute methods and keeps the four scientific runtimes distinct. Lock v2 binds seven built images to 21 services; the clean composed browser qualification remains the current release gate. Baseline file counts above are historical.
+
 ## Functional categories
 
 | ID / category | Capability and language | Baseline status | Input → output | Open completion boundary |

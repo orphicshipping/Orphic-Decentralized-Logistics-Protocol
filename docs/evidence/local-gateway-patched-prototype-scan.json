@@ -1,0 +1,20 @@
+{
+  "contract": "orphic.patched-gateway-prototype-scan.v1",
+  "generatedAt": "2026-10-28T03:51:06.797Z",
+  "imageId": "sha256:8c3820926424c647dbe0a4dec07b1ad1c440c7ff55d34250f5e050e5160f5425",
+  "high": 0,
+  "critical": 0,
+  "vulnerabilityIds": [],
+  "coverage": {
+    "osResults": 1,
+    "languageResults": 1,
+    "sbomComponents": 76
+  },
+  "reportSha256": "5199e75618a3b0474966af3691e9e5ceb1ba33ada5ff14a4bd0171fe0a8c0df1",
+  "sbomSha256": "f883f3e74c287960b4b490edc098849fe6173773c6bf0e795f73e56e826b9e71",
+  "sourceBuildProofSha256": "193f3e575213c873848cc084d536f9ee21158f19658cfcf3977cc1093936f669",
+  "result": "passed",
+  "limits": [
+    "Actual prototype image and source-input custody only; the workspace was dirty. A clean v2 seven-image release and complete browser/session/storage workflow are still pending."
+  ]
+}

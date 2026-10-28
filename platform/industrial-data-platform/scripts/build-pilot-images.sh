@@ -2,7 +2,10 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${repo_root}"
 compose_file="${repo_root}/deploy/pilot/compose.yml"
+unset DOCKER_HOST DOCKER_CONTEXT DOCKER_TLS DOCKER_TLS_VERIFY DOCKER_CERT_PATH
+docker() { command docker --host=unix:///var/run/docker.sock "$@"; }
 # Preserve the caller's registry identity and managed proxy configuration.
 # When unset, Docker already selects its normal per-user configuration.
 if [[ -n "${DOCKER_CONFIG:-}" ]]; then mkdir -p "${DOCKER_CONFIG}"; fi
@@ -28,13 +31,20 @@ normalize_build_proxy() {
   ' "${raw}"
 }
 
-if [[ -n "${HTTP_PROXY:-}" ]]; then export HTTP_PROXY="$(normalize_build_proxy "${HTTP_PROXY}")"; fi
-if [[ -n "${HTTPS_PROXY:-}" ]]; then export HTTPS_PROXY="$(normalize_build_proxy "${HTTPS_PROXY}")"; fi
-revision="$(git -C "${repo_root}" rev-parse --short=12 HEAD)"
-if [[ -n "$(git -C "${repo_root}" status --porcelain)" ]]; then revision="${revision}-dirty"; fi
+if [[ -n "${HTTP_PROXY:-}" ]]; then HTTP_PROXY="$(normalize_build_proxy "${HTTP_PROXY}")"; export HTTP_PROXY; fi
+if [[ -n "${HTTPS_PROXY:-}" ]]; then HTTPS_PROXY="$(normalize_build_proxy "${HTTPS_PROXY}")"; export HTTPS_PROXY; fi
+PILOT_BUILD_SOURCE_COMMIT="$(node --import tsx -e 'import { captureCleanReleaseSource } from "./src/pilot/release-source.ts"; process.stdout.write(captureCleanReleaseSource(process.cwd()).commit)')"
+export PILOT_BUILD_SOURCE_COMMIT
+revision="${PILOT_BUILD_SOURCE_COMMIT:0:12}"
 release="${PILOT_RELEASE:-${revision}}"
+if ! [[ "${release}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$ ]] || [[ "${release}" == *..* ]]; then
+  printf 'PILOT_RELEASE must be a bounded safe release name.\n' >&2
+  exit 2
+fi
 placeholder="sha256:$(printf '0%.0s' {1..64})"
 export PILOT_RELEASE="${release}"
+# Build only our named local gateway tag; deployment consumes its emitted ID.
+export PILOT_TWIN_AUTH_IMAGE="idp-pilot-gateway:${release}"
 export PILOT_OIDC_ISSUER="${PILOT_OIDC_ISSUER:-https://identity.invalid/}"
 export PILOT_OIDC_AUDIENCE="${PILOT_OIDC_AUDIENCE:-pilot-build}"
 export PILOT_OIDC_JWKS_URL="${PILOT_OIDC_JWKS_URL:-https://identity.invalid/.well-known/jwks.json}"
@@ -58,7 +68,7 @@ if ! [[ "${retry_seconds}" =~ ^[0-9]+$ ]] || (( retry_seconds > 60 )); then
   exit 2
 fi
 
-for service in app worker-node worker-python worker-rust worker-julia twin; do
+for service in app worker-node worker-python worker-rust worker-julia twin twin-auth; do
   built=false
   for (( attempt=1; attempt<=build_attempts; attempt+=1 )); do
     if docker compose -f "${compose_file}" build "${service}"; then
@@ -85,6 +95,7 @@ python="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-python:${rel
 rust="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-rust:${release}")"
 julia="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-julia:${release}")"
 twin="$(docker image inspect --format '{{.Id}}' "orphic-real-time-twin:${release}")"
+gateway="$(docker image inspect --format '{{.Id}}' "idp-pilot-gateway:${release}")"
 
 cat > "${repo_root}/deploy/pilot/.image-digests.env" <<EOF
 PILOT_APP_IMAGE_DIGEST=${app}
@@ -93,9 +104,10 @@ PILOT_PYTHON_IMAGE_DIGEST=${python}
 PILOT_RUST_IMAGE_DIGEST=${rust}
 PILOT_JULIA_IMAGE_DIGEST=${julia}
 PILOT_TWIN_IMAGE_DIGEST=${twin}
+PILOT_TWIN_AUTH_IMAGE=${gateway}
 EOF
 
-node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}" "${app}" "${node}" "${python}" "${rust}" "${julia}" "${twin}"
+node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}" "${app}" "${node}" "${python}" "${rust}" "${julia}" "${twin}" "${gateway}"
 cat > "${repo_root}/deploy/pilot/compose.images.yml" <<EOF
 services:
   app: { image: "${app}", build: null }
@@ -109,7 +121,15 @@ services:
   worker-julia: { image: "${julia}", build: null }
   kernel-julia: { image: "${julia}" }
   twin: { image: "${twin}", build: null }
+  twin-auth: { image: "${gateway}", build: null }
   outbox: { image: "${node}", build: null }
   install: { image: "${node}", build: null }
+  minio-init: { image: "${node}" }
+  kernel-socket-init: { image: "${node}" }
+  journal-init: { image: "${node}" }
+  object-backup: { image: "${node}" }
+  journal-backup: { image: "${node}" }
+  object-restore: { image: "${node}" }
+  r2-verify: { image: "${node}" }
 EOF
 printf 'Built release %s. Source deploy/pilot/.image-digests.env before installation.\n' "${release}"

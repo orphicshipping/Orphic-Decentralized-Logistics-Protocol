@@ -1,10 +1,16 @@
 import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
+import { RELEASE_IMAGE_NAMES, type ReleaseImageName } from "../src/pilot/release-readiness"
+import { captureCleanReleaseSource, assertReleaseSourceUnchanged } from "../src/pilot/release-source"
+import { publishReleaseEvidence } from "../src/pilot/release-artifacts"
+import { runLocalDocker, localDockerEnvironment, assertLocalReleaseImages } from "../src/pilot/local-docker"
+import { parseStrictJson } from "../src/pilot/strict-json"
 
-type ImageName = "app" | "node" | "python" | "rust" | "julia" | "twin"
+type ImageName = ReleaseImageName
 type ImageLock = {
   contract: string
   release: string
@@ -19,16 +25,17 @@ const forbidden = new Set([
 
 function main(): void {
   const root = process.cwd()
-  const lock = JSON.parse(fs.readFileSync(path.join(root, "deploy/pilot/image-lock.json"), "utf8")) as ImageLock
-  const head = git(root, ["rev-parse", "HEAD"])
-  if (lock.contract !== "pilot.image-lock.v1" || lock.source.dirty || lock.source.commit !== head || git(root, ["status", "--porcelain"])) {
+  const source = captureCleanReleaseSource(root), head = source.commit
+  const lockFile = path.join(root, "deploy/pilot/image-lock.json"), originalLock = fs.readFileSync(lockFile, "utf8")
+  const lock = parseStrictJson(originalLock) as ImageLock
+  if (lock.contract !== "pilot.image-lock.v2" || lock.source.dirty !== false || lock.source.commit !== head) {
     throw new Error("Image content verification requires a clean current-commit image lock.")
   }
 
-  const names: ImageName[] = ["app", "node", "python", "rust", "julia", "twin"]
-  const images = names.map((name) => {
-    const image = lock.images[name]
-    if (!/^sha256:[a-f0-9]{64}$/i.test(image)) throw new Error(`Invalid ${name} image ID.`)
+  const lockedImages = assertLocalReleaseImages(lock.images)
+  const images = RELEASE_IMAGE_NAMES.map((name) => {
+    const image = lockedImages[name]
+    if (name === "gateway") return { name, image, gateway: verifyGatewayImage(root, image) }
     const contentRoot = name === "twin" ? "/usr/share/nginx/html" : "/app"
     const entries = name === "twin" ? lines(runTwin(image, `ls -1A ${contentRoot} | sort`))
       : JSON.parse(runNode(image, `console.log(JSON.stringify(require("node:fs").readdirSync(${JSON.stringify(contentRoot)}).sort()))`)) as string[]
@@ -42,7 +49,7 @@ function main(): void {
     else runNode(image, requiredProbe)
     const workerImage = name === "node" || name === "python" || name === "rust" || name === "julia"
     if (workerImage) runNode(image, requiredProbe, "10002:10002")
-    const user = execFileSync("docker", ["image", "inspect", "--format", "{{.Config.User}}", image], { encoding: "utf8" }).trim()
+    const user = runLocalDocker(["image", "inspect", "--format", "{{.Config.User}}", image]).trim()
     if (user !== "app" && user !== "10001:10001" && user !== "10001" && !(name === "twin" && user === "101")) throw new Error(`${name} image has unexpected runtime user ${user || "root"}.`)
     // Runtime execution uses fixed installed providers. Global package-manager
     // payloads are build tools and must not enlarge the deployed attack surface.
@@ -87,10 +94,13 @@ function main(): void {
       adaptation: "forbidden-path and reverse-required-file checks over final container filesystems",
     },
     images,
+    sourceUnchangedAtCompletion: true,
     result: "passed",
   }
-  const outputPath = path.resolve(root, process.argv[2] || "evidence/pilot-image-content.json")
-  fs.writeFileSync(outputPath, `${JSON.stringify(evidence, null, 2)}\n`)
+  const outputPath = publishReleaseEvidence({ root, release: lock.release, kind: "image-content", evidence, output: process.argv[2], validateSource: () => {
+    assertReleaseSourceUnchanged(source)
+    if (fs.readFileSync(lockFile, "utf8") !== originalLock) throw new Error("Image lock changed during content qualification.")
+  } })
   console.log(JSON.stringify({ contract: evidence.contract, images: images.length, outputPath, result: evidence.result }))
 }
 
@@ -106,7 +116,7 @@ function twinFiles(): string[] {
     "/usr/share/nginx/html/index.html", "/usr/share/nginx/html/instrument-workbench.html"]
 }
 
-function workerFiles(name: Exclude<ImageName, "app" | "twin">): string[] {
+function workerFiles(name: Exclude<ImageName, "app" | "twin" | "gateway">): string[] {
   const files = [
     "/app/package.json", "/app/package-lock.json", "/app/tsconfig.json",
     "/app/scripts/run-pilot-worker.ts", "/app/scripts/run-kernel-executor.ts", "/app/scripts/run-node-kernel.ts", "/app/scripts/rehearse-pilot-runtime.ts",
@@ -126,19 +136,31 @@ function workerFiles(name: Exclude<ImageName, "app" | "twin">): string[] {
   return files.sort()
 }
 
+function verifyGatewayImage(root: string, image: string): unknown {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pilot-gateway-content-"))
+  try {
+    const output = path.join(directory, "verification.json")
+    execFileSync(process.execPath, [path.join(root, "deploy/pilot/gateway/verify-image.mjs"), "--image", image,
+      "--source-dir", path.join(root, "vendor/oauth2-proxy"), "--output", output], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024, env: localDockerEnvironment() })
+    const value = JSON.parse(fs.readFileSync(output, "utf8")) as { result?: string; imageId?: string }
+    if (value.result !== "passed" || value.imageId !== image) throw new Error("Gateway content proof does not match its locked image.")
+    return value
+  } finally { fs.rmSync(directory, { recursive: true, force: true }) }
+}
+
 function runTwin(image: string, command: string): string {
-  return execFileSync("docker", [
+  return runLocalDocker([
     "run", "--rm", "--network", "none", "--read-only",
     "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
     "--entrypoint", "/bin/sh", image, "-eu", "-c", command,
-  ], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 })
+  ], { maxBuffer: 4 * 1024 * 1024 })
 }
 
 function runNode(image: string, program: string, user?: string, modules = false): string {
-  return execFileSync("docker", ["run", "--rm", "--network", "none", "--read-only", "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
+  return runLocalDocker(["run", "--rm", "--network", "none", "--read-only", "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
     "--env", "TSX_DISABLE_CACHE=1", ...(user ? ["--user", user] : []), "--entrypoint", "/usr/local/bin/node", image,
     ...(modules ? ["--import", "tsx", "--input-type=module"] : []), "-e", program,
-  ], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 })
+  ], { maxBuffer: 4 * 1024 * 1024 })
 }
 
 function lines(value: string): string[] {
@@ -184,10 +206,6 @@ console.log(JSON.stringify({catalogMethods:expected.length,exactSourceBytes:true
 function shellPath(value: string): string {
   if (!/^\/[A-Za-z0-9._/-]+$/.test(value)) throw new Error(`Unsafe image path: ${value}`)
   return `'${value}'`
-}
-
-function git(root: string, args: string[]): string {
-  return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim()
 }
 
 try {

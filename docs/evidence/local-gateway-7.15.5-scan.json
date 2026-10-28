@@ -1,0 +1,58 @@
+{
+  "contract": "orphic.gateway-vendor-image-scan.v1",
+  "generatedAt": "2026-10-28T03:09:05.103205+00:00",
+  "imageReference": "quay.io/oauth2-proxy/oauth2-proxy:v7.15.5@sha256:8498b0d0ef0a7b29686414000a08aee467f02d0299c9ed1e006a8f33fc017916",
+  "imageId": "sha256:a593484f4f5708c85a62250eb9f5a042adb74904ad25c32aa31af9b57f287564",
+  "high": 5,
+  "critical": 0,
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-78669",
+      "package": "golang.org/x/net",
+      "installed": "v0.59.0",
+      "fixed": "0.60.0",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-111943",
+      "package": "stdlib",
+      "installed": "v1.26.8",
+      "fixed": "1.26.10, 1.27.3",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-78667",
+      "package": "stdlib",
+      "installed": "v1.26.8",
+      "fixed": "1.26.9, 1.27.2",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-78669",
+      "package": "stdlib",
+      "installed": "v1.26.8",
+      "fixed": "1.26.9, 1.27.2",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-97031",
+      "package": "stdlib",
+      "installed": "v1.26.8",
+      "fixed": "1.26.9, 1.27.2",
+      "severity": "HIGH"
+    }
+  ],
+  "os": {
+    "Family": "debian",
+    "Name": "13.7"
+  },
+  "resultClasses": [
+    "os-pkgs",
+    "lang-pkgs"
+  ],
+  "sbomComponents": 68,
+  "reportSha256": "aacd4f0b61a1ce79e00055feb0468e88e6b5b214b2717ee3c21c8c4892666ba5",
+  "sbomSha256": "87d005ca39a1847717e141a5f31b6991601fcf133cc36a882f26f82f3a187116",
+  "result": "blocked",
+  "limits": "Actual pinned vendor image HIGH/CRITICAL scan, identity, OS section and nonempty SBOM checks. No full-stack or general security qualification inferred."
+}

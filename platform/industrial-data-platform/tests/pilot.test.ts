@@ -355,8 +355,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
       `The ${runtime} supervisor and credential-free executor must deploy the same locked image ID.`,
     )
   }
-  assert.match(imageLockWriter, /images: \{ app, node, python, rust, julia, twin \}/, "The release lock must bind the twin image ID.")
-  assert.match(imageScanner, /\["app", "node", "python", "rust", "julia", "twin"\]/, "The twin must receive the same SBOM and vulnerability scan gate.")
+  assert.match(imageLockWriter, /images: \{ app, node, python, rust, julia, twin, gateway \}/, "The release lock must bind the applications and session gateway.")
+  assert.match(imageScanner, /RELEASE_IMAGE_NAMES\.map/, "Every required release image must receive the same SBOM and vulnerability scan gate.")
   assert.match(imageContentVerifier, /check-state-kernel-traces\.mjs/, "Final image checks must retain the pinned reference pattern.")
   assert.match(imageContentVerifier, /forbidden development paths/, "Final image checks must reject development-only content.")
   assert.match(imageContentVerifier, /requiredFiles/, "Final image checks must prove runtime-read files are present.")
@@ -367,7 +367,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(twinDockerfile, /VITE_TWIN_SESSION_MODE=gateway-session/, "The deployed twin must select the server-side OIDC session transport.")
   assert.match(compose, /TWIN_NODE_BASE_IMAGE:-node:24\.12\.0-alpine@sha256:/, "Compose must not replace the twin's pinned build default with a mutable tag.")
   assert.ok(compose.includes(`TWIN_NGINX_BASE_IMAGE:-${twinRuntimeDefault[1]}}`), "Compose must preserve the exact Dockerfile runtime pin.")
-  assert.match(compose, /oauth2-proxy\/oauth2-proxy:v7\.12\.0@sha256:[a-f0-9]{64}/, "The twin identity gateway must use an immutable multi-architecture image.")
+  assert.match(compose, /dockerfile: deploy\/pilot\/gateway\/Dockerfile/, "The session gateway must be built from retained patched source.")
+  assert.match(compose, /golang:1\.26\.10-trixie@sha256:[a-f0-9]{64}/, "The patched gateway toolchain must use an immutable source-build provider.")
   assert.match(compose, /--insecure-oidc-skip-nonce=false/, "The pinned gateway defaults to skipping OIDC nonce checks; the pilot must explicitly enforce them.")
   assert.match(compose, /--client-secret-file=\/run\/secrets\/twin_oidc_client_secret/, "The OIDC client secret must enter through a mounted secret file.")
   assert.match(compose, /--cookie-secret-file=\/run\/secrets\/twin_cookie_secret/, "The session cookie key must enter through a mounted secret file.")

@@ -1,0 +1,87 @@
+{
+  "contract": "orphic.seven-image-release-source-verification.v1",
+  "generatedAt": "2026-10-28T04:11:47.670685+00:00",
+  "baseCommit": "18fb63ad758ef207dcbb1ea498642c5f97e9ff29",
+  "sourceDirty": true,
+  "sourceHashes": {
+    "platform/industrial-data-platform/src/pilot/release-source.ts": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+    "platform/industrial-data-platform/src/pilot/local-docker.ts": "5d9f7b47b86667c3e270745f5f162e04fe06106c4c9d2679f84a208557af6b85",
+    "platform/industrial-data-platform/src/pilot/release-readiness.ts": "fb111cf9f5b1ce8d589465559b37e9e6e1ab5fdc1bb0a33c37d7ce8d43953d30",
+    "platform/industrial-data-platform/src/pilot/release-artifacts.ts": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916",
+    "platform/industrial-data-platform/src/pilot/image-scan-report.ts": "13e6e6b6a3dcd1e7d03fc7cdee973403581a062d066c615f938c3735c0f65987",
+    "platform/industrial-data-platform/scripts/build-pilot-images.sh": "fdbf4920c3f24fe0c944225f69138706341d6bcf5c81e3e43d025c7e1fa28ead",
+    "platform/industrial-data-platform/scripts/write-image-lock.ts": "961ad65e687c82a49ff052c5b2d31a248644ffcc09635d9247a94d34da6bd657",
+    "platform/industrial-data-platform/scripts/check-pilot-release.ts": "84ebb37ad44ec79abeaa73e2f73f7f2d1a03cd524ed4916bd70243912fa00187",
+    "platform/industrial-data-platform/scripts/scan-pilot-images.ts": "e940eb12b04d1b9cef209be325eb0003559289dd4f72903a808c81eb965c4676",
+    "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts": "a041d5e09bf488ee2c06128a2122fbf2936d0dfd3a046622482238f86cf68876",
+    "platform/industrial-data-platform/scripts/rehearse-pilot-images.ts": "8841da8eca2be75ee50cc964d84177840b3b53378039eddb1a2387b58b4a4540",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "ca8468db3b377b8529c3e7a9f688781793d9bd571749de260d274cd0b6bf8808",
+    "platform/industrial-data-platform/deploy/pilot/.env.pilot.example": "ac13c44d4c2040f158f062af8b5fe08c6b3369ada95e5853566ab9dfe73fb20b",
+    "platform/industrial-data-platform/package.json": "3f3dd6c8ed232d2e16b7b9ec711a267a1dac0babc409a08e5111ba4669b3b309",
+    "platform/industrial-data-platform/eslint.config.mjs": "d4ae2c23804017ac626ff8da185a5db5385c0133ff797c9125226b72e37764b4",
+    "scripts/rehearse-local-image-stack.ts": "a1e7e423ad6547bcdb32a1e7a2dcef964ee642ee99abec2891a05bba9278b3c1",
+    "scripts/local-stack-rehearsal/source-custody.ts": "5c40822c4addf2dc212da1285ca429e27e102f95af685a59066d48692297cca4"
+  },
+  "checks": [
+    {
+      "command": "node --import tsx --test [release-readiness, pilot, gateway-cookie-secret, rehearsal-source-custody, image-scan-report, release-artifacts, local-docker, runtime-image-lock-boundary]",
+      "exitCode": 0,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:gateway",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "scope": "Full backend"
+    },
+    {
+      "command": "tsc -p scripts/local-stack-rehearsal/tsconfig.json",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "scope": "Full backend; retained third-party source excluded from TypeScript lint and qualified by its pinned Go build/tests"
+    },
+    {
+      "command": "bash -n scripts/build-pilot-images.sh",
+      "exitCode": 0
+    }
+  ],
+  "logsSha256": {
+    "/tmp/orphic-seven-image-source-frozen-tests.log": "3d8fb782d027ac853c71ce25cc1002fc14c9021e083fa61a31d3df288d8662f2",
+    "/tmp/orphic-seven-image-source-frozen-gateway-tests.log": "575199f833ca81b96ca554491fc0a6f9750e1065a8efce519f4e35f790718791",
+    "/tmp/orphic-seven-image-source-frozen-eslint.log": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576"
+  },
+  "independentReviewSha256": "c8de747b34927fc4b3de0ad017c942b1bb6c37f085eae30572aad0bcde17cea5",
+  "resolvedLocalGaps": [
+    "Redis cookie-secret-file ticket signing defect in upstream vendor version.",
+    "Explicit OIDC nonce checking and genuine-CSRF/wrong-nonce executable qualification.",
+    "Five HIGH Go/xnet findings eliminated in actual internal gateway prototype.",
+    "Version2 seven-image lock and twenty-one source-built service bindings.",
+    "Immutable syntax/physical ID checks before runtime/content execution.",
+    "Missing or mismatched scan results cannot become zero-finding receipts.",
+    "Pinned local Docker socket, managed config preservation, advisory DB identity and fresh source checks.",
+    "Source-safe exclusive receipt publication and unique ignored default outputs."
+  ],
+  "newGatewayPrototype": {
+    "imageId": "sha256:8c3820926424c647dbe0a4dec07b1ad1c440c7ff55d34250f5e050e5160f5425",
+    "high": 0,
+    "critical": 0,
+    "sourceDirty": true,
+    "sourceInputProof": "docs/evidence/local-gateway-source-build-2026-10-28.json"
+  },
+  "limits": [
+    "Source and prototype evidence only; clean seven-image build/content/99fixtures/process/startup/scans and complete browser/session/storage/recovery workflow remain unexecuted for this new source.",
+    "Historical six-image receipts and failed stack attempts retain their original source identity and result.",
+    "No general security certification, production operating authority, field/hardware/scientific or zero-failure guarantee."
+  ]
+}

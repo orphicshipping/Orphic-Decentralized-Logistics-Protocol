@@ -4,11 +4,12 @@ import { assessReleaseReadiness, parseReleaseOverlay, RELEASE_IMAGE_NAMES, RELEA
 
 function fixture() {
   const images = Object.fromEntries(RELEASE_IMAGE_NAMES.map((name, index) => [name, `sha256:${String(index + 1).repeat(64)}`]))
-  return { head: "a".repeat(40), dirty: false, lock: { contract: "pilot.image-lock.v1", source: { commit: "a".repeat(40), dirty: false }, images },
+  return { head: "a".repeat(40), dirty: false, lock: { contract: "pilot.image-lock.v2", source: { commit: "a".repeat(40), dirty: false }, images },
     availableImages: Object.values(images), overlayImages: Object.fromEntries(Object.entries(RELEASE_SERVICES).map(([service, name]) => [service, images[name]])) }
 }
-test("all six locally available current-source images and thirteen service bindings are required", () => {
+test("all seven current-source images and twenty-one service bindings are required", () => {
   const request = fixture(), before = structuredClone(request), result = assessReleaseReadiness(request)
+  assert.equal(RELEASE_IMAGE_NAMES.length, 7); assert.equal(Object.keys(RELEASE_SERVICES).length, 21)
   assert.equal(result.status, "READY_FOR_REHEARSAL"); assert.equal(result.productionAuthorized, false)
   assert.deepEqual(result.issues, []); assert.deepEqual(request, before)
 })
@@ -29,6 +30,7 @@ test("missing dirty stale malformed and zero-image locks cannot authorize launch
     (x: ReturnType<typeof fixture>) => { x.lock.source.commit = "b".repeat(40) },
     (x: ReturnType<typeof fixture>) => { x.lock.images.node = `sha256:${"0".repeat(64)}` },
     (x: ReturnType<typeof fixture>) => { x.lock.images.node = "$(arbitrary-command)" },
+    (x: ReturnType<typeof fixture>) => { x.lock.contract = "pilot.image-lock.v1" },
   ]) { const input = fixture(); mutation(input); assert.equal(assessReleaseReadiness(input).status, "BLOCKED") }
   assert.equal(assessReleaseReadiness({ ...fixture(), lock: null }).status, "BLOCKED")
 })

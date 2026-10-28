@@ -6467,6 +6467,24 @@
       "evidence": "docs/evidence/local-images-144739f-qualification.json",
       "corrections": "docs/LOCAL-IMAGE-QUALIFICATION.md",
       "limits": "Auxiliary vendor images, remaining bindings, scanner hardening, signatures and the whole browser path remain separate local gates. Julia package vulnerability coverage is not implied by SBOM inventory."
+    },
+    "gatewaySourceBuild": {
+      "status": "prototype_qualified_clean_seven_image_release_pending",
+      "language": "Go",
+      "version": "v7.15.5-orphic.1",
+      "toolchain": "go1.26.10",
+      "patchedDependency": "golang.org/x/net v0.60.0",
+      "workloadMethodsAdded": 0,
+      "runtimeComputeFamilies": 4,
+      "source": "platform/industrial-data-platform/vendor/oauth2-proxy/orphic-source.json",
+      "buildAndVerification": "platform/industrial-data-platform/deploy/pilot/gateway",
+      "prototypeImage": "sha256:8c3820926424c647dbe0a4dec07b1ad1c440c7ff55d34250f5e050e5160f5425",
+      "high": 0,
+      "critical": 0,
+      "imageLockContract": "pilot.image-lock.v2",
+      "builtImagesRequired": 7,
+      "sourceBuiltServiceBindings": 21,
+      "limits": "Prototype used source inputs from a dirty integration workspace. Its source/runtime/license/scan proof does not qualify the new clean seven-image release or valid browser session."
     }
   },
   "localDependencyQueue": [

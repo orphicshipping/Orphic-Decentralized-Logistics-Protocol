@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.release-evidence-publication-fix.v1",
+  "generatedAt": "2026-10-28T03:43:25.282402+00:00",
+  "sourceCommit": "18fb63ad758ef207dcbb1ea498642c5f97e9ff29",
+  "sourceDirty": true,
+  "writeSet": {
+    "platform/industrial-data-platform/src/pilot/release-artifacts.ts": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916",
+    "platform/industrial-data-platform/tests/release-artifacts.test.ts": "29fb79577668b7c3f5b7aaa2559f64064d6cf1266fc4d265cd2c0c5f2b8cf19a"
+  },
+  "api": "publishReleaseEvidence({root,release,kind,evidence,output?,validateSource:()=>void}):string",
+  "behavior": [
+    "Fresh mode0600 UUID receipt under ignored deploy/pilot/reports/<bounded release> by default; source root may be a nested backend, policy covers its entire Git top level",
+    "Explicit outputs resolve against caller root and may be outside the repository; in-repository outputs must be untracked and ignored",
+    "Parent symlinks/non-directories and linked/nonregular/existing targets refused; fixed Git arguments use -- and literal path semantics only for ls-files (check-ignore does not support literal pathspec magic)",
+    "Exclusive no-follow file creation, fsync, before/after synchronous source checks, inode/bytes validation, and cleanup of only this newly created receipt on failure",
+    "No call-site changes and no release authorization: caller still supplies exact source/lock checks"
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/release-artifacts.test.ts",
+      "exitCode": 0,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "scope": "Full backend project"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js src/pilot/release-artifacts.ts tests/release-artifacts.test.ts",
+      "exitCode": 0
+    }
+  ],
+  "artifacts": {
+    "/tmp/orphic-release-artifacts-tests.log": "78b7ed0ef09cdc54095af023ab86a9a7abcec197ecbb72204f761394ff3e69b5",
+    "/tmp/orphic-release-artifacts-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-release-artifacts-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": [
+    "Tests use disposable local Git repositories and private files only; no Docker, shared database, network or external credentials",
+    "Root-owned content/runtime/scanner call-site wiring and integrated requalification are pending",
+    "Actual seven-image build, runtime/guardian/content and complete composed stack qualification are not established by this source helper",
+    "This agent authored these two files; this is implementation verification, not an independent review of its own code"
+  ],
+  "committed": false
+}

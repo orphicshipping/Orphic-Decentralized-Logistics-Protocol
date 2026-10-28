@@ -17,7 +17,7 @@ function fixture() {
   write(harness, 'package.json', '{"type":"module"}\n')
   write(harness, `${backend}/package.json`, '{"name":"source-fixture","type":"module"}\n')
   write(harness, `${backend}/package-lock.json`, '{"lockfileVersion":3}\n')
-  const modules = ['src/pilot/operations-rehearsal.ts', 'src/pilot/governed-compute.ts', 'src/pilot/approval.ts', 'src/pilot/rehearsal.ts', 'tests/catalog-public-fixture.ts']
+  const modules = ['src/pilot/operations-rehearsal.ts', 'src/pilot/governed-compute.ts', 'src/pilot/approval.ts', 'src/pilot/rehearsal.ts', 'tests/catalog-public-fixture.ts', 'src/pilot/release-readiness.ts']
   for (const file of modules) write(harness, `${backend}/${file}`, 'export const marker = "APPLICATION_SOURCE";\n')
   write(harness, `${backend}/src/pilot/transitive.ts`, 'export const marker = "TRANSITIVE_SOURCE";\n')
   git(harness, 'add', '.'); git(harness, 'commit', '--no-gpg-sign', '-m', 'Application fixture')
@@ -26,7 +26,7 @@ function fixture() {
   write(harness, `${backend}/src/pilot/approval.ts`, 'export const marker = "LATER_HARNESS_CHECKOUT";\n')
   write(harness, 'test-driver.txt', 'separately versioned qualification implementation\n')
   git(harness, 'add', '.'); git(harness, 'commit', '--no-gpg-sign', '-m', 'Later qualification fixture')
-  const lock = { contract: 'pilot.image-lock.v1', source: { commit, dirty: false } }
+  const lock = { contract: 'pilot.image-lock.v2', source: { commit, dirty: false } }
   return { directory, harness, application, lock, git, write, backend, close: () => fs.rmSync(directory, { recursive: true, force: true }) }
 }
 
@@ -40,6 +40,7 @@ test('separate clean qualification and application versions retain original imag
     verifyRehearsalSource(captured)
     assert.throws(() => captureRehearsalSource(f.harness, f.harness, f.lock), /original image-source/)
     assert.throws(() => captureRehearsalSource(f.harness, f.application, { ...f.lock, source: { ...f.lock.source, dirty: true } }))
+    assert.throws(() => captureRehearsalSource(f.harness, f.application, { ...f.lock, contract: 'pilot.image-lock.v1' }), /seven-image/)
     await assert.rejects(importApplicationInput(captured, '../outside' as never), /fixed application/)
   } finally { f.close() }
 })

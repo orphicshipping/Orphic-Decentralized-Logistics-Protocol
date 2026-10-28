@@ -1,0 +1,1615 @@
+{
+  "contract": "orphic/oauth2-proxy-source/v1",
+  "version": "v7.15.5-orphic.1",
+  "upstream": {
+    "repository": "https://github.com/oauth2-proxy/oauth2-proxy",
+    "version": "v7.15.5",
+    "commit": "bea3f04bf87b93f5354f392fe2216a88e6031350",
+    "archiveUrl": "https://codeload.github.com/oauth2-proxy/oauth2-proxy/tar.gz/bea3f04bf87b93f5354f392fe2216a88e6031350",
+    "archiveSha256": "4b62ea81dce2014981fa62e19cf1c2c03400de1c3e6a8107b57cc6190285e133",
+    "license": "MIT"
+  },
+  "selection": {
+    "included": "Root Go source/tests, go.mod/go.sum, LICENSE, pkg/, providers/, static/ and testdata/; exact unchanged bytes except the declared dependency lock delta and new regression.",
+    "excluded": "Git metadata, node tooling, deployment examples, documentation, unrelated build/CI/editor configuration."
+  },
+  "dependencyDelta": [
+    {
+      "module": "golang.org/x/net",
+      "from": "v0.59.0",
+      "to": "v0.60.0",
+      "sum": "h1:79p50tfZlm0J9YfoDsSi639qSXNGVwEzOPLCxM2FsYU=",
+      "goModSum": "h1:2DA/G1UfVbCpQPeWTmMPGY7Cs2PkBkwu743bVX5PIVg=",
+      "reason": "CVE-2026-78669; no other module version changes.",
+      "checksumSource": "https://sum.golang.org/lookup/golang.org/x/net@v0.60.0"
+    }
+  ],
+  "toolchain": {
+    "goVersion": "go1.26.10",
+    "reason": "Replace vulnerable Go1.26.8 standard library in the official v7.15.5 image.",
+    "image": "docker.io/library/golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7",
+    "amd64ManifestDigest": "sha256:3eca740eb349175cc59f462d409fc324a8239ab3ffdf73d8e63175a041c08b6b",
+    "officialSdkUrl": "https://go.dev/dl/go1.26.10.linux-amd64.tar.gz",
+    "officialSdkSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+    "mirrors": [
+      "mirror.gcr.io/library/golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7"
+    ]
+  },
+  "runtime": {
+    "image": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+    "uid": 65532,
+    "gid": 65532,
+    "platform": "linux/amd64",
+    "cgoEnabled": false
+  },
+  "requiredFlags": [
+    "http-address",
+    "provider",
+    "insecure-oidc-skip-nonce",
+    "oidc-issuer-url",
+    "client-id",
+    "client-secret-file",
+    "redirect-url",
+    "relative-redirect-url",
+    "scope",
+    "email-domain",
+    "code-challenge-method",
+    "proxy-prefix",
+    "reverse-proxy",
+    "upstream",
+    "session-store-type",
+    "redis-connection-url",
+    "pass-access-token",
+    "set-xauthrequest",
+    "pass-authorization-header",
+    "pass-basic-auth",
+    "pass-user-headers",
+    "cookie-name",
+    "cookie-path",
+    "cookie-secret-file",
+    "cookie-secure",
+    "cookie-httponly",
+    "cookie-samesite",
+    "cookie-expire",
+    "cookie-refresh",
+    "skip-provider-button",
+    "silence-ping-logging"
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "89807acf2309bd285f033404ee78581602f3cd9b819a16ac2f0e5f60ff4a473e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "89807acf2309bd285f033404ee78581602f3cd9b819a16ac2f0e5f60ff4a473e"
+    },
+    {
+      "path": "go.mod",
+      "sha256": "3613d61ab754ad14a47c33825074cb7352d9453be0ebacffd9cd5a363479f283",
+      "disposition": "modified-upstream",
+      "upstreamSha256": "858d50b13c17fbbef51eca9faeceeba8bf2e998ccfbc23ea197d67790026c7db"
+    },
+    {
+      "path": "go.sum",
+      "sha256": "6b366d69b080a627a2386dfabc19f2cab393c01dcb2fbaba09628f96d057b038",
+      "disposition": "modified-upstream",
+      "upstreamSha256": "f3fa01cd1a206a86974cb5944bf7f3ed9b729506ae99b1a04ae81ff7e3e4b92f"
+    },
+    {
+      "path": "main.go",
+      "sha256": "121400b2295d5e0e30247f381a0845dd5748c6172298d8855515aaca2d02ebf0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "121400b2295d5e0e30247f381a0845dd5748c6172298d8855515aaca2d02ebf0"
+    },
+    {
+      "path": "main_suite_test.go",
+      "sha256": "f91d3594f95152155d309a1be64649d554d7ef284341e65be2e89e03049056b5",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "f91d3594f95152155d309a1be64649d554d7ef284341e65be2e89e03049056b5"
+    },
+    {
+      "path": "main_test.go",
+      "sha256": "2e278cc7f282994415e04ebe79d1f700c0fd4fc346f77eb1261d9e1d3057a031",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2e278cc7f282994415e04ebe79d1f700c0fd4fc346f77eb1261d9e1d3057a031"
+    },
+    {
+      "path": "oauthproxy.go",
+      "sha256": "0a583584f38d6a4f5603b8d1febcd54a4570495f2854e040e029e59176cde1de",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0a583584f38d6a4f5603b8d1febcd54a4570495f2854e040e029e59176cde1de"
+    },
+    {
+      "path": "oauthproxy_test.go",
+      "sha256": "00bb6621ce804c03384679c2abdff2fbb6c522f6ead5fce96244562762d02fcd",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "00bb6621ce804c03384679c2abdff2fbb6c522f6ead5fce96244562762d02fcd"
+    },
+    {
+      "path": "pkg/apis/ip/interfaces.go",
+      "sha256": "5563270cabfc8dee86557a77f2f79f3146d8b6dbbb626820166f5c748171205c",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5563270cabfc8dee86557a77f2f79f3146d8b6dbbb626820166f5c748171205c"
+    },
+    {
+      "path": "pkg/apis/middleware/middleware_suite_test.go",
+      "sha256": "332696e147dfb804bb06ab6bcc1c83aecdefcefb8bfa6759c5e0081440d26752",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "332696e147dfb804bb06ab6bcc1c83aecdefcefb8bfa6759c5e0081440d26752"
+    },
+    {
+      "path": "pkg/apis/middleware/scope.go",
+      "sha256": "28ca38fc4d01eaf0f80221fc20af9f58704a9648228b13d5b49024b5245f821b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "28ca38fc4d01eaf0f80221fc20af9f58704a9648228b13d5b49024b5245f821b"
+    },
+    {
+      "path": "pkg/apis/middleware/scope_test.go",
+      "sha256": "b711c401031d80ffae78fda37a77e26141e69050497fc0fd77335061e9bd09c1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b711c401031d80ffae78fda37a77e26141e69050497fc0fd77335061e9bd09c1"
+    },
+    {
+      "path": "pkg/apis/middleware/session.go",
+      "sha256": "9420476214a234d5eee935ac52d51e95f04bb290fd9f655d92f55933a361527e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9420476214a234d5eee935ac52d51e95f04bb290fd9f655d92f55933a361527e"
+    },
+    {
+      "path": "pkg/apis/options/alpha_options.go",
+      "sha256": "810a7f1c4a1d3101f538d8d96ae572ebc367ec62b0db14cf86ee824acc4e4ffd",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "810a7f1c4a1d3101f538d8d96ae572ebc367ec62b0db14cf86ee824acc4e4ffd"
+    },
+    {
+      "path": "pkg/apis/options/app.go",
+      "sha256": "9276cdefebf2790d6a4b95b0da90f66c23b6c58078ebd753f492cbf5e2ee06bf",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9276cdefebf2790d6a4b95b0da90f66c23b6c58078ebd753f492cbf5e2ee06bf"
+    },
+    {
+      "path": "pkg/apis/options/cookie.go",
+      "sha256": "acb7a14ebb2df6e3387d91f62aff4fd4a24415dfa8742a17047d583a4aef1042",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "acb7a14ebb2df6e3387d91f62aff4fd4a24415dfa8742a17047d583a4aef1042"
+    },
+    {
+      "path": "pkg/apis/options/cookie_test.go",
+      "sha256": "d840b85026863d07087560db779dbbb4ce711c09f139f2c4e3c3c527c844be74",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d840b85026863d07087560db779dbbb4ce711c09f139f2c4e3c3c527c844be74"
+    },
+    {
+      "path": "pkg/apis/options/doc.go",
+      "sha256": "8ab75891976b8a0b70c3bfc0cdcc76aaf43841a774626a2e73af810abcdb6d39",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "8ab75891976b8a0b70c3bfc0cdcc76aaf43841a774626a2e73af810abcdb6d39"
+    },
+    {
+      "path": "pkg/apis/options/header.go",
+      "sha256": "953e87085b5f72ed334b64f554548c828aa00ed2ac61548175348edaf8e4ee56",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "953e87085b5f72ed334b64f554548c828aa00ed2ac61548175348edaf8e4ee56"
+    },
+    {
+      "path": "pkg/apis/options/hooks.go",
+      "sha256": "97792a5f4367fb3142814d0e52354ec49a9bfd03bc55d4b1c4a8f661a1292158",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "97792a5f4367fb3142814d0e52354ec49a9bfd03bc55d4b1c4a8f661a1292158"
+    },
+    {
+      "path": "pkg/apis/options/hooks_test.go",
+      "sha256": "5bc8a075665b7d14ec866df4f17e09f29095f49eed21c38b8e73710e51aa30db",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5bc8a075665b7d14ec866df4f17e09f29095f49eed21c38b8e73710e51aa30db"
+    },
+    {
+      "path": "pkg/apis/options/legacy_options.go",
+      "sha256": "0beb1231dbe0bd4c5891d5ffa87984748b655e58d2431dfc30e7da7767f78c6f",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0beb1231dbe0bd4c5891d5ffa87984748b655e58d2431dfc30e7da7767f78c6f"
+    },
+    {
+      "path": "pkg/apis/options/legacy_options_test.go",
+      "sha256": "72f862dca2795b33e6a5e389edd8ea17bb8a49de7be1886442dbac5caf815420",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "72f862dca2795b33e6a5e389edd8ea17bb8a49de7be1886442dbac5caf815420"
+    },
+    {
+      "path": "pkg/apis/options/load.go",
+      "sha256": "730bacc5a60865201b58cf04e9e2a2b9333ee6173072691b8a685222df0132cd",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "730bacc5a60865201b58cf04e9e2a2b9333ee6173072691b8a685222df0132cd"
+    },
+    {
+      "path": "pkg/apis/options/load_test.go",
+      "sha256": "35f63c248d326e54f9be1c4d6fa497ca8d54f1e6f2224019b4a62b46ce76e261",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "35f63c248d326e54f9be1c4d6fa497ca8d54f1e6f2224019b4a62b46ce76e261"
+    },
+    {
+      "path": "pkg/apis/options/logging.go",
+      "sha256": "5d596343c1bef71d510b24103d8fd4159c8531fdbbeabb8d99307af852e208f5",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5d596343c1bef71d510b24103d8fd4159c8531fdbbeabb8d99307af852e208f5"
+    },
+    {
+      "path": "pkg/apis/options/login_url_parameters.go",
+      "sha256": "96be5057f6798d7808540f24eadc2856e0b8fd83da7a33fa8779c2bec3c67782",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "96be5057f6798d7808540f24eadc2856e0b8fd83da7a33fa8779c2bec3c67782"
+    },
+    {
+      "path": "pkg/apis/options/options.go",
+      "sha256": "e498e69c9160982ec2a522afffd565b721de41a2b69af5f55ed5f83392e14c55",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e498e69c9160982ec2a522afffd565b721de41a2b69af5f55ed5f83392e14c55"
+    },
+    {
+      "path": "pkg/apis/options/options_suite_test.go",
+      "sha256": "9ee9e8205b8e88bc0331aa145f41379ac74bbbae52e88c622325f055f2cacff2",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9ee9e8205b8e88bc0331aa145f41379ac74bbbae52e88c622325f055f2cacff2"
+    },
+    {
+      "path": "pkg/apis/options/providers.go",
+      "sha256": "d1c0bec88bc9ea663181334fe8e5efcc49a56c650f13dbf37c8aa1c9009683e7",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d1c0bec88bc9ea663181334fe8e5efcc49a56c650f13dbf37c8aa1c9009683e7"
+    },
+    {
+      "path": "pkg/apis/options/secret_source.go",
+      "sha256": "b0373ceebf2d6943f7fed1ab11c012a93aedf6f4e6f586413730c16bb6ab745b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b0373ceebf2d6943f7fed1ab11c012a93aedf6f4e6f586413730c16bb6ab745b"
+    },
+    {
+      "path": "pkg/apis/options/server.go",
+      "sha256": "29ba7013d6d70fd30e6c5418f98443ba8a5c915ae8495b519f08c85c40dcd6ee",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "29ba7013d6d70fd30e6c5418f98443ba8a5c915ae8495b519f08c85c40dcd6ee"
+    },
+    {
+      "path": "pkg/apis/options/sessions.go",
+      "sha256": "4e97fa5d4964a5e0441906c9e2f71b1f99e40349726c3a1c57f72da9193f09b1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "4e97fa5d4964a5e0441906c9e2f71b1f99e40349726c3a1c57f72da9193f09b1"
+    },
+    {
+      "path": "pkg/apis/options/testutil/options_matcher.go",
+      "sha256": "78df4c45c2bab22d1bf62ede872445c0f77314415c82bc3a43f7494f39325aaf",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "78df4c45c2bab22d1bf62ede872445c0f77314415c82bc3a43f7494f39325aaf"
+    },
+    {
+      "path": "pkg/apis/options/testutil/options_matcher_test.go",
+      "sha256": "494e510ec5ba4ce33006bc133a3134687b03d48e3fc9460e97581390a289174b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "494e510ec5ba4ce33006bc133a3134687b03d48e3fc9460e97581390a289174b"
+    },
+    {
+      "path": "pkg/apis/options/upstreams.go",
+      "sha256": "d50715db496b476d477593eaa60d9d4c31272e2f89b6715cc1001cfb6166a95f",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d50715db496b476d477593eaa60d9d4c31272e2f89b6715cc1001cfb6166a95f"
+    },
+    {
+      "path": "pkg/apis/options/util/util.go",
+      "sha256": "b6ca461c7c2b87d6a94963ffd3f3130dd4562ebb190bb186108c793e5cec66c4",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b6ca461c7c2b87d6a94963ffd3f3130dd4562ebb190bb186108c793e5cec66c4"
+    },
+    {
+      "path": "pkg/apis/options/util/util_suite_test.go",
+      "sha256": "b1a27a77432c83e53c6b121c3231d7aebdcb277d53b1585230d67db65e285990",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b1a27a77432c83e53c6b121c3231d7aebdcb277d53b1585230d67db65e285990"
+    },
+    {
+      "path": "pkg/apis/options/util/util_test.go",
+      "sha256": "c86be8030d52072a766e56a8b593a117f72d23b470a60accf88963e5fa876f95",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c86be8030d52072a766e56a8b593a117f72d23b470a60accf88963e5fa876f95"
+    },
+    {
+      "path": "pkg/apis/sessions/interfaces.go",
+      "sha256": "18000664b94a89a55bd90efbf5f08212e0e84008c60868e1c559e11cb2f824c0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "18000664b94a89a55bd90efbf5f08212e0e84008c60868e1c559e11cb2f824c0"
+    },
+    {
+      "path": "pkg/apis/sessions/lock.go",
+      "sha256": "ea20b6b6edfcc68f45e8ef6d9a9a35800d981c5fc893d15842131bc888b953b5",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ea20b6b6edfcc68f45e8ef6d9a9a35800d981c5fc893d15842131bc888b953b5"
+    },
+    {
+      "path": "pkg/apis/sessions/session_state.go",
+      "sha256": "26de599ebe948d5e2facceb5cc51fe30aabf05958fa84b1af1a47a4c671f27f8",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "26de599ebe948d5e2facceb5cc51fe30aabf05958fa84b1af1a47a4c671f27f8"
+    },
+    {
+      "path": "pkg/apis/sessions/session_state_test.go",
+      "sha256": "0477933d930496ec9ee1f2ff5c2501aa7a3a4d7a89954376bddd4b925ab6254d",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0477933d930496ec9ee1f2ff5c2501aa7a3a4d7a89954376bddd4b925ab6254d"
+    },
+    {
+      "path": "pkg/app/pagewriter/default_logo.svg",
+      "sha256": "8c683a5552ec503f9f46a3664efe69f81b26f4cd6c8b48dbe5d6d6860fb4f25b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "8c683a5552ec503f9f46a3664efe69f81b26f4cd6c8b48dbe5d6d6860fb4f25b"
+    },
+    {
+      "path": "pkg/app/pagewriter/error.html",
+      "sha256": "0612766e55eae8f138b5552c8c4e03755e434d7179e2a4863617be88d7d04a7a",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0612766e55eae8f138b5552c8c4e03755e434d7179e2a4863617be88d7d04a7a"
+    },
+    {
+      "path": "pkg/app/pagewriter/error_page.go",
+      "sha256": "33091d3932bb1de6de1448e394ba05907ce2e1f7cdd6895701711220e593760d",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "33091d3932bb1de6de1448e394ba05907ce2e1f7cdd6895701711220e593760d"
+    },
+    {
+      "path": "pkg/app/pagewriter/error_page_test.go",
+      "sha256": "107202cbc38585b3236c2c6fe9b4e03b8a6fb465bc7a7e8dce9173f7a9196a72",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "107202cbc38585b3236c2c6fe9b4e03b8a6fb465bc7a7e8dce9173f7a9196a72"
+    },
+    {
+      "path": "pkg/app/pagewriter/pagewriter.go",
+      "sha256": "c41fb9f1d3230b01d7852bd6b296b576bace7c289753ef25e43679b883b1f47b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c41fb9f1d3230b01d7852bd6b296b576bace7c289753ef25e43679b883b1f47b"
+    },
+    {
+      "path": "pkg/app/pagewriter/pagewriter_suite_test.go",
+      "sha256": "bb0aa505d9105da4cfc3df3755ec872b77ebd0906d46427acd207898592902ce",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "bb0aa505d9105da4cfc3df3755ec872b77ebd0906d46427acd207898592902ce"
+    },
+    {
+      "path": "pkg/app/pagewriter/pagewriter_test.go",
+      "sha256": "6a2bbbf20c210151b0bc0fa2a35c80678d240459b235d42b6d7db74a4c414624",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "6a2bbbf20c210151b0bc0fa2a35c80678d240459b235d42b6d7db74a4c414624"
+    },
+    {
+      "path": "pkg/app/pagewriter/robots.txt",
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "pkg/app/pagewriter/sign_in.html",
+      "sha256": "13b4095eff1ce35bd1e21e4f76902dfbe98490345147d77a9fe013d561514cdc",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "13b4095eff1ce35bd1e21e4f76902dfbe98490345147d77a9fe013d561514cdc"
+    },
+    {
+      "path": "pkg/app/pagewriter/sign_in_page.go",
+      "sha256": "ff2556d850823cedd053dd3809b04ebe78ca3a37a8993a2adacd226472100c21",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ff2556d850823cedd053dd3809b04ebe78ca3a37a8993a2adacd226472100c21"
+    },
+    {
+      "path": "pkg/app/pagewriter/sign_in_page_test.go",
+      "sha256": "c2535d27046549c88fc6b679e7375b5d3cae613124601109ea1d141c9a27aab5",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c2535d27046549c88fc6b679e7375b5d3cae613124601109ea1d141c9a27aab5"
+    },
+    {
+      "path": "pkg/app/pagewriter/static_pages.go",
+      "sha256": "a3e5b71100924d4c780a4e42e909fe0abf5177f3fcc473ed374e04b258c8f9f6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a3e5b71100924d4c780a4e42e909fe0abf5177f3fcc473ed374e04b258c8f9f6"
+    },
+    {
+      "path": "pkg/app/pagewriter/static_pages_test.go",
+      "sha256": "79e3137873e2b38f8938ef7ad73ebbbf95807b41a399e5709eab88f4c578c565",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "79e3137873e2b38f8938ef7ad73ebbbf95807b41a399e5709eab88f4c578c565"
+    },
+    {
+      "path": "pkg/app/pagewriter/templates.go",
+      "sha256": "ed9179c6b1b63475eef711dd664054b7aacc78a1d731faa7df1024ba6c2f04c4",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ed9179c6b1b63475eef711dd664054b7aacc78a1d731faa7df1024ba6c2f04c4"
+    },
+    {
+      "path": "pkg/app/pagewriter/templates_test.go",
+      "sha256": "1b523a1a2c4c85f4341537b3bfd4760aa30694c6fc18b065d35679806b2739dd",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1b523a1a2c4c85f4341537b3bfd4760aa30694c6fc18b065d35679806b2739dd"
+    },
+    {
+      "path": "pkg/app/redirect/director.go",
+      "sha256": "babfed45bad56ccb15c34471202299b551b2e605372b2f4a71f5f21f9bdfbe00",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "babfed45bad56ccb15c34471202299b551b2e605372b2f4a71f5f21f9bdfbe00"
+    },
+    {
+      "path": "pkg/app/redirect/director_test.go",
+      "sha256": "9d164b08b11636313b0bf965fbfb0ff6d99deb3e63d422f880d645ca2d147672",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9d164b08b11636313b0bf965fbfb0ff6d99deb3e63d422f880d645ca2d147672"
+    },
+    {
+      "path": "pkg/app/redirect/getters.go",
+      "sha256": "d4453976feb20a914674f217db47170b543b2b7cf2fbff2659494c75a468245b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d4453976feb20a914674f217db47170b543b2b7cf2fbff2659494c75a468245b"
+    },
+    {
+      "path": "pkg/app/redirect/pagewriter_suite_test.go",
+      "sha256": "ebd6f1bddc55f72802547eea7524a56a9efef2a3927ded8aaf28fbfc88ad2742",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ebd6f1bddc55f72802547eea7524a56a9efef2a3927ded8aaf28fbfc88ad2742"
+    },
+    {
+      "path": "pkg/app/redirect/validator.go",
+      "sha256": "a6962f02719c2ba1dc3c40d76dc64e7146e0e8e8b29518c5141738e29336e983",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a6962f02719c2ba1dc3c40d76dc64e7146e0e8e8b29518c5141738e29336e983"
+    },
+    {
+      "path": "pkg/app/redirect/validator_test.go",
+      "sha256": "2981048922f1c78dd62e5d779684dfdf660762517f155dc14bb8bc0106a4f13a",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2981048922f1c78dd62e5d779684dfdf660762517f155dc14bb8bc0106a4f13a"
+    },
+    {
+      "path": "pkg/authentication/basic/basic_suite_test.go",
+      "sha256": "77bf66dc174b2b73ea77982fcaf385aaf9ac632e6163597cec3db5549b46a868",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "77bf66dc174b2b73ea77982fcaf385aaf9ac632e6163597cec3db5549b46a868"
+    },
+    {
+      "path": "pkg/authentication/basic/htpasswd.go",
+      "sha256": "80c75911ee86a595191ccfbd0dca8407026fde030055d8084cf1da87e0658747",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "80c75911ee86a595191ccfbd0dca8407026fde030055d8084cf1da87e0658747"
+    },
+    {
+      "path": "pkg/authentication/basic/htpasswd_test.go",
+      "sha256": "052f8a6e664073d1d7c61f8054e7d94737e831fb79db0ab3b642a8edefc320d0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "052f8a6e664073d1d7c61f8054e7d94737e831fb79db0ab3b642a8edefc320d0"
+    },
+    {
+      "path": "pkg/authentication/basic/test/htpasswd-bcrypt.txt",
+      "sha256": "51f8c11b8e9f64d8e957ec5fc7ba12d1db3de05a5d956ae25e7e6f7ad8866de8",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "51f8c11b8e9f64d8e957ec5fc7ba12d1db3de05a5d956ae25e7e6f7ad8866de8"
+    },
+    {
+      "path": "pkg/authentication/basic/test/htpasswd-mixed.txt",
+      "sha256": "d27e448bd7827ec2b23c7ada842869e904ec614cee395003e0e24c2f3719dd12",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d27e448bd7827ec2b23c7ada842869e904ec614cee395003e0e24c2f3719dd12"
+    },
+    {
+      "path": "pkg/authentication/basic/test/htpasswd-sha1.txt",
+      "sha256": "d2e4712b233158e76077d4eec7bc88ec88f861e688e5917ec81c8083110d1e16",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d2e4712b233158e76077d4eec7bc88ec88f861e688e5917ec81c8083110d1e16"
+    },
+    {
+      "path": "pkg/authentication/basic/validator.go",
+      "sha256": "efc059ee5c8b4edc9cf258f1d392cf59e35e412333d89f24377ba25b71ab83f3",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "efc059ee5c8b4edc9cf258f1d392cf59e35e412333d89f24377ba25b71ab83f3"
+    },
+    {
+      "path": "pkg/authentication/hmacauth/LICENSE.md",
+      "sha256": "9881c50acbc5316498c639b04ad5f1392822703a27b92a23ad446b121cddb273",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9881c50acbc5316498c639b04ad5f1392822703a27b92a23ad446b121cddb273"
+    },
+    {
+      "path": "pkg/authentication/hmacauth/hmacauth.go",
+      "sha256": "81fbf3c71f08d85ff43851c738de69b57effed06b816862198017407e95b3214",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "81fbf3c71f08d85ff43851c738de69b57effed06b816862198017407e95b3214"
+    },
+    {
+      "path": "pkg/authentication/hmacauth/hmacauth_test.go",
+      "sha256": "adc05615c9081ff67008c9039ff05c7585d6a3b11420dde9bdb6c2d5a47e44f8",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "adc05615c9081ff67008c9039ff05c7585d6a3b11420dde9bdb6c2d5a47e44f8"
+    },
+    {
+      "path": "pkg/cookies/cookies.go",
+      "sha256": "a3087c48995bd8ddc64ec32c0283d373bdcfd7b5aa3cc9a70a0fcf16c53e83d1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a3087c48995bd8ddc64ec32c0283d373bdcfd7b5aa3cc9a70a0fcf16c53e83d1"
+    },
+    {
+      "path": "pkg/cookies/cookies_suite_test.go",
+      "sha256": "6793dc94a3533dd36eed0910008e89544b6e25457b77af37c5f505ba529fb84e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "6793dc94a3533dd36eed0910008e89544b6e25457b77af37c5f505ba529fb84e"
+    },
+    {
+      "path": "pkg/cookies/cookies_test.go",
+      "sha256": "a0f55117664163d2b9f417eeeb2a77eceb01777802f353cfb0baa8565411dbc7",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a0f55117664163d2b9f417eeeb2a77eceb01777802f353cfb0baa8565411dbc7"
+    },
+    {
+      "path": "pkg/cookies/csrf.go",
+      "sha256": "1e89e50f7709a89a04358ee4f8003696581c04a77b7c9ebe24756828e29616ec",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1e89e50f7709a89a04358ee4f8003696581c04a77b7c9ebe24756828e29616ec"
+    },
+    {
+      "path": "pkg/cookies/csrf_per_request_test.go",
+      "sha256": "91d1abb3753fbb010675aae94e71db5bfa534adf0ab179fb63290d7a9f2e50a1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "91d1abb3753fbb010675aae94e71db5bfa534adf0ab179fb63290d7a9f2e50a1"
+    },
+    {
+      "path": "pkg/cookies/csrf_test.go",
+      "sha256": "6cf810d05eba646d35c5482434a680ebf370f2175766269de784b881d802d3c9",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "6cf810d05eba646d35c5482434a680ebf370f2175766269de784b881d802d3c9"
+    },
+    {
+      "path": "pkg/encryption/cipher.go",
+      "sha256": "5d56f389f17ac62608e632b1bd96b7038c96bc130d052e74c2270c3cc0e94e74",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5d56f389f17ac62608e632b1bd96b7038c96bc130d052e74c2270c3cc0e94e74"
+    },
+    {
+      "path": "pkg/encryption/cipher_test.go",
+      "sha256": "a244cd1a5ad1b9ce0dcc12752e0401bd2423428004932ecc1bb027f535d994c0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a244cd1a5ad1b9ce0dcc12752e0401bd2423428004932ecc1bb027f535d994c0"
+    },
+    {
+      "path": "pkg/encryption/nonce.go",
+      "sha256": "a8cb8f5f029ef17b76c295b92a88a1386c6195f1ea5ae4d75d858597ef8622ed",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a8cb8f5f029ef17b76c295b92a88a1386c6195f1ea5ae4d75d858597ef8622ed"
+    },
+    {
+      "path": "pkg/encryption/utils.go",
+      "sha256": "e52c5860c99815d05f0fe6d1262100ae74c7fc2cc3956508ac3fa3ab25a21afc",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e52c5860c99815d05f0fe6d1262100ae74c7fc2cc3956508ac3fa3ab25a21afc"
+    },
+    {
+      "path": "pkg/encryption/utils_test.go",
+      "sha256": "2422ced9e03f209f4fdc11c213ea1463d5aba482aa9dd1a4c12ed5cbec448328",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2422ced9e03f209f4fdc11c213ea1463d5aba482aa9dd1a4c12ed5cbec448328"
+    },
+    {
+      "path": "pkg/header/header_suite_test.go",
+      "sha256": "eb4c7179ba89afb3aaab6e3159c6054cfd59a32f3c7c698b1d0f4ea6c43d47c4",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "eb4c7179ba89afb3aaab6e3159c6054cfd59a32f3c7c698b1d0f4ea6c43d47c4"
+    },
+    {
+      "path": "pkg/header/injector.go",
+      "sha256": "90ba394f7089e80af56233ef33f6420198ae8a6c3d767a5bca1d3d70908fec0c",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "90ba394f7089e80af56233ef33f6420198ae8a6c3d767a5bca1d3d70908fec0c"
+    },
+    {
+      "path": "pkg/header/injector_test.go",
+      "sha256": "852f168f68dece8388702317b586c907edef826a099cccf775daa3f98f7e0cb9",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "852f168f68dece8388702317b586c907edef826a099cccf775daa3f98f7e0cb9"
+    },
+    {
+      "path": "pkg/ip/net_set.go",
+      "sha256": "0ca0bd12ed5be4bcbd74c69f3ab374802198e334bdf32ca9c774f3eab843288d",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0ca0bd12ed5be4bcbd74c69f3ab374802198e334bdf32ca9c774f3eab843288d"
+    },
+    {
+      "path": "pkg/ip/net_set_test.go",
+      "sha256": "7a56dd328da8c37bdec170cf0766a1827d8b0efc4c5d7b85a76e054f38a8d3f0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "7a56dd328da8c37bdec170cf0766a1827d8b0efc4c5d7b85a76e054f38a8d3f0"
+    },
+    {
+      "path": "pkg/ip/parse_ip_net.go",
+      "sha256": "409fd087dd26f94f9140062041e280184e76082593a289f0d0605e693ecac0ad",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "409fd087dd26f94f9140062041e280184e76082593a289f0d0605e693ecac0ad"
+    },
+    {
+      "path": "pkg/ip/parse_ip_net_test.go",
+      "sha256": "582dbc9777ba812cdab92e2f104b1ec16bef65f16c2e2cf6577af13716c73044",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "582dbc9777ba812cdab92e2f104b1ec16bef65f16c2e2cf6577af13716c73044"
+    },
+    {
+      "path": "pkg/ip/realclientip.go",
+      "sha256": "42358c80ead769a78d95df81550a9fcc84f4e1e9a660bbf7e5a647e506f00a2f",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "42358c80ead769a78d95df81550a9fcc84f4e1e9a660bbf7e5a647e506f00a2f"
+    },
+    {
+      "path": "pkg/ip/realclientip_test.go",
+      "sha256": "56e4282af374fe8f94717935c22a978c39473e593769691dceb6f5bbef173412",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "56e4282af374fe8f94717935c22a978c39473e593769691dceb6f5bbef173412"
+    },
+    {
+      "path": "pkg/logger/logger.go",
+      "sha256": "9f783a7ba04ff4d617b513fb315a8df4577b32b5dc2783caabbcef586933e392",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9f783a7ba04ff4d617b513fb315a8df4577b32b5dc2783caabbcef586933e392"
+    },
+    {
+      "path": "pkg/middleware/basic_session.go",
+      "sha256": "bb834dd3ddf74a16d29b8585b453e404cb95e291913128bbb5d97c37f1e56507",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "bb834dd3ddf74a16d29b8585b453e404cb95e291913128bbb5d97c37f1e56507"
+    },
+    {
+      "path": "pkg/middleware/basic_session_test.go",
+      "sha256": "ef9a85626176a4a59128126d463ca5b5cb0a120cdc7efa177a24d107d36bef06",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ef9a85626176a4a59128126d463ca5b5cb0a120cdc7efa177a24d107d36bef06"
+    },
+    {
+      "path": "pkg/middleware/headers.go",
+      "sha256": "4b9be8b300da53ca086fd35998fb4c10d41649f3e6a4267b82f8157e02b9aaea",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "4b9be8b300da53ca086fd35998fb4c10d41649f3e6a4267b82f8157e02b9aaea"
+    },
+    {
+      "path": "pkg/middleware/headers_test.go",
+      "sha256": "ad992e2b02164249a6328083b3130f9e5a1f8106bc7aa32d0e48f07e9afa55e9",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ad992e2b02164249a6328083b3130f9e5a1f8106bc7aa32d0e48f07e9afa55e9"
+    },
+    {
+      "path": "pkg/middleware/healthcheck.go",
+      "sha256": "87f77680a5aa9922079a625dcd6ef707b1722b34fcdacc37b362ffc2ebd77aef",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "87f77680a5aa9922079a625dcd6ef707b1722b34fcdacc37b362ffc2ebd77aef"
+    },
+    {
+      "path": "pkg/middleware/healthcheck_test.go",
+      "sha256": "c226cfc7a0ee86d1806294914a06bdc54703fe50923ab265a0a0b21498908364",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c226cfc7a0ee86d1806294914a06bdc54703fe50923ab265a0a0b21498908364"
+    },
+    {
+      "path": "pkg/middleware/jwt_session.go",
+      "sha256": "b30fcca829cd6f7f188e93ca9c0efd5618e3b5f79f0be3dab5b1ecec45f33452",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b30fcca829cd6f7f188e93ca9c0efd5618e3b5f79f0be3dab5b1ecec45f33452"
+    },
+    {
+      "path": "pkg/middleware/jwt_session_test.go",
+      "sha256": "bc53dcc349393d69721aea11de3ad4c32aab74a7fb7b77492b813f4560b63ab2",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "bc53dcc349393d69721aea11de3ad4c32aab74a7fb7b77492b813f4560b63ab2"
+    },
+    {
+      "path": "pkg/middleware/metrics.go",
+      "sha256": "51c675f4daf51f53f403be915902c6084bef86bfb54ed902de10044d2d2ed229",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "51c675f4daf51f53f403be915902c6084bef86bfb54ed902de10044d2d2ed229"
+    },
+    {
+      "path": "pkg/middleware/metrics_test.go",
+      "sha256": "5d94925581723ce7876708da8d05b4d1a3cfe948fd146e93c17d6908e9c0b36a",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5d94925581723ce7876708da8d05b4d1a3cfe948fd146e93c17d6908e9c0b36a"
+    },
+    {
+      "path": "pkg/middleware/middleware_suite_test.go",
+      "sha256": "3b9416493d81ecb7aba5a7e24a2ce7c1a3a07295601d224c79a921216ca3f09d",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "3b9416493d81ecb7aba5a7e24a2ce7c1a3a07295601d224c79a921216ca3f09d"
+    },
+    {
+      "path": "pkg/middleware/readynesscheck.go",
+      "sha256": "357ea9a6b47b656ef10be6a5f9a41325a1422cc5ea774b818b9881b212977a34",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "357ea9a6b47b656ef10be6a5f9a41325a1422cc5ea774b818b9881b212977a34"
+    },
+    {
+      "path": "pkg/middleware/readynesscheck_test.go",
+      "sha256": "a843b63f245028d98e0f02d9192dd97d58b5e0556015308a7bbd457f31b08729",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a843b63f245028d98e0f02d9192dd97d58b5e0556015308a7bbd457f31b08729"
+    },
+    {
+      "path": "pkg/middleware/redirect_to_https.go",
+      "sha256": "5452eb87d7cb68aa94ba6de83862525b964f5aefb617f32c508927cf951298e7",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5452eb87d7cb68aa94ba6de83862525b964f5aefb617f32c508927cf951298e7"
+    },
+    {
+      "path": "pkg/middleware/redirect_to_https_test.go",
+      "sha256": "55acfdec7f619fc103d989f226e7c0cbb5a20563faad3417bcbbc6b53a793483",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "55acfdec7f619fc103d989f226e7c0cbb5a20563faad3417bcbbc6b53a793483"
+    },
+    {
+      "path": "pkg/middleware/request_logger.go",
+      "sha256": "38e663df7c4d05dc0a0d8dfbfa59d372b936d1754d6993c36db1f6ab6eb7e202",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "38e663df7c4d05dc0a0d8dfbfa59d372b936d1754d6993c36db1f6ab6eb7e202"
+    },
+    {
+      "path": "pkg/middleware/request_logger_test.go",
+      "sha256": "599e3186172631efe81dd7353e54b4d77792a937b212995a4f93cdfe5b0f6549",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "599e3186172631efe81dd7353e54b4d77792a937b212995a4f93cdfe5b0f6549"
+    },
+    {
+      "path": "pkg/middleware/scope.go",
+      "sha256": "e77cc90e0bbec1cde5b433a0dbeb9a9f30c9c1ab924c3e963459cc6c547b95ee",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e77cc90e0bbec1cde5b433a0dbeb9a9f30c9c1ab924c3e963459cc6c547b95ee"
+    },
+    {
+      "path": "pkg/middleware/scope_test.go",
+      "sha256": "3d1bfdffa83e0e9f65c499433b8caca574e87abcedd7d8fa9d984a748ebdb8cd",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "3d1bfdffa83e0e9f65c499433b8caca574e87abcedd7d8fa9d984a748ebdb8cd"
+    },
+    {
+      "path": "pkg/middleware/session_utils.go",
+      "sha256": "1ede3ab6c693225f453ad63f2625e5cc5e9b400035df7d87bab1b6a47337357b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1ede3ab6c693225f453ad63f2625e5cc5e9b400035df7d87bab1b6a47337357b"
+    },
+    {
+      "path": "pkg/middleware/session_utils_test.go",
+      "sha256": "06a0888a37a7c8458c34944566a900f3068579c9c4d3497a5f9cb6b147deb614",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "06a0888a37a7c8458c34944566a900f3068579c9c4d3497a5f9cb6b147deb614"
+    },
+    {
+      "path": "pkg/middleware/stored_session.go",
+      "sha256": "9b8975b497407015b57ded0074a57ed07dad18a9c8d07dce425a1a9640049628",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9b8975b497407015b57ded0074a57ed07dad18a9c8d07dce425a1a9640049628"
+    },
+    {
+      "path": "pkg/middleware/stored_session_test.go",
+      "sha256": "60530f62aad424ecb6686e34577c0a77a0d8f88a85d539ebf027175288966c28",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "60530f62aad424ecb6686e34577c0a77a0d8f88a85d539ebf027175288966c28"
+    },
+    {
+      "path": "pkg/middleware/testdata/metrics/notfoundrequest.txt",
+      "sha256": "99d95b8dcbff33448f2bd3abcb338404706a2eee257dcf360994892e569a8172",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "99d95b8dcbff33448f2bd3abcb338404706a2eee257dcf360994892e569a8172"
+    },
+    {
+      "path": "pkg/middleware/testdata/metrics/successfulrequest.txt",
+      "sha256": "dc83006258485a5d13ce3a57aefe23fca935b2a89d53d0a7fb0fbda46ce8c0c5",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "dc83006258485a5d13ce3a57aefe23fca935b2a89d53d0a7fb0fbda46ce8c0c5"
+    },
+    {
+      "path": "pkg/providers/oidc/oidc_suite_test.go",
+      "sha256": "1c81aa0988245b7d20a48f25e02b5cfde0406e3f31e5216daeceaad9bdc00ac7",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1c81aa0988245b7d20a48f25e02b5cfde0406e3f31e5216daeceaad9bdc00ac7"
+    },
+    {
+      "path": "pkg/providers/oidc/provider.go",
+      "sha256": "ca7c60ae971e05ecfdbbf69529b9ab47158f129061596bfca6e42cb2ab79a74f",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ca7c60ae971e05ecfdbbf69529b9ab47158f129061596bfca6e42cb2ab79a74f"
+    },
+    {
+      "path": "pkg/providers/oidc/provider_test.go",
+      "sha256": "b8ca628dad6ca2b3ca6517b641ba1565bc3f6f256dcc5a4a93be2981ef8ffe79",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b8ca628dad6ca2b3ca6517b641ba1565bc3f6f256dcc5a4a93be2981ef8ffe79"
+    },
+    {
+      "path": "pkg/providers/oidc/provider_verifier.go",
+      "sha256": "f84eae08b5065d72390b53d9e77c798142864896b10a6b4f748e07d7f88503a4",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "f84eae08b5065d72390b53d9e77c798142864896b10a6b4f748e07d7f88503a4"
+    },
+    {
+      "path": "pkg/providers/oidc/provider_verifier_test.go",
+      "sha256": "22c72f81a68dca9f3339c1dc3103394d2fc50885bdab5e645f418ee7101b54e0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "22c72f81a68dca9f3339c1dc3103394d2fc50885bdab5e645f418ee7101b54e0"
+    },
+    {
+      "path": "pkg/providers/oidc/verifier.go",
+      "sha256": "c4e6ef6eec1a700a5cf2ed65049dc285655686ac5cd58382198fbb6a338a4dd1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c4e6ef6eec1a700a5cf2ed65049dc285655686ac5cd58382198fbb6a338a4dd1"
+    },
+    {
+      "path": "pkg/providers/oidc/verifier_test.go",
+      "sha256": "aeba636f6604c86fcdb1b50bd2155fc4349396882f5e9f87d20b1c56321d28a3",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "aeba636f6604c86fcdb1b50bd2155fc4349396882f5e9f87d20b1c56321d28a3"
+    },
+    {
+      "path": "pkg/providers/util/claim_extractor.go",
+      "sha256": "d70757157634bbe3e2d3b2a40d18e000a1ff4f776e3d214f3eee29922a0dddad",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d70757157634bbe3e2d3b2a40d18e000a1ff4f776e3d214f3eee29922a0dddad"
+    },
+    {
+      "path": "pkg/providers/util/claim_extractor_test.go",
+      "sha256": "7a572a259e202ac5c36d4ea175ba6ce4a07f49f0cbe9def62ead10271aa05771",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "7a572a259e202ac5c36d4ea175ba6ce4a07f49f0cbe9def62ead10271aa05771"
+    },
+    {
+      "path": "pkg/providers/util/util_suite_test.go",
+      "sha256": "3df940a0d73cb0ce677557598055e102a65798c3ab256e056485c815d9ac9757",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "3df940a0d73cb0ce677557598055e102a65798c3ab256e056485c815d9ac9757"
+    },
+    {
+      "path": "pkg/proxyhttp/http_suite_test.go",
+      "sha256": "e9c031f82118288d6918bfd5929af56728e5242d486bdf5e2e480f9dd4db93e4",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e9c031f82118288d6918bfd5929af56728e5242d486bdf5e2e480f9dd4db93e4"
+    },
+    {
+      "path": "pkg/proxyhttp/server.go",
+      "sha256": "b13877a9c9738f9561024bad4a18a705182d1de95e70b8555f9f5698e68f4a52",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b13877a9c9738f9561024bad4a18a705182d1de95e70b8555f9f5698e68f4a52"
+    },
+    {
+      "path": "pkg/proxyhttp/server_group.go",
+      "sha256": "2d0f17c01963f957254d1c9ab4fabf567ac81ab424cebb081101dfcd6ee4075b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2d0f17c01963f957254d1c9ab4fabf567ac81ab424cebb081101dfcd6ee4075b"
+    },
+    {
+      "path": "pkg/proxyhttp/server_group_test.go",
+      "sha256": "1c72e69384e94c1db467dd1f7efe3817c1db0caf58230e67599020f7309441a2",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1c72e69384e94c1db467dd1f7efe3817c1db0caf58230e67599020f7309441a2"
+    },
+    {
+      "path": "pkg/proxyhttp/server_test.go",
+      "sha256": "00fa2c855656f61a69f1fd23baf4fe05a01aa411b4656fbdb9ad6b6737b0eccb",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "00fa2c855656f61a69f1fd23baf4fe05a01aa411b4656fbdb9ad6b6737b0eccb"
+    },
+    {
+      "path": "pkg/proxyhttp/systemd_socket.go",
+      "sha256": "d4123e28fc723325a4b20d370169fbb0e87cd9de3a801adefa72bfced354a56f",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d4123e28fc723325a4b20d370169fbb0e87cd9de3a801adefa72bfced354a56f"
+    },
+    {
+      "path": "pkg/proxyhttp/systemd_unsupported.go",
+      "sha256": "67d3c9b5e96c34708a631efeba83f5047dc179f71b5353cdceb98c341a53c7a6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "67d3c9b5e96c34708a631efeba83f5047dc179f71b5353cdceb98c341a53c7a6"
+    },
+    {
+      "path": "pkg/requests/builder.go",
+      "sha256": "2666dedc9daf05c2629cf69b9e9aa933479c7bd5014f875145f49684e74cea33",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2666dedc9daf05c2629cf69b9e9aa933479c7bd5014f875145f49684e74cea33"
+    },
+    {
+      "path": "pkg/requests/builder_test.go",
+      "sha256": "866747069de3b7c21172d0e6d02c7744beb03f5938cc3c82a02f9d1c79651ed9",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "866747069de3b7c21172d0e6d02c7744beb03f5938cc3c82a02f9d1c79651ed9"
+    },
+    {
+      "path": "pkg/requests/http.go",
+      "sha256": "b72c634de322adfec15bd7c4a73e3409b7c79724862058d3159adb584647b445",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b72c634de322adfec15bd7c4a73e3409b7c79724862058d3159adb584647b445"
+    },
+    {
+      "path": "pkg/requests/requests_suite_test.go",
+      "sha256": "5b5b9215f66c7fc12ef1d21e1dd122473cf638493e2b3b562f89369d9ee1227f",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5b5b9215f66c7fc12ef1d21e1dd122473cf638493e2b3b562f89369d9ee1227f"
+    },
+    {
+      "path": "pkg/requests/result.go",
+      "sha256": "6fcd681aea29d328108d4490eace41419d82d330f3a52d9e15a9450f9efff8bb",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "6fcd681aea29d328108d4490eace41419d82d330f3a52d9e15a9450f9efff8bb"
+    },
+    {
+      "path": "pkg/requests/result_test.go",
+      "sha256": "328daae9869b03281e6c8103a69cb2ab512f271ef6a92cd0dd6252dabac582c6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "328daae9869b03281e6c8103a69cb2ab512f271ef6a92cd0dd6252dabac582c6"
+    },
+    {
+      "path": "pkg/requests/util/util.go",
+      "sha256": "3a96fb1ea8d4634e6e8277213b633aca317e48d2ba5162e65ab66fea9cddc6d8",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "3a96fb1ea8d4634e6e8277213b633aca317e48d2ba5162e65ab66fea9cddc6d8"
+    },
+    {
+      "path": "pkg/requests/util/util_suite_test.go",
+      "sha256": "46350fc031e8cea8cd7b549ddd82a0df348fe625bc51198dd074cdb1052b2c65",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "46350fc031e8cea8cd7b549ddd82a0df348fe625bc51198dd074cdb1052b2c65"
+    },
+    {
+      "path": "pkg/requests/util/util_test.go",
+      "sha256": "62500e7fc8e53aae1cc1d3be0d2a9bcbcb5f85e8b811ce1e7495c4b83d43f0ea",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "62500e7fc8e53aae1cc1d3be0d2a9bcbcb5f85e8b811ce1e7495c4b83d43f0ea"
+    },
+    {
+      "path": "pkg/sessions/cookie/session_store.go",
+      "sha256": "6d6bf6ee2760399760c1c1634003e56742ce38d03a2ea110936e5feb16c0f037",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "6d6bf6ee2760399760c1c1634003e56742ce38d03a2ea110936e5feb16c0f037"
+    },
+    {
+      "path": "pkg/sessions/cookie/session_store_test.go",
+      "sha256": "1a22efd3eb25398f8c5fe5e14fe15988db0a0a50b2b376c01a09cd025ce1dcff",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1a22efd3eb25398f8c5fe5e14fe15988db0a0a50b2b376c01a09cd025ce1dcff"
+    },
+    {
+      "path": "pkg/sessions/persistence/interfaces.go",
+      "sha256": "ca9b31d49ebfdfc43e07f676534896ec2ee1e59386fc9611b03fd17e83c5d4fe",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ca9b31d49ebfdfc43e07f676534896ec2ee1e59386fc9611b03fd17e83c5d4fe"
+    },
+    {
+      "path": "pkg/sessions/persistence/manager.go",
+      "sha256": "fda222b213d0e3e031b39191ac4fe3f0fa1ee5eb71ddfe79dfe087f299c166af",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "fda222b213d0e3e031b39191ac4fe3f0fa1ee5eb71ddfe79dfe087f299c166af"
+    },
+    {
+      "path": "pkg/sessions/persistence/manager_test.go",
+      "sha256": "5c10dfbb6c2c6ab6491cd9c62398eaf47b1330267f2fdf0ecbfbcd62ed18f490",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5c10dfbb6c2c6ab6491cd9c62398eaf47b1330267f2fdf0ecbfbcd62ed18f490"
+    },
+    {
+      "path": "pkg/sessions/persistence/orphic_cookie_secret_file_test.go",
+      "sha256": "ae1101eb73a3d0cc5eb7cbb039a15a85bd6f238350fcc1455011b4c59b1207f0",
+      "disposition": "orphic-regression"
+    },
+    {
+      "path": "pkg/sessions/persistence/persistence_suite_test.go",
+      "sha256": "23a3d34b7aaa3038b1dc7fffd5f81f277bc6798ff2db4bf86a74759b987fc468",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "23a3d34b7aaa3038b1dc7fffd5f81f277bc6798ff2db4bf86a74759b987fc468"
+    },
+    {
+      "path": "pkg/sessions/persistence/ticket.go",
+      "sha256": "57cea0d2bfe1c14093a64d3169844a66a62441fe241d50605856efcdc5fe3e00",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "57cea0d2bfe1c14093a64d3169844a66a62441fe241d50605856efcdc5fe3e00"
+    },
+    {
+      "path": "pkg/sessions/persistence/ticket_test.go",
+      "sha256": "2fabc5eb03d1d6a16b67835146f8c8edf9c2110596d0a4ce783373d50d38f21d",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2fabc5eb03d1d6a16b67835146f8c8edf9c2110596d0a4ce783373d50d38f21d"
+    },
+    {
+      "path": "pkg/sessions/redis/client.go",
+      "sha256": "62a94bda1c7f0585c9477ea5fb5525c975fa894404cc96f7c1183326c6fe1a5a",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "62a94bda1c7f0585c9477ea5fb5525c975fa894404cc96f7c1183326c6fe1a5a"
+    },
+    {
+      "path": "pkg/sessions/redis/client_test.go",
+      "sha256": "d5f11af20fa60dc62faf78eae5f83e76330c1e848e3a60b0c9ced08a32f87374",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d5f11af20fa60dc62faf78eae5f83e76330c1e848e3a60b0c9ced08a32f87374"
+    },
+    {
+      "path": "pkg/sessions/redis/lock.go",
+      "sha256": "c9cbe1f394777964192f18955fe1320992d588c0eabfac48723de59a8b97f5b3",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c9cbe1f394777964192f18955fe1320992d588c0eabfac48723de59a8b97f5b3"
+    },
+    {
+      "path": "pkg/sessions/redis/redis_store.go",
+      "sha256": "0d6068e48672d9ae43a066a54a8cbc13f2a1e9f770a9a6ece921cd607eb76ade",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0d6068e48672d9ae43a066a54a8cbc13f2a1e9f770a9a6ece921cd607eb76ade"
+    },
+    {
+      "path": "pkg/sessions/redis/redis_store_test.go",
+      "sha256": "ff07a24e09a02a4a1464844f23614ee407b68e70acacb42478bf4429eccde072",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ff07a24e09a02a4a1464844f23614ee407b68e70acacb42478bf4429eccde072"
+    },
+    {
+      "path": "pkg/sessions/redis/redis_store_tls_test.go",
+      "sha256": "d867ae2efc90d9fdee36876920f579643910e3baf97974c081b7fd70edc550f6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d867ae2efc90d9fdee36876920f579643910e3baf97974c081b7fd70edc550f6"
+    },
+    {
+      "path": "pkg/sessions/redis/redis_test.go",
+      "sha256": "23a7b64f0e3264eaf6cb4ea2aeb8382921a3ba246fefaacd7b8e8f76d7e990bb",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "23a7b64f0e3264eaf6cb4ea2aeb8382921a3ba246fefaacd7b8e8f76d7e990bb"
+    },
+    {
+      "path": "pkg/sessions/session_store.go",
+      "sha256": "dddf339bf257555ab1d89964f82d88e35e3a692856e0e9f22776bfa03453be63",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "dddf339bf257555ab1d89964f82d88e35e3a692856e0e9f22776bfa03453be63"
+    },
+    {
+      "path": "pkg/sessions/session_store_test.go",
+      "sha256": "e850ef1a343614dc5a009aca3239349a534936bb7ebf5fc7347026afaf49b324",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e850ef1a343614dc5a009aca3239349a534936bb7ebf5fc7347026afaf49b324"
+    },
+    {
+      "path": "pkg/sessions/tests/mock_lock.go",
+      "sha256": "51512a6183c2917ec7afd44db786b1a3a55b1ba839a108ed24f85bb67479bdc1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "51512a6183c2917ec7afd44db786b1a3a55b1ba839a108ed24f85bb67479bdc1"
+    },
+    {
+      "path": "pkg/sessions/tests/mock_store.go",
+      "sha256": "7b76f7b4b7983937e2de5dd725be1ab6e264352276877cb9a6a55a6e3d90af15",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "7b76f7b4b7983937e2de5dd725be1ab6e264352276877cb9a6a55a6e3d90af15"
+    },
+    {
+      "path": "pkg/sessions/tests/session_store_tests.go",
+      "sha256": "9d243e95bdf7fbc2faba38697a185542a044e5291f01a97516dfcf6234d6bb3e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9d243e95bdf7fbc2faba38697a185542a044e5291f01a97516dfcf6234d6bb3e"
+    },
+    {
+      "path": "pkg/upstream/file.go",
+      "sha256": "fadf466100be9572ffbbcfefb79b1ad408a3013832880373ee6334afa0d7cdd8",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "fadf466100be9572ffbbcfefb79b1ad408a3013832880373ee6334afa0d7cdd8"
+    },
+    {
+      "path": "pkg/upstream/file_test.go",
+      "sha256": "3d98c10a21551a51be48fa87ac1cd925105eff155310b2f62c8342206f810a88",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "3d98c10a21551a51be48fa87ac1cd925105eff155310b2f62c8342206f810a88"
+    },
+    {
+      "path": "pkg/upstream/http.go",
+      "sha256": "ac9e33658b33ef2dc335e91352483dbe78c9c83d895405cd5ba00bb3f0b2dee1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ac9e33658b33ef2dc335e91352483dbe78c9c83d895405cd5ba00bb3f0b2dee1"
+    },
+    {
+      "path": "pkg/upstream/http_test.go",
+      "sha256": "292e883c377680914d698d6e28024d01d3a62823b34cbb8434e53692563fa14c",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "292e883c377680914d698d6e28024d01d3a62823b34cbb8434e53692563fa14c"
+    },
+    {
+      "path": "pkg/upstream/proxy.go",
+      "sha256": "08e61e5569daa21ec7f4477a5c4fa8acbedc01d50de7f7927d423dbb818c9478",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "08e61e5569daa21ec7f4477a5c4fa8acbedc01d50de7f7927d423dbb818c9478"
+    },
+    {
+      "path": "pkg/upstream/proxy_test.go",
+      "sha256": "9abbe4fe048cae5b3914c6ed4218796306d2a56e7d5f08bd382124b3645bab32",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9abbe4fe048cae5b3914c6ed4218796306d2a56e7d5f08bd382124b3645bab32"
+    },
+    {
+      "path": "pkg/upstream/rewrite.go",
+      "sha256": "37d18f88a9983a64ecb3b1d2f8aa9fa81a3774f45b451da3755481a2a09d23f3",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "37d18f88a9983a64ecb3b1d2f8aa9fa81a3774f45b451da3755481a2a09d23f3"
+    },
+    {
+      "path": "pkg/upstream/rewrite_test.go",
+      "sha256": "303d739fa56333e4906b7e907d98fae9cb63975137be2209a3373aa4bfbb443e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "303d739fa56333e4906b7e907d98fae9cb63975137be2209a3373aa4bfbb443e"
+    },
+    {
+      "path": "pkg/upstream/static.go",
+      "sha256": "e0bd95aba30dd9efffaaed1997f73d4795b8641a337e8ccb67721812846e9559",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e0bd95aba30dd9efffaaed1997f73d4795b8641a337e8ccb67721812846e9559"
+    },
+    {
+      "path": "pkg/upstream/static_test.go",
+      "sha256": "c1d97fb0934f15ecd0f42d22969cf10e485112d4adff5e4a5fcfcbe2c7e285a0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c1d97fb0934f15ecd0f42d22969cf10e485112d4adff5e4a5fcfcbe2c7e285a0"
+    },
+    {
+      "path": "pkg/upstream/upstream_suite_test.go",
+      "sha256": "a84f1c2adaf355b3cb8000699e18869f0e290421a004ad24921bd9f01edd5ada",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a84f1c2adaf355b3cb8000699e18869f0e290421a004ad24921bd9f01edd5ada"
+    },
+    {
+      "path": "pkg/util/ptr/ptr.go",
+      "sha256": "ccab90dd73e8f677e9a8b46ded87bcfd719570a75c7d907070c30ada5cf9c34e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ccab90dd73e8f677e9a8b46ded87bcfd719570a75c7d907070c30ada5cf9c34e"
+    },
+    {
+      "path": "pkg/util/ptr/ptr_test.go",
+      "sha256": "55f5788f60ff01ac65e06b71d7a89a0c1229c73546c30084af36aabcd0912fe6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "55f5788f60ff01ac65e06b71d7a89a0c1229c73546c30084af36aabcd0912fe6"
+    },
+    {
+      "path": "pkg/util/util.go",
+      "sha256": "6b6dea3f9f3c5c53e8c5def11c07da5c968994d3da7ecf9022612192ee26abea",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "6b6dea3f9f3c5c53e8c5def11c07da5c968994d3da7ecf9022612192ee26abea"
+    },
+    {
+      "path": "pkg/util/util_test.go",
+      "sha256": "c6dd69e8a79613aad9cf7787ffe74ed9a3a3c1c983f0910b67f5867f937986bb",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c6dd69e8a79613aad9cf7787ffe74ed9a3a3c1c983f0910b67f5867f937986bb"
+    },
+    {
+      "path": "pkg/validation/allowlist.go",
+      "sha256": "73ead37280234f85d3319dd9743143a92188d0a083179dffdd0af87c6fb28c39",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "73ead37280234f85d3319dd9743143a92188d0a083179dffdd0af87c6fb28c39"
+    },
+    {
+      "path": "pkg/validation/allowlist_test.go",
+      "sha256": "d0ba7b047829a78110d573368f3933e4fb95f35f46a61f52d19c27ea2baaae24",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d0ba7b047829a78110d573368f3933e4fb95f35f46a61f52d19c27ea2baaae24"
+    },
+    {
+      "path": "pkg/validation/common.go",
+      "sha256": "1df77b47025ffe1a52dd480ede093cae71d8a2b53fd2b8271230a18b5dc227c5",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1df77b47025ffe1a52dd480ede093cae71d8a2b53fd2b8271230a18b5dc227c5"
+    },
+    {
+      "path": "pkg/validation/common_test.go",
+      "sha256": "ca2196e7d5f9f7f58283a55e7108cb8b883f1a5f02bd39223e2aa81a32033fd5",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ca2196e7d5f9f7f58283a55e7108cb8b883f1a5f02bd39223e2aa81a32033fd5"
+    },
+    {
+      "path": "pkg/validation/cookie.go",
+      "sha256": "ce989689274347219d4ab46e20887f7ab3ba4c14a9eeaf2ca070f45a1f05c394",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ce989689274347219d4ab46e20887f7ab3ba4c14a9eeaf2ca070f45a1f05c394"
+    },
+    {
+      "path": "pkg/validation/cookie_test.go",
+      "sha256": "09e49fb4b8ba08020dfe1c98e5f59e8b7f7c31698057c62acabb5801310c1922",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "09e49fb4b8ba08020dfe1c98e5f59e8b7f7c31698057c62acabb5801310c1922"
+    },
+    {
+      "path": "pkg/validation/header.go",
+      "sha256": "e19bbd69b484e89d1403922748b0a568d4a7d2b502418f8af88da82c28a0b50f",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e19bbd69b484e89d1403922748b0a568d4a7d2b502418f8af88da82c28a0b50f"
+    },
+    {
+      "path": "pkg/validation/header_test.go",
+      "sha256": "e0aed320a8a15a61d9d7c5827e1f164aceb8bb0f3f6dabde82c9f20ad8330a0b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e0aed320a8a15a61d9d7c5827e1f164aceb8bb0f3f6dabde82c9f20ad8330a0b"
+    },
+    {
+      "path": "pkg/validation/logging.go",
+      "sha256": "df574b3f9202f3e31b894c08122d9f8291f7c8ac17283b6b56e5ac888f5a9dc1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "df574b3f9202f3e31b894c08122d9f8291f7c8ac17283b6b56e5ac888f5a9dc1"
+    },
+    {
+      "path": "pkg/validation/options.go",
+      "sha256": "93cbd6c46b44eab8974f549e92f05a7a306ef87fdecd1cf9aad008087e9d8c5e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "93cbd6c46b44eab8974f549e92f05a7a306ef87fdecd1cf9aad008087e9d8c5e"
+    },
+    {
+      "path": "pkg/validation/options_test.go",
+      "sha256": "4729be2078d4ce30dc344d80657d1e1102a8922ee1cb2535c4974c30530de10b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "4729be2078d4ce30dc344d80657d1e1102a8922ee1cb2535c4974c30530de10b"
+    },
+    {
+      "path": "pkg/validation/providers.go",
+      "sha256": "e946441de5e17bc3584aa506f397a4f9db40bf4ffe8ccc821a027b91bfa6ff2b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e946441de5e17bc3584aa506f397a4f9db40bf4ffe8ccc821a027b91bfa6ff2b"
+    },
+    {
+      "path": "pkg/validation/providers_test.go",
+      "sha256": "d310b29cb655ea385dcd94bc3e2a196633b396925d0c603111c7956d9ba044f6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d310b29cb655ea385dcd94bc3e2a196633b396925d0c603111c7956d9ba044f6"
+    },
+    {
+      "path": "pkg/validation/sessions.go",
+      "sha256": "27cb97779541dde3fc374ab1c7a41ae947b9429cf5f95e077854c3363e2d24dc",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "27cb97779541dde3fc374ab1c7a41ae947b9429cf5f95e077854c3363e2d24dc"
+    },
+    {
+      "path": "pkg/validation/sessions_test.go",
+      "sha256": "1963a783acd882a21f2697c5003fdabe51b1c224c1bfaef9e7f1902c5554ec9d",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1963a783acd882a21f2697c5003fdabe51b1c224c1bfaef9e7f1902c5554ec9d"
+    },
+    {
+      "path": "pkg/validation/upstreams.go",
+      "sha256": "fb83a17d4f7aee000c9e964a7ac731f818f7d100a6001f266b20101d9aea9d31",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "fb83a17d4f7aee000c9e964a7ac731f818f7d100a6001f266b20101d9aea9d31"
+    },
+    {
+      "path": "pkg/validation/upstreams_test.go",
+      "sha256": "28b3a25dbe66c253d0a5fdaf3390a51650d46aa14b4fd76e8e16aeb7b576fe12",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "28b3a25dbe66c253d0a5fdaf3390a51650d46aa14b4fd76e8e16aeb7b576fe12"
+    },
+    {
+      "path": "pkg/validation/utils.go",
+      "sha256": "46774da30a1dd13f540e268a6a6bf74c5bc1326e8e57532f89fe5a4674f0f49b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "46774da30a1dd13f540e268a6a6bf74c5bc1326e8e57532f89fe5a4674f0f49b"
+    },
+    {
+      "path": "pkg/validation/validation_suite_test.go",
+      "sha256": "f197b5474793d1ec499d787211749acb4e91b063bc620338ecb376447c475a97",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "f197b5474793d1ec499d787211749acb4e91b063bc620338ecb376447c475a97"
+    },
+    {
+      "path": "pkg/version/version.go",
+      "sha256": "a4bf608b90a36c065bc182cf50399f4f0eebbdd279b1586ca430f1bb3f5a9698",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a4bf608b90a36c065bc182cf50399f4f0eebbdd279b1586ca430f1bb3f5a9698"
+    },
+    {
+      "path": "pkg/watcher/watcher.go",
+      "sha256": "0f74880e2e928039a8962d0c7727442acde0e76e27a7669cc70665b269883c7d",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0f74880e2e928039a8962d0c7727442acde0e76e27a7669cc70665b269883c7d"
+    },
+    {
+      "path": "providers/adfs.go",
+      "sha256": "86961a7ebc1291ca2120382056eacd1bce3ea59d751f8b629162120fe4f2d377",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "86961a7ebc1291ca2120382056eacd1bce3ea59d751f8b629162120fe4f2d377"
+    },
+    {
+      "path": "providers/adfs_test.go",
+      "sha256": "ae4901d3110eeef39326cb57b326424085dd3bd97e5db6a25c6ae8f3ce0269d6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ae4901d3110eeef39326cb57b326424085dd3bd97e5db6a25c6ae8f3ce0269d6"
+    },
+    {
+      "path": "providers/auth_test.go",
+      "sha256": "b3fa141a25c0d543dab2a59bf62f3da0ea5f82c4a515e7e158ddda0e23aa7fbf",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "b3fa141a25c0d543dab2a59bf62f3da0ea5f82c4a515e7e158ddda0e23aa7fbf"
+    },
+    {
+      "path": "providers/azure.go",
+      "sha256": "6645d62504df27bf533aab6df100d0f6a40eec06930feb0259bd70914044cf22",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "6645d62504df27bf533aab6df100d0f6a40eec06930feb0259bd70914044cf22"
+    },
+    {
+      "path": "providers/azure_test.go",
+      "sha256": "01d49ead7f7b7e89f65ec7af411e05f39c7f5d61721b4a48336b2364c18db0c7",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "01d49ead7f7b7e89f65ec7af411e05f39c7f5d61721b4a48336b2364c18db0c7"
+    },
+    {
+      "path": "providers/bitbucket.go",
+      "sha256": "9221fbe209d730ea0826092556aee744c738433f41468848c25ec7dd275ea5d6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9221fbe209d730ea0826092556aee744c738433f41468848c25ec7dd275ea5d6"
+    },
+    {
+      "path": "providers/bitbucket_test.go",
+      "sha256": "33fb6fd681b094f92b6b0807911e7cb995c207e1ae667cab62d797568dfafeb7",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "33fb6fd681b094f92b6b0807911e7cb995c207e1ae667cab62d797568dfafeb7"
+    },
+    {
+      "path": "providers/cidaas.go",
+      "sha256": "7ad39fa31727acc1ac19a25197bd3abb858c6d4db1ed765de742710e55496709",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "7ad39fa31727acc1ac19a25197bd3abb858c6d4db1ed765de742710e55496709"
+    },
+    {
+      "path": "providers/cidaas_test.go",
+      "sha256": "1abf6511052a415ad499eba9c36dbd07fbf8d9ebe986c7134a5170421596e9bf",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1abf6511052a415ad499eba9c36dbd07fbf8d9ebe986c7134a5170421596e9bf"
+    },
+    {
+      "path": "providers/digitalocean.go",
+      "sha256": "4e8fb1ef1a549f61530804a47f779597593234fbe60a1d1501799742f10f7ed2",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "4e8fb1ef1a549f61530804a47f779597593234fbe60a1d1501799742f10f7ed2"
+    },
+    {
+      "path": "providers/digitalocean_test.go",
+      "sha256": "5c6f374f73b87c5f5c125847c0b7ef76151f697b37765a53cd1a2e53539d9bf3",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "5c6f374f73b87c5f5c125847c0b7ef76151f697b37765a53cd1a2e53539d9bf3"
+    },
+    {
+      "path": "providers/facebook.go",
+      "sha256": "7ed2aff97986a29bfa424b3b917b0852b9fc66296f071a525093cf07b3ccfee6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "7ed2aff97986a29bfa424b3b917b0852b9fc66296f071a525093cf07b3ccfee6"
+    },
+    {
+      "path": "providers/facebook_test.go",
+      "sha256": "0bc1712d737f10aaa64ad38fbf20e5a4247adf2df4e06f251588ce096481f603",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "0bc1712d737f10aaa64ad38fbf20e5a4247adf2df4e06f251588ce096481f603"
+    },
+    {
+      "path": "providers/gitea_test.go",
+      "sha256": "eb160f2409d69faa9a822074a61af6d76d3f474e83f06160cd5c16575a6722fd",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "eb160f2409d69faa9a822074a61af6d76d3f474e83f06160cd5c16575a6722fd"
+    },
+    {
+      "path": "providers/github.go",
+      "sha256": "03aee25d95c40af66cdbe932eca288f594621c2ee40696ce88b03be45cfa075e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "03aee25d95c40af66cdbe932eca288f594621c2ee40696ce88b03be45cfa075e"
+    },
+    {
+      "path": "providers/github_test.go",
+      "sha256": "9791b39541f4240bf0b5a58b90c0f74a3b2447c6ef087adb9ab84e0de7239662",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9791b39541f4240bf0b5a58b90c0f74a3b2447c6ef087adb9ab84e0de7239662"
+    },
+    {
+      "path": "providers/gitlab.go",
+      "sha256": "9d60515361b14d5d090ad82d7ec44b2326ae73994492b85780b055bdae82d3c0",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9d60515361b14d5d090ad82d7ec44b2326ae73994492b85780b055bdae82d3c0"
+    },
+    {
+      "path": "providers/gitlab_test.go",
+      "sha256": "edbc7b8f19a6323774788df042af0c8dd9d4bfa6a48ab468fe449f556e1996a1",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "edbc7b8f19a6323774788df042af0c8dd9d4bfa6a48ab468fe449f556e1996a1"
+    },
+    {
+      "path": "providers/google.go",
+      "sha256": "2fcb20c2d7a83a6c01abac60a10db9603e0727ccf74e869dc8f6ebbeb7228d61",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2fcb20c2d7a83a6c01abac60a10db9603e0727ccf74e869dc8f6ebbeb7228d61"
+    },
+    {
+      "path": "providers/google_test.go",
+      "sha256": "d90b733a7d3c171637e7b1c4501beb88066123cbd71b2d6c3dea90c2b10145f9",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d90b733a7d3c171637e7b1c4501beb88066123cbd71b2d6c3dea90c2b10145f9"
+    },
+    {
+      "path": "providers/internal_util.go",
+      "sha256": "a996cc3dfcec896fc74a7c201fc4929118efd27ec371d1b0c9b646895e08b5df",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a996cc3dfcec896fc74a7c201fc4929118efd27ec371d1b0c9b646895e08b5df"
+    },
+    {
+      "path": "providers/internal_util_test.go",
+      "sha256": "3e24f7d49909c477be885638567c6a19cb8d620c2e528da1776b5a90a6c3c806",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "3e24f7d49909c477be885638567c6a19cb8d620c2e528da1776b5a90a6c3c806"
+    },
+    {
+      "path": "providers/keycloak.go",
+      "sha256": "a476a250577b9b42d176a2d3d21b6445aa70ce410bac5b1426c359084aad1f7e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "a476a250577b9b42d176a2d3d21b6445aa70ce410bac5b1426c359084aad1f7e"
+    },
+    {
+      "path": "providers/keycloak_oidc.go",
+      "sha256": "7f4064b95c9f466e34d33e38e5f499a365ade5a5a5be65695ea46a28ba7faaeb",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "7f4064b95c9f466e34d33e38e5f499a365ade5a5a5be65695ea46a28ba7faaeb"
+    },
+    {
+      "path": "providers/keycloak_oidc_test.go",
+      "sha256": "2beab48debf45e93f85a5c46cc0399da071da006cad3d6fd297a8e0888b54574",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "2beab48debf45e93f85a5c46cc0399da071da006cad3d6fd297a8e0888b54574"
+    },
+    {
+      "path": "providers/keycloak_test.go",
+      "sha256": "16f0e180efb5fc9ee72a4fa240a83fb37a6a074d8a6ba35119f3863868d78518",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "16f0e180efb5fc9ee72a4fa240a83fb37a6a074d8a6ba35119f3863868d78518"
+    },
+    {
+      "path": "providers/linkedin.go",
+      "sha256": "9598e5a837cfe64d1af25aa3bdbc372a39baf505a5a78ed816bed513f61d9742",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9598e5a837cfe64d1af25aa3bdbc372a39baf505a5a78ed816bed513f61d9742"
+    },
+    {
+      "path": "providers/linkedin_test.go",
+      "sha256": "e238ea3bcf9865517f89ab8c81abf20f97c65f457928f28464c02269b1bec32b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e238ea3bcf9865517f89ab8c81abf20f97c65f457928f28464c02269b1bec32b"
+    },
+    {
+      "path": "providers/logingov.go",
+      "sha256": "04fb3a97c8b81b800c1afa6bfb9a99ebf52741985dfea68c50a195a7111937b9",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "04fb3a97c8b81b800c1afa6bfb9a99ebf52741985dfea68c50a195a7111937b9"
+    },
+    {
+      "path": "providers/logingov_test.go",
+      "sha256": "8ebaedc24d0fba89bd48a263e2948c9bd3e5553ae326aaac5fe74bcf4e8192df",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "8ebaedc24d0fba89bd48a263e2948c9bd3e5553ae326aaac5fe74bcf4e8192df"
+    },
+    {
+      "path": "providers/ms_entra_id.go",
+      "sha256": "d4c5429adee2a3735cee84a908e3554a95f8842500a01696da6aab09a97c58f4",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "d4c5429adee2a3735cee84a908e3554a95f8842500a01696da6aab09a97c58f4"
+    },
+    {
+      "path": "providers/ms_entra_id_test.go",
+      "sha256": "81a5e14047729fc1c03fad19f2492e3045cfbc2448a8d7aa10a863b207f0d7ec",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "81a5e14047729fc1c03fad19f2492e3045cfbc2448a8d7aa10a863b207f0d7ec"
+    },
+    {
+      "path": "providers/nextcloud.go",
+      "sha256": "158bd5121006fdb3430e50bd0eed0abf7be1f2fa48bf66ff9c64d2a6d27e32f6",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "158bd5121006fdb3430e50bd0eed0abf7be1f2fa48bf66ff9c64d2a6d27e32f6"
+    },
+    {
+      "path": "providers/nextcloud_test.go",
+      "sha256": "37c92aa061ceedcd35b42d2c204b91ecdfd8f26eb48993743141e10d81520c31",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "37c92aa061ceedcd35b42d2c204b91ecdfd8f26eb48993743141e10d81520c31"
+    },
+    {
+      "path": "providers/oidc.go",
+      "sha256": "c3f8f2b2b6d721b7b4e0872a563ac008f1526dca235f4578a1a9c1c103c77933",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c3f8f2b2b6d721b7b4e0872a563ac008f1526dca235f4578a1a9c1c103c77933"
+    },
+    {
+      "path": "providers/oidc_test.go",
+      "sha256": "df6ed781b6384e651e37474fb2f0f44c4e08a0ddb1b796ff3598e18f1711218e",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "df6ed781b6384e651e37474fb2f0f44c4e08a0ddb1b796ff3598e18f1711218e"
+    },
+    {
+      "path": "providers/provider_data.go",
+      "sha256": "07caa155f0cf21d5c956e7b17e592cc7372bf3030afd68c74acd9c19de61f223",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "07caa155f0cf21d5c956e7b17e592cc7372bf3030afd68c74acd9c19de61f223"
+    },
+    {
+      "path": "providers/provider_data_test.go",
+      "sha256": "ffb4fee1c62d53f2607593f95b9aac6844c954d3cc8eb2ff6234efc621836ece",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ffb4fee1c62d53f2607593f95b9aac6844c954d3cc8eb2ff6234efc621836ece"
+    },
+    {
+      "path": "providers/provider_default.go",
+      "sha256": "922eadf7002206e97057c32c480d9f39d22facb98710cee18fe31e5d8a1bb9e7",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "922eadf7002206e97057c32c480d9f39d22facb98710cee18fe31e5d8a1bb9e7"
+    },
+    {
+      "path": "providers/provider_default_test.go",
+      "sha256": "338398c07f263817e4ca9a642559737f53a6ebf491876b81c7ebe79a1527a8db",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "338398c07f263817e4ca9a642559737f53a6ebf491876b81c7ebe79a1527a8db"
+    },
+    {
+      "path": "providers/providers.go",
+      "sha256": "62f5af993f89ae6b67aa7810815bb2eaa3cce20274ec48eb003914918f72bd57",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "62f5af993f89ae6b67aa7810815bb2eaa3cce20274ec48eb003914918f72bd57"
+    },
+    {
+      "path": "providers/providers_suite_test.go",
+      "sha256": "9738ecc6ab5dcc096419c15dedc8691c6eb10e14246c7804d150f0b52d6ce7d4",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "9738ecc6ab5dcc096419c15dedc8691c6eb10e14246c7804d150f0b52d6ce7d4"
+    },
+    {
+      "path": "providers/providers_test.go",
+      "sha256": "656a985467a8898c449e542bebbcfc79ab7c622577e7d0a10840a37aff7d1eba",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "656a985467a8898c449e542bebbcfc79ab7c622577e7d0a10840a37aff7d1eba"
+    },
+    {
+      "path": "providers/srht.go",
+      "sha256": "c7f478f7771c00bb7e05f8372b63fe9ef8dbdcc6e44f22b37ad42a883e8dbd47",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "c7f478f7771c00bb7e05f8372b63fe9ef8dbdcc6e44f22b37ad42a883e8dbd47"
+    },
+    {
+      "path": "providers/srht_test.go",
+      "sha256": "1ba46374d2a345fd9659db4607edcb3f4e20e2fbccea601711e6251ad69d0be8",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "1ba46374d2a345fd9659db4607edcb3f4e20e2fbccea601711e6251ad69d0be8"
+    },
+    {
+      "path": "providers/util.go",
+      "sha256": "78e6ae5fd7961f69bc873516df66363fd4829796cc87c3cf7492a9430e53d976",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "78e6ae5fd7961f69bc873516df66363fd4829796cc87c3cf7492a9430e53d976"
+    },
+    {
+      "path": "providers/util_test.go",
+      "sha256": "f14b20a516755307ec9057b5c72945f86a86b76d61944854152704bb7a48557b",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "f14b20a516755307ec9057b5c72945f86a86b76d61944854152704bb7a48557b"
+    },
+    {
+      "path": "static/css/all.min.css",
+      "sha256": "ff8510712984ac3ccf08c022b8e8963d556c34ddacdd963f36c99735c8f42057",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ff8510712984ac3ccf08c022b8e8963d556c34ddacdd963f36c99735c8f42057"
+    },
+    {
+      "path": "static/css/bulma.min.css",
+      "sha256": "ad3a5d3b41d7042369ade00772eead0763e9839d79568fb91ad612b2734bcfef",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "ad3a5d3b41d7042369ade00772eead0763e9839d79568fb91ad612b2734bcfef"
+    },
+    {
+      "path": "static/webfonts/fa-solid-900.woff2",
+      "sha256": "e2c5cf547e2e8d74a17d05c5ad9f1f593ca526452e228124294fa983b908ff82",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "e2c5cf547e2e8d74a17d05c5ad9f1f593ca526452e228124294fa983b908ff82"
+    },
+    {
+      "path": "testdata/openredirects.txt",
+      "sha256": "4d9e1de70ab62cc597a3aff33f028f86757aa4013132f0e096d46367956988ac",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "4d9e1de70ab62cc597a3aff33f028f86757aa4013132f0e096d46367956988ac"
+    },
+    {
+      "path": "validator.go",
+      "sha256": "074f4114de3dcbd261fab6c6120741bf3c06a94c41dd3627c1b45bd1b24af836",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "074f4114de3dcbd261fab6c6120741bf3c06a94c41dd3627c1b45bd1b24af836"
+    },
+    {
+      "path": "validator_test.go",
+      "sha256": "98d52891a0aa428308c0cd46ba602682dbd28402f77c909aa41bb6a464092621",
+      "disposition": "unchanged-upstream",
+      "upstreamSha256": "98d52891a0aa428308c0cd46ba602682dbd28402f77c909aa41bb6a464092621"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "contract": "orphic.runtime-image-lock-cli-boundary-regression.v1",
+  "generatedAt": "2026-10-28T04:06:06.363075+00:00",
+  "sourceCommit": "18fb63ad758ef207dcbb1ea498642c5f97e9ff29",
+  "writeSet": {
+    "platform/industrial-data-platform/tests/runtime-image-lock-boundary.test.ts": "9e13a348636c96afff8320335c5d4d0c806b2161038de84076088b3613d3c8f1"
+  },
+  "testedInputs": {
+    "platform/industrial-data-platform/package.json": "3f3dd6c8ed232d2e16b7b9ec711a267a1dac0babc409a08e5111ba4669b3b309",
+    "platform/industrial-data-platform/tsconfig.json": "91c6b07e45969b83f81731c8ed48b8e2af55b5a94f3fbbc301eb9182c763f3f1",
+    "platform/industrial-data-platform/scripts/rehearse-pilot-images.ts": "8841da8eca2be75ee50cc964d84177840b3b53378039eddb1a2387b58b4a4540",
+    "platform/industrial-data-platform/src/pilot/release-readiness.ts": "fb111cf9f5b1ce8d589465559b37e9e6e1ab5fdc1bb0a33c37d7ce8d43953d30",
+    "platform/industrial-data-platform/src/pilot/release-source.ts": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+    "platform/industrial-data-platform/src/pilot/release-artifacts.ts": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916",
+    "platform/industrial-data-platform/src/pilot/local-docker.ts": "5d9f7b47b86667c3e270745f5f162e04fe06106c4c9d2679f84a208557af6b85",
+    "platform/industrial-data-platform/src/pilot/strict-json.ts": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514",
+    "platform/industrial-data-platform/src/scaling/contracts.ts": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599"
+  },
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/runtime-image-lock-boundary.test.ts",
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": {
+        "beforeAnyDockerInvocation": [
+          "mutable node tag",
+          "Docker --privileged option string",
+          "mutable gateway tag",
+          "missing gateway ID",
+          "zero gateway ID"
+        ],
+        "beforeAnyDockerRun": [
+          "All seven valid-syntax IDs reach local inspections, gateway physical ID mismatch is refused, no receipt published"
+        ]
+      }
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "scope": "Full backend project"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js tests/runtime-image-lock-boundary.test.ts",
+      "exitCode": 0
+    }
+  ],
+  "artifacts": {
+    "/tmp/orphic-runtime-image-lock-boundary-tests.log": "bd2464849bfd5cf9754951ce0f69223296901892d354584f1d2d2d676b8b0ace",
+    "/tmp/orphic-runtime-image-lock-boundary-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-runtime-image-lock-boundary-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controls": [
+    "Real runtime CLI and its actual host helper bytes are copied unchanged into clean disposable Git repositories",
+    "Actual installed tsx loader is referenced by absolute canonical path",
+    "A private marker executable replaces Docker in PATH and has no branch that delegates to any Docker binary or service",
+    "Foreign synthetic Docker selectors are removed and explicit local Unix-host arguments are verified at the executable boundary",
+    "All fixture repositories, markers and outputs are deleted by test cleanup"
+  ],
+  "limits": [
+    "No real Docker, container run, image inspection, shared database, network, native fixture or seven-image qualification was performed",
+    "This is an authored regression test verifying the root-owned CLI guard, not an independent review of this test itself",
+    "Only the assigned new regression file was edited; existing publisher and validator hashes stayed frozen"
+  ],
+  "committed": false,
+  "latestSharedGuardRecheck": {
+    "command": "node --import tsx --test --test-concurrency=1 tests/local-docker.test.ts tests/release-readiness.test.ts tests/rehearsal-source-custody.test.ts tests/runtime-image-lock-boundary.test.ts",
+    "exitCode": 0,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "sharedGuard": "assertLocalReleaseImages validates all seven IDs and exact local inspected identity before any runtime run"
+  }
+}
