@@ -2,6 +2,8 @@
 
 Orphic's business-facing loop is **sense → model → decide → authorized act → feedback**. The shared workbench is the operator entry point over the existing evidence, queue, retention and review authorities. The seven capability bundles and their language-specific workers remain the implementation structure; these five stages are a way to understand work, not five applications or a universal pipeline.
 
+The [specialty-freight entry design](SPECIALTY-FREIGHT-ENTRY.md) applies this loop to an oversize/overweight preparation dossier and company/custody evidence first, followed by client-telemetry climate records and separately gated hazardous/controlled-goods functions. It records the commercial assumptions and reviewed source limits without activating new execution authority.
+
 This mapping follows the current source at `61af7fb`. It distinguishes bounded local implementation from operational deployment. It adds no runtime, source connector, execution permission or new state authority. See the [platform architecture](GOVERNED-COMPUTATIONAL-PLATFORM.md) and [current source portfolio](PUBLIC-INTELLIGENCE-SOURCES.md) for their qualification boundaries.
 
 ## Business categories and current boundaries

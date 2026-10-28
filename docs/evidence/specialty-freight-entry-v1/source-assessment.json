@@ -1,0 +1,262 @@
+{
+  "contract": "orphic.specialty-freight-source-assessment.v1",
+  "assessedAt": "2026-10-28T19:54:31.170266+00:00",
+  "scope": "Business/engineering design only; no installed profile, admission, filing, brokerage or physical authority.",
+  "memo": {
+    "requestedPath": "/workspace/counsel/landscape/attack-surface/specialty-freight.md",
+    "availableInSelectedWorkspace": false,
+    "fullMemoReviewed": false,
+    "inputUsed": "User-pasted summary"
+  },
+  "sourceBaseline": "47aff6ac9af7bfa6f6b8f0f4d21df5be06d668a5",
+  "sources": [
+    {
+      "id": "mto",
+      "url": "https://www.ontario.ca/page/oversizeoverweight-permits",
+      "finalUrl": "https://www.ontario.ca/page/oversizeoverweight-permits",
+      "status": 403,
+      "bytes": 2023,
+      "truncated": false,
+      "sha256": "259f7a71b738e6bb113fb014929b01cf27fdac96e7c1e23359d4d158c7edeeeb",
+      "error": null,
+      "checkedAt": "2026-10-28T19:45:34.836724+00:00"
+    },
+    {
+      "id": "phmsa-registration",
+      "url": "https://www.phmsa.dot.gov/registration/registration-overview",
+      "finalUrl": "https://www.phmsa.dot.gov/registration/registration-overview",
+      "status": 200,
+      "bytes": 81696,
+      "truncated": false,
+      "sha256": "df7432d4c3d25fb31e268fc5584824a8ec4207c4752a420382f963708feaaa29",
+      "error": null,
+      "checkedAt": "2026-10-28T19:45:34.967960+00:00"
+    },
+    {
+      "id": "ecfr-offeror",
+      "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-171/subpart-A/section-171.8",
+      "finalUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-171/subpart-A/section-171.8",
+      "status": 200,
+      "bytes": 251988,
+      "truncated": false,
+      "sha256": "652c51e4b0a88fa3a6f5bdcd2cbeda4ae61b1b734a407e949d7786d62e2225f7",
+      "error": null,
+      "checkedAt": "2026-10-28T19:45:35.061102+00:00"
+    },
+    {
+      "id": "ecfr-pretransport",
+      "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-171/subpart-A/section-171.1",
+      "finalUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-171/subpart-A/section-171.1",
+      "status": 200,
+      "bytes": 113090,
+      "truncated": false,
+      "sha256": "489914cc37164037506f46098944252419cea3ce51bdca7d92b618e5d4a202f3",
+      "error": null,
+      "checkedAt": "2026-10-28T19:45:34.991919+00:00"
+    },
+    {
+      "id": "fda",
+      "url": "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-sanitary-transportation-human-and-animal-food",
+      "finalUrl": "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-sanitary-transportation-human-and-animal-food",
+      "status": 200,
+      "bytes": 59289,
+      "truncated": false,
+      "sha256": "6a3c3d8b0bd8333ce789025a9c6dd603cc088eaa3d38e60fc311334e76cc01a8",
+      "error": null,
+      "checkedAt": "2026-10-28T19:45:35.462156+00:00"
+    },
+    {
+      "id": "cargonet",
+      "url": "https://www.cargonet.com/news-and-events/cargonet-in-the-media/",
+      "finalUrl": "https://www.cargonet.com/news-and-events/cargonet-in-the-media/",
+      "status": 200,
+      "bytes": 212,
+      "truncated": false,
+      "sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+      "error": null,
+      "checkedAt": "2026-10-28T19:45:35.285672+00:00"
+    },
+    {
+      "id": "ecfr-food-shipper",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-O/section-1.904",
+      "finalUrl": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-O/subject-group-ECFR54b85bfcad4150a/section-1.904",
+      "status": 200,
+      "bytes": 95477,
+      "truncated": false,
+      "sha256": "13bb8d551701f2d371a05e068b43558051853e2349f6ea27a151c91a67062b06",
+      "error": null,
+      "checkedAt": "2026-10-28T19:45:35.698288+00:00"
+    },
+    {
+      "id": "scotus-opinions25",
+      "url": "https://www.supremecourt.gov/opinions/slipopinion/25",
+      "finalUrl": "https://www.supremecourt.gov/opinions/slipopinion/25",
+      "status": 200,
+      "bytes": 114683,
+      "truncated": false,
+      "sha256": "a77c89d16e73484d824f20f97d3e4a0f933db12800e5c992893635227c23f81f",
+      "error": null,
+      "checkedAt": "2026-10-28T19:48:15.759862+00:00"
+    },
+    {
+      "id": "ecfr-registration",
+      "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-A/part-107/subpart-G/section-107.601",
+      "finalUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-A/part-107/subpart-G/section-107.601",
+      "status": 200,
+      "bytes": 82949,
+      "truncated": false,
+      "sha256": "1cdfe1f60a158c2c87a883eb5a784f0b9134a5a6f43f46f9b94fe0da40e642e4",
+      "error": null,
+      "checkedAt": "2026-10-28T19:48:15.687867+00:00"
+    },
+    {
+      "id": "cargonet-home",
+      "url": "https://www.cargonet.com/",
+      "finalUrl": "https://www.cargonet.com/",
+      "status": 200,
+      "bytes": 845,
+      "truncated": false,
+      "sha256": "389b0754931c8ceee68687345cebb6d8b52122566a0992902ba73e78ac24ee1f",
+      "error": null,
+      "checkedAt": "2026-10-28T19:48:15.433724+00:00"
+    },
+    {
+      "id": "mto-guide",
+      "url": "https://www.ontario.ca/document/guide-oversizeoverweight-vehicles-and-loads/permit-issuing-process",
+      "finalUrl": "https://www.ontario.ca/document/guide-oversizeoverweight-vehicles-and-loads/permit-issuing-process",
+      "status": 403,
+      "bytes": 2023,
+      "truncated": false,
+      "sha256": "785a5eff7cea0ea5377f9f71fbcc0baaf5a05471a8bcfaf057fc28cf0506f189",
+      "error": null,
+      "checkedAt": "2026-10-28T19:48:15.466914+00:00"
+    },
+    {
+      "url": "https://www.supremecourt.gov/opinions/25pdf/608us1r32_g3bi.pdf",
+      "status": 200,
+      "bytes": 236598,
+      "sha256": "f6eb319380bcc9bae5687343f6a3e6a65a99d5753ad847358081406ea397818d",
+      "checkedAt": "2026-10-28T19:48:56.491580+00:00",
+      "selectedBy": "Official OctoberTerm2025 opinion index exact case title",
+      "id": "montgomery-opinion",
+      "truncated": false,
+      "error": null
+    }
+  ],
+  "observations": [
+    {
+      "claim": "broker-vehicle-safety-negligent-hiring",
+      "status": "PRIMARY_SOURCE_VERIFIED_NARROW_SCOPE",
+      "sourceIds": [
+        "scotus-opinions25",
+        "montgomery-opinion"
+      ],
+      "citation": "Montgomery v. Caribe Transport II, LLC,608 U.S.219(2026),No.24-1238,May14,2026",
+      "primaryOpinionPages": "225\u2013229",
+      "excerpt": "Montgomery argues that even if the FAAAA otherwise preempts his negligent-hiring claim against C.H. Robinson, the safety exception saves it. We agree.2",
+      "finding": "Safety exception applies to the negligent-hiring claim at issue; reversed and remanded. No automatic liability, cargo-theft or blanket Canadian holding inferred.",
+      "opinionFormat": "Official preliminary print, subject to formal revision"
+    },
+    {
+      "claim": "PHMSA-offeror-functional-definition",
+      "status": "PRIMARY_SOURCE_VERIFIED",
+      "sourceIds": [
+        "ecfr-offeror"
+      ],
+      "excerpt": "Person who offers or offeror means: ( 1 ) Any person who does either or both of the following: ( i ) Performs, or is responsible for performing, any pre-transportation function required under this subchapter for transportation of the hazardous material in commerce. ( ii ) Tenders or makes the hazardous material available to a carrier for transportation in commerce. ( 2 ) A carrier is not an offeror when it performs a function required by this subchapter as a condition of acceptance of a hazardous material for transportation in commerce ( e.g. , reviewing shipping papers, examining packages to ensure that they are in conformance with this subchapter, or preparing shipping documentation for its own use) or when it transfers a hazardous material to another carrier for continued transportation in commerce without performing a pre-transportation function. ",
+      "finding": "Offeror definition includes performing/responsibility for pre-transportation functions, with a stated carrier acceptance-function exception. Actual Orphic role still requires scope decision."
+    },
+    {
+      "claim": "shipping-paper-compliance-review",
+      "status": "PRIMARY_SOURCE_VERIFIED",
+      "sourceIds": [
+        "ecfr-pretransport"
+      ],
+      "excerpt": "( 7 ) Preparing a shipping paper. ( 8 ) Providing and maintaining emergency response information. ( 9 ) Reviewing a shipping paper to verify compliance with the HMR or international equivalents. ",
+      "finding": "Preparing/reviewing shipping papers appears expressly in pre-transportation functions; function is not activated by this design."
+    },
+    {
+      "claim": "PHMSA-registration-not-carrier-only",
+      "status": "PRIMARY_SOURCE_VERIFIED",
+      "sourceIds": [
+        "ecfr-registration"
+      ],
+      "finding": "107.601(a) applies to any person who offers for transportation or transports the listed materials/quantities; no universal tier inferred."
+    },
+    {
+      "claim": "food-shipper-includes-freight-broker",
+      "status": "PRIMARY_SOURCE_VERIFIED",
+      "sourceIds": [
+        "ecfr-food-shipper",
+        "fda"
+      ],
+      "excerpt": "Shipper means a person, e.g., the manufacturer or a freight broker, who arranges for the transportation of food in the United States by a carrier or multiple carriers sequentially. ",
+      "finding": "Use covered transportation scope, exceptions and actual responsibility allocation; no universal food/pharma compliance profile inferred."
+    },
+    {
+      "claim": "Ontario-third-party-permit-filing",
+      "status": "USER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "sourceIds": [
+        "mto",
+        "mto-guide"
+      ],
+      "finding": "Both official pages returned403; no filing action or eligibility approval. Role, carrier authority and issuing jurisdictions require exact retained rules before use."
+    },
+    {
+      "claim": "equipment-broker-margins",
+      "status": "USER_SUPPLIED_UNVERIFIED_BENCHMARK",
+      "valuesPct": {
+        "RGN": 21,
+        "flatbed": 17,
+        "dryVan": 14,
+        "climateControlled": 10
+      },
+      "vendorNames": null,
+      "sourceDates": null,
+      "marginDenominator": null,
+      "geographicPopulation": null,
+      "finding": "Not pricing/default profitability inputs. DAT/SONAR rate benchmarks need matched sell prices and full cost basis to establish margins."
+    },
+    {
+      "claim": "US-Canada-cargo-theft-losses2025",
+      "status": "USER_SUPPLIED_UNVERIFIED",
+      "claimedAmount": 725000000,
+      "currency": null,
+      "year": 2025,
+      "sourceIds": [
+        "cargonet",
+        "cargonet-home"
+      ],
+      "finding": "200 responses were Incapsula/challenge HTML, not the provider report. No global-market, insurance or expected-loss inference."
+    },
+    {
+      "claim": "hazmat-carrier-surcharge",
+      "status": "USER_SUPPLIED_UNVERIFIED",
+      "claimedRangePct": [
+        20,
+        30
+      ],
+      "basePriceDefinition": null,
+      "finding": "Carrier price premium is not broker gross margin; no numerical operational policy installed."
+    },
+    {
+      "claim": "hazmat-bulk-project-pharma-public-margins",
+      "status": "NO_QUALIFIED_INPUT_SUPPLIED",
+      "finding": "No completed public-source search proving universal absence; values stay unknown."
+    }
+  ],
+  "discardedProbes": [
+    {
+      "id": "scotus-docket",
+      "url": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/24-707.html",
+      "reason": "Tentative docket lookup returned an unrelated case. Excluded from claim evidence; actual case selected by exact title from official2025term opinion index. No unrelated party/contact content retained here."
+    }
+  ],
+  "retentionLimits": [
+    "This record retains metadata and selected relevant passages,not every raw page/PDF. Full bodies and hashes were inspected locally; do not treat this as complete versioned operational rule intake.",
+    "Source web pages can change. Future rule profiles must retain applicable effective-date/version and full supporting content through existing evidence custody.",
+    "CargoNet challenge and unrelated docket raw bodies are not republished. No challenge bypass, account creation, DAT/SONAR access, permit application, hazardous-document processing or controlled technical data ingestion.",
+    "Current software GNSS/thermal/replay support is bounded and does not independently qualify field measurement accuracy.",
+    "Specialty engine remains a design; existing audit/release/source counts are unchanged."
+  ]
+}
