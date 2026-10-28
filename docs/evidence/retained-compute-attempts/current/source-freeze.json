@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-10-28T09:28:19.712103+00:00",
+  "baseCommit": "bd9985c9066846cd57429a13dda24feaafb51193",
+  "sourceHashes": {
+    "platform/industrial-data-platform/docs/compute-attempt-custody.md": "6f29985dda3cd958d61f7c41d3249960e68113bbc9f2bb84feb0de31d79bd5b0",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "3a51156475ddcc0cc3a204433073414748dfa19cdcb707a4f6095ee18bedbd2c",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "3b4105994710ec043f4ab52e25d813b156f0300b5d88096c3eb4f3b4a3347119",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "6c3a736e33935ad698b3063ceb14c34e6e15286c1666bc9d5f023dcc30b81b3f",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "6ea72acd8b1ef62c9c6aac0d0f1f42ce4d911df32ffe7019220619c6eb130f7a",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "1e03ca544e7e31fde3c042d385308817cade5e840c2c3ff6805baa2debd7853b",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "e615888b3a2da817383fc2dce92f4c8349e6af3a4d6e306f64af691d77eb5951",
+    "platform/industrial-data-platform/src/scaling/attempt-history.ts": "ceca5385216c977c7a0d592fd3035713ae56dac397b73d7b696e2495bb8b521b",
+    "platform/industrial-data-platform/src/scaling/attempt-schema.ts": "3621f659954375c0ae23798026c0cb4b595352f29fb7f143a0ccfb368a452814",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "7ee090dcf098aec50b6d6284e9e45ec8d62ece353fe4f84ab37508cd59ec4786",
+    "platform/industrial-data-platform/tests/compute-attempt-store.test.ts": "ff3f4d9cca7a0f1a67857e4e23c4463519d0f8b5dbf71ea1759539f2e3fbd113",
+    "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "c6c0feb2473ae761b4ada880887a446aa03d8937073ab96e5fb4bda102d119f5",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "3b1f87fcc20ed39914f9612ad56867a4c2fbb55b4a26dfcc6ded33029871b45b",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "e4f7cf63396d409f9fafee83d13929af99d8513b4701c5fd7b93d04e9a032535",
+    "platform/industrial-data-platform/tests/workflow-store.test.ts": "67b3884cf8b51896343c153c90c3e6f4d1e915b8b15702c285b31c2f99b22fa0"
+  }
+}

@@ -60,7 +60,7 @@ INSERT INTO restore_expected_capability VALUES
  ('pilot_metrics','scale_runtime.metrics_current_month_costs_v1()');
 CREATE TEMP TABLE restore_expected_select(role_name text, table_name text, PRIMARY KEY(role_name,table_name)) ON COMMIT DROP;
 INSERT INTO restore_expected_select VALUES
- ('pilot_api','compute_job'),('pilot_api','temporal_claim'),
+ ('pilot_api','compute_job'),('pilot_api','compute_attempt_event'),('pilot_api','temporal_claim'),
  ('pilot_reviewer','action_proposal'),('pilot_reviewer','action_review'),('pilot_reviewer','action_review_revocation');
 DO \$restore_validation\$
 DECLARE
@@ -68,7 +68,7 @@ DECLARE
   checked_roles text[] := ARRAY['pilot_api','pilot_reviewer','pilot_metrics'];
 BEGIN
  IF (SELECT max(version) FROM scale_runtime.schema_version) IS DISTINCT FROM '${catalog_binding[0]}'
-   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') < 34
+   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') <> 35
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.tenant_quota)
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.audit_log)
  THEN RAISE EXCEPTION 'Restore schema, tables, tenant or audit seed validation failed.'; END IF;
@@ -81,6 +81,22 @@ BEGIN
        AND pg_get_expr(p.polqual,p.polrelid)='(tenant_id = NULLIF(current_setting(''app.tenant_id''::text, true), ''''::text))'
        AND p.polwithcheck IS NULL))
  THEN RAISE EXCEPTION 'Restore workflow table identities or tenant RLS differ from the coordination contract.'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM pg_class c WHERE c.oid=to_regclass('scale_runtime.compute_attempt_event') AND c.relkind='r' AND c.relrowsecurity
+   AND (SELECT count(*) FROM pg_policy p WHERE p.polrelid=c.oid)=1
+   AND EXISTS(SELECT 1 FROM pg_policy p WHERE p.polrelid=c.oid AND p.polname='compute_attempt_event_tenant'
+    AND p.polcmd='*' AND p.polpermissive AND p.polroles=ARRAY[0::oid] AND p.polwithcheck IS NULL
+    AND regexp_replace(pg_get_expr(p.polqual,p.polrelid),'[[:space:]]+',' ','g')='((tenant_id = NULLIF(current_setting(''app.tenant_id''::text, true), ''''::text)) AND (EXISTS ( SELECT 1 FROM scale_runtime.compute_job job WHERE ((job.id = compute_attempt_event.job_id) AND (job.tenant_id = compute_attempt_event.tenant_id)))))'))
+  OR EXISTS(SELECT 1 FROM (VALUES
+    ('compute_job','compute_job_attempt_custody','scale_runtime.retain_compute_attempt_transition_v1()',17),
+    ('compute_attempt_event','compute_attempt_event_immutable','scale_runtime.guard_compute_attempt_event_v1()',31),
+    ('compute_attempt_event','compute_attempt_event_no_truncate','scale_runtime.guard_compute_attempt_event_v1()',34)
+   ) expected(table_name,trigger_name,signature,trigger_type)
+   LEFT JOIN pg_trigger t ON t.tgrelid=to_regclass('scale_runtime.'||expected.table_name) AND t.tgname=expected.trigger_name AND NOT t.tgisinternal
+   LEFT JOIN pg_proc p ON p.oid=to_regprocedure(expected.signature)
+   LEFT JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE t.oid IS NULL OR t.tgenabled<>'O' OR t.tgtype<>expected.trigger_type OR t.tgfoid<>p.oid
+    OR NOT p.prosecdef OR p.proowner<>n.nspowner OR NOT coalesce(p.proconfig @> ARRAY['search_path=pg_catalog'],false))
+ THEN RAISE EXCEPTION 'Restore compute attempt custody table, exact job visibility policy or immutable transition triggers differ.'; END IF;
  IF EXISTS(SELECT 1 FROM restore_expected_contract e LEFT JOIN scale_runtime.transformation_contract c USING(contract_id,contract_version) WHERE c.contract_id IS NULL)
  THEN RAISE EXCEPTION 'Restore does not contain every exact current catalog id/version.'; END IF;
  IF (SELECT count(*) FROM pg_roles WHERE rolname=ANY(checked_roles) AND rolcanlogin AND NOT rolsuper AND NOT rolbypassrls AND NOT rolcreatedb AND NOT rolcreaterole AND NOT rolreplication AND NOT rolinherit) <> cardinality(checked_roles)

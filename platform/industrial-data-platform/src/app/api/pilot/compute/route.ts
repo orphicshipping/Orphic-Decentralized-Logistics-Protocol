@@ -37,15 +37,17 @@ async function inspect(request:Request) {
     const purpose = includeResult ? "compute-result-inspection" : "compute-status"
     requirePilotRead(request, includeResult ? "compute-result" : "compute-status")
     store = new PostgresComputeStore(config.databaseUrl)
-    const storedJob = await store.tenantJob(principal.tenantId, jobId)
+    const status = includeResult ? null : await store.tenantJobStatus(principal.tenantId, jobId)
+    const storedJob = status?.job ?? await store.tenantJob(principal.tenantId, jobId)
     const job = governedComputeJobView(storedJob)
+    const attemptHistory = status?.attemptHistory
     let result: unknown = undefined
     if (includeResult) {
       if (storedJob.state !== "succeeded") throw new FoundationError("compute-result-pending", "The tenant-bound compute result is not available.", 409)
       const objects = new PilotObjectStore(config.objectStore)
       result = await loadRetainedComputeResult(storedJob, (key) => objects.getJson(principal.tenantId, key))
     }
-    const response = includeResult ? { job, result } : { job }
+    const response = includeResult ? { job, result } : { job, attemptHistory }
     const responseDigest = includeResult ? storedJob.outputDigest : hashCanonical(response)
     const receipt = await store.recordReadReceipt({
       tenantId: principal.tenantId,

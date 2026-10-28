@@ -307,7 +307,7 @@ async function main() {
     const restoredBoundary = await validateRestoreBoundary(target, boundarySql)
     assert.deepEqual(restoredBoundary, sourceBoundary)
     assert.deepEqual((await target.pool.query("SELECT contract_id,contract_version,spec_digest FROM scale_runtime.transformation_contract ORDER BY contract_id,contract_version")).rows, sourceCatalog)
-    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 34); assert.ok(after.auditRecords >= 1)
+    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 35); assert.ok(after.auditRecords >= 1)
     const restoreConfig = { ...config, bucket: targetBucket }
     const imported = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
     const repeated = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
@@ -405,6 +405,7 @@ async function state(store: PostgresComputeStore) {
     (SELECT count(*)::int FROM scale_runtime.compute_job WHERE state='succeeded') AS "succeededJobs",
     (SELECT count(*)::int FROM scale_runtime.compute_outbox WHERE published_at IS NOT NULL) AS "publishedOutbox",
     (SELECT count(*)::int FROM scale_runtime.compute_artifact_lineage) AS "artifactLineage",
+    (SELECT count(*)::int FROM scale_runtime.compute_attempt_event) AS "attemptEvents",
     (SELECT count(*)::int FROM scale_runtime.temporal_claim) AS "temporalClaims",
     (SELECT count(*)::int FROM scale_runtime.product_package) AS "productPackages",
     (SELECT count(*)::int FROM scale_runtime.product_grant) AS "productGrants",
@@ -412,7 +413,7 @@ async function state(store: PostgresComputeStore) {
     (SELECT count(*)::int FROM scale_runtime.product_correction) AS "productCorrections",
     (SELECT count(*)::int FROM scale_runtime.product_correction_ack) AS "productCorrectionAcks",
     (SELECT count(*)::int FROM scale_runtime.product_grant_revocation) AS "productGrantRevocations"`)
-  return query.rows[0] as { schemaVersion: string; tables: number; contracts: number; tenants: number; auditRecords: number; succeededJobs: number; publishedOutbox: number; artifactLineage: number; temporalClaims: number; productPackages: number; productGrants: number; productDeliveries: number; productCorrections: number; productCorrectionAcks: number; productGrantRevocations: number }
+  return query.rows[0] as { schemaVersion: string; tables: number; contracts: number; tenants: number; auditRecords: number; succeededJobs: number; publishedOutbox: number; artifactLineage: number; attemptEvents: number; temporalClaims: number; productPackages: number; productGrants: number; productDeliveries: number; productCorrections: number; productCorrectionAcks: number; productGrantRevocations: number }
 }
 function required(name: string) { const value = process.env[name]; if (!value) throw new Error(`${name} is required.`); return value }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((error) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1 })

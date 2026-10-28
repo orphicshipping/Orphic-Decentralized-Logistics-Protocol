@@ -1,0 +1,38 @@
+✔ the complete encrypted restore preserves ACLs and shares the exact catalog/privilege gate (1.917482ms)
+✔ journal backup copies and verifies the authoritative chain and blobs (40.536328ms)
+✔ journal backup represents an empty initialized authority and rejects changed blobs (27.565082ms)
+✔ journal backup refuses an uninitialized authority and missing referenced bytes (1.398474ms)
+✔ backup manifest binds a drained PostgreSQL checkpoint, exact component bytes, and replayed journal (28.28462ms)
+✔ recovery receipt propagates actual object and journal results (6.85066ms)
+✔ recovered read and audit contents recompute to their retained chains and exact projection links (13.035964ms)
+✔ unchanged copied hashes cannot conceal changed recovered records or a broken preceding link (36.528194ms)
+✔ valid individual chains still require the original source, service and fresh exact audit witness (34.621448ms)
+✔ restore SQL binds all actual catalog id/version pairs including native-specific versions (999.095636ms)
+﹣ actual PostgreSQL restore validation rejects lost versions and excess or missing read privileges (0.499993ms) # SKIP
+✔ the transformation registry makes versions immutable and keeps workers unadmitted (11.0531ms)
+✔ worker startup binds immutable local transformations to exact stored contracts (2.577348ms)
+✔ worker contract authorization refuses local-rehearsal specifications (1.444455ms)
+✔ the scaling catalog pins every implemented compute runtime by source digest (52.567525ms)
+✔ schema 0012 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role (21.571128ms)
+✔ the reference queue enforces quota, lease, retry, lineage, and outbox boundaries (5.969281ms)
+✔ lease fencing rejects stale work after the same worker identity reacquires an expired job (1.705785ms)
+✔ the compute worker dispatches only registered transformations and cannot self-admit (3.457701ms)
+✔ a timed-out worker waits for handler shutdown before recording the durable failure (111.369684ms)
+✔ an uncooperative handler cannot block timeout settlement past the cleanup grace (122.216683ms)
+✔ heartbeat failure aborts the handler and becomes a bounded durable failure (2.34875ms)
+✔ a synchronous heartbeat throw on a later pulse is contained by the supervisor (10.810376ms)
+✔ hung completion and failure transitions settle as bounded lease loss (40.748772ms)
+✔ lease loss becomes a bounded worker result instead of terminating the supervisor (1.149666ms)
+﹣ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (0.070662ms) # SKIP
+✔ retained surface selectors choose fixed controllers and preserve exact source scope (5.692026ms)
+✔ surface selectors reject ambiguity, raw object paths and programs before invoking a controller (1.599048ms)
+✔ surface selectors reject getters, symbols, hidden fields and inherited identities without evaluating accessors (0.742054ms)
+✔ object, graph, dossier and reviewer surfaces cannot widen their source authority or trigger agent releases (1.578002ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 9363.647686

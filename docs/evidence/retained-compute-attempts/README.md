@@ -1,0 +1,7 @@
+# Retained compute attempt evidence
+
+`current/independent-review.json` is the exact final independent review (SHA-256 `d66b3698893c09a9d580fe3b3e2659b4fcadcced034740768c045f18f683c4ee`). `current/source-freeze.json` binds all 15 reviewed source files (SHA-256 `80327a24b0b2c945949773a8fecd6d070967cba12c1a831e6358001043e21771`). `current/author-verification.json` records the completed final author checks and rechecks those same source hashes at retention. Original independent passing logs, bounded probe sources and result records are retained with their original bytes. `inventory.json` maps the temporary paths in the unchanged review to these retained artifacts and their hashes.
+
+`historical/` holds two reviewer fixture failures: re-registering derived contract fields changed a digest, then an incomplete temporary capability source archive omitted the native guardian. The review records both corrections. These logs are diagnostic history and are excluded from passing evidence. No author source change was needed to resolve either fixture error.
+
+The scope is source, actual login-role PostgreSQL, guarded host computation, native populated PostgreSQL dump/restore, and signed status/export receipts. The capability integration binds frozen first slice `358bcfb`; later capability increments and merged release wrappers require separate verification. These records grant no domain admission, production deployment qualification or physical authority. Production remains **NO-GO**.

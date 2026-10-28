@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: {"status":"retry","errorCode":"worker-isolation-unavailable","errorDetail":"The exact-source native process guardian is unavailable or failed its isolation probe."}
++ actual - expected
+
++ 'retry'
+- 'succeeded'
+
+    at /tmp/orphic-attempt-capability-integration.cjs:14:51
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'retry',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

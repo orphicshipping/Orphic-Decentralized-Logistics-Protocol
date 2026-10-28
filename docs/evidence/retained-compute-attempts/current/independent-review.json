@@ -1,0 +1,191 @@
+{
+  "contract": "pilot.compute-attempt-custody-independent-review.v1",
+  "recordedAt": "2026-10-28T09:29:13.308726+00:00",
+  "scope": "Independent READ-ONLY source review plus isolated owned PostgreSQL fixture mutations and bounded guarded Node execution. No changes to author source/tests/configuration, runtime role attributes/passwords, shared data, main branch or remote applications. No Docker, S3, GPU, provider network or physical actions.",
+  "baseCommit": "bd9985c9066846cd57429a13dda24feaafb51193",
+  "sourceFreezeDigest": "80327a24b0b2c945949773a8fecd6d070967cba12c1a831e6358001043e21771",
+  "frozenSourceMatches": true,
+  "sourceHashes": {
+    "platform/industrial-data-platform/docs/compute-attempt-custody.md": "6f29985dda3cd958d61f7c41d3249960e68113bbc9f2bb84feb0de31d79bd5b0",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "3a51156475ddcc0cc3a204433073414748dfa19cdcb707a4f6095ee18bedbd2c",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "3b4105994710ec043f4ab52e25d813b156f0300b5d88096c3eb4f3b4a3347119",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "6c3a736e33935ad698b3063ceb14c34e6e15286c1666bc9d5f023dcc30b81b3f",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "6ea72acd8b1ef62c9c6aac0d0f1f42ce4d911df32ffe7019220619c6eb130f7a",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "1e03ca544e7e31fde3c042d385308817cade5e840c2c3ff6805baa2debd7853b",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "e615888b3a2da817383fc2dce92f4c8349e6af3a4d6e306f64af691d77eb5951",
+    "platform/industrial-data-platform/src/scaling/attempt-history.ts": "ceca5385216c977c7a0d592fd3035713ae56dac397b73d7b696e2495bb8b521b",
+    "platform/industrial-data-platform/src/scaling/attempt-schema.ts": "3621f659954375c0ae23798026c0cb4b595352f29fb7f143a0ccfb368a452814",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "7ee090dcf098aec50b6d6284e9e45ec8d62ece353fe4f84ab37508cd59ec4786",
+    "platform/industrial-data-platform/tests/compute-attempt-store.test.ts": "ff3f4d9cca7a0f1a67857e4e23c4463519d0f8b5dbf71ea1759539f2e3fbd113",
+    "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "c6c0feb2473ae761b4ada880887a446aa03d8937073ab96e5fb4bda102d119f5",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "3b1f87fcc20ed39914f9612ad56867a4c2fbb55b4a26dfcc6ded33029871b45b",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "e4f7cf63396d409f9fafee83d13929af99d8513b4701c5fd7b93d04e9a032535",
+    "platform/industrial-data-platform/tests/workflow-store.test.ts": "67b3884cf8b51896343c153c90c3e6f4d1e915b8b15702c285b31c2f99b22fa0"
+  },
+  "findings": [],
+  "investigatedCandidates": [
+    {
+      "candidate": "Missing expected trigger function might produce a NULL restore predicate.",
+      "result": "Refuted by direct disposable PostgreSQL experiment. Renamed expected transition function with SECURITY INVOKER and search_path=public is rejected by the emitted validator; existing NOT coalesce(proconfig...,false) prevents the NULL bypass.",
+      "artifact": "/tmp/orphic-attempt-restore-null-probe.json"
+    }
+  ],
+  "independentlyExecuted": {
+    "nativePostgresSuite": {
+      "command": "ORPHIC_COMPUTE_ATTEMPT_TEST=true ORPHIC_COMPUTE_ATTEMPT_PG_BIN=/tmp/orphic-read-services/pg-client/bin node --import tsx --test --test-concurrency=1 tests/compute-attempt-store.test.ts",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4661.196827,
+      "actualLeaseGenerations": 5,
+      "actualTerminalOutcomes": [
+        "failed",
+        "lease-expired",
+        "succeeded",
+        "cancelled",
+        "timeout"
+      ],
+      "realExpiryWaitMs": 116,
+      "populatedNativeDumpRestore": {
+        "tables": 35,
+        "events": 10,
+        "eventContentsAndAclsCompared": true,
+        "exactTenantJobPolicyVerified": true,
+        "threeCustodyTriggersVerified": true
+      },
+      "migrationAndHistoryBound": {
+        "legacyUnrecordedThroughGenerations": [
+          2,
+          3
+        ],
+        "queueTestClockGenerations": 52,
+        "retainedEvents": 104,
+        "returnedEvents": 100,
+        "truncated": true,
+        "solverOrElapsedTimeClaimFor52Generations": false
+      },
+      "signedStatusAndExportReadReceipts": true,
+      "wrongTenantAndStaleFenceRefused": true,
+      "custodyWriteRollsBackLeaseAndReservation": true,
+      "failedAuditRollsBackTerminal": true,
+      "ownedDatabasesRemoved": true,
+      "scratchRemoved": true,
+      "log": "/tmp/orphic-attempt-independent-native.log"
+    },
+    "capabilityFirstSliceIntegration": {
+      "contract": "pilot.capability-attempt-independent-integration.v1",
+      "result": "passed",
+      "capabilityCommit": "358bcfb",
+      "actualPostgresRoles": [
+        "pilot_api",
+        "pilot_worker_node"
+      ],
+      "actualGuardedChildCovariance": [
+        [
+          36
+        ]
+      ],
+      "retainedAttemptEvents": 2,
+      "pairSharesAttemptUuid": true,
+      "inputAndParameterBindingsSurvive": true,
+      "specRuntimeImageResourcesBindingsSurvive": true,
+      "capabilityRequestAndMetadataBindingsSurvive": true,
+      "rawLeaseTokenAbsentFromHistory": true,
+      "standing": "UNADMITTED",
+      "physicalActionAuthorized": false,
+      "objectStoreResultRetentionExercised": false,
+      "sourceObservationLoader": "synthetic immutable in-memory envelopes; existing verifier exercised",
+      "sqlJobSuccessForged": false,
+      "dockerUsed": false,
+      "gpuUsed": false,
+      "ownedDatabaseRemovedAndAbsenceVerified": true
+    },
+    "pureRegression": {
+      "command": "node --import tsx --test --test-concurrency=1 tests/scaling.test.ts tests/pilot-recovery.test.ts tests/encrypted-restore-gate.test.ts tests/read-recovery.test.ts tests/surface-read.test.ts",
+      "passed": 28,
+      "failed": 0,
+      "skipped": 2,
+      "skipReason": "Broad legacy scaling and read-recovery integrations not enabled by these pure-suite invocations; separate owned native attempt PostgreSQL tests and direct frozen capability integration were executed.",
+      "log": "/tmp/orphic-attempt-independent-pure.log"
+    },
+    "typeScript": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    "eslint": {
+      "command": "Changed core TypeScript source/scripts and new attempt test with --max-warnings=0",
+      "exitCode": 0
+    },
+    "shellSyntax": {
+      "command": "bash -n scripts/pilot-backup.sh scripts/verify-pilot-postgres-restore.sh",
+      "exitCode": 0
+    },
+    "diffWhitespaceCheck": "passed"
+  },
+  "integrationFixtureCorrections": [
+    {
+      "classification": "Reviewer fixture error, not a product finding.",
+      "observedFailure": "Passing a RegisteredTransformation including derived specDigest/productionReady back into the raw TransformationSpec registration input changed its digest; exact worker binding correctly refused.",
+      "correction": "Temporary probe now strips derived registration fields before registering the same normalized source specification."
+    },
+    {
+      "classification": "Reviewer temporary archive omission, not a product finding.",
+      "observedFailure": "The temporary frozen capability source archive omitted native/process-guardian.c, so actual worker failed closed with worker-isolation-unavailable.",
+      "correction": "Included the exact native guardian source from frozen commit358bcfb; guarded numerical execution then passed."
+    }
+  ],
+  "architectureReview": {
+    "singleExistingQueueAuthority": true,
+    "newAppendOnlyCustodyTableCount": 1,
+    "triggerWritesOnlyNoWorkerAppendGrant": true,
+    "triggerFunctionsSecurityDefinerCatalogSearchPath": true,
+    "tenantAndUnderlyingJobVisibilityRequired": true,
+    "jobAndHistoryRepeatableReadSnapshot": true,
+    "publicHistoryBoundEvents": 100,
+    "leaseUuidAndHashedFenceBound": true,
+    "startMetadataCopiedToTerminal": true,
+    "migrationDoesNotInventLegacyExecution": true,
+    "backupCheckpointV4BindsEventCountAndWatermark": true,
+    "exactRuntimeTableCount": 35,
+    "capabilityMetadataSurvivesViaExistingInputAndParameterCommitments": true,
+    "idempotentLookupNotAClaimOfNewExecution": true,
+    "cacheObservation": "Current existing queue writes result cache entries at fenced completion; reviewer found no cache-hit path that bypasses leased attempt capture.",
+    "admission": "UNADMITTED",
+    "domainOrPhysicalAuthorityAdded": false
+  },
+  "remainingGaps": [
+    "No full encrypted PostgreSQL+object+journal restoration or immutable-image/browser execution by this reviewer; native populated pg_dump/pg_restore only.",
+    "Capability integration binds frozen first slice358bcfb only; the later native-profile increment remains a separate review.",
+    "Integration used real PostgreSQL API/worker roles and guarded numerical execution, with synthetic in-memory retained source envelopes; no S3 result-object retention was exercised.",
+    "No sustained/concurrent load qualification, hardware/GPU operation, independent domain validation, source-rights approval or physical authorization.",
+    "Per-attempt partial_result=none-retained is honest absence of a committed partial-result reference, not proof that no unreferenced object-store bytes ever existed."
+  ],
+  "artifactSha256": {
+    "/tmp/orphic-attempt-independent-native.log": "6ce9e5fbab84645c0afbaede03bc03b2a1f0ca4cc1886d1b460121d5df856257",
+    "/tmp/orphic-attempt-restore-null-probe.cjs": "e8f566b53741e6caead0faf21b8861717668965c8fbb2912bee13f60ea7a93ea",
+    "/tmp/orphic-attempt-restore-null-probe.json": "283ebc0167b1cc387d1242035f09d68c1f1927475b74ac838f17682faa8d0e85",
+    "/tmp/orphic-attempt-restore-null-probe.log": "3e3cf06cb0ca9e7a2a9926eeaf649ae0c1cb453ba98efcf99e29953807cda9f2",
+    "/tmp/orphic-attempt-capability-integration.cjs": "5db6cff384a96d89335e52a899c56026233b56172fa925832caf7655612b124c",
+    "/tmp/orphic-attempt-capability-integration-final.log": "1b612139ba2277479d7506f2f2fa70846380535ccbb5be56f7fb5b9017b28b2b",
+    "/tmp/orphic-attempt-capability-integration.json": "827d90eb61612dfe67148f45d9b8f7008749c1bc5901173d75955e4807c2302e",
+    "/tmp/orphic-attempt-capability-integration.log": "5d3a8f55787ec7fb89286fae168926141c63c8f62adc48b25101e7c8700937ff",
+    "/tmp/orphic-attempt-capability-integration-diagnose.log": "e7e09402d48452f0dae58ea2830b9397d6c5ef36fd9d6c9da7381fcaea746f97",
+    "/tmp/orphic-attempt-independent-pure.log": "b3b8ba8f304e7713972da099d29821a5f5a830b8ef59ea9fc49975800a96c0ff",
+    "/tmp/orphic-attempt-independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-attempt-independent-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-attempt-independent-source-freeze.json": "80327a24b0b2c945949773a8fecd6d070967cba12c1a831e6358001043e21771"
+  },
+  "verdict": {
+    "specification": "pass-in-reviewed-source-native-postgres-and-guarded-host-scope",
+    "engineeringQuality": "pass-in-reviewed-source-native-postgres-and-guarded-host-scope",
+    "openMaterialFindings": 0,
+    "production": "NO-GO"
+  },
+  "resources": {
+    "sharedDatabaseSlotReleased": true,
+    "ownedDatabasesRemovedAndAbsenceVerified": true,
+    "ownedTemporaryFrozenSourceTreesRemoved": true,
+    "runtimeRolePasswordsOrAttributesChanged": false
+  },
+  "productionAuthorityGranted": false
+}
