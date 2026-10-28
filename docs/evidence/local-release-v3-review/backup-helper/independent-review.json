@@ -1,0 +1,193 @@
+{
+  "contract": "independent.actual-image-job-backup-recovery-review.v1",
+  "reviewer": "/root/workflow_fixes_recovery",
+  "timestampUtc": "2026-10-28T11:27:01.811880+00:00",
+  "result": "PASS_STATIC_AND_PURE_COMPONENT_INTEGRATION",
+  "materialFindings": [],
+  "authorSource": {
+    "worktree": "/workspace/orphic-recovery-fixtures",
+    "commit": "6b36f07960c68e0ff2c4dde106f5461f4171d321",
+    "sourceHashes": {
+      "scripts/local-stack-rehearsal/backup-recovery.ts": "eaa56d528105b9540f5d1bcecfbed845b28dc641a53513b1907b517f03589efe",
+      "scripts/local-stack-rehearsal/backup-recovery.test.ts": "3199a185408c9d239a392cb4963a868a139040c5d489c399f00b196c2f8ec7dc"
+    },
+    "matchesMergedRootExactly": true
+  },
+  "rootIntegration": {
+    "worktree": "/workspace/orphic-release-gates",
+    "headCommit": "b16cfcb45b9f745216f14dce1c64aa5fc34d7015",
+    "state": "HEAD plus explicitly reviewed uncommitted v3 harness/dependency source; actual qualification requires later clean source freeze",
+    "sourceHashes": {
+      "scripts/local-stack-rehearsal/backup-recovery.ts": "eaa56d528105b9540f5d1bcecfbed845b28dc641a53513b1907b517f03589efe",
+      "scripts/local-stack-rehearsal/backup-recovery.test.ts": "3199a185408c9d239a392cb4963a868a139040c5d489c399f00b196c2f8ec7dc",
+      "scripts/rehearse-local-image-stack.ts": "ed0856881c91ff8ce399f0e54cb435e7ccc969bb9e5a278aab88b93ac02af55a",
+      "scripts/local-stack-rehearsal/source-custody.ts": "8f886e0e45d441220a22c860a9ab72a56f47f250aa012294e36499323b511457",
+      "scripts/local-stack-rehearsal/inspect-storage.mjs": "d6d760ce7c6519ec4ed19e0c2338425b140eed504163e7b794199e1537661961",
+      "scripts/local-stack-rehearsal/browser-response-capture.ts": "ae6d7a79904740d359dc7bd3b568db82c6092a712b951a80083e4b58a3c08239",
+      "scripts/local-stack-rehearsal/tsconfig.json": "24a7c429a455a22ac2eb7fcc0a5e5180dbe190429d7fea30e19a0f45555b9362",
+      "platform/industrial-data-platform/src/pilot/local-release-attestation.ts": "63691e1b9754e9d31260230cbd78d8a181734072ade14081fdb9a22f2e7ac699",
+      "platform/industrial-data-platform/tests/local-release-attestation.test.ts": "37059a5cb2cc00859e1b0cbb36f521756fba0b1a3bae84c255abe6a72a115d52",
+      "platform/industrial-data-platform/scripts/pilot-backup.sh": "6a3bb4e952f61236b65e5034ccb24ce7973bd677b02de2b7f5c639de88f000dd",
+      "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "3a51156475ddcc0cc3a204433073414748dfa19cdcb707a4f6095ee18bedbd2c",
+      "platform/industrial-data-platform/scripts/pilot-crypt.ts": "3e9d759d21b25937fe806c841278a46a6877434787907e32d80df7dbf947f420",
+      "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "972af3768153fbf0c50103fe816300001ab3eeb20771fd989bc3336e97716d38",
+      "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "e53f7e688af66deeca73ac1b8d684472854d4fc8bba3fb7b188c52149c770478",
+      "platform/industrial-data-platform/scripts/initialize-local-object-storage.ts": "acf7beecaaa73766688f4bba5fdcc167e50cffa78d71d7b3ad7015f40fef8b58",
+      "platform/industrial-data-platform/src/pilot/release-inventory.ts": "74e0e1fdef96ff98bc113229daff16a2f2c966f8a6ce9db80d614679c7df2597",
+      "platform/industrial-data-platform/src/pilot/release-image-map.ts": "f3dd5437c180d20cd2811f35620f8842cdaf04c5786c587195c4d8774540ba2c",
+      "platform/industrial-data-platform/src/pilot/release-lock-file.ts": "39ce8547283a0036a85704fd076aae3d83d1cd8c11eee7fcccf8d04b26288193",
+      "platform/industrial-data-platform/src/pilot/release-source.ts": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+      "platform/industrial-data-platform/src/pilot/restore-release-custody.ts": "79accfabde8fe1c7f349472162ebe16aacc5ef12d0408584dbf0a3c194be18dd"
+    }
+  },
+  "freshIndependentChecks": {
+    "isolatedSnapshotHelperTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "/tmp/orphic-backup-helper-independent-tests.log"
+    },
+    "mergedRootHelperTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "/tmp/orphic-backup-helper-root-tests.log"
+    },
+    "strictHelperCompiler": {
+      "exitCode": 0,
+      "command": "node platform/industrial-data-platform/node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --esModuleInterop --target ES2022 --module ESNext --moduleResolution bundler --types node --typeRoots platform/industrial-data-platform/node_modules/@types scripts/local-stack-rehearsal/backup-recovery.ts scripts/local-stack-rehearsal/backup-recovery.test.ts",
+      "log": "/tmp/orphic-backup-helper-independent-tsc.log"
+    },
+    "mergedRootHarnessCompiler": {
+      "exitCode": 0,
+      "command": "node platform/industrial-data-platform/node_modules/typescript/bin/tsc -p scripts/local-stack-rehearsal/tsconfig.json",
+      "log": "/tmp/orphic-backup-helper-root-harness-tsc.log"
+    },
+    "extraPureProbes": {
+      "contract": "independent.backup-recovery-probes.v1",
+      "passed": true,
+      "extraRefusals": 28,
+      "readinessExhausted": {
+        "probes": 30,
+        "pauses": 29
+      },
+      "immediateReadiness": {
+        "attempts": 1,
+        "maxAttempts": 1
+      },
+      "scope": "PURE_SYNTHETIC_CONTRACT_PROBES_NO_DOCKER_OR_DATABASE"
+    },
+    "attestationMinimalDeltaTests": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "scope": [
+        "7implementation/6definition independent counts",
+        "missing backup helper source census refusal"
+      ],
+      "log": "/tmp/orphic-backup-helper-attestation-delta-tests.log"
+    },
+    "attestationNewRequiredLabelsNegativeProbe": {
+      "contract": "independent.attestation-required-label-delta.v1",
+      "passed": true,
+      "requiredLabelsRemovedAndRejected": [
+        "Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities",
+        "Built control panel reads the complete implementation and capability catalogs through its cookie gateway"
+      ],
+      "scope": "SYNTHETIC_UNIT_CONTRACTS_ONLY"
+    },
+    "attestationAndHarnessCensusStatic": {
+      "contract": "independent.backup-recovery-integration-static.v1",
+      "passed": true,
+      "exactProducerCensus": [
+        "scripts/rehearse-local-image-stack.ts",
+        "scripts/local-stack-rehearsal/identity-and-tls.mjs",
+        "scripts/local-stack-rehearsal/inspect-storage.mjs",
+        "scripts/local-stack-rehearsal/tsconfig.json",
+        "scripts/local-stack-rehearsal/advanced-methods.ts",
+        "scripts/local-stack-rehearsal/browser-response-capture.ts",
+        "scripts/local-stack-rehearsal/browser-fetch-observer.js",
+        "scripts/local-stack-rehearsal/source-custody.ts",
+        "platform/industrial-data-platform/src/pilot/release-source.ts",
+        "platform/industrial-data-platform/src/pilot/release-artifacts.ts",
+        "platform/industrial-data-platform/src/pilot/local-docker.ts",
+        "scripts/local-stack-rehearsal/backup-recovery.ts"
+      ],
+      "producerLabelsMatch": [
+        "Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities",
+        "Built control panel reads the complete implementation and capability catalogs through its cookie gateway"
+      ],
+      "attestationDeltaReconstructsPreviouslyReviewedModuleSha256": "95a1db0fbca1320e0c10fd3c7b0a5a95415000a771076633a1b3988f3b273f08",
+      "retirementRandomProjectLabelOnly": true,
+      "threeResourceKindsRepeatedQuiescence": true,
+      "containerVolumesRemoved": true,
+      "browserClosedBeforeBackup": true,
+      "scope": "SOURCE_STATIC_ONLY_NO_DOCKER"
+    },
+    "helperCustodyOrderingStatic": {
+      "contract": "independent.backup-recovery-ordering-static.v1",
+      "passed": true,
+      "sourceSha256": "eaa56d528105b9540f5d1bcecfbed845b28dc641a53513b1907b517f03589efe",
+      "orderedOperations": [
+        "await sourceCli('pilot-backup-manifest.ts', ['verify', archive])",
+        "await sourceCli('pilot-crypt.ts', ['decrypt', encrypted, authenticated, backupKey])",
+        "assert.equal(hash(fs.readFileSync(authenticated)), encryption.plaintextSha256)",
+        "await ctx.retireSourceProject()",
+        "restoreCapacity = capacity({ postgres: 1, object: 1, node: 2 })",
+        "git('clone', '--shared', '--no-checkout'",
+        "waitForRecoveryObjectReady(() =>",
+        "scripts/initialize-local-object-storage.ts",
+        "scripts/pilot-restore-rehearsal.sh",
+        "matched = correlateImageJobRestore",
+        "privateJson(correlationFile, correlation)"
+      ],
+      "completionForgerySqlAbsent": true,
+      "exactBucketOnlyAdminAction": true,
+      "fixedLocalDockerSocket": true,
+      "cloneChecksOutOriginalLockSourceCommit": true,
+      "cleanupFailurePreventsPassingReceiptPublication": true,
+      "scope": "SOURCE_STATIC_ONLY_NO_DOCKER_OR_DATABASE"
+    },
+    "authorCommitDiffCheck": {
+      "exitCode": 0
+    }
+  },
+  "assessedBoundaries": [
+    "Storage proofs require two distinct successful actual-job identities, qualified worker image declarations, AES-GCM object magic/authentication, one outbox and journal publication, UNADMITTED state and recovered attempt>=2. Root harness actually queues both through browser/API, crashes only its owned supervisor/executor and waits for genuine expired-lease recovery; no SQL job completion/state rewrite is present.",
+    "Source proof tuples are rechecked against actual source succeeded-job SELECT before backup. Writers are stopped, source schema/version/table count checked, locked PostgreSQL image inspected, and production checkpoint SQL is extracted from the original selected producer. Three stable checkpoints and journal before/after are validated by selected production manifest creator/verifier.",
+    "Production GCM encrypt/decrypt runs, decrypted plaintext digest and encrypted bytes digest are compared, and source/lock are rechecked before source retirement. Archive validation precedes removal of owned source resources; a restore peak-capacity preflight occurs before allocating restore copies.",
+    "Restore uses a private clone checked out at the original lock source commit, exact lock/image environment/overlay, a fresh nonce project and a distinct bucket. Target Seaweed identity grants only Admin:<exact-generated-bucket>. Health checks use qualified object image helper,30 bounded attempts,3-second process timeout and1-second pauses before Node bucket initialization.",
+    "Production restore entrypoint returns real v6 custody; correlation checks original source commit, full image table/lock digest, archive hashes, schema0012/exact35 tables, catalog/API/reviewer/metrics ACL checks, journal/object verification, cleanup and exact tuple intersection for both original jobs. Additional legitimate restored jobs are allowed.",
+    "Root closes browser before source quiescence/retirement, records helper return in evidence.backupRecovery, and uses one shared retirement routine. Main cleanup selectors use only the random owned project label, remove container volumes and named volumes/networks, and require four consecutive empty observations; outer finally remains idempotent after retirement.",
+    "Helper cleanup removes only generated nonce server/initializer, its generated compose project/volumes and private generated directories. A cleanup error withholds passing report publication. Secrets stay in private files/directories and are not placed in reports or command arguments as credential values; temporary auth file is644 inside a0700 directory for the image user.",
+    "Capacity estimates inspect exact image IDs/sizes and available Docker filesystem space, conservatively count additional full copies plus40percent and512MiB reserve; source is retired before restore peak allocation. Dump/corpus bounds remain64MiB/128MiB. These are source checks only, not a measured capacity guarantee.",
+    "Attestation minimal post-original-review delta is exactly two count-free required producer labels plus a12th source file. Exact helper/harness/attester source census agrees, both labels match actual producer calls, omission of either new label or the helper census entry rejects. Removing these three module deltas reconstructs prior independently reviewed95a1db0f source hash.",
+    "All result/backup/correlation records remain UNADMITTED with productionAuthorized=false and physicalActionAuthorized=false; execution provenance is correlation with original locked-worker storage proofs rather than a manufactured solver witness."
+  ],
+  "scopeLimits": [
+    "No Docker, PostgreSQL, S3, network/provider call, runtime image, actual archive encryption/restore, GPU or physical action was executed by reviewer. Pure receipts/proofs were synthetic contract fixtures and are not actual execution evidence.",
+    "Static review establishes intended sequencing and ownership; genuine composed image-job backup/restore/cleanup must still pass on the final clean frozen source and locked images. Root owns that actual qualification.",
+    "Helper correlation is an internal intersection check over the production v6 producer output, not a replacement independent full restore implementation. Full restore component validation remains in selected production source and separate attestation validation.",
+    "Raw archive/corpus/server resources are intentionally removed after the rehearsal. Retained backup/restore/correlation JSON prove document custody when actually generated; they do not package raw archive/advisory DB payloads or establish scientific/domain validation.",
+    "No source was edited, no dependencies installed, no main branch changed or commit/push performed by reviewer. Backend cached compiler/tsx paths were used directly, with temp-only read-only dependency snapshots where needed.",
+    "Original local-attestation independent report b4da2810 remains historical and byte-exact. This report independently covers the minimal two-label/helper-census integration delta, without claiming that earlier crypto suite executed these later bytes."
+  ],
+  "artifactHashes": {
+    "/tmp/orphic-backup-helper-independent-tests.log": "76cb3ac698f56768aadecba5eeeadd44656cca5870372eae087b5eac6edeafba",
+    "/tmp/orphic-backup-helper-independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-backup-helper-independent-probes.json": "ef34e541fccfa22917c7fe6f361727da4d6d66e43588201bc23e448dacb6c134",
+    "/tmp/orphic-backup-helper-independent-probes-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-backup-helper-independent-p91o3sqf/scripts/local-stack-rehearsal/independent-backup-recovery-probe.ts": "457617300aa2d1e16fa4019696e0833092f2afec7d1b3502be68368e426ac8b0",
+    "/tmp/orphic-backup-helper-independent-p91o3sqf/review-source-snapshot.json": "9b96dae8bbbc8693494a2b1312cef29388c5235c1240c809e8c1275a789d08e9",
+    "/tmp/orphic-backup-helper-root-tests.log": "af302e6faae28ebf53aea1223f8786244b791926f78165a29b27c2dbc44a5ace",
+    "/tmp/orphic-backup-helper-root-harness-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-backup-helper-attestation-delta-tests.log": "c6feae46e4ebea33ef6dae8cae9acd41902f56c1ffeba498ea98b8fdbe182980",
+    "/tmp/orphic-backup-helper-attestation-label-probes.json": "50c5fc06fbd39c62f8a218c46779d29101ffce9790963d22d1643ce68bed0167",
+    "/tmp/orphic-backup-helper-attestation-label-probes-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-backup-helper-root-static.json": "233701b4665ae15d6a7d00d155f652e738847e97c5a08c2eb1ed2df3ae022a08",
+    "/tmp/orphic-backup-helper-ordering-static.json": "ca3094ce20e16305367c1f5ab66ef6f52cecd502ef014660aa502ae3a7d8d50d",
+    "/tmp/orphic-attester-delta-independent-xlr11udc/tests/independent-label-probe.ts": "54f95b88c3f776b088da0869d961f7a8f1f94c59a286d1ca3223a7885297dd51"
+  }
+}

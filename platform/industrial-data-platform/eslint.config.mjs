@@ -18,6 +18,11 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "vendor/**",
+      // Retain exact historical author/reviewer probe bytes. These archives
+      // are excluded from runtime images; active src/scripts/tests stay linted.
+      "docs/evidence/**",
+      "deploy/pilot/gateway/evidence/**",
+      "deploy/pilot/services/evidence/**",
       "next-env.d.ts",
     ],
   },

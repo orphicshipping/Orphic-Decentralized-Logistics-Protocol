@@ -1,0 +1,247 @@
+{
+  "contract": "orphic.local-release-review-retention.v1",
+  "reviewedApplicationCommit": "38cb856e4dda566a34a6cdf445f1ee68ec1e0ace",
+  "scope": "Source, pure, native host CPU and local database review only; no current release image, composed stack or restore qualification is inferred.",
+  "files": [
+    {
+      "original": "/tmp/orphic-release-v3-independent-review.json",
+      "retained": "release/independent-review.json",
+      "sha256": "a5a4776739acfbfc53bf2e616fd323f9a6a09d317f4d110b9f6f3d0238c04684",
+      "bytes": 26922
+    },
+    {
+      "original": "/tmp/orphic-release-current-builder-evidence.json",
+      "retained": "release/artifacts/00-orphic-release-current-builder-evidence.json",
+      "sha256": "6220d9c20aa336ecf90cea1434e7116d41ec7a80a1b8a1577ac46c42e21f2a08",
+      "bytes": 1378
+    },
+    {
+      "original": "/tmp/orphic-release-current-builder-probe.py",
+      "retained": "release/artifacts/01-orphic-release-current-builder-probe.py",
+      "sha256": "41612fecb75813bebbad9402c0df9c7287bc007bf69d1c7f7a387fc3342dd966",
+      "bytes": 7604
+    },
+    {
+      "original": "/tmp/orphic-release-current-cli-evidence.json",
+      "retained": "release/artifacts/02-orphic-release-current-cli-evidence.json",
+      "sha256": "151fc1a350c8c3ce369dc38a7e3cc71c24be397626509d5563bf92d57a1b73c0",
+      "bytes": 3414
+    },
+    {
+      "original": "/tmp/orphic-release-current-cli-probe.cjs",
+      "retained": "release/artifacts/03-orphic-release-current-cli-probe.cjs",
+      "sha256": "02c8a910feaa9754c8b418e86cf1f7a06b35d51983f4f931da46e4f89dc50fce",
+      "bytes": 9920
+    },
+    {
+      "original": "/tmp/orphic-release-independent-clean-source-capture.json",
+      "retained": "release/artifacts/04-orphic-release-independent-clean-source-capture.json",
+      "sha256": "48878534f43d3b126015c848294d9e5a1d0cf11a016ded268b0ff7f04ee5c6e8",
+      "bytes": 155
+    },
+    {
+      "original": "/tmp/orphic-release-independent-current-source-tests.log",
+      "retained": "release/artifacts/05-orphic-release-independent-current-source-tests.log",
+      "sha256": "59cca7a5f997940620c067e68a7141bac1f6177ce93509e7fa653efcd8000aa3",
+      "bytes": 5924
+    },
+    {
+      "original": "/tmp/orphic-release-independent-final-stable-source-tests.log",
+      "retained": "release/artifacts/06-orphic-release-independent-final-stable-source-tests.log",
+      "sha256": "b3cb61f2d7a4261c8ec420c7738d0ce8a1394c4d7c4ef15b767a1cb0924666bc",
+      "bytes": 7282
+    },
+    {
+      "original": "/tmp/orphic-release-independent-secret-tests.log",
+      "retained": "release/artifacts/07-orphic-release-independent-secret-tests.log",
+      "sha256": "6d14d5b228a7b15fe14bf0f26f0b32d0875935992cb798ae360c898e20251498",
+      "bytes": 1114
+    },
+    {
+      "original": "/tmp/orphic-release-secret-consistency-evidence.json",
+      "retained": "release/artifacts/08-orphic-release-secret-consistency-evidence.json",
+      "sha256": "a0e433f34029ffe9bec84ccf5bfa5624f454bb98a1fb2c966ee073fbaab0bf46",
+      "bytes": 368
+    },
+    {
+      "original": "/tmp/orphic-release-secret-final-frozen-probe.log",
+      "retained": "release/artifacts/09-orphic-release-secret-final-frozen-probe.log",
+      "sha256": "f337775fe4c7b3e788dbb16d4b16d9eb517928e518f9ceef6e02277ea68699ae",
+      "bytes": 1558
+    },
+    {
+      "original": "/tmp/orphic-release-secret-fixed-evidence.json",
+      "retained": "release/artifacts/10-orphic-release-secret-fixed-evidence.json",
+      "sha256": "88dea5246eadb9243f98c59d8803aabdf3ed8b0168a50471adfe375511a5f460",
+      "bytes": 1818
+    },
+    {
+      "original": "/tmp/orphic-release-secret-fixed-probe.log",
+      "retained": "release/artifacts/11-orphic-release-secret-fixed-probe.log",
+      "sha256": "33a5c5b66a5c12da4edff3eeb57c949550fec9da6043c64e2497780d5d894b00",
+      "bytes": 3403
+    },
+    {
+      "original": "/tmp/orphic-release-secret-fixed-probe.py",
+      "retained": "release/artifacts/12-orphic-release-secret-fixed-probe.py",
+      "sha256": "b09436d58527e86452e03712ab2a9aa05d57cffc4a6180a86141099304df49a6",
+      "bytes": 4968
+    },
+    {
+      "original": "/tmp/orphic-release-secret-link-evidence.json",
+      "retained": "release/artifacts/13-orphic-release-secret-link-evidence.json",
+      "sha256": "3cefa7d1c5d5653ffba4345361024fb6298971f0d21989713b5eb2ec797fe20e",
+      "bytes": 1314
+    },
+    {
+      "original": "/tmp/orphic-release-secret-normalization-evidence.json",
+      "retained": "release/artifacts/14-orphic-release-secret-normalization-evidence.json",
+      "sha256": "f5a345c6970123c074185e90e3f69bc001f11feaf7fc6a86ee09a76d8ecf0d1f",
+      "bytes": 429
+    },
+    {
+      "original": "/tmp/orphic-release-v3-final-source-stability.json",
+      "retained": "release/artifacts/15-orphic-release-v3-final-source-stability.json",
+      "sha256": "137389e94f90867020924a4abd072c716e1fb58cce9f7e6773f8758a3ec532f5",
+      "bytes": 8713
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-independent-review.json",
+      "retained": "backup-helper/independent-review.json",
+      "sha256": "f09df7e1c4cebce70078fea254d1898c3d09ff09cfa992c11e357714977a6f7d",
+      "bytes": 16028
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-independent-tests.log",
+      "retained": "backup-helper/artifacts/00-orphic-backup-helper-independent-tests.log",
+      "sha256": "76cb3ac698f56768aadecba5eeeadd44656cca5870372eae087b5eac6edeafba",
+      "bytes": 766
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-independent-tsc.log",
+      "retained": "backup-helper/artifacts/01-orphic-backup-helper-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-independent-probes.json",
+      "retained": "backup-helper/artifacts/02-orphic-backup-helper-independent-probes.json",
+      "sha256": "ef34e541fccfa22917c7fe6f361727da4d6d66e43588201bc23e448dacb6c134",
+      "bytes": 303
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-independent-probes-errors.log",
+      "retained": "backup-helper/artifacts/03-orphic-backup-helper-independent-probes-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-independent-p91o3sqf/scripts/local-stack-rehearsal/independent-backup-recovery-probe.ts",
+      "retained": "backup-helper/artifacts/04-independent-backup-recovery-probe.ts",
+      "sha256": "457617300aa2d1e16fa4019696e0833092f2afec7d1b3502be68368e426ac8b0",
+      "bytes": 5028
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-independent-p91o3sqf/review-source-snapshot.json",
+      "retained": "backup-helper/artifacts/05-review-source-snapshot.json",
+      "sha256": "9b96dae8bbbc8693494a2b1312cef29388c5235c1240c809e8c1275a789d08e9",
+      "bytes": 2073
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-root-tests.log",
+      "retained": "backup-helper/artifacts/06-orphic-backup-helper-root-tests.log",
+      "sha256": "af302e6faae28ebf53aea1223f8786244b791926f78165a29b27c2dbc44a5ace",
+      "bytes": 766
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-root-harness-tsc.log",
+      "retained": "backup-helper/artifacts/07-orphic-backup-helper-root-harness-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-attestation-delta-tests.log",
+      "retained": "backup-helper/artifacts/08-orphic-backup-helper-attestation-delta-tests.log",
+      "sha256": "c6feae46e4ebea33ef6dae8cae9acd41902f56c1ffeba498ea98b8fdbe182980",
+      "bytes": 321
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-attestation-label-probes.json",
+      "retained": "backup-helper/artifacts/09-orphic-backup-helper-attestation-label-probes.json",
+      "sha256": "50c5fc06fbd39c62f8a218c46779d29101ffce9790963d22d1643ce68bed0167",
+      "bytes": 405
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-attestation-label-probes-errors.log",
+      "retained": "backup-helper/artifacts/10-orphic-backup-helper-attestation-label-probes-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-root-static.json",
+      "retained": "backup-helper/artifacts/11-orphic-backup-helper-root-static.json",
+      "sha256": "233701b4665ae15d6a7d00d155f652e738847e97c5a08c2eb1ed2df3ae022a08",
+      "bytes": 1435
+    },
+    {
+      "original": "/tmp/orphic-backup-helper-ordering-static.json",
+      "retained": "backup-helper/artifacts/12-orphic-backup-helper-ordering-static.json",
+      "sha256": "ca3094ce20e16305367c1f5ab66ef6f52cecd502ef014660aa502ae3a7d8d50d",
+      "bytes": 1104
+    },
+    {
+      "original": "/tmp/orphic-attester-delta-independent-xlr11udc/tests/independent-label-probe.ts",
+      "retained": "backup-helper/artifacts/13-independent-label-probe.ts",
+      "sha256": "54f95b88c3f776b088da0869d961f7a8f1f94c59a286d1ca3223a7885297dd51",
+      "bytes": 16706
+    },
+    {
+      "original": "/tmp/orphic-owned-historical-image-retirement-20261028.json",
+      "retained": "author/orphic-owned-historical-image-retirement-20261028.json",
+      "sha256": "911fff8326f6381fc97f359e5070847529f88bf60cc6a27d182aeee91e62b972",
+      "bytes": 2813
+    },
+    {
+      "original": "/tmp/orphic-release-v3-merged100-native.log",
+      "retained": "author/orphic-release-v3-merged100-native.log",
+      "sha256": "9470e0ca5772df48b38dacc814a0767a9722ff95240ca4aa068b6515ad53f78c",
+      "bytes": 8913
+    },
+    {
+      "original": "/tmp/orphic-release-v3-merged-source-tests.log",
+      "retained": "author/orphic-release-v3-merged-source-tests.log",
+      "sha256": "8a9a18dd4bad82c1f71d293a3c76732972b48b73f387331e93ce0ec42cab84fe",
+      "bytes": 5785
+    },
+    {
+      "original": "/tmp/orphic-release-v3-recovery-attestation-source-tests.log",
+      "retained": "author/orphic-release-v3-recovery-attestation-source-tests.log",
+      "sha256": "8a5f902db4e862c78e14f66d9be7d391fb9a0caaada5e11e1582e283aaa6e5a7",
+      "bytes": 2566
+    },
+    {
+      "original": "/tmp/orphic-release-v3-pilot-secret-fixed-tests.log",
+      "retained": "author/orphic-release-v3-pilot-secret-fixed-tests.log",
+      "sha256": "0bda47468f893b6b63fbd5a7acdd740e06d1e26ebaf1a35d3dd2593a919c6550",
+      "bytes": 3026
+    },
+    {
+      "original": "/tmp/orphic-release-v3-final2-tsc.log",
+      "retained": "author/orphic-release-v3-final2-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-release-v3-harness-tsc.log",
+      "retained": "author/orphic-release-v3-harness-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-release-v3-recovery-attestation-lint.log",
+      "retained": "author/orphic-release-v3-recovery-attestation-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}
