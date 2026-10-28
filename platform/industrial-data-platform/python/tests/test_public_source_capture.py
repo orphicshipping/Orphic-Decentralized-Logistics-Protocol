@@ -53,6 +53,36 @@ class Opener:
 
 
 class CapturePreparationTests(unittest.TestCase):
+    def test_official_object_rows_preserve_actual_shape_without_reencoding(self):
+        raw = b'\r\n[{"time_tag":"2026-10-21T00:00:00","Kp":3.67,"a_running":22,"station_count":8}]\r\n'
+        draft = capture.prepare_capture("tenant-a", raw, AT)
+        observation = draft["retentionRequest"]["observation"]
+        self.assertEqual(observation["rawDocumentJson"].encode("utf-8"), raw)
+        self.assertEqual(observation["rawUtf8Digest"], "sha256:" + hashlib.sha256(raw).hexdigest())
+        self.assertEqual(json.loads(observation["rawDocumentJson"])[0], {"time_tag": "2026-10-21T00:00:00", "Kp": 3.67, "a_running": 22, "station_count": 8})
+        self.assertNotIn("observedAt", observation)
+        self.assertEqual(observation["sourceTimeInterpretation"], "RAW_SOURCE_LABELS_ONLY")
+
+    def test_object_missing_null_and_zero_are_distinct_raw_evidence(self):
+        rows = [{"time_tag": "2026-10-21T00:00:00"},
+                {"time_tag": "2026-10-21T03:00:00", "Kp": None, "station_count": None},
+                {"time_tag": "2026-10-21T06:00:00", "Kp": 0, "a_running": 0, "station_count": 0}]
+        raw = json.dumps(rows).encode()
+        parsed = json.loads(capture.prepare_capture("tenant-a", raw, AT)["retentionRequest"]["observation"]["rawDocumentJson"])
+        self.assertEqual(parsed, rows); self.assertNotIn("Kp", parsed[0]); self.assertIsNone(parsed[1]["Kp"])
+        self.assertEqual(parsed[2]["Kp"], 0)
+
+    def test_unknown_nested_ambiguous_or_mixed_object_product_rows_are_refused(self):
+        invalid = [b'[{"time_tag":"t","Kp":1,"admin":true}]', b'[{"time_tag":"t","Kp":{"x":1}}]',
+                   b'[{"time_tag":"t","Kp":NaN}]', b'[{"time_tag":"t","Kp":1e999}]',
+                   b'[{"time_tag":"t","Kp":1,"Kp":2}]', b'[{"time_tag":"t","Kp":true}]',
+                   b'[{"time_tag":null,"Kp":1}]', b'[{"time_tag":"","Kp":1}]', b'[{"Kp":1}]',
+                   b'[{"time_tag":"t"},["t",1,2,3]]', b'[["time_tag","Kp","a_running","station_count"],{"time_tag":"t"}]',
+                   json.dumps([{"time_tag": "t", "Kp": 1}] * 129).encode()]
+        for raw in invalid:
+            with self.subTest(raw=raw[:100]), self.assertRaises(capture.CaptureError):
+                capture.prepare_capture("tenant-a", raw, AT)
+
     def test_raw_bytes_zero_null_and_calendar_labels_stay_exact(self):
         original = bytes(RAW)
         draft = capture.prepare_capture("tenant-a", RAW, AT)

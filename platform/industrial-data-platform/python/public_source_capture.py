@@ -66,13 +66,24 @@ def _validate_body(raw: bytes) -> str:
     except (UnicodeError, json.JSONDecodeError, RecursionError, ValueError) as error:
         raise CaptureError("Source body is not unambiguous finite UTF-8 JSON.") from error
     if not isinstance(document, list) or not 1 <= len(document) <= 129:
-        raise CaptureError("SWPC capture requires a bounded header-and-rows array.")
-    if document[0] != EXPECTED_HEADER:
+        raise CaptureError("SWPC capture requires a bounded known product array.")
+    object_rows = isinstance(document[0], dict)
+    if object_rows and len(document) > 128:
+        raise CaptureError("SWPC object product exceeds its bounded record count.")
+    if not object_rows and document[0] != EXPECTED_HEADER:
         raise CaptureError("SWPC product header differs from the fixed capture schema.")
-    for row in document[1:]:
-        if not isinstance(row, list) or len(row) != len(EXPECTED_HEADER):
-            raise CaptureError("SWPC product rows must preserve the fixed column layout.")
-        for cell in row:
+    for row in document if object_rows else document[1:]:
+        if object_rows:
+            if not isinstance(row, dict) or not set(row) <= set(EXPECTED_HEADER):
+                raise CaptureError("SWPC object rows contain unknown product fields.")
+            if not isinstance(row.get("time_tag"), str) or not row["time_tag"]:
+                raise CaptureError("SWPC object rows require a nonempty raw time tag.")
+            cells = row.values()
+        else:
+            if not isinstance(row, list) or len(row) != len(EXPECTED_HEADER):
+                raise CaptureError("SWPC product rows must preserve the fixed column layout.")
+            cells = row
+        for cell in cells:
             if cell is None:
                 continue
             if isinstance(cell, bool) or not isinstance(cell, (str, int, float)):
