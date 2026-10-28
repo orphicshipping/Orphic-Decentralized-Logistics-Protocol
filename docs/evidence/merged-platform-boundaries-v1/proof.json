@@ -1,0 +1,84 @@
+{
+  "contract": "orphic.merged-platform-boundaries-verification.v1",
+  "testedSourceCommit": "d413a72caf98f51f67d43182ebccc4a914037fe9",
+  "sourceHashesUnchangedFromBothReviewedCandidates": {
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "27e945a43f0cd0ce43ebc605b1aa3abec005220b8ba7c044b210b3960c69f6bf",
+    "platform/industrial-data-platform/docs/supervisor-kernel-images.md": "d688620c63c117185087f5fa6208b1d224532e133816c628b7e75b260a110dc1",
+    "platform/industrial-data-platform/scripts/build-pilot-images.sh": "34e48eb64ff9581165f33b74474f4633b4f970a2972d0bf14e4b0c35d308c0d7",
+    "platform/industrial-data-platform/scripts/run-pilot-worker.ts": "dfc945dbd51d78b8d66e88c3ac7099a79bc5585eb7d124df36ce2d47472df8c5",
+    "platform/industrial-data-platform/src/pilot/julia-guardian-build.ts": "0008173baf15bc873c20427083c257866f5d6a9c376076f6e44a6c3c9c374c1e",
+    "platform/industrial-data-platform/src/pilot/release-image-map.ts": "8730b9cbc8601a8a190c23d91de6201d4bbd4399cb13df9916372f874aa69f19",
+    "platform/industrial-data-platform/src/scaling/attempt-history.ts": "8f1d35d87187ddbd164fb56bbe604110ecfeeadfc3a014f94759d3e82387e481",
+    "platform/industrial-data-platform/src/scaling/contracts.ts": "c3d5857afaaecb17e2b92b695282b638f770ce9f0d96f7248e27ad5ca6126356",
+    "platform/industrial-data-platform/tests/julia-guardian-build.test.ts": "bcb79cb5e51701446227eb0a9d2fd4155250347cacc37e50a17c62fdd40c9f18",
+    "platform/industrial-data-platform/tests/release-inventory.test.ts": "5317eec4f8f89c8d3c8091bd0764373b62fd5799b4fc6983ddbda836c27f1026",
+    "platform/industrial-data-platform/tests/supervisor-kernel-boundary.test.ts": "fc6f863f6bfc4eb11d6a6903d21c446006ffe00eae88aab9da3d506e6e19cf02",
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "dfbc7dc702a979b6b760c4d60416039f7276473cdffc4b2a9260428936257f64",
+    "platform/industrial-data-platform/src/pilot/local-release-attestation.ts": "64f96343357b7aadf8b5e650ab2c2176dc02bb80f5fc73f780c06724188278cb",
+    "platform/industrial-data-platform/tests/local-release-attestation.test.ts": "40a3195d33c3f4c3e46131bbe2a0874224c5eb299a9caaf8d74096f18781e670",
+    "platform/industrial-data-platform/tests/restore-resource-ownership.test.ts": "31b04b1cee41f94fc97486e7b5de47e0270c305eb05c4deaf7f457f09f7110d5",
+    "scripts/local-stack-rehearsal/backup-recovery.test.ts": "d02aa561e3864e503a0d231d695316f6b8e6d085a5a5abc8a6ddc86143cbb991",
+    "scripts/local-stack-rehearsal/backup-recovery.ts": "58949be8a6cd1cb963132b9e0a579d2b8ac83ceafae5582d74917898f131c46d",
+    "scripts/local-stack-rehearsal/owned-command.test.ts": "f9ff5f5b0f942171ee1adb1022a334ee3a5213c64fb07c109ff736eb1ca84da4",
+    "scripts/local-stack-rehearsal/owned-command.ts": "897a102a903d5531e647b7459f71b21348337a9331ee06317ab103c0a0fab825",
+    "scripts/rehearse-local-image-stack.ts": "564b78603ce92345651d86cd69875fa38078757078e31bd9f5bec237e6e02262"
+  },
+  "documentationUpdatesDuringVerification": true,
+  "checks": [
+    {
+      "suite": "backend packaging, authority, lifecycle and release checks",
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "suite": "producer process and backup helper checks",
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "suite": "backend TypeScript, rehearsal TypeScript, changed backend ESLint, shell syntax and diff checks",
+      "result": "passed"
+    }
+  ],
+  "limits": [
+    "Focused merged source/pure checks; suites overlap prior author and independent tests.",
+    "No actual Docker image, native image, composed browser/controller/storage or restore execution.",
+    "No GPU, scientific/physical validation or production authority."
+  ],
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-merged-platform-boundaries-tests.log",
+      "retained": "orphic-merged-platform-boundaries-tests.log",
+      "sha256": "bdf5842494d44e955161ab361d4c450e49231011c4779026f2d9625093e2caa9",
+      "bytes": 5011
+    },
+    {
+      "original": "/tmp/orphic-merged-producer-lifecycle-tests.log",
+      "retained": "orphic-merged-producer-lifecycle-tests.log",
+      "sha256": "bf720dd1d0ffb3eea4eb0681dbf3fe9925213e845d58037bf0b5e03459466a84",
+      "bytes": 1694
+    },
+    {
+      "original": "/tmp/orphic-merged-platform-boundaries-tsc.log",
+      "retained": "orphic-merged-platform-boundaries-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-merged-producer-harness-tsc.log",
+      "retained": "orphic-merged-producer-harness-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-merged-platform-boundaries-eslint.log",
+      "retained": "orphic-merged-platform-boundaries-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}
