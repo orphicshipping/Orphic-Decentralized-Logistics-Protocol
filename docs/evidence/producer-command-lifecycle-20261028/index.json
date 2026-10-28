@@ -1,0 +1,90 @@
+{
+  "contract": "orphic.evidence-artifact-inventory.v1",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
+      "bytes": 20
+    },
+    {
+      "file": "README.md",
+      "sha256": "cec1c0d22673864a1a26ce064fd024de0624b72404fdc54485e57e24c531b9b2",
+      "bytes": 3085
+    },
+    {
+      "file": "author-backend-tests.log",
+      "sha256": "790333ca59a09be72d0d0e35cbb0d48631710e4f7adccf0262386c4d33b54b97",
+      "bytes": 1750
+    },
+    {
+      "file": "author-harness-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "author-helper-tsc-initial.log",
+      "sha256": "a783ccc639a870bfde0e0df72080802f45f24095576b742abd741794b6c5e67b",
+      "bytes": 2645
+    },
+    {
+      "file": "author-helper-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "author-process-initial-failed.log",
+      "sha256": "796f5f3ff0a15b5c3d62c1e25ce01da91aede128f5aa7cdbfffce6e396b7118f",
+      "bytes": 2469
+    },
+    {
+      "file": "author-process-tests.log",
+      "sha256": "8d952272b07e504e486fc2651839f0d9c53c1612499e9a38a54a5111d2ff7ff7",
+      "bytes": 1686
+    },
+    {
+      "file": "author-verification.json",
+      "sha256": "97c0c10aee9fbc7795b4ed99b6c0bb16e6e1c6a3cc1fa30842a0f78e6e8d3215",
+      "bytes": 5477
+    },
+    {
+      "file": "orphic-recovery-lifecycle-independent-repro.json",
+      "sha256": "c9ad81e70e9533a2c9a7973ccd348b5448438cca99a8738f113b1f5a8cc80fc8",
+      "bytes": 2236
+    },
+    {
+      "file": "orphic-recovery-lifecycle-independent-repro.log",
+      "sha256": "43c0f85442cd92c4bc4b6bcb3c3f2b03b707823d0f9a6ad4a244ed0db56796bc",
+      "bytes": 151
+    },
+    {
+      "file": "orphic-rehearsal-lifecycle-independent-repro.json",
+      "sha256": "e8071fa88087e86d16968a3bd1b3c98a9c23aef95003fd8c72c9185b21e9fc95",
+      "bytes": 16227
+    },
+    {
+      "file": "orphic-rehearsal-lifecycle-independent-repro.log",
+      "sha256": "d2d572719d4166b56a7c5911dd7776435c3f40598275184d2c2abf5cc93bdea5",
+      "bytes": 350
+    },
+    {
+      "file": "resumed-backend-tests.log",
+      "sha256": "b474fd4ef2c53035ee8ef166efd0ef65d87dd3972ccf14fb29fec24f66fb61fb",
+      "bytes": 1751
+    },
+    {
+      "file": "resumed-harness-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "resumed-process-tests.log",
+      "sha256": "6d88eae2263988a77666370fad613dd23220cc354b9ddf1637aebdb4dd76a781",
+      "bytes": 1689
+    },
+    {
+      "file": "resumed-verification.json",
+      "sha256": "f3345772e48c8afbbca1ece15e213603d85ad183ca085b99b9ee214ab3fd8039",
+      "bytes": 2054
+    }
+  ]
+}

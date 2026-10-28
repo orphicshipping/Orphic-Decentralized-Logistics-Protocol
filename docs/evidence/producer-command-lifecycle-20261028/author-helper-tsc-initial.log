@@ -1,0 +1,14 @@
+platform/industrial-data-platform/src/logistics/carrier-safer.ts(116,41): error TS2550: Property 'findLastIndex' does not exist on type 'Node[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+platform/industrial-data-platform/src/logistics/carrier-safer.ts(116,56): error TS7006: Parameter 'node' implicitly has an 'any' type.
+platform/industrial-data-platform/src/logistics/carrier-safer.ts(121,30): error TS2550: Property 'findLastIndex' does not exist on type 'Node[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+platform/industrial-data-platform/src/logistics/carrier-safer.ts(121,45): error TS7006: Parameter 'node' implicitly has an 'any' type.
+platform/industrial-data-platform/src/products/delivery.ts(159,188): error TS2550: Property 'isWellFormed' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2024' or later.
+platform/industrial-data-platform/src/state/bitemporal.ts(128,42): error TS2550: Property 'isWellFormed' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2024' or later.
+platform/industrial-data-platform/src/state/bitemporal.ts(137,81): error TS2550: Property 'isWellFormed' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2024' or later.
+scripts/local-stack-rehearsal/owned-command.test.ts(27,72): error TS2769: No overload matches this call.
+  Overload 1 of 8, '(file: string, args: readonly string[] | null | undefined, options: ExecFileOptionsWithBufferEncoding): PromiseWithChild<{ stdout: NonSharedBuffer; stderr: NonSharedBuffer; }>', gave the following error.
+    Object literal may only specify known properties, and 'detached' does not exist in type 'ExecFileOptionsWithBufferEncoding'.
+  Overload 2 of 8, '(file: string, args: readonly string[] | null | undefined, options: ExecFileOptionsWithStringEncoding): PromiseWithChild<{ stdout: string; stderr: string; }>', gave the following error.
+    Object literal may only specify known properties, and 'detached' does not exist in type 'ExecFileOptionsWithStringEncoding'.
+  Overload 3 of 8, '(file: string, args: readonly string[] | null | undefined, options: ExecFileOptions | null | undefined): PromiseWithChild<{ stdout: string | NonSharedBuffer; stderr: string | NonSharedBuffer; }>', gave the following error.
+    Object literal may only specify known properties, and 'detached' does not exist in type 'ExecFileOptions'.

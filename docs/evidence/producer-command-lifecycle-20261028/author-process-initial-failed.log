@@ -1,0 +1,41 @@
+✔ the recovery object identity grants Admin only for its exact owned bucket (42.381255ms)
+✔ recovery waits for successful readiness and exhausts bounded failures before bucket initialization (2.393313ms)
+✔ actual recovery requires two distinct encrypted and published original worker storage proofs (31.653028ms)
+✔ v6 correlation matches both original tenant/job/output tuples while allowing other restored jobs (3.83981ms)
+✔ restored identities alone cannot bypass source/image/archive/ACL/journal and cleanup custody (4.941522ms)
+✔ checkpoint SQL comes from the selected backup producer and preserves shell quote semantics (25.039677ms)
+✔ recovery cleanup drains creators, reconciles exact nested ownership, and leaves unrelated resources intact (15.687429ms)
+✔ legacy direct CLI abort reproduces a late private fake volume before the fix (1908.875479ms)
+✔ legacy direct CLI timeout reproduces a late private fake volume before the fix (1937.980525ms)
+✖ owned CLI abort settles same-group descendants before cleanup and preserves an unrelated control (4382.13995ms)
+✔ owned CLI timeout settles same-group descendants before cleanup and preserves an unrelated control (3496.31933ms)
+✔ owned CLI leader-exit settles same-group descendants before cleanup and preserves an unrelated control (2567.753414ms)
+✔ owned CLI drain settles same-group descendants before cleanup and preserves an unrelated control (3192.386211ms)
+✔ owned command output stays binary, bounds both pipes, rejects nonzero exits and refuses pre-aborted starts (3262.324213ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22685.787448
+
+✖ failing tests:
+
+test at scripts/local-stack-rehearsal/owned-command.test.ts:1:2967
+✖ owned CLI abort settles same-group descendants before cleanup and preserves an unrelated control (4382.13995ms)
+  AssertionError [ERR_ASSERTION]: No delayed private resource may appear after the command/cleanup barrier returned.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/orphic-producer-command-lifecycle/scripts/local-stack-rehearsal/owned-command.test.ts:47:32)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

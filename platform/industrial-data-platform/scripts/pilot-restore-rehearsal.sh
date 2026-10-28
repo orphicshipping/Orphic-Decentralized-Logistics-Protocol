@@ -21,22 +21,47 @@ printf '%s\n' "${release_binding}" > "${control}/release-binding.json"
 restore_id="$(node -e 'process.stdout.write(require("node:crypto").randomUUID().replaceAll("-",""))')"
 postgres_container="idp-pilot-restore-pg-${restore_id}"
 restore_network="idp-pilot-restore-${restore_id}"
+ownership_file="${PILOT_RESTORE_OWNERSHIP_FILE:-${control}/restore-ownership.json}"
 postgres_started=false
 network_created=false
 export PILOT_BACKUP_UID="${PILOT_BACKUP_UID:-$(id -u)}"
 export PILOT_BACKUP_GID="${PILOT_BACKUP_GID:-$(id -g)}"
+write_ownership() {
+  node --input-type=commonjs - "${ownership_file}" "${restore_id}" "${postgres_container}" "${restore_network}" "${postgres_image}" "$1" <<'NODE'
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const [file,owner,postgresContainer,network,postgresImage,completed]=process.argv.slice(2),parent=path.dirname(file);
+assert.ok(path.isAbsolute(file) && fs.realpathSync(parent)===parent && (fs.statSync(parent).mode&0o077)===0);
+assert.match(owner,/^[a-f0-9]{32}$/);assert.equal(postgresContainer,'idp-pilot-restore-pg-'+owner);assert.equal(network,'idp-pilot-restore-'+owner);assert.match(postgresImage,/^sha256:[a-f0-9]{64}$/);
+if(fs.existsSync(file)){const stat=fs.lstatSync(file);assert.ok(stat.isFile()&&!stat.isSymbolicLink()&&stat.nlink===1);const old=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(old.owner,owner);assert.equal(old.postgresContainer,postgresContainer);assert.equal(old.network,network);assert.equal(old.postgresImage,postgresImage)}
+const value={contract:'pilot.restore-owned-resources.v1',owner,postgresContainer,network,postgresImage,cleanupCompleted:completed==='true'};
+const temporary=file+'.tmp-'+process.pid;fs.writeFileSync(temporary,JSON.stringify(value)+'\n',{mode:0o600,flag:'wx'});fs.renameSync(temporary,file);
+NODE
+}
 cleanup() {
-  local cleanup_failed=0
+  local cleanup_failed=0 selected identity
   if [[ "${postgres_started}" == true ]]; then
-    if docker rm -f "${postgres_container}" >/dev/null 2>&1; then postgres_started=false; else cleanup_failed=1; fi
+    if ! selected="$(docker ps --all --filter "name=^/${postgres_container}$" --format '{{.ID}}')"; then cleanup_failed=1
+    elif [[ -z "${selected}" ]]; then postgres_started=false
+    elif [[ "${selected}" =~ ^[a-f0-9]{12,64}$ ]] && identity="$(docker inspect --format '{{index .Config.Labels "io.orphic.restore.owner"}} {{.Name}} {{.Image}}' "${selected}")" && [[ "${identity}" == "${restore_id} /${postgres_container} ${postgres_image}" ]]; then
+      if docker rm --force --volumes "${selected}" >/dev/null; then postgres_started=false; else cleanup_failed=1; fi
+    else cleanup_failed=1; fi
   fi
   if [[ "${network_created}" == true ]]; then
-    if docker network rm "${restore_network}" >/dev/null 2>&1; then network_created=false; else cleanup_failed=1; fi
+    if ! selected="$(docker network ls --filter "name=^${restore_network}$" --format '{{.ID}}')"; then cleanup_failed=1
+    elif [[ -z "${selected}" ]]; then network_created=false
+    elif [[ "${selected}" =~ ^[a-f0-9]{12,64}$ ]] && identity="$(docker network inspect --format '{{index .Labels "io.orphic.restore.owner"}} {{.Name}} {{.Internal}}' "${selected}")" && [[ "${identity}" == "${restore_id} ${restore_network} true" ]]; then
+      if docker network rm "${selected}" >/dev/null; then network_created=false; else cleanup_failed=1; fi
+    else cleanup_failed=1; fi
   fi
-  rm -rf "${work}" "${control}" || cleanup_failed=1
+  if [[ "${cleanup_failed}" -eq 0 ]]; then
+    write_ownership true || cleanup_failed=1
+  fi
+  if [[ "${cleanup_failed}" -eq 0 ]]; then rm -rf "${work}" "${control}" || cleanup_failed=1
+  else printf 'Owned restore cleanup is incomplete; private ownership witness retained at %s.\n' "${ownership_file}" >&2; fi
   return "${cleanup_failed}"
 }
 trap 'cleanup || true' EXIT
+write_ownership false
 
 node --import tsx "${repo_root}/scripts/pilot-crypt.ts" decrypt "${encrypted_backup}" "${control}/backup.tar" "${repo_root}/deploy/pilot/secrets/backup_encryption_key"
 tar -C "${work}" -xf "${control}/backup.tar"
@@ -54,10 +79,12 @@ node --import tsx "${repo_root}/scripts/pilot-journal-snapshot.ts" verify "${wor
 postgres_validation_sql="${control}/postgres-validation.sql"
 bash "${repo_root}/scripts/verify-pilot-postgres-restore.sh" --emit-validation-sql > "${postgres_validation_sql}"
 
-docker network create --internal "${restore_network}" >/dev/null
+# Intent and exact ownership are retained before invoking a creator. A CLI can
+# be interrupted after the daemon accepts creation but before the CLI returns.
 network_created=true
-docker run --detach --rm --name "${postgres_container}" --network "${restore_network}" --env POSTGRES_HOST_AUTH_METHOD=trust "${postgres_image}" >/dev/null
+docker network create --internal --label "io.orphic.restore.owner=${restore_id}" "${restore_network}" >/dev/null
 postgres_started=true
+docker run --detach --rm --label "io.orphic.restore.owner=${restore_id}" --name "${postgres_container}" --network "${restore_network}" --env POSTGRES_HOST_AUTH_METHOD=trust "${postgres_image}" >/dev/null
 ready=false
 for _ in $(seq 1 60); do
   # The image's bootstrap server listens on its Unix socket and then exits.
@@ -125,5 +152,6 @@ final_receipt="$(cd "${repo_root}"; node --import tsx scripts/bind-restore-relea
 # Nothing can print a passing full-restore receipt until every component and
 # the shared database gate pass and our own container/network/scratch are gone.
 cleanup
+trap - EXIT
 ( cd "${repo_root}"; node --import tsx scripts/bind-restore-release.ts assert-source "${release_source_commit}" "${release_lock_sha}" )
 printf '%s\n' "${final_receipt}"

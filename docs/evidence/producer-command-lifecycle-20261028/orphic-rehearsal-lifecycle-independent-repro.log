@@ -1,0 +1,1 @@
+{"result":"CURRENT_SOURCE_LATE_RESOURCE_REPRODUCED","modes":[{"mode":"abort","cleanup":{"composeRemoved":true,"privateDirectoryRemoved":true},"lateCreateAfterCleanupMs":5748},{"mode":"timeout","cleanup":{"composeRemoved":true,"privateDirectoryRemoved":true},"lateCreateAfterCleanupMs":5538}],"fixtureRoot":"/tmp/orphic-lifecycle-independent-3cUQhO"}

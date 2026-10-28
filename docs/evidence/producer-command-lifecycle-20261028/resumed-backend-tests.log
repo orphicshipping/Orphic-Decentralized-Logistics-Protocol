@@ -1,0 +1,23 @@
+✔ the complete encrypted restore preserves ACLs and shares the exact catalog/privilege gate (1.37024ms)
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (1191.322392ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (3561.848794ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (1805.678482ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (940.332996ms)
+✔ verification uses the current clock and exact frozen source (758.449609ms)
+✔ full unit contract closes only when operational, acquisition and corridor result identities survive restore (2536.052501ms)
+✔ a distinct clean attester commit preserves original application and producer identities (1415.034307ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1500.097189ms)
+✔ composed source census requires the retained backup/recovery helper (585.830864ms)
+✔ pre-create network intent reconciles a creator failure after private fake resource acceptance (293.734587ms)
+✔ pre-create container intent reconciles a creator failure after private fake resource acceptance (413.537558ms)
+✔ restore ownership collision preserves the foreign container and private failure witness (418.284891ms)
+✔ restore ownership collision preserves a foreign network instead of removing it after a failed create (198.568677ms)
+✔ failed owned removal retains its exact resource identities and private scratch instead of reporting cleanup (757.889811ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17276.561739

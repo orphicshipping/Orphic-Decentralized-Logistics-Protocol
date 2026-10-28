@@ -2,8 +2,11 @@ import { SCALE_SCHEMA_VERSION } from "../../platform/industrial-data-platform/sr
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
-import { actualRecoveryJobIdentities, correlateImageJobRestore, recoveryObjectIdentity, selectedBackupCheckpointSql, waitForRecoveryObjectReady } from './backup-recovery';
+import { actualRecoveryJobIdentities, correlateImageJobRestore, readNestedRestoreOwnership, reconcileRecoveryResources, recoveryObjectIdentity, selectedBackupCheckpointSql, waitForRecoveryObjectReady } from './backup-recovery';
+import { OwnedCommandRunner } from './owned-command';
 
 const digest = (byte: string) => byte.repeat(64);
 const images = { app: `sha256:${digest('1')}`, node: `sha256:${digest('2')}`, python: `sha256:${digest('3')}`, rust: `sha256:${digest('4')}`, julia: `sha256:${digest('5')}`, twin: `sha256:${digest('6')}`, gateway: `sha256:${digest('7')}`, object: `sha256:${digest('8')}`, metrics: `sha256:${digest('9')}`, postgres: `sha256:${digest('a')}`, redis: `sha256:${digest('b')}` };
@@ -77,4 +80,35 @@ test('checkpoint SQL comes from the selected backup producer and preserves shell
   const expected = execFileSync('bash', ['-c', `${script.slice(start, end)}\nprintf '%s' "$checkpoint_sql"`], { encoding: 'utf8' });
   assert.equal(selectedBackupCheckpointSql(script).trim(), expected.trim());
   assert.throws(() => selectedBackupCheckpointSql('checkpoint_sql="\n$(unexpected-command)"\n\ncapture_checkpoint()'), /literal/);
+});
+
+test('recovery cleanup drains creators, reconciles exact nested ownership, and leaves unrelated resources intact', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'owned-recovery-census-')), nonce = 'a'.repeat(32), nestedOwner = 'b'.repeat(32), project = `orphic-recovery-${nonce}`, file = path.join(root, 'ownership.json');
+  const nested = { contract: 'pilot.restore-owned-resources.v1', owner: nestedOwner, postgresContainer: `idp-pilot-restore-pg-${nestedOwner}`, network: `idp-pilot-restore-${nestedOwner}`, postgresImage: images.postgres, cleanupCompleted: false };
+  type Row = { name: string; id: string; owner: string; image?: string; internal?: boolean; project?: string };
+  const original: Row[] = [{ name: `${project}-objects`, id: 'a'.repeat(12), owner: nonce, image: images.object }, { name: `${project}-init`, id: 'b'.repeat(12), owner: nonce, image: images.node }, { name: nested.postgresContainer, id: 'c'.repeat(12), owner: nestedOwner, image: images.postgres }, { name: nested.network, id: 'd'.repeat(12), owner: nestedOwner, internal: true }, { name: 'unrelated-control', id: 'e'.repeat(12), owner: 'unrelated', image: images.object }, { name: `${project}_journal`, id: `${project}_journal`, owner: nonce, project }];
+  let rows = structuredClone(original); const calls: string[][] = []; const events: string[] = [], runner = new OwnedCommandRunner();
+  const realDrain = runner.drain.bind(runner); runner.drain = async () => { events.push('drain'); await realDrain(); };
+  const docker = async (args: string[]) => {
+    events.push('docker'); calls.push(args);
+    if (args[0] === 'rm' || args[1] === 'rm') { const id = args.at(-1)!; rows = rows.filter(row => row.id !== id); return ''; }
+    if (args[0] === 'inspect' || args[1] === 'inspect') { const row = rows.find(row => row.id === args.at(-1))!; return JSON.stringify(row.image ? { name: `/${row.name}`, owner: row.owner, image: row.image } : { name: row.name, owner: row.owner, internal: row.internal }); }
+    const filter = args[args.indexOf('--filter') + 1];
+    if (filter.startsWith('name=')) { const name = filter.replace(/^name=\^\/?/, '').replace(/\$$/, ''); return rows.filter(row => row.name === name).map(row => row.id).join('\n'); }
+    assert.equal(filter, `label=com.docker.compose.project=${project}`);
+    return rows.filter(row => row.project === project && (args[0] === 'volume' ? !row.image && row.internal === undefined : args[0] === 'network' ? row.internal !== undefined : !!row.image)).map(row => row.id).join('\n');
+  };
+  const options = { commands: runner, docker, project, nonce, server: `${project}-objects`, initializer: `${project}-init`, images, nestedOwnershipFile: file, pause: async () => {} };
+  try {
+    fs.writeFileSync(file, JSON.stringify(nested), { mode: 0o600 });
+    const result = await reconcileRecoveryResources(options); assert.equal(events[0], 'drain'); assert.equal(result.resourcesRemoved, true);
+    assert.deepEqual(rows.map(row => row.name), ['unrelated-control']);
+    assert.ok(calls.filter(args => args[0] === 'rm').every(args => args.includes('--volumes')));
+    rows = structuredClone(original); rows.find(row => row.name === options.server)!.owner = 'foreign'; calls.length = 0;
+    await assert.rejects(reconcileRecoveryResources(options), /without exact owned image\/label/);
+    assert.ok(rows.some(row => row.name === options.server && row.owner === 'foreign'));
+    assert.equal(calls.filter(args => args[0] === 'rm').some(args => args.includes('a'.repeat(12))), false, 'A same-named foreign container is never removed.');
+    fs.writeFileSync(file, JSON.stringify({ ...nested, postgresImage: images.object })); assert.throws(() => readNestedRestoreOwnership(file, images.postgres));
+    fs.writeFileSync(file, JSON.stringify({ ...nested, network: 'unrelated-network' })); assert.throws(() => readNestedRestoreOwnership(file, images.postgres));
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });

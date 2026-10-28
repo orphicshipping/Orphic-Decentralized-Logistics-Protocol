@@ -1,0 +1,78 @@
+{
+  "contract": "orphic.producer-command-lifecycle.author-verification.v1",
+  "baseCommit": "125c26ce53e79285aa7a5fc13c530a001da44992",
+  "sourceFiles": {
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "dfbc7dc702a979b6b760c4d60416039f7276473cdffc4b2a9260428936257f64",
+    "platform/industrial-data-platform/src/pilot/local-release-attestation.ts": "64f96343357b7aadf8b5e650ab2c2176dc02bb80f5fc73f780c06724188278cb",
+    "platform/industrial-data-platform/tests/local-release-attestation.test.ts": "40a3195d33c3f4c3e46131bbe2a0874224c5eb299a9caaf8d74096f18781e670",
+    "platform/industrial-data-platform/tests/restore-resource-ownership.test.ts": "31b04b1cee41f94fc97486e7b5de47e0270c305eb05c4deaf7f457f09f7110d5",
+    "scripts/local-stack-rehearsal/backup-recovery.test.ts": "d02aa561e3864e503a0d231d695316f6b8e6d085a5a5abc8a6ddc86143cbb991",
+    "scripts/local-stack-rehearsal/backup-recovery.ts": "58949be8a6cd1cb963132b9e0a579d2b8ac83ceafae5582d74917898f131c46d",
+    "scripts/local-stack-rehearsal/owned-command.test.ts": "f9ff5f5b0f942171ee1adb1022a334ee3a5213c64fb07c109ff736eb1ca84da4",
+    "scripts/local-stack-rehearsal/owned-command.ts": "897a102a903d5531e647b7459f71b21348337a9331ee06317ab103c0a0fab825",
+    "scripts/rehearse-local-image-stack.ts": "564b78603ce92345651d86cd69875fa38078757078e31bd9f5bec237e6e02262"
+  },
+  "scope": "Linux producer command lifecycle and exact nested restore ownership only",
+  "verificationScope": "pure, static, and private fake-process/resource fixtures; no actual Docker causal proof",
+  "realDockerOrDatabaseExecuted": false,
+  "networkOrS3Executed": false,
+  "nativeApplicationOrGpuExecuted": false,
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false,
+  "commands": [
+    {
+      "command": "node --import ./platform/industrial-data-platform/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 scripts/local-stack-rehearsal/owned-command.test.ts scripts/local-stack-rehearsal/backup-recovery.test.ts",
+      "cwd": "repository root",
+      "result": "passed",
+      "passed": 14,
+      "failed": 0,
+      "log": "author-process-tests.log"
+    },
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/restore-resource-ownership.test.ts tests/encrypted-restore-gate.test.ts tests/local-release-attestation.test.ts",
+      "cwd": "platform/industrial-data-platform",
+      "result": "passed",
+      "passed": 15,
+      "failed": 0,
+      "log": "author-backend-tests.log"
+    },
+    {
+      "command": "node platform/industrial-data-platform/node_modules/typescript/bin/tsc --project scripts/local-stack-rehearsal/tsconfig.json",
+      "cwd": "repository root",
+      "exitCode": 0,
+      "log": "author-harness-tsc.log"
+    },
+    {
+      "command": "node platform/industrial-data-platform/node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --esModuleInterop --target ES2022 --lib ESNext,DOM --module ESNext --moduleResolution bundler --types node --typeRoots platform/industrial-data-platform/node_modules/@types scripts/local-stack-rehearsal/owned-command.ts scripts/local-stack-rehearsal/owned-command.test.ts scripts/local-stack-rehearsal/backup-recovery.ts scripts/local-stack-rehearsal/backup-recovery.test.ts platform/industrial-data-platform/tests/restore-resource-ownership.test.ts",
+      "cwd": "repository root",
+      "exitCode": 0,
+      "log": "author-helper-tsc.log"
+    },
+    {
+      "command": "bash -n platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "initialCompilerAttempt": {
+    "log": "author-helper-tsc-initial.log",
+    "result": "failed, corrected before final verification",
+    "reason": "Standalone invocation omitted repository ESNext libraries; the legacy test also supplied an execFile detached option absent from its types. Final baseline uses the exact original direct execFile form; fake-process cleanup verifies its private command path before signaling known PIDs."
+  },
+  "limits": [
+    "Only the freshly created process group/session is signalled; intentionally escaped sessions are outside this process-group boundary.",
+    "Direct children are reaped through exit/close; non-child zombies are excluded because they cannot create resources.",
+    "Docker daemon work is reconciled only through exact ownership and bounded repeated census; arbitrary accepted daemon work, SIGKILL of the producer, host crash and power failure are not canceled by this runner.",
+    "Unverifiable ownership or failed group/resource quiescence withholds successful cleanup and retains private lifecycle witnesses.",
+    "No existing image or release receipt is rebound; the corrected application script must enter the next clean image-source freeze."
+  ],
+  "result": "passed-pure-and-private-process-checks",
+  "initialProcessFixtureAttempt": {
+    "log": "author-process-initial-failed.log",
+    "result": "13 passed, 1 failed; retained without deletion",
+    "reason": "The first birth-timer fixture checked existence after a wait, without distinguishing creation before the cleanup barrier from creation afterward; its leader/plugin liveness checks both passed. The final fixture permits the fake plugin to initiate a write only after an explicit post-cleanup marker, making the late-creator boundary deterministic. Implementation stayed unchanged for this test correction."
+  }
+}

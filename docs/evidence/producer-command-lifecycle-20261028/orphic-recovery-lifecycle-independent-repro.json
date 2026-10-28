@@ -1,0 +1,65 @@
+{
+  "contract": "orphic.backup-recovery-owned-lifecycle-independent-repro.v1",
+  "sourcePath": "/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/backup-recovery.ts",
+  "sourceSha256": "890897cf80904ed2a5c39f711959af4e9925fa7042046ec9df59194d5dba4d3e",
+  "extractedSourceSha256": "5d9c1cc2fef0c0cced6c31cc77fd3109610a18ade5d8def787a795b3570d83df",
+  "fixtureRoot": "/tmp/orphic-recovery-lifecycle-independent-FXphTc",
+  "node": "v24.19.0",
+  "project": "orphic-recovery-private-fake",
+  "cliPid": 808639,
+  "pluginPid": 808640,
+  "originalError": "ETIMEDOUT",
+  "cleanupBlockReturnedSuccessfully": true,
+  "privateRecoveryDirectoryRemoved": true,
+  "privateBackupDirectoryRemoved": true,
+  "cleanupReturnedAtMs": 1793204338819,
+  "lateResourceCreatedAtMs": 1793204347371.5076,
+  "lateCreateAfterCleanupMs": 8553,
+  "lateFakeOwnedResourceExists": true,
+  "scope": "Exact current localEnvironment/docker execFileSync initializer/finally block. Only recoveryCompose cleanup callback is routed to same fakeCLI project directly; no sealedCLI/restore preflight executed. Private actual fake child/plugin only, no actual Docker/DB/S3 or shared group kill.",
+  "notDemonstrated": "No passing full recovery receipt asserted: the original timeout still propagates in the real function. This proves onepass finally may finish and remove custody directories while a producer descendant survives.",
+  "calls": [
+    {
+      "at": 1793204338.326867,
+      "args": [
+        "run",
+        "--detach",
+        "--name",
+        "orphic-recovery-private-fake-objects"
+      ]
+    },
+    {
+      "at": 1793204338.7097538,
+      "args": [
+        "ps",
+        "--all",
+        "--filter",
+        "name=^/orphic-recovery-private-fake-init$",
+        "--format",
+        "{{.Names}}"
+      ]
+    },
+    {
+      "at": 1793204338.7582874,
+      "args": [
+        "ps",
+        "--all",
+        "--filter",
+        "name=^/orphic-recovery-private-fake-objects$",
+        "--format",
+        "{{.Names}}"
+      ]
+    },
+    {
+      "at": 1793204338.8136716,
+      "args": [
+        "compose",
+        "--project-name",
+        "orphic-recovery-private-fake",
+        "down",
+        "--volumes",
+        "--remove-orphans"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,6 @@ import { SCALE_SCHEMA_VERSION } from "../platform/industrial-data-platform/src/s
  * No TLS/JWT/cookie verification is disabled and no live source is admitted.
  */
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
 import { createHash, generateKeyPairSync, randomBytes, sign } from 'node:crypto';
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, statfs, writeFile } from 'node:fs/promises';
 import { request as httpsRequest } from 'node:https';
@@ -13,10 +12,10 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { promisify } from 'node:util';
 import { rehearseAcquisition, ACQUISITION_REHEARSAL_PLAN_ID } from './local-stack-rehearsal/acquisition';
 import { rehearseCorridorWorkflow } from './local-stack-rehearsal/corridor';
 import { rehearseAdvancedMethods } from './local-stack-rehearsal/advanced-methods';
+import { OwnedCommandRunner } from './local-stack-rehearsal/owned-command';
 import { rehearseImageJobBackupRecovery } from './local-stack-rehearsal/backup-recovery';
 import { installBrowserResponseCapture } from './local-stack-rehearsal/browser-response-capture';
 import { captureRehearsalSource, importApplicationInput, verifyRehearsalSource, type RehearsalSourceCustody } from './local-stack-rehearsal/source-custody';
@@ -28,7 +27,7 @@ import { publishReleaseEvidence } from '../platform/industrial-data-platform/src
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type LiveValue = any;
 
-const exec = promisify(execFile);
+const producerCommands = new OwnedCommandRunner();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const helpers = path.join(root, 'scripts/local-stack-rehearsal');
 const args = process.argv.slice(2);
@@ -50,11 +49,11 @@ const pageErrors: string[] = [];
 const cleanup: { composeRemoved: boolean; privateDirectoryRemoved: boolean } = { composeRemoved: false, privateDirectoryRemoved: false };
 const check = (label: string) => { checks.push({ case: label, result: 'passed' }); console.log(label); };
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-let directory = '', override = '', envFile = '', selectedCompose = composeFile, browser: LiveValue = null, browserContext: LiveValue = null, responseCapture: Awaited<ReturnType<typeof installBrowserResponseCapture>> | null = null, resourcesMayExist = false, shuttingDown = false;
+let directory = '', override = '', envFile = '', selectedCompose = composeFile, browser: LiveValue = null, browserContext: LiveValue = null, responseCapture: Awaited<ReturnType<typeof installBrowserResponseCapture>> | null = null, resourcesMayExist = false;
 const cancellation = new AbortController();
 const interpolationEnvironment: Record<string, string> = {};
-for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => cancellation.abort(new Error(`Rehearsal interrupted by ${signal}`)));
-const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/backup-recovery.ts', 'scripts/local-stack-rehearsal/corridor.ts', 'scripts/local-stack-rehearsal/acquisition.ts', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
+for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => cancellation.abort(new Error(`Rehearsal interrupted by ${signal}`)));
+const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/backup-recovery.ts', 'scripts/local-stack-rehearsal/owned-command.ts', 'scripts/local-stack-rehearsal/corridor.ts', 'scripts/local-stack-rehearsal/acquisition.ts', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
 const initialHarnessHashes = Object.fromEntries(await Promise.all(harnessFiles.map(async file => [file, sha(await readFile(path.join(root, file)))])));
 let lock: LiveValue = null, imageLockSha256: string | null = null, configurationDigest: string | null = null, browserVersion: string | null = null;
 let sourceCustody: RehearsalSourceCustody | null = null;
@@ -68,9 +67,9 @@ function cookieMetadata(line: string) {
   const flags = attributes.map(value => value.trim().toLowerCase());
   return { name, valueLength: pair.length - equal - 1, secure: flags.includes('secure'), httpOnly: flags.includes('httponly'), rootPath: flags.includes('path=/'), hasDomain: flags.some(value => value.startsWith('domain=')), sameSite: flags.find(value => /^samesite=(lax|strict|none)$/.test(value))?.slice(9) || null };
 }
-async function command(program: string, values: string[], timeout = 120_000, cwd = root) {
+async function command(program: string, values: string[], timeout = 120_000, cwd = root, cleanupCommand = false) {
   const env = { ...process.env, ...interpolationEnvironment };
-  try { const result = await exec(program, program === docker ? ['--host=unix:///var/run/docker.sock', ...values] : values, { cwd, timeout, maxBuffer: 16 * 1024 * 1024, env: program === docker ? localDockerEnvironment(env) : env, ...(!shuttingDown ? { signal: cancellation.signal } : {}) }); return result.stdout.trim(); }
+  try { const result = await producerCommands.run(program, program === docker ? ['--host=unix:///var/run/docker.sock', ...values] : values, { cwd, timeoutMs: timeout, maxBufferBytes: 16 * 1024 * 1024, env: program === docker ? localDockerEnvironment(env) : env, signal: cleanupCommand ? undefined : cancellation.signal }); return result.stdout.toString('utf8').trim(); }
   catch (error: LiveValue) { throw new Error(`${program} failed: ${redact(String(error.stderr || error.message))}`); }
 }
 function composeArgs(values: string[]) { return ['compose', '--project-name', project, '--project-directory', path.dirname(composeFile), '--env-file', envFile, '-f', selectedCompose, '-f', override, '--profile', 'local-object-storage', '--profile', 'local-inspection', '--profile', 'workflow-local', '--profile', 'acquisition-local', ...values]; }
@@ -102,20 +101,24 @@ async function closeBrowser() {
 }
 
 async function retireSourceProject() {
+  await producerCommands.drain();
+  const cleanupCommand = (program: string, values: string[]) => command(program, values, 120_000, root, true);
   if (!resourcesMayExist) { cleanup.composeRemoved = true; return; }
-  await compose(['down', '--volumes', '--remove-orphans', '--timeout', '10']).catch(() => {});
+  await cleanupCommand(docker, composeArgs(['down', '--volumes', '--remove-orphans', '--timeout', '10'])).catch(() => {});
+  await producerCommands.drain();
   // A failed parallel create can finish after down. Restrict every sweep to
   // this unpredictable project's label and verify repeated quiescence.
   let empty = 0;
   for (let round = 0; round < 14 && empty < 4; round++) {
-    const selected = async (kind: string) => (await command(docker, kind === 'container' ? ['ps', '-aq', '--filter', `label=com.docker.compose.project=${project}`] : [kind, 'ls', '-q', '--filter', `label=com.docker.compose.project=${project}`])).split(/\s+/).filter(Boolean);
-    const containers = await selected('container'); if (containers.length) await command(docker, ['rm', '-f', '--volumes', ...containers]);
-    const volumes = await selected('volume'); for (const volume of volumes) await command(docker, ['volume', 'rm', volume]).catch(() => {});
-    const networks = await selected('network'); for (const network of networks) await command(docker, ['network', 'rm', network]).catch(() => {});
+    const selected = async (kind: string) => (await cleanupCommand(docker, kind === 'container' ? ['ps', '-aq', '--filter', `label=com.docker.compose.project=${project}`] : [kind, 'ls', '-q', '--filter', `label=com.docker.compose.project=${project}`])).split(/\s+/).filter(Boolean);
+    const containers = await selected('container'); if (containers.length) await cleanupCommand(docker, ['rm', '-f', '--volumes', ...containers]);
+    const volumes = await selected('volume'); for (const volume of volumes) { await cleanupCommand(docker, ['volume', 'rm', volume]).catch(() => {}); await producerCommands.drain(); }
+    const networks = await selected('network'); for (const network of networks) { await cleanupCommand(docker, ['network', 'rm', network]).catch(() => {}); await producerCommands.drain(); }
     const remaining = (await Promise.all(['container', 'volume', 'network'].map(selected))).flat(); empty = remaining.length ? 0 : empty + 1;
     await pause(600);
   }
   assert.equal(empty, 4, 'Project resources must remain absent after parallel-create cleanup');
+  await producerCommands.drain();
   cleanup.composeRemoved = true; resourcesMayExist = false;
 }
 
@@ -362,13 +365,13 @@ fs.writeSync(1,JSON.stringify({contract:'orphic.owned-supervisor-crash.v1',targe
 process.kill(matches[0],'SIGKILL');`;
   let crashStdout = '', crashExitCode = 0;
   try {
-    crashStdout = (await exec(docker, ['--host=unix:///var/run/docker.sock', 'exec', '--user', '10001:10001', workerBefore.Id, 'node', '-e', crashProgram], { timeout: 15_000, maxBuffer: 64 * 1024, env: localDockerEnvironment({ ...process.env, ...interpolationEnvironment }), signal: cancellation.signal })).stdout;
+    crashStdout = (await producerCommands.run(docker, ['--host=unix:///var/run/docker.sock', 'exec', '--user', '10001:10001', workerBefore.Id, 'node', '-e', crashProgram], { timeoutMs: 15_000, maxBufferBytes: 64 * 1024, env: localDockerEnvironment({ ...process.env, ...interpolationEnvironment }), signal: cancellation.signal })).stdout.toString('utf8');
   } catch (error: LiveValue) {
     // The container's init exits with its crashed child and may terminate this
     // temporary exec helper too. Accept that code only with its prior proof;
     // an observed automatic restart is still mandatory below.
-    if (error.code !== 137 || typeof error.stdout !== 'string') throw error;
-    crashExitCode = 137; crashStdout = error.stdout;
+    if (error.code !== 137 || !Buffer.isBuffer(error.stdout) || error.ownedProcessesQuiesced !== true) throw error;
+    crashExitCode = 137; crashStdout = error.stdout.toString('utf8');
   }
   const crashProof = JSON.parse(crashStdout.trim()); assert.equal(crashProof.contract, 'orphic.owned-supervisor-crash.v1'); assert.equal(crashProof.signal, 'SIGKILL'); assert.ok(Number.isInteger(crashProof.targetPid) && crashProof.targetPid > 1);
   evidence.supervisorCrash = { ...crashProof, helperExitCode: crashExitCode, image: workerBefore.Image, restartCountBefore: workerBefore.RestartCount };
@@ -405,7 +408,7 @@ process.kill(matches[0],'SIGKILL');`;
   // Stop browser polling before deliberately retiring the source services.
   // Its retained observations describe the live workflow, not this teardown.
   await closeBrowser();
-  evidence.backupRecovery = await rehearseImageJobBackupRecovery({ sourceRoot: source, backend, directory, lock, imageLockSha256: imageLockSha256!, sourceCustody, firstJob: evidence.firstJob, recoveredJob: evidence.recoveredJob, compose, command, retireSourceProject, check, dockerProgram: docker });
+  evidence.backupRecovery = await rehearseImageJobBackupRecovery({ sourceRoot: source, backend, directory, lock, imageLockSha256: imageLockSha256!, sourceCustody, firstJob: evidence.firstJob, recoveredJob: evidence.recoveredJob, compose, command, retireSourceProject, check, dockerProgram: docker, commands: producerCommands, signal: cancellation.signal, recordLifecycle: state => { evidence.recoveryLifecycle = state; } });
 } catch (error: LiveValue) {
   failure = redact(String(error?.stack || error)); console.error(failure);
   // Retain bounded service states before removing this disposable project.
@@ -419,23 +422,26 @@ process.kill(matches[0],'SIGKILL');`;
 }
 finally {
   await closeBrowser().catch(() => {});
-  shuttingDown = true;
-  if (!resourcesMayExist) cleanup.composeRemoved = true;
-  else if (directory && override) {
+  cancellation.abort(new Error('Producer entered final cleanup.'));
+  let commandsQuiesced = false;
+  try { await producerCommands.drain(); commandsQuiesced = true; } catch (error) { failure ||= redact(String(error)); }
+  if (commandsQuiesced && !resourcesMayExist) cleanup.composeRemoved = true;
+  else if (commandsQuiesced && directory && override) {
     try {
       await retireSourceProject();
     } catch (error) { failure ||= redact(String(error)); }
   }
-  if (directory && cleanup.composeRemoved) { await rm(directory, { recursive: true, force: true }); cleanup.privateDirectoryRemoved = true; }
+  if (directory && cleanup.composeRemoved && (!evidence.recoveryLifecycle || (evidence.recoveryLifecycle as LiveValue).resourcesRemoved === true)) { await rm(directory, { recursive: true, force: true }); cleanup.privateDirectoryRemoved = true; }
   const sourceHashes = initialHarnessHashes; const finalHarnessHashes = Object.fromEntries(await Promise.all(harnessFiles.map(async file => [file, sha(await readFile(path.join(root, file)))])));
   if (JSON.stringify(sourceHashes) !== JSON.stringify(finalHarnessHashes)) failure ||= 'Harness source changed during execution; this run cannot qualify the final harness bytes.';
   try {
     assert.ok(sourceCustody, 'A complete rehearsal/application source identity is required.'); verifyRehearsalSource(sourceCustody);
-    assert.equal(await command('git', ['rev-parse', 'HEAD'], 10_000, source), lock?.source?.commit);
-    assert.equal(await command('git', ['status', '--porcelain'], 10_000, source), '');
+    assert.equal(await command('git', ['rev-parse', 'HEAD'], 10_000, source, true), lock?.source?.commit);
+    assert.equal(await command('git', ['status', '--porcelain'], 10_000, source, true), '');
     assert.equal(sha(await readFile(path.join(backend, 'deploy/pilot/image-lock.json'))), imageLockSha256, 'Generated image lock changed during execution.');
     evidence.sourceUnchangedAtCompletion = true;
   } catch (error) { evidence.sourceUnchangedAtCompletion = false; failure ||= redact(String(error)); }
+  try { await producerCommands.drain(); evidence.ownedProducerCommandsQuiesced = true; } catch (error) { evidence.ownedProducerCommandsQuiesced = false; cleanup.composeRemoved = false; cleanup.privateDirectoryRemoved = false; failure ||= redact(String(error)); }
   const result = { contract: 'orphic.local-immutable-image-stack-rehearsal.v3', generatedAt, completedAt: new Date().toISOString(), project, sourceCommit: lock?.source?.commit || null, sourceCustody, imageLock: lock, imageLockSha256, resolvedComposeSha256: configurationDigest, sourceHashes, checks, checkCount: checks.length, requests, browserVersion, pageErrors, cleanup, ...evidence, result: failure ? 'failed' : 'passed', failure, limits: ['Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification', 'Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.', 'One operational Node method, six catalog-input methods, the fixed synthetic acquisition controller and the abstract four-stage corridor use actual supervised services; wider model/hardware qualification is separate', 'Synthetic exact-action reviews do not grant production or hardware operating authority', 'No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee'] };
   const evidencePath = publishReleaseEvidence({ root: backend, release: lock?.release || 'unconfigured', kind: 'local-stack', evidence: result, output, validateSource: () => { if (!failure) { assert.ok(sourceCustody); verifyRehearsalSource(sourceCustody); } } });
   console.log(JSON.stringify({ result: result.result, checks: checks.length, output: evidencePath, cleanup })); if (failure) process.exitCode = 1;

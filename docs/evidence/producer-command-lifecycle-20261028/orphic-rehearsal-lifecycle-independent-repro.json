@@ -1,0 +1,606 @@
+{
+  "contract": "orphic.rehearsal-owned-process-lifecycle-independent-repro.v1",
+  "sourceCommit": "125c26ce53e79285aa7a5fc13c530a001da44992",
+  "sourcePath": "/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts",
+  "sourceSha256": "0f32a6e167819f124d28c2679ad8cd1bb8b9a6b3178a336ba287ca57151c30a0",
+  "backupPath": "/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/backup-recovery.ts",
+  "backupSha256": "890897cf80904ed2a5c39f711959af4e9925fa7042046ec9df59194d5dba4d3e",
+  "node": "v24.19.0",
+  "fixtureRoot": "/tmp/orphic-lifecycle-independent-3cUQhO",
+  "results": [
+    {
+      "mode": "abort",
+      "project": "orphic-private-fake-abort",
+      "sourceFunctions": [
+        "command",
+        "composeArgs",
+        "compose",
+        "retireSourceProject"
+      ],
+      "functionSourceSha256": "d56ddf58ab25675f42fa1de167e01d87ba31cff823896b306b019e8106189434",
+      "cliPid": 800542,
+      "pluginPid": 800545,
+      "commandRejectedAtMs": 1793204194106,
+      "cleanupPublishedAtMs": 1793204197372,
+      "resourceCreatedAtMs": 1793204203120.4443,
+      "cleanup": {
+        "composeRemoved": true,
+        "privateDirectoryRemoved": true
+      },
+      "lateOwnedResourceExists": true,
+      "lateCreateAfterCleanupMs": 5748,
+      "fakeCalls": [
+        {
+          "at": 1793204194.092932,
+          "args": [
+            "compose",
+            "--project-name",
+            "orphic-private-fake-abort",
+            "up",
+            "-d"
+          ]
+        },
+        {
+          "at": 1793204194.1574697,
+          "args": [
+            "compose",
+            "--project-name",
+            "orphic-private-fake-abort",
+            "--project-directory",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/abort",
+            "--env-file",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/abort/local.env",
+            "-f",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/abort/compose.yml",
+            "-f",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/abort/override.yml",
+            "--profile",
+            "local-object-storage",
+            "--profile",
+            "local-inspection",
+            "--profile",
+            "workflow-local",
+            "--profile",
+            "acquisition-local",
+            "down",
+            "--volumes",
+            "--remove-orphans",
+            "--timeout",
+            "10"
+          ]
+        },
+        {
+          "at": 1793204194.1980474,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204194.235206,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204194.2685795,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204194.3056896,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204194.3192985,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204194.3300803,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204194.9797897,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.127536,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.1637857,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.196092,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.2067711,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.2260582,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.8699417,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.9110432,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.9487047,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.9865615,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.9950714,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204195.996567,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204196.636537,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204196.6727793,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204196.708171,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204196.7520943,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204196.7537658,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        },
+        {
+          "at": 1793204196.7651522,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-abort"
+          ]
+        }
+      ],
+      "privateFixtureRemoved": true
+    },
+    {
+      "mode": "timeout",
+      "project": "orphic-private-fake-timeout",
+      "sourceFunctions": [
+        "command",
+        "composeArgs",
+        "compose",
+        "retireSourceProject"
+      ],
+      "functionSourceSha256": "d56ddf58ab25675f42fa1de167e01d87ba31cff823896b306b019e8106189434",
+      "cliPid": 800543,
+      "pluginPid": 800544,
+      "commandRejectedAtMs": 1793204194450,
+      "cleanupPublishedAtMs": 1793204197604,
+      "resourceCreatedAtMs": 1793204203141.5605,
+      "cleanup": {
+        "composeRemoved": true,
+        "privateDirectoryRemoved": true
+      },
+      "lateOwnedResourceExists": true,
+      "lateCreateAfterCleanupMs": 5538,
+      "fakeCalls": [
+        {
+          "at": 1793204194.0899403,
+          "args": [
+            "compose",
+            "--project-name",
+            "orphic-private-fake-timeout",
+            "up",
+            "-d"
+          ]
+        },
+        {
+          "at": 1793204194.5063148,
+          "args": [
+            "compose",
+            "--project-name",
+            "orphic-private-fake-timeout",
+            "--project-directory",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/timeout",
+            "--env-file",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/timeout/local.env",
+            "-f",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/timeout/compose.yml",
+            "-f",
+            "/tmp/orphic-lifecycle-independent-3cUQhO/timeout/override.yml",
+            "--profile",
+            "local-object-storage",
+            "--profile",
+            "local-inspection",
+            "--profile",
+            "workflow-local",
+            "--profile",
+            "acquisition-local",
+            "down",
+            "--volumes",
+            "--remove-orphans",
+            "--timeout",
+            "10"
+          ]
+        },
+        {
+          "at": 1793204194.5574837,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204194.6090846,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204194.645134,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204194.686082,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204194.68851,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204194.691292,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204195.3275604,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204195.361003,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204195.3933382,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204195.4324164,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204195.4413955,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204195.443335,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.0779278,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.1156325,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.166457,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.2141757,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.2221098,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.2290897,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.8758457,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.9142597,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.948027,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.9868138,
+          "args": [
+            "ps",
+            "-aq",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.9916515,
+          "args": [
+            "volume",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        },
+        {
+          "at": 1793204196.9969738,
+          "args": [
+            "network",
+            "ls",
+            "-q",
+            "--filter",
+            "label=com.docker.compose.project=orphic-private-fake-timeout"
+          ]
+        }
+      ],
+      "privateFixtureRemoved": true
+    }
+  ],
+  "scope": "Exact extracted current command/composeArgs/compose/retireSourceProject executed against private fake Python CLI and plugin that writes only fake-resource files after9s. No actual Docker/DB/S3/GPU, no shared group signal. Only owned directfakeCLI killed by source execFile cancellation/timeout. Project-filtered cleanup still publishes success before delayed plugin resource creation.",
+  "productionAuthorized": false
+}
