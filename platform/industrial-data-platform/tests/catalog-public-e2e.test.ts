@@ -21,10 +21,9 @@ import { PostgresComputeStore } from "../src/scaling/postgres"
 import { ComputeWorker } from "../src/scaling/worker"
 import { withProductFixture } from "./product-test-fixture"
 import { ids, setup } from "./catalog-public-fixture"
+import { loadCurrentDockerRelease, preflightDockerFixtureCapacity } from "./current-release-docker-fixture"
 
 const enabled=process.env.PILOT_CATALOG_PUBLIC_DOCKER==="true"
-const postgresImage="postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74"
-const objectImage="sha256:ebb528e4b10c99974dbfbe0bb699f40e487c09346e324d5791ba05060c0eaac0"
 const dockerEnv={...process.env}
 for(const key of["DOCKER_HOST","DOCKER_CONTEXT","DOCKER_TLS","DOCKER_TLS_VERIFY","DOCKER_CERT_PATH"]) delete dockerEnv[key]
 function docker(args:string[],input?:string):string { return execFileSync("docker",["--host=unix:///var/run/docker.sock",...args],{input,env:dockerEnv,encoding:"utf8",stdio:["pipe","pipe","pipe"],maxBuffer:8*1024*1024}) }
@@ -35,23 +34,26 @@ function port(name:string,containerPort:string):string {
   return binding.HostPort
 }
 
-test("six newly public methods execute via signed API, separate runtime DB roles, native processes, encrypted custody and governed reads",{skip:!enabled,timeout:240_000},async t=>{
+test(`six newly public methods execute via signed ${process.env.PILOT_CATALOG_PUBLIC_COMPILED==="true"?"compiled host HTTP":"source handler"} API, separate runtime DB roles, native processes, encrypted custody and governed reads`,{skip:!enabled,timeout:240_000},async t=>{
+  const release=(await loadCurrentDockerRelease(enabled))!,{postgres:postgresImage,object:objectImage}=release.lock.images
+  const capacityPreflight=preflightDockerFixtureCapacity(docker,release.lock.images,{postgres:1,object:1})
+  t.diagnostic(`Docker fixture capacity: ${JSON.stringify(capacityPreflight)}`)
   const nonce=randomUUID().replaceAll("-",""),prefix=`orphic-catalog-public-${nonce}`,work=fs.mkdtempSync(path.join(os.tmpdir(),"orphic-catalog-public-"))
   const pgName=`${prefix}-pg`,objectsName=`${prefix}-s3`,network=`${prefix}-net`,created:string[]=[]
   const password=randomBytes(24).toString("hex"),accessKey=`catalog-${nonce}`,secretKey=randomBytes(24).toString("hex")
   const priorEnv={...process.env};let networkCreated=false,passed=false
   try {
-    for(const image of[postgresImage,objectImage]) docker(["image","inspect",image,"--format","{{.Id}}"])
+    for(const image of Object.values(release.lock.images)) assert.equal(docker(["image","inspect",image,"--format","{{.Id}}"]).trim(),image)
     docker(["network","create",network]);networkCreated=true
-    docker(["run","--detach","--rm","--name",pgName,"--network",network,"--publish","127.0.0.1::5432","--env",`POSTGRES_PASSWORD=${password}`,"--tmpfs","/var/lib/postgresql/data",postgresImage]);created.push(pgName)
+    docker(["run","--detach","--rm","--name",pgName,"--network",network,"--publish","127.0.0.1::5432","--env",`POSTGRES_PASSWORD=${password}`,"--tmpfs","/var/lib/postgresql",postgresImage]);created.push(pgName)
     let ready=false
     for(let attempt=0;attempt<100;attempt++) {try {docker(["exec",pgName,"pg_isready","--host","127.0.0.1","--username","postgres"]);ready=true;break}catch{await delay(100)}}
     assert.equal(ready,true,"Owned disposable PostgreSQL must become ready.")
     const roles=["pilot_worker_node","pilot_worker_python","pilot_worker_rust","pilot_worker_julia","pilot_publisher","pilot_metrics","pilot_api","pilot_reviewer"]
     docker(["exec","-i",pgName,"psql","--username","postgres","--set","ON_ERROR_STOP=1"],`CREATE ROLE pilot_worker NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;\n${roles.map(role=>`CREATE ROLE ${role} LOGIN PASSWORD '${password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;`).join("\n")}`)
     const authFile=path.join(work,"s3.json")
-    fs.writeFileSync(authFile,JSON.stringify({identities:[{name:"catalog-public",credentials:[{accessKey,secretKey}],actions:["Admin","Read","Write","List","Tagging"]}]}),{mode:0o600})
-    docker(["run","--detach","--rm","--name",objectsName,"--network",network,"--publish","127.0.0.1::8333","--tmpfs","/data","--mount",`type=bind,src=${authFile},dst=/run/s3.json,readonly`,objectImage,"server","-ip=127.0.0.1","-ip.bind=0.0.0.0","-dir=/data","-s3","-s3.port=8333","-s3.config=/run/s3.json","-master.volumeSizeLimitMB=1","-volume.max=128"]);created.push(objectsName)
+    fs.writeFileSync(authFile,JSON.stringify({identities:[{name:"catalog-public",credentials:[{accessKey,secretKey}],actions:["Admin","Read","Write","List","Tagging"]}]}),{mode:0o644})
+    docker(["run","--detach","--rm","--name",objectsName,"--network",network,"--publish","127.0.0.1::8333","--tmpfs","/data:mode=1777","--tmpfs","/tmp","--mount",`type=bind,src=${authFile},dst=/run/s3.json,readonly`,objectImage,"server","-ip=127.0.0.1","-ip.bind=0.0.0.0","-dir=/data","-s3","-s3.port=8333","-s3.config=/run/s3.json","-master.volumeSizeLimitMB=1","-volume.max=128"]);created.push(objectsName)
     const pgUrl=`postgres://postgres:${password}@127.0.0.1:${port(pgName,"5432")}/postgres`,endpoint=`http://127.0.0.1:${port(objectsName,"8333")}`
     const client=new S3Client({endpoint,region:"us-east-1",forcePathStyle:true,maxAttempts:1,credentials:{accessKeyId:accessKey,secretAccessKey:secretKey}})
     const readinessBucket=`catalog-ready-${nonce}`;let objectReady=false
@@ -72,7 +74,7 @@ test("six newly public methods execute via signed API, separate runtime DB roles
       const headers={authorization:`Bearer ${token}`,"x-tenant-id":"tenant-a","content-type":"application/json"}
       const objects=new PilotObjectStore(loadObjectStoreConfig())
       const specs=[]
-      for(const id of ids){const {candidate}=setup(id);specs.push((await f.owner.registerTransformation({...candidate,imageDigest:`sha256:${"d".repeat(64)}`,deployment:"immutable-image"})).spec)}
+      for(const id of ids){const {candidate}=setup(id);specs.push((await f.owner.registerTransformation({...candidate,imageDigest:release.lock.images[candidate.runtime],deployment:"immutable-image"})).spec)}
       await f.owner.replaceWorkerContractBindings(specs)
       const catalogResponse=await readCatalog(new Request("http://local.test/api/pilot/instruments",{headers:{...headers,"x-read-purpose":"instrumentation-catalog-inspection"}}))
       assert.equal(catalogResponse.status,200)
@@ -130,8 +132,10 @@ test("six newly public methods execute via signed API, separate runtime DB roles
       assert.equal(Number((await f.owner.pool.query("SELECT count(*) FROM scale_runtime.compute_job WHERE state='succeeded'")).rows[0].count),7)
       assert.equal(Number((await f.owner.pool.query("SELECT count(*) FROM scale_runtime.compute_outbox")).rows[0].count),7)
     })
-    // The real API runs under pilot_api and each lease under a separate runtime
-    // login. Image digests above are synthetic bindings, not physical images.
+    // Database/object services use the selected release images. Transformations
+    // still execute the clean checkout's host processes; compiled mode starts
+    // the host Next build, not the app container. This is not image rehearsal.
+    release.validate()
     passed=true
   } finally {
     for(const key of Object.keys(process.env)) if(!(key in priorEnv)) delete process.env[key]
