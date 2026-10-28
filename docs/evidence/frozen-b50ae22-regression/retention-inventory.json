@@ -1,0 +1,46 @@
+{
+  "contract": "orphic.frozen-regression-history.v1",
+  "scope": "Baseline source b50ae22 full1349test run:1347pass0fail2Docker skips; subsequent cf56385 appbuild failed on nativeguardian import. Cache retirement is only an owned unused failed COPY snapshot and preserves all95preexisting cache entries and every volume. These histories do not qualify later pure API/runtime source or images.",
+  "files": [
+    {
+      "file": "orphic-b50ae22-full-backend.log",
+      "sha256": "ef076e61ab0e62d1268a45a71a065819011629532acd43fa2b9bb89f8cda9f9b",
+      "bytes": 149789
+    },
+    {
+      "file": "orphic-b50ae22-full-backend-proof.json",
+      "sha256": "0643e1364a1d074f4ec8373fea76fca914a3d441e831b1b9cf5d6bd34f4b17bf",
+      "bytes": 927
+    },
+    {
+      "file": "orphic-cf56385-build.log",
+      "sha256": "6ed5938c1b862d6bc204614e8be292d6b50c1474ec522e82c4fd0a074f891ef8",
+      "bytes": 16927
+    },
+    {
+      "file": "orphic-b50ae22-image-inventory-before.jsonl",
+      "sha256": "2f1cc5f125c1f327be802adfa8bd57876ac2f876f25a7c0ae32e2d1e2e76dc33",
+      "bytes": 5873
+    },
+    {
+      "file": "orphic-b50ae22-build-cache-before.jsonl",
+      "sha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+      "bytes": 31315
+    },
+    {
+      "file": "orphic-cf56385-build-cache-after-failed-app.jsonl",
+      "sha256": "d5a22d2030b2cfecb960b9dbee76db264ff983a1013343521d4c12a42c344f42",
+      "bytes": 36419
+    },
+    {
+      "file": "orphic-cf56385-owned-failed-copy-retirement.log",
+      "sha256": "d1e9200d1fda024b8b6d9f95c5a7886b3abdc854b4e78dd747808e1873b67b23",
+      "bytes": 271
+    },
+    {
+      "file": "orphic-cf56385-owned-failed-copy-retirement.json",
+      "sha256": "d141bd43a727c47057a51c08acc9ce6eb884e87646e2cf040f12543b44370647",
+      "bytes": 890
+    }
+  ]
+}

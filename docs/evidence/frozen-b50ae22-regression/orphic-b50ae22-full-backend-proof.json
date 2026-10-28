@@ -1,0 +1,25 @@
+{
+  "contract": "orphic.frozen-source-regression.v1",
+  "generatedAt": "2026-10-28T14:16:29.539913+00:00",
+  "sourceCommit": "b50ae2241249272a8d673479b06aba92299188d1",
+  "sourceCleanAtCompletion": true,
+  "tests": 1349,
+  "passed": 1347,
+  "failed": 0,
+  "skipped": 2,
+  "durationMs": 1023483.176628,
+  "unexecuted": [
+    "catalog-public-e2e Docker qualification",
+    "encrypted-restore Docker qualification"
+  ],
+  "fixtureSecretsAbsentFromRawLog": true,
+  "logSha256": "ef076e61ab0e62d1268a45a71a065819011629532acd43fa2b9bb89f8cda9f9b",
+  "logBytes": 149789,
+  "limits": [
+    "This source predates the subsequent pure API/runtime extraction; focused and actual-image verification of that extraction remains separate.",
+    "Counts overlap other suites and are not added.",
+    "No GPU execution or scientific/physical/production qualification."
+  ],
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false
+}

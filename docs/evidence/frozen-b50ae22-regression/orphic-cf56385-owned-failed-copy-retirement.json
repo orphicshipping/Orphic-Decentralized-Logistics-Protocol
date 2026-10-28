@@ -1,0 +1,25 @@
+{
+  "contract": "orphic.owned-failed-build-cache-retirement.v1",
+  "generatedAt": "2026-10-28T14:06:49.992237+00:00",
+  "scope": "Only the newly created failed application COPY snapshot; retains pre-existing cache, warm dependencies, images and every volume. No running BuildKit operation.",
+  "entry": {
+    "CreatedAt": "2026-10-28 14:01:23.032429991 +0000 UTC",
+    "Description": "[build 1/2] COPY . .",
+    "ID": "uqptio7wud9vn4kuy2el0ocke",
+    "LastUsedAt": "4 minutes ago",
+    "Mutable": false,
+    "Parents": [
+      "u44i17dtrh9i7o9czwevhpbrv"
+    ],
+    "Reclaimable": true,
+    "Shared": false,
+    "Size": "40.99MB",
+    "Type": "regular",
+    "UsageCount": 2
+  },
+  "exactFilter": "id=uqptio7wud9vn4kuy2el0ocke",
+  "all95PreexistingCacheEntriesRetained": true,
+  "capacityBeforeBytes": 4369539072,
+  "capacityAfterBytes": 5524471808,
+  "reclaimedPhysicalBytes": 1154932736
+}
