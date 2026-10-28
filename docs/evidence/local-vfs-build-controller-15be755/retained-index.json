@@ -1,0 +1,96 @@
+{
+  "contract": "orphic.retained-build-epoch-review.v1",
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-15be755-controller-independent-review.json",
+      "sha256": "920ac8c0c305c7564067ce3c356000ac823818b6b0f9af4fa45b432b24529cb5",
+      "bytes": 3461,
+      "retained": "00-orphic-15be755-controller-independent-review.json"
+    },
+    {
+      "path": "/tmp/orphic-15be755-controller-independent-source-probe.py",
+      "sha256": "74a4fd3acb3df30562ced2d1fc4907577131209ac88442ac412d4391cb9f9df1",
+      "bytes": 4663,
+      "retained": "01-orphic-15be755-controller-independent-source-probe.py"
+    },
+    {
+      "path": "/tmp/orphic-15be755-controller-independent-source-probe.log",
+      "sha256": "ac3bf7bf293b3200b2678106537a92b15d8c291594ca6f14d4b24931b3a7ef46",
+      "bytes": 156,
+      "retained": "02-orphic-15be755-controller-independent-source-probe.log"
+    },
+    {
+      "path": "/tmp/orphic-15be755-controller-independent-source-evidence.json",
+      "sha256": "937061ba79a23b5741d1ab9ef09e7199f801b51e60b0d3d515666ee6561d9211",
+      "bytes": 2505,
+      "retained": "03-orphic-15be755-controller-independent-source-evidence.json"
+    },
+    {
+      "path": "/tmp/orphic-15be755-controller-independent-tests.py",
+      "sha256": "6918dfab6888b8e2d91370e2a21804cbe351e28bda1e17fa80d2ad57ca52c901",
+      "bytes": 8537,
+      "retained": "04-orphic-15be755-controller-independent-tests.py"
+    },
+    {
+      "path": "/tmp/orphic-15be755-controller-independent-tests.log",
+      "sha256": "5719b3864105fc7ab8a4750b131e823fb13d77a15de397a3e833a173be207b01",
+      "bytes": 162,
+      "retained": "05-orphic-15be755-controller-independent-tests.log"
+    },
+    {
+      "path": "/tmp/orphic-15be755-controller-independent-author-tests.log",
+      "sha256": "685cc14125e46191fb02aa73aa957e492d74d3ac33f62af59f092a1742a0f76a",
+      "bytes": 161,
+      "retained": "06-orphic-15be755-controller-independent-author-tests.log"
+    },
+    {
+      "path": "/tmp/orphic-15be755-build-controller-config.json",
+      "sha256": "b54af9761094e61937af2f03532d85e8c5d78cd2d51d160a69b9cec93e0de496",
+      "bytes": 2237,
+      "retained": "07-orphic-15be755-build-controller-config.json"
+    },
+    {
+      "path": "/tmp/orphic-15be755-build-controller-tests.py",
+      "sha256": "1c20d14c3ecdfe85b72c6a11d9d82c9d0a360d22435ae2ecbdc8cec3920f2789",
+      "bytes": 7417,
+      "retained": "08-orphic-15be755-build-controller-tests.py"
+    },
+    {
+      "path": "/tmp/orphic-budget-build-bin-15be755/docker",
+      "sha256": "4f82669a5569143be071148d26f9ab77bc23fd28a75722ba106f05d8946681ea",
+      "bytes": 9895,
+      "retained": "09-docker"
+    },
+    {
+      "path": "/tmp/orphic-budget-build-bin/docker",
+      "sha256": "6aa802a95e126e9297dae31b1abb9eea2b6cb25a39446cebab263ce5581332ce",
+      "bytes": 9898,
+      "retained": "10-docker"
+    },
+    {
+      "path": "/tmp/orphic-budget-build-controller-test.py",
+      "sha256": "d5e42cde963860aaa5e979d5c1c5739b971a7364819fdfff70e01bc41504eb83",
+      "bytes": 7401,
+      "retained": "11-orphic-budget-build-controller-test.py"
+    },
+    {
+      "path": "/tmp/orphic-budget-build-state-15be755/seed-build.log",
+      "sha256": "89cca4126822a0890aaf619eeb51316e2be8171f6cff0733d47254696129d5aa",
+      "bytes": 74,
+      "retained": "12-seed-build.log"
+    },
+    {
+      "path": "/tmp/orphic-b50ae22-build-cache-before.jsonl",
+      "sha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+      "bytes": 31315,
+      "retained": "13-orphic-b50ae22-build-cache-before.jsonl"
+    },
+    {
+      "path": "/tmp/orphic-budget-build-independent-final-review.json",
+      "sha256": "0f1088ae9492a92475a7dbd97b7d90322b709fd4424ed3697c8fab2d32b79e07",
+      "bytes": 6341,
+      "retained": "14-orphic-budget-build-independent-final-review.json"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "oldControllerSha256": "6aa802a95e126e9297dae31b1abb9eea2b6cb25a39446cebab263ce5581332ce",
+  "controllerSha256": "4f82669a5569143be071148d26f9ab77bc23fd28a75722ba106f05d8946681ea",
+  "changedLines": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "allFunctionBodiesIdentical": true,
+  "initialState": {
+    "contract": "orphic.local-partial-build-custody.v1",
+    "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+    "release": "local-15be755",
+    "cacheBaselineSha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+    "seedBuildLogSha256": "89cca4126822a0890aaf619eeb51316e2be8171f6cff0733d47254696129d5aa",
+    "completed": {},
+    "completeImageLock": false,
+    "scope": "Fresh actual canonical builds only. No previous image identity reused. Runtime qualification pending.",
+    "buildSettings": {
+      "PILOT_NODE_BASE_IMAGE": "node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+      "PILOT_PYTHON_BASE_IMAGE": "python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e",
+      "PILOT_RUST_BASE_IMAGE": "rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be",
+      "PILOT_JULIA_BASE_IMAGE": "julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e",
+      "PILOT_RUNTIME_BASE_IMAGE": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+      "PILOT_GATEWAY_GO_IMAGE": "docker.io/library/golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7",
+      "TWIN_NODE_BASE_IMAGE": "node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8",
+      "TWIN_NGINX_BASE_IMAGE": "nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6",
+      "tenantId": "pilot-huron-south",
+      "projectionId": "current",
+      "npmRegistry": "https://registry.npmjs.org/",
+      "npmReplaceRegistryHost": "never"
+    }
+  },
+  "controllerPath": "/tmp/orphic-budget-build-bin-15be755/docker"
+}
