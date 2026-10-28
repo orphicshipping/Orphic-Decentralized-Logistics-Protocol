@@ -1,0 +1,115 @@
+{
+  "contract": "orphic.pure-api-runtime-boundary-independent-artifacts.v1",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-pure-api-boundary-independent-review.json",
+      "sha256": "9d926c876e1023737da82a0f200edd89a5d99450f61d331bb50ce33ef9e73645",
+      "bytes": 6659
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-final-source-inventory.json",
+      "sha256": "d8b4ba36e02843fa5192cd432d83960b173f46c259e40360dab8c5bf1c04b943",
+      "bytes": 3054
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-source-probe.cjs",
+      "sha256": "34a16ee3057d9c57159297ba9a4f07039d434dadcca2e1bb45107ad96ac8248b",
+      "bytes": 6410
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-source-evidence.json",
+      "sha256": "a87702edcd544f0f57e0f141179ce71b76df5b87b85df8f1b23c43115bd6228a",
+      "bytes": 13479
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-source-probe.log",
+      "sha256": "4e1c767129a0797314f5a8d1761bb181090ba89d8fdb61858ba810a0e9695b28",
+      "bytes": 94
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-contract-probe.cjs",
+      "sha256": "49ad4420c59344c488e68bd815c7424d3f6ed7d676535a2811215bc112dbcec9",
+      "bytes": 8007
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-contract-evidence.json",
+      "sha256": "777fda252f464fef512e162274f699e8f83d33d4e969abf1e0187154f0719817",
+      "bytes": 8385
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-contract-probe.log",
+      "sha256": "be82856f17785bf4b484e98f6f53eca7425a71afe878dea8dd3092fe1a762c80",
+      "bytes": 7879
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-import-tests.log",
+      "sha256": "9a194b18eb57a36bbd16f3cc710e6c9cd0df739a8c305e7a03c167229776ad6d",
+      "bytes": 344
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-api-boundary-independent-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-source-freeze.json",
+      "sha256": "2e9228565a915453e7126cacba2fa7ef85f32d6e5c745febc162391d07324978",
+      "bytes": 2213
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-author-verification.json",
+      "sha256": "dfa580a47ed8d8fc76f452342595bf7f9706904461db2f1be3e990786d810b55",
+      "bytes": 8570
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-author-artifact-list.json",
+      "sha256": "e382e68ecb679784ea66b561c7103c737165d48de3e97039e82a4fcefe46a6e1",
+      "bytes": 2934
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/baseline-sha256.json",
+      "sha256": "d6e09485ce5222d4d7ae6630ba432d93c1750a8fb82ada26ead5bc971737686e",
+      "bytes": 2248
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "sha256": "72240686bcc76fb84b4bab2068cc0b970fcb612ee473eed6577658493d70a8b6",
+      "bytes": 17469
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+      "sha256": "622034363151ff3d581acd48e6980b8d5a4df2e789f2e22864b10ef795544214",
+      "bytes": 11344
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/julia-covariance.ts",
+      "sha256": "8dc238adf8b860cf869d047be4b5eff0e2c1a7f3c5d4877469d68df986054d0b",
+      "bytes": 6419
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/node-kernel-process.ts",
+      "sha256": "e8445a862d13a57725196a1f60791de5b78197515b8f81d3f8c6e24035d32334",
+      "bytes": 9323
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/runtime-handlers.ts",
+      "sha256": "bfd13515bf070ffc47bba4ff8f9d3631dd44dc5b4a167d17f6cd9f7f7a2d12c7",
+      "bytes": 42393
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/scaling/catalog.ts",
+      "sha256": "a42591161f934f32ebc619318acb1ec0d8d34f0a3b89bcebf88c04a425ec33cf",
+      "bytes": 11633
+    },
+    {
+      "path": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/tsconfig.json",
+      "sha256": "91c6b07e45969b83f81731c8ed48b8e2af55b5a94f3fbbc301eb9182c763f3f1",
+      "bytes": 655
+    }
+  ]
+}

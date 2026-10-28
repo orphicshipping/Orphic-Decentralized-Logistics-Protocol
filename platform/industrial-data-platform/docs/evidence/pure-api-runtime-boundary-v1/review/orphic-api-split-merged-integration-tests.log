@@ -1,0 +1,23 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (10177.402466ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (1526.681828ms)
+✔ both canonical controller endpoints reach the declared application listener and pass their real configuration contracts (2.159726ms)
+✔ local workflow enablement reaches the application while each controller still rejects a missing local opt-in (0.298555ms)
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (990.232423ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (2802.700413ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (1626.774674ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (836.043038ms)
+✔ verification uses the current clock and exact frozen source (674.214743ms)
+✔ full unit contract closes only when operational, acquisition and corridor result identities survive restore (2256.074704ms)
+✔ a distinct clean attester commit preserves original application and producer identities (922.709495ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1180.762339ms)
+✔ composed source census requires the retained backup/recovery helper (393.423308ms)
+✔ the actual runtime CLI rejects mutable, option and incomplete infrastructure IDs before any Docker invocation (2453.412911ms)
+✔ all physical IDs are inspected locally before any runtime run, and an infrastructure mismatch blocks publication (779.14234ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30559.268865

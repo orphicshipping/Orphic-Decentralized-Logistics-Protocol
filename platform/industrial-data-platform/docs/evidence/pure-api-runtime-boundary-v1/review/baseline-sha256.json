@@ -1,0 +1,40 @@
+{
+  "commit": "cf56385166010f44d0c3519c013bba31e7636669",
+  "files": {
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": {
+      "sha256": "bfd13515bf070ffc47bba4ff8f9d3631dd44dc5b4a167d17f6cd9f7f7a2d12c7",
+      "retained": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/runtime-handlers.ts",
+      "bytes": 42393
+    },
+    "platform/industrial-data-platform/src/pilot/julia-covariance.ts": {
+      "sha256": "8dc238adf8b860cf869d047be4b5eff0e2c1a7f3c5d4877469d68df986054d0b",
+      "retained": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/julia-covariance.ts",
+      "bytes": 6419
+    },
+    "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": {
+      "sha256": "e8445a862d13a57725196a1f60791de5b78197515b8f81d3f8c6e24035d32334",
+      "retained": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/node-kernel-process.ts",
+      "bytes": 9323
+    },
+    "platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts": {
+      "sha256": "622034363151ff3d581acd48e6980b8d5a4df2e789f2e22864b10ef795544214",
+      "retained": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+      "bytes": 11344
+    },
+    "platform/industrial-data-platform/src/scaling/catalog.ts": {
+      "sha256": "a42591161f934f32ebc619318acb1ec0d8d34f0a3b89bcebf88c04a425ec33cf",
+      "retained": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/src/scaling/catalog.ts",
+      "bytes": 11633
+    },
+    "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts": {
+      "sha256": "72240686bcc76fb84b4bab2068cc0b970fcb612ee473eed6577658493d70a8b6",
+      "retained": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "bytes": 17469
+    },
+    "platform/industrial-data-platform/tsconfig.json": {
+      "sha256": "91c6b07e45969b83f81731c8ed48b8e2af55b5a94f3fbbc301eb9182c763f3f1",
+      "retained": "/tmp/orphic-api-runtime-boundary-baseline/platform/industrial-data-platform/tsconfig.json",
+      "bytes": 655
+    }
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "contract": "pilot.pure-api-boundary-independent-source-probe.v1",
+  "baseline": "cf56385166010f44d0c3519c013bba31e7636669",
+  "bodyComparisons": [
+    {
+      "function": "executeTransformation",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateTransformationResult",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateTransformationOutput",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "executeNodeTransformation",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "governedPayload",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "command",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "runProcess",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "bindPythonOutput",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "nativeStringOrNull",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "nativeMetadataJson",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "bindRustOutput",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "bindJuliaOutput",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "exactNativeOutputKeys",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "finiteNumber",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "nativeRoundingTolerance",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "nativeRoundedEqual",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "interpolateCorridorField",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "corridorTargetLabels",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateNodeOutput",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "requireOutputHeader",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "requireSelfDigest",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "outputRecord",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "outputIds",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "stringArray",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "finiteArray",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "finiteNonnegative",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "digest",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "refuseOutput",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "outputIdentifiers",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "boundedId",
+      "originalFile": "src/pilot/runtime-handlers.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "executeJuliaCovariance",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateJuliaCovarianceReceipt",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateJuliaCovarianceEvidence",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateKernel",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "receiptFromActualMatrix",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "evidence",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateModelBinding",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "only-additional-executor-hash-guard"
+    },
+    {
+      "function": "plain",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "fail",
+      "originalFile": "src/pilot/julia-covariance.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "executeNodeTransformationIsolated",
+      "originalFile": "src/pilot/node-kernel-process.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "runTerminableJsonProcess",
+      "originalFile": "src/pilot/node-kernel-process.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "isolatedKernelEnvironment",
+      "originalFile": "src/pilot/node-kernel-process.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "validateTransformationOutput",
+      "originalFile": "src/pilot/node-kernel-process.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "boundedIds",
+      "originalFile": "src/pilot/node-kernel-process.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "plain",
+      "originalFile": "src/pilot/node-kernel-process.ts",
+      "equivalence": "exact-body-bytes"
+    },
+    {
+      "function": "exactKeys",
+      "originalFile": "src/pilot/node-kernel-process.ts",
+      "equivalence": "exact-body-bytes"
+    }
+  ],
+  "exactUnchangedSources": {
+    "src/pilot/process-guardian.ts": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970",
+    "native/process-guardian.c": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+    "src/pilot/kernel-executor.ts": "23ffc1a64cd575903f6ea22de5f028c19739fb1d5d941a5f410ee4b0416d10b8",
+    "src/scaling/worker.ts": "b4d12f502406d56e02754195ec7a42fc6373fe144e564ddd210d819fe9cae250",
+    "src/capabilities/catalog.ts": "f75e464e1720e586e631cb8914a92c7e669124a65da9f237d3872135ff641242",
+    "src/capabilities/execution.ts": "21a5d38ef5851077aaa3b9440e07cb09b9385d8b96af49ab74e2fd88e656d8b9",
+    "src/foundation/canonical.ts": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+    "src/scaling/contracts.ts": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599",
+    "src/pilot/operations-compute.ts": "50e87cf0a1c7dcc918ae9e192f6cc23d9dba0f0a1003081b60b2223f871aad21",
+    "src/scientific/covariance-propagation.ts": "9f9465521fec7254fe213730152bbb73cf46d3c91904b876f2c9dd4dd5c605fe",
+    "julia/covariance/Project.toml": "d3c3287a1f4166ea68c8f6ee764ff49cd760be18f528e8e7aa30e0443d7fc88a",
+    "julia/covariance/Manifest.toml": "2d4815ac3a0b1c47a12a56647a992a3b104245611f1be4d4bd1966665266c0bb",
+    "julia/covariance/pushforward.jl": "96f3483c55140716ad64a2f0396342b52d928e25597bd04c04bf3a14e8b97cf9",
+    "julia/Project.toml": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15",
+    "julia/Manifest.toml": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8",
+    "julia/corridor_delay.jl": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75",
+    "rust/spatial-index/src/main.rs": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275",
+    "python/stac_observation.py": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361"
+  },
+  "emittedRuntimeGraphs": [
+    {
+      "root": "src/app/api/pilot/acquire/route.ts",
+      "sourceModules": 101,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/acquisition/route.ts",
+      "sourceModules": 101,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/compute/route.ts",
+      "sourceModules": 98,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/health/route.ts",
+      "sourceModules": 88,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/instruments/route.ts",
+      "sourceModules": 95,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/live/route.ts",
+      "sourceModules": 1,
+      "builtins": [],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/mcp/route.ts",
+      "sourceModules": 132,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/metrics/route.ts",
+      "sourceModules": 87,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/observations/route.ts",
+      "sourceModules": 98,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/packages/route.ts",
+      "sourceModules": 92,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/read/route.ts",
+      "sourceModules": 132,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/replay/route.ts",
+      "sourceModules": 100,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/review/health/route.ts",
+      "sourceModules": 86,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/review/read/route.ts",
+      "sourceModules": 132,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/review/route.ts",
+      "sourceModules": 90,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/shadow/route.ts",
+      "sourceModules": 90,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/state/route.ts",
+      "sourceModules": 91,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/twin/route.ts",
+      "sourceModules": 93,
+      "builtins": [
+        "crypto",
+        "fs"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/app/api/pilot/workflows/route.ts",
+      "sourceModules": 112,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/scaling/catalog.ts",
+      "sourceModules": 64,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/pilot/runtime-output.ts",
+      "sourceModules": 81,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    },
+    {
+      "root": "src/pilot/julia-covariance-contract.ts",
+      "sourceModules": 3,
+      "builtins": [
+        "crypto",
+        "fs",
+        "path"
+      ],
+      "forbiddenReachable": false
+    }
+  ],
+  "graphRoots": 22,
+  "archiveExclusionOnly": true,
+  "newPureFilesRequiredByAppAndWorkerCensus": true,
+  "sourceScope": "Independent TypeScript AST body/constant comparison and transpiled emitted CommonJS dependency graphs. No execution of native launcher, build, Docker, PG, S3, provider network or GPU.",
+  "productionAuthorized": false
+}

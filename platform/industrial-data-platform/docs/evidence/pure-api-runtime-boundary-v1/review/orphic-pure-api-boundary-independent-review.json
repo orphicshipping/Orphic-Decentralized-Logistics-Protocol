@@ -1,0 +1,127 @@
+{
+  "contract": "orphic.pure-api-runtime-boundary-independent-review.v1",
+  "verdict": "PASS_WITHIN_READ_ONLY_SOURCE_AND_PURE_SCOPE",
+  "findings": [],
+  "worktree": "/workspace/orphic-pure-api-runtime-boundary",
+  "baselineCommit": "cf56385166010f44d0c3519c013bba31e7636669",
+  "reviewedSourceCommit": "334bf97a257a57f7860151a09a6735b16dbbe09a",
+  "postflightCommit": "6780330d36efa53db5d496411df0246c3da4d700",
+  "postflightArchiveOnlyCommitExplanation": "6780330 adds only retained author evidence .gitattributes (* -text -whitespace); author confirms no functional source change, all11 frozen bytes independently equal committed Git blobs.",
+  "frozenSourceManifest": {
+    "path": "/tmp/orphic-pure-api-boundary-source-freeze.json",
+    "sha256": "2e9228565a915453e7126cacba2fa7ef85f32d6e5c745febc162391d07324978",
+    "bytes": 2213
+  },
+  "independentFinalSourceInventory": {
+    "path": "/tmp/orphic-api-boundary-independent-final-source-inventory.json",
+    "sha256": "d8b4ba36e02843fa5192cd432d83960b173f46c259e40360dab8c5bf1c04b943",
+    "bytes": 3054
+  },
+  "checks": {
+    "sourcePostflight": {
+      "exactFileHashes": 11,
+      "committedGitBlobHashes": 11,
+      "worktreeClean": true
+    },
+    "bodyEquivalence": {
+      "exactFunctionBodies": 45,
+      "intentionalFunctionBodyChange": "validateModelBinding additionally recognizes executor-source-sha256; independently asserted exact replacement only",
+      "unchangedKernelIsolationModelSources": 18,
+      "originalConstantsExactExceptJuliaFileMap": true
+    },
+    "dependencyBoundary": {
+      "emittedCommonJsGraphRoots": 22,
+      "pilotApiRoutes": 19,
+      "launcherReachable": false,
+      "nativeLaunchBuiltinsReachable": false,
+      "actualAuthorImportTestsIndependentReplay": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ownContractProbeBlocksEveryWorkerExecutionModule": true,
+      "ownHistoricalCatalogImportNegativeControl": "Baseline static import attempts the blocked Julia executor and fails as expected; current pure catalog succeeds."
+    },
+    "catalogPreservation": {
+      "identicalFullSpecs": 99,
+      "exactCapabilityDefinitions": 99,
+      "exactImplementationIdsAndVersions": 100,
+      "onlyJuliaLibraryPinChanges": [
+        "validator source hash now names pure contract file",
+        "additional executor source hash pins unchanged launcher body"
+      ],
+      "baselineMethod": "Own immutable Git catalog compiled in-memory with no native imports; old constant literals and Git-file hash seam only. All other catalog entrypoint source reads independently match Git baseline."
+    },
+    "pureCovariance": {
+      "referencePositive": true,
+      "allFiveSourcePinsPositive": true,
+      "exactRationalMatrixPositive": true,
+      "pureSyntheticKernelEvidencePositive": true,
+      "negativeCases": 15,
+      "nativeExecution": false,
+      "actualJuliaResultClaim": false
+    },
+    "sourceCensus": "Both new pure source files and executor are required by app/worker image-content lists; actual image contents not exercised.",
+    "compiler": "PASS --noEmit --incremental false",
+    "focusedEslint": "PASS with no output/warnings",
+    "tsconfig": "Only docs/evidence archive excluded; active source/scripts/tests configuration unchanged."
+  },
+  "authorityAssessment": [
+    "Existing numerical kernel and isolation bodies retained. No capability ID/version, runtime, resource, output standing or source lineage change detected.",
+    "Pure output module reference recomputation remains contract verification. Independent model/domain/source-rights/admission/physical-action gates remain unresolved; no successful-solver authority inferred.",
+    "Julia source binding now truthfully pins pure contract and separate executor source. All five actual-file pin checks and forged result/authority refusals independently pass without native module imports."
+  ],
+  "commands": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/api-runtime-boundary.test.ts",
+      "exitCode": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-api-boundary-independent-import-tests.log"
+    },
+    {
+      "command": "node /tmp/orphic-api-boundary-independent-source-probe.cjs",
+      "exitCode": 0,
+      "log": "/tmp/orphic-api-boundary-independent-source-probe.log"
+    },
+    {
+      "command": "node --import tsx /tmp/orphic-api-boundary-independent-contract-probe.cjs",
+      "exitCode": 0,
+      "log": "/tmp/orphic-api-boundary-independent-contract-probe.log"
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "log": "/tmp/orphic-api-boundary-independent-tsc.log"
+    },
+    {
+      "command": "./node_modules/.bin/eslint scripts/verify-pilot-image-content.ts src/pilot/corridor-workflow-broker.ts src/pilot/julia-covariance-contract.ts src/pilot/julia-covariance.ts src/pilot/node-kernel-process.ts src/pilot/runtime-handlers.ts src/pilot/runtime-output.ts src/scaling/catalog.ts tests/api-runtime-boundary.test.ts tests/covariance-interchange.test.ts",
+      "exitCode": 0,
+      "log": "/tmp/orphic-api-boundary-independent-eslint.log"
+    }
+  ],
+  "executionEnvironment": {
+    "node": "v24.19.0",
+    "cwd": "/workspace/orphic-pure-api-runtime-boundary/platform/industrial-data-platform"
+  },
+  "authorEvidenceAttributedOnly": {
+    "verification": {
+      "path": "/tmp/orphic-pure-api-boundary-author-verification.json",
+      "sha256": "dfa580a47ed8d8fc76f452342595bf7f9706904461db2f1be3e990786d810b55",
+      "bytes": 8570
+    },
+    "artifactList": {
+      "path": "/tmp/orphic-pure-api-boundary-author-artifact-list.json",
+      "sha256": "e382e68ecb679784ea66b561c7103c737165d48de3e97039e82a4fcefe46a6e1",
+      "bytes": 2934
+    },
+    "reported": "Author reports91/91 native/guardian/corridor/covariance checks and final5/5 plus actual host Next build without packaged guardian. Not independently rerun here; hostNode24 differs pinned image."
+  },
+  "limitations": [
+    "Independent source/pure checks only. No native execution, host Next build, Docker/image build, PostgreSQL, S3, provider network or GPU performed by reviewer. Node import-test subprocesses and local Git reads were used.",
+    "No image-byte/content/scan qualification, full composed service qualification, independent scientific validation, model/hardware qualification, production/commercial readiness or100percent claim.",
+    "Root owns subsequent actual Docker/composed qualification. Earlier broad test evidence predates extraction and is not attributed to this patch."
+  ],
+  "productionAuthorized": false
+}

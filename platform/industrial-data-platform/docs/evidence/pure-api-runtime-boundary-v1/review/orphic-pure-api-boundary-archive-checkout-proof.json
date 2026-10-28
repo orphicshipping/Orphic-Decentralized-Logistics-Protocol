@@ -1,0 +1,20 @@
+{
+  "contract": "orphic.pure-api-runtime-boundary-archive-checkout-proof.v1",
+  "metadataCommit": "6780330d36efa53db5d496411df0246c3da4d700",
+  "previousSourceCommit": "334bf97a257a57f7860151a09a6735b16dbbe09a",
+  "changedFiles": [
+    "platform/industrial-data-platform/docs/evidence/pure-api-runtime-boundary-v1/author/.gitattributes"
+  ],
+  "attributeBytes": "* -text -whitespace\\n",
+  "attributeSha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
+  "originalArtifactCount": 17,
+  "currentWorktreeExact": true,
+  "freshDetachedCheckoutExact": true,
+  "committedEvidenceBlobsExact": true,
+  "retentionInventoryExact": true,
+  "sourceFreeze11Unchanged": true,
+  "temporaryCheckoutRemoved": true,
+  "dependenciesOrBuildsCreated": false,
+  "gitAttributes": "platform/industrial-data-platform/docs/evidence/pure-api-runtime-boundary-v1/author/orphic-pure-api-boundary-final-next-build.log: text: unset\nplatform/industrial-data-platform/docs/evidence/pure-api-runtime-boundary-v1/author/orphic-pure-api-boundary-final-next-build.log: whitespace: unset\n",
+  "clean": true
+}
