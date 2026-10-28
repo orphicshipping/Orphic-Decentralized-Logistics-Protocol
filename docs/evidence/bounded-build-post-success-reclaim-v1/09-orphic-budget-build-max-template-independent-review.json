@@ -1,0 +1,73 @@
+{
+  "contract": "orphic.private-build-max-template-independent-review.v1",
+  "verdict": "PASS_SOURCE_AND_PURE_TEMPLATE_SCOPE_ONLY",
+  "findings": [],
+  "reviewedController": {
+    "path": "/tmp/orphic-budget-build-bin-15be755-r2/docker",
+    "sha256": "c25a321f6d1487652fcf7a7e2e266d85c398be638f314374a1902ee33ac295ca"
+  },
+  "template": {
+    "path": "/tmp/orphic-budget-build-max-template/docker",
+    "sha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3"
+  },
+  "activeEpochSelected": false,
+  "sourceComparison": {
+    "method": "Full AST comparison without location metadata; replace only five declared global assignments and the final main cleanup expression, then require entire module equality. Text diff separately inspected.",
+    "changedGlobals": [
+      "ROOT",
+      "COMMIT",
+      "RELEASE",
+      "DIRECTORY",
+      "TARGETS"
+    ],
+    "functionCount": 11,
+    "onlyFunctionChange": "main final successful-build prune_owned argument READY -> 12000000000",
+    "unchanged": [
+      "2GB disk floor",
+      "4.5GB pre-build minimum",
+      "failed-build cleanup target READY",
+      "91-ID protected baseline path and bytes",
+      "new unused unshared leaf eligibility, exact-ID filter, attempted set and 96-step bound",
+      "actual-image reuse/source/settings/checkpoint validation",
+      "owned process-group cancellation and signal restoration"
+    ],
+    "nativeTargetMetadata": "Exactly worker-python/rust/julia keys become kernel-python/rust/julia, with unchanged image tags; all other target entries unchanged.",
+    "sentinels": "ROOT/COMMIT/RELEASE/DIRECTORY remain explicitly unselected; not a configured build epoch."
+  },
+  "tests": {
+    "authorOriginalSixMethodsAstUnchanged": true,
+    "authorTestsPassed": 9,
+    "additionalIndependentTestsPassed": 4,
+    "skipped": 0,
+    "additionalCases": [
+      "Unreachable12GB target exhausts only eligible new leaves in dependency order while all91protected and shared/in-use rows survive.",
+      "A leaf not removed by mocked pruning is attempted once rather than repeatedly.",
+      "Less than4.5GB before build refuses before guarded build/image inspection and does not checkpoint success.",
+      "Unselected template rejects a selected build before process/prune execution."
+    ],
+    "audit": "Real subprocess/exec/fork/signal/network audit tripwires enabled; zero forbidden attempts. All Docker/prune/process actions were mocked.",
+    "evidence": "/tmp/orphic-budget-build-max-template-independent-evidence.json",
+    "evidenceSha256": "e7969fcef469ed7ff7deccbfa86554dfd7bdad09521c6440446498dbe02b7291",
+    "log": "/tmp/orphic-budget-build-max-template-independent-tests.log",
+    "logSha256": "21be0e6ffa858bdcef09d3134c4a90d49b54315e7fbda9553f1e421e8238626c"
+  },
+  "protectedBaseline": {
+    "path": "/tmp/orphic-15be755-protected-cache-after-prototype-retirement.jsonl",
+    "count": 91,
+    "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+    "ordinarySingleLinkMode": "0400",
+    "unchanged": true
+  },
+  "interpretation": "12GB is a best-effort post-success reclamation target within the unchanged eligibility/iteration bounds, not a new minimum or permission to touch protected cache.4.5GB admission and2GB live cancellation remain enforced.",
+  "requiredSeparateConfigurationReview": [
+    "Reconcile the three kernel target keys and unchanged image tags against the eventual frozen canonical source build map.",
+    "Select/review the exact fresh source commit, release, private state directory, full build settings and state/baseline/seed identities before any real invocation."
+  ],
+  "limits": [
+    "No current source migration, active state selection, build, Docker call, pruning, image/volume/service/database action, native/GPU execution or network access performed.",
+    "No actual free-space recovery, peak-build capacity, complete image lock or runtime/security qualification claimed.",
+    "Non-build delegation to the fixed Docker CLI is unchanged; unselected sentinels guard builds and do not authorize any template invocation.",
+    "Prior controller/review/protected-baseline artifacts remain unchanged."
+  ],
+  "productionAuthorized": false
+}

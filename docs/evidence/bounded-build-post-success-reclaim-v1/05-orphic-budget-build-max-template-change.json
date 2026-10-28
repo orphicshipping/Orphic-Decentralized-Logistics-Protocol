@@ -1,0 +1,10 @@
+{
+  "contract": "orphic.private-build-post-success-reclaim-change.v1",
+  "priorControllerSha256": "c25a321f6d1487652fcf7a7e2e266d85c398be638f314374a1902ee33ac295ca",
+  "templateSha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3",
+  "activeEpochSelected": false,
+  "onlyFunctionChange": "main final success cleanup target READY\u219212GB; both floor2GB and pre-build minimum4.5GB unchanged; failed-build cleanup stillREADY",
+  "targetMetadataChange": "Three native build targets worker-python/rust/julia\u2192kernel-python/rust/julia; tags unchanged; must match eventual frozen build-map source",
+  "sourceConstants": "Unselected sentinel ROOT/COMMIT/RELEASE/DIRECTORY; select and independently verify fresh source before any real use.",
+  "baseline": "91 explicitly protected original survivors; no image/volume pruning or broader eligibility changes"
+}

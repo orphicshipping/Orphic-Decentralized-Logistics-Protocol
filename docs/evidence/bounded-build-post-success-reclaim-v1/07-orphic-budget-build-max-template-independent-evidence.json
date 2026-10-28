@@ -1,0 +1,27 @@
+{
+  "contract": "orphic.private-build-max-template-independent-pure-evidence.v1",
+  "result": "passed",
+  "changedGlobalAssignments": [
+    "ROOT",
+    "COMMIT",
+    "RELEASE",
+    "DIRECTORY",
+    "TARGETS"
+  ],
+  "changedFunction": "main",
+  "onlyFunctionChange": "Final success prune_owned argument READY -> 12000000000; all other AST unchanged",
+  "functionCount": 11,
+  "originalSixTestMethodsAstUnchanged": true,
+  "authorTestsPassed": 9,
+  "additionalIndependentTestsPassed": 4,
+  "skipped": 0,
+  "protectedBaselineCount": 91,
+  "protectedBaselineSha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+  "allReviewedInputHashesUnchanged": true,
+  "forbiddenRealProcessNetworkSignalAttempts": [],
+  "activeEpochSelected": false,
+  "dockerInvoked": false,
+  "pruningPerformed": false,
+  "nativeBuildExecuted": false,
+  "serviceDatabaseGpuNetworkAccessed": false
+}

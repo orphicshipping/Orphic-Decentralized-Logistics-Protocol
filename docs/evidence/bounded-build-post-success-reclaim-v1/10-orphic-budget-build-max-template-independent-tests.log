@@ -1,0 +1,20 @@
+test_cleanup_continues_after_leader_exits_until_group_stops (max_controller_author_tests.BuildControllerTests.test_cleanup_continues_after_leader_exits_until_group_stops) ... ok
+test_exact_previous_image_reuse_refuses_rebinding (max_controller_author_tests.BuildControllerTests.test_exact_previous_image_reuse_refuses_rebinding) ... Reused exact previously completed same-source build: app
+ok
+test_gc_selects_only_new_unused_unshared_leaves (max_controller_author_tests.BuildControllerTests.test_gc_selects_only_new_unused_unshared_leaves) ... ok
+test_interrupt_cleans_owned_group_and_remains_non_success (max_controller_author_tests.BuildControllerTests.test_interrupt_cleans_owned_group_and_remains_non_success) ... ok
+test_low_disk_cancels_owned_child_and_cannot_report_success (max_controller_author_tests.BuildControllerTests.test_low_disk_cancels_owned_child_and_cannot_report_success) ... ok
+test_only_one_canonical_target_is_admitted (max_controller_author_tests.BuildControllerTests.test_only_one_canonical_target_is_admitted) ... ok
+test_failed_build_keeps_prior_cleanup_target_and_never_checkpoints_success (max_controller_author_tests.PostSuccessReclaimTests.test_failed_build_keeps_prior_cleanup_target_and_never_checkpoints_success) ... ok
+test_native_build_targets_address_kernels_without_retagging_supervisors (max_controller_author_tests.PostSuccessReclaimTests.test_native_build_targets_address_kernels_without_retagging_supervisors) ... ok
+test_success_reclaims_all_eligible_new_cache_without_lowering_reserve (max_controller_author_tests.PostSuccessReclaimTests.test_success_reclaims_all_eligible_new_cache_without_lowering_reserve) ... ok
+test_insufficient_ready_reserve_never_starts_or_checkpoints_a_build (__main__.IndependentCases.test_insufficient_ready_reserve_never_starts_or_checkpoints_a_build) ... ok
+test_unreachable_success_target_exhausts_only_owned_unused_unshared_leaves (__main__.IndependentCases.test_unreachable_success_target_exhausts_only_owned_unused_unshared_leaves) ... ok
+test_unremoved_leaf_is_attempted_once_even_below_unreachable_target (__main__.IndependentCases.test_unremoved_leaf_is_attempted_once_even_below_unreachable_target) ... ok
+test_unselected_template_refuses_a_build_before_any_process_or_prune (__main__.IndependentCases.test_unselected_template_refuses_a_build_before_any_process_or_prune) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.012s
+
+OK
+{"contract": "orphic.private-build-max-template-independent-pure-evidence.v1", "result": "passed", "changedGlobalAssignments": ["ROOT", "COMMIT", "RELEASE", "DIRECTORY", "TARGETS"], "changedFunction": "main", "onlyFunctionChange": "Final success prune_owned argument READY -> 12000000000; all other AST unchanged", "functionCount": 11, "originalSixTestMethodsAstUnchanged": true, "authorTestsPassed": 9, "additionalIndependentTestsPassed": 4, "skipped": 0, "protectedBaselineCount": 91, "protectedBaselineSha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb", "allReviewedInputHashesUnchanged": true, "forbiddenRealProcessNetworkSignalAttempts": [], "activeEpochSelected": false, "dockerInvoked": false, "pruningPerformed": false, "nativeBuildExecuted": false, "serviceDatabaseGpuNetworkAccessed": false}

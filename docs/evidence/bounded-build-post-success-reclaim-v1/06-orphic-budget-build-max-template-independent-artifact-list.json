@@ -1,0 +1,70 @@
+{
+  "contract": "orphic.private-build-max-template-independent-artifacts.v1",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-budget-build-bin-15be755-r2/docker",
+      "sha256": "c25a321f6d1487652fcf7a7e2e266d85c398be638f314374a1902ee33ac295ca",
+      "bytes": 9919
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template/docker",
+      "sha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3",
+      "bytes": 9891
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template-change.json",
+      "sha256": "ac02a36d1f0b09dd6f379a5b02f0af1b17e7bc10e5d121875d50e194b3798e07",
+      "bytes": 878
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template-tests.py",
+      "sha256": "4c476383d375f751efcf5a53c44c0c507b1083752437cbbfd23e99733688e9a6",
+      "bytes": 10810
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template-tests.log",
+      "sha256": "6573328a31c479f60dc7c45b678c9b9313af1ccfec167ba9578c54e8f3bab6dc",
+      "bytes": 164
+    },
+    {
+      "path": "/tmp/orphic-15be755-r2-controller-author-tests.py",
+      "sha256": "fd52b6dfb353fe309e5504b3aff99266f347cf3d70334f1cb3c1aab3508041d2",
+      "bytes": 7420
+    },
+    {
+      "path": "/tmp/orphic-15be755-protected-cache-after-prototype-retirement.jsonl",
+      "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+      "bytes": 29972
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-review.json",
+      "sha256": "04438ee4a213270c5dd057566c1e097bd99d1547f588a13502a3e5aa773263c2",
+      "bytes": 5611
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-artifact-list.json",
+      "sha256": "1fbb29ec2847a406a1a62dea2728c74935f6eb962c0ba7631e59870a751c2c94",
+      "bytes": 6043
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template-independent-probe.py",
+      "sha256": "d1accf7d1499e617f2bfcbfef95075d611e23055c9fbc57284eed07be0513b91",
+      "bytes": 10610
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template-independent-tests.log",
+      "sha256": "21be0e6ffa858bdcef09d3134c4a90d49b54315e7fbda9553f1e421e8238626c",
+      "bytes": 3286
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template-independent-evidence.json",
+      "sha256": "e7969fcef469ed7ff7deccbfa86554dfd7bdad09521c6440446498dbe02b7291",
+      "bytes": 891
+    },
+    {
+      "path": "/tmp/orphic-budget-build-max-template-independent-review.json",
+      "sha256": "6c428e9b8915a01bc6f93968a45927783ec13f7830d5360c49d794597d707f5a",
+      "bytes": 4212
+    }
+  ]
+}
