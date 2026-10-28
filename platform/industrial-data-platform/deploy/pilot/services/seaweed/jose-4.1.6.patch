@@ -1,0 +1,35 @@
+--- a/go.mod
++++ b/go.mod
+@@ -364,7 +364,7 @@
+ 	github.com/geoffgarside/ber v1.2.0 // indirect
+ 	github.com/go-chi/chi/v5 v5.4.0 // indirect
+ 	github.com/go-darwin/apfs v0.0.0-20211011131704-f84b94dbf348 // indirect
+-	github.com/go-jose/go-jose/v4 v4.1.5 // indirect
++	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
+ 	github.com/go-logr/logr v1.4.4 // indirect
+ 	github.com/go-logr/stdr v1.2.2 // indirect
+ 	github.com/go-ole/go-ole v1.3.0 // indirect
+--- a/go.sum
++++ b/go.sum
+@@ -491,8 +491,8 @@
+ github.com/go-errors/errors v1.5.1/go.mod h1:sIVyrIiJhuEF+Pj9Ebtd6P/rEYROXFi3BopGUQ5a5Og=
+ github.com/go-git/go-billy/v5 v5.9.0 h1:jItGXszUDRtR/AlferWPTMN4j38BQ88XnXKbilmmBPA=
+ github.com/go-git/go-billy/v5 v5.9.0/go.mod h1:jCnQMLj9eUgGU7+ludSTYoZL/GGmii14RxKFj7ROgHw=
+-github.com/go-jose/go-jose/v4 v4.1.5 h1:RjgjO2LOtWOJKUC5wpwY9LR3B3vwVAz6JS2YHfYU6eA=
+-github.com/go-jose/go-jose/v4 v4.1.5/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
++github.com/go-jose/go-jose/v4 v4.1.6 h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=
++github.com/go-jose/go-jose/v4 v4.1.6/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
+ github.com/go-kit/kit v0.8.0/go.mod h1:xBxKIO96dXMWWy0MnWVtmwkA9/13aqxPnvrjFYMA2as=
+ github.com/go-kit/kit v0.9.0/go.mod h1:xBxKIO96dXMWWy0MnWVtmwkA9/13aqxPnvrjFYMA2as=
+ github.com/go-kit/log v0.1.0/go.mod h1:zbhenjAZHb184qTLMA9ZjW7ThYL0H2mk7Q6pNt4vbaY=
+--- a/weed/util/version/constants.go
++++ b/weed/util/version/constants.go
+@@ -10,7 +10,7 @@
+ var (
+ 	MAJOR_VERSION  = int32(4)
+ 	MINOR_VERSION  = int32(50)
+-	VERSION_NUMBER = fmt.Sprintf("%d.%02d", MAJOR_VERSION, MINOR_VERSION)
++	VERSION_NUMBER = fmt.Sprintf("%d.%02d-orphic.1", MAJOR_VERSION, MINOR_VERSION)
+ 	VERSION        = util.SizeLimit + " " + VERSION_NUMBER
+ 	COMMIT         = ""
+ )

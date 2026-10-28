@@ -1,0 +1,96 @@
+{
+  "contract": "orphic.vendor-go-license-custody.v1",
+  "role": "postgres",
+  "binaries": [
+    {
+      "GoVersion": "go1.26.10",
+      "Path": "github.com/tianon/gosu",
+      "Main": {
+        "Path": "github.com/tianon/gosu",
+        "Version": "(devel)"
+      },
+      "Deps": [
+        {
+          "Path": "github.com/moby/sys/user",
+          "Version": "v0.1.0",
+          "Sum": "h1:WmZ93f5Ux6het5iituh9x2zAG7NFY9Aqi49jjE1PaQg="
+        },
+        {
+          "Path": "golang.org/x/sys",
+          "Version": "v0.1.0",
+          "Sum": "h1:kunALQeHf1/185U1i0GOB/fy1IPRDDpuoOOqRReG57U="
+        }
+      ],
+      "Settings": [
+        {
+          "Key": "-buildmode",
+          "Value": "exe"
+        },
+        {
+          "Key": "-compiler",
+          "Value": "gc"
+        },
+        {
+          "Key": "-trimpath",
+          "Value": "true"
+        },
+        {
+          "Key": "DefaultGODEBUG",
+          "Value": "asynctimerchan=1,containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,gotypesalias=0,httpcookiemaxnum=0,httplaxcontentlength=1,httpmuxgo121=1,httpservecontentkeepheaders=1,httpservecontentmaxranges=1,multipathtcp=0,panicnil=1,randseednop=0,rsa1024min=0,tls10server=1,tls3des=1,tlsmlkem=0,tlsrsakex=1,tlssecpmlkem=0,tlssha1=1,tlsunsafeekm=1,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,winreadlinkvolume=0,winsymlink=0,x509keypairleaf=0,x509negativeserial=1,x509rsacrt=0,x509sha256skid=0,x509usepolicies=0"
+        },
+        {
+          "Key": "CGO_ENABLED",
+          "Value": "0"
+        },
+        {
+          "Key": "GOARCH",
+          "Value": "amd64"
+        },
+        {
+          "Key": "GOOS",
+          "Value": "linux"
+        },
+        {
+          "Key": "GOAMD64",
+          "Value": "v1"
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "path": "github.com/moby/sys/user",
+      "version": "v0.1.0",
+      "sum": "h1:WmZ93f5Ux6het5iituh9x2zAG7NFY9Aqi49jjE1PaQg=",
+      "zipSha256": "85178932dc13b1c404c32e1b9f68fe88bf0b43e57dda39f24c45113e0bcf00ee",
+      "sourceUrl": "https://proxy.golang.org/github.com/moby/sys/user/@v/v0.1.0.zip",
+      "notices": [
+        {
+          "path": "modules/github.com/moby/sys/user@v0.1.0/LICENSE",
+          "sourcePath": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.1.0",
+      "sum": "h1:kunALQeHf1/185U1i0GOB/fy1IPRDDpuoOOqRReG57U=",
+      "zipSha256": "e7cbe58ed3745ba63d482fe82603119bd635f9a5dd914ed95a4c1826fdcf54a7",
+      "sourceUrl": "https://proxy.golang.org/golang.org/x/sys/@v/v0.1.0.zip",
+      "notices": [
+        {
+          "path": "modules/golang.org/x/sys@v0.1.0/LICENSE",
+          "sourcePath": "LICENSE",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+        },
+        {
+          "path": "modules/golang.org/x/sys@v0.1.0/PATENTS",
+          "sourcePath": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    }
+  ],
+  "limits": "Covers linked Go module license/notice bytes authenticated by their binary h1 sums. Original primary notices and Go standard-library notices are retained separately; this is engineering custody, not a legal opinion."
+}

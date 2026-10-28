@@ -1,0 +1,30 @@
+{
+  "contract": "orphic.seaweed-maintained-upstream-security-review.v1",
+  "latestRelease": {
+    "tag": "4.51",
+    "publishedAt": "2026-10-25T19:39:12Z",
+    "draft": false,
+    "prerelease": false,
+    "tagCommit": "153ab668c99731a6d29492bf6c61d0b4fa701101"
+  },
+  "immutableVendorCandidate": {
+    "reference": "chrislusf/seaweedfs:4.51@sha256:f7a49e3f3972ebed5be2ed4befa4a0c68eb7bdddba6e692d42729ceb545134b8",
+    "platformManifestDigest": "sha256:3a522c379599e163433a636e75022630848b63a74f08ea37bf06f8d776e9a707",
+    "configDigest": "sha256:e9535759e270021cc18782c39e1dcc7977ad801edc4e3676a3d2f6c29bf598b6",
+    "vendorBuildRevision": "ffa87c25fdf587178b1521ad87f2a4a72a02e584",
+    "weedBinarySha256": "06b159e1196496fb673d5be5108e3135378950f6f4b5efcd42a2383ac46f9e02",
+    "weedLayerDigest": "sha256:8be1926aac0e44defc2d8866d904a0bf02d997ab64b0f41416a22be2ef5eed7c",
+    "goVersion": "go1.26.10",
+    "actualLinkedJose": {
+      "path": "github.com/go-jose/go-jose/v4",
+      "version": "v4.1.5",
+      "sum": "h1:RjgjO2LOtWOJKUC5wpwY9LR3B3vwVAz6JS2YHfYU6eA="
+    },
+    "reportedVcsModified": "false"
+  },
+  "tagSourceJose": "v4.1.5",
+  "decision": "Published maintained candidate still links vulnerable JOSE 4.1.5. Build exact previously selected 4.50 source with narrow authenticated 4.1.6 patch.",
+  "sourceIdentityCaveat": "The 4.51 release tag commit and vendor binary build revision differ; both observed identities are recorded without claiming a clean tag-matched build.",
+  "licenseCompatibilityQualified": false,
+  "limits": "Read-only public GitHub and authenticated OCI metadata/blob inspection. Candidate was not pulled into Docker, executed, scanned or promoted. Its vulnerable JOSE version prevents qualification."
+}

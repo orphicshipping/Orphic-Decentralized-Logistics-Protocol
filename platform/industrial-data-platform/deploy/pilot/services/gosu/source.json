@@ -1,0 +1,34 @@
+{
+  "contract": "orphic.gosu-source.v1",
+  "version": "1.19",
+  "sourceCommit": "6456aaa0f3c854d199d0f037f068eb97515b7513",
+  "sourceUrl": "https://codeload.github.com/tianon/gosu/tar.gz/6456aaa0f3c854d199d0f037f068eb97515b7513",
+  "sourceArchiveSha256": "33d7537d588ea49458b9509bcf4554bdf5ceacc66da71e5caa1058ea3b689c3b",
+  "modifications": [],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "go.mod",
+      "sha256": "0475f1708db81d718b633faf2d9dd64695037eabdc8562125060607bcb01b2ba"
+    },
+    {
+      "path": "go.sum",
+      "sha256": "2a8f3fb6adb84839bbb9999f12f1416fb86c184135aaa1c2e489b35203c08346"
+    },
+    {
+      "path": "main.go",
+      "sha256": "5b51466d021951038377ce7d2405087588bf86fb321299e749c73a6777865584"
+    },
+    {
+      "path": "setup-user.go",
+      "sha256": "8baa6800c3a43b34ca39cfd4ff2c27a9af015ec985f814d7b6cf2446eeed5fba"
+    },
+    {
+      "path": "version.go",
+      "sha256": "4129772c7234743b3f45a3828d32040ac7462884d599bd22bdab2266588c619a"
+    }
+  ]
+}

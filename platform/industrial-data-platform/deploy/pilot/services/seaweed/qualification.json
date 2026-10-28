@@ -1,0 +1,46 @@
+{
+  "contract": "orphic.seaweed-source-test-qualification.v1",
+  "binarySha256": "0cc3eb415a7be8ab4bb627318c06b741dd6a6f8aca9e4586338f8b0a9086ceb0",
+  "sourceCommit": "ec8f9793502c59ce3381cc4151bfc0806afd92e8",
+  "patchSha256": "c859e224a5e2f0fe93e325e44f5508b4f29054a20e39670e84a85897e9520b9b",
+  "isolatedTests": {
+    "imageId": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+    "network": "none",
+    "cpus": 2,
+    "user": "1000:1000",
+    "testCompilation": "verified host SDK; go test -c -trimpath; no source execution on host",
+    "testExecution": "static test executable in isolated pinned Alpine container",
+    "tests": [
+      "jose-upstream-fix",
+      "jose-blackbox-regression",
+      "seaweed-oidc",
+      "seaweed-security",
+      "seaweed-s3-auth"
+    ],
+    "result": "passed"
+  },
+  "joseBeforeAfter": {
+    "contract": "orphic.jose-security-regression-before-after.v1",
+    "testSource": "seaweed/regression/rsa_jwk_test.go",
+    "before": {
+      "version": "v4.1.5",
+      "result": "expected_failure",
+      "exitCode": 1,
+      "reason": "Untrusted 4097-bit public RSA JWK was accepted without a size-bound error"
+    },
+    "after": {
+      "version": "v4.1.6",
+      "result": "passed",
+      "test": "same blackbox regression; upstream TestRsaKeyChecks also passed"
+    },
+    "execution": {
+      "imageId": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+      "network": "none",
+      "cpus": 2,
+      "hostSourceExecution": false
+    },
+    "testSourceSha256": "f2bb02ea3ffd3e1e9073e99864345de08ca8b1332a4cca5f902e4f8f534fac4d"
+  },
+  "result": "passed",
+  "limits": "Selected upstream JOSE/OIDC/security/S3 authentication tests and a bounded before/after JWK regression. Full upstream integration matrix is not claimed."
+}
