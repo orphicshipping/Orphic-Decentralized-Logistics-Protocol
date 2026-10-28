@@ -1,0 +1,47 @@
+{
+  "contract": "orphic.merged-acquisition-source-verification.v1",
+  "generatedAt": "2026-10-28T06:52:14.436381+00:00",
+  "mergedCommit": "f2d7d9e",
+  "donorCommit": "fc53b3a76194fb0e2cc339ced67bbe0943656a00",
+  "scope": "Mergedsource includes reviewedJulia canonical-byte fix and durable acquisition; testinventory correction is the only later change.",
+  "checks": {
+    "acquisition": {
+      "testsPassed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Current merged real lease expiry, same-run resume, exact checkpoint and read/boundary checks",
+      "logSha256": "bf068e9d5d4e0a43934e83bbfc9e3967255e1bc26b3edf241e3d6f5c99e75f1e"
+    },
+    "frontend": {
+      "testsPassed": 374,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Full frontend suite",
+      "logSha256": "f3ef625a3697969f2ce6b117b8d8a35c3bb3e05eb5a1eff930e5a3b28ebbac8c"
+    },
+    "scalingCorrected": {
+      "testsPassed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Corrected explicit policy-set inventory and full affected database suite",
+      "logSha256": "ca65265cc7709bad0a9911e76a28c074eab8aada4b40a068366db34153680c17"
+    },
+    "broadBackendBeforePolicyCorrection": {
+      "tests": 1211,
+      "passed": 1201,
+      "failed": 1,
+      "skipped": 9,
+      "failure": "Expected policy inventory omitted4 new acquisition policies; corrected independently and affected15-test suite passed. Full merged suite remains to be repeated after release tooling integration.",
+      "conditionalSkips": "Seven unregistered optional compute-energy cases plus opt-in Docker public-profile and encrypted-restore checks, not waived release gates.",
+      "logSha256": "704d2b9dba908fc647fef35da89d32b4a54a8d17930db158e9e98c8278f488a7"
+    }
+  },
+  "backendTypeScript": "passed",
+  "fullBackendLint": "passed",
+  "limits": [
+    "No new immutable controller image or populated acquisition encrypted restore qualified yet.",
+    "Broad backend first run remains failed; focused policy correction does not retroactively pass it.",
+    "No production, rights, field-model, GPU/hardware or universal failure-free guarantee."
+  ],
+  "productionAuthorized": false
+}

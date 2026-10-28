@@ -1932,6 +1932,10 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.compute_artifact_lineage WHERE output_artifact_id = 'artifact-pg-output'")).rowCount, 2)
     const policies = await store.pool.query<{ policyname: string }>("SELECT policyname FROM pg_policies WHERE schemaname = 'scale_runtime' ORDER BY policyname")
     assert.deepEqual(policies.rows.map((row) => row.policyname), [
+      "acquisition_checkpoint_tenant",
+      "acquisition_page_tenant",
+      "acquisition_plan_revision_tenant",
+      "acquisition_run_tenant",
       "action_proposal_isolation",
       "action_review_isolation",
       "action_review_revocation_isolation",
