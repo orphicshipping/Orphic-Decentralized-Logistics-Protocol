@@ -1,0 +1,100 @@
+{
+  "contract": "orphic.acquisition-stack-helper-independent-review.v1",
+  "reviewer": "/root/workflow_fixes_recovery",
+  "author": "/root/capability_platform",
+  "worktree": "/workspace/orphic-acquisition-stack-helper",
+  "commit": "0c5adc6c623a9cef2d3ff2b355777d21f539a016",
+  "verdict": "PASS_WITH_EXPLICIT_COMPOSED_EXECUTION_UNRUN",
+  "findings": [],
+  "reviewedSourceSha256": {
+    "scripts/local-stack-rehearsal/acquisition.ts": "2e9611236bfae0de717246ff511bd054d1068a64ec6b85f226b3bfc525dcf832",
+    "scripts/local-stack-rehearsal/acquisition.test.ts": "22ba8889fd30adadf7a1b0d3f2a207857a00cae5399c8d1c0b894e47577450d6"
+  },
+  "sourceGitBlobsMatchFiles": true,
+  "authorWorktreeClean": true,
+  "sourceContextSha256": {
+    "scripts/local-stack-rehearsal/source-custody.ts": "8f886e0e45d441220a22c860a9ab72a56f47f250aa012294e36499323b511457",
+    "src/controlPanel/model.ts": "5e95823111bd3a756766963080b21229c56d61ac62b88698c3305f5ea22022c8",
+    "src/controlPanel/main.ts": "0b7c830b3ebe146c7ef42d89f90e259fd177aff00f5da3d7cb4454a86d848502",
+    "platform/industrial-data-platform/AGENTS.md": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0",
+    "platform/industrial-data-platform/scripts/run-acquisition-controller.ts": "6f08d418679c73931fba9dedad6d514b413c3270470e06a18255da0bf1c0cdfc",
+    "platform/industrial-data-platform/src/pilot/acquisition-control.ts": "96dbd5413899fd40b10e5994061e0fbe605ee7092e6734da53b9407abc94ea1c",
+    "platform/industrial-data-platform/src/pilot/acquisition-plans.ts": "74837bb5d5dcadc0e9fbad5e19cb4df9b4bb4559ad88dc571888fab27649197f",
+    "platform/industrial-data-platform/src/pilot/acquisition-schema.ts": "ffd19e738f7fc29d55bb98de306635c469779b54de621dcff0a8c79cd490a575",
+    "platform/industrial-data-platform/src/pilot/acquisition-broker.ts": "424c4e0f4df4666cf07c9e5ac173e239364d628622d52f79294437b847daa0ac",
+    "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "1ad02bb470bd3a958944365662434a537bcee6fdeab9fcdb3bbbf645243070a1",
+    "platform/industrial-data-platform/src/pilot/acquisition-fixture.ts": "708ce11474c7b0e55c5a3ee4aea562e24fb85f22b78580f9347cf141c8b992f2",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "a04e178d0ecf72f7183f35c1d4d10445ec9b2cdf16d869b29992aacf4d48d917",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "6530335151fc4248024a22ae64866e81d5788c9883697972d92e4f368d921e96",
+    "platform/industrial-data-platform/src/pilot/release-source.ts": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+    "platform/industrial-data-platform/src/app/api/pilot/acquisition/route.ts": "a3ddedba978a6904c02f401f9546a5433ab9261a9d4468b53d64776aefe7f0ea",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "e615888b3a2da817383fc2dce92f4c8349e6af3a4d6e306f64af691d77eb5951"
+  },
+  "checks": [
+    {
+      "kind": "original six pure tests",
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-acquisition-helper-independent-tests.log"
+    },
+    {
+      "kind": "strict focused TypeScript compiler",
+      "exitCode": 0,
+      "log": "/tmp/orphic-acquisition-helper-independent-tsc.log",
+      "command": "node platform/industrial-data-platform/node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --esModuleInterop --target ES2022 --lib esnext,dom --module ESNext --moduleResolution bundler --types node --typeRoots platform/industrial-data-platform/node_modules/@types scripts/local-stack-rehearsal/acquisition.ts scripts/local-stack-rehearsal/acquisition.test.ts"
+    },
+    {
+      "kind": "independent mutation probe plus original six tests",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "semanticRefusals": 26,
+      "probe": "/tmp/orphic-acquisition-helper-independent-probe.test.ts",
+      "log": "/tmp/orphic-acquisition-helper-independent-probe.log",
+      "note": "Independent mutations use detached trusted implementation snapshots and recompute status/checkpoint transport digests. An initial reviewer-only probe retained aliasing between expected and mutated resources and was corrected before final run; no author source defect or edit."
+    },
+    {
+      "kind": "static actual source contract review",
+      "status": "passed",
+      "scope": [
+        "catalog exact Node source/image/runtime/spec/resources binding and registered summary",
+        "disabled rev1/enabled rev2 controls; existing plan/controller-only authorities",
+        "two synthetic page token chain, retained manifest/capture/verified checkpoint intersection",
+        "real producer CRLF/UTF-8 bytes, zero/null magnitude and unsupported physical/measurement/completeness fields",
+        "source-selected clean application imports, retained envelope revalidation, request reconstruction and byte digests",
+        "protected actual compute status/result equality, full fresh retained attempt binding and terminal output/result key",
+        "separate authenticated encrypted source/request/installation/result storage witness and matching outbox/journal event IDs",
+        "actual DOM fresh export selector/body/read receipts/download closure and existing read-surface API behavior"
+      ]
+    }
+  ],
+  "artifactsSha256": {
+    "/tmp/orphic-acquisition-helper-independent-tests.log": "0c592582d0a2bdfc34ea2390c1ac0ea1365958d0bd4694a2783287912983fdab",
+    "/tmp/orphic-acquisition-helper-independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-acquisition-helper-independent-probe.test.ts": "f4f51f93737f2e3dff4461385db57c585415ef73b8c3a00f061a5cf14b7f2257",
+    "/tmp/orphic-acquisition-helper-independent-probe.log": "031cacd094e0c43901c3201221d68067bba6af7257f4689349313123664ae9f4"
+  },
+  "integrationPrerequisites": [
+    {
+      "owner": "root / storage inspector author",
+      "status": "pending merge at review time",
+      "requirement": "Root inspector must return encryptedObservations exact selected envelopes plus outboxEventId/journalEventId. Existing basic inspector is insufficient; root confirmed extended actual AES-GCM/AAD/envelope producer is in progress. Helper intentionally rejects missing/incorrect witness; do not relax it."
+    },
+    {
+      "owner": "root",
+      "status": "not executed by reviewer",
+      "requirement": "Root supplies sealed dedicated acquisition controller callback, actual browser/operator session and scoped controller token, source/image custody and read-only storage inspector. This review does not certify those future runtime integrations."
+    }
+  ],
+  "authorityLimits": [
+    "All test inputs/attempt histories/storage witnesses are synthetic pure fixtures; none are labeled actual controller, database, ciphertext or journal executions.",
+    "Actual composed browser/controller/worker/Docker/PG/S3 execution UNRUN. No provider/network requests, keys, permissions or source modifications were performed.",
+    "Helper is a test-only observer using existing protected APIs and owner transitions; no synthetic job completion, checkpoint installation, SQL state writes or alternate authority.",
+    "Source rights, source authenticity, scientific/measurement completeness, production and physical execution authority remain unestablished/false. Synthetic USGS fixture is not a corridor input.",
+    "PASS is limited to exact reviewed helper source/API assumptions and pure checks, not independent scientific/domain validation or production admission."
+  ],
+  "retention": "Report and probes in /tmp for parent-authorized evidence retention. No edits to either frozen helper."
+}

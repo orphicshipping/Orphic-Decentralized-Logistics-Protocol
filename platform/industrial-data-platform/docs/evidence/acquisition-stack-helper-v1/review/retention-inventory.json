@@ -1,0 +1,44 @@
+{
+  "contract": "orphic.acquisition-stack-helper-review-retention.v1",
+  "reportSha256": "12e30db9992521a20443547d8d08decdd66bcac42b21ba6a96c85b3dac2177ed",
+  "artifactCount": 4,
+  "retainedPayloads": [
+    {
+      "originalPath": "/tmp/orphic-acquisition-stack-helper-independent-review.json",
+      "retainedPath": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/orphic-acquisition-stack-helper-independent-review.json",
+      "sha256": "12e30db9992521a20443547d8d08decdd66bcac42b21ba6a96c85b3dac2177ed",
+      "bytes": 7679
+    },
+    {
+      "originalPath": "/tmp/orphic-acquisition-helper-independent-tests.log",
+      "retainedPath": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/orphic-acquisition-helper-independent-tests.log",
+      "sha256": "0c592582d0a2bdfc34ea2390c1ac0ea1365958d0bd4694a2783287912983fdab",
+      "bytes": 921
+    },
+    {
+      "originalPath": "/tmp/orphic-acquisition-helper-independent-tsc.log",
+      "retainedPath": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/orphic-acquisition-helper-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-acquisition-helper-independent-probe.test.ts",
+      "retainedPath": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/orphic-acquisition-helper-independent-probe.test.ts",
+      "sha256": "f4f51f93737f2e3dff4461385db57c585415ef73b8c3a00f061a5cf14b7f2257",
+      "bytes": 18688
+    },
+    {
+      "originalPath": "/tmp/orphic-acquisition-helper-independent-probe.log",
+      "retainedPath": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/orphic-acquisition-helper-independent-probe.log",
+      "sha256": "031cacd094e0c43901c3201221d68067bba6af7257f4689349313123664ae9f4",
+      "bytes": 1035
+    },
+    {
+      "originalPath": null,
+      "retainedPath": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/README.md",
+      "sha256": "7b9baf573b5b8dffb1867ae60f039af47345b95a97bda66f398c9bee513de2d7",
+      "bytes": 1238
+    }
+  ],
+  "note": "Inventory excludes its own bytes; every listed payload is independently bound. Original report bytes and paths are preserved in the copied report and this mapping."
+}
