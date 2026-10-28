@@ -29,23 +29,36 @@ RUN --mount=from=gateway-source,source=/src,target=/src,readonly \
     go mod download; go mod verify; \
     export GOPROXY=off; \
     go test /tooling/build-helper.go /tooling/build-helper_test.go; \
-    go test -p 2 -count=1 ./pkg/sessions/persistence; \
+    go test -p 2 -count=1 ./pkg/sessions/persistence ./pkg/providers/oidc; \
+    go test -p 2 -count=1 ./providers -run "TestLoginGov|TestOrphicRejectOversizedRSAJWK"; \
     go build -p 2 -trimpath -buildvcs=false \
-      -ldflags="-s -w -X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v7.15.5-orphic.1" \
+      -ldflags="-s -w -X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v7.15.5-orphic.2" \
       -o /out/bin/oauth2-proxy .; \
     go run /tooling/build-helper.go qualify --source /src --binary /out/bin/oauth2-proxy \
       --output /out/share --runtime-inventory /runtime-base-status.d \
       --go-image "${GO_IMAGE}" --runtime-image "${RUNTIME_IMAGE}"; \
     rm -rf /go/pkg/mod /root/.cache/go-build /tmp/orphic-build-ca.pem
 
-FROM runtime-base AS runtime
-COPY --from=builder --chmod=0555 /out/bin/oauth2-proxy /bin/oauth2-proxy
-COPY --from=builder /out/share/orphic /usr/local/share/orphic
-COPY --from=builder /out/share/licenses /usr/local/share/licenses
+FROM runtime-base AS runtime-common
 USER 65532:65532
 LABEL org.opencontainers.image.title="orphic-session-gateway" \
-      org.opencontainers.image.version="v7.15.5-orphic.1" \
+      org.opencontainers.image.version="v7.15.5-orphic.2" \
       org.opencontainers.image.source="https://github.com/orphicsystems/Orphic-Real-Time-System" \
       org.opencontainers.image.licenses="MIT" \
       io.orphic.gateway.upstream="bea3f04bf87b93f5354f392fe2216a88e6031350"
 ENTRYPOINT ["/bin/oauth2-proxy"]
+
+# Optional inline source-build fallback; this retains the original pinned Go
+# container recipe. The canonical default below avoids duplicating the SDK and
+# module cache in Docker's vfs store.
+FROM runtime-common AS source-runtime
+COPY --from=builder --chmod=0555 /out/bin/oauth2-proxy /bin/oauth2-proxy
+COPY --from=builder /out/share/orphic /usr/local/share/orphic
+COPY --from=builder /out/share/licenses /usr/local/share/licenses
+
+# Supply only the exact context emitted/verified by ensure-gateway-build.py:
+# --build-context gateway_build=/path/from/helper
+FROM runtime-common AS runtime
+COPY --from=gateway_build --chmod=0555 /bin/oauth2-proxy /bin/oauth2-proxy
+COPY --from=gateway_build /share/orphic /usr/local/share/orphic
+COPY --from=gateway_build /share/licenses /usr/local/share/licenses

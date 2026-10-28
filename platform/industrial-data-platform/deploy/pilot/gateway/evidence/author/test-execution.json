@@ -1,0 +1,39 @@
+{
+  "imageId": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+  "network": "none",
+  "cpus": 2,
+  "memory": "1g",
+  "hostSourceExecution": false,
+  "results": [
+    {
+      "test": "build-helper",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "test": "jose-v4.1.5",
+      "exitCode": 1,
+      "expected": 1
+    },
+    {
+      "test": "jose-v4.1.6",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "test": "providers",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "test": "persistence",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "test": "oidc",
+      "exitCode": 0,
+      "expected": 0
+    }
+  ]
+}

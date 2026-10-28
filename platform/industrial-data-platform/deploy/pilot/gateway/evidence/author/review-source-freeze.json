@@ -1,0 +1,1406 @@
+{
+  "branch": "codex/gateway-jose-maintenance",
+  "base": "baab53be7fcb777f5500e7f1e163d5d05b195fe0",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/Dockerfile",
+      "sha256": "23cab195907f79f669558b29effe16f8000a1110b50d2b20aa719582c91fa676"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/README.md",
+      "sha256": "3729b0a3999267124ba437f692ad4f66cda96969e6c182f92556339feac8ab58"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/build-files.json",
+      "sha256": "5a8686065a4965f2989a53caa51ded67cd84da6e83dce9835584945206f9f597"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/build-helper.go",
+      "sha256": "ce3829f5376989093f571f1cf1fc0a2715be5fca23a297bfc827fa6d8a2bec6a"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/build-helper_test.go",
+      "sha256": "ac871ae89e697ef4ce33458ca84332766aa25dd93fa68c66648c42272dd4f4e6"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/build.json",
+      "sha256": "6ed9075ce4d6662d1482d9e6784820f967cc4392af32089a643da777fca74d0d"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/ensure-gateway-build.py",
+      "sha256": "139ed4df657cd0097d8f458ecdde3e6c969491a14104a766e4d92f00b881b68a"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/gateway-source-build.test.mjs",
+      "sha256": "3028b85b4e49983806039fc5404f8d2ff609c0ad8db9b75c70e7aad0571d179a"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/maintenance-proof.json",
+      "sha256": "16ceba9841bacadf7b1f537bf2e78cb7fa425a889903733facfef529dce7c4b1"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/LICENSE",
+      "sha256": "89807acf2309bd285f033404ee78581602f3cd9b819a16ac2f0e5f60ff4a473e"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/cloud.google.com/go/auth/oauth2adapt@v0.2.8/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/cloud.google.com/go/auth@v0.23.3/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/cloud.google.com/go/compute/metadata@v0.10.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/a8m/envsubst@v1.4.3/LICENSE",
+      "sha256": "b561916a9f2d29a24a73c7028b089154f4454f4213de8e8877483eee0e95fce7"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/beorn7/perks@v1.0.1/LICENSE",
+      "sha256": "0db7c9ebb3717e526f34f87dd1ee8bc77d36846e29cb0cec9246f7138fbe962b"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/bitly/go-simplejson@v0.5.1/LICENSE",
+      "sha256": "89807acf2309bd285f033404ee78581602f3cd9b819a16ac2f0e5f60ff4a473e"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/bsm/redislock@v0.10.0/LICENSE",
+      "sha256": "21dd744b1109bdf283c41b175735ca814a62f1ba498b4738965d05cd78d82464"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/cespare/xxhash/v2@v2.3.0/LICENSE.txt",
+      "sha256": "f566a9f97bacdaf00d9f21dd991e81dc11201c4e016c86b470799429a1c9a79c"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/coreos/go-oidc/v3@v3.21.0/LICENSE",
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/coreos/go-oidc/v3@v3.21.0/NOTICE",
+      "sha256": "dccd26c6fd9c296daf44d0bc56bb4efc566edd4880381b3331c9a63e6e471338"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/coreos/go-systemd@v0.0.0-20191104093116-d3cd4ed1dbcf/LICENSE",
+      "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/coreos/go-systemd@v0.0.0-20191104093116-d3cd4ed1dbcf/NOTICE",
+      "sha256": "572b159624f1898b40e9f09c9e4cfb65a595044960982aa95126bc28f7d1e6c0"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/felixge/httpsnoop@v1.1.0/LICENSE.txt",
+      "sha256": "8108e14b5cb2b6bcd51583d3849ef0c2b5c4de61758256c20308bc70d1775dbb"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/fsnotify/fsnotify@v1.10.1/LICENSE",
+      "sha256": "2dfbe6d2b5eb18b55148f3805d88648a09e0d17e38428123259afb08c8996e37"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/go-jose/go-jose/v4@v4.1.6/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/go-jose/go-jose/v4@v4.1.6/json/LICENSE",
+      "sha256": "dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/go-logr/logr@v1.4.4/LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/go-logr/stdr@v1.2.2/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/go-viper/mapstructure/v2@v2.5.0/LICENSE",
+      "sha256": "22adc4abdece712a737573672f082fd61ac2b21df878efb87ffcff4354a07f26"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/golang-jwt/jwt/v5@v5.3.1/LICENSE",
+      "sha256": "fe26ca41577b9b2b4448050a24b25e5753af66b5d5945d5d36094e7790bfcb2f"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/google/s2a-go@v0.1.10/LICENSE.md",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/google/uuid@v1.6.0/LICENSE",
+      "sha256": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/googleapis/enterprise-certificate-proxy@v0.3.22/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/googleapis/gax-go/v2@v2.24.1/LICENSE",
+      "sha256": "b95218cd9607855a6536384c0262922b30a0c2bf56e4ced790240f3a3bac4722"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/gorilla/mux@v1.8.1/LICENSE",
+      "sha256": "0b77fdea862f869ef4f201ac5649bdbd38ccb055c7f6454dffae9e2adb4941c1"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/justinas/alice@v1.2.0/LICENSE",
+      "sha256": "dbd5570c75faefbba38f29efe8baccc7d1a1699fb3ef904bdb3b16f27121844c"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822/LICENSE",
+      "sha256": "aa1376b9bc5dea6f30cdefde40c176a254f247d2814d0a9929395138631b2ae0"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/pelletier/go-toml/v2@v2.4.3/LICENSE",
+      "sha256": "26844e4b53c5adec04e557fd7dfef281cc0205a7d355626b1c68b778b99e9e7b"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/pierrec/lz4/v4@v4.1.31/LICENSE",
+      "sha256": "6a358d2540ca14048f02d366f23787c0a480157e58f058113f0e27168dd4e447"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/client_golang@v1.24.1/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/client_golang@v1.24.1/NOTICE",
+      "sha256": "8548bfb2bc1913396df38c548a6ec60b8dbcac3b0800485a40569c8bdd184471"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/client_golang@v1.24.1/internal/github.com/golang/gddo/LICENSE",
+      "sha256": "dfffb9ec737eaba985243e95a549bd8c3a4d462032cfe603e2a6704c346427b6"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/client_model@v0.6.2/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/client_model@v0.6.2/NOTICE",
+      "sha256": "6c79faa15168885fb88a316ae0df18f486deafddefdc16826cdc56dfbd421e24"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/common@v0.70.1/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/common@v0.70.1/NOTICE",
+      "sha256": "600244c8052c8c1d307043fafacbc83b429c171dd8e08f5a537c0a54014585ee"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/procfs@v0.21.1/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/prometheus/procfs@v0.21.1/NOTICE",
+      "sha256": "497fcdb9fae55924c12f55f05cbe83a096662e5c591d79b74e4a8f23bab5ffee"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/redis/go-redis/v9@v9.22.0/LICENSE",
+      "sha256": "a3a7dff87da3927db65cb4c87b1cfbc96ca2755704461a485d457be7ae300a86"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/sagikazarmark/locafero@v0.12.0/LICENSE",
+      "sha256": "c4129f2c2a5eb20e4ac7b2535dab899fde485865106a15189726e2db68ff3483"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/spf13/afero@v1.15.0/LICENSE.txt",
+      "sha256": "5e3400b93bbb099e83e52bab885e7441750673c21f97988ca3f1240639b63283"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/spf13/cast@v1.10.0/LICENSE",
+      "sha256": "feb6d17a0e7a64e5ab0f7e2b0e0ee3e69c1a6396626fd554dc0cddaa06851b44"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/spf13/pflag@v1.0.10/LICENSE",
+      "sha256": "b8514c577c1c4b46cee454d5a882b15fa411e72c5bd7f801f241591789fce61a"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/spf13/viper@v1.21.0/LICENSE",
+      "sha256": "feb6d17a0e7a64e5ab0f7e2b0e0ee3e69c1a6396626fd554dc0cddaa06851b44"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/subosito/gotenv@v1.6.0/LICENSE",
+      "sha256": "1fd29c692f599736d92f7c02b7826836c0d2ccc838689b21822f4ce0253c39df"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/vmihailenco/msgpack/v5@v5.4.1/LICENSE",
+      "sha256": "1530185dd39cdde7cb2f786a7a5fcf8bc34368b6ae73c15e72bafe88fd80b9a2"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/vmihailenco/tagparser/v2@v2.0.0/LICENSE",
+      "sha256": "0f02aac22084ef463aa5f42f566feeec6aa4c99653519744a8c25cb079da5b5d"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.opentelemetry.io/auto/sdk@v1.2.1/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.70.0/LICENSE",
+      "sha256": "1ae07514be1d7bb33f0698f8d91fb51b8b9fe1463157ec1c72081a49b9bc6f40"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.opentelemetry.io/otel/metric@v1.45.0/LICENSE",
+      "sha256": "1ae07514be1d7bb33f0698f8d91fb51b8b9fe1463157ec1c72081a49b9bc6f40"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.opentelemetry.io/otel/trace@v1.45.0/LICENSE",
+      "sha256": "1ae07514be1d7bb33f0698f8d91fb51b8b9fe1463157ec1c72081a49b9bc6f40"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.opentelemetry.io/otel@v1.45.0/LICENSE",
+      "sha256": "1ae07514be1d7bb33f0698f8d91fb51b8b9fe1463157ec1c72081a49b9bc6f40"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.uber.org/atomic@v1.11.0/LICENSE.txt",
+      "sha256": "edbb5a4d165ac69376c765b551c0662ff42bea87e1f1eda85f42ac90c34b09d0"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.yaml.in/yaml/v3@v3.0.5/LICENSE",
+      "sha256": "d18f6323b71b0b768bb5e9616e36da390fbd39369a81807cca352de4e4e6aa0b"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/go.yaml.in/yaml/v3@v3.0.5/NOTICE",
+      "sha256": "f6c2dd3a67b576eafb89b80200b8b1627230bf3821a0c14cb99a22ac19107d00"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/crypto@v0.57.0/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/crypto@v0.57.0/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/net@v0.60.0/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/net@v0.60.0/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/oauth2@v0.37.0/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/sync@v0.23.0/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/sync@v0.23.0/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/sys@v0.48.0/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/sys@v0.48.0/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/text@v0.42.0/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/golang.org/x/text@v0.42.0/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/api@v0.299.0/AUTHORS",
+      "sha256": "7c195dee59dd2338b87926657674cc39d06c7c93b8ae13c86ca07749a4be50ad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/api@v0.299.0/LICENSE",
+      "sha256": "110244b02140866ee37d17fa7449436a377ec3b85a481fbb208f4c87964382de"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/api@v0.299.0/internal/third_party/uritemplates/LICENSE",
+      "sha256": "fc0a2f71df4e8f047902da53d1f85301be43e0f360fc167057a2d04658ed2ba9"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260921155816-b14227669459/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/grpc@v1.84.0/AUTHORS",
+      "sha256": "627c695f80fdac6412d66e6ad4160a4acb41923ca7ee3fd7e112e105f0ff46b9"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/grpc@v1.84.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/grpc@v1.84.0/NOTICE.txt",
+      "sha256": "693ff28ec216d5112ac1bbfe64ef539005867d1c7bd427b57d579683293b947f"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/protobuf@v1.36.12/LICENSE",
+      "sha256": "4835612df0098ca95f8e7d9e3bffcb02358d435dbb38057c844c99d7f725eb20"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/google.golang.org/protobuf@v1.36.12/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/gopkg.in/natefinch/lumberjack.v2@v2.2.1/LICENSE",
+      "sha256": "9622cbfd055d92991dcf523a256840424cc6356eab93beb4a93a973dec046492"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/go/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/go/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/orphic/gateway-build.json",
+      "sha256": "63298ff544b79fc9ec851e833acc9bc1c422d38dd770d97acdd91ad06b36bd64"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/orphic/gateway-source.json",
+      "sha256": "69bdabf38b0f97d1dc76b440e9b4ad5839fb7b9d8986e9c803565abad32cfab9"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/test_gateway_build.py",
+      "sha256": "fc2c64f5e7e3d1ec708da341b7ca25f1398192da3feb93165ed8e66c2e232c04"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/verify-image.mjs",
+      "sha256": "d0e0a40a667c1c97f2e4380c3e2b5075e1c55f21de055585c8729cdf5bf250e1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/LICENSE",
+      "sha256": "89807acf2309bd285f033404ee78581602f3cd9b819a16ac2f0e5f60ff4a473e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/go.mod",
+      "sha256": "398e8e07d7a13f4b0dc326e4f2a161ee7013736da44e5890c6b16bac4820ac51"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/go.sum",
+      "sha256": "b57a95fcf48a9713b765c8172ee808e6af8ac61f4b7634d6abd47cdb9ecd623b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/main.go",
+      "sha256": "121400b2295d5e0e30247f381a0845dd5748c6172298d8855515aaca2d02ebf0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/main_suite_test.go",
+      "sha256": "f91d3594f95152155d309a1be64649d554d7ef284341e65be2e89e03049056b5"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/main_test.go",
+      "sha256": "2e278cc7f282994415e04ebe79d1f700c0fd4fc346f77eb1261d9e1d3057a031"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/oauthproxy.go",
+      "sha256": "0a583584f38d6a4f5603b8d1febcd54a4570495f2854e040e029e59176cde1de"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/oauthproxy_test.go",
+      "sha256": "00bb6621ce804c03384679c2abdff2fbb6c522f6ead5fce96244562762d02fcd"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/orphic-source.json",
+      "sha256": "69bdabf38b0f97d1dc76b440e9b4ad5839fb7b9d8986e9c803565abad32cfab9"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/ip/interfaces.go",
+      "sha256": "5563270cabfc8dee86557a77f2f79f3146d8b6dbbb626820166f5c748171205c"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/middleware/middleware_suite_test.go",
+      "sha256": "332696e147dfb804bb06ab6bcc1c83aecdefcefb8bfa6759c5e0081440d26752"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/middleware/scope.go",
+      "sha256": "28ca38fc4d01eaf0f80221fc20af9f58704a9648228b13d5b49024b5245f821b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/middleware/scope_test.go",
+      "sha256": "b711c401031d80ffae78fda37a77e26141e69050497fc0fd77335061e9bd09c1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/middleware/session.go",
+      "sha256": "9420476214a234d5eee935ac52d51e95f04bb290fd9f655d92f55933a361527e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/alpha_options.go",
+      "sha256": "810a7f1c4a1d3101f538d8d96ae572ebc367ec62b0db14cf86ee824acc4e4ffd"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/app.go",
+      "sha256": "9276cdefebf2790d6a4b95b0da90f66c23b6c58078ebd753f492cbf5e2ee06bf"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/cookie.go",
+      "sha256": "acb7a14ebb2df6e3387d91f62aff4fd4a24415dfa8742a17047d583a4aef1042"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/cookie_test.go",
+      "sha256": "d840b85026863d07087560db779dbbb4ce711c09f139f2c4e3c3c527c844be74"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/doc.go",
+      "sha256": "8ab75891976b8a0b70c3bfc0cdcc76aaf43841a774626a2e73af810abcdb6d39"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/header.go",
+      "sha256": "953e87085b5f72ed334b64f554548c828aa00ed2ac61548175348edaf8e4ee56"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/hooks.go",
+      "sha256": "97792a5f4367fb3142814d0e52354ec49a9bfd03bc55d4b1c4a8f661a1292158"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/hooks_test.go",
+      "sha256": "5bc8a075665b7d14ec866df4f17e09f29095f49eed21c38b8e73710e51aa30db"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/legacy_options.go",
+      "sha256": "0beb1231dbe0bd4c5891d5ffa87984748b655e58d2431dfc30e7da7767f78c6f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/legacy_options_test.go",
+      "sha256": "72f862dca2795b33e6a5e389edd8ea17bb8a49de7be1886442dbac5caf815420"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/load.go",
+      "sha256": "730bacc5a60865201b58cf04e9e2a2b9333ee6173072691b8a685222df0132cd"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/load_test.go",
+      "sha256": "35f63c248d326e54f9be1c4d6fa497ca8d54f1e6f2224019b4a62b46ce76e261"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/logging.go",
+      "sha256": "5d596343c1bef71d510b24103d8fd4159c8531fdbbeabb8d99307af852e208f5"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/login_url_parameters.go",
+      "sha256": "96be5057f6798d7808540f24eadc2856e0b8fd83da7a33fa8779c2bec3c67782"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/options.go",
+      "sha256": "e498e69c9160982ec2a522afffd565b721de41a2b69af5f55ed5f83392e14c55"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/options_suite_test.go",
+      "sha256": "9ee9e8205b8e88bc0331aa145f41379ac74bbbae52e88c622325f055f2cacff2"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/providers.go",
+      "sha256": "d1c0bec88bc9ea663181334fe8e5efcc49a56c650f13dbf37c8aa1c9009683e7"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/secret_source.go",
+      "sha256": "b0373ceebf2d6943f7fed1ab11c012a93aedf6f4e6f586413730c16bb6ab745b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/server.go",
+      "sha256": "29ba7013d6d70fd30e6c5418f98443ba8a5c915ae8495b519f08c85c40dcd6ee"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/sessions.go",
+      "sha256": "4e97fa5d4964a5e0441906c9e2f71b1f99e40349726c3a1c57f72da9193f09b1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/testutil/options_matcher.go",
+      "sha256": "78df4c45c2bab22d1bf62ede872445c0f77314415c82bc3a43f7494f39325aaf"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/testutil/options_matcher_test.go",
+      "sha256": "494e510ec5ba4ce33006bc133a3134687b03d48e3fc9460e97581390a289174b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/upstreams.go",
+      "sha256": "d50715db496b476d477593eaa60d9d4c31272e2f89b6715cc1001cfb6166a95f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/util/util.go",
+      "sha256": "b6ca461c7c2b87d6a94963ffd3f3130dd4562ebb190bb186108c793e5cec66c4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/util/util_suite_test.go",
+      "sha256": "b1a27a77432c83e53c6b121c3231d7aebdcb277d53b1585230d67db65e285990"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/options/util/util_test.go",
+      "sha256": "c86be8030d52072a766e56a8b593a117f72d23b470a60accf88963e5fa876f95"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/sessions/interfaces.go",
+      "sha256": "18000664b94a89a55bd90efbf5f08212e0e84008c60868e1c559e11cb2f824c0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/sessions/lock.go",
+      "sha256": "ea20b6b6edfcc68f45e8ef6d9a9a35800d981c5fc893d15842131bc888b953b5"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/sessions/session_state.go",
+      "sha256": "26de599ebe948d5e2facceb5cc51fe30aabf05958fa84b1af1a47a4c671f27f8"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/apis/sessions/session_state_test.go",
+      "sha256": "0477933d930496ec9ee1f2ff5c2501aa7a3a4d7a89954376bddd4b925ab6254d"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/default_logo.svg",
+      "sha256": "8c683a5552ec503f9f46a3664efe69f81b26f4cd6c8b48dbe5d6d6860fb4f25b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/error.html",
+      "sha256": "0612766e55eae8f138b5552c8c4e03755e434d7179e2a4863617be88d7d04a7a"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/error_page.go",
+      "sha256": "33091d3932bb1de6de1448e394ba05907ce2e1f7cdd6895701711220e593760d"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/error_page_test.go",
+      "sha256": "107202cbc38585b3236c2c6fe9b4e03b8a6fb465bc7a7e8dce9173f7a9196a72"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/pagewriter.go",
+      "sha256": "c41fb9f1d3230b01d7852bd6b296b576bace7c289753ef25e43679b883b1f47b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/pagewriter_suite_test.go",
+      "sha256": "bb0aa505d9105da4cfc3df3755ec872b77ebd0906d46427acd207898592902ce"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/pagewriter_test.go",
+      "sha256": "6a2bbbf20c210151b0bc0fa2a35c80678d240459b235d42b6d7db74a4c414624"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/robots.txt",
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/sign_in.html",
+      "sha256": "13b4095eff1ce35bd1e21e4f76902dfbe98490345147d77a9fe013d561514cdc"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/sign_in_page.go",
+      "sha256": "ff2556d850823cedd053dd3809b04ebe78ca3a37a8993a2adacd226472100c21"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/sign_in_page_test.go",
+      "sha256": "c2535d27046549c88fc6b679e7375b5d3cae613124601109ea1d141c9a27aab5"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/static_pages.go",
+      "sha256": "a3e5b71100924d4c780a4e42e909fe0abf5177f3fcc473ed374e04b258c8f9f6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/static_pages_test.go",
+      "sha256": "79e3137873e2b38f8938ef7ad73ebbbf95807b41a399e5709eab88f4c578c565"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/templates.go",
+      "sha256": "ed9179c6b1b63475eef711dd664054b7aacc78a1d731faa7df1024ba6c2f04c4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/pagewriter/templates_test.go",
+      "sha256": "1b523a1a2c4c85f4341537b3bfd4760aa30694c6fc18b065d35679806b2739dd"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/redirect/director.go",
+      "sha256": "babfed45bad56ccb15c34471202299b551b2e605372b2f4a71f5f21f9bdfbe00"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/redirect/director_test.go",
+      "sha256": "9d164b08b11636313b0bf965fbfb0ff6d99deb3e63d422f880d645ca2d147672"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/redirect/getters.go",
+      "sha256": "d4453976feb20a914674f217db47170b543b2b7cf2fbff2659494c75a468245b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/redirect/pagewriter_suite_test.go",
+      "sha256": "ebd6f1bddc55f72802547eea7524a56a9efef2a3927ded8aaf28fbfc88ad2742"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/redirect/validator.go",
+      "sha256": "a6962f02719c2ba1dc3c40d76dc64e7146e0e8e8b29518c5141738e29336e983"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/app/redirect/validator_test.go",
+      "sha256": "2981048922f1c78dd62e5d779684dfdf660762517f155dc14bb8bc0106a4f13a"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/basic/basic_suite_test.go",
+      "sha256": "77bf66dc174b2b73ea77982fcaf385aaf9ac632e6163597cec3db5549b46a868"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/basic/htpasswd.go",
+      "sha256": "80c75911ee86a595191ccfbd0dca8407026fde030055d8084cf1da87e0658747"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/basic/htpasswd_test.go",
+      "sha256": "052f8a6e664073d1d7c61f8054e7d94737e831fb79db0ab3b642a8edefc320d0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/basic/test/htpasswd-bcrypt.txt",
+      "sha256": "51f8c11b8e9f64d8e957ec5fc7ba12d1db3de05a5d956ae25e7e6f7ad8866de8"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/basic/test/htpasswd-mixed.txt",
+      "sha256": "d27e448bd7827ec2b23c7ada842869e904ec614cee395003e0e24c2f3719dd12"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/basic/test/htpasswd-sha1.txt",
+      "sha256": "d2e4712b233158e76077d4eec7bc88ec88f861e688e5917ec81c8083110d1e16"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/basic/validator.go",
+      "sha256": "efc059ee5c8b4edc9cf258f1d392cf59e35e412333d89f24377ba25b71ab83f3"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/hmacauth/LICENSE.md",
+      "sha256": "9881c50acbc5316498c639b04ad5f1392822703a27b92a23ad446b121cddb273"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/hmacauth/hmacauth.go",
+      "sha256": "81fbf3c71f08d85ff43851c738de69b57effed06b816862198017407e95b3214"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/hmacauth/hmacauth_test.go",
+      "sha256": "adc05615c9081ff67008c9039ff05c7585d6a3b11420dde9bdb6c2d5a47e44f8"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/cookies/cookies.go",
+      "sha256": "a3087c48995bd8ddc64ec32c0283d373bdcfd7b5aa3cc9a70a0fcf16c53e83d1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/cookies/cookies_suite_test.go",
+      "sha256": "6793dc94a3533dd36eed0910008e89544b6e25457b77af37c5f505ba529fb84e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/cookies/cookies_test.go",
+      "sha256": "a0f55117664163d2b9f417eeeb2a77eceb01777802f353cfb0baa8565411dbc7"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/cookies/csrf.go",
+      "sha256": "1e89e50f7709a89a04358ee4f8003696581c04a77b7c9ebe24756828e29616ec"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/cookies/csrf_per_request_test.go",
+      "sha256": "91d1abb3753fbb010675aae94e71db5bfa534adf0ab179fb63290d7a9f2e50a1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/cookies/csrf_test.go",
+      "sha256": "6cf810d05eba646d35c5482434a680ebf370f2175766269de784b881d802d3c9"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/encryption/cipher.go",
+      "sha256": "5d56f389f17ac62608e632b1bd96b7038c96bc130d052e74c2270c3cc0e94e74"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/encryption/cipher_test.go",
+      "sha256": "a244cd1a5ad1b9ce0dcc12752e0401bd2423428004932ecc1bb027f535d994c0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/encryption/nonce.go",
+      "sha256": "a8cb8f5f029ef17b76c295b92a88a1386c6195f1ea5ae4d75d858597ef8622ed"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/encryption/utils.go",
+      "sha256": "e52c5860c99815d05f0fe6d1262100ae74c7fc2cc3956508ac3fa3ab25a21afc"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/encryption/utils_test.go",
+      "sha256": "2422ced9e03f209f4fdc11c213ea1463d5aba482aa9dd1a4c12ed5cbec448328"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/header/header_suite_test.go",
+      "sha256": "eb4c7179ba89afb3aaab6e3159c6054cfd59a32f3c7c698b1d0f4ea6c43d47c4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/header/injector.go",
+      "sha256": "90ba394f7089e80af56233ef33f6420198ae8a6c3d767a5bca1d3d70908fec0c"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/header/injector_test.go",
+      "sha256": "852f168f68dece8388702317b586c907edef826a099cccf775daa3f98f7e0cb9"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/ip/net_set.go",
+      "sha256": "0ca0bd12ed5be4bcbd74c69f3ab374802198e334bdf32ca9c774f3eab843288d"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/ip/net_set_test.go",
+      "sha256": "7a56dd328da8c37bdec170cf0766a1827d8b0efc4c5d7b85a76e054f38a8d3f0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/ip/parse_ip_net.go",
+      "sha256": "409fd087dd26f94f9140062041e280184e76082593a289f0d0605e693ecac0ad"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/ip/parse_ip_net_test.go",
+      "sha256": "582dbc9777ba812cdab92e2f104b1ec16bef65f16c2e2cf6577af13716c73044"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/ip/realclientip.go",
+      "sha256": "42358c80ead769a78d95df81550a9fcc84f4e1e9a660bbf7e5a647e506f00a2f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/ip/realclientip_test.go",
+      "sha256": "56e4282af374fe8f94717935c22a978c39473e593769691dceb6f5bbef173412"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/logger/logger.go",
+      "sha256": "9f783a7ba04ff4d617b513fb315a8df4577b32b5dc2783caabbcef586933e392"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/basic_session.go",
+      "sha256": "bb834dd3ddf74a16d29b8585b453e404cb95e291913128bbb5d97c37f1e56507"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/basic_session_test.go",
+      "sha256": "ef9a85626176a4a59128126d463ca5b5cb0a120cdc7efa177a24d107d36bef06"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/headers.go",
+      "sha256": "4b9be8b300da53ca086fd35998fb4c10d41649f3e6a4267b82f8157e02b9aaea"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/headers_test.go",
+      "sha256": "ad992e2b02164249a6328083b3130f9e5a1f8106bc7aa32d0e48f07e9afa55e9"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/healthcheck.go",
+      "sha256": "87f77680a5aa9922079a625dcd6ef707b1722b34fcdacc37b362ffc2ebd77aef"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/healthcheck_test.go",
+      "sha256": "c226cfc7a0ee86d1806294914a06bdc54703fe50923ab265a0a0b21498908364"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/jwt_session.go",
+      "sha256": "b30fcca829cd6f7f188e93ca9c0efd5618e3b5f79f0be3dab5b1ecec45f33452"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/jwt_session_test.go",
+      "sha256": "bc53dcc349393d69721aea11de3ad4c32aab74a7fb7b77492b813f4560b63ab2"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/metrics.go",
+      "sha256": "51c675f4daf51f53f403be915902c6084bef86bfb54ed902de10044d2d2ed229"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/metrics_test.go",
+      "sha256": "5d94925581723ce7876708da8d05b4d1a3cfe948fd146e93c17d6908e9c0b36a"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/middleware_suite_test.go",
+      "sha256": "3b9416493d81ecb7aba5a7e24a2ce7c1a3a07295601d224c79a921216ca3f09d"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/readynesscheck.go",
+      "sha256": "357ea9a6b47b656ef10be6a5f9a41325a1422cc5ea774b818b9881b212977a34"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/readynesscheck_test.go",
+      "sha256": "a843b63f245028d98e0f02d9192dd97d58b5e0556015308a7bbd457f31b08729"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/redirect_to_https.go",
+      "sha256": "5452eb87d7cb68aa94ba6de83862525b964f5aefb617f32c508927cf951298e7"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/redirect_to_https_test.go",
+      "sha256": "55acfdec7f619fc103d989f226e7c0cbb5a20563faad3417bcbbc6b53a793483"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/request_logger.go",
+      "sha256": "38e663df7c4d05dc0a0d8dfbfa59d372b936d1754d6993c36db1f6ab6eb7e202"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/request_logger_test.go",
+      "sha256": "599e3186172631efe81dd7353e54b4d77792a937b212995a4f93cdfe5b0f6549"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/scope.go",
+      "sha256": "e77cc90e0bbec1cde5b433a0dbeb9a9f30c9c1ab924c3e963459cc6c547b95ee"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/scope_test.go",
+      "sha256": "3d1bfdffa83e0e9f65c499433b8caca574e87abcedd7d8fa9d984a748ebdb8cd"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/session_utils.go",
+      "sha256": "1ede3ab6c693225f453ad63f2625e5cc5e9b400035df7d87bab1b6a47337357b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/session_utils_test.go",
+      "sha256": "06a0888a37a7c8458c34944566a900f3068579c9c4d3497a5f9cb6b147deb614"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/stored_session.go",
+      "sha256": "9b8975b497407015b57ded0074a57ed07dad18a9c8d07dce425a1a9640049628"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/stored_session_test.go",
+      "sha256": "60530f62aad424ecb6686e34577c0a77a0d8f88a85d539ebf027175288966c28"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/testdata/metrics/notfoundrequest.txt",
+      "sha256": "99d95b8dcbff33448f2bd3abcb338404706a2eee257dcf360994892e569a8172"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/middleware/testdata/metrics/successfulrequest.txt",
+      "sha256": "dc83006258485a5d13ce3a57aefe23fca935b2a89d53d0a7fb0fbda46ce8c0c5"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/oidc/oidc_suite_test.go",
+      "sha256": "1c81aa0988245b7d20a48f25e02b5cfde0406e3f31e5216daeceaad9bdc00ac7"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/oidc/provider.go",
+      "sha256": "ca7c60ae971e05ecfdbbf69529b9ab47158f129061596bfca6e42cb2ab79a74f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/oidc/provider_test.go",
+      "sha256": "b8ca628dad6ca2b3ca6517b641ba1565bc3f6f256dcc5a4a93be2981ef8ffe79"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/oidc/provider_verifier.go",
+      "sha256": "f84eae08b5065d72390b53d9e77c798142864896b10a6b4f748e07d7f88503a4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/oidc/provider_verifier_test.go",
+      "sha256": "22c72f81a68dca9f3339c1dc3103394d2fc50885bdab5e645f418ee7101b54e0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/oidc/verifier.go",
+      "sha256": "c4e6ef6eec1a700a5cf2ed65049dc285655686ac5cd58382198fbb6a338a4dd1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/oidc/verifier_test.go",
+      "sha256": "aeba636f6604c86fcdb1b50bd2155fc4349396882f5e9f87d20b1c56321d28a3"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/util/claim_extractor.go",
+      "sha256": "d70757157634bbe3e2d3b2a40d18e000a1ff4f776e3d214f3eee29922a0dddad"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/util/claim_extractor_test.go",
+      "sha256": "7a572a259e202ac5c36d4ea175ba6ce4a07f49f0cbe9def62ead10271aa05771"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/providers/util/util_suite_test.go",
+      "sha256": "3df940a0d73cb0ce677557598055e102a65798c3ab256e056485c815d9ac9757"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/proxyhttp/http_suite_test.go",
+      "sha256": "e9c031f82118288d6918bfd5929af56728e5242d486bdf5e2e480f9dd4db93e4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/proxyhttp/server.go",
+      "sha256": "b13877a9c9738f9561024bad4a18a705182d1de95e70b8555f9f5698e68f4a52"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/proxyhttp/server_group.go",
+      "sha256": "2d0f17c01963f957254d1c9ab4fabf567ac81ab424cebb081101dfcd6ee4075b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/proxyhttp/server_group_test.go",
+      "sha256": "1c72e69384e94c1db467dd1f7efe3817c1db0caf58230e67599020f7309441a2"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/proxyhttp/server_test.go",
+      "sha256": "00fa2c855656f61a69f1fd23baf4fe05a01aa411b4656fbdb9ad6b6737b0eccb"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/proxyhttp/systemd_socket.go",
+      "sha256": "d4123e28fc723325a4b20d370169fbb0e87cd9de3a801adefa72bfced354a56f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/proxyhttp/systemd_unsupported.go",
+      "sha256": "67d3c9b5e96c34708a631efeba83f5047dc179f71b5353cdceb98c341a53c7a6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/builder.go",
+      "sha256": "2666dedc9daf05c2629cf69b9e9aa933479c7bd5014f875145f49684e74cea33"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/builder_test.go",
+      "sha256": "866747069de3b7c21172d0e6d02c7744beb03f5938cc3c82a02f9d1c79651ed9"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/http.go",
+      "sha256": "b72c634de322adfec15bd7c4a73e3409b7c79724862058d3159adb584647b445"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/requests_suite_test.go",
+      "sha256": "5b5b9215f66c7fc12ef1d21e1dd122473cf638493e2b3b562f89369d9ee1227f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/result.go",
+      "sha256": "6fcd681aea29d328108d4490eace41419d82d330f3a52d9e15a9450f9efff8bb"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/result_test.go",
+      "sha256": "328daae9869b03281e6c8103a69cb2ab512f271ef6a92cd0dd6252dabac582c6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/util/util.go",
+      "sha256": "3a96fb1ea8d4634e6e8277213b633aca317e48d2ba5162e65ab66fea9cddc6d8"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/util/util_suite_test.go",
+      "sha256": "46350fc031e8cea8cd7b549ddd82a0df348fe625bc51198dd074cdb1052b2c65"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/requests/util/util_test.go",
+      "sha256": "62500e7fc8e53aae1cc1d3be0d2a9bcbcb5f85e8b811ce1e7495c4b83d43f0ea"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/cookie/session_store.go",
+      "sha256": "6d6bf6ee2760399760c1c1634003e56742ce38d03a2ea110936e5feb16c0f037"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/cookie/session_store_test.go",
+      "sha256": "1a22efd3eb25398f8c5fe5e14fe15988db0a0a50b2b376c01a09cd025ce1dcff"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/persistence/interfaces.go",
+      "sha256": "ca9b31d49ebfdfc43e07f676534896ec2ee1e59386fc9611b03fd17e83c5d4fe"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/persistence/manager.go",
+      "sha256": "fda222b213d0e3e031b39191ac4fe3f0fa1ee5eb71ddfe79dfe087f299c166af"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/persistence/manager_test.go",
+      "sha256": "5c10dfbb6c2c6ab6491cd9c62398eaf47b1330267f2fdf0ecbfbcd62ed18f490"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/persistence/orphic_cookie_secret_file_test.go",
+      "sha256": "ae1101eb73a3d0cc5eb7cbb039a15a85bd6f238350fcc1455011b4c59b1207f0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/persistence/persistence_suite_test.go",
+      "sha256": "23a3d34b7aaa3038b1dc7fffd5f81f277bc6798ff2db4bf86a74759b987fc468"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/persistence/ticket.go",
+      "sha256": "57cea0d2bfe1c14093a64d3169844a66a62441fe241d50605856efcdc5fe3e00"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/persistence/ticket_test.go",
+      "sha256": "2fabc5eb03d1d6a16b67835146f8c8edf9c2110596d0a4ce783373d50d38f21d"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/redis/client.go",
+      "sha256": "62a94bda1c7f0585c9477ea5fb5525c975fa894404cc96f7c1183326c6fe1a5a"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/redis/client_test.go",
+      "sha256": "d5f11af20fa60dc62faf78eae5f83e76330c1e848e3a60b0c9ced08a32f87374"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/redis/lock.go",
+      "sha256": "c9cbe1f394777964192f18955fe1320992d588c0eabfac48723de59a8b97f5b3"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/redis/redis_store.go",
+      "sha256": "0d6068e48672d9ae43a066a54a8cbc13f2a1e9f770a9a6ece921cd607eb76ade"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/redis/redis_store_test.go",
+      "sha256": "ff07a24e09a02a4a1464844f23614ee407b68e70acacb42478bf4429eccde072"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/redis/redis_store_tls_test.go",
+      "sha256": "d867ae2efc90d9fdee36876920f579643910e3baf97974c081b7fd70edc550f6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/redis/redis_test.go",
+      "sha256": "23a7b64f0e3264eaf6cb4ea2aeb8382921a3ba246fefaacd7b8e8f76d7e990bb"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/session_store.go",
+      "sha256": "dddf339bf257555ab1d89964f82d88e35e3a692856e0e9f22776bfa03453be63"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/session_store_test.go",
+      "sha256": "e850ef1a343614dc5a009aca3239349a534936bb7ebf5fc7347026afaf49b324"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/tests/mock_lock.go",
+      "sha256": "51512a6183c2917ec7afd44db786b1a3a55b1ba839a108ed24f85bb67479bdc1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/tests/mock_store.go",
+      "sha256": "7b76f7b4b7983937e2de5dd725be1ab6e264352276877cb9a6a55a6e3d90af15"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/sessions/tests/session_store_tests.go",
+      "sha256": "9d243e95bdf7fbc2faba38697a185542a044e5291f01a97516dfcf6234d6bb3e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/file.go",
+      "sha256": "fadf466100be9572ffbbcfefb79b1ad408a3013832880373ee6334afa0d7cdd8"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/file_test.go",
+      "sha256": "3d98c10a21551a51be48fa87ac1cd925105eff155310b2f62c8342206f810a88"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/http.go",
+      "sha256": "ac9e33658b33ef2dc335e91352483dbe78c9c83d895405cd5ba00bb3f0b2dee1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/http_test.go",
+      "sha256": "292e883c377680914d698d6e28024d01d3a62823b34cbb8434e53692563fa14c"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/proxy.go",
+      "sha256": "08e61e5569daa21ec7f4477a5c4fa8acbedc01d50de7f7927d423dbb818c9478"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/proxy_test.go",
+      "sha256": "9abbe4fe048cae5b3914c6ed4218796306d2a56e7d5f08bd382124b3645bab32"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/rewrite.go",
+      "sha256": "37d18f88a9983a64ecb3b1d2f8aa9fa81a3774f45b451da3755481a2a09d23f3"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/rewrite_test.go",
+      "sha256": "303d739fa56333e4906b7e907d98fae9cb63975137be2209a3373aa4bfbb443e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/static.go",
+      "sha256": "e0bd95aba30dd9efffaaed1997f73d4795b8641a337e8ccb67721812846e9559"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/static_test.go",
+      "sha256": "c1d97fb0934f15ecd0f42d22969cf10e485112d4adff5e4a5fcfcbe2c7e285a0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/upstream/upstream_suite_test.go",
+      "sha256": "a84f1c2adaf355b3cb8000699e18869f0e290421a004ad24921bd9f01edd5ada"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/util/ptr/ptr.go",
+      "sha256": "ccab90dd73e8f677e9a8b46ded87bcfd719570a75c7d907070c30ada5cf9c34e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/util/ptr/ptr_test.go",
+      "sha256": "55f5788f60ff01ac65e06b71d7a89a0c1229c73546c30084af36aabcd0912fe6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/util/util.go",
+      "sha256": "6b6dea3f9f3c5c53e8c5def11c07da5c968994d3da7ecf9022612192ee26abea"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/util/util_test.go",
+      "sha256": "c6dd69e8a79613aad9cf7787ffe74ed9a3a3c1c983f0910b67f5867f937986bb"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/allowlist.go",
+      "sha256": "73ead37280234f85d3319dd9743143a92188d0a083179dffdd0af87c6fb28c39"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/allowlist_test.go",
+      "sha256": "d0ba7b047829a78110d573368f3933e4fb95f35f46a61f52d19c27ea2baaae24"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/common.go",
+      "sha256": "1df77b47025ffe1a52dd480ede093cae71d8a2b53fd2b8271230a18b5dc227c5"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/common_test.go",
+      "sha256": "ca2196e7d5f9f7f58283a55e7108cb8b883f1a5f02bd39223e2aa81a32033fd5"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/cookie.go",
+      "sha256": "ce989689274347219d4ab46e20887f7ab3ba4c14a9eeaf2ca070f45a1f05c394"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/cookie_test.go",
+      "sha256": "09e49fb4b8ba08020dfe1c98e5f59e8b7f7c31698057c62acabb5801310c1922"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/header.go",
+      "sha256": "e19bbd69b484e89d1403922748b0a568d4a7d2b502418f8af88da82c28a0b50f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/header_test.go",
+      "sha256": "e0aed320a8a15a61d9d7c5827e1f164aceb8bb0f3f6dabde82c9f20ad8330a0b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/logging.go",
+      "sha256": "df574b3f9202f3e31b894c08122d9f8291f7c8ac17283b6b56e5ac888f5a9dc1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/options.go",
+      "sha256": "93cbd6c46b44eab8974f549e92f05a7a306ef87fdecd1cf9aad008087e9d8c5e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/options_test.go",
+      "sha256": "4729be2078d4ce30dc344d80657d1e1102a8922ee1cb2535c4974c30530de10b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/providers.go",
+      "sha256": "e946441de5e17bc3584aa506f397a4f9db40bf4ffe8ccc821a027b91bfa6ff2b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/providers_test.go",
+      "sha256": "d310b29cb655ea385dcd94bc3e2a196633b396925d0c603111c7956d9ba044f6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/sessions.go",
+      "sha256": "27cb97779541dde3fc374ab1c7a41ae947b9429cf5f95e077854c3363e2d24dc"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/sessions_test.go",
+      "sha256": "1963a783acd882a21f2697c5003fdabe51b1c224c1bfaef9e7f1902c5554ec9d"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/upstreams.go",
+      "sha256": "fb83a17d4f7aee000c9e964a7ac731f818f7d100a6001f266b20101d9aea9d31"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/upstreams_test.go",
+      "sha256": "28b3a25dbe66c253d0a5fdaf3390a51650d46aa14b4fd76e8e16aeb7b576fe12"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/utils.go",
+      "sha256": "46774da30a1dd13f540e268a6a6bf74c5bc1326e8e57532f89fe5a4674f0f49b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/validation/validation_suite_test.go",
+      "sha256": "f197b5474793d1ec499d787211749acb4e91b063bc620338ecb376447c475a97"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/version/version.go",
+      "sha256": "a4bf608b90a36c065bc182cf50399f4f0eebbdd279b1586ca430f1bb3f5a9698"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/watcher/watcher.go",
+      "sha256": "0f74880e2e928039a8962d0c7727442acde0e76e27a7669cc70665b269883c7d"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/adfs.go",
+      "sha256": "86961a7ebc1291ca2120382056eacd1bce3ea59d751f8b629162120fe4f2d377"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/adfs_test.go",
+      "sha256": "ae4901d3110eeef39326cb57b326424085dd3bd97e5db6a25c6ae8f3ce0269d6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/auth_test.go",
+      "sha256": "b3fa141a25c0d543dab2a59bf62f3da0ea5f82c4a515e7e158ddda0e23aa7fbf"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/azure.go",
+      "sha256": "6645d62504df27bf533aab6df100d0f6a40eec06930feb0259bd70914044cf22"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/azure_test.go",
+      "sha256": "01d49ead7f7b7e89f65ec7af411e05f39c7f5d61721b4a48336b2364c18db0c7"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/bitbucket.go",
+      "sha256": "9221fbe209d730ea0826092556aee744c738433f41468848c25ec7dd275ea5d6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/bitbucket_test.go",
+      "sha256": "33fb6fd681b094f92b6b0807911e7cb995c207e1ae667cab62d797568dfafeb7"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/cidaas.go",
+      "sha256": "7ad39fa31727acc1ac19a25197bd3abb858c6d4db1ed765de742710e55496709"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/cidaas_test.go",
+      "sha256": "1abf6511052a415ad499eba9c36dbd07fbf8d9ebe986c7134a5170421596e9bf"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/digitalocean.go",
+      "sha256": "4e8fb1ef1a549f61530804a47f779597593234fbe60a1d1501799742f10f7ed2"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/digitalocean_test.go",
+      "sha256": "5c6f374f73b87c5f5c125847c0b7ef76151f697b37765a53cd1a2e53539d9bf3"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/facebook.go",
+      "sha256": "7ed2aff97986a29bfa424b3b917b0852b9fc66296f071a525093cf07b3ccfee6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/facebook_test.go",
+      "sha256": "0bc1712d737f10aaa64ad38fbf20e5a4247adf2df4e06f251588ce096481f603"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/gitea_test.go",
+      "sha256": "eb160f2409d69faa9a822074a61af6d76d3f474e83f06160cd5c16575a6722fd"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/github.go",
+      "sha256": "03aee25d95c40af66cdbe932eca288f594621c2ee40696ce88b03be45cfa075e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/github_test.go",
+      "sha256": "9791b39541f4240bf0b5a58b90c0f74a3b2447c6ef087adb9ab84e0de7239662"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/gitlab.go",
+      "sha256": "9d60515361b14d5d090ad82d7ec44b2326ae73994492b85780b055bdae82d3c0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/gitlab_test.go",
+      "sha256": "edbc7b8f19a6323774788df042af0c8dd9d4bfa6a48ab468fe449f556e1996a1"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/google.go",
+      "sha256": "2fcb20c2d7a83a6c01abac60a10db9603e0727ccf74e869dc8f6ebbeb7228d61"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/google_test.go",
+      "sha256": "d90b733a7d3c171637e7b1c4501beb88066123cbd71b2d6c3dea90c2b10145f9"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/internal_util.go",
+      "sha256": "a996cc3dfcec896fc74a7c201fc4929118efd27ec371d1b0c9b646895e08b5df"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/internal_util_test.go",
+      "sha256": "3e24f7d49909c477be885638567c6a19cb8d620c2e528da1776b5a90a6c3c806"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/keycloak.go",
+      "sha256": "a476a250577b9b42d176a2d3d21b6445aa70ce410bac5b1426c359084aad1f7e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/keycloak_oidc.go",
+      "sha256": "7f4064b95c9f466e34d33e38e5f499a365ade5a5a5be65695ea46a28ba7faaeb"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/keycloak_oidc_test.go",
+      "sha256": "2beab48debf45e93f85a5c46cc0399da071da006cad3d6fd297a8e0888b54574"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/keycloak_test.go",
+      "sha256": "16f0e180efb5fc9ee72a4fa240a83fb37a6a074d8a6ba35119f3863868d78518"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/linkedin.go",
+      "sha256": "9598e5a837cfe64d1af25aa3bdbc372a39baf505a5a78ed816bed513f61d9742"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/linkedin_test.go",
+      "sha256": "e238ea3bcf9865517f89ab8c81abf20f97c65f457928f28464c02269b1bec32b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/logingov.go",
+      "sha256": "00d4d5149a5d8a91361a32c137f7df8d3fe0e6a449301d101d2771bacb9adcf4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/logingov_test.go",
+      "sha256": "4588133f7ab88da1996d73c4bc6938cf775936e42656bdeebf90997baa5796fa"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/ms_entra_id.go",
+      "sha256": "d4c5429adee2a3735cee84a908e3554a95f8842500a01696da6aab09a97c58f4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/ms_entra_id_test.go",
+      "sha256": "81a5e14047729fc1c03fad19f2492e3045cfbc2448a8d7aa10a863b207f0d7ec"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/nextcloud.go",
+      "sha256": "158bd5121006fdb3430e50bd0eed0abf7be1f2fa48bf66ff9c64d2a6d27e32f6"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/nextcloud_test.go",
+      "sha256": "37c92aa061ceedcd35b42d2c204b91ecdfd8f26eb48993743141e10d81520c31"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/oidc.go",
+      "sha256": "c3f8f2b2b6d721b7b4e0872a563ac008f1526dca235f4578a1a9c1c103c77933"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/oidc_test.go",
+      "sha256": "df6ed781b6384e651e37474fb2f0f44c4e08a0ddb1b796ff3598e18f1711218e"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/orphic_jose_test.go",
+      "sha256": "a6bf27aff08d8fa5c9e2ba60c10ea198015087edbdd459097ed7c85f207b9a83"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/provider_data.go",
+      "sha256": "07caa155f0cf21d5c956e7b17e592cc7372bf3030afd68c74acd9c19de61f223"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/provider_data_test.go",
+      "sha256": "ffb4fee1c62d53f2607593f95b9aac6844c954d3cc8eb2ff6234efc621836ece"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/provider_default.go",
+      "sha256": "922eadf7002206e97057c32c480d9f39d22facb98710cee18fe31e5d8a1bb9e7"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/provider_default_test.go",
+      "sha256": "338398c07f263817e4ca9a642559737f53a6ebf491876b81c7ebe79a1527a8db"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/providers.go",
+      "sha256": "62f5af993f89ae6b67aa7810815bb2eaa3cce20274ec48eb003914918f72bd57"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/providers_suite_test.go",
+      "sha256": "9738ecc6ab5dcc096419c15dedc8691c6eb10e14246c7804d150f0b52d6ce7d4"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/providers_test.go",
+      "sha256": "656a985467a8898c449e542bebbcfc79ab7c622577e7d0a10840a37aff7d1eba"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/srht.go",
+      "sha256": "c7f478f7771c00bb7e05f8372b63fe9ef8dbdcc6e44f22b37ad42a883e8dbd47"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/srht_test.go",
+      "sha256": "1ba46374d2a345fd9659db4607edcb3f4e20e2fbccea601711e6251ad69d0be8"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/util.go",
+      "sha256": "78e6ae5fd7961f69bc873516df66363fd4829796cc87c3cf7492a9430e53d976"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/providers/util_test.go",
+      "sha256": "f14b20a516755307ec9057b5c72945f86a86b76d61944854152704bb7a48557b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/static/css/all.min.css",
+      "sha256": "ff8510712984ac3ccf08c022b8e8963d556c34ddacdd963f36c99735c8f42057"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/static/css/bulma.min.css",
+      "sha256": "ad3a5d3b41d7042369ade00772eead0763e9839d79568fb91ad612b2734bcfef"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/static/webfonts/fa-solid-900.woff2",
+      "sha256": "e2c5cf547e2e8d74a17d05c5ad9f1f593ca526452e228124294fa983b908ff82"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/testdata/openredirects.txt",
+      "sha256": "4d9e1de70ab62cc597a3aff33f028f86757aa4013132f0e096d46367956988ac"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/validator.go",
+      "sha256": "074f4114de3dcbd261fab6c6120741bf3c06a94c41dd3627c1b45bd1b24af836"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/validator_test.go",
+      "sha256": "98d52891a0aa428308c0cd46ba602682dbd28402f77c909aa41bb6a464092621"
+    }
+  ]
+}

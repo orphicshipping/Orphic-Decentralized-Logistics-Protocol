@@ -25,8 +25,10 @@ import (
 	"time"
 )
 
-const appVersion = "v7.15.5-orphic.1"
+const appVersion = "v7.15.5-orphic.2"
 const goVersion = "go1.26.10"
+const joseVersion = "v4.1.6"
+const joseSum = "h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4="
 const netVersion = "v0.60.0"
 const netSum = "h1:79p50tfZlm0J9YfoDsSi639qSXNGVwEzOPLCxM2FsYU="
 
@@ -71,7 +73,10 @@ type buildManifest struct {
 	Contract             string         `json:"contract"`
 	Version              string         `json:"version"`
 	GoVersion            string         `json:"goVersion"`
-	GoImage              string         `json:"goImage"`
+	GoImage              string         `json:"goImage,omitempty"`
+	BuildMethod          string         `json:"buildMethod"`
+	SDKArchiveSHA256     string         `json:"sdkArchiveSha256,omitempty"`
+	SDKManifestSHA256    string         `json:"sdkFileManifestSha256,omitempty"`
 	RuntimeImage         string         `json:"runtimeImage"`
 	SourceManifestSHA256 string         `json:"sourceManifestSha256"`
 	BinarySHA256         string         `json:"binarySha256"`
@@ -284,7 +289,7 @@ func inventory(root string) (inventoryProof, error) {
 	return result, nil
 }
 
-func qualify(source, binary, output, runtimeInventory, goImage, runtimeImage string) error {
+func qualify(source, binary, output, runtimeInventory, goImage, runtimeImage string, verifiedHostSDK bool) error {
 	manifest, rawManifest, err := verifySource(source)
 	if err != nil {
 		return err
@@ -293,7 +298,7 @@ func qualify(source, binary, output, runtimeInventory, goImage, runtimeImage str
 		return fmt.Errorf("wrong build toolchain: %s", runtime.Version())
 	}
 	immutable := regexp.MustCompile(`^[a-z0-9./:_-]+@sha256:[a-f0-9]{64}$`)
-	if !immutable.MatchString(goImage) || !immutable.MatchString(runtimeImage) {
+	if (!verifiedHostSDK && !immutable.MatchString(goImage)) || (verifiedHostSDK && goImage != "") || !immutable.MatchString(runtimeImage) {
 		return errors.New("build and runtime bases must be immutable references")
 	}
 	b, err := readRegular(binary)
@@ -379,10 +384,22 @@ func qualify(source, binary, output, runtimeInventory, goImage, runtimeImage str
 		dirs[m.Path+"@"+m.Version] = m.Dir
 	}
 	result := buildManifest{Contract: "orphic/oauth2-proxy-build/v1", Version: appVersion, GoVersion: goVersion, GoImage: goImage, RuntimeImage: runtimeImage, SourceManifestSHA256: digest(rawManifest), BinarySHA256: digest(b), ELF: "ELF64/LSB/AMD64/static", CGOEnabled: cgo, VersionOutput: strings.TrimSpace(string(version)), RequiredFlags: manifest.RequiredFlags}
-	foundNet := false
+	result.BuildMethod = "pinned-container-source-build"
+	if verifiedHostSDK {
+		result.BuildMethod = "verified-sdk-host-compile; isolated-container-qualification"
+		result.SDKArchiveSHA256 = "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5"
+		result.SDKManifestSHA256 = "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12"
+	}
+	foundNet, foundJose := false, false
 	for _, m := range info.Deps {
 		if m.Replace != nil || dirs[m.Path+"@"+m.Version] == "" {
 			return fmt.Errorf("unbound dependency %s", m.Path)
+		}
+		if m.Path == "github.com/go-jose/go-jose/v3" {
+			return errors.New("unpatched go-jose/v3 must not be linked in the runtime")
+		}
+		if m.Path == "github.com/go-jose/go-jose/v4" {
+			foundJose = m.Version == joseVersion && m.Sum == joseSum
 		}
 		if m.Path == "golang.org/x/net" {
 			foundNet = m.Version == netVersion && m.Sum == netSum
@@ -397,6 +414,9 @@ func qualify(source, binary, output, runtimeInventory, goImage, runtimeImage str
 		}
 		result.Modules = append(result.Modules, mp)
 		result.Licenses = append(result.Licenses, proofs...)
+	}
+	if !foundJose {
+		return errors.New("patched go-jose/v4 dependency is missing or has the wrong checksum")
 	}
 	if !foundNet {
 		return errors.New("patched x/net dependency is missing or has the wrong checksum")
@@ -459,6 +479,7 @@ func main() {
 	inventory := flags.String("runtime-inventory", "", "runtime status.d directory")
 	goImage := flags.String("go-image", "", "immutable builder reference")
 	runtimeImage := flags.String("runtime-image", "", "immutable runtime reference")
+	verifiedHostSDK := flags.Bool("verified-host-sdk", false, "host compilation with independently byte-verified Go SDK")
 	if err := flags.Parse(os.Args[2:]); err != nil {
 		fail(err)
 	}
@@ -475,7 +496,7 @@ func main() {
 		if *binary == "" || *output == "" || *inventory == "" {
 			fail(errors.New("binary, output and runtime-inventory are required"))
 		}
-		if err := qualify(*source, *binary, *output, *inventory, *goImage, *runtimeImage); err != nil {
+		if err := qualify(*source, *binary, *output, *inventory, *goImage, *runtimeImage, *verifiedHostSDK); err != nil {
 			fail(err)
 		}
 	default:

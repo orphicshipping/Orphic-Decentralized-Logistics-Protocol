@@ -1,0 +1,29 @@
+{
+  "contract": "pilot.gateway-independent-strict-scan-review.v1",
+  "result": "passed",
+  "imageId": "sha256:1a4fee58f6485bb6fa6ece09aca0da24a4abb8e55d459971c2b6deb8691684ea",
+  "scanner": {
+    "reference": "aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c",
+    "imageId": "sha256:ac7fdaf3e1f1442ec467a00d1ec900bc8dc20f694d172b11ff43d32f83162fb6"
+  },
+  "databaseSha256": "2c8f4b04f224aded9ecd149b9b5304146736668220dfa403403358fb423a52fd",
+  "databaseUnchanged": true,
+  "validatorSha256": "b94cfc0bb4163c0be16273c4167e0c1d3da5182c5b9f9a148ded360425071ed8",
+  "reportedHigh": 0,
+  "reportedCritical": 0,
+  "coverage": {
+    "osResults": 1,
+    "languageResults": 1,
+    "sbomComponents": 75
+  },
+  "actualGoBinaryInventoryPresent": true,
+  "all57ElfModulesPresentInCdx": true,
+  "counters": {
+    "wrongIdentityRefused": true,
+    "missingOSRefused": true,
+    "unsupportedCdxRefused": true,
+    "injectedAdvisoryCountedAsHigh": true
+  },
+  "scanRerunByReviewer": false,
+  "dockerUsed": false
+}

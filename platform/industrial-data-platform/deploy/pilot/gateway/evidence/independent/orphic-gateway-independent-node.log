@@ -1,0 +1,15 @@
+✔ vendored source retains exact upstream bytes except declared locks, JOSE import migration and regressions (25.658978ms)
+✔ source custody rejects changed, missing and extra source bytes (25.671933ms)
+✔ source custody rejects byte-identical symlinks and manifest path traversal (13.39657ms)
+✔ source custody refuses undeclared upstream implementation changes even with a matching local hash (12.905914ms)
+✔ binary verifier rejects non-ELF, truncated and foreign-architecture binaries (0.831452ms)
+✔ binary verifier refuses dynamic interpreters instead of relying on a static-build declaration (0.306467ms)
+✔ Docker qualification selects only the local Unix daemon and preserves managed proxy, CA and credential configuration (0.398314ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.484142
