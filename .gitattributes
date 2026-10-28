@@ -1,0 +1,3 @@
+# Retained upstream source is checksum-bound. Preserve its exact bytes,
+# including upstream line endings and whitespace, across checkouts.
+platform/industrial-data-platform/vendor/oauth2-proxy/** -text -whitespace
