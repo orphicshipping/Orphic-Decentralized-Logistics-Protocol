@@ -1,0 +1,49 @@
+{
+  "contract": "orphic.frozen-source-local-build-current-outcome.v1",
+  "sourceCommit": "fbd99ec4d2663c7e87e28a7fff8966a28a05e85f",
+  "release": "local-fbd99ec4d266",
+  "generatedAt": "2026-10-28T17:59:20.091887+00:00",
+  "completedRoleImages": {
+    "app": {
+      "imageId": "sha256:e1002285d337b7d0c7bb1815ba455d5c33dcfa4c8b87a7115c764238d6f5c98f",
+      "operation": "actual-build-completed",
+      "at": 1793208823.0218158
+    },
+    "worker-node": {
+      "imageId": "sha256:9a3d713ba9d8ded7bc0f82bc8882f58372f476c5b86837e4d415ab697f471774",
+      "operation": "actual-build-completed",
+      "at": 1793208876.5166354
+    },
+    "kernel-python": {
+      "imageId": "sha256:5182322496d90cf80c50b81e078f25bf2b25cd65057834cad4cc0fdae6be905e",
+      "operation": "actual-build-completed",
+      "at": 1793208936.5366628
+    },
+    "kernel-rust": {
+      "imageId": "sha256:0bf936cd185b1bc1e7fba1deaebfe47a807c88f111d588ca9aa7da497c9b7601",
+      "operation": "actual-build-completed",
+      "at": 1793209002.7398012
+    }
+  },
+  "completeImageLock": false,
+  "juliaPackages": "Both exact pinned environment preparation commands completed in resume1 and resume3;32 package dependencies precompiled. No Julia final-image or runtime qualification.",
+  "assemblyOutcome": "Actual attempts resume1 and resume3 hit2GB reserve at last Julia vendor COPY; resume2 with lower temporary headroom hit reserve during vendor input extraction. No reserve lowered.",
+  "dataVolumeNamesUnchanged": true,
+  "dataVolumes": 73,
+  "originalImagesAndCurrentRoleImagesPresent": true,
+  "protectedCacheIdsPresentAtFinalCheck": 91,
+  "metadataObservation": {
+    "earlierPostImageRemovalQueryMissingIds": [
+      "ev976sfcak18q4ym9z1fwtnh8",
+      "qbd02n6qb1pwg7ug61170cd2m",
+      "xvm5wqxysqdcuwz8qxqqk9h5i"
+    ],
+    "subsequentQueryMissingIds": [],
+    "causalLimit": "Active BuildKit/cancellation/cleanup overlapped the first query. Records reappeared; no permanent cache loss or sole-cause attribution established. No continuous-preservation guarantee inferred from final census."
+  },
+  "supersededUnqualifiedInterruptedAppImage": "af1588be1c8261ec05a6785a1d4f130846fa1128b5cf76892b0d3649d7aa4fb1 retired; current checkpointed app e1002285 retained.",
+  "nextLocalEngineeringStep": "Reduce Julia build peak or provide additional local scratch capacity without lowering reserve or deleting existing data. Stop repeated same-capacity retries; image/runtime/scan/composed/recovery remain unqualified.",
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false,
+  "gpuExecuted": false
+}

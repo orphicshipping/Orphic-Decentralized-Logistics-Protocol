@@ -1,0 +1,75 @@
+{
+  "contract": "orphic.verified-inactive-worktree-offload.v1",
+  "generatedAt": "2026-10-28T17:48:57.082016+00:00",
+  "scope": "Only exact clean inactive source worktrees; primary and current frozen source, all containers/images/volumes and Docker cache untouched.",
+  "directories": [
+    {
+      "original": "/workspace/orphic-release-julia",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-julia",
+      "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+      "filesAndDirectories": 4241,
+      "fileBytes": 49706744,
+      "sourceModesBytesAndLinksVerifiedBeforeAndAfter": true,
+      "censusSha256": "9c31e71a4307789e0b040c0bd904e9720911d8166debba1432fd87c8f8d62cd6"
+    },
+    {
+      "original": "/workspace/orphic-release-7b9a836",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-7b9a836",
+      "sourceCommit": "7b9a8363e3ffc018677941b3433ed1add43a2261",
+      "filesAndDirectories": 4495,
+      "fileBytes": 51563726,
+      "sourceModesBytesAndLinksVerifiedBeforeAndAfter": true,
+      "censusSha256": "4c769b0fc09b14ffa8d2e193e077c4bf4a95fdd963a11674c5cd1a9dbc77e47c"
+    },
+    {
+      "original": "/workspace/orphic-julia-guardian-reuse",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-julia-guardian-reuse",
+      "sourceCommit": "329ca43a292af2de67bdf97257de9afb4c0e63b5",
+      "filesAndDirectories": 4287,
+      "fileBytes": 49921123,
+      "sourceModesBytesAndLinksVerifiedBeforeAndAfter": true,
+      "censusSha256": "ac81af5a2bdfa5b831e0f9184ee62b1a6423cd6e8efe598cde5e3c96fcd58965"
+    },
+    {
+      "original": "/workspace/orphic-node-supervisor-boundary",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-node-supervisor-boundary",
+      "sourceCommit": "2aed33d4a95fd13ad940edccad530a512198faa0",
+      "filesAndDirectories": 4407,
+      "fileBytes": 51194407,
+      "sourceModesBytesAndLinksVerifiedBeforeAndAfter": true,
+      "censusSha256": "52cc0719ae1585870a9a25333771920bedf412df5b0ad6cb44418961065f3f31"
+    },
+    {
+      "original": "/workspace/orphic-producer-command-lifecycle",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-producer-command-lifecycle",
+      "sourceCommit": "16ceb31b5f0d0a2ed2c1eba0d505a46503491023",
+      "filesAndDirectories": 4348,
+      "fileBytes": 50649328,
+      "sourceModesBytesAndLinksVerifiedBeforeAndAfter": true,
+      "censusSha256": "6d1fe7165c6a2f10ecab6aa7353e7899078669e363ada8ddc65f6342ee2b2e5b"
+    },
+    {
+      "original": "/workspace/orphic-julia-build-trust",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-julia-build-trust",
+      "sourceCommit": "bcd0f32259ffad9bc657558361f0a5ee01e0c2b6",
+      "filesAndDirectories": 4527,
+      "fileBytes": 52171180,
+      "sourceModesBytesAndLinksVerifiedBeforeAndAfter": true,
+      "censusSha256": "b3b17cd292d02ea19a934428a7c89d5dd0ea96972b39cb7a39a3b0cd075cc3d0"
+    },
+    {
+      "original": "/workspace/orphic-qualification-optimize-gate",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-qualification-optimize-gate",
+      "sourceCommit": "dc87bc87bbe01aa076b5abdec46becc8bad65c3c",
+      "filesAndDirectories": 4609,
+      "fileBytes": 52126349,
+      "sourceModesBytesAndLinksVerifiedBeforeAndAfter": true,
+      "censusSha256": "4f740bcbbc92634de08e5a89c53c7eab66b4cd881a46631c135cab3422e64404"
+    }
+  ],
+  "rootFreeBefore": 3258724352,
+  "scratchFreeBefore": 1553285120,
+  "result": "passed",
+  "rootFreeAfter": 3704016896,
+  "scratchFreeAfter": 1143300096
+}

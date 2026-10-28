@@ -1,0 +1,57 @@
+{
+  "contract": "orphic.selected-build-epoch-independent-review.v1",
+  "result": "PASS_CONFIGURATION_AND_PURE_TEST_SCOPE_ONLY",
+  "sourceCommit": "fbd99ec4d2663c7e87e28a7fff8966a28a05e85f",
+  "sourceRoot": "/workspace/orphic-release-fbd99ec",
+  "timestamp": "2026-10-28T17:27:53.388663+00:00",
+  "controllerSha256": "df781e9a752a4cb803b50f87e5a4f12ec304e7b3c9a903364d076ecbe5f723c7",
+  "templateSha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3",
+  "selectorSha256": "8abaecd8f2221cbfa0c14e32af4834fd4f6ed86b7918eabf4b1845dd9fb1e3cd",
+  "initialStateSha256": "8d6c1502afa76cf7c890905674d1cc1ac5b6f198b64a8b5bfa45a9e956aa8924",
+  "frozenInitialState": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/initial-state.json",
+  "seedSha256": "e6a97a2d5725e5d5be30aeaacf5f53ff53258eb499548fed3e8cfb2b1eca0252",
+  "findings": [],
+  "checks": {
+    "exactFourConstantTextAndAstDelta": true,
+    "private0700DirectoriesAndController": true,
+    "immutable0400OrdinarySingleLinkSeed": true,
+    "protectedBaselineIds": 91,
+    "protectedBaselineSha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+    "canonicalBuildTargets": 10,
+    "canonicalBasePins": 8,
+    "tenantProjectionRegistrySettingsMatchSource": true,
+    "generatedOriginalPureTests": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "additionalIndependentRefusals": {
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        "wrong source cwd",
+        "wrong release",
+        "changed source identity",
+        "changed pinned base input",
+        "changed seed bytes",
+        "changed protected baseline",
+        "capacity below4.5GB refuses before any build/state checkpoint"
+      ]
+    },
+    "additionalRefusalActualProcessTripwires": 0,
+    "selectedStateUnchanged": true,
+    "completedRoles": 0,
+    "completeImageLock": false,
+    "workingTreeClean": true,
+    "allEvidenceFrozenBeforeBuild": true
+  },
+  "limits": [
+    "No actual Docker command, image build/reuse/relabel, cache deletion, native/service/network/GPU or physical execution. CPU Node source build-target/input reads and injected controller test stubs only.",
+    "Only private configuration was reviewed. Normal Python assertions and exclusive use with the fixed canonical builder remain required. Nonbuild commands delegate to the real Docker CLI; this guard is not a universal authorization firewall.",
+    "Generated9 and independent7 cases repeat earlier bounded template/configuration coverage against the newly selected source; do not sum across epochs as unique tests.",
+    "No role or complete image lock exists at review end. Actual guardian/trust-store/Pkg/precompilation/native runtime/image/scanner/Compose/recovery/source-bound attestation remain root-owned qualification.",
+    "2GB active reserve and4.5GB prebuild threshold unchanged.12GB post-success target remains best effort eligible owned-cache cleanup, not proof of capacity/savings."
+  ],
+  "retention": "Inventory points exclusively to0400 frozen independent copies, including initial-state.json. Original selectedstate may mutate only after root archives/verifies this report. No source or selectedstate changes made by reviewer."
+}

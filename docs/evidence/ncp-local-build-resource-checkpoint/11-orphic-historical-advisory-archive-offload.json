@@ -1,0 +1,21 @@
+{
+  "contract": "orphic.historical-advisory-archive-offload.v1",
+  "result": "passed",
+  "currentTrivyDatabaseUntouched": true,
+  "artifacts": [
+    {
+      "original": "/workspace/orphic-auxiliary-runtime-cache/historical-advisory-db-20261027.tar.gz",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/historical-advisory-archive/historical-advisory-db-20261027.tar.gz",
+      "sha256": "608701456ea8e05e24f0d890e52a4a2a417638622818f8a6b0dab6f99dbb8dbf",
+      "bytes": 136020847,
+      "modesAndBytesPreserved": true
+    },
+    {
+      "original": "/workspace/orphic-auxiliary-runtime-cache/historical-advisory-db-20261027.json",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/historical-advisory-archive/historical-advisory-db-20261027.json",
+      "sha256": "d6d24e707ffc623e7587c4024b4c7e794d0b6b9e2e982291d0c15a899d5e7faf",
+      "bytes": 987,
+      "modesAndBytesPreserved": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+ARG NODE_IMAGE=node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+ARG JULIA_IMAGE=julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+FROM ${NODE_IMAGE} AS node
+FROM ${JULIA_IMAGE} AS julia_source
+
+# Keep the large immutable Julia tree outside the writable payload snapshot.
+# Both pinned builders use Debian trixie; mount Julia at its final absolute path
+# while preparing the same projects/depot, then copy the vendor tree directly.
+FROM ${NODE_IMAGE} AS payload
+ARG NPM_CONFIG_REGISTRY
+ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+ARG GUARDIAN_BINARY_SHA256
+WORKDIR /app
+ENV TSX_DISABLE_CACHE=1 HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot PATH=/usr/local/julia/bin:$PATH
+RUN --mount=type=bind,source=.,target=/context,ro \
+    --mount=from=julia_source,source=/usr/local/julia,target=/usr/local/julia,ro \
+    --mount=from=guardian_payload,source=/,target=/guardian,ro \
+    --mount=type=secret,id=proxy_ca,required=false \
+    --mount=type=tmpfs,target=/build-trust \
+    set -eu; build_ca_bundle=; \
+    node /context/scripts/julia-guardian-context.mjs /guardian /context/native/process-guardian.c "$GUARDIAN_BINARY_SHA256"; \
+    if [ -s /run/secrets/proxy_ca ]; then build_ca_bundle=/build-trust/roots.pem; { cat /usr/local/julia/share/julia/cert.pem; printf '\n'; cat /run/secrets/proxy_ca; } > "$build_ca_bundle"; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca JULIA_SSL_CA_ROOTS_PATH="$build_ca_bundle" SSL_CERT_FILE="$build_ca_bundle"; fi; \
+    mkdir -p /app/scripts /app/rust /app/bin /opt/julia-depot /usr/local/bin; \
+    cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/; \
+    npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
+    cp -R /context/julia /app/julia; \
+    JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+    JULIA_DEPOT_PATH=/opt/julia-depot julia --startup-file=no --project=/app/julia/covariance -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+    cp -R /context/src /context/python /context/native /app/; \
+    cp /guardian/* /app/bin/; \
+    cp -R /context/rust/spatial-index /app/rust/; \
+    cp /context/tsconfig.json /app/; \
+    cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/; \
+    rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces; \
+    chown -R 10001:10001 /app /opt/julia-depot; \
+    chmod -R a=rX /app /opt/julia-depot; \
+    if [ -n "$build_ca_bundle" ]; then rm -f "$build_ca_bundle"; fi
+
+FROM ${RUNTIME_IMAGE}
+WORKDIR /app
+ENV TSX_DISABLE_CACHE=1 HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot PATH=/usr/local/julia/bin:/usr/local/bin:/usr/bin:/bin
+COPY --from=node /usr/local/LICENSE /usr/local/share/licenses/node/LICENSE
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=payload /app /app
+COPY --from=payload /opt/julia-depot /opt/julia-depot
+# Keep the largest tree last to limit VFS snapshot duplication.
+COPY --from=julia_source /usr/local/julia /usr/local/julia
+USER 10001:10001
+CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

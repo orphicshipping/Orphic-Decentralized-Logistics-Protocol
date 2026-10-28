@@ -1,0 +1,10 @@
+{
+  "contract": "orphic.owned-idle-cache-recovery.v1",
+  "result": "passed",
+  "beforeFreeBytes": 3840040960,
+  "afterFreeBytes": 8979177472,
+  "imagesVolumesContainersUnchanged": true,
+  "volumesPreserved": 73,
+  "floorUnchanged": 2000000000,
+  "readyUnchanged": 4500000000
+}

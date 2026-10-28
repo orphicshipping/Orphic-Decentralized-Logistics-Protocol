@@ -1,0 +1,103 @@
+{
+  "contract": "orphic.read-only-additional-source-offload-plan.v1",
+  "reviewedAt": "2026-10-28T17:50:04.978092+00:00",
+  "mainAndCurrentFrozenSourceRemainOrdinary": [
+    "/workspace/orphic-real-time-system",
+    "/workspace/orphic-release-fbd99ec"
+  ],
+  "candidates": [
+    {
+      "root": "/workspace/orphic-release-julia",
+      "head": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+      "manifest": "/tmp/orphic-ncp-resource-offload-manifests/orphic-release-julia.json",
+      "sha256": "5bec69b41dfa02de7eecec4d717b60444cdcada6cf24002d96d09af9fa4edc14",
+      "entries": 4241,
+      "fileBytes": 49706744,
+      "allOrdinaryFilesSingleLink": true
+    },
+    {
+      "root": "/workspace/orphic-release-7b9a836",
+      "head": "7b9a8363e3ffc018677941b3433ed1add43a2261",
+      "manifest": "/tmp/orphic-ncp-resource-offload-manifests/orphic-release-7b9a836.json",
+      "sha256": "a113e8fb7962f0022a5ec35676114b3f7004366f84d2c07f34920f0eb325780a",
+      "entries": 4495,
+      "fileBytes": 51563726,
+      "allOrdinaryFilesSingleLink": true
+    },
+    {
+      "root": "/workspace/orphic-julia-guardian-reuse",
+      "head": "329ca43a292af2de67bdf97257de9afb4c0e63b5",
+      "manifest": "/tmp/orphic-ncp-resource-offload-manifests/orphic-julia-guardian-reuse.json",
+      "sha256": "2ddf6ff23576999fb58f6fcd07e8693b272c1e7e6a7c24121e3d579ccfb5caae",
+      "entries": 4287,
+      "fileBytes": 49921123,
+      "allOrdinaryFilesSingleLink": true
+    },
+    {
+      "root": "/workspace/orphic-node-supervisor-boundary",
+      "head": "2aed33d4a95fd13ad940edccad530a512198faa0",
+      "manifest": "/tmp/orphic-ncp-resource-offload-manifests/orphic-node-supervisor-boundary.json",
+      "sha256": "7c54718d898ad835c8fc29e39e048099048f2378c449a6d916eb596b10f83b32",
+      "entries": 4407,
+      "fileBytes": 51194407,
+      "allOrdinaryFilesSingleLink": true
+    },
+    {
+      "root": "/workspace/orphic-producer-command-lifecycle",
+      "head": "16ceb31b5f0d0a2ed2c1eba0d505a46503491023",
+      "manifest": "/tmp/orphic-ncp-resource-offload-manifests/orphic-producer-command-lifecycle.json",
+      "sha256": "c32a0e4c451e434264c2670f6db45773d41dcb3f14040188c8c5759319cf92d4",
+      "entries": 4348,
+      "fileBytes": 50649328,
+      "allOrdinaryFilesSingleLink": true
+    },
+    {
+      "root": "/workspace/orphic-julia-build-trust",
+      "head": "bcd0f32259ffad9bc657558361f0a5ee01e0c2b6",
+      "manifest": "/tmp/orphic-ncp-resource-offload-manifests/orphic-julia-build-trust.json",
+      "sha256": "b227a1d97b650ed3ac056126d507c431fbd55a8d2de1fb42ff8770730f087f40",
+      "entries": 4527,
+      "fileBytes": 52171180,
+      "allOrdinaryFilesSingleLink": true
+    },
+    {
+      "root": "/workspace/orphic-qualification-optimize-gate",
+      "head": "dc87bc87bbe01aa076b5abdec46becc8bad65c3c",
+      "manifest": "/tmp/orphic-ncp-resource-offload-manifests/orphic-qualification-optimize-gate.json",
+      "sha256": "17051e6da914976c4fba1ce1d3aae5dba7f99757ae64ee63c94fc4c82561238e",
+      "entries": 4609,
+      "fileBytes": 52126349,
+      "allOrdinaryFilesSingleLink": true
+    }
+  ],
+  "worktreeAllocatedBytes": 445292544,
+  "historicalArchive": [
+    {
+      "path": "/workspace/orphic-auxiliary-runtime-cache/historical-advisory-db-20261027.tar.gz",
+      "bytes": 136020847,
+      "allocatedBytes": 136028160,
+      "mode": "0o600",
+      "mtimeNs": 1793179641745700361,
+      "sha256": "608701456ea8e05e24f0d890e52a4a2a417638622818f8a6b0dab6f99dbb8dbf",
+      "ordinarySingleLink": true
+    },
+    {
+      "path": "/workspace/orphic-auxiliary-runtime-cache/historical-advisory-db-20261027.json",
+      "bytes": 987,
+      "allocatedBytes": 4096,
+      "mode": "0o600",
+      "mtimeNs": 1793179701474240469,
+      "sha256": "d6d24e707ffc623e7587c4024b4c7e794d0b6b9e2e982291d0c15a899d5e7faf",
+      "ordinarySingleLink": true
+    }
+  ],
+  "anticipatedAllocatedCandidateBytes": 581324800,
+  "notes": [
+    "Read-only candidate validation only; no move/copy/delete/Gitrepair/Docker/GPU performed.",
+    "Root must recheck clean inactive ownership/no active consumers, copy symlinks without dereferencing, compare every byte/mode/link, then replace only original candidate root with a path-preserving symlink and git worktree repair the new ordinary target.",
+    "Copy historical .tar.gz and its987byte JSON as separate ordinary files; preserve their old absolute selectors with symlinks. Keep auxiliaryruntimecache/build-tmp ordinary unchanged.",
+    "No contents of volumes or protected cache read or deleted. Actual reclaimed overlay bytes must be measured after each move; allocated sizes are not a guarantee of upper-layer reclamation.",
+    "Primary .next is absent; build-tmp is4KiB, so neither supplies the hypothesized90/130MB savings.",
+    "Additional process-reference scan found no accessible refs but5763/5769 fd directories unreadable, so this is not an exclusive inactivity guarantee."
+  ]
+}

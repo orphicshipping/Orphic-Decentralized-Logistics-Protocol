@@ -1,0 +1,59 @@
+{
+  "contract": "orphic.private-build-epoch-selection.v1",
+  "sourceCommit": "fbd99ec4d2663c7e87e28a7fff8966a28a05e85f",
+  "sourceRoot": "/workspace/orphic-release-fbd99ec",
+  "backendRoot": "/workspace/orphic-release-fbd99ec/platform/industrial-data-platform",
+  "release": "local-fbd99ec4d266",
+  "template": "/tmp/orphic-budget-build-max-template/docker",
+  "templateSha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3",
+  "controllerPath": "/tmp/orphic-budget-build-bin-fbd99ec4d266/docker",
+  "controllerSha256": "df781e9a752a4cb803b50f87e5a4f12ec304e7b3c9a903364d076ecbe5f723c7",
+  "stateDirectory": "/tmp/orphic-budget-build-state-fbd99ec4d266",
+  "initialState": {
+    "contract": "orphic.local-partial-build-custody.v1",
+    "sourceCommit": "fbd99ec4d2663c7e87e28a7fff8966a28a05e85f",
+    "release": "local-fbd99ec4d266",
+    "cacheBaselineSha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+    "seedBuildLogSha256": "e6a97a2d5725e5d5be30aeaacf5f53ff53258eb499548fed3e8cfb2b1eca0252",
+    "completed": {},
+    "completeImageLock": false,
+    "scope": "Fresh actual canonical builds only. No previous image identity reused. Runtime qualification pending.",
+    "buildSettings": {
+      "PILOT_NODE_BASE_IMAGE": "node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+      "PILOT_PYTHON_BASE_IMAGE": "python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e",
+      "PILOT_RUST_BASE_IMAGE": "rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be",
+      "PILOT_JULIA_BASE_IMAGE": "julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e",
+      "PILOT_RUNTIME_BASE_IMAGE": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+      "PILOT_GATEWAY_GO_IMAGE": "docker.io/library/golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7",
+      "TWIN_NODE_BASE_IMAGE": "node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8",
+      "TWIN_NGINX_BASE_IMAGE": "nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6",
+      "tenantId": "pilot-huron-south",
+      "projectionId": "current",
+      "npmRegistry": "https://registry.npmjs.org/",
+      "npmReplaceRegistryHost": "never"
+    }
+  },
+  "onlyChangedConstants": [
+    "ROOT",
+    "COMMIT",
+    "RELEASE",
+    "DIRECTORY"
+  ],
+  "allOtherAstExact": true,
+  "buildTargetsMatchCanonicalSource": {
+    "app": "idp-pilot-app",
+    "worker-node": "idp-pilot-worker-node",
+    "kernel-python": "idp-pilot-worker-python",
+    "kernel-rust": "idp-pilot-worker-rust",
+    "kernel-julia": "idp-pilot-worker-julia",
+    "twin": "orphic-real-time-twin",
+    "twin-auth": "idp-pilot-gateway",
+    "minio": "idp-pilot-object",
+    "prometheus": "idp-pilot-metrics",
+    "postgres": "idp-pilot-postgres"
+  },
+  "seedBytes": 258,
+  "seedMode": "0400",
+  "baselineUniqueIds": 91,
+  "scope": "Configuration only; no images built, reused, relabelled, qualified or published."
+}

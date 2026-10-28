@@ -1,0 +1,26 @@
+{
+  "observedProcessCount": 5769,
+  "unreadableFdDirectories": 5763,
+  "observedCandidateProcessReferences": [],
+  "historicalArchive": [
+    {
+      "path": "/workspace/orphic-auxiliary-runtime-cache/historical-advisory-db-20261027.tar.gz",
+      "bytes": 136020847,
+      "allocatedBytes": 136028160,
+      "mode": "0o600",
+      "mtimeNs": 1793179641745700361,
+      "sha256": "608701456ea8e05e24f0d890e52a4a2a417638622818f8a6b0dab6f99dbb8dbf",
+      "ordinarySingleLink": true
+    },
+    {
+      "path": "/workspace/orphic-auxiliary-runtime-cache/historical-advisory-db-20261027.json",
+      "bytes": 987,
+      "allocatedBytes": 4096,
+      "mode": "0o600",
+      "mtimeNs": 1793179701474240469,
+      "sha256": "d6d24e707ffc623e7587c4024b4c7e794d0b6b9e2e982291d0c15a899d5e7faf",
+      "ordinarySingleLink": true
+    }
+  ],
+  "limit": "Read-only snapshot of accessible proc paths; not an exclusive lock or guarantee against future access."
+}

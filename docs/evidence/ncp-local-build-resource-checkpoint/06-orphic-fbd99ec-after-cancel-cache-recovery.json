@@ -1,0 +1,12 @@
+{
+  "contract": "orphic.post-cancellation-owned-cache-recovery.v1",
+  "sourceCommit": "fbd99ec4d2663c7e87e28a7fff8966a28a05e85f",
+  "beforeFreeBytes": 2826027008,
+  "afterFreeBytes": 5222236160,
+  "targetBytes": 4500000000,
+  "floorBytes": 2000000000,
+  "imagesVolumesContainersUnchanged": true,
+  "retainedVolumes": 73,
+  "recovery": "Previously active daemon build snapshots became reclaimable after cancellation; same reviewed eligible-owned-leaf function, no reserve change.",
+  "generatedAt": "2026-10-28T17:43:52.454463+00:00"
+}
