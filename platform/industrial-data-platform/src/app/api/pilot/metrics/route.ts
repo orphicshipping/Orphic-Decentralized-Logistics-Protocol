@@ -2,18 +2,17 @@ import { timingSafeEqual } from "node:crypto"
 
 import { loadPilotConfig } from "@/pilot/config"
 import { PilotTelemetry } from "@/pilot/telemetry"
-import { PostgresComputeStore } from "@/scaling/postgres"
+import { getPilotProbeStore } from "@/pilot/probe-stores"
 
 export const dynamic = "force-dynamic"
 
 export async function GET(request: Request) {
-  let store: PostgresComputeStore | null = null
   try {
     const config = loadPilotConfig()
     const authorization = request.headers.get("authorization")
     const candidate = authorization?.startsWith("Bearer ") ? authorization.slice(7).trim() : request.headers.get("x-metrics-token")
     if (!matches(candidate, config.metricsToken)) return new Response("forbidden\n", { status: 403 })
-    store = new PostgresComputeStore(config.metricsDatabaseUrl)
+    const store = await getPilotProbeStore("metrics", config.metricsDatabaseUrl)
     const telemetry = new PilotTelemetry()
     const counts = await store.stateCounts()
     for (const [state, count] of Object.entries(counts)) telemetry.gauge("pilot_compute_jobs", count, { state })
@@ -22,8 +21,6 @@ export async function GET(request: Request) {
     return new Response(telemetry.prometheus(), { status: 200, headers: { "content-type": "text/plain; version=0.0.4" } })
   } catch {
     return new Response("pilot_metrics_unavailable 1\n", { status: 503 })
-  } finally {
-    await store?.close()
   }
 }
 
