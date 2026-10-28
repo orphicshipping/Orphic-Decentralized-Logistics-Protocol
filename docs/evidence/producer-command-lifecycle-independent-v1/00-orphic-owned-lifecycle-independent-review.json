@@ -1,0 +1,113 @@
+{
+  "contract": "orphic.owned-producer-lifecycle-independent-review.v1",
+  "generatedAt": "2026-10-28T17:10:16.517127+00:00",
+  "verdict": "NO_MATERIAL_SOURCE_FINDINGS_WITHIN_REVIEWED_PURE_SCOPE",
+  "result": "passed",
+  "baseCommit": "125c26ce53e79285aa7a5fc13c530a001da44992",
+  "reviewedCandidateCommit": "16ceb31b5f0d0a2ed2c1eba0d505a46503491023",
+  "committedSourceBlobsMatchFrozenBytes": true,
+  "reviewedSource": {
+    "path": "/tmp/orphic-owned-lifecycle-independent-source-census.json",
+    "sha256": "ec1a1d2cb75cbc4122945fc4cee64f3dc475f68898a882d8d2c673b225ace11b",
+    "bytes": 2100
+  },
+  "authorFreeze": {
+    "path": "/tmp/orphic-producer-lifecycle-author-freeze.json",
+    "sha256": "c4d7d07738873d6acadb32a59daefe2118a3dbc36502ac56e2d1dc93628efb7f",
+    "bytes": 1348
+  },
+  "findings": [],
+  "baselineFindings": [
+    {
+      "id": "LC-R1",
+      "status": "source correction and private-process regression verified; actual Docker behavior pending",
+      "originalProof": {
+        "path": "/tmp/orphic-rehearsal-lifecycle-independent-repro.json",
+        "sha256": "e8071fa88087e86d16968a3bd1b3c98a9c23aef95003fd8c72c9185b21e9fc95",
+        "bytes": 16227
+      }
+    },
+    {
+      "id": "LC-R2",
+      "status": "async shared process barrier, nested ownership intent and exact private resource reconciliation source verified; actual restore pending",
+      "originalProof": {
+        "path": "/tmp/orphic-recovery-lifecycle-independent-repro.json",
+        "sha256": "c9ad81e70e9533a2c9a7973ccd348b5448438cca99a8738f113b1f5a8cc80fc8",
+        "bytes": 2236
+      }
+    }
+  ],
+  "checks": [
+    {
+      "scope": "author owned-command and backup-recovery tests independently rerun",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": "/tmp/orphic-owned-lifecycle-review-author-tests.log",
+        "sha256": "9cfe81ed6541a4fd9d6dbc56f6943404348e3736e817f4133e383fb3f74644c2",
+        "bytes": 1690
+      }
+    },
+    {
+      "scope": "restore resource ownership and local release attestation selected backend tests independently rerun",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": "/tmp/orphic-owned-lifecycle-review-backend-tests.log",
+        "sha256": "86f92a21b4d1f93794bc7c9cfe22cb4133dfadd302d46e199673f3f6a22da51a",
+        "bytes": 1646
+      }
+    },
+    {
+      "scope": "additional independent private-process and resource cases",
+      "cases": 10,
+      "passed": 10,
+      "failed": 0,
+      "proof": {
+        "path": "/tmp/orphic-owned-lifecycle-independent-probe.json",
+        "sha256": "d46faba73375cc0ee75d1dfa8c54fad13c3974375c35dcf63a6d79bfac8e5526",
+        "bytes": 1803
+      },
+      "log": {
+        "path": "/tmp/orphic-owned-lifecycle-independent-probe.log",
+        "sha256": "f643c0dc3bc805a25fd3d8dd5b631018f17809b187a7d3709bc9240e3b38a5b0",
+        "bytes": 31
+      }
+    },
+    {
+      "scope": "strict full producer/harness TypeScript compiler",
+      "exitCode": 0,
+      "log": {
+        "path": "/tmp/orphic-owned-lifecycle-independent-tsc.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "scope": "bash -n application restore script and git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "sourceReview": {
+    "ownedRunner": "Fresh detached Linux session/group identity captured before signaling; deadline/abort/output limits trigger TERM then KILL, living-member census plus direct child exit/close reaping. Failure keeps active custody and withholds quiescence publication. Only own verified group may be signaled.",
+    "mainProducer": "Shared runner covers normal commands, Compose, and special crash helper. Repeated SIGINT/SIGTERM handlers stay installed; cleanup uses no caller-abort signal behind awaited drain. Only exact unpredictable project labels are swept; repeated absence required.",
+    "specialCrash": "Helper retains binary stdout, explicit numeric137 and ownedProcessesQuiesced guard. Parsed exact crash proof and later mandatory observed automatic restart/job retry/idempotency remain.",
+    "restoreSource": "Atomic private exact owner/name/image intent precedes creator calls. Fresh cryptographic owner label, exact name and qualified PostgreSQL image are required before owned container removal with --volumes; exact internal network identity is also required. Creation/removal failures and collisions retain a private witness rather than deleting unrelated resources or claiming success. Original v6 archive/ACL/result/journal semantics remain.",
+    "nestedRecovery": "Same owned runner on shell and Docker creators. Nested recorded intent is strictly checked; own outer server/initializer require exact nonce/name/image. Cleanup drains all creators, repeated exact resource absence required, and private directories retained on failure.",
+    "sourceCensus": "owned-command.ts added to producer runtime census, attester required fields and negative tests. Nine actual source/test file hashes match author frozen bytes."
+  },
+  "limits": [
+    "This report does not establish actual Docker, database, object store, native worker, browser, backup/restore or complete-image qualification; those are root-owned subsequent gates.",
+    "Only owned Linux process sessions/groups are covered. Intentionally escaped sessions/groups, producer SIGKILL or host failure remain outside this guarantee.",
+    "Daemon work already accepted asynchronously cannot be canceled merely by draining client processes. Resource reconciliation proves only bounded repeated absence inside exact owned scope.",
+    "Host Node v24.19.0; not pinned container Node qualification.",
+    "Counts describe overlapping focused selections and additional cases; do not sum them into whole-system coverage or a new full-suite result.",
+    "No GPU, physical action or production admission is authorized."
+  ],
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false
+}

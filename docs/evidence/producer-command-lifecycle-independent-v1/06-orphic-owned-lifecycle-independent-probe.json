@@ -1,0 +1,62 @@
+{
+  "contract": "orphic.owned-lifecycle-independent-pure-probes.v1",
+  "hostNode": "v24.19.0",
+  "result": "passed",
+  "cases": [
+    {
+      "name": "40 fast exits preserve identity/reaping",
+      "passed": true
+    },
+    {
+      "name": "leader exits with inherited pipes and descendant late work, all settle before return",
+      "passed": true,
+      "elapsedMs": 1923
+    },
+    {
+      "name": "shared drain preserves binary witness on cancellation",
+      "passed": true
+    },
+    {
+      "name": "cwd startup failure does not leave active ownership",
+      "passed": true
+    },
+    {
+      "name": "independent exact nested cleanup refuses foreign-image and retains witness",
+      "passed": true,
+      "removes": 0,
+      "attempts": 1
+    },
+    {
+      "name": "independent exact nested cleanup refuses foreign-owner and retains witness",
+      "passed": true,
+      "removes": 0,
+      "attempts": 1
+    },
+    {
+      "name": "independent exact nested cleanup refuses foreign-network and retains witness",
+      "passed": true,
+      "removes": 0,
+      "attempts": 1
+    },
+    {
+      "name": "independent exact nested cleanup refuses remove-fails and retains witness",
+      "passed": true,
+      "removes": 1,
+      "attempts": 1
+    },
+    {
+      "name": "independent exact nested cleanup refuses still-present and retains witness",
+      "passed": true,
+      "removes": 15,
+      "attempts": 29
+    },
+    {
+      "name": "unknown ownership fields refuse before resource selection",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No Docker, database, S3, providers, GPU, native scientific worker or physical execution.",
+    "Only fresh owned detached sessions/groups and private fake resources; escaped sessions and async daemon work remain outside guarantee."
+  ]
+}

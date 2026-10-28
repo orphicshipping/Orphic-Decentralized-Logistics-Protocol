@@ -1,0 +1,91 @@
+{
+  "contract": "orphic.rehearsal-owned-producer-lifecycle-independent-initial-review.v1",
+  "verdict": "CURRENT_SOURCE_LIFECYCLE_FINDINGS_REPRODUCED_PRIVATE_FAKE_ONLY",
+  "sourceFreeze": {
+    "path": "/tmp/orphic-rehearsal-lifecycle-source-before.json",
+    "sha256": "011f1de03077ec4ddc2184030aa967f27b924dae807e05bde8e6094bc349a689",
+    "bytes": 741
+  },
+  "sourceCommit": "125c26ce53e79285aa7a5fc13c530a001da44992",
+  "findings": [
+    {
+      "id": "LC-R1",
+      "severity": "medium-local-resource-lifecycle",
+      "path": "scripts/rehearse-local-image-stack.ts",
+      "lines": [
+        71,
+        104,
+        420
+      ],
+      "problem": "promisified execFile cancellation/timeout targets directCLI without an awaited owned-descendant/session barrier. Four empty project sweeps are a temporal poll, not creator termination. Currentexactfunctions can report composeRemoved and privateDirectoryRemoved while an ownedchild latercreates a projectresource.",
+      "evidence": {
+        "path": "/tmp/orphic-rehearsal-lifecycle-independent-repro.json",
+        "sha256": "e8071fa88087e86d16968a3bd1b3c98a9c23aef95003fd8c72c9185b21e9fc95",
+        "bytes": 16227
+      },
+      "cases": [
+        {
+          "mode": "abort",
+          "cleanup": {
+            "composeRemoved": true,
+            "privateDirectoryRemoved": true
+          },
+          "lateCreateAfterCleanupMs": 5748
+        },
+        {
+          "mode": "timeout",
+          "cleanup": {
+            "composeRemoved": true,
+            "privateDirectoryRemoved": true
+          },
+          "lateCreateAfterCleanupMs": 5538
+        }
+      ],
+      "narrowFix": "Own fixedprocesssession/group for every creatorcommand, terminate/escalate and await nonzombiedescendant quiescence before command settles or projectcleanup begins; retain scopedresource census afterproducerdrain. Keep repeatednormal cancellation signals from aborting cleanup prematurely."
+    },
+    {
+      "id": "LC-R2",
+      "severity": "medium-local-resource-lifecycle",
+      "path": "scripts/local-stack-rehearsal/backup-recovery.ts",
+      "lines": [
+        116,
+        141,
+        213,
+        218
+      ],
+      "problem": "Nested synchronous execFileSync/spawnSync commandpaths lack owneddescendant barrier. Exactbackupfinally uses only a onepass namedcontainer/projectdown cleanup and removes custodydirectories even when a timedoutCLI descendant remains.",
+      "evidence": {
+        "path": "/tmp/orphic-recovery-lifecycle-independent-repro.json",
+        "sha256": "c9ad81e70e9533a2c9a7973ccd348b5448438cca99a8738f113b1f5a8cc80fc8",
+        "bytes": 2236
+      },
+      "case": {
+        "error": "ETIMEDOUT",
+        "cleanupBlockReturned": true,
+        "lateCreateAfterCleanupMs": 8553,
+        "directoriesRemoved": true
+      },
+      "narrowFix": "Use sharedownedcommand manager for mutating nestedrecoveryCLI/shell paths. Aftercreator drainage, use explicit boundedcleanup mode independentofalready-aborted caller signal, verify exactrecoveryproject/namedresource census; retain failedcleanup evidence/directories if absence unproven.",
+      "qualificationLimit": "The originaltimeout propagates in actualfullhelper; no falselypassing wholebackupreceipt was demonstrated."
+    }
+  ],
+  "retainedScopeAssessment": {
+    "sourceProject": "Current sweeps correctly constrain containers/volumes/networks by exact generated composeproject label; the problem is missing producerquiescence, not broadened selectors.",
+    "recoveryProject": "Cleanup uses exact generatedserver/initializer names and exactrecoveryproject, preserving intendedboundary. No structuredfailedrecovery cleanupidentity witness is returned; some errorstrings may incidentally contain names. Retain complete names/project beforecreation so failures remain reviewable."
+  },
+  "method": {
+    "main": "Exactcurrent4functions extracted viaTypeScriptAST and transpiled unchanged. RealexecFile/promisify/AbortSignal/timeout used against privatefakePythonCLI andsamegroup plugin. FakeCLI enforces exactproject label on every census; fakeplugin sleeps9s then writes only a fakevolume marker.",
+    "backup": "ExactcurrentlocalEnvironment, dockerexecFileSync initializer andfinallyblock extracted. Existingtimeoutparameter set400ms; recoveryComposecleanupcallback routed tosameprivatefakeCLI instead of sealedpreflight. RealexecFileSync andfakechild used; no actualbackup/restorelogic executed.",
+    "hostNode": "v24.19.0",
+    "noSharedGroupSignals": true
+  },
+  "history": "First mainprobe attempt had a privatePython simulator Path+string error; failurelog/source retained separately and is not productevidence. Corrected privatepath expression then reproduced bothcases; no production/source changes.",
+  "limits": [
+    "No Docker, DB, S3, GPU, provider network or native-scientific kernel operation. ActualprivatefakePythonprocesses/files only; no sharedgroup signals or services touched.",
+    "FakeCLI/plugin continuation proves missing currentproducer ownershipbarrier underthis simulated lifecycle. ActualDocker/plugin/backend cancellationbehavior was not tested; arbitrary asynchronousdaemon operations are outside boundedclientquiescence claims.",
+    "No historical6ccd volume attribution or causal proof from CreatedAt anomalies. Historicalresources require separateownershipaudit.",
+    "No image/source qualification carriedforward to any futureproducerfix; fix must be independentlyreviewed and qualified separately."
+  ],
+  "nextStep": "Author current_recovery_fixtures assigned separateproducerpatch from125c26; independentfixverification pendingfrozenhandoff.",
+  "productionAuthorized": false
+}

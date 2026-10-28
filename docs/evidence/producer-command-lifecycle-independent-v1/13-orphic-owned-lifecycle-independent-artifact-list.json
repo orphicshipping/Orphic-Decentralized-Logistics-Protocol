@@ -1,0 +1,70 @@
+{
+  "contract": "orphic.independent-review-artifacts.v1",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-owned-lifecycle-independent-review.json",
+      "sha256": "034a3358cb7e65d559f500aba4af6cbfb6d2f9b200944aa3107c8d07863ca3f3",
+      "bytes": 6045
+    },
+    {
+      "path": "/tmp/orphic-producer-lifecycle-author-freeze.json",
+      "sha256": "c4d7d07738873d6acadb32a59daefe2118a3dbc36502ac56e2d1dc93628efb7f",
+      "bytes": 1348
+    },
+    {
+      "path": "/tmp/orphic-owned-lifecycle-independent-source-census.json",
+      "sha256": "ec1a1d2cb75cbc4122945fc4cee64f3dc475f68898a882d8d2c673b225ace11b",
+      "bytes": 2100
+    },
+    {
+      "path": "/tmp/orphic-owned-lifecycle-review-author-tests.log",
+      "sha256": "9cfe81ed6541a4fd9d6dbc56f6943404348e3736e817f4133e383fb3f74644c2",
+      "bytes": 1690
+    },
+    {
+      "path": "/tmp/orphic-owned-lifecycle-review-backend-tests.log",
+      "sha256": "86f92a21b4d1f93794bc7c9cfe22cb4133dfadd302d46e199673f3f6a22da51a",
+      "bytes": 1646
+    },
+    {
+      "path": "/tmp/orphic-owned-lifecycle-independent-probe.mts",
+      "sha256": "1465ac908639cf2e5e7c4c1815a6d864bb182aa24754384db4b30aad65646e43",
+      "bytes": 5874
+    },
+    {
+      "path": "/tmp/orphic-owned-lifecycle-independent-probe.json",
+      "sha256": "d46faba73375cc0ee75d1dfa8c54fad13c3974375c35dcf63a6d79bfac8e5526",
+      "bytes": 1803
+    },
+    {
+      "path": "/tmp/orphic-owned-lifecycle-independent-probe.log",
+      "sha256": "f643c0dc3bc805a25fd3d8dd5b631018f17809b187a7d3709bc9240e3b38a5b0",
+      "bytes": 31
+    },
+    {
+      "path": "/tmp/orphic-owned-lifecycle-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-rehearsal-lifecycle-independent-initial-review.json",
+      "sha256": "d74bb7288e00c744b6e5bfbc9da05ef9fe73cb094bfa16c5becdea65deabee1a",
+      "bytes": 5647
+    },
+    {
+      "path": "/tmp/orphic-rehearsal-lifecycle-independent-repro.json",
+      "sha256": "e8071fa88087e86d16968a3bd1b3c98a9c23aef95003fd8c72c9185b21e9fc95",
+      "bytes": 16227
+    },
+    {
+      "path": "/tmp/orphic-recovery-lifecycle-independent-repro.json",
+      "sha256": "c9ad81e70e9533a2c9a7973ccd348b5448438cca99a8738f113b1f5a8cc80fc8",
+      "bytes": 2236
+    },
+    {
+      "path": "/tmp/orphic-write-owned-lifecycle-review.py",
+      "sha256": "7e7328bd809d877ccae6e6e5d163a88a20ecf63187be9c21eb1f0c25543561a6",
+      "bytes": 6019
+    }
+  ]
+}

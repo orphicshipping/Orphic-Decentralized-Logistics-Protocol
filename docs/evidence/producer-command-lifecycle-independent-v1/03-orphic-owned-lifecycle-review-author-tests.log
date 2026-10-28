@@ -1,0 +1,22 @@
+✔ the recovery object identity grants Admin only for its exact owned bucket (6.690952ms)
+✔ recovery waits for successful readiness and exhausts bounded failures before bucket initialization (1.141363ms)
+✔ actual recovery requires two distinct encrypted and published original worker storage proofs (11.146104ms)
+✔ v6 correlation matches both original tenant/job/output tuples while allowing other restored jobs (1.582606ms)
+✔ restored identities alone cannot bypass source/image/archive/ACL/journal and cleanup custody (2.883857ms)
+✔ checkpoint SQL comes from the selected backup producer and preserves shell quote semantics (7.072535ms)
+✔ recovery cleanup drains creators, reconciles exact nested ownership, and leaves unrelated resources intact (5.424202ms)
+✔ legacy direct CLI abort reproduces a late private fake volume before the fix (259.141468ms)
+✔ legacy direct CLI timeout reproduces a late private fake volume before the fix (1123.496758ms)
+✔ owned CLI abort settles same-group descendants before cleanup and preserves an unrelated control (1206.773051ms)
+✔ owned CLI timeout settles same-group descendants before cleanup and preserves an unrelated control (1969.964735ms)
+✔ owned CLI leader-exit settles same-group descendants before cleanup and preserves an unrelated control (1085.292057ms)
+✔ owned CLI drain settles same-group descendants before cleanup and preserves an unrelated control (1116.808137ms)
+✔ owned command output stays binary, bounds both pipes, rejects nonzero exits and refuses pre-aborted starts (1630.312264ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8585.766591

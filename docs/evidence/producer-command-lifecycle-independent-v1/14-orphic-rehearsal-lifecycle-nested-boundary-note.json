@@ -1,0 +1,27 @@
+{
+  "contract": "orphic.rehearsal-lifecycle-nested-owner-boundary-note.v1",
+  "initialReviewSha256": "d74bb7288e00c744b6e5bfbc9da05ef9fe73cb094bfa16c5becdea65deabee1a",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh",
+      "sha256": "c30a8c9d5e7af9c0b4fcb189e66345f971b27aef5bb0e983a89300f04756bc7a",
+      "bytes": 9199,
+      "equalsLockedApplication15be755": true,
+      "snapshot": "/tmp/orphic-rehearsal-lifecycle-source-before/pilot-restore-rehearsal.sh"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/pilot-compose.ts",
+      "sha256": "6c81ffc006665cf9234b871fcf4a753cff5ec2c891ea9ed81fe0cd6484aca4d5",
+      "bytes": 2403,
+      "equalsLockedApplication15be755": true,
+      "snapshot": "/tmp/orphic-rehearsal-lifecycle-source-before/pilot-compose.ts"
+    }
+  ],
+  "sourceObservation": [
+    "Frozenapplication restoreentrypoint generates a separate random restore_id and exact postgres_container/network names outside helperrecoveryproject labels.",
+    "network_created/postgres_started flags are set afterDockerCLI returns; cancellation/failure afterserver creation beforecallerreturn canlose trapownershipflags.",
+    "Backuphelper outerfinally knows only its exactserver/initializer and recoveryComposeproject. A producerfixmust preserve exactnested names/intents orobserved trapcompletion; broadprefixcleanup cannot substitute.",
+    "Any fix toproducer checkout applicationrestore.sh does notapply tolocked15be clone; rewriting lockedclone invalidates custody. Newproducer instrumentation must be separatelysource-bound."
+  ],
+  "limits": "Static source/path mapping only. No new realDocker/shellrestore execution, historicalleak attribution or proof arbitrarydaemon cancellation."
+}

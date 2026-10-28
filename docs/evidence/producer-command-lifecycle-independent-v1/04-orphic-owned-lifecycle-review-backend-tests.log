@@ -1,0 +1,22 @@
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (1437.496392ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (3543.381577ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (2173.234412ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (1024.868509ms)
+✔ verification uses the current clock and exact frozen source (872.427333ms)
+✔ full unit contract closes only when operational, acquisition and corridor result identities survive restore (3121.350369ms)
+✔ a distinct clean attester commit preserves original application and producer identities (1323.759228ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1662.856393ms)
+✔ composed source census requires the retained backup/recovery helper (652.970366ms)
+✔ pre-create network intent reconciles a creator failure after private fake resource acceptance (451.862846ms)
+✔ pre-create container intent reconciles a creator failure after private fake resource acceptance (577.860166ms)
+✔ restore ownership collision preserves the foreign container and private failure witness (391.601968ms)
+✔ restore ownership collision preserves a foreign network instead of removing it after a failed create (217.160062ms)
+✔ failed owned removal retains its exact resource identities and private scratch instead of reporting cleanup (693.625506ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16526.306463
