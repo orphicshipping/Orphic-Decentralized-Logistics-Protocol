@@ -670,6 +670,36 @@ services:
       retries: 3
       start_period: 90s
 
+
+  workflow-controller:
+    profiles: [workflow-local]
+    image: ${PILOT_NODE_IMAGE_DIGEST:-idp-node-kernel:${PILOT_RELEASE:-dev}}
+    command: [node, --import, tsx, scripts/run-workflow-controller.ts]
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp:rw,noexec,nosuid,size=64m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    environment:
+      PILOT_LOCAL_REHEARSAL: "true"
+      PILOT_WORKFLOW_LOCAL: "true"
+      PILOT_WORKFLOW_API: http://app:3000/api/pilot/workflows
+      PILOT_WORKFLOW_TOKEN_FILE: /run/secrets/workflow_controller_token
+      PILOT_WORKFLOW_PLAN_ID: ${PILOT_WORKFLOW_PLAN_ID:-synthetic-loadcell-mass}
+      PILOT_TENANT_ID: ${PILOT_TENANT_ID:?set PILOT_TENANT_ID}
+    secrets: [workflow_controller_token]
+    networks: [backend]
+    healthcheck:
+      test: [CMD, node, -e, "const fs=require('node:fs');const x=JSON.parse(fs.readFileSync('/tmp/workflow-health.json'));if(Date.now()-x.checkedAt>360000)process.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
   outbox:
     <<: *worker
     build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, args: *build-proxy, secrets: *build-secrets }
@@ -720,6 +750,9 @@ volumes:
   kernel-julia: {}
 
 secrets:
+  workflow_controller_token:
+    file: ./secrets/workflow_controller_token
+
   acquisition_controller_token:
     file: ./secrets/acquisition_controller_token
 

@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION ${s}.valid_read_denial_v1(t text,u text,f text,p text
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $denial_guard$
  SELECT f IN ('api','ui','export','dossier','object','graph','mcp') AND d IS NULL AND n IS NULL
  AND r~'^read-requests/[a-f0-9]{64}$'
- AND p~'^read-denied:(observations|compute|instruments|twin|state|packages|review|read|review-read|mcp|acquisition):(400|403|404|409|413|422):[a-z][a-z0-9-]{0,63}$'
+ AND p~'^read-denied:(observations|compute|instruments|twin|state|packages|review|read|review-read|mcp|acquisition|workflows):(400|403|404|409|413|422):[a-z][a-z0-9-]{0,63}$'
  AND current_setting('app.read_denial_witness',true)=${s}.product_hash_v1(jsonb_build_array(t,u,f,p,r))
 $denial_guard$;
 
@@ -32,7 +32,7 @@ BEGIN
  THEN RAISE EXCEPTION 'Read denial session denied.' USING ERRCODE='42501'; END IF;
  IF t IS NULL OR t!~'^[A-Za-z0-9][A-Za-z0-9_-]{1,62}$' OR u IS NULL OR length(u) NOT BETWEEN 1 AND 256 OR u~'[[:cntrl:]]'
    OR f IS NULL OR f NOT IN ('api','ui','export','dossier','object','graph','mcp')
-   OR k IS NULL OR k NOT IN ('observations','compute','instruments','twin','state','packages','review','read','review-read','mcp','acquisition')
+   OR k IS NULL OR k NOT IN ('observations','compute','instruments','twin','state','packages','review','read','review-read','mcp','acquisition','workflows')
    OR h IS NULL OR h!~'^[a-f0-9]{64}$' OR c IS NULL OR c NOT IN (400,403,404,409,413,422)
    OR e IS NULL OR e!~'^[a-z][a-z0-9-]{0,63}$'
  THEN RAISE EXCEPTION 'Invalid bounded read denial.' USING ERRCODE='22023'; END IF;

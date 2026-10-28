@@ -127,6 +127,9 @@ test("backup manifest binds a drained PostgreSQL checkpoint, exact component byt
       checkpoints: [checkpoint, { ...checkpoint, acquisitionPageCount: 1 }, checkpoint], journalBefore: journalReport, journalAfter: journalReport,
     }), /PostgreSQL changed/)
 
+    await assert.rejects(buildBackupManifest({root,backupId:"66666666-6666-4666-8666-666666666666",createdAt:"2026-10-27T00:05:00.000Z",checkpoints:[{...checkpoint,activeWorkflows:1},checkpoint,checkpoint],journalBefore:journalReport,journalAfter:journalReport}),/not drained/)
+    await assert.rejects(buildBackupManifest({root,backupId:"77777777-7777-4777-8777-777777777777",createdAt:"2026-10-27T00:06:00.000Z",checkpoints:[checkpoint,{...checkpoint,workflowStepCount:1},checkpoint],journalBefore:journalReport,journalAfter:journalReport}),/PostgreSQL changed/)
+
     fs.writeFileSync(path.join(root, "unexpected.txt"), "not in the archive contract")
     await assert.rejects(verifyBackup(root), /archive membership/)
     fs.rmSync(path.join(root, "unexpected.txt"))
@@ -141,8 +144,8 @@ test("recovery receipt propagates actual object and journal results", () => {
   const manifest = objectManifest([computeObject("tenant-a", "job-1", "d".repeat(64)), plainObject("tenants/tenant-a/evidence/source.json")])
   const bound = recoveryBinding()
   const receipt = buildRecoveryReceipt({
-    postgresTables: 30,
-    schemaVersion: "0010",
+    postgresTables: 34,
+    schemaVersion: "0011",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -162,8 +165,8 @@ test("recovery receipt propagates actual object and journal results", () => {
   assert.equal(receipt.computeResults, 1)
   assert.equal(receipt.computeResultObjectsVerified, true)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 30,
-    schemaVersion: "0010",
+    postgresTables: 34,
+    schemaVersion: "0011",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 2, duplicates: 1, result: "passed" },
@@ -173,8 +176,8 @@ test("recovery receipt propagates actual object and journal results", () => {
     ...bound,
   }), /inconsistent/)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 30,
-    schemaVersion: "0010",
+    postgresTables: 34,
+    schemaVersion: "0011",
     objectFiles: 1,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 1, restored: 1, duplicates: 0, result: "passed" },
@@ -184,8 +187,8 @@ test("recovery receipt propagates actual object and journal results", () => {
     ...bound,
   }), /digest-mismatched/)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 30,
-    schemaVersion: "0010",
+    postgresTables: 34,
+    schemaVersion: "0011",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -196,8 +199,8 @@ test("recovery receipt propagates actual object and journal results", () => {
     backupVerification: { ...bound.backupVerification, postgresDumpSha256: "9".repeat(64) },
   }), /not bound/)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 30,
-    schemaVersion: "0010",
+    postgresTables: 34,
+    schemaVersion: "0011",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -211,10 +214,16 @@ test("recovery receipt propagates actual object and journal results", () => {
 
 function backupCheckpoint() {
   return {
-    contract: "pilot.backup-checkpoint.v2",
-    schemaVersion: "0010",
+    contract: "pilot.backup-checkpoint.v3",
+    schemaVersion: "0011",
     walLsn: "0/16B6C50",
     activeJobs: 0,
+    activeWorkflows: 0,
+    workflowDefinitionCount: 0,
+    workflowRunCount: 0,
+    workflowStepCount: 0,
+    workflowOccurrenceCount: 0,
+    workflowWatermark: null,
     activeAcquisitionRuns: 0,
     acquisitionRevisionCount: 0,
     acquisitionRunCount: 0,

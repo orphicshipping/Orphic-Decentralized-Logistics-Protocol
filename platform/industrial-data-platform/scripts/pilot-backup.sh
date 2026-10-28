@@ -20,7 +20,7 @@ cleanup() {
 trap cleanup EXIT
 
 running_services="$(docker compose -f "${compose_file}" ps --status running --services)"
-for writer in app reviewer worker-node worker-python worker-rust worker-julia outbox acquisition-controller install journal-init minio-init object-restore r2-verify; do
+for writer in app reviewer worker-node worker-python worker-rust worker-julia outbox acquisition-controller workflow-controller install journal-init minio-init object-restore r2-verify; do
   if printf '%s\n' "${running_services}" | grep -Fxq "${writer}"; then
     printf 'Backup requires a quiesced deployment; stop write-capable service %s and retry.\n' "${writer}" >&2
     exit 1
@@ -28,7 +28,15 @@ for writer in app reviewer worker-node worker-python worker-rust worker-julia ou
 done
 
 checkpoint_sql="
-WITH acquisition_state AS (
+WITH workflow_state AS (
+ SELECT count(*) FILTER(WHERE state IN ('queued','leased'))::bigint AS active_runs FROM scale_runtime.workflow_run
+), workflow_inventory AS (
+ SELECT(SELECT count(*) FROM scale_runtime.workflow_definition_revision)::bigint AS definitions,
+ (SELECT count(*) FROM scale_runtime.workflow_run)::bigint AS runs,
+ (SELECT count(*) FROM scale_runtime.workflow_step)::bigint AS steps,
+ (SELECT count(*) FROM scale_runtime.workflow_occurrence)::bigint AS occurrences,
+ (SELECT max(mark) FROM (SELECT max(recorded_at) mark FROM scale_runtime.workflow_definition_revision UNION ALL SELECT max(updated_at) FROM scale_runtime.workflow_run UNION ALL SELECT max(recorded_at) FROM scale_runtime.workflow_step UNION ALL SELECT max(recorded_at) FROM scale_runtime.workflow_occurrence) marks) AS watermark
+), acquisition_state AS (
  SELECT count(*) FILTER (WHERE state IN ('leased','retry'))::bigint AS active_runs FROM scale_runtime.acquisition_run
 ), acquisition_inventory AS (
  SELECT (SELECT count(*) FROM scale_runtime.acquisition_plan_revision)::bigint AS revisions,
@@ -52,10 +60,16 @@ WITH acquisition_state AS (
   FROM scale_runtime.compute_outbox
 )
 SELECT json_build_object(
-  'contract', 'pilot.backup-checkpoint.v2',
+  'contract', 'pilot.backup-checkpoint.v3',
   'schemaVersion', (SELECT max(version) FROM scale_runtime.schema_version),
   'walLsn', pg_current_wal_lsn()::text,
   'activeJobs', job_state.active_jobs,
+  'activeWorkflows', workflow_state.active_runs,
+  'workflowDefinitionCount', workflow_inventory.definitions,
+  'workflowRunCount', workflow_inventory.runs,
+  'workflowStepCount', workflow_inventory.steps,
+  'workflowOccurrenceCount', workflow_inventory.occurrences,
+  'workflowWatermark', CASE WHEN workflow_inventory.watermark IS NULL THEN NULL ELSE to_char(workflow_inventory.watermark AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') END,
   'activeAcquisitionRuns', acquisition_state.active_runs,
   'acquisitionRevisionCount', acquisition_inventory.revisions,
   'acquisitionRunCount', acquisition_inventory.runs,
@@ -70,7 +84,7 @@ SELECT json_build_object(
   'jobWatermark', CASE WHEN job_state.job_watermark IS NULL THEN NULL ELSE to_char(job_state.job_watermark AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') END,
   'outboxWatermark', CASE WHEN outbox_state.outbox_watermark IS NULL THEN NULL ELSE to_char(outbox_state.outbox_watermark AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') END
 )
-FROM job_state CROSS JOIN outbox_state CROSS JOIN acquisition_state CROSS JOIN acquisition_inventory;"
+FROM job_state CROSS JOIN outbox_state CROSS JOIN acquisition_state CROSS JOIN acquisition_inventory CROSS JOIN workflow_state CROSS JOIN workflow_inventory;"
 
 capture_checkpoint() {
   docker compose -f "${compose_file}" exec -T postgres psql --username pilot_admin --dbname pilot --tuples-only --no-align --command "${checkpoint_sql}" > "$1"

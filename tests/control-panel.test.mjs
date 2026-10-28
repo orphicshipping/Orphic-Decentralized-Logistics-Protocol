@@ -130,3 +130,13 @@ test('acquisition control stays inside exact staged writes and purpose-bound pla
   assert.equal(calls[0].options.headers['x-read-purpose'],'acquisition-status-inspection');assert.equal(calls[1].options.method,'POST');assert.equal(calls[1].options.credentials,'same-origin');
   for(const text of ['acquisition ../../etc','acquisition plan extra'])assert.throws(()=>parseCommand(text));
 });
+
+test('fixed workflows are exposed as staged exact controls and purpose-bound plan/run inspection',async()=>{
+  const plan=parseCommand('workflow mass-plan').request,run=parseCommand('workflow-run mass-plan run-1').request;
+  assert.equal(plan.path,'/api/pilot/workflows?planId=mass-plan');assert.equal(run.path,'/api/pilot/workflows?planId=mass-plan&runId=run-1');assert.equal(run.purpose,'workflow-inspection');
+  assert.deepEqual(freshExportRequest(plan).body.source,{kind:'workflow',mode:'plan',planId:'mass-plan'});assert.deepEqual(freshExportRequest(run).body.source,{kind:'workflow',mode:'run',planId:'mass-plan',runId:'run-1'});
+  const staged=stageRequest('workflow','{"operation":"start","planId":"mass-plan","expectedRevision":2,"idempotencyKey":"exact-start"}',tenantId);assert.equal(staged.path,'/api/pilot/workflows');assert.equal(staged.method,'POST');assert.equal(staged.effect,'change');
+  const calls=[],api=new ControlApi({origin,tenantId,fetcher:async(url,options)=>{calls.push({url:String(url),options});return Response.json({tenantId,standing:'UNADMITTED'},{headers:{'x-read-receipt-hash':hash}})}});
+  assert.equal(calls.length,0);await api.request(plan);await api.request(run);await api.request(staged);assert.equal(calls[1].options.headers['x-read-purpose'],'workflow-inspection');assert.equal(calls[2].options.method,'POST');assert.equal(calls[2].options.credentials,'same-origin');
+  for(const command of['workflow ../foreign','workflow plan extra','workflow-run run-1','workflow-run plan run extra'])assert.throws(()=>parseCommand(command));
+});

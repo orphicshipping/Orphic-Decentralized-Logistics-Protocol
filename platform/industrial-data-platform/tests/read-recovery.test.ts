@@ -124,6 +124,28 @@ test("actual PostgreSQL restore validation rejects lost versions and excess or m
         try { await assert.rejects(client.query(sql), /exact hardened function signatures/) }
         finally { await client.query("ROLLBACK"); await client.query("DROP FUNCTION scale_runtime.project_read_receipt_v1(integer)") }
       })
+      for (const table of ["workflow_definition_revision", "workflow_run", "workflow_step", "workflow_occurrence"]) {
+        await t.test(`${table} requires its exact table identity`, async () => {
+          await client.query(`ALTER TABLE scale_runtime.${table} RENAME TO unrelated_restore_table`)
+          try { await assert.rejects(client.query(sql), /workflow table identities or tenant RLS/) }
+          finally { await client.query("ROLLBACK"); await client.query(`ALTER TABLE scale_runtime.unrelated_restore_table RENAME TO ${table}`) }
+        })
+        await t.test(`${table} requires enabled tenant RLS`, async () => {
+          await client.query(`ALTER TABLE scale_runtime.${table} DISABLE ROW LEVEL SECURITY`)
+          try { await assert.rejects(client.query(sql), /workflow table identities or tenant RLS/) }
+          finally { await client.query("ROLLBACK"); await client.query(`ALTER TABLE scale_runtime.${table} ENABLE ROW LEVEL SECURITY`) }
+        })
+        await t.test(`${table} refuses an additional permissive policy`, async () => {
+          await client.query(`CREATE POLICY widened_tenant ON scale_runtime.${table} USING (true)`)
+          try { await assert.rejects(client.query(sql), /workflow table identities or tenant RLS/) }
+          finally { await client.query("ROLLBACK"); await client.query(`DROP POLICY widened_tenant ON scale_runtime.${table}`) }
+        })
+        await t.test(`${table} requires the exact tenant isolation predicate`, async () => {
+          await client.query(`ALTER POLICY ${table}_tenant ON scale_runtime.${table} USING (true)`)
+          try { await assert.rejects(client.query(sql), /workflow table identities or tenant RLS/) }
+          finally { await client.query("ROLLBACK"); await client.query(`ALTER POLICY ${table}_tenant ON scale_runtime.${table} USING (tenant_id=NULLIF(current_setting('app.tenant_id',true),''))`) }
+        })
+      }
       await client.query(sql)
     } finally { client.release() }
   } finally {

@@ -1,0 +1,188 @@
+{
+  "contract": "pilot.local-durable-workflows-recovery-fixes-host-evidence.v1",
+  "recordedAt": "2026-10-28T08:53:22.325406+00:00",
+  "baseCommit": "f2d7d9e4d39fe102af0e1329a53cc47f6e3f5103",
+  "workflow": "calibrated-mass.v1",
+  "schemaVersion": "0011",
+  "scope": "Fresh synthetic host-only verification of recovered T17 source and narrow capability, admission, restore-inventory and retained-result custody fixes.",
+  "historicalEvidence": {
+    "path": "docs/evidence/local-durable-workflows-host.json",
+    "sha256": "6ae6e7f849dd643deed4fce120af1f43390e629585258f4380d45a7ee6b9d23b",
+    "status": "Preserved historical execution evidence; not rebound to these final source hashes."
+  },
+  "frozenSource": {
+    "workspaceManifest": "/tmp/orphic-t17-recovery-freeze.json",
+    "sha256": "03225a36b533e4ce5eaf455d46afbb21323cc33c36b686f961405293774f1712",
+    "files": 27,
+    "allFinalHashesMatch": true
+  },
+  "fixes": [
+    {
+      "issue": "FAILED to queued resume bypassed tenant active-run admission max8.",
+      "reproduction": "With eight queued runs, resume incorrectly succeeded; start correctly refused a ninth.",
+      "behavior": "Under existing global and tenant transaction locks, resume now refuses with workflow-budget before changing generation, occurrence or audit; it succeeds after capacity is released."
+    },
+    {
+      "issue": "Restore table count accepted renamed workflow tables and disabled or widened workflow RLS.",
+      "reproduction": "All four renamed tables and all four disabled RLS mutations were accepted by the earlier emitted SQL.",
+      "behavior": "Require four exact ordinary table names and enabled RLS with exactly one expected PUBLIC tenant policy, exact tenant predicate and no differing WITH CHECK; sixteen identity/RLS/extra-policy/predicate mutations now refuse."
+    },
+    {
+      "issue": "Nullable optional audit and read witnesses could bypass OR NOT aggregate guards.",
+      "reproduction": "Acquisition key-complete audit with operation:null returned SQL NULL.",
+      "behavior": "All four shared API/reviewer audit/read aggregates require IS DISTINCT FROM TRUE; acquisition read/audit validators coalesce false; direct workflow helper negatives and transaction-local null-witness runtime capability attempts refuse."
+    },
+    {
+      "issue": "Broker caught compute-result instead of actual compute-result-integrity.",
+      "reproduction": "Actual isolated estimator with deliberately misbound encrypted retained job identity returned HTTP409 and escaped durable child failure handling.",
+      "behavior": "The actual integrity code records FAILED RESULT_BINDING_FAILURE on the first workflow attempt; no completed estimator step is installed, and calibration remains retained. Completed-child revalidation uses the same bounded fail-run path."
+    },
+    {
+      "issue": "FORCE database cleanup raced backend connection exit.",
+      "behavior": "Workflow fixture cleanup uses bounded wait for closed owned connections and ordinary DROP DATABASE; shared credentials and foreign resources are unchanged."
+    }
+  ],
+  "checks": [
+    {
+      "command": "ORPHIC_WORKFLOW_TEST=true ORPHIC_ACQUISITION_TEST=true node --import tsx --test --test-concurrency=1 tests/workflow-store.test.ts tests/acquisition-store.test.ts tests/read-recovery.test.ts",
+      "exitCode": 0,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-t17-fixes-green-final.log"
+    },
+    {
+      "command": "npm run test:workflows",
+      "exitCode": 0,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "e2eDurationMs": 83484.716326,
+      "durationMs": 88513.90006,
+      "log": "/tmp/orphic-t17-workflows-frozen.log"
+    },
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/read-policy.test.ts tests/surface-read.test.ts tests/read-denial-boundaries.test.ts tests/pilot-recovery.test.ts tests/encrypted-restore-gate.test.ts",
+      "exitCode": 0,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "Separate public read-denial integration not enabled; workflow signed read/export/MCP and SQL capability paths executed in the owned workflow suite.",
+      "log": "/tmp/orphic-t17-fixes-pure.log"
+    },
+    {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "command": "Changed-file ESLint; bash -n scripts/verify-pilot-postgres-restore.sh; git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "actualIntegration": {
+    "realLeaseExpiry": true,
+    "databaseTimeWaitMs": 60843,
+    "sqlChildSuccessOrLeaseExpiryForged": false,
+    "actualIsolatedMethods": 2,
+    "committedCalibrationReruns": 0,
+    "failedChildAttemptsBeforeDeadLetter": 3,
+    "explicitResumeHistory": [
+      "STARTED",
+      "FAILED",
+      "RESUMED",
+      "COMPLETED"
+    ],
+    "retainedBindingFailureRecorded": true,
+    "bindingFailureWorkflowAttempt": 1,
+    "heldMissingUnitPreserved": true,
+    "authority": "UNADMITTED",
+    "sharedRolePasswordsChanged": false,
+    "ownedDatabasesRemovedAndAbsenceVerified": true,
+    "ownedBucketRemovedAndAbsenceVerified": true,
+    "privateDirectoryRemoved": true,
+    "dockerUsed": false
+  },
+  "sourceHashes": {
+    "deploy/twin/nginx.conf": "8082f2eced1fe6145f826ad5aa7192eb8376620ff254711fcb1a112026cf9b73",
+    "docs/LOCAL-DURABLE-WORKFLOWS.md": "a266d16b20817c62233636348d180c00c51d7c3f42d720c9da72335fc73bf18e",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "ef3a08437c94a9aa964a540ce83d41c713256cb9e20c363be2e3d0dd056bd5be",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "d32b8acfd96733dc13eae82dd6cb1210a3e676fd34e86f283c6dbc5c82fe4197",
+    "platform/industrial-data-platform/package.json": "c18c9a9156796dba3ea046759a6392780cad7dfe29173a9baf0bae82801a51e8",
+    "platform/industrial-data-platform/scripts/local-database-cleanup.ts": "68ae62c183fd2300597d30720d21fbb50dc1b6b887b0be604ad32ae1d0995efa",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "cd6f38cf6499dafcc0ca43b4651ca85adc8be32cac607ec9af02c4b13c00d928",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "9c22c390bb1e4cf911728ffdf7d14244b678dcbda48fef57b77ff19e90f8b179",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "d8a72d08a6d4caf962eb0ac6e892d85e340d06b577f27dcd015fd50f91ef4163",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "6c017b84819dd8e809304765efd9bec2b30f6c91e9835cf1ce065246c1ba36e8",
+    "platform/industrial-data-platform/scripts/run-workflow-controller.ts": "fa89955f323ac0fd30268f827444d59204a8b1a84fa100eaed47bd656a6a272a",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "728beaa928ce872f1d7ce3254f251b1eb7a880a02014e3b64a173796bf0757a8",
+    "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": "121b71d4b20aa83322de83ea8ff80135ca3a79e6de9915147c883661a8b357c0",
+    "platform/industrial-data-platform/src/app/api/pilot/workflows/route.ts": "ae80f1b4077cf86452ae9c33467b43f10b9a494f515b36713df5d5b4b660f01b",
+    "platform/industrial-data-platform/src/governance/read-denial-schema.ts": "428f62303d14c0602e8821773f8458d9e30a21ffc3888f47c5f6accab6e6e1a7",
+    "platform/industrial-data-platform/src/governance/surface-schema.ts": "ea154089cf1c154f167e9e33363a6ffa563e089d0e8894f7c97a3a6085de26e8",
+    "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "0ae14c66c53b1e2ee9b60a797ed51bd91fba630f31bff334fc08f4b979cf4b43",
+    "platform/industrial-data-platform/src/pilot/acquisition-schema.ts": "ffd19e738f7fc29d55bb98de306635c469779b54de621dcff0a8c79cd490a575",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "5a4d2f95118adb9680390513b9e70761c00556a8d9b943500adac2cb6445b971",
+    "platform/industrial-data-platform/src/pilot/durable-workflow.ts": "04e102488b209a8c09c4e2a20182f86eec32519125330737e5ae4e68569a1efa",
+    "platform/industrial-data-platform/src/pilot/read-denial.ts": "05affb235619cb0a877728a86d3e91803b6af88d1299fecb7f9d52512cf3a32a",
+    "platform/industrial-data-platform/src/pilot/release-readiness.ts": "b11177e155e79b1fa636a95b9622413b3e7ec9a10f341007acaabbf0bc636fc6",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "6530335151fc4248024a22ae64866e81d5788c9883697972d92e4f368d921e96",
+    "platform/industrial-data-platform/src/pilot/workflow-broker.ts": "db806e938e31762b70211cd409cad6c62b15da7570367d0c878bfa2172a3bcb1",
+    "platform/industrial-data-platform/src/pilot/workflow-controller.ts": "eb1ab3f4d2762ffc5b8ffd44ab3d1f775e95b5ccd0d5c6507d63cc6af8175e5e",
+    "platform/industrial-data-platform/src/pilot/workflow-schema.ts": "549f51bbf36ceb5718102d8cda67b2549c1965b771bb85332e3529a568f87745",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "3c638f23971e3b6488a6fcb7e406a16e77db1a6f8c1112f3d8c4a4dcea69805e",
+    "platform/industrial-data-platform/tests/acquisition-store.test.ts": "7d40487b99884d05988f4dc33d95ae557b05f7e28e3e9f82a7e771d4d1b81808",
+    "platform/industrial-data-platform/tests/durable-workflow.test.ts": "f3be5adfe8d0ab567cace83f96e8ff7738f77474b4ab507babb591c28e0b69f2",
+    "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "bee53e3bdb5dfdac33f3ed7e62fd61a7e1f05be7102c165c26c1d6efe54a460f",
+    "platform/industrial-data-platform/tests/fixtures/durable-workflow.ts": "8c6ebbbfea0a0453df4672b65d8c17de349846c60773a0ce4963eaac16d01c53",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "db7ed73bf6900d29f36f37dbe26f26cdcdb5de6cd2df77984b5b9d058eb399e9",
+    "platform/industrial-data-platform/tests/read-recovery.test.ts": "5b5e0a16b5c5d5b0cd70242b403720976bb952718870cc442a68f6e791f9ce10",
+    "platform/industrial-data-platform/tests/release-readiness.test.ts": "1b37bb85fba6ffd67be968ccf02975e9c59668ae983694290931c45d933ced9f",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "b0f56b11af9601d5d80a6061549b179fd99a9de1fd0900c032375d7f5cdfa832",
+    "platform/industrial-data-platform/tests/workflow-control-e2e.test.ts": "5f913b9addeb6472389d79f4d82c7a757dceeeab2e85e482140b15b1a56f6ed7",
+    "platform/industrial-data-platform/tests/workflow-controller.test.ts": "053d1c3b251141b8a967be73e8eb535fb9903772c1bb62439f77c2d8b6535e61",
+    "platform/industrial-data-platform/tests/workflow-store.test.ts": "04fc5c252eb1357d1abc2c55dfedc0c0827927963dd310603ec2bda783f0a1d1",
+    "platform/industrial-data-platform/tests/workflow-surfaces.test.ts": "553b77a1826020035999838cec8921d535913eeefb283ae345b1342d0ab6c200",
+    "scripts/verify-instrument-gateway.py": "61ecdf294190bff926783634c29687b9b3c5285ab26a236d179808db464491b8",
+    "src/controlPanel/api.ts": "2d75f7a8bf67a1ca5d2784d7a5ec5e7890024fcb7c4974b23576f42b4f7c449e",
+    "src/controlPanel/model.ts": "aa3afe9849755609c8c306379f316d3210d2450ecaa3744cc2c95a3cdd5283b6",
+    "tests/control-panel.test.mjs": "e55e1cabdca531f15da36617e4287788dac5ee3ecb1d33f841c79cad74c7fbee"
+  },
+  "logs": {
+    "orphic-t17-fixes-red.log": {
+      "workspacePath": "/tmp/orphic-t17-fixes-red.log",
+      "sha256": "5360222c32284c6396612cde77e24ad59dc9e50924bba5dcbb7c7e3388bdd736"
+    },
+    "orphic-t17-binding-red.log": {
+      "workspacePath": "/tmp/orphic-t17-binding-red.log",
+      "sha256": "8c93214376df8fff894ec92d3dd6c91c04128940e7923918af2c2faf81629c7a"
+    },
+    "orphic-t17-fixes-green-final.log": {
+      "workspacePath": "/tmp/orphic-t17-fixes-green-final.log",
+      "sha256": "99e0c96141ca40b9a16b2e29a112c3b4be3ea66383de003add2e7f8220dfa180"
+    },
+    "orphic-t17-workflows-frozen.log": {
+      "workspacePath": "/tmp/orphic-t17-workflows-frozen.log",
+      "sha256": "bc932370cc54cad1d6d01ab4988d0c90eab172e14ee28df473b5e4e1c91777e8"
+    },
+    "orphic-t17-fixes-tsc.log": {
+      "workspacePath": "/tmp/orphic-t17-fixes-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "orphic-t17-fixes-lint-final.log": {
+      "workspacePath": "/tmp/orphic-t17-fixes-lint-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "orphic-t17-fixes-pure.log": {
+      "workspacePath": "/tmp/orphic-t17-fixes-pure.log",
+      "sha256": "3d72d5544f4759dc5307d21b78f4c0b61764b22060bd9c4bd9828e2a7e5df230"
+    }
+  },
+  "notEstablished": [
+    "Immutable image/private Compose/browser qualification",
+    "Populated encrypted schema0011 restore (the emitted validation gate was exercised in actual disposable PostgreSQL)",
+    "Sustained load or production identity/TLS qualification",
+    "Physical calibration/model/sensor authority, source rights or equipment execution authority"
+  ],
+  "productionAuthorityGranted": false,
+  "result": "passed-in-declared-host-scope"
+}

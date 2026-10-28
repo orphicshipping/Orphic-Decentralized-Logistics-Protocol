@@ -272,7 +272,7 @@ def main():
             headers, body = check("verified session supplies only server token", "/api/pilot/instruments", 200, headers=session)
             assert_identity(body, "app", "instrumentation-catalog-inspection", "/api/pilot/instruments")
             assert "HttpOnly" in headers["Set-Cookie"]
-            for route in ("observations", "compute", "replay", "acquire", "acquisition", "state", "packages", "review", "shadow"):
+            for route in ("observations", "compute", "replay", "acquire", "acquisition", "workflows", "state", "packages", "review", "shadow"):
                 path = "/api/pilot/" + route
                 write = {**session, "Origin": endpoint, "Content-Type": "application/json"}
                 _, body = check(route + " explicit same-origin JSON write", path, 200, "POST", write, b"{}")
@@ -285,6 +285,7 @@ def main():
                 check(route + " unsupported mutation method", path, 403, "DELETE", session)
                 check(route + " bounded write body", path, 413, "POST", write, b"x" * (257 * 1024))
             read_scopes = (
+                ("workflows", "planId=fixture&runId=fixture-run", "workflow-inspection"),
                 ("acquisition", "planId=fixture", "acquisition-status-inspection"),
                 ("observations", "observationId=fixture&observationDigest=sha256%3A" + "a" * 64, "observation-inspection"),
                 ("state", "entityId=fixture&validAt=2026-10-27T00%3A00%3A00.000Z&knownAt=2026-10-27T00%3A00%3A00.000Z", "temporal-state-inspection"),

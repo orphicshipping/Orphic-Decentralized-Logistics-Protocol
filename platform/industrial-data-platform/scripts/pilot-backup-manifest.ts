@@ -15,8 +15,8 @@ const MAX_FILES = 200_010
 const MAX_COMPONENT_BYTES = 40 * 1024 * 1024 * 1024
 
 export type BackupCheckpoint = {
-  contract: "pilot.backup-checkpoint.v2"
-  schemaVersion: "0010"
+  contract: "pilot.backup-checkpoint.v3"
+  schemaVersion: "0011"
   walLsn: string
   activeAcquisitionRuns: 0
   acquisitionRevisionCount: number
@@ -24,6 +24,12 @@ export type BackupCheckpoint = {
   acquisitionPageCount: number
   acquisitionCheckpointCount: number
   acquisitionWatermark: string | null
+  activeWorkflows: 0
+  workflowDefinitionCount: number
+  workflowRunCount: number
+  workflowStepCount: number
+  workflowOccurrenceCount: number
+  workflowWatermark: string | null
   activeJobs: 0
   unpublishedOutbox: 0
   inFlightOutbox: 0
@@ -228,8 +234,9 @@ export function validateBackupVerification(value: unknown): BackupVerification {
 }
 
 function validateCheckpoint(value: unknown): BackupCheckpoint {
-  if (!plain(value) || !exactKeys(value, new Set(["contract", "schemaVersion", "walLsn", "activeJobs", "activeAcquisitionRuns", "acquisitionRevisionCount", "acquisitionRunCount", "acquisitionPageCount", "acquisitionCheckpointCount", "acquisitionWatermark", "unpublishedOutbox", "inFlightOutbox", "jobCount", "outboxCount", "succeededJobs", "jobWatermark", "outboxWatermark"]))) throw new Error("Backup checkpoint has an invalid shape.")
-  if (value.contract !== "pilot.backup-checkpoint.v2" || value.schemaVersion !== "0010" || typeof value.walLsn !== "string" || !WAL_LSN.test(value.walLsn)
+  if (!plain(value) || !exactKeys(value, new Set(["contract", "schemaVersion", "walLsn", "activeJobs", "activeWorkflows", "workflowDefinitionCount", "workflowRunCount", "workflowStepCount", "workflowOccurrenceCount", "workflowWatermark", "activeAcquisitionRuns", "acquisitionRevisionCount", "acquisitionRunCount", "acquisitionPageCount", "acquisitionCheckpointCount", "acquisitionWatermark", "unpublishedOutbox", "inFlightOutbox", "jobCount", "outboxCount", "succeededJobs", "jobWatermark", "outboxWatermark"]))) throw new Error("Backup checkpoint has an invalid shape.")
+  if (value.contract !== "pilot.backup-checkpoint.v3" || value.schemaVersion !== "0011" || typeof value.walLsn !== "string" || !WAL_LSN.test(value.walLsn)
+    || value.activeWorkflows !== 0 || !nonnegative(value.workflowDefinitionCount) || !nonnegative(value.workflowRunCount) || !nonnegative(value.workflowStepCount) || !nonnegative(value.workflowOccurrenceCount) || !optionalTimestamp(value.workflowWatermark)
     || value.activeAcquisitionRuns !== 0 || !nonnegative(value.acquisitionRevisionCount) || !nonnegative(value.acquisitionRunCount) || !nonnegative(value.acquisitionPageCount) || !nonnegative(value.acquisitionCheckpointCount) || !optionalTimestamp(value.acquisitionWatermark)
     || value.activeJobs !== 0 || value.unpublishedOutbox !== 0 || value.inFlightOutbox !== 0
     || !nonnegative(value.jobCount) || !nonnegative(value.outboxCount) || !nonnegative(value.succeededJobs)

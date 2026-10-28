@@ -57,19 +57,19 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS
 $acquisition_status$;
 CREATE OR REPLACE FUNCTION ${s}.valid_acquisition_read_v1(t text,u text,p text,r text,d text,n integer)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $acquisition_read$
- SELECT p='acquisition-status-inspection' AND n=1 AND r~'^acquisition/plans/[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$'
+ SELECT COALESCE(p='acquisition-status-inspection' AND n=1 AND r~'^acquisition/plans/[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$'
  AND EXISTS(SELECT 1 FROM ${s}.acquisition_plan_revision x WHERE x.tenant_id=t AND r='acquisition/plans/'||x.plan_id)
- AND d=${s}.product_hash_v1(${s}.acquisition_status_value_v1(t,substring(r FROM 19)))
+ AND d=${s}.product_hash_v1(${s}.acquisition_status_value_v1(t,substring(r FROM 19))),false)
 $acquisition_read$;
 CREATE OR REPLACE FUNCTION ${s}.valid_acquisition_audit_v1(t text,u text,a text,r text,o text,v jsonb)
 RETURNS boolean LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path=pg_catalog AS $acquisition_audit$
- SELECT (a='acquisition.read' AND o='allowed' AND ${s}.product_keys_v1(v,ARRAY['readReceiptHash','resultDigest'])
+ SELECT COALESCE((a='acquisition.read' AND o='allowed' AND ${s}.product_keys_v1(v,ARRAY['readReceiptHash','resultDigest'])
  AND EXISTS(SELECT 1 FROM ${s}.read_receipt x WHERE x.tenant_id=t AND x.subject=u AND x.resource=r AND x.surface='api' AND x.purpose='acquisition-status-inspection' AND x.decision='ALLOWED' AND x.receipt_hash=v->>'readReceiptHash' AND x.result_digest=v->>'resultDigest'))
  OR (a='acquisition.'||(v->>'operation') AND o='succeeded'
  AND ${s}.product_keys_v1(v,ARRAY['operation','revision','runId','status'])
  AND v->>'operation' IN ('configure','claim','heartbeat','page','confirm','complete','fail')
  AND EXISTS(SELECT 1 FROM ${s}.acquisition_plan_revision x WHERE x.tenant_id=t AND r='acquisition/plans/'||x.plan_id AND x.revision=(v->>'revision')::integer)
- AND (v->>'runId' IS NULL OR EXISTS(SELECT 1 FROM ${s}.acquisition_run x WHERE x.tenant_id=t AND x.run_id=v->>'runId' AND r='acquisition/plans/'||x.plan_id)))
+ AND (v->>'runId' IS NULL OR EXISTS(SELECT 1 FROM ${s}.acquisition_run x WHERE x.tenant_id=t AND x.run_id=v->>'runId' AND r='acquisition/plans/'||x.plan_id))),false)
 $acquisition_audit$;
 CREATE OR REPLACE FUNCTION ${s}.api_acquisition_control_v1(t text,u text,service text,op text,v jsonb)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $acquisition_control$
