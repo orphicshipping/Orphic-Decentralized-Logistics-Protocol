@@ -1,0 +1,14 @@
+✔ the selected fixture refuses a nonexistent qualification root instead of silently using the harness cwd (3.13031ms)
+✔ corridor adaptation uses exact advertised/installed bindings and the real tenant without modifying its source fixture (137.621677ms)
+✔ wrong tenant, missing/duplicate selection, image, runtime and forged public binding refuse before any writes (543.903007ms)
+✔ returned scenario/mapping references replace old fixture commitments and exact source union remains sorted (41.75498ms)
+✔ missing mapping is held at the actual source stage boundary with no Julia or routing payload or rewritten history (39.150103ms)
+✔ protected child checks reject cache-like missing history, wrong source/spec/image, output rebinding and authority claims (370.460207ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2250.346639

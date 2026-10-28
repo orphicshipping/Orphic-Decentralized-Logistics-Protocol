@@ -1,0 +1,1390 @@
+{
+  "platform/industrial-data-platform/src/app/api/[...path]/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+    "sha256": "2becce0cec251bbbbcd380a934884bd8c9389ffc815040c89386ee275e5dae9d"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/acquire/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/acquire/route.ts",
+    "sha256": "d560649a6cdb5718aea610e6428eb5bd288a594d7aa26887cfc6509fa5b609c1"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/acquisition/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/acquisition/route.ts",
+    "sha256": "a3ddedba978a6904c02f401f9546a5433ab9261a9d4468b53d64776aefe7f0ea"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/compute/route.ts",
+    "sha256": "e615888b3a2da817383fc2dce92f4c8349e6af3a4d6e306f64af691d77eb5951"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/health/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/health/route.ts",
+    "sha256": "53c8b2e864faba5231d35970ee74142b32e1e1041abba97e4d644bb7085d4d55"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts",
+    "sha256": "1de08ac182b993a53aa2227d8a3954d3dc0d85b9a8e3b9a80bdc733463f94404"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/live/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/live/route.ts",
+    "sha256": "fdde049b3969c5789b01efeccea026b848d60e3f4c615e4ebbfba56abb27f7ed"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts",
+    "sha256": "121b71d4b20aa83322de83ea8ff80135ca3a79e6de9915147c883661a8b357c0"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/metrics/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/metrics/route.ts",
+    "sha256": "1d04555a2971aab748da2b18e463c6d2787d78c102a5bdad8af95d8705dc69a1"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/observations/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/observations/route.ts",
+    "sha256": "4529f9f5f3e513a8d66f1c36a1f11bc0a523239ee6900608e40b07c37d090cfb"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/packages/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/packages/route.ts",
+    "sha256": "10114d4dddb511461c2f25343cc6a27617b0b1fadbbb06a3a81b96c7d2b04fe2"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/read/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/read/route.ts",
+    "sha256": "6559274df99bdccc9e43bb24426c20e5dab103790c1cb8d8cb8f6ca70f316fe2"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/replay/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/replay/route.ts",
+    "sha256": "82776dc2ba8650103f00fce4d1cd2ef0a9928c510b61828c788f0f51da264228"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/review/health/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/review/health/route.ts",
+    "sha256": "eca60e451c11b3495c6a9b4955780cb05fa227053dd30280d306ac87ec2a859a"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/review/read/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/review/read/route.ts",
+    "sha256": "cc35c17d1cfe4cdfdf5ff48027c2ddfff0d9a7be9c3b44e385f87280fb67430f"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/review/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/review/route.ts",
+    "sha256": "0c9869b4feb02ccc99a20cf91afff78f7697377ed448fa478f02b8b744a0003d"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/shadow/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/shadow/route.ts",
+    "sha256": "629b53d7cd6b6ae3e12d229c6877bfba348790784f99bdf813c5757187013db5"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/state/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/state/route.ts",
+    "sha256": "f2508e1eadd597732dcb4cea7a483c532e1e5facdb765d7650fc789518d22b02"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/twin/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/twin/route.ts",
+    "sha256": "5cd1c79458c04bffd72117cb1e1ca128ff1472216bbf320f4482ddaabea53d4a"
+  },
+  "platform/industrial-data-platform/src/app/api/pilot/workflows/route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/pilot/workflows/route.ts",
+    "sha256": "ae80f1b4077cf86452ae9c33467b43f10b9a494f515b36713df5d5b4b660f01b"
+  },
+  "platform/industrial-data-platform/src/app/area/[activity]/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/area/[activity]/page.tsx",
+    "sha256": "6151d9df0f3d613bf79f49a1b7f284a076cfa47020abc1d2bc9fd141ab5e4570"
+  },
+  "platform/industrial-data-platform/src/app/commerce/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/commerce/page.tsx",
+    "sha256": "c594c841e486e5bbd01bedfd059b5d00c303af593132b7e0e49e92833d7372e9"
+  },
+  "platform/industrial-data-platform/src/app/construction/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/construction/page.tsx",
+    "sha256": "6272de03cb1e0559fff1ded6bc2e2cb9bb296c9c182ffe351a1e171d48e29f48"
+  },
+  "platform/industrial-data-platform/src/app/decision/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/decision/page.tsx",
+    "sha256": "c521c1eacc73bb2dc1214a6a4e00431e224fdd5effbdc93274d219a8e2574ae1"
+  },
+  "platform/industrial-data-platform/src/app/desk/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/desk/page.tsx",
+    "sha256": "7ddcd0a045a64ac203bca66d326be6bf9f15ccf5771a20a06092628d89064b1a"
+  },
+  "platform/industrial-data-platform/src/app/favicon.ico": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/favicon.ico",
+    "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932"
+  },
+  "platform/industrial-data-platform/src/app/flows/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/flows/page.tsx",
+    "sha256": "0dd62ae55317802bad96063fe642f2908b9fa3b3fc376e4d5a7d203826f2778c"
+  },
+  "platform/industrial-data-platform/src/app/globals.css": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/globals.css",
+    "sha256": "2c8e32089f86cd32a512d800bc3dac1601c4e7226d23b0faeb238e8864fc8f1a"
+  },
+  "platform/industrial-data-platform/src/app/industrial/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/industrial/page.tsx",
+    "sha256": "e21f5a2066fbadee68052df4873938a3390cdd8e26f25e0c916809e567b4a912"
+  },
+  "platform/industrial-data-platform/src/app/layout.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/layout.tsx",
+    "sha256": "fe4efe6b55ff46a4b0f418d7778ed50689d7f9c2a1294b2fea33143dda84a21e"
+  },
+  "platform/industrial-data-platform/src/app/offering/[surface]/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/offering/[surface]/page.tsx",
+    "sha256": "e4644bb738381f8214c96e094d481e74563ad746ecfa55072cf75980bbda7ba0"
+  },
+  "platform/industrial-data-platform/src/app/offering/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/offering/page.tsx",
+    "sha256": "a245a138ac15f2583e33248d9dd32196dc47adb221aa36de2010925cc3e3860e"
+  },
+  "platform/industrial-data-platform/src/app/operations/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/operations/page.tsx",
+    "sha256": "0411267869036980796889191c4a6f67a17699eae80e9d4eed1fc67a772aff67"
+  },
+  "platform/industrial-data-platform/src/app/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/page.tsx",
+    "sha256": "73f9966879ba5803a05d0c2fafbdf39f4e5b664ffecc1503e09f12142fda8f65"
+  },
+  "platform/industrial-data-platform/src/app/path/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/path/page.tsx",
+    "sha256": "e4ad54d4b326800496ed7b3016bb5ad3da166f4500ce8f3609799bfea58a576f"
+  },
+  "platform/industrial-data-platform/src/app/portfolio/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/portfolio/page.tsx",
+    "sha256": "ebff6d4a72c5b8b01ffd40a3f8d0c2b11500f2f8a2ab3e469307036e5b78a9f5"
+  },
+  "platform/industrial-data-platform/src/app/retrieve/page.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/retrieve/page.tsx",
+    "sha256": "e5964c0cad3e1adbf480221df494c4c822be95a5742efb0f666038e13013326f"
+  },
+  "platform/industrial-data-platform/src/architecture/admission.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/architecture/admission.ts",
+    "sha256": "d9c73955e68d67d243591205682c99f42fd831cf048bb9c0b75894ff47025fe3"
+  },
+  "platform/industrial-data-platform/src/architecture/construction.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/architecture/construction.ts",
+    "sha256": "f036a4d49f3a3c0393cbd0192d19d9d5de7bc1a5e9a524162ace9b1e23f2d901"
+  },
+  "platform/industrial-data-platform/src/architecture/map.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/architecture/map.ts",
+    "sha256": "2904f0dd8e0f659c8378aa852720297d91051e3499bcfefcf5953bb696c28582"
+  },
+  "platform/industrial-data-platform/src/architecture/observe.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/architecture/observe.ts",
+    "sha256": "ac4742f681f7fd977b092a313c51c81e02d640d382d9722f622415af22ee4bb2"
+  },
+  "platform/industrial-data-platform/src/architecture/path.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/architecture/path.ts",
+    "sha256": "1cddea4b5118d073fd83c7b3fffbe07134680d3614b7aa9a8e458b6b47ccc4ec"
+  },
+  "platform/industrial-data-platform/src/architecture/rights.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/architecture/rights.ts",
+    "sha256": "2841773355c9b654ba2ef206795222149acc3e5a155f842de189fdaee48c0d4a"
+  },
+  "platform/industrial-data-platform/src/architecture/vocabulary.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/architecture/vocabulary.ts",
+    "sha256": "76d1ded984c899cdd472f306b652abc207df31c7341bdeeab31f302e57c46dc1"
+  },
+  "platform/industrial-data-platform/src/capabilities/artifacts.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/artifacts.ts",
+    "sha256": "d976ba2dc6b318834cd108ef0ea02d65c5d3c49eb5987ac7c676c7f9e9a36d99"
+  },
+  "platform/industrial-data-platform/src/capabilities/catalog.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/catalog.ts",
+    "sha256": "f75e464e1720e586e631cb8914a92c7e669124a65da9f237d3872135ff641242"
+  },
+  "platform/industrial-data-platform/src/capabilities/execution.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/execution.ts",
+    "sha256": "21a5d38ef5851077aaa3b9440e07cb09b9385d8b96af49ab74e2fd88e656d8b9"
+  },
+  "platform/industrial-data-platform/src/capabilities/gates.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/gates.ts",
+    "sha256": "e4778a73620c2a633112ac63b266f2f6b1437c7d156364c2669776df5d023edc"
+  },
+  "platform/industrial-data-platform/src/capabilities/profiles.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/profiles.ts",
+    "sha256": "fef2155469e4e68ab2815527e2790adbaaec83a4ab8db91bfb61cb2d95dd8a8b"
+  },
+  "platform/industrial-data-platform/src/capabilities/runtime-catalog.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/runtime-catalog.ts",
+    "sha256": "b5c0c6aabea9acf00e9833c1f25c2d5a5806b80de52c173d6b245f57c12d6206"
+  },
+  "platform/industrial-data-platform/src/capabilities/submission.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/submission.ts",
+    "sha256": "3f3a39d94e7a7022bdcd4b8fee0e699086c4ca79e9b4792744639ed826f64489"
+  },
+  "platform/industrial-data-platform/src/commerce/case.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/commerce/case.ts",
+    "sha256": "be807b503d42e64a31c2a2775290a9aa76742c29d4be0819be3dfaefd288592f"
+  },
+  "platform/industrial-data-platform/src/commerce/held-out.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/commerce/held-out.ts",
+    "sha256": "e1ec2d758a99098210bc6d234c772ee19e3b7a70de407c1c22fe18d704c3292c"
+  },
+  "platform/industrial-data-platform/src/commerce/validate.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/commerce/validate.ts",
+    "sha256": "ec647bca8b7c78f5ff507353d60ea9ff1fa1b2ef53ae8f59ae5623f6bdc393af"
+  },
+  "platform/industrial-data-platform/src/components/decision-desk.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/decision-desk.tsx",
+    "sha256": "e52a0512c14a8f8bdfc4fcf3fbd4876727635617cde23d4d0d025b296036a578"
+  },
+  "platform/industrial-data-platform/src/components/flow-desk.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/flow-desk.tsx",
+    "sha256": "ef0c2fcd50b2c3afc9bbd3b4406ee84e8aab4a38a0f205d723b7105cee63487b"
+  },
+  "platform/industrial-data-platform/src/components/map-surface.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/map-surface.tsx",
+    "sha256": "a85049f0f1d5c7a0609640b8c0b0215ccf2e8a32389f563188e923505f611d8b"
+  },
+  "platform/industrial-data-platform/src/components/materials-desk.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/materials-desk.tsx",
+    "sha256": "bc3b4ff962e3aba976ac81e13bcc420df53c8478201e769ced83146b34826c72"
+  },
+  "platform/industrial-data-platform/src/components/movement-desk.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/movement-desk.tsx",
+    "sha256": "b3d22f2b91bce30aef98f407c9eb2beb5c53dfaf326145cdfaca0e453b0e7e0e"
+  },
+  "platform/industrial-data-platform/src/components/offering-nav.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/offering-nav.tsx",
+    "sha256": "7b29e0087b8df557a2e7135a339624faae1852edca5d862caa7d972679cb7c77"
+  },
+  "platform/industrial-data-platform/src/components/operations-desk.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/operations-desk.tsx",
+    "sha256": "aaff0998ae1a312a23277731c6a26063abbd516eedf983b5fc0653d402e1c4a1"
+  },
+  "platform/industrial-data-platform/src/components/part-list.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/part-list.tsx",
+    "sha256": "ce15e8524951ed689cd75c34aa5248367d1d4fef04d6a83c51a206ebb187182d"
+  },
+  "platform/industrial-data-platform/src/components/portfolio-runner.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/portfolio-runner.tsx",
+    "sha256": "b4d55e0d0206eed6cbda04bab18e3416aaa5f6c296f9bdd02b9df7104807414b"
+  },
+  "platform/industrial-data-platform/src/components/ui/badge.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/badge.tsx",
+    "sha256": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c"
+  },
+  "platform/industrial-data-platform/src/components/ui/button.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/button.tsx",
+    "sha256": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b"
+  },
+  "platform/industrial-data-platform/src/components/ui/card.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/card.tsx",
+    "sha256": "8ad3a18d36bda0598dc0e9aa96ea22854944d5443ee4946f1d173815e115375f"
+  },
+  "platform/industrial-data-platform/src/components/ui/dialog.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/dialog.tsx",
+    "sha256": "7e96b921d921ee9fb7c53e9372b17e775d087be9788ce1d51cbcdbab2b0d4ba5"
+  },
+  "platform/industrial-data-platform/src/components/ui/input.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/input.tsx",
+    "sha256": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b"
+  },
+  "platform/industrial-data-platform/src/components/ui/scroll-area.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/scroll-area.tsx",
+    "sha256": "829549f352f1e56dfe887446bcc3d1707c0ced739a9efcb75f0af364cd88c581"
+  },
+  "platform/industrial-data-platform/src/components/ui/separator.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/separator.tsx",
+    "sha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7"
+  },
+  "platform/industrial-data-platform/src/components/ui/table.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/table.tsx",
+    "sha256": "749b0501e97591f8d7c9ef81366d636e4b47857a15a28e6cf3b87841232e74bf"
+  },
+  "platform/industrial-data-platform/src/components/ui/tabs.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/ui/tabs.tsx",
+    "sha256": "958b817b256cffae986d046168b70dd0153d542b4c521ee8bbdda349010011ef"
+  },
+  "platform/industrial-data-platform/src/components/workbench-shell.tsx": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/components/workbench-shell.tsx",
+    "sha256": "815a1a194cada44fbaa9d25298df5b22bc30a290a1ae9aa2c5414daacbd1c467"
+  },
+  "platform/industrial-data-platform/src/decision/example.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/example.ts",
+    "sha256": "80508406b47c50b01aa7460227d2355b2759b26310cf3bc45f86ed2a7d5163b6"
+  },
+  "platform/industrial-data-platform/src/decision/native-bridge.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/native-bridge.ts",
+    "sha256": "53539421ca66a6610c8edc663769ab67f033b8c126534990197d745337ba6432"
+  },
+  "platform/industrial-data-platform/src/decision/nonlinear-cost.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/nonlinear-cost.ts",
+    "sha256": "dca02acc2e25b0a28d469c1f7504e3ce346ccb9cafcb336e50931841ecf80be9"
+  },
+  "platform/industrial-data-platform/src/decision/observation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/observation.ts",
+    "sha256": "50096dd53d2e987045c833a8920cbb686ea028c7e23a9d054716fc5390a54330"
+  },
+  "platform/industrial-data-platform/src/decision/opportunity.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/opportunity.ts",
+    "sha256": "174e0f9d46a52603e9b478c63c62a477b5fc48d66ccc16aefd13636caa7c54d2"
+  },
+  "platform/industrial-data-platform/src/decision/place.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/place.ts",
+    "sha256": "a16f2bd34f75e606615e3254d4322f0b8ab4345e1ac730e16fbe454ebc00ed48"
+  },
+  "platform/industrial-data-platform/src/decision/rate.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/rate.ts",
+    "sha256": "dbf368379e69345306dfda7a75f52c9abba66ce98b8ffc8a969ac4cbab3a62cd"
+  },
+  "platform/industrial-data-platform/src/decision/relate.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/relate.ts",
+    "sha256": "85adf3d4c57535f41dca8b0a9262b9c09040532d04569edeb976d91259ca8e65"
+  },
+  "platform/industrial-data-platform/src/decision/routing.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/routing.ts",
+    "sha256": "df0c579fea03ad7f36d5fd8a220ce7f8b40896119ac4957961e60b56fdc88345"
+  },
+  "platform/industrial-data-platform/src/decision/settlement.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/settlement.ts",
+    "sha256": "6189b6c877f69253f960cd7fdc490574ab3077937162fcacd1425125eb569193"
+  },
+  "platform/industrial-data-platform/src/decision/spatial-index.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/spatial-index.ts",
+    "sha256": "415bb4a3f965669436f230ed4c13cdb045747608fe913425d637ff207d0dd176"
+  },
+  "platform/industrial-data-platform/src/decision/workflow.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/decision/workflow.ts",
+    "sha256": "fc3ec6ca0cf4a4e9ab0df0a26751d06f35b5a96dd78cd823e3e1c8fdf8d81896"
+  },
+  "platform/industrial-data-platform/src/flow/chain.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/flow/chain.ts",
+    "sha256": "8ad4c4955945324a7ee7c40e4ddf834860e99ab79eeb36ddfaf92887021b9338"
+  },
+  "platform/industrial-data-platform/src/flow/hypothesis.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/flow/hypothesis.ts",
+    "sha256": "ceb96a4d709ca54d6ff3ea98c9896986f1442e9519234da0d9abf5b16c5f64cc"
+  },
+  "platform/industrial-data-platform/src/flow/spine.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/flow/spine.ts",
+    "sha256": "b3f0328d8cbb670a92043a5968ccfe2f859c31802b3f851e513b07e51c8f2ddc"
+  },
+  "platform/industrial-data-platform/src/foundation/blob-protocol.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/blob-protocol.ts",
+    "sha256": "ed943f762a8016f6bd093e7e9acfb2f84c5296133903ff977211b0b258ccd93e"
+  },
+  "platform/industrial-data-platform/src/foundation/canonical.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/canonical.ts",
+    "sha256": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b"
+  },
+  "platform/industrial-data-platform/src/foundation/desk.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/desk.ts",
+    "sha256": "902668c04a8f5c19d5054e549ed977d6a3c9231bdde7e9ac28cde2bea4206f5a"
+  },
+  "platform/industrial-data-platform/src/foundation/fold.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/fold.ts",
+    "sha256": "cfddcbc5684cc9768cdd61449395ab5c0e1dbbc34f0ffa6553b366287b0c5195"
+  },
+  "platform/industrial-data-platform/src/foundation/foundation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/foundation.ts",
+    "sha256": "f58f6f100ce332ba0d8a33ed23c35c036efedf7fec33cfc8bb9f8603110094fe"
+  },
+  "platform/industrial-data-platform/src/foundation/handoff.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/handoff.ts",
+    "sha256": "2187ca73514538d61455e2bf994205ca8c8ae2463a03f095a11ff6275847c86e"
+  },
+  "platform/industrial-data-platform/src/foundation/http.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/http.ts",
+    "sha256": "ec26df0de7bd65433c33b1631002bc856f406cc2f361e164770cd47cb47d0ca4"
+  },
+  "platform/industrial-data-platform/src/foundation/journal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/journal.ts",
+    "sha256": "399eb6b50a5bcaebe9ce77109e928c85a531afb45672d61b5ba382dac69cf854"
+  },
+  "platform/industrial-data-platform/src/foundation/method-field-extract.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/method-field-extract.ts",
+    "sha256": "766720dc96e41ebcb2d19a4078a1cd784f735b9dc7699168bc41bde8cdab7cb5"
+  },
+  "platform/industrial-data-platform/src/foundation/owners.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/owners.ts",
+    "sha256": "9f1728c7356b047b9e0d6ff979f4d72370257ac36e5e2c1ad21c687bb03835ad"
+  },
+  "platform/industrial-data-platform/src/foundation/policy.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/policy.ts",
+    "sha256": "49c6e530f3d6e3cd13bb5cdb6e5c401916bdb77f9afc7f89d16052714161d39e"
+  },
+  "platform/industrial-data-platform/src/foundation/qualification.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/qualification.ts",
+    "sha256": "456feffe4e587fffc765a6afff163a4f30ebb05890c0e063b30686ca062e3095"
+  },
+  "platform/industrial-data-platform/src/foundation/types.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/foundation/types.ts",
+    "sha256": "8e81e4b6d187caf7c1d4f71f9eed1ad4f15c5855aad40d05058344db1a3373fb"
+  },
+  "platform/industrial-data-platform/src/geoai/claim-gate.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/geoai/claim-gate.ts",
+    "sha256": "f2ff77597b22ce79bf0dd68cf6c1eb88d5b5281191f24ab389bb7534ddab6da6"
+  },
+  "platform/industrial-data-platform/src/governance/observation-read-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/governance/observation-read-schema.ts",
+    "sha256": "43668de8038e1067a9e5d5173a536817dbadea2f41462f5f507a0d6e1f05420d"
+  },
+  "platform/industrial-data-platform/src/governance/read-denial-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/governance/read-denial-schema.ts",
+    "sha256": "428f62303d14c0602e8821773f8458d9e30a21ffc3888f47c5f6accab6e6e1a7"
+  },
+  "platform/industrial-data-platform/src/governance/read.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/governance/read.ts",
+    "sha256": "8c9e1d25b52e746e1757b08f4f6c19757f60f89f81db66220636951e690ca60b"
+  },
+  "platform/industrial-data-platform/src/governance/surface-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/governance/surface-schema.ts",
+    "sha256": "ea154089cf1c154f167e9e33363a6ffa563e089d0e8894f7c97a3a6085de26e8"
+  },
+  "platform/industrial-data-platform/src/industrial/authority-design.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/authority-design.ts",
+    "sha256": "ecd9b02619149a04091527eb4e3897428fba89099bec331e836bb6e9da74419a"
+  },
+  "platform/industrial-data-platform/src/industrial/baseline.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/baseline.ts",
+    "sha256": "8cd6608469c303f8f8ed9cb7b1cf39cc54050645e0ddfe2153b2f6bc2ca7e498"
+  },
+  "platform/industrial-data-platform/src/industrial/closure.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/closure.ts",
+    "sha256": "8a6a767599d4a4b6e439f0151b845c4a187be5f3952c4ba51ae9946c5a1320df"
+  },
+  "platform/industrial-data-platform/src/industrial/crosswalk.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/crosswalk.ts",
+    "sha256": "44b68c3f3dd5be65e09879dbf21e071c6ceec2daf5db826d99a9683b9fe96db6"
+  },
+  "platform/industrial-data-platform/src/industrial/custody-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/custody-rehearsal.ts",
+    "sha256": "1dfb9b96dd92f413b582f4dfa20d7b49bcf48d4c9b378fc18ba40f402b594e9a"
+  },
+  "platform/industrial-data-platform/src/industrial/domain.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/domain.ts",
+    "sha256": "5a834d3e765736ebb190fde8ccbec6802850766a941c2112d52214c9410f4aa0"
+  },
+  "platform/industrial-data-platform/src/industrial/materials-adapter.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/materials-adapter.ts",
+    "sha256": "1b8ceeb5ca8eedc2104b238154fb24b9072a4062051fc0bc86db707ca51909bb"
+  },
+  "platform/industrial-data-platform/src/industrial/migration.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/migration.ts",
+    "sha256": "03065e857b9c46412db75c4d3a658b9299e1df9c059495b3f20f702c078b8441"
+  },
+  "platform/industrial-data-platform/src/industrial/operating-contract.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/operating-contract.ts",
+    "sha256": "0f72d225fb943042f8db2acbd5cb878fcc9e774198ca54b8d20b6a066c0ac660"
+  },
+  "platform/industrial-data-platform/src/industrial/production-boundary.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/production-boundary.ts",
+    "sha256": "3d3b7b94d0c03a0217fce91f4e7810b5a6955c6fcdd335a1187dc297cb10d13d"
+  },
+  "platform/industrial-data-platform/src/industrial/report.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/report.ts",
+    "sha256": "a4b79e4781afc3c80ab06bd1370deb60640ef8c81c2003156f1ba8c8a03bf5fa"
+  },
+  "platform/industrial-data-platform/src/industrial/storage-design.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/storage-design.ts",
+    "sha256": "466ead535070e38ccd78a81566aa2112738de4e17dee2af435317681ffde6614"
+  },
+  "platform/industrial-data-platform/src/industrial/transport-adapter.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/transport-adapter.ts",
+    "sha256": "8f8393fedef87e2e3c77426c5da73b6caf6f878e62a7fa9f8a28b63e089bd9a2"
+  },
+  "platform/industrial-data-platform/src/industrial/v8-gate.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/v8-gate.ts",
+    "sha256": "b35ecad299400f6c84815f21e2637907f5e58b325e0db11009ed2ae0df98d346"
+  },
+  "platform/industrial-data-platform/src/industrial/workload.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/industrial/workload.ts",
+    "sha256": "c448a350665096a05d5a1908f4f489f29db73b45ff8986e638ac4f3ea9263075"
+  },
+  "platform/industrial-data-platform/src/lib/utils.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/lib/utils.ts",
+    "sha256": "14300d758170c270c75b057f38fedb3793a5920ea872f0477e29fb131185e8a7"
+  },
+  "platform/industrial-data-platform/src/logistics/booking-handoff.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/booking-handoff.ts",
+    "sha256": "f833d99f41a5e74af225e6a8fd12b3ec5fd2ba84569a49c1602979d70cc167f4"
+  },
+  "platform/industrial-data-platform/src/logistics/carrier-safer.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/carrier-safer.ts",
+    "sha256": "40c6ebc5e61ac90d2c101d46f901b6417123fb3b85686d0f297e7e8842184596"
+  },
+  "platform/industrial-data-platform/src/logistics/cooperative-fleet.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/cooperative-fleet.ts",
+    "sha256": "892ad72055ae211d24fa4ee4c4674217eb9ea9582db278af424c1fde8844b632"
+  },
+  "platform/industrial-data-platform/src/logistics/donor-risk.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/donor-risk.ts",
+    "sha256": "b6a0c0b688d02909748b7a3a0ebf00616794341441df3f2995a1711504fe7bdc"
+  },
+  "platform/industrial-data-platform/src/logistics/fleet-dispatch.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/fleet-dispatch.ts",
+    "sha256": "99589aaaee5331a80164f02af20cf5c3b6bdf508cca88c867efb34cd5b748cc3"
+  },
+  "platform/industrial-data-platform/src/logistics/freight-eta.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/freight-eta.ts",
+    "sha256": "ea85a0d46c1328842ca2e8c8d00de8e406adb64df44157427b936d17284f3528"
+  },
+  "platform/industrial-data-platform/src/logistics/freight-portfolio.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/freight-portfolio.ts",
+    "sha256": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412"
+  },
+  "platform/industrial-data-platform/src/logistics/imagery-qualification.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/imagery-qualification.ts",
+    "sha256": "4ad97422fed5c25b7340af7c10e2a749927c8bd1d25a7005945c3b0861956aa1"
+  },
+  "platform/industrial-data-platform/src/logistics/margin.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/margin.ts",
+    "sha256": "27dfec79b9af9b52ede4ac3cd3a6811f5d32cd0627b6b9e8dd301ad00808f60e"
+  },
+  "platform/industrial-data-platform/src/logistics/model.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/model.ts",
+    "sha256": "28000f8777e135ca244f166ee8efc032542f814c3e5eafcfbcfb3ca79d56e438"
+  },
+  "platform/industrial-data-platform/src/logistics/money.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/money.ts",
+    "sha256": "d363f5bb4ec0162738a2145c39f9cb0708ebae852d3443ffc05cfb7aee4f9b65"
+  },
+  "platform/industrial-data-platform/src/logistics/movement-evidence.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/movement-evidence.ts",
+    "sha256": "a6f4d4888caf7ae34bead70ca8a2881165bacdbc51b015c01d95105d2319d1b6"
+  },
+  "platform/industrial-data-platform/src/logistics/route-search.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/route-search.ts",
+    "sha256": "5b1ca0a9e68bed0e20968d46943c37c06f5bf1a00030f7d83849473e791b68a8"
+  },
+  "platform/industrial-data-platform/src/logistics/terminal-event-simulation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/terminal-event-simulation.ts",
+    "sha256": "ab7bcbd5aa7f75712c3f242ed7158ac8191446d4ba61bb0e571889ad7cf9d0fb"
+  },
+  "platform/industrial-data-platform/src/logistics/truck-replay.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/truck-replay.ts",
+    "sha256": "c791faac2024499b92f1ee747889e78ae55b1f15150a7f0793425a38a5b9409d"
+  },
+  "platform/industrial-data-platform/src/logistics/vehicle-routing.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/vehicle-routing.ts",
+    "sha256": "b194acacf668c46ad35812bf4f1426955be93cd2de5c115dca3ba0d08551ffe6"
+  },
+  "platform/industrial-data-platform/src/logistics/vessel-domain.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/vessel-domain.ts",
+    "sha256": "e27740b8bb374846ff6dfb71c16e80688b23552ce061bc334b00182443913fd9"
+  },
+  "platform/industrial-data-platform/src/logistics/wind-route.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/wind-route.ts",
+    "sha256": "1c64987e9427e549d3c8458ebe2a039162020d569033ae7dcb4d04c9da40498b"
+  },
+  "platform/industrial-data-platform/src/logistics/workflow.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/workflow.ts",
+    "sha256": "dbf004e7960dab0762eaa031e22766b7802741147e28d99b4b184d23d66a7482"
+  },
+  "platform/industrial-data-platform/src/mathematics/contract.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/mathematics/contract.ts",
+    "sha256": "82bb6c634cfd005b60679969bb94615b6260d5aab228932f0d0bea811f755057"
+  },
+  "platform/industrial-data-platform/src/mathematics/govern.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/mathematics/govern.ts",
+    "sha256": "af4d19168895c42485dadf825ca0cdea83890aaffc5cb808e30755533d1936bc"
+  },
+  "platform/industrial-data-platform/src/mathematics/laws.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/mathematics/laws.ts",
+    "sha256": "13314ce727ade1b27e7504351a92a81c2892acc9cb112460718b1b4a6940c949"
+  },
+  "platform/industrial-data-platform/src/mathematics/obligations.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/mathematics/obligations.ts",
+    "sha256": "9a02e7650ad81ede98191dfe478813c65dfc7df0c6e1aa3b162fb0cf753cce8a"
+  },
+  "platform/industrial-data-platform/src/mathematics/structures.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/mathematics/structures.ts",
+    "sha256": "d86eddde4afdc67d31d22792bedb6a854c4926bd218a39ee352bd671fcae9447"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-bridge-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-bridge-rehearsal.ts",
+    "sha256": "193ce75e97836d5c4ba2d5d53e7ff60308b9e5e486eb3fcc6609450954a9c08f"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-broker.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-broker.ts",
+    "sha256": "424c4e0f4df4666cf07c9e5ac173e239364d628622d52f79294437b847daa0ac"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-capture.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-capture.ts",
+    "sha256": "c5dcee1a15370e5c2744b0e7a116078332bd3bf3bb477f7b12e3d1654fc3b8cd"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-control.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-control.ts",
+    "sha256": "96dbd5413899fd40b10e5994061e0fbe605ee7092e6734da53b9407abc94ea1c"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-controller.ts",
+    "sha256": "1ad02bb470bd3a958944365662434a537bcee6fdeab9fcdb3bbbf645243070a1"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-extractors-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-extractors-rehearsal.ts",
+    "sha256": "066e6902e8397824749390c214f6e6d95dc9805e5049cbe08c78fe99acba6683"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-fixture.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-fixture.ts",
+    "sha256": "708ce11474c7b0e55c5a3ee4aea562e24fb85f22b78580f9347cf141c8b992f2"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-plans-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-plans-rehearsal.ts",
+    "sha256": "474f8b6ea6f1c4fa4caad4ddd0fdeb52639e2fe799740fc04259e6339bc355be"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-plans.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-plans.ts",
+    "sha256": "74837bb5d5dcadc0e9fbad5e19cb4df9b4bb4559ad88dc571888fab27649197f"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-schema.ts",
+    "sha256": "ffd19e738f7fc29d55bb98de306635c469779b54de621dcff0a8c79cd490a575"
+  },
+  "platform/industrial-data-platform/src/pilot/acquisition-science-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/acquisition-science-rehearsal.ts",
+    "sha256": "1ba90c2cf3d91fe1d96ad6dbbd5ebe6628504eff013f8004aeca8d6c910364f2"
+  },
+  "platform/industrial-data-platform/src/pilot/approval.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/approval.ts",
+    "sha256": "bae1fb15c3c4eb27420c16d3848a95fde4bfd7fce31b322cde101c1532605ad4"
+  },
+  "platform/industrial-data-platform/src/pilot/auth.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/auth.ts",
+    "sha256": "5a4d2f95118adb9680390513b9e70761c00556a8d9b943500adac2cb6445b971"
+  },
+  "platform/industrial-data-platform/src/pilot/build-image-inputs.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/build-image-inputs.ts",
+    "sha256": "5d0a265e90425007dc15bf39fe75437309ffb971d4e92c7c1276a8de46d88068"
+  },
+  "platform/industrial-data-platform/src/pilot/carrier-safer-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/carrier-safer-rehearsal.ts",
+    "sha256": "34ffeed9f4fc6d36b76d3083cd3eff783c2689f7d450a76c757db8323dd7cf1a"
+  },
+  "platform/industrial-data-platform/src/pilot/catalog-request-profile.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/catalog-request-profile.ts",
+    "sha256": "7d989e2bf6d7ece236d1627f3f599d3b2dfe18d4c61cc2e042a186c4ed461b09"
+  },
+  "platform/industrial-data-platform/src/pilot/compute-energy.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/compute-energy.ts",
+    "sha256": "2055e1744ca4dcf148c28968f7bf92ce3c603dd5e133ba2567abbc4daa7472bb"
+  },
+  "platform/industrial-data-platform/src/pilot/config.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/config.ts",
+    "sha256": "b2e49257301d0308d625c56f66e92c6456732f64d4fc2e23bdb312fe25f06f6f"
+  },
+  "platform/industrial-data-platform/src/pilot/cooperative-fleet-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/cooperative-fleet-rehearsal.ts",
+    "sha256": "1b5c85a9cc027ec0116c2d022d0aa11737c5548e1ea77f27e76eb4e7546696c0"
+  },
+  "platform/industrial-data-platform/src/pilot/correction-impact-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/correction-impact-rehearsal.ts",
+    "sha256": "46a78dd6b2e5268701144d0b96b97faceb89f4c7d4d6c9bd1978e8f8c08c2583"
+  },
+  "platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+    "sha256": "622034363151ff3d581acd48e6980b8d5a4df2e789f2e22864b10ef795544214"
+  },
+  "platform/industrial-data-platform/src/pilot/corridor-workflow-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/corridor-workflow-schema.ts",
+    "sha256": "5f4bbb8eeafaacafbd43a43d01b46a0b72dfa02705381e0a5ed732f97464cf4f"
+  },
+  "platform/industrial-data-platform/src/pilot/corridor-workflow.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/corridor-workflow.ts",
+    "sha256": "8fbe1ca23b67520c89da18ef8607289aa83d70a1052ae601dce41d917bae3a2a"
+  },
+  "platform/industrial-data-platform/src/pilot/cost-control.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/cost-control.ts",
+    "sha256": "6bd729835cd3331eaa3cb8fe99df42604deb71c812e46e670de6e83ce846c823"
+  },
+  "platform/industrial-data-platform/src/pilot/domain-instrumentation-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/domain-instrumentation-rehearsal.ts",
+    "sha256": "5d208bda7b5be07d4bc2cfcc138af523a2096d923d97152627909199d15145e5"
+  },
+  "platform/industrial-data-platform/src/pilot/durable-workflow.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/durable-workflow.ts",
+    "sha256": "a281b34c495e7d718fd6ddc17e0cb23fc5fa981d154076001f1e62d8e4f58790"
+  },
+  "platform/industrial-data-platform/src/pilot/dynamics-reference-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/dynamics-reference-rehearsal.ts",
+    "sha256": "2fb71dc074b5da9e5f3c17ab6715cd408d78e0150751309b7d266fe3966b1e32"
+  },
+  "platform/industrial-data-platform/src/pilot/estimation-instrumentation-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/estimation-instrumentation-rehearsal.ts",
+    "sha256": "4f4905880dc95651f0c4d6e3cece8fab76f18e30fbbd2ce384ad9d827130a8e4"
+  },
+  "platform/industrial-data-platform/src/pilot/facility-render-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/facility-render-rehearsal.ts",
+    "sha256": "527ea978a4507d53a53e7a31e08e002f6ff77f91d9e1f7a488b9e8b37efaeef6"
+  },
+  "platform/industrial-data-platform/src/pilot/freight-eta-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/freight-eta-rehearsal.ts",
+    "sha256": "17ac302bc92bf6d84b071e77e5d15e890e37de0f2b54de4d38aed6d1a111ee70"
+  },
+  "platform/industrial-data-platform/src/pilot/geometry-instrumentation-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/geometry-instrumentation-rehearsal.ts",
+    "sha256": "13ba3b4044d72fcc3b64ed6ea335220838e38b437c4baa78bf85bce44cca0427"
+  },
+  "platform/industrial-data-platform/src/pilot/geospatial-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/geospatial-rehearsal.ts",
+    "sha256": "be59e9783830daff80d5025eff9b93dbaa8ef9836bbe0e0679644b9b2300432f"
+  },
+  "platform/industrial-data-platform/src/pilot/geospatial-toolkit-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/geospatial-toolkit-rehearsal.ts",
+    "sha256": "50293bc694439d1088d84d2da0f86fce473cba34f5758c2721d9fcc7d96f735a"
+  },
+  "platform/industrial-data-platform/src/pilot/governed-compute.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/governed-compute.ts",
+    "sha256": "a04e178d0ecf72f7183f35c1d4d10445ec9b2cdf16d869b29992aacf4d48d917"
+  },
+  "platform/industrial-data-platform/src/pilot/governed-write.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/governed-write.ts",
+    "sha256": "d9147c7a1baba31d6d8b275eacfc3200c6ab87ab75b3ea923ef32dbb6882f812"
+  },
+  "platform/industrial-data-platform/src/pilot/graph-dynamics-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/graph-dynamics-rehearsal.ts",
+    "sha256": "c6389faf2290ee7efb656cb5e718a6787b6b8b3d8fbd12e597b18ba4fd6fccec"
+  },
+  "platform/industrial-data-platform/src/pilot/image-scan-report.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/image-scan-report.ts",
+    "sha256": "b94cfc0bb4163c0be16273c4167e0c1d3da5182c5b9f9a148ded360425071ed8"
+  },
+  "platform/industrial-data-platform/src/pilot/instrument-exchange-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/instrument-exchange-rehearsal.ts",
+    "sha256": "22901913020c9a650f4ec1a08ae16dbeffbb16d0846fd18d8844f22f979a2688"
+  },
+  "platform/industrial-data-platform/src/pilot/instrument-replay-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/instrument-replay-rehearsal.ts",
+    "sha256": "36f01f2eade6559bae528b40823f2b57082f7a06b8af690fcc70e53f0d95ad06"
+  },
+  "platform/industrial-data-platform/src/pilot/instrument-replay.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/instrument-replay.ts",
+    "sha256": "009cfcb9a88bd8c591ae37700693eec90fc9f575e07a3936ac5c1adb7cbc5d9a"
+  },
+  "platform/industrial-data-platform/src/pilot/instrument-workflows-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/instrument-workflows-rehearsal.ts",
+    "sha256": "3f26bc4a1b81dedf6e08a9a77c8d143b9f1db34fb7fae24d1de29a92ef446f60"
+  },
+  "platform/industrial-data-platform/src/pilot/instrument-workflows.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/instrument-workflows.ts",
+    "sha256": "c6aa0f9bbe89224db32fe09d2da1e994a2812b28775c7b6e4d38b3fcf437b750"
+  },
+  "platform/industrial-data-platform/src/pilot/instrumentation-investigation-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/instrumentation-investigation-rehearsal.ts",
+    "sha256": "fa4112eb1062faee146506ba0bbcd2d9e19ef72ff9357e275000119bab1254fc"
+  },
+  "platform/industrial-data-platform/src/pilot/instrumentation-investigation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/instrumentation-investigation.ts",
+    "sha256": "7def63102c87d6e022be8989d7b7221a9d47b1038cab76522cefe4dbe30367da"
+  },
+  "platform/industrial-data-platform/src/pilot/julia-covariance.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/julia-covariance.ts",
+    "sha256": "8dc238adf8b860cf869d047be4b5eff0e2c1a7f3c5d4877469d68df986054d0b"
+  },
+  "platform/industrial-data-platform/src/pilot/kernel-executor.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/kernel-executor.ts",
+    "sha256": "23ffc1a64cd575903f6ea22de5f028c19739fb1d5d941a5f410ee4b0416d10b8"
+  },
+  "platform/industrial-data-platform/src/pilot/lifecycle.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/lifecycle.ts",
+    "sha256": "6f409eeecc1186656f7959d9b712cd2ea66ee4d6a94b7927491d31cda34a5d17"
+  },
+  "platform/industrial-data-platform/src/pilot/local-docker.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/local-docker.ts",
+    "sha256": "ea751b76d95bc8c22172a2698273c25a6dbfba6718cbff2a46492d76142b93e4"
+  },
+  "platform/industrial-data-platform/src/pilot/local-release-attestation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/local-release-attestation.ts",
+    "sha256": "ca0efc524229b7e51a5c3fc9941e93bf52a112349b6d2376d75dc0418d74118b"
+  },
+  "platform/industrial-data-platform/src/pilot/logistics-instrumentation-example.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/logistics-instrumentation-example.ts",
+    "sha256": "8e68745a1a02f4add0cf06d02921071f712c3e080b6088f9de28cddf5b10ae5e"
+  },
+  "platform/industrial-data-platform/src/pilot/manifold-geometry-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/manifold-geometry-rehearsal.ts",
+    "sha256": "6eb9b120067c7f0c5dfb9ec393a9afc9d8229a06583faffa69dd21541857ba9b"
+  },
+  "platform/industrial-data-platform/src/pilot/measurement-instrumentation-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/measurement-instrumentation-rehearsal.ts",
+    "sha256": "2a26f36c609ffafc3808514607f271043c10e8804aebaba4a017e3945ebffb85"
+  },
+  "platform/industrial-data-platform/src/pilot/native-modules-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/native-modules-rehearsal.ts",
+    "sha256": "377b3fe1026280e583aa7899d8b0120b98fd847b49f5c64e1a78c27e8e30afdc"
+  },
+  "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/node-kernel-process.ts",
+    "sha256": "e8445a862d13a57725196a1f60791de5b78197515b8f81d3f8c6e24035d32334"
+  },
+  "platform/industrial-data-platform/src/pilot/object-store.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/object-store.ts",
+    "sha256": "b963bcff2a122d0e7edf8bd033070511b03f58c274c57fa976d17f36b0a0bc24"
+  },
+  "platform/industrial-data-platform/src/pilot/operations-compute.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/operations-compute.ts",
+    "sha256": "50e87cf0a1c7dcc918ae9e192f6cc23d9dba0f0a1003081b60b2223f871aad21"
+  },
+  "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+    "sha256": "343b71e6cecc7099efb2b900fa3bd124c89ec16777c0e326f42e44a20a36f6bb"
+  },
+  "platform/industrial-data-platform/src/pilot/process-guardian.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/process-guardian.ts",
+    "sha256": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970"
+  },
+  "platform/industrial-data-platform/src/pilot/rational-reconciliation-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/rational-reconciliation-rehearsal.ts",
+    "sha256": "f174171fb803b63297cb7a683d5bececcaaeaa6cc73e60b5c44be051d766e89f"
+  },
+  "platform/industrial-data-platform/src/pilot/read-denial.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/read-denial.ts",
+    "sha256": "05affb235619cb0a877728a86d3e91803b6af88d1299fecb7f9d52512cf3a32a"
+  },
+  "platform/industrial-data-platform/src/pilot/read-policy.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/read-policy.ts",
+    "sha256": "18cf99759ccff3298f55501b5255b5d6bb2c448539e21bf6baf6f01d964dc68d"
+  },
+  "platform/industrial-data-platform/src/pilot/rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/rehearsal.ts",
+    "sha256": "84e82ee20d1652dcdb89ae795424497927759588924594a87e43084e441ff4a4"
+  },
+  "platform/industrial-data-platform/src/pilot/release-artifacts.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-artifacts.ts",
+    "sha256": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916"
+  },
+  "platform/industrial-data-platform/src/pilot/release-bundle.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-bundle.ts",
+    "sha256": "3b2c445cef2bb05f4eba3a03f8d545177ef79d3932770f8464190e81bfcd8635"
+  },
+  "platform/industrial-data-platform/src/pilot/release-image-map.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-image-map.ts",
+    "sha256": "baa57bf8e745a34eb9c7d6490dd288f7c7a12bdcdd8b4530e4f13692ad4a52a2"
+  },
+  "platform/industrial-data-platform/src/pilot/release-inventory.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-inventory.ts",
+    "sha256": "74e0e1fdef96ff98bc113229daff16a2f2c966f8a6ce9db80d614679c7df2597"
+  },
+  "platform/industrial-data-platform/src/pilot/release-launch.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-launch.ts",
+    "sha256": "7c0ada765b90ee72b998f66a0ce7aecddd20f0e5616c3f4b61a77f76240cc1fb"
+  },
+  "platform/industrial-data-platform/src/pilot/release-lock-file.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-lock-file.ts",
+    "sha256": "39ce8547283a0036a85704fd076aae3d83d1cd8c11eee7fcccf8d04b26288193"
+  },
+  "platform/industrial-data-platform/src/pilot/release-readiness.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-readiness.ts",
+    "sha256": "1873cbf534fe7be10f12f0f3aabfeac315b7bab3d6b5a269b344ec0b3c64498c"
+  },
+  "platform/industrial-data-platform/src/pilot/release-source.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/release-source.ts",
+    "sha256": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0"
+  },
+  "platform/industrial-data-platform/src/pilot/request-json.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/request-json.ts",
+    "sha256": "77321b81ba6c8b80fd08617addea2db1345d104d5482d67dfe6e83fed72691d4"
+  },
+  "platform/industrial-data-platform/src/pilot/restore-release-custody.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/restore-release-custody.ts",
+    "sha256": "334fa07ac1376da08f3ca9931e5a7016b933c2217a53064380db67fa61e599f6"
+  },
+  "platform/industrial-data-platform/src/pilot/review-state-sql.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/review-state-sql.ts",
+    "sha256": "4e993c597070f626aa2952c9819039266fb086de7d4bbb6e355a6d03b476e93f"
+  },
+  "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/runtime-handlers.ts",
+    "sha256": "bfd13515bf070ffc47bba4ff8f9d3631dd44dc5b4a167d17f6cd9f7f7a2d12c7"
+  },
+  "platform/industrial-data-platform/src/pilot/scientific-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/scientific-rehearsal.ts",
+    "sha256": "745e03991ece8156d5e695495ae29e2fb664fc37c79dc2e6c658e4f1ed235ff0"
+  },
+  "platform/industrial-data-platform/src/pilot/shadow.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/shadow.ts",
+    "sha256": "2e31e842da4b198dd09b3e8bd6c02406ebf01b313ae7940a371232879864183c"
+  },
+  "platform/industrial-data-platform/src/pilot/ship-replay-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/ship-replay-rehearsal.ts",
+    "sha256": "99f66fc2774a6dcd9d95cd3bbaa0a20f1d7a7bbfef63b0c81af2f56286679175"
+  },
+  "platform/industrial-data-platform/src/pilot/strict-json.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/strict-json.ts",
+    "sha256": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514"
+  },
+  "platform/industrial-data-platform/src/pilot/surface-read.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/surface-read.ts",
+    "sha256": "6530335151fc4248024a22ae64866e81d5788c9883697972d92e4f368d921e96"
+  },
+  "platform/industrial-data-platform/src/pilot/telemetry-analysis-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/telemetry-analysis-rehearsal.ts",
+    "sha256": "1e5da7f583638764545b0b8cda4cdc808064db808941f98908e415bbf5599b5b"
+  },
+  "platform/industrial-data-platform/src/pilot/telemetry-analysis.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/telemetry-analysis.ts",
+    "sha256": "abb70c2bf6d317c4b0cc31a6493e0441e19d7ab487b51067165b46ff7a2e5ebe"
+  },
+  "platform/industrial-data-platform/src/pilot/telemetry.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/telemetry.ts",
+    "sha256": "435b1863b754a26ba7fce2d55131d466dc1e95c786b0673657036d0cc11bbcf0"
+  },
+  "platform/industrial-data-platform/src/pilot/topology-analysis-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/topology-analysis-rehearsal.ts",
+    "sha256": "e90c3b58175c7baff31b188a5e92ddc20ffbb0aa3c55845051f3a2df3ad0a027"
+  },
+  "platform/industrial-data-platform/src/pilot/vessel-domain-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/vessel-domain-rehearsal.ts",
+    "sha256": "2c9985991d3327c744289af8b222a436a162fd24ef3e6ac784502a4596ca6f22"
+  },
+  "platform/industrial-data-platform/src/pilot/wind-route-rehearsal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/wind-route-rehearsal.ts",
+    "sha256": "c21151152115d5f0bdc3e46694431cf488ac13a85febac7e4ae8c9234458788a"
+  },
+  "platform/industrial-data-platform/src/pilot/workflow-broker.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/workflow-broker.ts",
+    "sha256": "90459fc55368be0859e7f855eebe50fffe9ff3b2a2a4569fb88aabc18f98fbf1"
+  },
+  "platform/industrial-data-platform/src/pilot/workflow-compute-binding.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/workflow-compute-binding.ts",
+    "sha256": "6150e9a903d46103e1bf559ab9070e21be55c3ac83232486a56b06ab06d49013"
+  },
+  "platform/industrial-data-platform/src/pilot/workflow-controller.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/workflow-controller.ts",
+    "sha256": "2e92f5708a8430f573b5417010d272502d9e845e1ad909e2b78c9ee16a5e3bb9"
+  },
+  "platform/industrial-data-platform/src/pilot/workflow-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/workflow-schema.ts",
+    "sha256": "d6304ac0fb0ab4c2a1d2eb0976f390d83d355fa74cf133002aff3f7b7076c050"
+  },
+  "platform/industrial-data-platform/src/platform/adapters.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/adapters.ts",
+    "sha256": "88e476b2f7a94fcc8727db9838ef2145bcf40b43a4c0ffcefb10bc592d92700b"
+  },
+  "platform/industrial-data-platform/src/platform/contracts.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/contracts.ts",
+    "sha256": "892225f73a89127d6f6401c8a9e093fcbdee362fc2c1a380b67db4716e68eaf3"
+  },
+  "platform/industrial-data-platform/src/platform/control-protocol-systems.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/control-protocol-systems.ts",
+    "sha256": "6e840439f3314573f88d482fa6feb7e0eb987d01891d89f4de759edb3cdc07c1"
+  },
+  "platform/industrial-data-platform/src/platform/coverage.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/coverage.ts",
+    "sha256": "db8a6931b8610c21023cac02bd88264e06e97b3040523fd18a36885529088737"
+  },
+  "platform/industrial-data-platform/src/platform/data-stamp.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/data-stamp.ts",
+    "sha256": "868f6a95f82f5be22686efff4b65202ba785bc84dc4d10ef8bcfac1d1ab8841e"
+  },
+  "platform/industrial-data-platform/src/platform/datum-shift.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/datum-shift.ts",
+    "sha256": "3262338f2c04e96689e173f72251afc053077e96ac7ab41e4d3587ef741b4110"
+  },
+  "platform/industrial-data-platform/src/platform/eop.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/eop.ts",
+    "sha256": "3bad734e76c14804112a394a75939b12c5dfa2054282f25ab47cce0eec48a272"
+  },
+  "platform/industrial-data-platform/src/platform/eu-canada-catalog.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/eu-canada-catalog.ts",
+    "sha256": "8ea64d2bb73bd5e6d5ba9c023db774f055296397f7d9eb5a8c76ac1152bfa822"
+  },
+  "platform/industrial-data-platform/src/platform/freight-maritime-sources.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/freight-maritime-sources.ts",
+    "sha256": "2b01a5ec3c83fd5746421329c9dc0724c7807d97f090c1c11e1626481a72981f"
+  },
+  "platform/industrial-data-platform/src/platform/ggto.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/ggto.ts",
+    "sha256": "36ddfaf868239dd336e097bd5a5807d6b73707cf15ffff5f0e706e1b6fa740ba"
+  },
+  "platform/industrial-data-platform/src/platform/grid-compatibility.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/grid-compatibility.ts",
+    "sha256": "e29121b67310e3188608089d2fb67d28046000335b8a967087938407059f1731"
+  },
+  "platform/industrial-data-platform/src/platform/identity.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/identity.ts",
+    "sha256": "68caf812768eb495c61657a0a54ed92c4c63eadad16aa66970e492b5aed0ca26"
+  },
+  "platform/industrial-data-platform/src/platform/inventory.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/inventory.ts",
+    "sha256": "dd987f5988552247e676eddd72087951851d561a186f4a37a8ad8098bd528ae2"
+  },
+  "platform/industrial-data-platform/src/platform/lonlat-adapter.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/lonlat-adapter.ts",
+    "sha256": "8667242f7650c3d0c0f869d0e14a938bdbdaa943fe9a1b3e6cf6d06e5c4d9766"
+  },
+  "platform/industrial-data-platform/src/platform/native-domain-sources.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/native-domain-sources.ts",
+    "sha256": "0f317f7ba064f351e09dcfc45bc796aaadc8e72268d2d4d517e5e52d1de090c2"
+  },
+  "platform/industrial-data-platform/src/platform/navigation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/navigation.ts",
+    "sha256": "3347b9dbbd0841f84af32789ac49d383e23009653a251fdbb43e6777194d90bf"
+  },
+  "platform/industrial-data-platform/src/platform/orbital.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/orbital.ts",
+    "sha256": "a30539fd82bf20e31514575b4abe91877d36e8439e1905fb9d6b5626fbcd5bd9"
+  },
+  "platform/industrial-data-platform/src/platform/pipeline.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/pipeline.ts",
+    "sha256": "356cd77ca4a0dbf1113b854d5a011c1026fb3fa19273757bc650db14453eecfb"
+  },
+  "platform/industrial-data-platform/src/platform/recorded-observation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/recorded-observation.ts",
+    "sha256": "435694e2dfdf06c8d0d5bdba58556408aaf58cdccc2ac8c63d8aeacd67a07c7e"
+  },
+  "platform/industrial-data-platform/src/platform/reference-definition.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/reference-definition.ts",
+    "sha256": "54926999c4c9bcf92a7fdbba1854ea556d928e170b21139d5f12799ee3addb66"
+  },
+  "platform/industrial-data-platform/src/platform/run-completion.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/run-completion.ts",
+    "sha256": "a25ad817760edb82b961fe1f045dae6eb9754be4403e1c779ef48d89b9a5442c"
+  },
+  "platform/industrial-data-platform/src/platform/runtime.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/runtime.ts",
+    "sha256": "4806e1652438298e7c0425a9ed0ef900864c8fb52e6ec8e17673c253e054429d"
+  },
+  "platform/industrial-data-platform/src/platform/schedule.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/schedule.ts",
+    "sha256": "c9ed230e0c9a3e4dd569ac796d57a8bdfcab7e19bcbb16ff4bc9699358b41fbd"
+  },
+  "platform/industrial-data-platform/src/platform/siblings.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/siblings.ts",
+    "sha256": "d34715e097d73d5f394de8928389afc36e97df6d25693ee29178ddfa72290ad9"
+  },
+  "platform/industrial-data-platform/src/platform/source-policy.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/source-policy.ts",
+    "sha256": "a31e388445defa3ea444038d85bb8bff2f6346676beeab77bef983536079d21e"
+  },
+  "platform/industrial-data-platform/src/platform/spatial-artifacts.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/spatial-artifacts.ts",
+    "sha256": "c899cbc299036544eb2bb5a8eadebf2c686f58d10be79f53c79ab91e878c9a1c"
+  },
+  "platform/industrial-data-platform/src/platform/spatial-build.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/spatial-build.ts",
+    "sha256": "50b2e6883cbc40a3a924d7b8ea9e34c021d9450f18ba849eb8132483af0c3dcd"
+  },
+  "platform/industrial-data-platform/src/platform/spatial-planner.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/spatial-planner.ts",
+    "sha256": "307a8269814fc3f9533521422ac7abd6297d46d1bb9021f136c8b5ebffaa45f2"
+  },
+  "platform/industrial-data-platform/src/platform/spatial-registry.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/spatial-registry.ts",
+    "sha256": "60e38c17be3e56931ec048e77c4be0f32b53e019ed94650ef0e3acb731140d5f"
+  },
+  "platform/industrial-data-platform/src/platform/spatial.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/spatial.ts",
+    "sha256": "698e21a4ffbd5a4ca7a03c410a5d74e926b3dac881d417bd7a8504a394ddfaeb"
+  },
+  "platform/industrial-data-platform/src/platform/system.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/system.ts",
+    "sha256": "b7bc2ef33dcaf9cff0baf6d8021b522fb04ddb449a26661a6da0b89a5ee56288"
+  },
+  "platform/industrial-data-platform/src/platform/time-scale.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/time-scale.ts",
+    "sha256": "fa13927b3b8eab37cc510912496a0f9bd9747e9f1dc25e58c309fa0464bba2e5"
+  },
+  "platform/industrial-data-platform/src/platform/transformation-receipt.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/transformation-receipt.ts",
+    "sha256": "d54e7c81343912ad869becf1407b55b97373b84f135ffbad3d44ba9417451efb"
+  },
+  "platform/industrial-data-platform/src/platform/transport.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/transport.ts",
+    "sha256": "924c56c307678fe47882085001063c00237af20618260aaacfdb4e6fe387fdc0"
+  },
+  "platform/industrial-data-platform/src/platform/wls.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/platform/wls.ts",
+    "sha256": "4d6c46cc226468d55982bae803beb4e265afd7ed3445ca7896b69357200803b9"
+  },
+  "platform/industrial-data-platform/src/presentation/offering.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/presentation/offering.ts",
+    "sha256": "e89e77a59d2e65b847344b7ebabdc9777470b30b649b169ee9b2db95c7a9b37e"
+  },
+  "platform/industrial-data-platform/src/presentation/review.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/presentation/review.ts",
+    "sha256": "0b236040b7c387156409eb5dcf38c2356d5d79d5b10846517c03b8b1d387ab95"
+  },
+  "platform/industrial-data-platform/src/products/corrections.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/corrections.ts",
+    "sha256": "952dcfe8ddad284831ace809bfec7b722ed6c467b6c7e3b18b26c4a942791a28"
+  },
+  "platform/industrial-data-platform/src/products/delivery.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/delivery.ts",
+    "sha256": "ae64159d263c5c056110524b09b5979ab19fb8f33fbba53a434c9549b8645123"
+  },
+  "platform/industrial-data-platform/src/products/dossier.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/dossier.ts",
+    "sha256": "800ce1a5f8cd7dd42ee255485a4e319790ade119f4d97b3b3c83388f34ef6f6b"
+  },
+  "platform/industrial-data-platform/src/products/exposure.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/exposure.ts",
+    "sha256": "171a23c6bbc1a76588fbb3fc82af30422b581b3ed934872f520ddd75434f3c64"
+  },
+  "platform/industrial-data-platform/src/products/findings.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/findings.ts",
+    "sha256": "e74a8eaddc179076632901dd190779528b94869692b0657eb63e7bc98d1526d9"
+  },
+  "platform/industrial-data-platform/src/products/matrix.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/matrix.ts",
+    "sha256": "61ff36e8aa47045e1a552ebdbeeead5ad45bf7e935a174870e007befd41a8ba9"
+  },
+  "platform/industrial-data-platform/src/products/movement.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/movement.ts",
+    "sha256": "8e9aafe63b87de648c4e56e20865f1e27de6b2901ff08a55159708f2fe9bcbf6"
+  },
+  "platform/industrial-data-platform/src/products/package-custody.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/package-custody.ts",
+    "sha256": "761a9f148c9e5846fe1817339273158e2e8c224b07dc8c8da082266291ebfab8"
+  },
+  "platform/industrial-data-platform/src/products/report.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/report.ts",
+    "sha256": "5dcfef7113411180ad168cc1022dfeb5b8191d25e42622d4ace96763d2660c94"
+  },
+  "platform/industrial-data-platform/src/products/schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/products/schema.ts",
+    "sha256": "e667d0a315282725acb0ff48dde1358d83861abfe3fced835cca0b12fbf8f966"
+  },
+  "platform/industrial-data-platform/src/scaling/attempt-history.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/attempt-history.ts",
+    "sha256": "ceca5385216c977c7a0d592fd3035713ae56dac397b73d7b696e2495bb8b521b"
+  },
+  "platform/industrial-data-platform/src/scaling/attempt-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/attempt-schema.ts",
+    "sha256": "3621f659954375c0ae23798026c0cb4b595352f29fb7f143a0ccfb368a452814"
+  },
+  "platform/industrial-data-platform/src/scaling/catalog.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/catalog.ts",
+    "sha256": "a42591161f934f32ebc619318acb1ec0d8d34f0a3b89bcebf88c04a425ec33cf"
+  },
+  "platform/industrial-data-platform/src/scaling/contracts.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/contracts.ts",
+    "sha256": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599"
+  },
+  "platform/industrial-data-platform/src/scaling/postgres.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/postgres.ts",
+    "sha256": "df515d57b644fdea243b704ddf40116ed179bbeeb874eb354d96e285ebe3fc90"
+  },
+  "platform/industrial-data-platform/src/scaling/queue.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/queue.ts",
+    "sha256": "bd339d28166570481fbc4655e8710c628f7ad13a63059b9143732f17c4fe373c"
+  },
+  "platform/industrial-data-platform/src/scaling/worker.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/worker.ts",
+    "sha256": "b4d12f502406d56e02754195ec7a42fc6373fe144e564ddd210d819fe9cae250"
+  },
+  "platform/industrial-data-platform/src/scientific/acquisition-bridge.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/acquisition-bridge.ts",
+    "sha256": "53596ba0aa33d4201519a790936af13504f1eeaf3fd3e3c498f70fc469ec4ac5"
+  },
+  "platform/industrial-data-platform/src/scientific/acquisition-extractors.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/acquisition-extractors.ts",
+    "sha256": "203031e21a8a564df8299902d62584ffa5356026ce8e789cbbea316ccb93fcc8"
+  },
+  "platform/industrial-data-platform/src/scientific/acquisition-science.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/acquisition-science.ts",
+    "sha256": "023c35db96b968495310c1bccbd9bbbeaba9c3d8e5a3ffea3a614cc6d51ff1cd"
+  },
+  "platform/industrial-data-platform/src/scientific/affine-reconciliation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/affine-reconciliation.ts",
+    "sha256": "73ef5a42a42709536a18198f23962607ceb414a6a5877ca58b91e02972bf96bc"
+  },
+  "platform/industrial-data-platform/src/scientific/bev-projection.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/bev-projection.ts",
+    "sha256": "6bf468d70e4e66f974d4e361b5a7ddcf327603562f7c3569629e38c23c6a9e2c"
+  },
+  "platform/industrial-data-platform/src/scientific/correction-impact.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/correction-impact.ts",
+    "sha256": "5e2491dd10a42d86c893149362971553620151d6b5d4f131453fc15c42bcb2d7"
+  },
+  "platform/industrial-data-platform/src/scientific/correlated-registration.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/correlated-registration.ts",
+    "sha256": "f775b08c4e9c1a19d5799494a5a80032ecf7cb10cccc78a1b464e4e162c0a7a8"
+  },
+  "platform/industrial-data-platform/src/scientific/covariance-propagation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/covariance-propagation.ts",
+    "sha256": "9f9465521fec7254fe213730152bbb73cf46d3c91904b876f2c9dd4dd5c605fe"
+  },
+  "platform/industrial-data-platform/src/scientific/crs-projection.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/crs-projection.ts",
+    "sha256": "eb2f1afb49a9319a866be80246c0512d1dd357bd84285d6dd61f92d9419361cd"
+  },
+  "platform/industrial-data-platform/src/scientific/decision-explanation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/decision-explanation.ts",
+    "sha256": "b86012860d37a3d7e23cbe1e66d6d9f63ca4830b3dab78c4305d0c493fe9addf"
+  },
+  "platform/industrial-data-platform/src/scientific/domain-instrumentation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/domain-instrumentation.ts",
+    "sha256": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+  },
+  "platform/industrial-data-platform/src/scientific/dynamics-reference.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/dynamics-reference.ts",
+    "sha256": "bc8a4f307663c3712ec586e310e2419daba3f872831d1844721498d5d388c69b"
+  },
+  "platform/industrial-data-platform/src/scientific/environmental-exposure.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/environmental-exposure.ts",
+    "sha256": "ad9c77773605e4ec4000356a5ad031eea28eaadedb33a42cf67eec2dff9ed519"
+  },
+  "platform/industrial-data-platform/src/scientific/estimation-instrumentation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/estimation-instrumentation.ts",
+    "sha256": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+  },
+  "platform/industrial-data-platform/src/scientific/evidence-table.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/evidence-table.ts",
+    "sha256": "77ab44aba4d2056bfae0151e919dac0afac776bcf3ef1277fdb3eebc7ad4d7d0"
+  },
+  "platform/industrial-data-platform/src/scientific/facility-render.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/facility-render.ts",
+    "sha256": "5d90cdd7beda1cef47e381ef7f0421bc69f24dea426f24ff21911c9742c51dc6"
+  },
+  "platform/industrial-data-platform/src/scientific/frame-transform.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/frame-transform.ts",
+    "sha256": "da5aab07edbcdca09414e0ef895e48c7acfa297342f6b713e78058554a9d7e14"
+  },
+  "platform/industrial-data-platform/src/scientific/geodetic-coordinates.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/geodetic-coordinates.ts",
+    "sha256": "638f5f90a3f69ac085cb7e315b0d7c832752e40c5c206da603ca347214b5da4d"
+  },
+  "platform/industrial-data-platform/src/scientific/geofence-evidence.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/geofence-evidence.ts",
+    "sha256": "87f6d0ab9e77f05b401323ef8abf2a564e5cd93890bfe421f1dd464d8ce3bc82"
+  },
+  "platform/industrial-data-platform/src/scientific/geometry-instrumentation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/geometry-instrumentation.ts",
+    "sha256": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+  },
+  "platform/industrial-data-platform/src/scientific/gnss-solution.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/gnss-solution.ts",
+    "sha256": "53498f8fa09da28a7459bb511c011ea332b4157134aed68018d7e97dee4fe420"
+  },
+  "platform/industrial-data-platform/src/scientific/graph-dynamics.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/graph-dynamics.ts",
+    "sha256": "2471ae88a9ab57739da40126f7de0664cf69307e81e28d5a390cf295f5720f77"
+  },
+  "platform/industrial-data-platform/src/scientific/graphify-import.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/graphify-import.ts",
+    "sha256": "2ecf588b90686da0939713aab7abec81ccd16d27b6633181d11adf4bd16b9698"
+  },
+  "platform/industrial-data-platform/src/scientific/industrial-observations.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/industrial-observations.ts",
+    "sha256": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583"
+  },
+  "platform/industrial-data-platform/src/scientific/inference-time-integration.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/inference-time-integration.ts",
+    "sha256": "1a2133dd45ff55514e8404e682aee620e18120ac2a725d80b6033089e27a0a18"
+  },
+  "platform/industrial-data-platform/src/scientific/instrument-exchange.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/instrument-exchange.ts",
+    "sha256": "895c86b7be3949aabde8636a8fd8d3860e642d84b5db96e05454f2804f59e9d1"
+  },
+  "platform/industrial-data-platform/src/scientific/julia-profile-closure.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/julia-profile-closure.ts",
+    "sha256": "ca885a458b8805a59419ec0aa1a79f0a90275dfd440b0303503e2a3cb3c5e1bc"
+  },
+  "platform/industrial-data-platform/src/scientific/manifold-geometry.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/manifold-geometry.ts",
+    "sha256": "55e3bbbaf765a07c0291e1588729644b9d1bdae0fd744500b2ef3803371499cb"
+  },
+  "platform/industrial-data-platform/src/scientific/measurement-instrumentation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/measurement-instrumentation.ts",
+    "sha256": "8f395bd3dbc5c1ea42c43abb6b8b8fc576b60f01dacf59ff2cd9230239193be6"
+  },
+  "platform/industrial-data-platform/src/scientific/physical-ai-custody.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/physical-ai-custody.ts",
+    "sha256": "825e9e85837ccc8db464ae2a690a1d70dbfe1db748b2b405b43e6909d6fb06ac"
+  },
+  "platform/industrial-data-platform/src/scientific/rational-reconciliation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/rational-reconciliation.ts",
+    "sha256": "cabd7a7347d79bd4c5e6de67f00db12e08a4e34dfecdf3375c197657759f63ab"
+  },
+  "platform/industrial-data-platform/src/scientific/recorded-replay.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/recorded-replay.ts",
+    "sha256": "b3e54d44ad6157f069fa077caa225ac8c0cd8f4a7ca853a4eb68c278c860bdcb"
+  },
+  "platform/industrial-data-platform/src/scientific/ship-replay.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/ship-replay.ts",
+    "sha256": "fed649aa07fc744da958c6b7502b717c308e71c22e5def033f089bb8e4332e58"
+  },
+  "platform/industrial-data-platform/src/scientific/spatial-estimation.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/spatial-estimation.ts",
+    "sha256": "02a2a16f928accf231707c8526b04a6d413f658ab1dacce7ad6e8e768feeeca5"
+  },
+  "platform/industrial-data-platform/src/scientific/spectral-indices.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/spectral-indices.ts",
+    "sha256": "d4332bcecd11c0517228aa4e3c85fcb13a0b96712912d2a9e3fbae77991a0e58"
+  },
+  "platform/industrial-data-platform/src/scientific/system-graph.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/system-graph.ts",
+    "sha256": "819c0c8f4e19cdba5603d43d31b065010cd31de3cba0765f4a9a38a92cb55bd6"
+  },
+  "platform/industrial-data-platform/src/scientific/topology-analysis.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/topology-analysis.ts",
+    "sha256": "fce6bf1cd134eec241dc84132c8d3db3e4d0f02a050a70d5a381896677903504"
+  },
+  "platform/industrial-data-platform/src/scientific/twin-spatial-index.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scientific/twin-spatial-index.ts",
+    "sha256": "28a31912cf3c494d80582cf781f4bdc2860a66f692be86bef9837fdd93a7adaf"
+  },
+  "platform/industrial-data-platform/src/state/bitemporal.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/state/bitemporal.ts",
+    "sha256": "2df11ced47da093f2080e33a756bf02640ea2584d6b52d0ea739cdf2e83445ec"
+  },
+  "platform/industrial-data-platform/src/state/temporal-draft.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/state/temporal-draft.ts",
+    "sha256": "f77a234b8b001fee790c1c1312b52047eaef1045fcb910a4b24843de5c27488c"
+  },
+  "platform/industrial-data-platform/src/state/temporal-schema.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/state/temporal-schema.ts",
+    "sha256": "a0eae0b9389b604c585050db0fdd11d4c25d44197dc377e31ad6280c49497013"
+  },
+  "platform/industrial-data-platform/src/twin/governed-overlay.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/twin/governed-overlay.ts",
+    "sha256": "90fb64cfabaf67c30c31e213992a6d5ecb608ceb137dca0ff586478d2c41d2f7"
+  },
+  "platform/industrial-data-platform/src/twin/projection.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/twin/projection.ts",
+    "sha256": "35af047fae99ab560df9f33f109337fb03fb6165427da5a0000ab3b61033bb8d"
+  },
+  "platform/industrial-data-platform/src/twin/world-snapshot.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/twin/world-snapshot.ts",
+    "sha256": "ec7b65519e8116467174735bc5d424017426bbcfa160bb582072602dd5361ba6"
+  },
+  "platform/industrial-data-platform/julia/Manifest.toml": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/julia/Manifest.toml",
+    "sha256": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8"
+  },
+  "platform/industrial-data-platform/julia/Project.toml": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/julia/Project.toml",
+    "sha256": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15"
+  },
+  "platform/industrial-data-platform/julia/corridor_delay.jl": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/julia/corridor_delay.jl",
+    "sha256": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+  },
+  "platform/industrial-data-platform/julia/covariance/Manifest.toml": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/julia/covariance/Manifest.toml",
+    "sha256": "2d4815ac3a0b1c47a12a56647a992a3b104245611f1be4d4bd1966665266c0bb"
+  },
+  "platform/industrial-data-platform/julia/covariance/Project.toml": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/julia/covariance/Project.toml",
+    "sha256": "d3c3287a1f4166ea68c8f6ee764ff49cd760be18f528e8e7aa30e0443d7fc88a"
+  },
+  "platform/industrial-data-platform/julia/covariance/pushforward.jl": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/julia/covariance/pushforward.jl",
+    "sha256": "96f3483c55140716ad64a2f0396342b52d928e25597bd04c04bf3a14e8b97cf9"
+  },
+  "platform/industrial-data-platform/julia/test/runtests.jl": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/julia/test/runtests.jl",
+    "sha256": "988efe464a1de72c286e2dc5b11cfe241e3ce0a4692c270a3e771735c03c3a0d"
+  },
+  "platform/industrial-data-platform/python/stac_observation.py": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/python/stac_observation.py",
+    "sha256": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361"
+  },
+  "platform/industrial-data-platform/rust/spatial-index/src/main.rs": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/rust/spatial-index/src/main.rs",
+    "sha256": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275"
+  },
+  "platform/industrial-data-platform/tests/fixtures/corridor-workflow.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixtures/corridor-workflow.ts",
+    "sha256": "c90450bb7c440028fd428d8c6932341b6112a5c114adfb560b54ea39a0b5e6e9"
+  },
+  "platform/industrial-data-platform/tests/support.ts": {
+    "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/support.ts",
+    "sha256": "ae31cf62c7e229dcdf98f52a3515eff9bd8b7df438a3a58030ff16aaed5eb2cb"
+  },
+  "scripts/local-stack-rehearsal/source-custody.ts": {
+    "origin": "/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/source-custody.ts",
+    "sha256": "42a10aeb57877503d033059fd43563e9794c6b048da11b9d5d42f9c4c5eb1dcf"
+  },
+  "scripts/local-stack-rehearsal/corridor.ts": {
+    "origin": "/workspace/orphic-test-fixture-recovery/scripts/local-stack-rehearsal/corridor.ts",
+    "sha256": "f426ab1216da994e18baee5e9987bf2170efbc4107d934048d86c6bfb9ef64ef"
+  },
+  "scripts/local-stack-rehearsal/corridor.test.ts": {
+    "origin": "/workspace/orphic-test-fixture-recovery/scripts/local-stack-rehearsal/corridor.test.ts",
+    "sha256": "7cba9ba8320d6296d98e7c6cfdac77bf3030b7d9dd75df457735becca49cfe5d"
+  }
+}

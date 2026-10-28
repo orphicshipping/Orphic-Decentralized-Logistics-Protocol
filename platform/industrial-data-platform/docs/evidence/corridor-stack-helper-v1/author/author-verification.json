@@ -1,0 +1,94 @@
+{
+  "contract": "author.actual-corridor-stack-helper.v1",
+  "timestampUtc": "2026-10-28T13:12:49.791136+00:00",
+  "state": "FROZEN_FOR_PARENT_REVIEW_UNCOMMITTED",
+  "worktree": "/workspace/orphic-test-fixture-recovery",
+  "sourceHashes": {
+    "scripts/local-stack-rehearsal/corridor.ts": "f426ab1216da994e18baee5e9987bf2170efbc4107d934048d86c6bfb9ef64ef",
+    "scripts/local-stack-rehearsal/corridor.test.ts": "7cba9ba8320d6296d98e7c6cfdac77bf3030b7d9dd75df457735becca49cfe5d"
+  },
+  "sourceScope": "Only these2 new test/harness helper files; no production, source-custody, main harness, algorithm, database, Docker, S3 or GPU changes.",
+  "receiptContract": "orphic.actual-corridor-stack-rehearsal.v1",
+  "actualComposedRuntimeExecuted": false,
+  "actualReceiptGenerated": false,
+  "sourceDependencySnapshot": {
+    "platform/industrial-data-platform/tests/fixtures/corridor-workflow.ts": {
+      "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixtures/corridor-workflow.ts",
+      "sha256": "c90450bb7c440028fd428d8c6932341b6112a5c114adfb560b54ea39a0b5e6e9"
+    },
+    "scripts/local-stack-rehearsal/source-custody.ts": {
+      "origin": "/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/source-custody.ts",
+      "sha256": "42a10aeb57877503d033059fd43563e9794c6b048da11b9d5d42f9c4c5eb1dcf"
+    },
+    "platform/industrial-data-platform/src/pilot/corridor-workflow.ts": {
+      "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/corridor-workflow.ts",
+      "sha256": "8fbe1ca23b67520c89da18ef8607289aa83d70a1052ae601dce41d917bae3a2a"
+    },
+    "platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts": {
+      "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+      "sha256": "622034363151ff3d581acd48e6980b8d5a4df2e789f2e22864b10ef795544214"
+    },
+    "platform/industrial-data-platform/src/pilot/workflow-schema.ts": {
+      "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/pilot/workflow-schema.ts",
+      "sha256": "d6304ac0fb0ab4c2a1d2eb0976f390d83d355fa74cf133002aff3f7b7076c050"
+    },
+    "platform/industrial-data-platform/src/scaling/attempt-history.ts": {
+      "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/attempt-history.ts",
+      "sha256": "ceca5385216c977c7a0d592fd3035713ae56dac397b73d7b696e2495bb8b521b"
+    },
+    "platform/industrial-data-platform/src/capabilities/catalog.ts": {
+      "origin": "/workspace/orphic-real-time-system/platform/industrial-data-platform/src/capabilities/catalog.ts",
+      "sha256": "f75e464e1720e586e631cb8914a92c7e669124a65da9f237d3872135ff641242"
+    }
+  },
+  "checks": {
+    "pureTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-corridor-helper-tests.log",
+      "includes": [
+        "explicit nonexistent qualificationRoot refusal with current primary fixture",
+        "source fixture immutability and exact actual public/installed selection adaptation",
+        "wrong tenant/selection/runtime/image/digest and rehashed GPU/network/resource expansion refusals",
+        "server retained scenario/mapping reference binding and exact sorted source union",
+        "actual source missing-mapping stage boundary emits no child payload",
+        "synthetic owner evidence refuses missing history/source/spec/image/output/authority forgeries"
+      ]
+    },
+    "strictCompiler": {
+      "exitCode": 0,
+      "log": "/tmp/orphic-corridor-helper-tsc.log",
+      "command": "node platform/industrial-data-platform/node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --esModuleInterop --target ES2022 --lib esnext,dom --module ESNext --moduleResolution bundler --types node --typeRoots platform/industrial-data-platform/node_modules/@types scripts/local-stack-rehearsal/corridor.ts scripts/local-stack-rehearsal/corridor.test.ts"
+    },
+    "focusedEslint": {
+      "exitCode": 0,
+      "maxWarnings": 0,
+      "log": "/tmp/orphic-corridor-helper-eslint.log",
+      "diagnostic": "React auto-detect emits a non-rule diagnostic from root helper cwd; both helper files were parsed and no rule warnings/errors remain. One documented line-scoped explicit-any exception contains dynamic protected SQL/JSON projection keys; browser/fixture interfaces are typed."
+    }
+  },
+  "runtimeDesign": [
+    "Import source-owned corridorFixture with explicit selected application backend root; no cwd fallback.",
+    "DOM-retain raw/scenario, set mapping.scenarioDigest from server returned scenario reference, DOM-retain mapping; configure disabled1/enabled2 and use actual plan read digest/revision for start.",
+    "Operator claim must return explicit backend403; root startController callback is the only controller-start seam. Helper never advances leases, writes SQL, submits a child or mints tokens.",
+    "Protected parent/compute/observation reads verify4 indexed accepted jobs, actual owner attempt history, exact public source/spec/image/resources, immutable request/handoff/result lineage and unresolved scientific authority.",
+    "Actual Parent workflow evidence DOM fields and fresh DOM export/download are checked against protected parent JSON and linked source/export read hashes.",
+    "Same plan disabled3/enabled4 missing mapping must be held with0childJobs in current source; prior succeeded parent steps/childJobs/occurrences and plan run history remain intact.",
+    "Raw receipt includes observed catalog tenantId, application sourceCommit, source refs,4 child records plus actual owner events, final result, actual parent read/export hashes and held result/history; false production/physical/execution and unresolved rights/domain/independent standing.",
+    "PublicPG deadline lexeme remains unchanged; only instant equality with controller internal MSZ deadline is checked."
+  ],
+  "scopeLimits": [
+    "Pure tests use actual C13 fixture/catalog source and explicitly synthetic owner-history records, not forged responses in a live path. No browser/controller/native worker/deployed image/database/object service was executed.",
+    "Combined temporary tree uses read-only copies from primary C13 source plus own2 helper files; source-custody key and optional-root fixture are supplied by root. No source-owner file was edited to make tests pass.",
+    "All actual composed runtime, authenticated cookie/controller role, qualified image, native process, protected PG/S3 and fresh download behavior remains pending root integration and actual Docker qualification. No new scientific/domain/physical authority is claimed.",
+    "Root owns final controller profile/token/roles, stage workflow\u2192workflows route mapping, VFS capacity, main harness source census and attester gates."
+  ],
+  "artifactHashes": {
+    "/tmp/orphic-corridor-helper-tests.log": "cf5e571d42fbe206016d77afd40ac3699d2bb46c4a8c106a069cb698f07f92f0",
+    "/tmp/orphic-corridor-helper-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-corridor-helper-eslint.log": "272e4c2b0e16e307699713ad6b529510bfa6a765ef48eba689f6f501a403e27f",
+    "/tmp/orphic-corridor-helper-check-pdrsiuc4/final-source-snapshot.json": "8de33a297b69efe6c4e663152103ba3a2593658895138284c779c7e2df6288c0"
+  },
+  "parentReview": "PENDING"
+}

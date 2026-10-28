@@ -1,0 +1,22 @@
+{
+  "contract": "corridor.stack-helper-author-source-freeze.v1",
+  "sourceHashes": {
+    "scripts/local-stack-rehearsal/corridor.ts": "f426ab1216da994e18baee5e9987bf2170efbc4107d934048d86c6bfb9ef64ef",
+    "scripts/local-stack-rehearsal/corridor.test.ts": "7cba9ba8320d6296d98e7c6cfdac77bf3030b7d9dd75df457735becca49cfe5d"
+  },
+  "authorProofSha256": "3beb481d0cf678d81acad6564883c22525d56fb6fcd64d4427dc2b693d7ed906",
+  "combinedSnapshot": {
+    "kind": "TEMPORARY_READ_ONLY_PRIMARY_C13_DEPENDENCIES_PLUS_TWO_AUTHOR_HELPERS",
+    "identityFile": "combined-snapshot-identity.json",
+    "sha256": "8de33a297b69efe6c4e663152103ba3a2593658895138284c779c7e2df6288c0"
+  },
+  "artifactHashes": {
+    "author-verification.json": "3beb481d0cf678d81acad6564883c22525d56fb6fcd64d4427dc2b693d7ed906",
+    "tests.log": "cf5e571d42fbe206016d77afd40ac3699d2bb46c4a8c106a069cb698f07f92f0",
+    "tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "eslint.log": "272e4c2b0e16e307699713ad6b529510bfa6a765ef48eba689f6f501a403e27f",
+    "combined-snapshot-identity.json": "8de33a297b69efe6c4e663152103ba3a2593658895138284c779c7e2df6288c0"
+  },
+  "actualRuntimeExecuted": false,
+  "independentReviewClaimed": false
+}
