@@ -1,0 +1,110 @@
+{
+  "contract": "orphic.julia-vfs-independent-artifacts.v1",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-review.json",
+      "sha256": "2677197bac444bbdb2442b99ee6729caf6249deaa92270ee1eb02f526b32d72e",
+      "bytes": 4556
+    },
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-source-probe.py",
+      "sha256": "0d541ecc75e2d38fbc2a03c475ef9e7a93df1b97d0f8336d55fff3c66ff8471d",
+      "bytes": 4875
+    },
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-source-probe.log",
+      "sha256": "ae9ff668f5a71388f4771b6c7d34149e75f84113188d6c8864d0bc27a25f78d7",
+      "bytes": 210
+    },
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-source-evidence.json",
+      "sha256": "577efa9abb8f2404fbe6915b9e4a3ed15ecb555e4ee9ab187889d988bd8fb115",
+      "bytes": 6996
+    },
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-static-elf.json",
+      "sha256": "cf40569e3cc45a281cf56367e295d5f5852239e4a327b9e27316d8b1c20cd6c8",
+      "bytes": 922
+    },
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-node-tests.log",
+      "sha256": "92620a23ee02fe1621842fa723de4d8807ef4d034189218a61c8af96c31f5547",
+      "bytes": 756
+    },
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-metadata-tests.log",
+      "sha256": "93fd7d269ace42c640e3f6b5b210245fa64b169f86a63ca479ed87e0b9a8f082",
+      "bytes": 210
+    },
+    {
+      "path": "/tmp/orphic-julia-vfs-independent-python-tests.log",
+      "sha256": "352b71e886d63fae101d52aaeb4001a96926f2216dda59da2c3a97b92e2a2fef",
+      "bytes": 112
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+      "sha256": "646032ada2fa46419bc3d8133ce5943db84a33a9d200fb6779cc56b94d930413",
+      "bytes": 3844
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/index.json",
+      "sha256": "8d0bcd053b4478db61af8714133d9459808f0d89578fe564a677b29dccb65411",
+      "bytes": 2036
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/julia-1.13.2-trixie-mirror-index.json",
+      "sha256": "76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e",
+      "bytes": 3904
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/julia-1.13.2-trixie-pinned.Dockerfile",
+      "sha256": "d4d24f55fc7a5b7133d5af291c39bdf5910914b90d039636cc99a7a546693d92",
+      "bytes": 2533
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/julia-selected-amd64-config.json",
+      "sha256": "9fe1d2c0ad8f2eba384660ef9db55b4252af43d600da3297592959434eff8f24",
+      "bytes": 3982
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/julia-selected-amd64-manifest.json",
+      "sha256": "605f429b384309f3c1a70484ec63b5b8a481feafa261d5424bd1066f6a5b1da8",
+      "bytes": 1736
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/pilot-metadata-tests.log",
+      "sha256": "7eeffda86a78206965838b54798f06a59522d56c51c1b041d8369b2d2669510e",
+      "bytes": 212
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/proof.json",
+      "sha256": "57561b003ecc3840a39f7e6a070379a11225581fe80e6153ff78d7923d7859ef",
+      "bytes": 3309
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/pure-packaging-boundary-tests.log",
+      "sha256": "097ce9482802b7508214e164746abdcb4b5f46e68cff89d3206e968cf773fbd9",
+      "bytes": 756
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/runtime-bundle-tests.log",
+      "sha256": "e3d6f212d5a98488f1159cfa7af463c01794905026450f875bfadb63cb60a490",
+      "bytes": 112
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/source-diff.json",
+      "sha256": "22b2bdaa71a754f7098e8c168437c8a969859c190e04b05005b530e16c0e9c41",
+      "bytes": 4067
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/source-freeze.json",
+      "sha256": "d079834446e9aae7b8463a7bb7d8dac6f37a13dfe20dd0f60362bf154c39d14f",
+      "bytes": 3142
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging/platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/static-elf-inspection.json",
+      "sha256": "d5c7b2ce43f91ceb1de86cd7a241f9d770a4d193c0896abedd9b0f4070e54bf6",
+      "bytes": 1877
+    }
+  ]
+}

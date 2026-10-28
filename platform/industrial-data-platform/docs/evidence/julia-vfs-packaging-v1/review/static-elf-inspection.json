@@ -1,0 +1,59 @@
+{
+  "contract": "orphic.julia-vfs-static-elf.v1",
+  "method": "readelf -d and -l only; no ldd, Julia, application or image execution",
+  "cacheRoot": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2",
+  "attribution": "Existing local official-version host cache, not newly extracted Docker image bytes. Hashes qualify inspected files only; exact image content remains for parent physical verification.",
+  "files": [
+    {
+      "path": "bin/julia",
+      "resolvedCachePath": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/bin/julia",
+      "sha256": "02618fb870c4b0f35976837605b39026b55ed998fc51dfe1edb95ae928c85d4f",
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libjulia.so.1.13"
+      ],
+      "runpath": [
+        "$ORIGIN/../lib:$ORIGIN/../lib/julia"
+      ],
+      "interpreter": [
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    {
+      "path": "lib/libjulia.so.1.13",
+      "resolvedCachePath": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/lib/libjulia.so.1.13.2",
+      "sha256": "05cfffc0f8b44b474f79cf2f1157764ea12fa66c37a3b905e24a5ba5df2dc990",
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "runpath": [
+        "$ORIGIN"
+      ],
+      "interpreter": []
+    },
+    {
+      "path": "lib/julia/libcurl.so.4.8.0",
+      "resolvedCachePath": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/lib/julia/libcurl.so.4.8.0",
+      "sha256": "a184796bc4b04a91ec47938d10ded0727b5d6d21fb96c3942ce32eb45faec8a2",
+      "needed": [
+        "libnghttp2.so.14",
+        "libssh2.so.1",
+        "libssl.so.3",
+        "libcrypto.so.3",
+        "libzstd.so.1",
+        "libz.so.1",
+        "librt.so.1",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "runpath": [
+        "$ORIGIN"
+      ],
+      "interpreter": []
+    }
+  ]
+}

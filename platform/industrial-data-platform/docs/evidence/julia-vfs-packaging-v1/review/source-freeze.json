@@ -1,0 +1,79 @@
+{
+  "contract": "orphic.julia-vfs-packaging-source-freeze.v1",
+  "baseCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+  "changedFile": {
+    "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+    "beforeSha256": "b29eabca9330a3b7fb566ce608c159cbc20b12d549d18693f012af19bc1af2b0",
+    "sha256": "646032ada2fa46419bc3d8133ce5943db84a33a9d200fb6779cc56b94d930413",
+    "bytes": 3844
+  },
+  "unchangedInputs": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/package-lock.json",
+      "bytes": 41413,
+      "sha256": "931fd6c7622f6f56d94bf859362475f5b34e0d1ceee06278f2b6ece7fd1c0b9c"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/package.json",
+      "bytes": 391,
+      "sha256": "93d9ecd31af555e45b4731397c27112b6d738eded3f0c1568ee6abe9d158bbe3"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/Manifest.toml",
+      "bytes": 7878,
+      "sha256": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/Project.toml",
+      "bytes": 209,
+      "sha256": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/corridor_delay.jl",
+      "bytes": 12292,
+      "sha256": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/covariance/Manifest.toml",
+      "bytes": 3575,
+      "sha256": "2d4815ac3a0b1c47a12a56647a992a3b104245611f1be4d4bd1966665266c0bb"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/covariance/Project.toml",
+      "bytes": 198,
+      "sha256": "d3c3287a1f4166ea68c8f6ee764ff49cd760be18f528e8e7aa30e0443d7fc88a"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/covariance/pushforward.jl",
+      "bytes": 2686,
+      "sha256": "96f3483c55140716ad64a2f0396342b52d928e25597bd04c04bf3a14e8b97cf9"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/test/runtests.jl",
+      "bytes": 3742,
+      "sha256": "988efe464a1de72c286e2dc5b11cfe241e3ce0a4692c270a3e771735c03c3a0d"
+    },
+    {
+      "path": "platform/industrial-data-platform/native/build-process-guardian.sh",
+      "bytes": 786,
+      "sha256": "59736c1737a18f442c7812f711297ed6400b80d50b914125367e6a054988df27"
+    },
+    {
+      "path": "platform/industrial-data-platform/native/process-guardian.c",
+      "bytes": 10170,
+      "sha256": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/prepare-pilot-python-runtime.py",
+      "bytes": 25370,
+      "sha256": "0ff663067248590d560aad37f2a7f204a001339467bb24ac9fd0c718dfc720ae"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "bytes": 17635,
+      "sha256": "a7b00fc5d3850042aa3433aef0b4ce07e4eeb5e81c674d328d9819c41dc48fa1"
+    }
+  ],
+  "curatorChanged": false,
+  "scope": "One Dockerfile source edit; evidence files are separate from runtime inputs."
+}

@@ -1,0 +1,14 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (5358.393023ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (592.679954ms)
+✔ runtime payload excludes development and unknown corpus while preserving exact catalog source bytes (3.825573ms)
+✔ a changed or missing catalog kernel blocks packaging before any development corpus is removed (1.366117ms)
+✔ generated-root and runtime-source symlinks cannot redirect packaging into another directory (1.010545ms)
+✔ unsafe source selectors and an unbound catalog are refused (0.928206ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8067.684132

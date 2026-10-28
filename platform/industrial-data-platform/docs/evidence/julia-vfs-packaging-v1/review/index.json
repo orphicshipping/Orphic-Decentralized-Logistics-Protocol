@@ -1,0 +1,62 @@
+{
+  "contract": "orphic.julia-vfs-packaging-evidence-index.v1",
+  "artifacts": [
+    {
+      "path": "julia-1.13.2-trixie-mirror-index.json",
+      "bytes": 3904,
+      "sha256": "76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e"
+    },
+    {
+      "path": "julia-1.13.2-trixie-pinned.Dockerfile",
+      "bytes": 2533,
+      "sha256": "d4d24f55fc7a5b7133d5af291c39bdf5910914b90d039636cc99a7a546693d92"
+    },
+    {
+      "path": "julia-selected-amd64-config.json",
+      "bytes": 3982,
+      "sha256": "9fe1d2c0ad8f2eba384660ef9db55b4252af43d600da3297592959434eff8f24"
+    },
+    {
+      "path": "julia-selected-amd64-manifest.json",
+      "bytes": 1736,
+      "sha256": "605f429b384309f3c1a70484ec63b5b8a481feafa261d5424bd1066f6a5b1da8"
+    },
+    {
+      "path": "pilot-metadata-tests.log",
+      "bytes": 212,
+      "sha256": "7eeffda86a78206965838b54798f06a59522d56c51c1b041d8369b2d2669510e"
+    },
+    {
+      "path": "proof.json",
+      "bytes": 3309,
+      "sha256": "57561b003ecc3840a39f7e6a070379a11225581fe80e6153ff78d7923d7859ef"
+    },
+    {
+      "path": "pure-packaging-boundary-tests.log",
+      "bytes": 756,
+      "sha256": "097ce9482802b7508214e164746abdcb4b5f46e68cff89d3206e968cf773fbd9"
+    },
+    {
+      "path": "runtime-bundle-tests.log",
+      "bytes": 112,
+      "sha256": "e3d6f212d5a98488f1159cfa7af463c01794905026450f875bfadb63cb60a490"
+    },
+    {
+      "path": "source-diff.json",
+      "bytes": 4067,
+      "sha256": "22b2bdaa71a754f7098e8c168437c8a969859c190e04b05005b530e16c0e9c41"
+    },
+    {
+      "path": "source-freeze.json",
+      "bytes": 3142,
+      "sha256": "d079834446e9aae7b8463a7bb7d8dac6f37a13dfe20dd0f60362bf154c39d14f"
+    },
+    {
+      "path": "static-elf-inspection.json",
+      "bytes": 1877,
+      "sha256": "d5c7b2ce43f91ceb1de86cd7a241f9d770a4d193c0896abedd9b0f4070e54bf6"
+    }
+  ],
+  "sourceFile": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+  "sourceSha256": "646032ada2fa46419bc3d8133ce5943db84a33a9d200fb6779cc56b94d930413"
+}

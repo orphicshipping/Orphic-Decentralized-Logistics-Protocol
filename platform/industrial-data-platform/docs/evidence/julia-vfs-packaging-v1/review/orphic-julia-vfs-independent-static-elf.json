@@ -1,0 +1,22 @@
+{
+  "contract": "orphic.julia-vfs-independent-static-elf.v1",
+  "method": "readelf only, no ldd or Julia execution",
+  "files": [
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/bin/julia",
+      "sha256": "02618fb870c4b0f35976837605b39026b55ed998fc51dfe1edb95ae928c85d4f",
+      "staticFieldsMatchRetainedRecord": true
+    },
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/lib/libjulia.so.1.13.2",
+      "sha256": "05cfffc0f8b44b474f79cf2f1157764ea12fa66c37a3b905e24a5ba5df2dc990",
+      "staticFieldsMatchRetainedRecord": true
+    },
+    {
+      "path": "/tmp/orphic-native-tool-cache-20261028/julia-1.13.2/lib/julia/libcurl.so.4.8.0",
+      "sha256": "a184796bc4b04a91ec47938d10ded0727b5d6d21fb96c3942ce32eb45faec8a2",
+      "staticFieldsMatchRetainedRecord": true
+    }
+  ],
+  "scope": "Existing hostcache bytes only; not extracted or verified Docker layer bytes."
+}
