@@ -1,0 +1,45 @@
+{
+  "contract": "orphic.gateway-optimization-independent-import-probes.v1",
+  "sourceSha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1",
+  "guardOnlyAstDelta": true,
+  "ciOnlyTwoLineInsertion": true,
+  "pythonVersion": "3.12.14",
+  "cases": [
+    {
+      "case": "optimized imported main",
+      "result": "passed",
+      "externalSideEffectTripwire": false,
+      "receiptPublished": false
+    },
+    {
+      "case": "isolated optimized imported main",
+      "result": "passed",
+      "externalSideEffectTripwire": false,
+      "receiptPublished": false
+    },
+    {
+      "case": "environment optimized imported main",
+      "result": "passed",
+      "externalSideEffectTripwire": false,
+      "receiptPublished": false
+    },
+    {
+      "case": "optimized compiled imported main, ordinary interpreter",
+      "result": "passed",
+      "externalSideEffectTripwire": false,
+      "receiptPublished": false
+    },
+    {
+      "case": "ignored optimization environment keeps ordinary preflight",
+      "result": "passed",
+      "externalSideEffectTripwire": true,
+      "receiptPublished": false
+    }
+  ],
+  "actualDockerHttpNetworkServiceCalls": 0,
+  "result": "passed",
+  "limits": [
+    "Private Python subprocess/import checks only; normal-path tripwire proves preflight is reached without invoking Docker or HTTP.",
+    "No actual gateway, native provider, image, service, GPU, physical or production qualification."
+  ]
+}

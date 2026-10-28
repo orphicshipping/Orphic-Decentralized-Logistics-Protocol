@@ -1,0 +1,130 @@
+{
+  "contract": "orphic.gateway-optimization-independent-review.v1",
+  "generatedAt": "2026-10-28T17:40:20.746332+00:00",
+  "reviewedCommit": "095ab45344a6a2d8ca92541f05b276b3f834784f",
+  "baseCommit": "0c1898060ce6b151a267c029a1c243d17e5c5c2d",
+  "result": "PASS_SOURCE_AND_PRIVATE_PYTHON_SCOPE_ONLY",
+  "findings": [],
+  "change": "Reject optimized interpreter flags or optimized compiled code as the first executable action of main, before parsing output selectors or contacting Docker/HTTP. Add a stdlib regression check to existing Python CI setup.",
+  "source": {
+    "contract": "orphic.gateway-optimization-independent-source-census.v1",
+    "commit": "095ab45344a6a2d8ca92541f05b276b3f834784f",
+    "baseCommit": "0c1898060ce6b151a267c029a1c243d17e5c5c2d",
+    "worktreeClean": true,
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "bytes": 4092,
+        "sha256": "769bbcfc6fd7d449ffbb88210ffb06cc1b2e493e4c51bf9f1869b703af98d7e6",
+        "gitBlobBytesMatchFreezeAndWorktree": true
+      },
+      {
+        "path": "scripts/verify-instrument-gateway.py",
+        "bytes": 29049,
+        "sha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1",
+        "gitBlobBytesMatchFreezeAndWorktree": true
+      },
+      {
+        "path": "scripts/tests/test_qualification_execution_mode.py",
+        "bytes": 4036,
+        "sha256": "385c543ee6d4bc151c47a7b8772c2c47d3b7c9e2a79948a835251d247891b122",
+        "gitBlobBytesMatchFreezeAndWorktree": true
+      }
+    ],
+    "gatewayAssertCount": 39,
+    "gatewayNonGuardAstUnchanged": true,
+    "ciOnlyTwoLineAddition": true,
+    "ordinaryHelpAndPreflightPreserved": true,
+    "embeddedPythonChildrenFound": false
+  },
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s ../../scripts/tests -p test_qualification_execution_mode.py -v",
+      "cwd": "platform/industrial-data-platform",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-gateway-opt-independent-tests.log"
+    },
+    {
+      "command": "python3 -O -m unittest discover -s ../../scripts/tests -p test_qualification_execution_mode.py -v",
+      "cwd": "platform/industrial-data-platform",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "sameTestsRepeated": true,
+      "log": "/tmp/orphic-gateway-opt-independent-tests-optimized.log"
+    },
+    {
+      "command": "python3 /tmp/orphic-gateway-opt-review-import-probe.py",
+      "independentPrivateCases": 5,
+      "passed": 5,
+      "failed": 0,
+      "actualDockerHttpNetworkCalls": 0,
+      "details": {
+        "contract": "orphic.gateway-optimization-independent-import-probes.v1",
+        "sourceSha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1",
+        "guardOnlyAstDelta": true,
+        "ciOnlyTwoLineInsertion": true,
+        "pythonVersion": "3.12.14",
+        "cases": [
+          {
+            "case": "optimized imported main",
+            "result": "passed",
+            "externalSideEffectTripwire": false,
+            "receiptPublished": false
+          },
+          {
+            "case": "isolated optimized imported main",
+            "result": "passed",
+            "externalSideEffectTripwire": false,
+            "receiptPublished": false
+          },
+          {
+            "case": "environment optimized imported main",
+            "result": "passed",
+            "externalSideEffectTripwire": false,
+            "receiptPublished": false
+          },
+          {
+            "case": "optimized compiled imported main, ordinary interpreter",
+            "result": "passed",
+            "externalSideEffectTripwire": false,
+            "receiptPublished": false
+          },
+          {
+            "case": "ignored optimization environment keeps ordinary preflight",
+            "result": "passed",
+            "externalSideEffectTripwire": true,
+            "receiptPublished": false
+          }
+        ],
+        "actualDockerHttpNetworkServiceCalls": 0,
+        "result": "passed",
+        "limits": [
+          "Private Python subprocess/import checks only; normal-path tripwire proves preflight is reached without invoking Docker or HTTP.",
+          "No actual gateway, native provider, image, service, GPU, physical or production qualification."
+        ]
+      }
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "assessment": [
+    "sys.flags.optimize rejects -O, -OO, inherited PYTHONOPTIMIZE and isolated optimized import\u2192main. not __debug__ also catches optimized compiled function bodies in an ordinary interpreter.",
+    "Keeping the guard in main covers direct CLI and imported main invocations. Standard library imports themselves do not create external resources.",
+    "Ordinary --help exits normally without side effects. Ignoring PYTHONOPTIMIZE via -E correctly retains ordinary assertions and reaches the existing preflight.",
+    "All pre-existing gateway AST after removing the new first guard is identical. The CI default working directory makes the relative test path correct; setup-python already precedes it.",
+    "No embedded Python child assertion path was found: inspected child commands are Docker/Nginx/wget. The script still relies on assertions and deliberately refuses optimized qualification rather than redesigning its validation."
+  ],
+  "limits": [
+    "These are private subprocess/AST/source checks only, not a new actual gateway/Docker/OIDC/database qualification.",
+    "The author before-fix finding concerns an exact extracted normalized-boundary fragment and retained passed-case publication. It does not prove a successful whole-harness run or a gateway authentication bypass.",
+    "The five tests run twice overlap each other and author/other reviewer coverage. Do not add them as unique tests.",
+    "No native provider, service, network, GPU, physical or production action was exercised. Equivalent arbitrary source/policy modification by an unrestricted OS principal is outside this guard."
+  ]
+}

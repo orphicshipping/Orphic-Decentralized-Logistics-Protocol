@@ -1,0 +1,32 @@
+{
+  "contract": "orphic.ncp-adoption-delivery.v1",
+  "sourceCommit": "0c1898060ce6b151a267c029a1c243d17e5c5c2d",
+  "reviewedAt": "2026-10-28T13:38:18.808270-04:00",
+  "sourceUnmodified": true,
+  "sourceAndEvidenceFiles": 39,
+  "outputs": [
+    {
+      "path": "/tmp/orphic-ncp-adoption-mapping.md",
+      "repositoryPath": "docs/NCP-ADOPTION.md",
+      "bytes": 19284,
+      "sha256": "ff8a831990e7434721709f2df0db3bf02849ef5f000728652e0a60d7ceaf559f"
+    },
+    {
+      "path": "/tmp/orphic-ncp-adoption-tasks.json",
+      "repositoryPath": "docs/NCP-ADOPTION-TASKS.json",
+      "bytes": 26860,
+      "sha256": "dcbe053e62dee4e7fa6cb9e899ae127d562cd2a02c8a395ceafe7f95fe5449cd"
+    },
+    {
+      "path": "/tmp/orphic-ncp-shipment-exception-design.md",
+      "repositoryPath": "docs/designs/SHIPMENT-EXCEPTION-SHADOW.md",
+      "bytes": 9238,
+      "sha256": "9c73599c75aeca5146d4aad91bf25305ce1393c1174db1ef822c5704bfa81d73"
+    }
+  ],
+  "limitations": [
+    "No fresh tests, Docker/native/model/network/database/hardware/physical execution; retained receipts were read, not independently reproduced.",
+    "No new ledger, approval authority, scheduler, provider activation or acceptanceharness production job proposed.",
+    "No numeric task acceptance thresholds, scientific/field validation, source rights or physical authority invented."
+  ]
+}

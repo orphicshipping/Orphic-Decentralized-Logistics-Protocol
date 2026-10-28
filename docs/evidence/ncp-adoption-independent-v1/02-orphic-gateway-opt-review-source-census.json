@@ -1,0 +1,31 @@
+{
+  "contract": "orphic.gateway-optimization-independent-source-census.v1",
+  "commit": "095ab45344a6a2d8ca92541f05b276b3f834784f",
+  "baseCommit": "0c1898060ce6b151a267c029a1c243d17e5c5c2d",
+  "worktreeClean": true,
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 4092,
+      "sha256": "769bbcfc6fd7d449ffbb88210ffb06cc1b2e493e4c51bf9f1869b703af98d7e6",
+      "gitBlobBytesMatchFreezeAndWorktree": true
+    },
+    {
+      "path": "scripts/verify-instrument-gateway.py",
+      "bytes": 29049,
+      "sha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1",
+      "gitBlobBytesMatchFreezeAndWorktree": true
+    },
+    {
+      "path": "scripts/tests/test_qualification_execution_mode.py",
+      "bytes": 4036,
+      "sha256": "385c543ee6d4bc151c47a7b8772c2c47d3b7c9e2a79948a835251d247891b122",
+      "gitBlobBytesMatchFreezeAndWorktree": true
+    }
+  ],
+  "gatewayAssertCount": 39,
+  "gatewayNonGuardAstUnchanged": true,
+  "ciOnlyTwoLineAddition": true,
+  "ordinaryHelpAndPreflightPreserved": true,
+  "embeddedPythonChildrenFound": false
+}

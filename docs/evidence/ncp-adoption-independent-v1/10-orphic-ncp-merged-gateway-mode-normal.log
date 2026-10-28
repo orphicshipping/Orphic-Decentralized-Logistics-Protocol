@@ -1,0 +1,10 @@
+test_cli_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_cli_optimization_refuses_before_side_effects) ... ok
+test_environment_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_environment_optimization_refuses_before_side_effects) ... ok
+test_optimized_code_refuses_even_in_an_unoptimized_interpreter (test_qualification_execution_mode.QualificationExecutionModeTests.test_optimized_code_refuses_even_in_an_unoptimized_interpreter) ... ok
+test_ordinary_cli_help_is_preserved_without_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_ordinary_cli_help_is_preserved_without_side_effects) ... ok
+test_ordinary_execution_still_reaches_existing_preflight (test_qualification_execution_mode.QualificationExecutionModeTests.test_ordinary_execution_still_reaches_existing_preflight) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.049s
+
+OK
