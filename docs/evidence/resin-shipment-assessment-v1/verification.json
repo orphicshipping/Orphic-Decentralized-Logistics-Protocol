@@ -1,0 +1,189 @@
+{
+  "contract": "orphic.resin-shipment-local-verification.v1",
+  "verifiedAt": "2026-10-28T20:44:14.691007+00:00",
+  "sourceBaseline": "cc3e52a01cf3dfe8b9faf172cb71ac6373655b72",
+  "candidateBinding": "Exact modified source/test file hashes over a clean starting commit; current worktree verification, not immutable-container qualification.",
+  "candidateFiles": [
+    {
+      "path": "platform/industrial-data-platform/src/logistics/resin-shipment.ts",
+      "bytes": 24639,
+      "sha256": "85356b2d51741de32c404d94385766c462592761a8430c2a03e5c6f92cef9019"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
+      "bytes": 22890,
+      "sha256": "1d9dc6b8488cd41971af0cc4d8b8a0d4f57d4b314796fe5cf5a880b8d13c8517"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+      "bytes": 11178,
+      "sha256": "187c07b8b3885d428bb8c7ccd5a783d8e11cccf0308cf6484cd051efba4e26d7"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/resin-shipment-rehearsal.ts",
+      "bytes": 3186,
+      "sha256": "f6ef46937801296e68c0d705cadd746f7f1c1cd1d42ef360f2a7dce3d6c367cf"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/api-runtime-boundary.test.ts",
+      "bytes": 5318,
+      "sha256": "97cb7b7ac03f89320d063f3c780fdc2b9820a43428a4a0ac1f8736488e09162b"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/capability-platform.test.ts",
+      "bytes": 21886,
+      "sha256": "a89aba088ab07bfe279c3e5ffe2db0dc2f169fa8958ea9ab3a0106069c3ed400"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts",
+      "bytes": 15466,
+      "sha256": "9eb27c16d5b7021e952f7b81dcc3dd8f7e20e3c7497cb7eb960a0744c78c888e"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-request.test.ts",
+      "bytes": 5778,
+      "sha256": "271ccfcbe5c4688fb7b6af4dcc7cc4d9c3c3d7cb1a9c4afe0248bad9e21eff17"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/covariance-interchange.test.ts",
+      "bytes": 8799,
+      "sha256": "c47dd01c984e5517034afe04a441514bdc95e5c2fd7c6624a8c58da86624345f"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/governed-compute-e2e.test.ts",
+      "bytes": 34160,
+      "sha256": "1da12d3b9fb15c52619135d968270507b8651938d620ecb9366f5ce322d5cb0c"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/resin-shipment-api.test.ts",
+      "bytes": 8219,
+      "sha256": "53e80d48b6dad3f83a1124fd29676faf36ed362ec2eaae909e4472afe401c4f7"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/resin-shipment.test.ts",
+      "bytes": 16381,
+      "sha256": "420b702c87ce5abc9d8eb126db4d92d13b0f4c2a24439b35cec00167fb155198"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/scaling.test.ts",
+      "bytes": 139527,
+      "sha256": "a66bb7310d296cc3de043279cff66767bd33e0df47936aad1501198e680f2c34"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/workbench-coverage.test.ts",
+      "bytes": 8705,
+      "sha256": "e851b7389df22fd9574b4f6b530e00f0456cd44a848a6149685f4afe1ea29e06"
+    }
+  ],
+  "hostNode": "v24.19.0",
+  "declaredWorkerNode": "22.23.4",
+  "checks": [
+    {
+      "id": "merged-backend",
+      "cwd": "platform/industrial-data-platform",
+      "command": "node --import tsx --test --test-concurrency=1 tests/operations-compute-integration.test.ts tests/operations-rehearsal.test.ts tests/capability-platform.test.ts tests/resin-shipment.test.ts tests/catalog-public-request.test.ts tests/workbench-coverage.test.ts tests/api-runtime-boundary.test.ts",
+      "exitCode": 0,
+      "counts": {
+        "tests": 152,
+        "pass": 152,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": "logs/merged-verification.log",
+      "scope": "All90 operational fixtures traverse retained in-memory evidence, queue, isolated Node kernel, supervisor, artifact/outbox. Includes18new domain tests plus capability/public/workbench/API import guards; not whole backend/all-native tests."
+    },
+    {
+      "id": "compiled-http-persistence",
+      "cwd": "platform/industrial-data-platform",
+      "command": "ORPHIC_RESIN_INTEGRATION_TEST=true CLOSURE_PRODUCT_HTTP=true node --import tsx --test --test-concurrency=1 tests/resin-shipment-api.test.ts",
+      "configuration": "Existing private loopback PostgreSQL/S3 fixture bindings; no credential values retained.",
+      "exitCode": 0,
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": "logs/compiled-http.log",
+      "scope": "Actual owned Next HTTP servers, OIDC/JWKS, scoped PostgreSQL roles, encrypted S3-compatible retention, isolated Node worker, result reads, tenant/role denials, changed request refusal, idempotency and publisher-scoped completion outbox. Explicit synthetic image digest; no physical container."
+    },
+    {
+      "id": "root-build",
+      "cwd": ".",
+      "command": "npm run build",
+      "exitCode": 0,
+      "counts": {
+        "tests": 376,
+        "pass": 376,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": "logs/root-build.log",
+      "scope": "Root seam/provenance checks,376tests, TypeScript and Vite. Existing579.41kB projection chunk remains."
+    },
+    {
+      "id": "backend-build",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npm run build:local",
+      "exitCode": 0,
+      "log": "logs/backend-build.log",
+      "scope": "Fresh host production Next build with lint and type validation; no image claim."
+    },
+    {
+      "id": "backend-lint",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "log": "logs/backend-lint.log"
+    },
+    {
+      "id": "handoff-inspection",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npm run inspect",
+      "exitCode": 0,
+      "log": "logs/handoff-inspect.log"
+    }
+  ],
+  "failureHistory": [
+    {
+      "log": "logs/missing-method-before.log",
+      "exitCode": 1,
+      "resolution": "Implemented/registered previously absent public method."
+    },
+    {
+      "log": "logs/lineage-fixture-before.log",
+      "exitCode": 1,
+      "resolution": "Test removing a capacity object now realigns its source union; exact source rejection was correct."
+    },
+    {
+      "log": "logs/publisher-identity-before.log",
+      "exitCode": 1,
+      "resolution": "Use actual pilot_publisher with required pilot-outbox identity; do not weaken the outbox ownership boundary."
+    },
+    {
+      "log": "logs/portfolio-compatibility-before.log",
+      "exitCode": 1,
+      "resolution": "Updated known catalog totals and respected the required obs-pilot- synthetic reference prefix. Full final group passed afterward."
+    },
+    {
+      "log": "logs/completeness-before.log",
+      "exitCode": 1,
+      "resolution": "Separate assessment completeness from known negative review outcomes; full final group passed afterward."
+    }
+  ],
+  "defaultWithoutOptIn": {
+    "command": "node --import tsx --test --test-concurrency=1 tests/resin-shipment-api.test.ts",
+    "observed": "1skipped/0executed",
+    "qualification": "Not counted as integration execution; actual opt-in run is retained above."
+  },
+  "limits": [
+    "Counts overlap; do not sum groups.",
+    "Declared scope/model/input bounds are not independent source/domain/field validation.",
+    "No recurring source monitoring, customer notification, provider booking, grade substitution or physical actuation.",
+    "No GPU/native/image/restore or complete all-backend security qualification in this increment.",
+    "Current whole-system image/recovery gates remain open; hostNode24 does not qualify the declaredNode22 image."
+  ]
+}

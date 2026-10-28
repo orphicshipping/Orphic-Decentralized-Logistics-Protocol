@@ -1,0 +1,603 @@
+{
+  "scope": "Synthetic declarations and conditional software projection only; no real shipment, price, sensor, grade approval or action authority.",
+  "request": {
+    "contract": "logistics.resin-shipment-assessment.request.v1",
+    "tenantId": "pilot-huron-south",
+    "assessmentId": "resin-demo-assessment",
+    "asOf": "2026-10-28T12:00:00.000Z",
+    "inputObservationIds": [
+      "obs-pilot-resin-CARRIER_CAPACITY",
+      "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+      "obs-pilot-resin-GRADE_AVAILABILITY",
+      "obs-pilot-resin-HANDLING_WINDOW",
+      "obs-pilot-resin-PORT_CONGESTION",
+      "obs-pilot-resin-RAIL_DWELL",
+      "obs-pilot-resin-VESSEL_RELIABILITY",
+      "obs-pilot-resin-capacity-air-critical",
+      "obs-pilot-resin-capacity-ocean",
+      "obs-pilot-resin-handling-air-critical",
+      "obs-pilot-resin-handling-ocean",
+      "obs-pilot-resin-scenario-air-critical",
+      "obs-pilot-resin-scenario-ocean",
+      "obs-pilot-resin-shipment-demo"
+    ],
+    "data": {
+      "shipment": {
+        "id": "shipment-resin-demo",
+        "customerId": "customer-demo",
+        "producerId": "producer-demo",
+        "gradeId": "uv-engineering-demo",
+        "specificationRevision": "revision-1",
+        "totalMassG": 1000000,
+        "criticalMassG": 20000,
+        "requiredByAt": "2026-11-15T12:00:00.000Z",
+        "stockCoverUntil": "2026-11-13T12:00:00.000Z",
+        "handlingWindow": {
+          "required": true,
+          "untilAt": "2026-11-17T12:00:00.000Z"
+        },
+        "support": {
+          "observedAt": "2026-10-28T11:00:00.000Z",
+          "receivedAt": "2026-10-28T11:05:00.000Z",
+          "validUntil": "2026-11-30T00:00:00.000Z",
+          "partial": false,
+          "conflictsWith": [],
+          "sourceObservationIds": [
+            "obs-pilot-resin-shipment-demo"
+          ]
+        }
+      },
+      "policy": {
+        "maxEvidenceAgeSeconds": 86400,
+        "maxForecastSeconds": 5184000,
+        "requiredSignalKinds": [
+          "PORT_CONGESTION",
+          "RAIL_DWELL",
+          "VESSEL_RELIABILITY",
+          "CARRIER_CAPACITY",
+          "DOCUMENTATION_CUSTOMS",
+          "HANDLING_WINDOW",
+          "GRADE_AVAILABILITY"
+        ]
+      },
+      "signals": [
+        {
+          "id": "signal-PORT_CONGESTION",
+          "kind": "PORT_CONGESTION",
+          "scopeId": "declared-PORT_CONGESTION",
+          "state": "CONSTRAINT",
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-PORT_CONGESTION"
+            ]
+          }
+        },
+        {
+          "id": "signal-RAIL_DWELL",
+          "kind": "RAIL_DWELL",
+          "scopeId": "declared-RAIL_DWELL",
+          "state": "CLEAR",
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-RAIL_DWELL"
+            ]
+          }
+        },
+        {
+          "id": "signal-VESSEL_RELIABILITY",
+          "kind": "VESSEL_RELIABILITY",
+          "scopeId": "declared-VESSEL_RELIABILITY",
+          "state": "CLEAR",
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-VESSEL_RELIABILITY"
+            ]
+          }
+        },
+        {
+          "id": "signal-CARRIER_CAPACITY",
+          "kind": "CARRIER_CAPACITY",
+          "scopeId": "declared-CARRIER_CAPACITY",
+          "state": "CLEAR",
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-CARRIER_CAPACITY"
+            ]
+          }
+        },
+        {
+          "id": "signal-DOCUMENTATION_CUSTOMS",
+          "kind": "DOCUMENTATION_CUSTOMS",
+          "scopeId": "declared-DOCUMENTATION_CUSTOMS",
+          "state": "CLEAR",
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-DOCUMENTATION_CUSTOMS"
+            ]
+          }
+        },
+        {
+          "id": "signal-HANDLING_WINDOW",
+          "kind": "HANDLING_WINDOW",
+          "scopeId": "declared-HANDLING_WINDOW",
+          "state": "CLEAR",
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-HANDLING_WINDOW"
+            ]
+          }
+        },
+        {
+          "id": "signal-GRADE_AVAILABILITY",
+          "kind": "GRADE_AVAILABILITY",
+          "scopeId": "declared-GRADE_AVAILABILITY",
+          "state": "CLEAR",
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-GRADE_AVAILABILITY"
+            ]
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "ocean",
+          "kind": "KEEP_PLAN",
+          "routeId": "route-ocean",
+          "producerId": "producer-demo",
+          "gradeId": "uv-engineering-demo",
+          "specificationRevision": "revision-1",
+          "allocatedMassG": 1000000,
+          "baselineArrival": {
+            "earliestAt": "2026-11-10T12:00:00.000Z",
+            "latestAt": "2026-11-10T12:00:00.000Z"
+          },
+          "delayModel": "DECLARED_INCREMENTAL_SERIAL_STAGES",
+          "delayStages": [
+            {
+              "id": "port-additional-delay",
+              "delaySeconds": {
+                "lower": 345600,
+                "upper": 518400
+              },
+              "signalIds": [
+                "signal-PORT_CONGESTION"
+              ]
+            }
+          ],
+          "signalIds": [
+            "signal-PORT_CONGESTION",
+            "signal-RAIL_DWELL",
+            "signal-VESSEL_RELIABILITY",
+            "signal-CARRIER_CAPACITY",
+            "signal-DOCUMENTATION_CUSTOMS",
+            "signal-HANDLING_WINDOW",
+            "signal-GRADE_AVAILABILITY"
+          ],
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-scenario-ocean"
+            ]
+          },
+          "capacity": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-capacity-ocean"
+            ],
+            "confirmedMassG": 1000000
+          },
+          "handling": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-handling-ocean"
+            ],
+            "compatibility": "SUPPORTED"
+          },
+          "materialApproval": null,
+          "additionalCost": {
+            "currency": "USD",
+            "lowerMinor": 100000,
+            "upperMinor": 150000
+          }
+        },
+        {
+          "id": "air-critical",
+          "kind": "EXPEDITE_CRITICAL_LOT",
+          "routeId": "route-air-critical",
+          "producerId": "producer-demo",
+          "gradeId": "uv-engineering-demo",
+          "specificationRevision": "revision-1",
+          "allocatedMassG": 20000,
+          "baselineArrival": {
+            "earliestAt": "2026-11-12T12:00:00.000Z",
+            "latestAt": "2026-11-12T12:00:00.000Z"
+          },
+          "delayModel": "DECLARED_INCREMENTAL_SERIAL_STAGES",
+          "delayStages": [],
+          "signalIds": [
+            "signal-PORT_CONGESTION",
+            "signal-RAIL_DWELL",
+            "signal-VESSEL_RELIABILITY",
+            "signal-CARRIER_CAPACITY",
+            "signal-DOCUMENTATION_CUSTOMS",
+            "signal-HANDLING_WINDOW",
+            "signal-GRADE_AVAILABILITY"
+          ],
+          "support": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-scenario-air-critical"
+            ]
+          },
+          "capacity": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-capacity-air-critical"
+            ],
+            "confirmedMassG": 20000
+          },
+          "handling": {
+            "observedAt": "2026-10-28T11:00:00.000Z",
+            "receivedAt": "2026-10-28T11:05:00.000Z",
+            "validUntil": "2026-11-30T00:00:00.000Z",
+            "partial": false,
+            "conflictsWith": [],
+            "sourceObservationIds": [
+              "obs-pilot-resin-handling-air-critical"
+            ],
+            "compatibility": "SUPPORTED"
+          },
+          "materialApproval": null,
+          "additionalCost": {
+            "currency": "USD",
+            "lowerMinor": 300000,
+            "upperMinor": 400000
+          }
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "asOf": "2026-10-28T12:00:00.000Z",
+    "assessmentId": "resin-demo-assessment",
+    "authoritative": false,
+    "contentDigest": "sha256:e732d63ad45798ae532030338adcc3eaa545a45660015abb1ce31808ca6d6bc3",
+    "contract": "logistics.resin-shipment-assessment.receipt.v1",
+    "executionAuthorized": false,
+    "inputDigest": "sha256:6196dad462aff0d9e83d42dbf84bfcf8d43476a581867bbb2d96db5378766490",
+    "limitations": [
+      "Inputs are retained declarations. Signal scope, delay model, capacity, compatibility and customer approvals are not independently verified by this calculation.",
+      "Stages represent nonoverlapping additional sequential delays beyond baseline. No delay is inferred from a signal label; supplied overlapping or already-included delays can invalidate the model. Bounds require no independence assumption and are not probabilities.",
+      "Stock cover and handling deadlines are client inputs, not an inventory consumption, moisture or calibrated risk model. Only the allocated critical mass is compared; other stock and lots remain outside this assessment.",
+      "Review order uses worst-case arrival only. Additional costs are supplied deltas, not all-in prices, realized margins or a cross-currency optimization. Unknown costs are never zero.",
+      "No monitoring loop, source acquisition, provider call, notification, booking, payment, material release, substitution or equipment control is installed or authorized."
+    ],
+    "measurementSupportEstablished": false,
+    "partial": false,
+    "result": {
+      "bookingChangesSubmitted": false,
+      "bottleneckIds": [
+        "signal-PORT_CONGESTION"
+      ],
+      "continuousMonitoringInstalled": false,
+      "criticalMassG": 20000,
+      "gradeSubstitutionAuthorized": false,
+      "notificationsEmitted": false,
+      "physicalActionsEmitted": false,
+      "rankingMethod": "SUPPORTED_CRITICAL_LOT_OPTIONS_BY_LATEST_ARRIVAL_THEN_ID",
+      "requiredSignalKinds": [
+        "PORT_CONGESTION",
+        "RAIL_DWELL",
+        "VESSEL_RELIABILITY",
+        "CARRIER_CAPACITY",
+        "DOCUMENTATION_CUSTOMS",
+        "HANDLING_WINDOW",
+        "GRADE_AVAILABILITY"
+      ],
+      "reviewOrder": [
+        "air-critical"
+      ],
+      "scenarios": [
+        {
+          "additionalCost": {
+            "currency": "USD",
+            "lowerMinor": 100000,
+            "upperMinor": 150000
+          },
+          "allocatedMassG": 1000000,
+          "arrivalWindow": {
+            "earliestAt": "2026-11-14T12:00:00.000Z",
+            "latestAt": "2026-11-16T12:00:00.000Z"
+          },
+          "assessmentComplete": true,
+          "criticalMassCovered": true,
+          "customerMaterialApproval": "ORIGINAL_MATERIAL",
+          "declaredSignalIds": [
+            "signal-CARRIER_CAPACITY",
+            "signal-DOCUMENTATION_CUSTOMS",
+            "signal-GRADE_AVAILABILITY",
+            "signal-HANDLING_WINDOW",
+            "signal-PORT_CONGESTION",
+            "signal-RAIL_DWELL",
+            "signal-VESSEL_RELIABILITY"
+          ],
+          "delayStages": [
+            {
+              "delaySeconds": {
+                "lower": 345600,
+                "upper": 518400
+              },
+              "id": "port-additional-delay",
+              "signalIds": [
+                "signal-PORT_CONGESTION"
+              ]
+            }
+          ],
+          "fullShipmentCovered": true,
+          "handlingWindow": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 0
+            },
+            "status": "WITHIN"
+          },
+          "id": "ocean",
+          "kind": "KEEP_PLAN",
+          "material": {
+            "gradeId": "uv-engineering-demo",
+            "producerId": "producer-demo",
+            "specificationRevision": "revision-1"
+          },
+          "missingSignalKinds": [],
+          "processWindow": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 86400
+            },
+            "status": "OVERLAPS"
+          },
+          "reasons": [
+            "PROCESS_WINDOW:OVERLAPS",
+            "STOCK_COVER:EXCEEDS"
+          ],
+          "routeId": "route-ocean",
+          "sourceObservationIds": [
+            "obs-pilot-resin-scenario-ocean"
+          ],
+          "status": "HELD",
+          "stockCover": {
+            "lateSeconds": {
+              "lower": 86400,
+              "upper": 259200
+            },
+            "status": "EXCEEDS"
+          }
+        },
+        {
+          "additionalCost": {
+            "currency": "USD",
+            "lowerMinor": 300000,
+            "upperMinor": 400000
+          },
+          "allocatedMassG": 20000,
+          "arrivalWindow": {
+            "earliestAt": "2026-11-12T12:00:00.000Z",
+            "latestAt": "2026-11-12T12:00:00.000Z"
+          },
+          "assessmentComplete": true,
+          "criticalMassCovered": true,
+          "customerMaterialApproval": "ORIGINAL_MATERIAL",
+          "declaredSignalIds": [
+            "signal-CARRIER_CAPACITY",
+            "signal-DOCUMENTATION_CUSTOMS",
+            "signal-GRADE_AVAILABILITY",
+            "signal-HANDLING_WINDOW",
+            "signal-PORT_CONGESTION",
+            "signal-RAIL_DWELL",
+            "signal-VESSEL_RELIABILITY"
+          ],
+          "delayStages": [],
+          "fullShipmentCovered": false,
+          "handlingWindow": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 0
+            },
+            "status": "WITHIN"
+          },
+          "id": "air-critical",
+          "kind": "EXPEDITE_CRITICAL_LOT",
+          "material": {
+            "gradeId": "uv-engineering-demo",
+            "producerId": "producer-demo",
+            "specificationRevision": "revision-1"
+          },
+          "missingSignalKinds": [],
+          "processWindow": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 0
+            },
+            "status": "WITHIN"
+          },
+          "reasons": [],
+          "routeId": "route-air-critical",
+          "sourceObservationIds": [
+            "obs-pilot-resin-scenario-air-critical"
+          ],
+          "status": "REVIEW_CANDIDATE",
+          "stockCover": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 0
+            },
+            "status": "WITHIN"
+          }
+        }
+      ],
+      "shipmentId": "shipment-resin-demo",
+      "signals": [
+        {
+          "conflictsWith": [],
+          "id": "signal-PORT_CONGESTION",
+          "kind": "PORT_CONGESTION",
+          "reasons": [],
+          "scopeId": "declared-PORT_CONGESTION",
+          "sourceObservationIds": [
+            "obs-pilot-resin-PORT_CONGESTION"
+          ],
+          "state": "CONSTRAINT"
+        },
+        {
+          "conflictsWith": [],
+          "id": "signal-RAIL_DWELL",
+          "kind": "RAIL_DWELL",
+          "reasons": [],
+          "scopeId": "declared-RAIL_DWELL",
+          "sourceObservationIds": [
+            "obs-pilot-resin-RAIL_DWELL"
+          ],
+          "state": "CLEAR"
+        },
+        {
+          "conflictsWith": [],
+          "id": "signal-VESSEL_RELIABILITY",
+          "kind": "VESSEL_RELIABILITY",
+          "reasons": [],
+          "scopeId": "declared-VESSEL_RELIABILITY",
+          "sourceObservationIds": [
+            "obs-pilot-resin-VESSEL_RELIABILITY"
+          ],
+          "state": "CLEAR"
+        },
+        {
+          "conflictsWith": [],
+          "id": "signal-CARRIER_CAPACITY",
+          "kind": "CARRIER_CAPACITY",
+          "reasons": [],
+          "scopeId": "declared-CARRIER_CAPACITY",
+          "sourceObservationIds": [
+            "obs-pilot-resin-CARRIER_CAPACITY"
+          ],
+          "state": "CLEAR"
+        },
+        {
+          "conflictsWith": [],
+          "id": "signal-DOCUMENTATION_CUSTOMS",
+          "kind": "DOCUMENTATION_CUSTOMS",
+          "reasons": [],
+          "scopeId": "declared-DOCUMENTATION_CUSTOMS",
+          "sourceObservationIds": [
+            "obs-pilot-resin-DOCUMENTATION_CUSTOMS"
+          ],
+          "state": "CLEAR"
+        },
+        {
+          "conflictsWith": [],
+          "id": "signal-HANDLING_WINDOW",
+          "kind": "HANDLING_WINDOW",
+          "reasons": [],
+          "scopeId": "declared-HANDLING_WINDOW",
+          "sourceObservationIds": [
+            "obs-pilot-resin-HANDLING_WINDOW"
+          ],
+          "state": "CLEAR"
+        },
+        {
+          "conflictsWith": [],
+          "id": "signal-GRADE_AVAILABILITY",
+          "kind": "GRADE_AVAILABILITY",
+          "reasons": [],
+          "scopeId": "declared-GRADE_AVAILABILITY",
+          "sourceObservationIds": [
+            "obs-pilot-resin-GRADE_AVAILABILITY"
+          ],
+          "state": "CLEAR"
+        }
+      ],
+      "totalMassG": 1000000,
+      "uncertaintyMeaning": "CALLER_DECLARED_BOUNDS_NOT_CALIBRATED_PROBABILITIES",
+      "units": {
+        "cost": "currency-minor-units",
+        "delay": "s",
+        "mass": "g"
+      }
+    },
+    "sourceLinkage": "DECLARED_REFERENCES",
+    "sourceObservationIds": [
+      "obs-pilot-resin-CARRIER_CAPACITY",
+      "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+      "obs-pilot-resin-GRADE_AVAILABILITY",
+      "obs-pilot-resin-HANDLING_WINDOW",
+      "obs-pilot-resin-PORT_CONGESTION",
+      "obs-pilot-resin-RAIL_DWELL",
+      "obs-pilot-resin-VESSEL_RELIABILITY",
+      "obs-pilot-resin-capacity-air-critical",
+      "obs-pilot-resin-capacity-ocean",
+      "obs-pilot-resin-handling-air-critical",
+      "obs-pilot-resin-handling-ocean",
+      "obs-pilot-resin-scenario-air-critical",
+      "obs-pilot-resin-scenario-ocean",
+      "obs-pilot-resin-shipment-demo"
+    ],
+    "standing": "UNADMITTED",
+    "status": "COMPUTED",
+    "tenantId": "pilot-huron-south"
+  }
+}

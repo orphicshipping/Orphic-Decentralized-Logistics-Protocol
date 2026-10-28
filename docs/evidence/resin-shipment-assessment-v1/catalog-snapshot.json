@@ -1,0 +1,59 @@
+{
+  "scope": "Source declarations and local-rehearsal metadata; not an installed immutable image or release certificate.",
+  "capabilityDefinitions": 101,
+  "implementationBindings": 102,
+  "nodeMethods": 98,
+  "operationalMethods": 90,
+  "enabledSemanticProfiles": 4,
+  "unresolvedSemanticAdapters": 97,
+  "method": {
+    "contract": "scale.transformation",
+    "contractVersion": "scale.compute.v1",
+    "id": "logistics.resin-shipment-assessment",
+    "version": "logistics.resin-shipment-assessment.v1",
+    "entrypoint": "src/logistics/resin-shipment.ts",
+    "inputSchema": "logistics.resin-shipment-assessment.request.v1",
+    "outputSchema": "logistics.resin-shipment-assessment.receipt.v1",
+    "runtime": "node",
+    "acceptsPartial": true,
+    "preserves": [
+      "tenant-boundary",
+      "source-lineage",
+      "partiality",
+      "explicit-assumptions",
+      "non-authority",
+      "deterministic-receipt"
+    ],
+    "invalidWhen": [
+      "request-malformed",
+      "tenant-mismatch",
+      "lineage-mismatch",
+      "non-finite-input",
+      "unsupported-contract"
+    ],
+    "libraries": {
+      "node": "22.23.4",
+      "typescript": "5.9.3"
+    },
+    "resources": {
+      "cpuMillis": 1000,
+      "memoryMiB": 256,
+      "gpuCount": 0,
+      "timeoutMs": 10000,
+      "maxConcurrency": 4
+    },
+    "sourceDigest": "85356b2d51741de32c404d94385766c462592761a8430c2a03e5c6f92cef9019",
+    "imageDigest": null,
+    "deployment": "local-rehearsal",
+    "deterministic": true,
+    "cacheable": true,
+    "network": "none",
+    "outputAdmission": "UNADMITTED"
+  },
+  "requestProfile": {
+    "contract": "pilot.compute-request-profile.v1",
+    "kind": "OPERATIONAL",
+    "payloadContract": "logistics.resin-shipment-assessment.request.v1",
+    "requiresRequestEvidence": true
+  }
+}

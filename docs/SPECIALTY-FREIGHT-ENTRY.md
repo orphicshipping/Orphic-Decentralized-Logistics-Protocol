@@ -76,7 +76,7 @@ The profile-specific oversize/permit and carrier-decision workflow is **not impl
 - [Package custody](../platform/industrial-data-platform/src/products/package-custody.ts), [delivery/correction mechanisms](../platform/industrial-data-platform/src/products/delivery.ts) and existing grants/review/read controls. Do not add a second evidence store, scheduler or approval ledger.
 - [Outcome capture](../platform/industrial-data-platform/src/decision/settlement.ts) for new observations and later comparisons, not overwritten source history or automatic operational authority.
 
-Existing `stage observation`, `stage compute` and `stage package` controls remain the relevant seams. No new terminal command, specialist worker, permit connector, generic semantic adapter or source admission is installed here. The source catalogue remains 100 definitions / 101 bindings; only four capability-job semantic profiles are enabled. The current hardening PR and unfinished local image/recovery qualification retain their separate scope and priority.
+Existing `stage observation`, `stage compute` and `stage package` controls remain the relevant seams. No new terminal command, specialist worker, permit connector, generic semantic adapter or source admission is installed by this design. Its original source baseline contains 100 definitions / 101 bindings. The later [resin shipment assessment](RESIN-SHIPMENT-ASSESSMENT.md) adds a bounded operational method over the same services, bringing current source to 101 definitions / 102 bindings; four capability-job semantic profiles remain enabled. The current hardening PR and unfinished local image/recovery qualification retain their separate scope and priority.
 
 ## Ordered implementation acceptance
 

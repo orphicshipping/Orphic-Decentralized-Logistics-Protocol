@@ -8,11 +8,11 @@ import { computeRequestProfile } from "../src/pilot/catalog-request-profile"
 import { setup, tenantId, ids, catalog } from "./catalog-public-fixture"
 
 test("every catalogued exact method identity has a governed public submission/read profile",()=>{
-  assert.equal(catalog.length,101)
-  assert.equal(Object.keys(GOVERNED_COMPUTE_CONTRACTS).length,101)
+  assert.equal(catalog.length,102)
+  assert.equal(Object.keys(GOVERNED_COMPUTE_CONTRACTS).length,102)
   for(const spec of catalog) assert.equal(GOVERNED_COMPUTE_CONTRACTS[spec.id as keyof typeof GOVERNED_COMPUTE_CONTRACTS],spec.version,spec.id)
   const profiles=catalog.map(spec=>computeRequestProfile(spec.id,spec.inputSchema))
-  assert.deepEqual(Object.fromEntries([...new Set(profiles.map(profile=>profile.kind))].map(kind=>[kind,profiles.filter(profile=>profile.kind===kind).length])),{OPERATIONAL:89,CATALOG_INPUT:6,COVARIANCE:2,AFFINE:1,GRAPH:2,SETTLEMENT:1})
+  assert.deepEqual(Object.fromEntries([...new Set(profiles.map(profile=>profile.kind))].map(kind=>[kind,profiles.filter(profile=>profile.kind===kind).length])),{OPERATIONAL:90,CATALOG_INPUT:6,COVARIANCE:2,AFFINE:1,GRAPH:2,SETTLEMENT:1})
 })
 for(const id of ids) test(`${id}: public preparation verifies exact request and complete retained source custody`,async()=>{
   const f=setup(id), submission=prepareGovernedComputeSubmission(f.submissionInput)
