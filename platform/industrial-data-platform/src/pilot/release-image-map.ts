@@ -6,8 +6,8 @@ export const RELEASE_IMAGE_NAMES = [...BUILT_IMAGE_NAMES, "redis"] as const
 export type ReleaseImageName = typeof RELEASE_IMAGE_NAMES[number]
 export const BUILT_IMAGE_TARGETS: Record<typeof BUILT_IMAGE_NAMES[number], { service: string; tag: string }> = {
   app: { service: "app", tag: "idp-pilot-app" }, node: { service: "worker-node", tag: "idp-pilot-worker-node" },
-  python: { service: "worker-python", tag: "idp-pilot-worker-python" }, rust: { service: "worker-rust", tag: "idp-pilot-worker-rust" },
-  julia: { service: "worker-julia", tag: "idp-pilot-worker-julia" }, twin: { service: "twin", tag: "orphic-real-time-twin" },
+  python: { service: "kernel-python", tag: "idp-pilot-worker-python" }, rust: { service: "kernel-rust", tag: "idp-pilot-worker-rust" },
+  julia: { service: "kernel-julia", tag: "idp-pilot-worker-julia" }, twin: { service: "twin", tag: "orphic-real-time-twin" },
   gateway: { service: "twin-auth", tag: "idp-pilot-gateway" }, object: { service: "minio", tag: "idp-pilot-object" },
   metrics: { service: "prometheus", tag: "idp-pilot-metrics" }, postgres: { service: "postgres", tag: "idp-pilot-postgres" },
 }
@@ -28,10 +28,12 @@ export function immutableReleaseImageIds(value: unknown): Record<ReleaseImageNam
   }
   return result
 }
+// Service images describe physical containers. Transformation imageDigest
+// separately binds the execution kernel selected by runtime.
 export const RELEASE_SERVICES: Record<string, ReleaseImageName> = {
   app: "app", reviewer: "app", "worker-node": "node", "kernel-node": "node",
-  "worker-python": "python", "kernel-python": "python", "worker-rust": "rust", "kernel-rust": "rust",
-  "worker-julia": "julia", "kernel-julia": "julia", twin: "twin", "twin-auth": "gateway", outbox: "node", install: "node",
+  "worker-python": "node", "kernel-python": "python", "worker-rust": "node", "kernel-rust": "rust",
+  "worker-julia": "node", "kernel-julia": "julia", twin: "twin", "twin-auth": "gateway", outbox: "node", install: "node",
   "workflow-controller": "node", "acquisition-controller": "node", "minio-init": "node", "kernel-socket-init": "node", "journal-init": "node",
   "object-backup": "node", "journal-backup": "node", "object-restore": "node", "r2-verify": "node",
   minio: "object", prometheus: "metrics", postgres: "postgres", "postgres-role-reconcile": "postgres", "twin-auth-session": "redis",

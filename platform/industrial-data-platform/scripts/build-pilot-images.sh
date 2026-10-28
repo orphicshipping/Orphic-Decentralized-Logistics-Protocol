@@ -116,7 +116,7 @@ if (( ${#build_services[@]} != 10 )); then
   exit 2
 fi
 for service in "${build_services[@]}"; do
-  if [[ "${service}" == "worker-julia" && "${PILOT_JULIA_GUARDIAN_SHA256}" == "unprepared" ]]; then
+  if [[ "${service}" == "kernel-julia" && "${PILOT_JULIA_GUARDIAN_SHA256}" == "unprepared" ]]; then
     printf 'Julia requires the successful same-source Node guardian build first.\n' >&2
     exit 2
   fi

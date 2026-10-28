@@ -9,7 +9,7 @@ import { runLocalDocker } from "./local-docker"
 export const GUARDIAN_SOURCE_LABEL = "org.orphic.build.source-commit"
 const ID = /^sha256:[a-f0-9]{64}$/
 export function assertGuardianBuildOrder(services: readonly string[]): void {
-  if (services.filter(service => service === "worker-node").length !== 1 || services.filter(service => service === "worker-julia").length !== 1 || services.indexOf("worker-node") >= services.indexOf("worker-julia")) throw new Error("The canonical build plan must build Node exactly once before Julia guardian reuse.")
+  if (services.filter(service => service === "worker-node").length !== 1 || services.filter(service => service === "kernel-julia").length !== 1 || services.indexOf("worker-node") >= services.indexOf("kernel-julia")) throw new Error("The canonical build plan must build Node exactly once before Julia kernel guardian reuse.")
 }
 type Image = { Id: string; Os: string; Architecture: string; Config: { Labels?: Record<string, string>; Volumes?: Record<string, unknown>; Env?: string[]; User?: string } }
 

@@ -1,0 +1,5 @@
+tests/release-inventory.test.ts(94,56): error TS2345: Argument of type '{ [k: string]: string; }' is not assignable to parameter of type 'Record<RuntimeKind, string>'.
+  Type '{ [k: string]: string; }' is missing the following properties from type 'Record<RuntimeKind, string>': node, python, rust, julia
+tests/supervisor-kernel-boundary.test.ts(50,91): error TS2345: Argument of type '{ rust: string; }' is not assignable to parameter of type 'Record<RuntimeKind, string>'.
+  Type '{ rust: string; }' is missing the following properties from type 'Record<RuntimeKind, string>': node, python, julia
+tests/supervisor-kernel-boundary.test.ts(75,81): error TS2322: Type '"restricted"' is not assignable to type '"none" | "egress-allowlist"'.

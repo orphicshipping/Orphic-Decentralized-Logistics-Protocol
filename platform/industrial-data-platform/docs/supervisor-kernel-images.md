@@ -1,0 +1,13 @@
+# Supervisor and execution image custody
+
+The four credentialed `worker-*` supervisors use the source-bound Node image. They retain their separate PostgreSQL runtime roles, service IDs, secrets and dedicated Unix sockets. Each `kernel-*` executor keeps its native runtime image, network isolation, credential exclusion, guardian and UID separation. The supervisor uses Unix RPC and fails closed when that boundary is unavailable; it has no local native fallback.
+
+`TransformationSpec.imageDigest`, capability runtime selections, retained result `imageDigest`, and attempt-history `selection.imageDigest` bind the selected **execution kernel**. They continue to use `PILOT_NODE_IMAGE_DIGEST`, `PILOT_PYTHON_IMAGE_DIGEST`, `PILOT_RUST_IMAGE_DIGEST` or `PILOT_JULIA_IMAGE_DIGEST` according to the implementation runtime. A Python, Rust or Julia job must not be rebound to the supervisor's Node image.
+
+The complete release lock's `services`, generated overlays, `imagesByService` configuration evidence and observed `serviceIdentities` bind the actual supervisor container separately. Thus `worker-julia` uses `images.node`, while `kernel-julia` and its selected transformation use `images.julia`. Attempt history does not independently record a physical supervisor image; the release/service evidence supplies that existing deployment custody. RPC compares the entire registered specification, and physical image identity still depends on sealed deployment and actual service inspection.
+
+Native image build blocks live on `kernel-python`, `kernel-rust` and `kernel-julia`; their existing artifact tags remain unchanged. Canonical build targets and Julia's guardian-reuse order follow those kernel services. Building a native payload under a Node supervisor tag is forbidden by the split. The inventory remains 28 services and 11 artifact roles; native runtime images remain required.
+
+Supervisor validation uses existing TypeScript checks and source metadata. The Node payload already carries all catalog entrypoints and both pinned Julia model projects for those checks. It does not need Python, Rust or Julia executables to validate native results. Mathematical kernels, resources, lease/deadline fences, attempt custody, admission rules and GPU/thermal gates are unchanged.
+
+This source change does not establish physical runtime capacity, image contents, native execution, scientific validity or production authority. Fresh-source image, runtime, role-isolation, composed and restoration qualification remain separate gates. Any possible VFS or privileged-dependency reduction requires measurement of the whole workload.

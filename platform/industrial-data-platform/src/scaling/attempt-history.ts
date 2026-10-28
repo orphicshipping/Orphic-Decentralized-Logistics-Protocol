@@ -14,6 +14,7 @@ export type ComputeAttemptEvent = {
     specDigest: string
     runtime: RuntimeKind
     sourceDigest: string
+    /** Selected execution-kernel image; supervisor image is bound by release/service evidence. */
     imageDigest: string | null
     resources: TransformationSpec["resources"]
   }

@@ -1,0 +1,126 @@
+{
+  "head": "e118d596bc12a074d626d50b715049f9b39bf835",
+  "initialHead": "4756bd6cfb07c79397aae3508d9323f5502d38b9",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "sha256": "f66d8f17503dcbe7d72c17f55c4ef043016220cb406c8c15c60af52ccd50d454",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node",
+      "sha256": "d32b8acfd96733dc13eae82dd6cb1210a3e676fd34e86f283c6dbc5c82fe4197",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.python",
+      "sha256": "e236f41d654ac2378630f5aa64dfec65222069901c52c7726e25a259377990c1",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.rust",
+      "sha256": "bcc4b14e59860b96a00af5c7b877856b6d258e76ec00a622895281bafe709091",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+      "sha256": "cdf9ea4e4a08c0f1f00298724c8eb87519faa05b516288d2004aa667e9f46f3c",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/run-pilot-worker.ts",
+      "sha256": "c78ac7827688e2a0732b7023f071761e9a59ec20b200e2009788543aceb94d99",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/run-kernel-executor.ts",
+      "sha256": "9763573ca19c2992f594d30417298457e9170ade49832cff776b8b8bcec3c736",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/build-pilot-images.sh",
+      "sha256": "556c98d290334d226e197b0bf0642123f8d0659bd4e15770c08a8f213f8a2ccb",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/rehearse-pilot-images.ts",
+      "sha256": "dee4a65de2d4756919f0178ebf6e588720f689294b9126727e47961c3de3a26a",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "sha256": "a7b00fc5d3850042aa3433aef0b4ce07e4eeb5e81c674d328d9819c41dc48fa1",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/kernel-executor.ts",
+      "sha256": "23ffc1a64cd575903f6ea22de5f028c19739fb1d5d941a5f410ee4b0416d10b8",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/runtime-output.ts",
+      "sha256": "bf8e0a819a8b284de9b43894e849c1210204d0526ffe9c88e4d7391de1e4c51b",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/runtime-handlers.ts",
+      "sha256": "e1b48c4c925669bd3556f56169ecfa72db38f372a106e56d721bead6edd61ad3",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/julia-covariance-contract.ts",
+      "sha256": "e1147cd66abc9ffc15b4dbc11c86b8ab78d201b7d5738b94da3548fea84801df",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-image-map.ts",
+      "sha256": "baa57bf8e745a34eb9c7d6490dd288f7c7a12bdcdd8b4530e4f13692ad4a52a2",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-inventory.ts",
+      "sha256": "7e389e7b10a8ee5c2eb9827fadd862bbdcbbb9e41392e0dc41853ba650638264",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/julia-guardian-build.ts",
+      "sha256": "4f164e411bf93b5c1bbfa90b5810a4740c6c81226a1d5cbcf4a074d0b5761dfb",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/catalog.ts",
+      "sha256": "9e0944827f7cc44b74ab96e2bb19ad55c4181fd6d4a96eafd0b61f638568bbd3",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/contracts.ts",
+      "sha256": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/worker.ts",
+      "sha256": "b4d12f502406d56e02754195ec7a42fc6373fe144e564ddd210d819fe9cae250",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/postgres.ts",
+      "sha256": "df515d57b644fdea243b704ddf40116ed179bbeeb874eb354d96e285ebe3fc90",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/attempt-schema.ts",
+      "sha256": "3621f659954375c0ae23798026c0cb4b595352f29fb7f143a0ccfb368a452814",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/attempt-history.ts",
+      "sha256": "ceca5385216c977c7a0d592fd3035713ae56dac397b73d7b696e2495bb8b521b",
+      "unchangedDuringAudit": true
+    },
+    {
+      "path": "scripts/rehearse-local-image-stack.ts",
+      "sha256": "0f32a6e167819f124d28c2679ad8cd1bb8b9a6b3178a336ba287ca57151c30a0",
+      "unchangedDuringAudit": true
+    }
+  ]
+}

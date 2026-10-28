@@ -1,0 +1,45 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (11158.47413ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (990.027802ms)
+✔ all eight canonical source-controlled build inputs require no local alias trust (3.316106ms)
+✔ same-content registry mirrors preserve the pin; mutable, option and different-content overrides refuse (12.467444ms)
+✔ local immutable IDs need an independently inspected matching repository digest, not just a familiar tag (1.259756ms)
+✔ same-source immutable Node selection produces only two byte-identical files and removes its unstarted copy container (5.752542ms)
+✔ mutable, option, zero and malformed selections refuse before any Docker call (9.709351ms)
+✔ source label alone cannot replace exact ID, platform, Node identity and volume checks (0.86394ms)
+✔ copied source/script/binary/manifest drift and unsafe copied links fail with owned cleanup (14.620198ms)
+✔ dirty/changed source, nonprivate workspaces and copy interruption refuse without publishing a context (11.425246ms)
+✔ the build-side verifier refuses foreign/malformed ELF, digest/manifest changes, extra/link/large/writable context files (5.736198ms)
+✔ canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit (311.649473ms)
+✔ the complete v3 lock retains actual guardian custody source digests and refuses each missing dependency (22.437189ms)
+✔ inactive raw Compose callers need no guardian selector and its existing fallback cannot qualify a Julia build (1.202365ms)
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (2791.623072ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (8978.095405ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (4244.700314ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (1468.579482ms)
+✔ verification uses the current clock and exact frozen source (1040.631902ms)
+✔ full unit contract closes only when operational, acquisition and corridor result identities survive restore (3603.85706ms)
+✔ a distinct clean attester commit preserves original application and producer identities (1084.464238ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1477.101431ms)
+✔ composed source census requires the retained backup/recovery helper (456.783488ms)
+✔ complete inventory accounts for all28 services/11 artifact roles, including inactive profiles and vendor bindings (4.190711ms)
+✔ missing/extra roles, mutable IDs and forged vendor/platform/source provenance cannot form a complete release (1.801207ms)
+✔ every exact service/configuration binding is required; unsupported directives and missing inactive aliases refuse (49.826442ms)
+✔ resolved configuration evidence hashes secret-bearing input without returning raw environment or credentials (2.489632ms)
+✔ sealed physical supervisor images remain distinct from selected native execution images (21.279217ms)
+✔ sealed launch checks every inactive service and overrides inherited image/context selectors without exposing operator values (572.700023ms)
+✔ all service images and build:null overlays are required in effective configuration (6131.171834ms)
+✔ historical default projects, profile/configuration/build overrides and unsafe generated files refuse before Docker (206.448578ms)
+✔ maintenance verifies the existing project's physical container images rather than trusting Compose text (1141.345071ms)
+✔ the actual runtime CLI rejects mutable, option and incomplete infrastructure IDs before any Docker invocation (6576.562046ms)
+✔ all physical IDs are inspected locally before any runtime run, and an infrastructure mismatch blocks publication (1477.702663ms)
+✔ native build targets belong to isolated kernels while supervisors keep runtime-specific custody (1.992064ms)
+✔ Node-side pure validation retains the Rust selection and refuses a forged native result (31.7288ms)
+✔ supervisor refuses absent RPC, lease tokens and network-enabled specs before connecting or falling back (12.203507ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26539.242945

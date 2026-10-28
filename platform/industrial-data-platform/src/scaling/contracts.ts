@@ -12,6 +12,7 @@ export type TransformationSpec = {
   runtime: RuntimeKind
   entrypoint: string
   sourceDigest: string
+  /** Immutable execution-kernel image, independent of the credentialed supervisor image. */
   imageDigest: string | null
   deployment: "local-rehearsal" | "immutable-image"
   inputSchema: string

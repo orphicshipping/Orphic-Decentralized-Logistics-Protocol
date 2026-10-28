@@ -139,7 +139,7 @@ test("the build-side verifier refuses foreign/malformed ELF, digest/manifest cha
 test("canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit", () => {
   const services = BUILT_IMAGE_NAMES.map(role => BUILT_IMAGE_TARGETS[role].service)
   assertGuardianBuildOrder(services)
-  for (const bad of [services.filter(service => service !== "worker-node"), [...services, "worker-node"], ["worker-julia", "worker-node"]]) assert.throws(() => assertGuardianBuildOrder(bad), /before Julia/)
+  for (const bad of [services.filter(service => service !== "worker-node"), [...services, "worker-node"], ["kernel-julia", "worker-node"]]) assert.throws(() => assertGuardianBuildOrder(bad), /before Julia/)
   assert.deepEqual(execFileSync(process.execPath, ["--import", "tsx", "scripts/release-build-plan.ts", "services"], { encoding: "utf8" }).split("\n"), services)
   for (const name of ["scripts/prepare-julia-guardian-context.ts", "src/pilot/julia-guardian-build.ts", "scripts/julia-guardian-context.mjs", "deploy/pilot/services/bounded-image-copy.py"]) assert.ok((RELEASE_CONFIGURATION_FILES as readonly string[]).includes(`platform/industrial-data-platform/${name}`))
   const builder = fs.readFileSync("scripts/build-pilot-images.sh", "utf8"), dockerfile = fs.readFileSync("deploy/pilot/workers/Dockerfile.julia", "utf8")

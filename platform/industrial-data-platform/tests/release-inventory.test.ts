@@ -2,6 +2,9 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { RELEASE_IMAGE_NAMES, RELEASE_LOCK_CONTRACT, RELEASE_SERVICES, renderReleaseOverlay, parseReleaseOverlay, assessReleaseReadiness } from "../src/pilot/release-readiness"
 import { IMAGE_OS_FAMILIES, IMAGE_OS_VERSIONS, REDIS_SOURCE, RELEASE_CONFIGURATION_FILES, validateCompleteReleaseLock, verifyResolvedReleaseConfiguration } from "../src/pilot/release-inventory"
+import { BUILT_IMAGE_TARGETS } from "../src/pilot/release-image-map"
+import { pilotTransformationCatalog } from "../src/scaling/catalog"
+import { repoRoot } from "./support"
 
 type Mutation = { path: string[]; value?: unknown; remove?: boolean }
 function mutate(value: unknown, change: Mutation) {
@@ -82,4 +85,28 @@ test("resolved configuration evidence hashes secret-bearing input without return
   assert.notEqual(a.resolvedComposeSha256, b.resolvedComposeSha256)
   assert.equal(JSON.stringify(b).includes(syntheticSecret), false)
   assert.equal(JSON.stringify(b).includes("PRIVATE_TOKEN"), false)
+})
+
+test("sealed physical supervisor images remain distinct from selected native execution images", () => {
+  const { lock, config } = fixture()
+  const evidence = verifyResolvedReleaseConfiguration(config, lock)
+  const overlay = parseReleaseOverlay(renderReleaseOverlay(lock.images))
+  const catalog = pilotTransformationCatalog(repoRoot, { node: lock.images.node, python: lock.images.python, rust: lock.images.rust, julia: lock.images.julia })
+  for (const runtime of ["python", "rust", "julia"] as const) {
+    const worker = `worker-${runtime}`, kernel = `kernel-${runtime}`
+    assert.equal(BUILT_IMAGE_TARGETS[runtime].service, kernel)
+    assert.equal(RELEASE_SERVICES[worker], "node"); assert.equal(RELEASE_SERVICES[kernel], runtime)
+    assert.equal(evidence.imagesByService[worker], lock.images.node)
+    assert.equal(evidence.imagesByService[kernel], lock.images[runtime])
+    assert.equal(overlay[worker], lock.images.node); assert.equal(overlay[kernel], lock.images[runtime])
+    const selected = catalog.filter(spec => spec.runtime === runtime)
+    assert.ok(selected.length > 0)
+    for (const spec of selected) assert.equal(spec.imageDigest, lock.images[runtime])
+    const stale = fixture(); stale.lock.services[worker] = runtime
+    assert.throws(() => validateCompleteReleaseLock(stale.lock), /Wrong artifact role/)
+    for (const [service, image] of [[worker, lock.images[runtime]], [kernel, lock.images.node]]) {
+      const wrong = fixture(); wrong.config.services[service].image = image
+      assert.throws(() => verifyResolvedReleaseConfiguration(wrong.config, wrong.lock), /image/)
+    }
+  }
 })

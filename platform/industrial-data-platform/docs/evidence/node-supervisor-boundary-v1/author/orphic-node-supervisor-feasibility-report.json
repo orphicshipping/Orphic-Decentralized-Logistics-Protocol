@@ -1,0 +1,101 @@
+{
+  "contract": "orphic.node-supervisor-feasibility.v1",
+  "result": "VIABLE_IN_SOURCE_WITH_EXPLICIT_SERVICE_AND_BUILD_BINDING_SPLIT_NOT_IMPLEMENTED",
+  "head": "e118d596bc12a074d626d50b715049f9b39bf835",
+  "sourceCensus": {
+    "path": "/tmp/orphic-node-supervisor-feasibility-source-census.json",
+    "sha256": "c1574a3ee8ff0e1ac2c9e712cb833fdcd03cdfbe86183610aa08004618939246",
+    "files": 24
+  },
+  "mainFinding": "Credentialed supervisors already run Node orchestration and always use Unix RPC; native providers are needed in isolated kernels, not for current supervisor validation. Reuse of the same-source Node image is feasible if physical service bindings and native build targets are split explicitly.",
+  "evidence": [
+    {
+      "file": "platform/industrial-data-platform/scripts/run-pilot-worker.ts",
+      "lines": [
+        22,
+        27,
+        85,
+        87,
+        147
+      ],
+      "finding": "Selects execution runtime from explicit env, builds registered specs using four native image digest variables, verifies exact DB catalog/role binding, calls only executor RPC, and retains registered.imageDigest."
+    },
+    {
+      "file": "platform/industrial-data-platform/src/pilot/kernel-executor.ts",
+      "lines": [
+        50,
+        56,
+        104,
+        310,
+        316
+      ],
+      "finding": "Client rejects missing socket, transport failures and lease tokens; no local execution fallback. RPC server binds the entire request spec (including execution image/source/runtime/resources) to its registered catalog. Native/default execution is server-only."
+    },
+    {
+      "file": "platform/industrial-data-platform/src/pilot/runtime-output.ts",
+      "lines": [
+        31,
+        85,
+        139,
+        208,
+        243
+      ],
+      "finding": "Python/Rust/Julia result validation is TypeScript contract/reference logic, not native invocation. Covariance evidence checks source/model files in julia-covariance-contract.ts:63."
+    },
+    {
+      "file": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node",
+      "lines": [
+        22,
+        23,
+        31
+      ],
+      "finding": "Node image already contains all src/python/julia/native/Rust source files and both Julia model environments as source metadata. Every supervisor already materializes the full100catalog before filtering, so those files are existing Node startup inputs; no Julia/Python/Rust provider binary is required by validation."
+    },
+    {
+      "file": "platform/industrial-data-platform/src/scaling/postgres.ts",
+      "lines": [
+        174,
+        1048,
+        1069,
+        3433
+      ],
+      "finding": "Worker authority follows authenticated PG role+runtime+serviceID+exact bound spec, not container image or implementation language. Keep per-runtime role secrets and service IDs unchanged."
+    },
+    {
+      "file": "platform/industrial-data-platform/src/scaling/attempt-schema.ts",
+      "lines": [
+        92,
+        106
+      ],
+      "finding": "Attempt custody records selected spec.runtime/sourceDigest/imageDigest/resources. It has no supervisor-image field. Result envelope and attempt image_digest must continue to mean native execution kernel image."
+    },
+    {
+      "file": "platform/industrial-data-platform/src/pilot/release-image-map.ts",
+      "lines": [
+        7,
+        31
+      ],
+      "finding": "Current flat release service map binds supervisor and kernel to same runtime image; no explicit supervisor-vs-execution image type exists. Release/service census is the existing physical supervisor image authority."
+    }
+  ],
+  "essentialDistinction": {
+    "executionImage": "TransformationSpec.imageDigest, kernel RPC allowed spec, retained result imageDigest, capability implementation runtime image, and attempt selection.imageDigest remain selected native kernel image from PILOT_<RUNTIME>_IMAGE_DIGEST. Do not replace all native digest envs with Node.",
+    "supervisorImage": "Actual worker-* container image is separately bound by release services/lock/generated overlays and observed serviceIdentities; future worker-python/rust/julia mappings should point to node. Existing attempt ledger does not independently attest a physical supervisor image.",
+    "attestationLimit": "RPC compares declared full pinned spec; it does not cryptographically inspect its own container image. Actual kernel image/source identity still needs sealed deployment bindings and observed physical kernel service IDs, followed by real runtime validation."
+  },
+  "minimalCoherentChange": [
+    "Move three existing native build blocks to existing kernel-python/rust/julia; preserve their native image tags. Update BUILT_IMAGE_TARGETS.<runtime>.service accordingly. Merely changing supervisor image while retaining native build blocks could overwrite/tag the Node artifact incorrectly.",
+    "Map only credentialed worker-python/rust/julia service images to Node. Keep four runtime env values, four execution image digest envs, PG role secrets/service IDs, dedicated sockets/volumes, no-network kernel configuration, UID separation and resource/deadline budgets unchanged.",
+    "Update guardian build-order and unprepared guard to kernel-julia target; canonical worker-node build/extraction source image remains Node.",
+    "Use existing complete release/service evidence to name supervisor Node image separately from kernel native image; make the distinction explicit in additive metadata/comments without changing job/attempt schema, method IDs or selected specs.",
+    "Add paired-binding/sealed-map tests, no-fallback and wrong native image/spec/runtime refusal tests, and supervisor validation with native providers unavailable. Later physical qualification must observe Node supervisors plus native kernels, real PG role restrictions and native image on retained attempt/result."
+  ],
+  "preserve": [
+    "All100specs/99capability contracts, implementation IDs, algorithms, source identities and numerical conventions.",
+    "Native images and runtime qualification remain necessary for kernel services; physical image inventory remains11roles rather than pretending all runtimes share one implementation.",
+    "Current TLS/object/PG credentials remain only in supervisors; kernels stay secret-free/no-network with guardian containment.",
+    "No new queue/store/schema/scheduler, domain validation/admission/dispatch authority or GPU/thermal permission."
+  ],
+  "capacityScope": "Historical logical sizes (~1.38GB Julia image vs~178MB Node) motivate possible reduction in privileged installed providers and per-supervisor VFS copies. No actual current/future runtime capacity failure or physical savings is inferred; measure whole workload after implementation.",
+  "actions": "Read-only Git/source inspection only; no edits, tests, Docker/native/services/network/GPU or qualification performed."
+}

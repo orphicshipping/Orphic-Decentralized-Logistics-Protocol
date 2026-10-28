@@ -1,0 +1,58 @@
+✔ same-source immutable Node selection produces only two byte-identical files and removes its unstarted copy container (16.055915ms)
+✔ mutable, option, zero and malformed selections refuse before any Docker call (7.329598ms)
+✔ source label alone cannot replace exact ID, platform, Node identity and volume checks (1.467387ms)
+✔ copied source/script/binary/manifest drift and unsafe copied links fail with owned cleanup (12.354745ms)
+✔ dirty/changed source, nonprivate workspaces and copy interruption refuse without publishing a context (9.04146ms)
+✔ the build-side verifier refuses foreign/malformed ELF, digest/manifest changes, extra/link/large/writable context files (5.854425ms)
+✔ canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit (634.081868ms)
+✔ the complete v3 lock retains actual guardian custody source digests and refuses each missing dependency (7.199226ms)
+✔ inactive raw Compose callers need no guardian selector and its existing fallback cannot qualify a Julia build (1.374492ms)
+✔ complete inventory accounts for all28 services/11 artifact roles, including inactive profiles and vendor bindings (4.717277ms)
+✔ missing/extra roles, mutable IDs and forged vendor/platform/source provenance cannot form a complete release (2.510091ms)
+✔ every exact service/configuration binding is required; unsupported directives and missing inactive aliases refuse (13.973557ms)
+✔ resolved configuration evidence hashes secret-bearing input without returning raw environment or credentials (1.679904ms)
+✖ sealed physical supervisor images remain distinct from selected native execution images (15.294816ms)
+✔ native build targets belong to isolated kernels while supervisors keep runtime-specific custody (1.985535ms)
+✔ Node-side pure validation retains the Rust selection and refuses a forged native result (20.60937ms)
+✔ supervisor refuses absent RPC, lease tokens and network-enabled specs before connecting or falling back (7.142209ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1850.0489
+
+✖ failing tests:
+
+test at tests/release-inventory.test.ts:2:8319
+✖ sealed physical supervisor images remain distinct from selected native execution images (15.294816ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /service/. Input:
+  
+  'Error: Wrong artifact role for worker-python.'
+  
+      at TestContext.<anonymous> (/workspace/orphic-node-supervisor-boundary/platform/industrial-data-platform/tests/release-inventory.test.ts:106:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Wrong artifact role for worker-python.
+        at validateCompleteReleaseLock (/workspace/orphic-node-supervisor-boundary/platform/industrial-data-platform/src/pilot/release-inventory.ts:71:105)
+        at <anonymous> (/workspace/orphic-node-supervisor-boundary/platform/industrial-data-platform/tests/release-inventory.test.ts:106:25)
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (/workspace/orphic-node-supervisor-boundary/platform/industrial-data-platform/tests/release-inventory.test.ts:106:12)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12),
+    expected: /service/,
+    operator: 'throws',
+    diff: 'simple'
+  }

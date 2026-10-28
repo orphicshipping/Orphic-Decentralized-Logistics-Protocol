@@ -1,0 +1,75 @@
+{
+  "contract": "orphic.node-supervisor-author-verification.v1",
+  "result": "PASS_SOURCE_AND_PURE_SCOPE_ONLY",
+  "base": "e118d596bc12a074d626d50b715049f9b39bf835",
+  "sourceFreezeSha256": "a272f83dfbcc8ac3a7a557a93094f3c622a6da97b2631cc8d919da1eb5a5fd7d",
+  "sourceFiles": 11,
+  "change": "Credentialed native-runtime supervisors use the existing Node image; native kernel images and pinned execution specifications remain native. Three native build blocks and targets move to kernels; guardian reuse targets kernel-julia.",
+  "authority": "Existing release services/imagesByService/serviceIdentities retain physical supervisor identity. Spec/result/attempt imageDigest remains selected execution kernel image. No new field or authority. Physical identity is not independently attested by the RPC declaration.",
+  "checks": [
+    {
+      "command": "node --import tsx --test tests/supervisor-kernel-boundary.test.ts tests/release-inventory.test.ts tests/release-launch.test.ts tests/build-image-inputs.test.ts tests/julia-guardian-build.test.ts tests/api-runtime-boundary.test.ts tests/local-release-attestation.test.ts tests/runtime-image-lock-boundary.test.ts",
+      "result": "37 passed / 0 failed / 0 skipped",
+      "log": "orphic-node-supervisor-tests-frozen.log"
+    },
+    {
+      "command": "node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "log": "orphic-node-supervisor-tsc-frozen.log"
+    },
+    {
+      "command": "node_modules/.bin/eslint . --max-warnings 0",
+      "exitCode": 0,
+      "log": "orphic-node-supervisor-eslint-final.log"
+    },
+    {
+      "command": "bash -n scripts/build-pilot-images.sh",
+      "exitCode": 0,
+      "log": "orphic-node-supervisor-bash-syntax.log"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "log": "orphic-node-supervisor-diff-check.log"
+    },
+    {
+      "command": "python3 /tmp/orphic-node-supervisor-source-comparison.py",
+      "result": "379 runtime/native source files unchanged; all100 full catalog specs equal; six service non-image/build blocks unchanged; exact build blocks moved; all other Compose bytes unchanged",
+      "evidence": "orphic-node-supervisor-source-comparison.json"
+    },
+    {
+      "command": "node /tmp/orphic-node-supervisor-comment-equivalence.cjs",
+      "result": "Emitted JavaScript unchanged for worker handler/contracts/attempt-history comment edits",
+      "evidence": "orphic-node-supervisor-comment-equivalence.json"
+    }
+  ],
+  "history": [
+    {
+      "artifact": "orphic-node-supervisor-tests-initial.log",
+      "scope": "Initial new test regex expected /service/ but actual error was Wrong artifact role; 16/17. Corrected test expectation only."
+    },
+    {
+      "artifact": "orphic-node-supervisor-tsc-first-diagnostics.log",
+      "scope": "Three new-test typing mistakes: partial runtime image table and unsupported network enum; corrected fixtures."
+    },
+    {
+      "artifact": "orphic-node-supervisor-tsc-second-diagnostics.log",
+      "scope": "New retained-result fixture used completed instead of the existing succeeded job state; corrected fixture."
+    },
+    {
+      "scope": "First Git archive call used backend-relative pathspecs with repository-root paths and failed; retried from worktree root before producing the successfully compared baseline catalog. No source mutation or qualification occurred."
+    },
+    {
+      "artifacts": [
+        "orphic-node-supervisor-tests.log",
+        "orphic-node-supervisor-tests-final.log"
+      ],
+      "scope": "Earlier37/37 intermediate pure checks retained as history. Final frozen log binds current11file freeze."
+    }
+  ],
+  "limits": [
+    "No Docker command, container/image build, native provider, live service/socket connection, PG/S3, network or GPU execution. Docker adapters in existing tests are injected fixtures/local Node shims.",
+    "Pure Rust output/reference validation and retained digest refusal exercised; no new Python/Julia native execution evidence. Existing validator/algorithm/native payload source preserved exactly.",
+    "No current-runtime capacity savings, image contents, production/scientific/domain/physical-action qualification. Fresh source images, runtime/role isolation, composed measurements and restore remain root-owned gates."
+  ]
+}

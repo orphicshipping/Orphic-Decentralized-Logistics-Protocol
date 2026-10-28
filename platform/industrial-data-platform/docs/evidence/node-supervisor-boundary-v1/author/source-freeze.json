@@ -1,0 +1,62 @@
+{
+  "contract": "orphic.node-supervisor-source-freeze.v1",
+  "base": "e118d596bc12a074d626d50b715049f9b39bf835",
+  "branch": "codex/node-supervisor-boundary",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "bytes": 32714,
+      "sha256": "27e945a43f0cd0ce43ebc605b1aa3abec005220b8ba7c044b210b3960c69f6bf"
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/supervisor-kernel-images.md",
+      "bytes": 2624,
+      "sha256": "d688620c63c117185087f5fa6208b1d224532e133816c628b7e75b260a110dc1"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/build-pilot-images.sh",
+      "bytes": 9457,
+      "sha256": "34e48eb64ff9581165f33b74474f4633b4f970a2972d0bf14e4b0c35d308c0d7"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/run-pilot-worker.ts",
+      "bytes": 7984,
+      "sha256": "dfc945dbd51d78b8d66e88c3ac7099a79bc5585eb7d124df36ce2d47472df8c5"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/julia-guardian-build.ts",
+      "bytes": 7900,
+      "sha256": "0008173baf15bc873c20427083c257866f5d6a9c376076f6e44a6c3c9c374c1e"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-image-map.ts",
+      "bytes": 3426,
+      "sha256": "8730b9cbc8601a8a190c23d91de6201d4bbd4399cb13df9916372f874aa69f19"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/attempt-history.ts",
+      "bytes": 1133,
+      "sha256": "8f1d35d87187ddbd164fb56bbe604110ecfeeadfc3a014f94759d3e82387e481"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/contracts.ts",
+      "bytes": 5111,
+      "sha256": "c3d5857afaaecb17e2b92b695282b638f770ce9f0d96f7248e27ad5ca6126356"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/julia-guardian-build.test.ts",
+      "bytes": 14530,
+      "sha256": "bcb79cb5e51701446227eb0a9d2fd4155250347cacc37e50a17c62fdd40c9f18"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/release-inventory.test.ts",
+      "bytes": 8751,
+      "sha256": "5317eec4f8f89c8d3c8091bd0764373b62fd5799b4fc6983ddbda836c27f1026"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/supervisor-kernel-boundary.test.ts",
+      "bytes": 6734,
+      "sha256": "fc6f863f6bfc4eb11d6a6903d21c446006ffe00eae88aab9da3d506e6e19cf02"
+    }
+  ]
+}

@@ -88,6 +88,7 @@ async function main() {
         jobId: job.id,
         contractId: registered.id,
         contractVersion: registered.version,
+        // Preserve the selected execution image even when this supervisor uses Node.
         imageDigest: registered.imageDigest,
         admission: "UNADMITTED",
         value: output.value,
