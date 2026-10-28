@@ -1,0 +1,108 @@
+{
+  "contract": "orphic.retained-private-build-epoch-selection.v1",
+  "sourceCommit": "7b9a8363e3ffc018677941b3433ed1add43a2261",
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-7b9a836-selected-epoch-independent-review.json",
+      "retained": "00-orphic-7b9a836-selected-epoch-independent-review.json",
+      "sha256": "ef698632f90c3f7b2ad4aabe145135e8f3c72c1910295b5ceeb10761aebb8ac3",
+      "bytes": 2920
+    },
+    {
+      "original": "/tmp/orphic-select-fresh-build-epoch.py",
+      "retained": "01-orphic-select-fresh-build-epoch.py",
+      "sha256": "8abaecd8f2221cbfa0c14e32af4834fd4f6ed86b7918eabf4b1845dd9fb1e3cd",
+      "bytes": 6246
+    },
+    {
+      "original": "/tmp/orphic-fresh-build-selector-independent-source-review.json",
+      "retained": "02-orphic-fresh-build-selector-independent-source-review.json",
+      "sha256": "367e54c294e565a3cc7cbf2239957c689a12fe0c93b6d57b4683ede65e67e323",
+      "bytes": 2297
+    },
+    {
+      "original": "/tmp/orphic-budget-build-max-template/docker",
+      "retained": "03-docker",
+      "sha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3",
+      "bytes": 9891
+    },
+    {
+      "original": "/tmp/orphic-15be755-protected-cache-after-prototype-retirement.jsonl",
+      "retained": "04-orphic-15be755-protected-cache-after-prototype-retirement.jsonl",
+      "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+      "bytes": 29972
+    },
+    {
+      "original": "/tmp/orphic-budget-build-state-7b9a8363e3ff/selection.json",
+      "retained": "05-selection.json",
+      "sha256": "43528226cbbfd092588732694cfea6545f6a3be750f339a0e731797c32f1648f",
+      "bytes": 3231
+    },
+    {
+      "original": "/tmp/orphic-budget-build-bin-7b9a8363e3ff/docker",
+      "retained": "06-docker",
+      "sha256": "b60982a750af07d652f72a8394ec31202b480dd134a942661480cb10f1d05f07",
+      "bytes": 9973
+    },
+    {
+      "original": "/tmp/orphic-budget-build-state-7b9a8363e3ff/state.json",
+      "retained": "07-state.json",
+      "sha256": "8496ada1984e80ecdf5654400b73810b47fc4bf9a803d35832484ff764b7aad5",
+      "bytes": 1768
+    },
+    {
+      "original": "/tmp/orphic-budget-build-state-7b9a8363e3ff/seed-build.log",
+      "retained": "08-seed-build.log",
+      "sha256": "b81a1e61a258158a333cb69164719882eee6683b33409b6e539c74259adf8809",
+      "bytes": 258
+    },
+    {
+      "original": "/tmp/orphic-budget-build-state-7b9a8363e3ff/controller-tests.py",
+      "retained": "09-controller-tests.py",
+      "sha256": "3c4aa89a33b8215d4f9841cf7bcd1660fe683a95cfccceaaf00d58a1283e2c60",
+      "bytes": 10814
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-selected-controller-tests.log",
+      "retained": "10-orphic-7b9a836-selected-controller-tests.log",
+      "sha256": "9390ac1b3ccbb31c500634bf972b93d55f4569ce29497766403003e7798ca771",
+      "bytes": 164
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-selected-epoch-independent-check.py",
+      "retained": "11-orphic-7b9a836-selected-epoch-independent-check.py",
+      "sha256": "4624620071f41a599d2e770913b000ea2936fc9513efa0975bce2bac970f3826",
+      "bytes": 6795
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-selected-epoch-independent-check.json",
+      "retained": "12-orphic-7b9a836-selected-epoch-independent-check.json",
+      "sha256": "773687c9fada72e9033645179aa81aaab36fb4357bd2fa45a92da050c558f178",
+      "bytes": 2603
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-selected-epoch-independent-check.log",
+      "retained": "13-orphic-7b9a836-selected-epoch-independent-check.log",
+      "sha256": "fb7be8f1ac5221f10ee753f91f669fc0056ec984c12ec28be99e0edfcddfe7fe",
+      "bytes": 178
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-selected-controller-refusals.py",
+      "retained": "14-orphic-7b9a836-selected-controller-refusals.py",
+      "sha256": "4d785f0b9bd46f79e1b95c5b9dfcf86586bdb40c637cba06b51c678a0f014905",
+      "bytes": 4496
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-selected-controller-refusals.log",
+      "retained": "15-orphic-7b9a836-selected-controller-refusals.log",
+      "sha256": "b6a002addcdb4bbe73ee24fa615da1e9030b7cf3e262ae6ba00342454c974455",
+      "bytes": 1242
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-selected-epoch-independent-artifact-list.json",
+      "retained": "16-orphic-7b9a836-selected-epoch-independent-artifact-list.json",
+      "sha256": "88482c341861425cba0bf424580aa5d237d9078fe73233076ec086a564df19a2",
+      "bytes": 3208
+    }
+  ]
+}

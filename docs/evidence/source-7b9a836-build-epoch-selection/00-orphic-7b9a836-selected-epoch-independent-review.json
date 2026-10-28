@@ -1,0 +1,54 @@
+{
+  "contract": "orphic.selected-build-epoch-independent-review.v1",
+  "result": "PASS_CONFIGURATION_AND_PURE_TEST_SCOPE_ONLY",
+  "sourceCommit": "7b9a8363e3ffc018677941b3433ed1add43a2261",
+  "sourceRoot": "/workspace/orphic-release-7b9a836",
+  "timestamp": "2026-10-28T17:14:30.501130+00:00",
+  "controllerSha256": "b60982a750af07d652f72a8394ec31202b480dd134a942661480cb10f1d05f07",
+  "templateSha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3",
+  "selectorSha256": "8abaecd8f2221cbfa0c14e32af4834fd4f6ed86b7918eabf4b1845dd9fb1e3cd",
+  "stateSha256": "8496ada1984e80ecdf5654400b73810b47fc4bf9a803d35832484ff764b7aad5",
+  "seedSha256": "b81a1e61a258158a333cb69164719882eee6683b33409b6e539c74259adf8809",
+  "findings": [],
+  "checks": {
+    "exactFourConstantTextAndAstDelta": true,
+    "private0700DirectoriesAndController": true,
+    "immutable0400OrdinarySingleLinkSeed": true,
+    "protectedBaselineIds": 91,
+    "protectedBaselineSha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+    "canonicalBuildTargets": 10,
+    "canonicalBasePins": 8,
+    "tenantProjectionRegistrySettingsMatchSource": true,
+    "generatedOriginalPureTests": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "additionalIndependentRefusals": {
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        "wrong source cwd",
+        "wrong release",
+        "changed source identity",
+        "changed pinned base input",
+        "changed seed bytes",
+        "changed protected baseline",
+        "capacity below4.5GB refuses before any build/state checkpoint"
+      ]
+    },
+    "additionalRefusalActualProcessTripwires": 0,
+    "selectedStateUnchanged": true,
+    "completedRoles": 0,
+    "completeImageLock": false,
+    "workingTreeClean": true
+  },
+  "limits": [
+    "No actual Docker command, image build/reuse/relabel, cache deletion, native/service/network/GPU or physical execution occurred. CPU Node catalog/build-input reads and injected controller test stubs only.",
+    "This private configuration is selected for the reviewed source and fixed canonical builder only. Normal Python assertions and exclusive owned build use remain required. Nonbuild commands still delegate to the real Docker CLI; this guard is not a universal authorization firewall.",
+    "The generated9 tests overlap previously reviewed template tests. Additional7 refuse cases are bounded independent checks, not image/runtime qualification.",
+    "No completed role or complete image lock exists at review end. The canonical ten-image build plus vendor image, actual guardian/Julia checks, full lock, scan/runtime/Compose/recovery and source-bound attestation remain to execute.",
+    "2GB runtime reserve and4.5GB prebuild admission unchanged; post-success12GB target is best-effort owned eligible-cache cleanup, not a promise of physical capacity or VFS savings."
+  ]
+}

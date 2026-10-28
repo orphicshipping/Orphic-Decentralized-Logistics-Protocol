@@ -1,0 +1,26 @@
+{
+  "contract": "orphic.fresh-build-selector-independent-source-review.v1",
+  "result": "PASS_SOURCE_SCOPE_ONLY",
+  "timestamp": "2026-10-28T17:10:41.804577+00:00",
+  "selector": "/tmp/orphic-select-fresh-build-epoch.py",
+  "selectorSha256": "8abaecd8f2221cbfa0c14e32af4834fd4f6ed86b7918eabf4b1845dd9fb1e3cd",
+  "templateSha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3",
+  "baselineSha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+  "baselineUniqueIds": 91,
+  "findings": [],
+  "review": [
+    "Syntax compiled without executing selector or its side effects.",
+    "Checks clean40hex Git head, exact reviewed template bytes, exact91 baseline digest and0400 singlelink baseline.",
+    "Only ROOT/COMMIT/RELEASE/DIRECTORY replacement literals occur; strips only these four AST assignments and asserts all remaining AST equal.",
+    "Targets compared to all10 current source build targets before any private state is created.",
+    "Eight source-canonical image pins read with empty caller environment and unexpected alias tripwire, followed by tenant/projection/npm defaults compared to all relevant Compose default occurrences.",
+    "Fresh state and executable directories must not already exist; both created0700. Seed declares zero completed roles and is0400. State completed{} and completeImageLock:false bind source, release, seed and baseline hashes.",
+    "Controller is selected0700; no image, runtime, release lock or previous completed-role data imported/relabelled.",
+    "Generated9-test controller suite path only substitutes selected controller. Actual selected state/bytes/tests remain to be checked after root authorizes execution against final merged frozen source."
+  ],
+  "limits": [
+    "Selector was not executed. No chosen-source files/directories or Docker/native/network/services/GPU execution occurred.",
+    "This is a private local build-custody selector, not a product authorization boundary. It assumes ordinary Python assertions enabled, root-owned reviewed frozen source and exclusive build use; later canonical source capture and controller checks remain required.",
+    "Fresh selected controller/state and actual builds/image contents/capacity/runtime/recovery are not qualified by this source review."
+  ]
+}
