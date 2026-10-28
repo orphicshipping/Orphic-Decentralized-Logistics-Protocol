@@ -1,0 +1,65 @@
+{
+  "contract": "test.current-fixture-author-verification.v1",
+  "timestampUtc": "2026-10-28T11:59:53.926028+00:00",
+  "baseCommit": "ff48ec338f4612200c019685c14fdf40aa3b1817",
+  "sourceHashes": {
+    "tests/julia-runtime-isolation.test.ts": "f9b3b8dddba92cbacf479b1cc956bd3720ac551ff5065b8cdaccbc6dad3760aa",
+    "tests/isolation-script-current.test.ts": "aa5278d41cdcd73db22dcac6b6b5064d27a985506a2e66180356e8b4cc0b9f57"
+  },
+  "changeScope": "Two test files only; production sealed launcher, SQL, role/schema implementation and archival evidence bytes unchanged.",
+  "baseline": {
+    "sourceCommit": "38cb856e4dda566a34a6cdf445f1ee68ec1e0ace",
+    "producer": "Root full backend suite; attributed external run, not repeated by this worker",
+    "reportedCounts": {
+      "tests": 1323,
+      "passed": 1297,
+      "failed": 23,
+      "skipped": 3
+    },
+    "reportedFailureCauses": [
+      "22 isolation parent/subtest failures from stale transport lacking sealed v3 lock/project",
+      "1 Julia stale transformationCount1 assertion while real catalog now has2 Julia implementations"
+    ],
+    "logPath": "/tmp/orphic-release-38cb856-full-backend.log",
+    "logSha256": "6714f07ba4f77fffcd17386c80487e6429d31f08146436aaa2cfa6f4c5ce0a16"
+  },
+  "preservedNegativeProbes": {
+    "count": 19,
+    "originalAndCurrentBlockByteIdentical": true,
+    "sha256": "a942f336e43bc7e9b2ca96762ab4f595a250696829e8dfe9f58dc5be619ccb1f"
+  },
+  "actualFocusedTests": {
+    "command": "node --import tsx --test --test-concurrency=1 tests/julia-runtime-isolation.test.ts tests/isolation-script-current.test.ts",
+    "environment": "fixture.env silently loaded; trusted activate-native.sh enabled cached native runtimes; no credentials printed",
+    "exitCode": 0,
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 77494.889538,
+    "log": "native-focused-tests.txt"
+  },
+  "fullTypeScript": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0,
+    "log": "typescript.txt"
+  },
+  "focusedEslint": {
+    "command": "node node_modules/eslint/bin/eslint.js tests/julia-runtime-isolation.test.ts tests/isolation-script-current.test.ts --max-warnings=0",
+    "exitCode": 0,
+    "log": "eslint.txt"
+  },
+  "scope": "scope.json",
+  "authority": {
+    "productionAuthorized": false,
+    "physicalActionAuthorized": false,
+    "admission": "UNADMITTED"
+  },
+  "artifactHashes": {
+    "native-focused-tests.txt": "856b6a4cd24d763ab7e46cf284c91b8d5457acadff944bc58bf48d1a3efd1280",
+    "typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "eslint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope.json": "56bfab435c322e0701b585ce6555ba167beda6d6ea4fc9c2e756d8cf6e48955e"
+  },
+  "independentReview": "PENDING_PARENT_REVIEW"
+}

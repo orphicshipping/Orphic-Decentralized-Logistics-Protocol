@@ -1,0 +1,33 @@
+✔ the sealed isolation fixture labels Docker metadata stubs and refuses image drift without a database (4742.954358ms)
+▶ the isolation CLI qualifies the valid current schema without weakening its negative probes
+  ✔ the complete current catalog and exact API/reviewer privileges pass (3951.100355ms)
+  ✔ missing API projection capability (1637.432724ms)
+  ✔ missing reviewer denial capability (1669.485173ms)
+  ✔ private receipt append exposed to API (1622.229553ms)
+  ✔ raw receipt read exposed to API (1578.179018ms)
+  ✔ raw temporal write exposed to API (1670.360074ms)
+  ✔ temporal read exposed to worker (3246.239204ms)
+  ✔ product read exposed to publisher (3472.163491ms)
+  ✔ raw job read exposed to metrics (2195.313991ms)
+  ✔ denial capability exposed to worker (3734.215285ms)
+  ✔ worker capability exposed to publisher (3388.142268ms)
+  ✔ worker lease capability missing (3453.893094ms)
+  ✔ catalog truncation exposed to worker (2914.595312ms)
+  ✔ direct sequence access exposed to publisher (3046.675705ms)
+  ✔ column-only job access exposed to worker (1913.055011ms)
+  ✔ temporal RLS disabled (2183.407538ms)
+  ✔ worker binding RLS disabled (3100.272111ms)
+  ✔ API overload uses an approved name (1706.032762ms)
+  ✔ worker overload uses an approved name (3565.429288ms)
+  ✔ worker capability loses its fixed search path (3098.556062ms)
+  ✔ repaired state passes again without persisting any isolation probes (2856.523847ms)
+✔ the isolation CLI qualifies the valid current schema without weakening its negative probes (56923.813429ms)
+✔ the actual Julia handler ignores user startup code outside its pinned profile (14914.280448ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77494.889538

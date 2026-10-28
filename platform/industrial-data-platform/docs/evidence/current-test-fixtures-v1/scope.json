@@ -1,0 +1,23 @@
+{
+  "contract": "test.current-fixture-scope.v1",
+  "sourceOrigin": "ff48ec3",
+  "copiedFixtureSource": "Byte-exact selected current CLI/source/catalog/model/configuration files are retained in a separate temporary clean Git commit; lock.source.commit is that fixture commit, never relabeled as an actual application image build.",
+  "dockerTransport": "docker-launch-metadata-stub: config, physical image ID lookup, project inventory and container inspection are synthetic metadata responses. The executable never delegates to Docker and opens no socket. All invocations require the fixed local socket argument as protocol input.",
+  "nativeSqlTransport": "native-loopback-postgres: unchanged copied production SQL is forwarded by node-pg to the generated owned database on localhost/127.0.0.1/::1. Connection credentials remain in process environment and are not retained.",
+  "realSqlScope": [
+    "schema0012/current100implementation inventory",
+    "API/reviewer/metrics function and table ACLs",
+    "tenant RLS and transactional rollback",
+    "all19 original damage/repair/refusal probes",
+    "source SQL digest and preflight-before-tenant-probes ordering",
+    "original shared-runtime credential equality invariant"
+  ],
+  "nativeJuliaScope": [
+    "effective injected startup.jl failure in both julia/ and julia/covariance/ projects",
+    "actual guarded host rehearsal covers exact current Julia id/version/source inventory from catalog",
+    "covariance entrypoint and separate Project/Manifest source hashes checked",
+    "neither host process testing nor synthetic image metadata proves deployed container isolation, image availability, scientific qualification or physical authority"
+  ],
+  "ownedResourcesRemoved": "Passing test finally blocks close stores/pools, drop generated database and remove fixture/depot directories. No S3 bucket or Docker resource created.",
+  "independentReview": "PENDING_PARENT_REVIEW"
+}
