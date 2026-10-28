@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { createHash } from "node:crypto"
+import { createHash, randomUUID } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import test from "node:test"
@@ -15,10 +15,10 @@ import { PostgresComputeStore, SCALE_SCHEMA, SCALE_SCHEMA_SQL, SCALE_SCHEMA_VERS
 import { ReferenceComputeQueue, type ComputeJobState } from "../src/scaling/queue"
 import { ComputeWorker } from "../src/scaling/worker"
 import { repoRoot } from "./support"
+import { dropLocalRehearsalDatabase } from "../scripts/local-database-cleanup"
 
 const SCALE_SCHEMA_0004_SQL = fs.readFileSync(path.join(repoRoot, "tests/fixtures/scale-runtime-0004.sql"), "utf8")
 const WORKER_ROLES = ["pilot_worker_node", "pilot_worker_python", "pilot_worker_rust", "pilot_worker_julia"] as const
-const TEST_RUNTIME_PASSWORD = "closure-runtime-role-password"
 const JULIA_WORKER_SERVICE = "pilot-worker-julia"
 const NODE_WORKER_SERVICE = "pilot-worker-node"
 const OUTBOX_PUBLISHER_SERVICE = "pilot-outbox"
@@ -554,7 +554,41 @@ test("lease loss becomes a bounded worker result instead of terminating the supe
 })
 
 test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox", { skip: !process.env.CLOSURE_PG_URL }, async () => {
-  const store = new PostgresComputeStore(process.env.CLOSURE_PG_URL!)
+  const admin = new Pool({ connectionString: process.env.CLOSURE_PG_URL! })
+  const connection = new URL(process.env.CLOSURE_PG_URL!)
+  assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(connection.hostname))
+  const database = `temporal_${randomUUID().replaceAll("-", "")}`
+  connection.pathname = `/${database}`
+  const store = new PostgresComputeStore(connection.href)
+  const runtimePassword = process.env.CLOSURE_RUNTIME_ROLE_PASSWORD
+  assert.ok(runtimePassword, "Native scaling qualification requires the configured runtime password; it never rotates shared credentials.")
+  const delegateRole = `pilot_scaling_delegate_${randomUUID().replaceAll("-", "")}`
+  let delegateCreated = false
+  let roleChangesAllowed = false
+  const runtimeNames = [...WORKER_ROLES, "pilot_worker", "pilot_publisher", "pilot_metrics", "pilot_api", "pilot_reviewer"]
+  const roleState = await admin.query<{ rolname: string; rolcanlogin: boolean; rolsuper: boolean; rolcreatedb: boolean; rolcreaterole: boolean; rolreplication: boolean; rolinherit: boolean; rolbypassrls: boolean }>(
+    "SELECT rolname,rolcanlogin,rolsuper,rolcreatedb,rolcreaterole,rolreplication,rolinherit,rolbypassrls FROM pg_roles WHERE rolname=ANY($1::text[]) ORDER BY rolname", [runtimeNames],
+  )
+  const passwordDigests = async () => (await admin.query<{ digest: string }>(
+    "SELECT md5(coalesce(rolpassword,'')) AS digest FROM pg_authid WHERE rolname=ANY($1::text[]) ORDER BY rolname", [runtimeNames],
+  )).rows.map(row => row.digest)
+  const passwordsBefore = await passwordDigests()
+  const retiredFixtures: string[] = []
+  const retireFixture = async (tenantId: string, jobId: string) => {
+    const before = await store.tenantAttemptHistory(tenantId, jobId)
+    const priorJob = await store.tenantJob(tenantId, jobId)
+    const costs = await store.pool.query("SELECT * FROM scale_runtime.compute_cost WHERE job_id=$1 ORDER BY attempt", [jobId])
+    const cancelled = await store.cancel(tenantId, jobId)
+    assert.equal(cancelled.state, "cancelled")
+    const after = await store.tenantAttemptHistory(tenantId, jobId)
+    assert.deepEqual(after.events.slice(0, before.events.length), before.events, "Fixture retirement must preserve earlier attempt events.")
+    if (priorJob.state === "leased") {
+      assert.equal(after.events.length, before.events.length + 1)
+      assert.equal(after.events.at(-1)?.outcome, "cancelled", "Retiring a live lease must close its actual attempt.")
+    } else assert.deepEqual(after, before, "Unleased fixture retirement must not invent a compute attempt.")
+    assert.deepEqual((await store.pool.query("SELECT * FROM scale_runtime.compute_cost WHERE job_id=$1 ORDER BY attempt", [jobId])).rows, costs.rows, "Fixture retirement must preserve lease reservations and charges.")
+    retiredFixtures.push(jobId)
+  }
   const runtimeStores: PostgresComputeStore[] = []
   let workerRuntimeStore = store
   let nodeWorkerRuntimeStore = store
@@ -831,20 +865,23 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     assert.deepEqual(columnAcls.rows, [], "Runtime services and PUBLIC must not retain explicit column-level ACLs.")
   }
   try {
+    const membershipsBefore = await admin.query(
+      "SELECT 1 FROM pg_auth_members m JOIN pg_roles a ON a.oid=m.member JOIN pg_roles b ON b.oid=m.roleid WHERE a.rolname=ANY($1::text[]) OR b.rolname=ANY($1::text[])", [runtimeNames],
+    )
+    assert.equal(membershipsBefore.rowCount, 0, "Scaling hardening probes require the canonical runtime membership boundary before changing any shared role.")
+    roleChangesAllowed = true
+    await admin.query(`CREATE DATABASE ${database}`)
     await store.resetForRehearsal()
     const requiredRuntimeRoles = [...WORKER_ROLES, "pilot_worker", "pilot_publisher", "pilot_metrics", "pilot_api", "pilot_reviewer"]
     const roleRows = await store.pool.query<{ rolname: string }>("SELECT rolname FROM pg_roles WHERE rolname = ANY($1::text[])", [requiredRuntimeRoles])
     runtimeRoles = new Set(roleRows.rows.map((row) => row.rolname))
     assert.deepEqual([...runtimeRoles].sort(), [...requiredRuntimeRoles].sort(), "The PostgreSQL qualification needs every split runtime role and the retired legacy role.")
-    for (const role of [...WORKER_ROLES, "pilot_publisher", "pilot_metrics", "pilot_api", "pilot_reviewer"] as const) {
-      await store.pool.query(`ALTER ROLE ${role} PASSWORD '${TEST_RUNTIME_PASSWORD}'`)
-    }
     await assertRuntimeRolePrivileges()
     const runtimeStore = (role: typeof WORKER_ROLES[number] | "pilot_publisher" | "pilot_metrics" | "pilot_api" | "pilot_reviewer", max = 3) => {
-      const connection = new URL(process.env.CLOSURE_PG_URL!)
-      connection.username = role
-      connection.password = TEST_RUNTIME_PASSWORD
-      const roleStore = new PostgresComputeStore(new Pool({ connectionString: connection.toString(), max }))
+      const runtimeConnection = new URL(connection)
+      runtimeConnection.username = role
+      runtimeConnection.password = runtimePassword
+      const roleStore = new PostgresComputeStore(new Pool({ connectionString: runtimeConnection.toString(), max }))
       runtimeStores.push(roleStore)
       return roleStore
     }
@@ -970,7 +1007,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       "A catalog replacement cannot remove the only runtime binding for queued, leased, or retry work.",
     )
     assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.worker_contract_binding")).rowCount, 2)
-    await store.pool.query("DELETE FROM scale_runtime.compute_job WHERE id = 'binding-removal-guard'")
+    await retireFixture("tenant-a", "binding-removal-guard")
     await store.enqueue({
       ...input("pg-catalog-scope", { contractId: bindingSpec.id, contractVersion: bindingSpec.version }),
       id: "pg-catalog-scope",
@@ -994,8 +1031,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       runtime: "node", transformations: [bindingSpec], leaseMs: 1_000,
     })
     assert.equal(boundLease?.id, "pg-catalog-scope")
-    await store.pool.query("DELETE FROM scale_runtime.compute_cost WHERE job_id = 'pg-catalog-scope'")
-    await store.pool.query("DELETE FROM scale_runtime.compute_job WHERE id = 'pg-catalog-scope'")
+    await retireFixture("tenant-a", "pg-catalog-scope")
     await store.setQuota({ tenantId: "tenant-lease-limit", maxQueued: 3, maxActive: 1, maxPayloadBytes: 4096 })
     await store.setBudget("tenant-lease-limit", 10_000)
     await store.enqueue({ ...input("lease-limit-a", { tenantId: "tenant-lease-limit" }), id: "lease-limit-a", now: start })
@@ -1006,8 +1042,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     ])
     assert.equal(competingLeases.filter((job) => job != null).length, 1, "The capability must serialize tenant capacity checks across distinct job rows.")
     assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.compute_job WHERE tenant_id = 'tenant-lease-limit' AND state = 'leased'")).rowCount, 1)
-    await store.pool.query("DELETE FROM scale_runtime.compute_cost WHERE tenant_id = 'tenant-lease-limit'")
-    await store.pool.query("DELETE FROM scale_runtime.compute_job WHERE tenant_id = 'tenant-lease-limit'")
+    for (const jobId of ["lease-limit-a", "lease-limit-b"]) await retireFixture("tenant-lease-limit", jobId)
     const proposal = {
       actionDigest: "9".repeat(64),
       tenantId: "tenant-a",
@@ -1282,7 +1317,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       await crossTenantClient.query("ROLLBACK")
       crossTenantClient.release()
     }
-    await store.pool.query("DELETE FROM scale_runtime.compute_job WHERE id = $1", [capabilityEnqueue.job.id])
+    await retireFixture(capabilityTenant, capabilityEnqueue.job.id)
     const bindingRaceClient = await apiRuntimeStore.pool.connect()
     try {
       await bindingRaceClient.query("BEGIN")
@@ -1322,7 +1357,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       bindingRaceClient.release()
     }
     assert.equal((await store.pool.query("SELECT 1 FROM scale_runtime.worker_contract_binding")).rowCount, 2)
-    await store.pool.query("DELETE FROM scale_runtime.compute_job WHERE id = 'api-binding-race-job'")
+    await retireFixture(capabilityTenant, "api-binding-race-job")
 
     const settlementInput = scalingTransformationCatalog(repoRoot).find((candidate) => candidate.id === "decision.settlement-capture")
     assert.ok(settlementInput)
@@ -1414,8 +1449,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       runtime: "node", transformations: [settlementSpec], leaseMs: 1_000,
     })
     assert.equal(stagedLease?.id, staged.job.id)
-    await store.pool.query("DELETE FROM scale_runtime.compute_cost WHERE job_id = $1", [staged.job.id])
-    await store.pool.query("DELETE FROM scale_runtime.compute_job WHERE id = $1", [staged.job.id])
+    await retireFixture(stagedTenant, staged.job.id)
 
     await assert.rejects(
       store.enqueue({ ...input("pg-duplicate-inputs", { inputObservationIds: ["obs-duplicate", "obs-duplicate"] }), id: "pg-duplicate-inputs", now: start }),
@@ -2030,9 +2064,9 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     await store.pool.query("GRANT pilot_publisher TO pilot_worker_julia")
     await store.pool.query("GRANT pilot_publisher TO pilot_metrics")
     await store.pool.query("GRANT pilot_publisher TO pilot_api, pilot_reviewer")
-    await store.pool.query("DROP ROLE IF EXISTS pilot_legacy_delegate")
-    await store.pool.query("CREATE ROLE pilot_legacy_delegate NOLOGIN")
-    await store.pool.query("GRANT pilot_api TO pilot_legacy_delegate")
+    await store.pool.query(`CREATE ROLE ${delegateRole} NOLOGIN`)
+    delegateCreated = true
+    await store.pool.query(`GRANT pilot_api TO ${delegateRole}`)
     await store.pool.query("GRANT CREATE ON SCHEMA scale_runtime TO pilot_worker, pilot_worker_julia, pilot_publisher, pilot_metrics, pilot_api, pilot_reviewer")
     await store.pool.query("GRANT ALL ON scale_runtime.transformation_contract, scale_runtime.tenant_quota TO pilot_worker_julia")
     await store.pool.query("GRANT ALL ON ALL FUNCTIONS IN SCHEMA scale_runtime TO pilot_worker_julia")
@@ -2153,7 +2187,8 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
        JOIN pg_roles granted ON granted.oid = membership.roleid
        WHERE granted.rolname = 'pilot_api'`,
     )).rowCount, 0, "Upgrade reconciliation must revoke a service role granted to an unrelated login.")
-    await store.pool.query("DROP ROLE pilot_legacy_delegate")
+    await store.pool.query(`DROP ROLE ${delegateRole}`)
+    delegateCreated = false
     assert.equal((await metricsRuntimeStore.stateCounts()).succeeded, 2)
     await assert.rejects(
       metricsRuntimeStore.pool.query("SELECT payload, lease_token FROM scale_runtime.compute_job"),
@@ -2234,7 +2269,19 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     }
   } finally {
     await Promise.all(runtimeStores.map((runtimeStore) => runtimeStore.close()))
-    await store.pool.query("DROP SCHEMA IF EXISTS scale_runtime CASCADE")
     await store.close()
+    try {
+      // The migration-hardening probes deliberately change global role flags.
+      // Always undo their bounded changes even when an earlier assertion fails.
+      if (roleChangesAllowed) await admin.query("REVOKE pilot_publisher FROM pilot_worker_julia,pilot_metrics,pilot_api,pilot_reviewer")
+      if (delegateCreated) await admin.query(`DROP ROLE ${delegateRole}`)
+      for (const row of roleChangesAllowed ? roleState.rows : []) {
+        await admin.query(`ALTER ROLE ${row.rolname} ${row.rolcanlogin ? "LOGIN" : "NOLOGIN"} ${row.rolsuper ? "SUPERUSER" : "NOSUPERUSER"} ${row.rolcreatedb ? "CREATEDB" : "NOCREATEDB"} ${row.rolcreaterole ? "CREATEROLE" : "NOCREATEROLE"} ${row.rolreplication ? "REPLICATION" : "NOREPLICATION"} ${row.rolinherit ? "INHERIT" : "NOINHERIT"} ${row.rolbypassrls ? "BYPASSRLS" : "NOBYPASSRLS"}`)
+      }
+      assert.ok(JSON.stringify(await passwordDigests()) === JSON.stringify(passwordsBefore), "Scaling probes must preserve every shared runtime credential.")
+      await dropLocalRehearsalDatabase(admin, database)
+      assert.equal((await admin.query("SELECT 1 FROM pg_database WHERE datname=$1", [database])).rowCount, 0)
+      console.log(JSON.stringify({ case: "scaling-owned-fixture-custody-cleanup", ownedDatabaseRemoved: true, sharedRuntimeCredentialsChanged: false, retiredFixtureJobs: retiredFixtures.length, retirement: "installer cancellation preserves jobs, attempts and cost reservations" }))
+    } finally { await admin.end() }
   }
 })

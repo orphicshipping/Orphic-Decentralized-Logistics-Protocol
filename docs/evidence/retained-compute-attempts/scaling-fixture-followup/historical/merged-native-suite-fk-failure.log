@@ -1,0 +1,71 @@
+{"case":"real-controller-lease-expiry","waitMs":60469,"sqlStateModified":false}
+{"case":"acquisition-real-local-integration","schema":"0010","pages":2,"checkpoints":1,"attempts":2,"realLeaseExpiry":true,"jobCount":2,"sourceRefetchesAfterCommittedPage":0,"broadComputeTokenRoles":false,"result":"passed","limits":"Host-isolated exact source kernel with synthetic image binding; immutable controller-image and browser/gateway release qualification remain separate."}
+{"case":"owned-acquisition-fixture-cleanup","databaseRemoved":true,"privateDirectoryRemoved":true,"bucketRemoved":true}
+✔ signed narrow controller drives real PostgreSQL/encrypted object capture and isolated extraction, survives actual lease expiry and installs one fenced checkpoint (75066.712123ms)
+✔ real acquisition capabilities reject malformed control/forged fences, serialize claimants and roll back control state when its audit fails (757.526418ms)
+{"case":"compute-attempt-native-populated-restore","result":"passed","tables":35,"retainedEvents":10,"aclPreserved":true,"exactTenantJobPolicyVerified":true,"immutableTriggersVerified":true}
+{"case":"compute-attempt-native-custody","result":"passed","actualLeaseGenerations":5,"terminalOutcomes":["failed","lease-expired","succeeded","cancelled","timeout"],"realExpiryWaitMs":114,"forgedFenceRefused":true,"wrongTenantRefused":true,"custodyWriteFailureRolledBackLeaseAndReservation":true,"failedAuditRolledBackTerminal":true,"admission":"UNADMITTED"}
+✔ actual PostgreSQL leases retain immutable failures, real expiry, timeout, cancellation and success with fail-closed custody (3494.389411ms)
+{"case":"compute-attempt-cutover-and-bound","result":"passed","legacyGenerationsExplicitlyUnrecorded":[2,3],"queueClockLeasedRetryGenerations":52,"retainedEvents":104,"returnedEvents":100,"backfilledExecutions":0}
+✔ legacy cutover preserves explicit unrecorded generations and the read model bounds actual retry history (1273.922735ms)
+✔ the transformation registry makes versions immutable and keeps workers unadmitted (11.547087ms)
+✔ worker startup binds immutable local transformations to exact stored contracts (1.780476ms)
+✔ worker contract authorization refuses local-rehearsal specifications (1.058254ms)
+✔ the scaling catalog pins every implemented compute runtime by source digest (14.610432ms)
+✔ schema 0012 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role (8.720557ms)
+✔ the reference queue enforces quota, lease, retry, lineage, and outbox boundaries (3.556956ms)
+✔ lease fencing rejects stale work after the same worker identity reacquires an expired job (1.114642ms)
+✔ the compute worker dispatches only registered transformations and cannot self-admit (2.231143ms)
+✔ a timed-out worker waits for handler shutdown before recording the durable failure (107.286176ms)
+✔ an uncooperative handler cannot block timeout settlement past the cleanup grace (122.661411ms)
+✔ heartbeat failure aborts the handler and becomes a bounded durable failure (1.628298ms)
+✔ a synchronous heartbeat throw on a later pulse is contained by the supervisor (11.396151ms)
+✔ hung completion and failure transitions settle as bounded lease loss (41.80827ms)
+✔ lease loss becomes a bounded worker result instead of terminating the supervisor (0.935833ms)
+✖ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (970.101313ms)
+{"case":"workflow-genuine-lease-expiry","waitMs":60852,"sqlStateModified":false}
+{"case":"workflow-real-local-integration","schema":"0011","actualIsolatedMethods":2,"realLeaseExpiry":true,"completedCalibrationReruns":0,"failedChildAttempts":3,"failureHistoryPreserved":true,"retainedBindingFailureRecorded":true,"heldMissingUnitPreserved":true,"completedRuns":2,"authority":"UNADMITTED","result":"passed","limits":"Synthetic source/model/image binding. Immutable controller image, private Compose transport and populated encrypted restore remain separate qualification."}
+{"case":"owned-workflow-fixture-cleanup","databaseRemoved":true,"bucketRemoved":true,"privateDirectoryRemoved":true}
+✔ fixed semantic workflow uses real signed API, PostgreSQL queue, isolated children, encrypted retained evidence and durable failure/resume (83876.624227ms)
+{"case":"workflow-capability-and-quiescence","result":"passed","auditFailureRolledBackControlFenceAndOccurrence":true,"activeWritersDetected":1,"coordinationSourceReferencesOnly":true}
+{"case":"owned-workflow-capability-cleanup","databaseRemoved":true}
+✔ workflow capabilities enforce real fences, fixed method order, budget/shape refusal, atomic audit and complete backup quiescence (735.521035ms)
+{"case":"workflow-resume-admission-bound","result":"passed","activeLimit":8,"refusalAtomic":true,"resumeAfterCapacityReleased":true}
+✔ failed workflow resume shares the tenant active-run admission bound and refuses atomically (584.536923ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172475.284049
+
+✖ failing tests:
+
+test at tests/scaling.test.ts:2:35809
+✖ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (970.101313ms)
+  error: update or delete on table "compute_job" violates foreign key constraint "compute_attempt_event_job_id_fkey" on table "compute_attempt_event"
+      at /tmp/orphic-backend-cache-20261028/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/scaling.test.ts:998:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    length: 367,
+    severity: 'ERROR',
+    code: '23503',
+    detail: 'Key (id)=(pg-catalog-scope) is still referenced from table "compute_attempt_event".',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'scale_runtime',
+    table: 'compute_attempt_event',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'compute_attempt_event_job_id_fkey',
+    file: 'ri_triggers.c',
+    line: '2621',
+    routine: 'ri_ReportViolation'
+  }

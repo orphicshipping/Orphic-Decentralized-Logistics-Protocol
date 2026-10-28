@@ -1,0 +1,80 @@
+{
+  "contract": "pilot.scaling-attempt-fixture-evidence-inventory.v1",
+  "baseCommit": "74101386b8530ebd550a381dc3be50d74dd5d039",
+  "sourceFreezeDigest": "1d021996b356ce9839087f9647a9c49332f106649747bad1857120f5a676859a",
+  "independentReviewSha256": "18923cb42104125b004c04af4ac27dc19526b918f6b7524173d5c7c6d57248e3",
+  "productionSourceChanged": false,
+  "artifacts": [
+    {
+      "originalArtifact": "/tmp/orphic-attempt-merged-native-verification.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/historical/merged-native-suite-fk-failure.log",
+      "sha256": "9671ff72c5f397a82cebfe29ac5e4af0f4374eedc17cd1b5f4c340794793bbfd",
+      "classification": "historical"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-reproduction.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/historical/isolated-scaling-fk-reproduction.log",
+      "sha256": "c596a7ce834d1c49e2756806079ae4b94e85179206cee773b47fe91daf741b58",
+      "classification": "historical"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-native.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/author-native-scaling.log",
+      "sha256": "d46ed0084e2d2702e370a2fa3d2fc3ef2c9214b220440afc707cdb707c7bbe00",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-tsc.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/author-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-eslint.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/author-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-fixture-independent-review.json",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/independent-review.json",
+      "sha256": "18923cb42104125b004c04af4ac27dc19526b918f6b7524173d5c7c6d57248e3",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-fixture-independent-native.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/independent-native-scaling.log",
+      "sha256": "45bb6d7858efb2069c84d5b05724f94f7c3b8f8eab972b782c3792eabf9f9efd",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-fixture-independent-tsc.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-fixture-independent-eslint.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/independent-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-fixture-independent-role-postflight.json",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/independent-role-postflight.json",
+      "sha256": "f2e3067d50e8365ef9f26bfe695b1c7f08ac3907b56ea8be8dd7efd8ebcce60a",
+      "classification": "current"
+    },
+    {
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/source-freeze.json",
+      "sha256": "1d021996b356ce9839087f9647a9c49332f106649747bad1857120f5a676859a",
+      "classification": "current"
+    },
+    {
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/author-verification.json",
+      "sha256": "1552e7c3a186261a6e1fc299d7c2f75f4926d738c6685effaf02fef3123c8072",
+      "classification": "current"
+    }
+  ],
+  "production": "NO-GO"
+}

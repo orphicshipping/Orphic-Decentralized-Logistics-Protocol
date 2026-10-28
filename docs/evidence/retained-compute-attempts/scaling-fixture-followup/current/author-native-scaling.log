@@ -1,0 +1,24 @@
+✔ the transformation registry makes versions immutable and keeps workers unadmitted (10.538165ms)
+✔ worker startup binds immutable local transformations to exact stored contracts (1.834441ms)
+✔ worker contract authorization refuses local-rehearsal specifications (1.204583ms)
+✔ the scaling catalog pins every implemented compute runtime by source digest (13.452564ms)
+✔ schema 0012 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role (13.702783ms)
+✔ the reference queue enforces quota, lease, retry, lineage, and outbox boundaries (4.148168ms)
+✔ lease fencing rejects stale work after the same worker identity reacquires an expired job (0.836045ms)
+✔ the compute worker dispatches only registered transformations and cannot self-admit (4.171781ms)
+✔ a timed-out worker waits for handler shutdown before recording the durable failure (106.99877ms)
+✔ an uncooperative handler cannot block timeout settlement past the cleanup grace (120.964456ms)
+✔ heartbeat failure aborts the handler and becomes a bounded durable failure (1.097752ms)
+✔ a synchronous heartbeat throw on a later pulse is contained by the supervisor (11.609609ms)
+✔ hung completion and failure transitions settle as bounded lease loss (41.837564ms)
+✔ lease loss becomes a bounded worker result instead of terminating the supervisor (0.988706ms)
+{"case":"scaling-owned-fixture-custody-cleanup","ownedDatabaseRemoved":true,"sharedRuntimeCredentialsChanged":false,"retiredFixtureJobs":7,"retirement":"installer cancellation preserves jobs, attempts and cost reservations"}
+✔ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (2723.427532ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3939.929306

@@ -1,0 +1,100 @@
+{
+  "contract": "pilot.scaling-attempt-fixture-independent-review.v1",
+  "recordedAt": "2026-10-28T10:00:49.195473+00:00",
+  "scope": "Independent READ-ONLY review of frozen test-only fixture correction plus one serial execution of the actual native PostgreSQL scaling suite. No production source/configuration edits, Docker, GPU, deployment, numerical/domain validation or physical action. Existing migration-hardening probes temporarily alter shared synthetic role flags/memberships under the exclusive database slot; original flags and credentials are restored and checked.",
+  "baseCommit": "74101386b8530ebd550a381dc3be50d74dd5d039",
+  "sourceFreezeDigest": "1d021996b356ce9839087f9647a9c49332f106649747bad1857120f5a676859a",
+  "sourceHashes": {
+    "platform/industrial-data-platform/docs/compute-attempt-custody.md": "6f29985dda3cd958d61f7c41d3249960e68113bbc9f2bb84feb0de31d79bd5b0",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "3a51156475ddcc0cc3a204433073414748dfa19cdcb707a4f6095ee18bedbd2c",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "3b4105994710ec043f4ab52e25d813b156f0300b5d88096c3eb4f3b4a3347119",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "6c3a736e33935ad698b3063ceb14c34e6e15286c1666bc9d5f023dcc30b81b3f",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "6ea72acd8b1ef62c9c6aac0d0f1f42ce4d911df32ffe7019220619c6eb130f7a",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "1e03ca544e7e31fde3c042d385308817cade5e840c2c3ff6805baa2debd7853b",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "e615888b3a2da817383fc2dce92f4c8349e6af3a4d6e306f64af691d77eb5951",
+    "platform/industrial-data-platform/src/scaling/attempt-history.ts": "ceca5385216c977c7a0d592fd3035713ae56dac397b73d7b696e2495bb8b521b",
+    "platform/industrial-data-platform/src/scaling/attempt-schema.ts": "3621f659954375c0ae23798026c0cb4b595352f29fb7f143a0ccfb368a452814",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "7ee090dcf098aec50b6d6284e9e45ec8d62ece353fe4f84ab37508cd59ec4786",
+    "platform/industrial-data-platform/tests/compute-attempt-store.test.ts": "ff3f4d9cca7a0f1a67857e4e23c4463519d0f8b5dbf71ea1759539f2e3fbd113",
+    "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "c6c0feb2473ae761b4ada880887a446aa03d8937073ab96e5fb4bda102d119f5",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "3b1f87fcc20ed39914f9612ad56867a4c2fbb55b4a26dfcc6ded33029871b45b",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "b78755769fc164be2c694b9ae904655ba9e55491aa922ec37127ca0b048d8321",
+    "platform/industrial-data-platform/tests/workflow-store.test.ts": "67b3884cf8b51896343c153c90c3e6f4d1e915b8b15702c285b31c2f99b22fa0"
+  },
+  "allFrozenHashesMatch": true,
+  "changedPathsSincePriorReviewedAttemptFeature": [
+    "platform/industrial-data-platform/tests/scaling.test.ts"
+  ],
+  "otherOriginalReviewedPathsUnchanged": 14,
+  "productionSourceChanged": false,
+  "findings": [],
+  "reviewConclusions": {
+    "knownForeignKeyFailure": "Original fixture deletion conflicts with the newly retained attempt FK; author reproduction is retained separately and was read as author evidence. No production constraint was weakened.",
+    "sevenRetirements": "Use actual installer cancellation. The executed test compares every prior event prefix and complete cost rows before/after; live leases append one actual cancelled terminal occurrence, and unleased jobs fabricate no attempts.",
+    "databaseIsolation": "Broad fixture now creates one unpredictable owned temporal database and routes all runtime logins to that same database.",
+    "credentials": "No ALTER ROLE PASSWORD remains. The existing configured runtime password is used silently; the executed test verifies pre/post pg_authid password digests without printing their values.",
+    "roleCleanup": "Generated delegate role replaces a fixed shared role. Runtime memberships must be canonical before probes; finally restores saved role flags, revokes the bounded introduced memberships and drops the generated delegate.",
+    "remainingDeletes": "One compute_cost deletion intentionally probes missing cost reservation. Legacy job deletion occurs in the deliberately frozen0004 fixture before attempt custody cutover; neither is modern attempt-history cleanup.",
+    "mainPolicyInventory": "The schema0012 RLS expected-policy inventory remains present; no prior production policy changes were removed."
+  },
+  "independentlyExecuted": {
+    "nativeScalingSuite": {
+      "command": "Silently load /tmp/orphic-read-services/fixture.env, then node --import tsx --test --test-concurrency=1 tests/scaling.test.ts",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4420.216978,
+      "nativePostgresCaseDurationMs": 3594.329914,
+      "retiredFixtures": 7,
+      "ownedDatabaseRemovedAndAbsenceVerified": true,
+      "sharedRuntimeCredentialsChanged": false,
+      "log": "/tmp/orphic-scaling-fixture-independent-native.log"
+    },
+    "rolePostflight": {
+      "contract": "pilot.scaling-fixture-independent-role-postflight.v1",
+      "runtimeRoles": 9,
+      "privilegedFlagsAbsent": true,
+      "runtimeMemberships": 0,
+      "passwordPreservation": "asserted by the executed test against its pre-run digests; no password values emitted",
+      "result": "passed"
+    },
+    "fullTypeScript": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    "focusedEslint": {
+      "command": "npx eslint tests/scaling.test.ts --max-warnings=0",
+      "exitCode": 0
+    },
+    "diffWhitespaceCheck": "passed"
+  },
+  "artifactSha256": {
+    "/tmp/orphic-scaling-fixture-independent-native.log": "45bb6d7858efb2069c84d5b05724f94f7c3b8f8eab972b782c3792eabf9f9efd",
+    "/tmp/orphic-scaling-fixture-independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-scaling-fixture-independent-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-scaling-fixture-independent-role-postflight.json": "f2e3067d50e8365ef9f26bfe695b1c7f08ac3907b56ea8be8dd7efd8ebcce60a",
+    "/tmp/orphic-scaling-attempt-cleanup-reproduction.log": "c596a7ce834d1c49e2756806079ae4b94e85179206cee773b47fe91daf741b58",
+    "/tmp/orphic-scaling-attempt-cleanup-native.log": "d46ed0084e2d2702e370a2fa3d2fc3ef2c9214b220440afc707cdb707c7bbe00"
+  },
+  "limitations": [
+    "This is a fixture/integration correction; production attempt-table constraints and authority remain as independently reviewed in the original feature.",
+    "The broad migration-hardening test changes shared synthetic role attributes temporarily and must continue to run serially with an exclusive database slot.",
+    "Cleanup under an injected mid-probe failure or forced process/database shutdown was not newly executed; the normal finally paths were reviewed and the successful run restored canonical roles.",
+    "No solver calibration, independent model validation, scientific/domain admission, deployment or physical authority is established by queue tests."
+  ],
+  "resources": {
+    "sharedDatabaseSlotReleased": true,
+    "ownedDatabaseRemoved": true,
+    "generatedDelegateRoleRemoved": true,
+    "postflightRuntimeRoles": 9,
+    "postflightPrivilegedFlagsAbsent": true,
+    "postflightRuntimeMemberships": 0,
+    "sharedRolePasswordsChanged": false
+  },
+  "verdict": {
+    "specification": "pass-in-reviewed-test-fixture-and-actual-native-postgres-scope",
+    "engineeringQuality": "pass-in-reviewed-test-fixture-and-actual-native-postgres-scope",
+    "openMaterialFindings": 0
+  },
+  "productionAuthorityGranted": false
+}
