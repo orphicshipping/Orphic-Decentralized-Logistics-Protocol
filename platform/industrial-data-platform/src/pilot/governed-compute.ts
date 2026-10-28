@@ -3,7 +3,7 @@ import type { DecisionCase } from "../decision/workflow"
 import type { ComputeJob } from "../scaling/queue"
 import { isOperationsTransformation, operationsInputLineage, OPERATIONS_COMPUTE_CONTRACTS } from "./operations-compute"
 import { CATALOG_INPUT_CONTRACTS, catalogInputLineage, isCatalogInputContract, prepareCatalogInput } from "./catalog-request-profile"
-import { capabilityJobView } from "../capabilities/execution"
+import { CAPABILITY_MARKER, capabilityJobBinding, capabilityJobView } from "../capabilities/execution"
 
 export const GOVERNED_COMPUTE_CONTRACTS = {
   ...OPERATIONS_COMPUTE_CONTRACTS,
@@ -272,7 +272,15 @@ export async function verifyRetainedSourceEvidence(
     const reference = submission.parameters.requestEvidence
     if (!reference) throw new FoundationError("compute-request-evidence", "Operational compute requires a separately retained exact request snapshot.", 409)
     const retained = validateRetainedObservationEnvelope(await load(reference.objectKey), tenantId, reference)
-    const expected = createOperationsRequestObservation(reference.observationId, tenantId, submission.payload)
+    const capability = capabilityJobBinding({ payload: submission.payload })
+    const originalPayload = { ...submission.payload }
+    delete originalPayload[CAPABILITY_MARKER]
+    if (capability && canonical(capability.request.requestEvidence) !== canonical(reference)) {
+      throw new FoundationError("compute-request-evidence", "Native capability request custody differs from its immutable retained reference.", 409)
+    }
+    const expected = capability
+      ? { id: reference.observationId, contract: "pilot.capability-request.v1", tenantId, request: originalPayload }
+      : createOperationsRequestObservation(reference.observationId, tenantId, submission.payload)
     if (canonical(retained.observation) !== canonical(expected)) {
       throw new FoundationError("compute-request-evidence", "The submitted operational values differ from their immutable retained request claim.", 409)
     }

@@ -8,6 +8,7 @@ import { capabilityAttemptTimeout, capabilityJobBinding, parseCapabilityJobReque
 import { capabilityGateDecisions, denyCapabilityPhysicalAction, newCapabilityAssessment, transitionCapabilityAssessment, type ExecutionOutcome } from "../src/capabilities/gates"
 import { configuredCapabilityRuntimeCatalog, resolveConfiguredCapabilityImplementation } from "../src/capabilities/runtime-catalog"
 import { prepareCapabilitySubmission } from "../src/capabilities/submission"
+import { capabilityProfile } from "../src/capabilities/profiles"
 import { validateCapabilityArrayArtifact, type CapabilityArrayArtifact } from "../src/capabilities/artifacts"
 import { createRetainedObservationEnvelope, governedComputeJobView, retainedComputeResultDigest, verifyRetainedSourceEvidence } from "../src/pilot/governed-compute"
 import { createComputeSubmissionCustody, validateComputeSubmissionCustody } from "../src/pilot/instrument-replay"
@@ -62,15 +63,16 @@ test("capability catalog covers all 99 existing methods and seven source-backed 
   assert.equal(existing.length, 99)
   assert.equal(catalog.definitions.length, existing.length)
   assert.equal(catalog.implementations.length, existing.length)
-  assert.deepEqual(catalog.definitions.map(d => d.id), existing.map(d => d.id))
+  assert.deepEqual(catalog.implementations.map(i => i.transformationId), existing.map(d => d.id))
   assert.equal(catalog.bundles.length, 7)
   assert.equal(catalog.bundles.flatMap(b => b.contracts).length, 99)
+  assert.equal(catalog.definitions.filter(d => d.capabilitySubmission === "REJECT_UNRESOLVED_PROFILE").length, 95)
   for (const bundle of CAPABILITY_BUNDLES) for (const file of [...bundle.adapters, ...bundle.referenceFixtures, ...bundle.runtimeBuild]) assert.ok(fs.existsSync(path.join(repoRoot, file)), file)
   for (const definition of catalog.definitions) {
     assert.equal(definition.qualification.domain, "UNRESOLVED")
     assert.equal(definition.qualification.field, "UNRESOLVED")
     assert.equal(definition.validators.independence, "NOT_ESTABLISHED")
-    if (definition.id !== COVARIANCE_CAPABILITY) assert.equal(definition.capabilitySubmission, "REJECT_UNRESOLVED_PROFILE")
+    if (!capabilityProfile(definition.id)) assert.equal(definition.capabilitySubmission, "REJECT_UNRESOLVED_PROFILE")
   }
   assert.equal(capabilityImplementation(spec).specDigest, spec.specDigest)
 })
@@ -80,7 +82,7 @@ test("advertised capability definitions match all implementation bindings and ro
     const specs = configuredCapabilityRuntimeCatalog(repoRoot, env), catalog = capabilityCatalog(specs)
     for (const definition of catalog.definitions) {
       const implementation = catalog.implementations.find(i => i.capabilityId === definition.id && i.capabilityVersion === definition.version)!
-      const registered = new TransformationRegistry().register(specs.find(s => s.id === definition.id && s.version === definition.version)!).spec
+      const registered = new TransformationRegistry().register(specs.find(s => s.id === implementation.transformationId && s.version === implementation.transformationVersion)!).spec
       assert.equal(definition.definitionDigest, implementation.capabilityDefinitionDigest, definition.id)
       assert.equal(definition.definitionDigest, capabilityDefinition(registered).definitionDigest, definition.id)
     }
@@ -120,7 +122,7 @@ test("immutable capability request executes through existing queue/worker/runtim
   assert.equal(view.capability?.independentValidation, "NOT_ESTABLISHED")
   assert.equal(view.admission, "UNADMITTED")
   assert.equal(view.capability?.physicalActionAuthorized, false)
-  assert.equal(view.capability?.attemptOutcomeHistory, "NOT_RETAINED_BY_CURRENT_QUEUE_SCHEMA")
+  assert.equal(Object.hasOwn(view.capability!, "attemptOutcomeHistory"), false, "Attempt history availability belongs to the protected compute response, not a capability projection.")
   assert.deepEqual(capabilityJobBinding(queued.job)?.request, f.request)
 })
 

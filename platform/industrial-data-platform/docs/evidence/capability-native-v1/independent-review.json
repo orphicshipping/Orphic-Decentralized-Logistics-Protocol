@@ -1,0 +1,210 @@
+{
+  "contract": "pilot.capability-native-independent-review.v1",
+  "recordedAt": "2026-10-28T09:46:24.726257+00:00",
+  "scope": "Independent READ-ONLY source review, bounded pure/public-adapter checks and actual guarded CPU Node/Python/Rust/Julia host processes. No author source/test/configuration changes, live DB or object store, Docker, GPU, provider network, deployment, source-rights approval or physical action.",
+  "baseCommit": "358bcfbaac475760aa44fcc00209014cb0fdff36",
+  "sourceFreezeDigest": "d4012fe8ea1f7e1773624135b3b007167f86e4fecda995f9933fe41cfab38e20",
+  "sourceHashes": {
+    "src/capabilities/artifacts.ts": "d976ba2dc6b318834cd108ef0ea02d65c5d3c49eb5987ac7c676c7f9e9a36d99",
+    "src/capabilities/catalog.ts": "7131094708f9ddc5ec235fc2c54fe03129eb08bde6342599b423e215df4d41f2",
+    "src/capabilities/execution.ts": "21a5d38ef5851077aaa3b9440e07cb09b9385d8b96af49ab74e2fd88e656d8b9",
+    "src/capabilities/gates.ts": "e4778a73620c2a633112ac63b266f2f6b1437c7d156364c2669776df5d023edc",
+    "src/capabilities/profiles.ts": "f782bce20179500f2c9bac14e4454b47940adb0bd585f9b4cd3a2881fc82c433",
+    "src/capabilities/runtime-catalog.ts": "461872a159b6eb1367cc38c60217ce6a9d81a614d5bef368634ae49c2b4aded1",
+    "src/capabilities/submission.ts": "3f3a39d94e7a7022bdcd4b8fee0e699086c4ca79e9b4792744639ed826f64489",
+    "src/app/api/pilot/instruments/route.ts": "1de08ac182b993a53aa2227d8a3954d3dc0d85b9a8e3b9a80bdc733463f94404",
+    "src/pilot/governed-compute.ts": "8e8ce481122071ac01e35d9b6270043ff0ef61ce8b18f57257f5ed816218956b",
+    "src/pilot/governed-write.ts": "610907945c8f507c0bfa6afd33f8045e4e3aef8f87508f8c32c2238f63f60118",
+    "src/pilot/runtime-handlers.ts": "8a1ee18bd59a5c9d7e33cfb0baf3192e315cd3a4434e96f5edaf28c7fbea03f1",
+    "src/scaling/worker.ts": "1e45d9a26f794e760fd2294df1e1ffad4334779d47c745c988f9f61db611b563",
+    "docs/capability-architecture.md": "9862c4a90af91b8143b416b0a60fa823f59940bcce8f9ba450beb19925879af1",
+    "tests/capability-platform.test.ts": "765dc5c7800eb1281f0b520457107f85033e61c08c2b21d7a7068fd513a0e0ed",
+    "tests/capability-native.test.ts": "3f458b92af444a43d6fc4a3d492ab7379fa708f104e67abb43ea726b3506e749"
+  },
+  "allFrozenSourceHashesMatch": true,
+  "findings": [
+    {
+      "id": "CAPABILITY-NATIVE-R1",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "resolved-on-author-frozen-source-independently-retested",
+      "originalIssue": "New STAC profile accepted noncanonical but valid UTC lexical forms that the unchanged native output contract rejects after execution.",
+      "directReproduction": "Public advertised selection plus immutable capability preparation and retained source verification accepted feature.properties.datetime=2026-10-28T10:00:00Z; real guarded Python worker returned retry with native-contract point-time/scale refusal.",
+      "baselineArtifact": "/tmp/orphic-capability-native-timestamp-repro.json",
+      "resolution": "STAC UTC fields now require exact canonical .sssZ lexical equality with Date.toISOString before queueing. Source timestamp bytes are not normalized and legacy handlers/validators are unchanged.",
+      "verification": "Independent final76test run includes20prequeue noncanonical point/start/end/receipt refusals and actual guarded canonical present point/interval roundtrips; separate independent probe repeats3prequeue refusals and guarded present metadata output."
+    }
+  ],
+  "integrationAdvisories": [
+    {
+      "contract": "pilot.capability-attempt-integration-advisory-resolution.v1",
+      "originalAdvisorySha256": "a61553db563543b9b2c842c0f52939d127562cf33dd6e576605c0cd456b5f559",
+      "status": "resolved-on-author-frozen-source-independently-retested",
+      "resolution": "Removed the capability projection negative history-availability flag; current documentation delegates availability and legacy cutover to protected compute GET top-level attemptHistory. No replacement true/availability claim was added to the standalone capability branch.",
+      "sourceManifestSha256": "d4012fe8ea1f7e1773624135b3b007167f86e4fecda995f9933fe41cfab38e20",
+      "independentEvidence": "/tmp/orphic-capability-native-independent-probe-final.json",
+      "newDatabaseRunRequired": false
+    }
+  ],
+  "independentlyExecuted": {
+    "finalCombinedSuite": {
+      "command": "ORPHIC_CAPABILITY_NATIVE_TEST=true with trusted native executable environment; node --import tsx --test --test-concurrency=1 tests/capability-platform.test.ts tests/capability-native.test.ts tests/governed-computation.test.ts tests/governed-compute-api.test.ts tests/catalog-public-request.test.ts tests/covariance-scale.test.ts tests/runtime-rehearsal.test.ts tests/governed-runtime-integration.test.ts tests/node-runtime-cache-isolation.test.ts",
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 22378.709466,
+      "guardedRuntimeKinds": [
+        "node",
+        "python",
+        "rust",
+        "julia"
+      ],
+      "all96NodeMethodsHostRehearsed": true,
+      "nativeCanonicalPointAndIntervalMetadataRoundtrips": true,
+      "noncanonicalUtcLexicalRefusalsBeforeQueue": 20,
+      "log": "/tmp/orphic-capability-native-independent-final-tests.log"
+    },
+    "separateIndependentProbe": {
+      "contract": "pilot.capability-native-independent-probe.v1",
+      "result": "passed",
+      "noncanonicalTimestampRefusals": 3,
+      "obsoleteAttemptAvailabilityFlagAbsent": true,
+      "implementationRefusals": 18,
+      "schemaOnlySameIdentityRefusals": 9,
+      "leasedPayloadAndIdentityMutationRefusals": 12,
+      "missingSourceUnionRefusals": 3,
+      "actualGuardedCpuProcesses": [
+        {
+          "id": "adapter.stac.pydantic",
+          "result": "passed",
+          "retainedMetadataPresence": "present",
+          "nullQualityRemainsUnknown": true,
+          "rightsOrGeometryQualified": false
+        },
+        {
+          "id": "spatial.rtree",
+          "result": "passed",
+          "closedBoundaryTouchIncludesBothItems": true,
+          "universeCoverage": "UNKNOWN"
+        },
+        {
+          "id": "projection.corridor-delay.julia",
+          "result": "passed",
+          "independentExpectedDelayMeanHours": [
+            1.125,
+            null
+          ],
+          "missingSamplePreserved": true,
+          "fieldValidityEstablished": false
+        }
+      ],
+      "databaseUsed": false,
+      "dockerUsed": false,
+      "gpuUsed": false,
+      "providerNetworkUsed": false,
+      "independentDomainValidationEstablished": false
+    },
+    "allUnresolvedProfiles": {
+      "contract": "pilot.capability-native-unresolved-profile-probe.v1",
+      "result": "passed",
+      "refusedUnresolvedProfiles": 95,
+      "catalogDefinitions": 99,
+      "existingImplementations": 99,
+      "advertisedBindingMismatches": 0,
+      "databaseUsed": false,
+      "dockerUsed": false,
+      "gpuUsed": false
+    },
+    "fullTypeScript": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    "focusedEslint": {
+      "command": "All capability modules and changed integration/tests with --max-warnings=0",
+      "exitCode": 0
+    },
+    "diffWhitespaceCheck": "passed",
+    "observedHostExecutableIdentities": {
+      "python": {
+        "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+      },
+      "rustSpatial": {
+        "path": "/workspace/orphic-real-time-system/platform/industrial-data-platform/rust/spatial-index/target/debug/evidence-spatial-index",
+        "sha256": "544deb3dc5cc17de413439936366d9c0f61ec3bb2cf54efe26dffccd76549744"
+      },
+      "julia": {
+        "path": "/workspace/orphic-real-time-system/.tools/julia-1.13.2/bin/julia",
+        "sha256": "02618fb870c4b0f35976837605b39026b55ed998fc51dfe1edb95ae928c85d4f"
+      }
+    }
+  },
+  "architectureReview": {
+    "onePlatformAndExistingQueueAuthority": true,
+    "schemaOrGrantChanges": false,
+    "legacyTransformationIdentitiesAndDispatchPreserved": 99,
+    "advertisedCapabilities": 99,
+    "approvedCapabilityImplementations": 99,
+    "submitEnabledProfiles": 4,
+    "unresolvedProfilesRefused": 95,
+    "nativeCapabilityIdsAreLanguageNeutral": [
+      "acquisition.stac-normalize@1.0.0",
+      "spatial.aabb-query@1.0.0",
+      "projection.corridor-delay@1.0.0"
+    ],
+    "fixedCoreSurvivesRuntimeSourceImageResourceAndSchemaVariants": true,
+    "unapprovedSameIdentityInputAndOutputSchemasRefused": true,
+    "exactSourceCatalogResolverUsedByProductionApiAdapter": true,
+    "immutableRequestAndSourceLineageCustodyRetained": true,
+    "runtimeProjectionLeavesExistingNumericalContractsUnchanged": true,
+    "alternateImplementationEquivalenceClaimed": false,
+    "independentValidationOrDomainQualificationClaimed": false,
+    "sourceRightsRemain": "UNRESOLVED",
+    "domainAndFieldQualificationRemain": "UNRESOLVED",
+    "admission": "UNADMITTED",
+    "measurementSupportEstablished": false,
+    "physicalActionAuthorized": false,
+    "gpuAuthorization": "NONE",
+    "thermalSupportGatesModified": false,
+    "arrowByteConsumerOrZeroCopyClaimAdded": false
+  },
+  "scientificEvidenceLimits": [
+    "STAC full metadata presence and UTC lexical consistency establish retained metadata shape, not geographic accuracy, source rights, asset existence or observation-clock certification.",
+    "AABB closed-boundary membership is exact for the declared abstract2D item set; universe/source coverage remains UNKNOWN.",
+    "Sampled1D corridor check independently computes a declared synthetic delay1.125h at utilization0.625, with outside-support target and missing source retained as missing; this does not establish real corridor physics or model applicability.",
+    "Successful runtime/contract output is not independent numerical validation, domain/field qualification, admission or physical authority."
+  ],
+  "remainingGaps": [
+    "No live authenticated HTTP+PostgreSQL/object-store native-capability submission roundtrip; public catalog selections were exercised through the actual adapter/source verifier and reference queue/worker functions.",
+    "Host executables and synthetic image bindings do not qualify deployed immutable images, containers, browser delivery or production identity/TLS.",
+    "Native-profile integration with schema0012 per-attempt history must be verified by the root merged-source suite; standalone projection now avoids contradictory availability claims.",
+    "No sustained performance/scale benchmark, alternate-language equivalence, source-rights decision, independent domain validation, Arrow decoding, GPU or equipment action."
+  ],
+  "artifactSha256": {
+    "/tmp/orphic-capability-native-independent-tests.log": "98392e97384408facc098c01136137c5d0cd634e5b2b8c66606258c0794a55ec",
+    "/tmp/orphic-capability-native-independent-compat.log": "87afd8a1b44545b0cc4f235942cb54692a7c53ddccff0cb3f36caf4ded686ffe",
+    "/tmp/orphic-capability-native-timestamp-repro.json": "39ab9f00dd65fa537527bad034c13058ac3b10bbc663e2b43c26aa1a43fe9888",
+    "/tmp/orphic-capability-native-independent-probe.ts": "2d09f6634ab9847b00d9e4d15f2de8d2e0ffd3aa4f58f2b65d0358d1559f09a8",
+    "/tmp/orphic-capability-native-independent-probe.log": "af639de3905da139e65be56d37a6efad9f8eaef8afb9dfcfd50cd19b6ccdbe1d",
+    "/tmp/orphic-capability-native-independent-probe-final.ts": "af46d67a6a3e460f40ac892fc7762e4de95eaa71cb9148842b2117d704a8c1bc",
+    "/tmp/orphic-capability-native-independent-probe-final.log": "4342150e47296ac422e178113ae0caee0b2aecf87f2d3234021d5bb488469d39",
+    "/tmp/orphic-capability-native-independent-probe-final.json": "62f92ad265bd7573e2cf8c1e3784ad866e12b426a667eed683f1f189d8589ff2",
+    "/tmp/orphic-capability-native-independent-unresolved.ts": "07382c354949cc2769ce4e9858399733bc18b7b4f763b1847edea5d93861b505",
+    "/tmp/orphic-capability-native-independent-unresolved.log": "cbabfee93cf83e3e8a7259bc2afe3f8f74473549cc257b9a0b69d3fe5f42f0df",
+    "/tmp/orphic-capability-native-independent-unresolved.json": "7219a1ab6caf053d2c11dd5eaf70e959700ad1b61245ff75ab0ef0da0bdcf7fb",
+    "/tmp/orphic-capability-native-independent-final-tests.log": "558fdadb82326b3d6ab7f2084443d40af971bfa3ec79a46a149edb6d37624dac",
+    "/tmp/orphic-capability-native-independent-final-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-capability-native-independent-final-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-capability-native-independent-host-binaries.json": "a659ac90efc4e4f3c6cf3ef81dd235885e95fbe0a26a70e69e1724ea9bae54a2",
+    "/tmp/orphic-attempt-capability-integration-advisory.json": "a61553db563543b9b2c842c0f52939d127562cf33dd6e576605c0cd456b5f559",
+    "/tmp/orphic-attempt-capability-integration-advisory-resolved.json": "35a651d36fafd4c3096e27f44352e3301b61ecb39e1bfa84f639827e3f9c8eee",
+    "/tmp/orphic-capability-native-frozen-source-sha256.json": "d4012fe8ea1f7e1773624135b3b007167f86e4fecda995f9933fe41cfab38e20"
+  },
+  "verdict": {
+    "specification": "pass-in-independent-source-public-adapter-and-guarded-host-scope",
+    "engineeringQuality": "pass-in-independent-source-public-adapter-and-guarded-host-scope",
+    "openMaterialFindings": 0,
+    "production": "NO-GO"
+  },
+  "productionAuthorityGranted": false
+}

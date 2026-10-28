@@ -2,17 +2,18 @@ import { FoundationError, hashCanonical } from "../foundation/canonical"
 import type { RegisteredTransformation } from "../scaling/contracts"
 import { prepareGovernedComputeSubmission, validateRetainedObservationEnvelope, type GovernedComputeSubmission } from "../pilot/governed-compute"
 import { CAPABILITY_MARKER, object, parseCapabilityJobRequest, validateCapabilitySelection, validateCapabilitySemantics } from "./execution"
+import { nativeCapabilityCore } from "./profiles"
 
 /** Resolves only existing immutable object custody and produces the existing governed submission. */
 export async function prepareCapabilitySubmission(input: {
   tenantId: string
   raw: unknown
-  resolveImplementation: (capabilityId: string, version: string) => RegisteredTransformation
+  resolveImplementation: (capabilityId: string, version: string, implementationId: string, implementationVersion: string) => RegisteredTransformation
   load: (key: string) => Promise<unknown>
   now?: Date
 }): Promise<GovernedComputeSubmission> {
   const request = parseCapabilityJobRequest(input.raw, input.tenantId)
-  const spec = input.resolveImplementation(request.capability.id, request.capability.version)
+  const spec = input.resolveImplementation(request.capability.id, request.capability.version, request.implementation.id, request.implementation.version)
   validateCapabilitySelection(request, spec)
   const remaining = Date.parse(request.deadline) - (input.now ?? new Date()).getTime()
   if (remaining < spec.resources.timeoutMs || remaining > 86_400_000) throw new FoundationError("capability-deadline", "The bounded UTC deadline must allow one full implementation attempt within one day.", 409)
@@ -25,10 +26,16 @@ export async function prepareCapabilitySubmission(input: {
   const payload = structuredClone(object(observation.request))
   if (Object.hasOwn(payload, CAPABILITY_MARKER) || payload.tenantId !== input.tenantId) throw new FoundationError("capability-tenant", "Retained capability input has an invalid tenant or reserved binding.", 403)
   validateCapabilitySemantics(request, payload)
-  return prepareGovernedComputeSubmission({
+  const native = nativeCapabilityCore(spec.id) !== null
+  const submission = prepareGovernedComputeSubmission({
     tenantId: input.tenantId,
     contractId: spec.id, contractVersion: spec.version, idempotencyKey: request.idempotencyKey,
     sourceEvidence: request.sourceEvidence.map(({ observationId, observationDigest }) => ({ observationId, observationDigest })),
-    payload: { ...payload, [CAPABILITY_MARKER]: { contract: "capability.job-binding.v1", request, requestDigest: hashCanonical(request) } },
+    ...(native ? { requestEvidence: { observationId: request.requestEvidence.observationId, observationDigest: request.requestEvidence.observationDigest } } : {}),
+    payload,
   })
+  submission.payload = { ...submission.payload, [CAPABILITY_MARKER]: { contract: "capability.job-binding.v1", request, requestDigest: hashCanonical(request) } }
+  submission.inputDigest = hashCanonical({ payload: submission.payload, sourceEvidence: submission.parameters.sourceEvidence,
+    ...(submission.parameters.requestEvidence ? { requestEvidence: submission.parameters.requestEvidence } : {}) })
+  return submission
 }

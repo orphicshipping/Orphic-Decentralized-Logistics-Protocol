@@ -3,6 +3,7 @@ import type { RegisteredTransformation } from "../scaling/contracts"
 import type { ComputeJob } from "../scaling/queue"
 import { validateCovarianceArtifact, type CovarianceArtifact } from "../scientific/covariance-propagation"
 import { CAPABILITY_JOB_CONTRACT, capabilityDefinition, capabilityImplementation, COVARIANCE_CAPABILITY, registeredCapabilitySpec } from "./catalog"
+import { capabilityProfile, isNativeCapability, nativeTransformationForCapability, parseCapabilitySemantics, validateNativeCapabilitySemantics, type CapabilitySemantics } from "./profiles"
 
 export const CAPABILITY_MARKER = "_capability"
 export const MAX_CAPABILITY_REQUEST_BYTES = 16 * 1024
@@ -15,12 +16,7 @@ export type CapabilityJobRequest = {
   implementation: { id: string; version: string; bindingDigest: string; runtime: string; specDigest: string }
   requestEvidence: { observationId: string; observationDigest: string; objectKey: string }
   sourceEvidence: { observationId: string; observationDigest: string; objectKey: string }[]
-  semantics: {
-    scope: "ABSTRACT_LINEAR_ALGEBRA"
-    inputUnits: string[]; outputUnits: string[]
-    inputFrame: string; inputBasis: string; outputFrame: string; outputBasis: string
-    time: "NOT_APPLICABLE_STATIC_JACOBIAN"
-  }
+  semantics: CapabilitySemantics
   budget: { cpuMillis: number; memoryMiB: number; timeoutMs: number; gpuCount: 0 }
   deadline: string
   idempotencyKey: string
@@ -46,14 +42,7 @@ export function parseCapabilityJobRequest(value: unknown, tenantId: string): Cap
   if (!Array.isArray(request.sourceEvidence) || request.sourceEvidence.length < 1 || request.sourceEvidence.length > 64) fail("references", "Capability source references must be a bounded nonempty set.")
   const sources = request.sourceEvidence.map(reference)
   if (new Set(sources.map(s => s.observationId)).size !== sources.length || sources.some(s => s.observationId === object(request.requestEvidence).observationId)) fail("references", "Request and source custody must use distinct nonrepeating identities.")
-  const semantics = object(request.semantics)
-  exact(semantics, ["scope", "inputUnits", "outputUnits", "inputFrame", "inputBasis", "outputFrame", "outputBasis", "time"])
-  if (semantics.scope !== "ABSTRACT_LINEAR_ALGEBRA" || semantics.time !== "NOT_APPLICABLE_STATIC_JACOBIAN") fail("semantics", "Only the explicit static abstract-vector profile is supported; physical time or domain claims need separate qualification.")
-  for (const key of ["inputUnits", "outputUnits"]) {
-    if (!Array.isArray(semantics[key]) || semantics[key].length < 1 || semantics[key].length > 256) fail("semantics", "Ordered units must be explicit and bounded.")
-    for (const unit of semantics[key]) declared(unit)
-  }
-  for (const key of ["inputFrame", "inputBasis", "outputFrame", "outputBasis"]) declared(semantics[key])
+  parseCapabilitySemantics(request.semantics)
   const budget = object(request.budget)
   exact(budget, ["cpuMillis", "memoryMiB", "timeoutMs", "gpuCount"])
   for (const key of ["cpuMillis", "memoryMiB", "timeoutMs"]) if (!Number.isSafeInteger(budget[key]) || Number(budget[key]) < 1) fail("budget", "Resource budgets must be positive safe integers.")
@@ -74,12 +63,18 @@ export function validateCapabilitySelection(request: CapabilityJobRequest, spec:
   if (request.implementation.id !== implementation.id || request.implementation.version !== implementation.version
     || request.implementation.bindingDigest !== implementation.bindingDigest || request.implementation.specDigest !== spec.specDigest
     || request.implementation.runtime !== spec.runtime) fail("binding", "Implementation/runtime binding is unknown or stale.")
-  if (spec.id !== COVARIANCE_CAPABILITY || definition.capabilitySubmission !== "ABSTRACT_NUMERICAL_ONLY") fail("qualification", "This capability has no qualified submission adapter; unknown semantics remain unresolved.")
+  if (!capabilityProfile(spec.id) || definition.capabilitySubmission === "REJECT_UNRESOLVED_PROFILE") fail("qualification", "This capability has no qualified submission adapter; unknown semantics remain unresolved.")
   const budget = request.budget, required = spec.resources
   if (budget.cpuMillis < required.cpuMillis || budget.memoryMiB < required.memoryMiB || budget.timeoutMs < required.timeoutMs || required.gpuCount !== 0) fail("budget", "The pinned implementation exceeds the requested resource budget.")
 }
 
 export function validateCapabilitySemantics(request: CapabilityJobRequest, payload: Record<string, unknown>): void {
+  const nativeTransformation = nativeTransformationForCapability(request.capability.id)
+  if (nativeTransformation) {
+    validateNativeCapabilitySemantics(nativeTransformation, request.semantics, payload, request.tenantId)
+    return
+  }
+  if (request.capability.id !== COVARIANCE_CAPABILITY || request.semantics.scope !== "ABSTRACT_LINEAR_ALGEBRA") fail("semantics", "Selected capability and explicit semantic profile must match.")
   const input = object(payload.input), output = object(payload.output), semantics = request.semantics
   validateCovarianceArtifact(input as unknown as CovarianceArtifact)
   if (payload.contract !== "governed-covariance-propagation.request.v1" || payload.tenantId !== request.tenantId
@@ -101,9 +96,10 @@ export function capabilityAttemptTimeout(job: ComputeJob, spec: RegisteredTransf
   void ignored
   const retainedObservationDigest = `sha256:${hashCanonical({ id: request.requestEvidence.observationId, contract: "pilot.capability-request.v1", tenantId: job.tenantId, request: payload })}`
   const sourceEvidence = [...request.sourceEvidence].sort((a, b) => a.observationId.localeCompare(b.observationId))
+  const requestEvidence = isNativeCapability(request.capability.id) ? { requestEvidence: request.requestEvidence } : {}
   if (request.requestEvidence.observationDigest !== retainedObservationDigest
-    || hashCanonical({ payload: job.payload, sourceEvidence }) !== job.inputDigest
-    || hashCanonical({ tenantBound: true, sourceEvidence }) !== job.parameterDigest
+    || hashCanonical({ payload: job.payload, sourceEvidence, ...requestEvidence }) !== job.inputDigest
+    || hashCanonical({ tenantBound: true, sourceEvidence, ...requestEvidence }) !== job.parameterDigest
     || canonical([...job.inputObservationIds].sort()) !== canonical(sourceEvidence.map(source => source.observationId).sort())) {
     fail("binding", "Leased input, metadata, source custody or parameter digest changed from the immutable capability request.")
   }
@@ -140,10 +136,9 @@ export function capabilityJobView(job: ComputeJob) {
   return {
     contract: "capability.job-view.v1", capability: request.capability, implementation: request.implementation,
     requestDigest: binding.requestDigest, metadataDigest: request.metadataDigest, deadline: request.deadline,
-    scope: request.semantics.scope, sourceRights: "UNRESOLVED", domainQualification: "UNRESOLVED", fieldQualification: "UNRESOLVED",
-    independentValidation: "NOT_ESTABLISHED", admission: "UNADMITTED", physicalActionAuthorized: false,
+    scope: request.semantics.scope, semantics: request.semantics, sourceRights: "UNRESOLVED", domainQualification: "UNRESOLVED", fieldQualification: "UNRESOLVED",
+    independentValidation: "NOT_ESTABLISHED", measurementSupportEstablished: false, admission: "UNADMITTED", physicalActionAuthorized: false,
     currentExecutionState: job.state,
-    attemptOutcomeHistory: "NOT_RETAINED_BY_CURRENT_QUEUE_SCHEMA",
   } as const
 }
 
@@ -155,9 +150,6 @@ function exact(value: Record<string, unknown>, keys: readonly string[]): void {
   if (Object.keys(value).length !== keys.length || Object.keys(value).some(key => !keys.includes(key))) fail("shape", "Capability envelopes accept only their exact versioned fields.")
 }
 function identity(value: unknown): void { if (typeof value !== "string" || !/^[a-z0-9][a-z0-9_.:-]{0,255}$/i.test(value)) fail("identity", "Expected a bounded registered identity.") }
-function declared(value: unknown): void {
-  if (typeof value !== "string" || !value.trim() || value.length > 256 || /^(?:unknown|unset|unresolved|null|undefined|\?|n\/a)$/i.test(value.trim())) fail("semantics", "Unknown units, coordinates or basis cannot be inferred from labels.")
-}
 function digest(value: unknown): void { if (typeof value !== "string" || !/^[a-f0-9]{64}$/.test(value)) fail("digest", "Expected an exact SHA-256 identity.") }
 function reference(value: unknown) {
   const ref = object(value)

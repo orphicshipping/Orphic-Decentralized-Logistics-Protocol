@@ -22,7 +22,8 @@ export async function submitPilotCompute(config: PilotConfig, principal: PilotPr
     }
     const submission = raw.contract === CAPABILITY_JOB_CONTRACT ? await prepareCapabilitySubmission({
       tenantId: principal.tenantId, raw,
-      resolveImplementation: (id, version) => resolveConfiguredCapabilityImplementation(process.cwd(), id, version),
+      resolveImplementation: (id, version, implementationId, implementationVersion) => resolveConfiguredCapabilityImplementation(process.cwd(), id, version, process.env,
+        { id: implementationId, version: implementationVersion }),
       load: key => objects.getJson(principal.tenantId, key, undefined, MAX_RETAINED_OBSERVATION_BYTES),
     }) : prepareGovernedComputeSubmission({
       tenantId: principal.tenantId,
