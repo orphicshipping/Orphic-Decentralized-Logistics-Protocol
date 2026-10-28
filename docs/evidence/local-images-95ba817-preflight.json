@@ -1,0 +1,10 @@
+{
+  "contract": "pilot.release-preflight.v1",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "status": "READY_FOR_REHEARSAL",
+  "issues": [],
+  "productionAuthorized": false,
+  "limitations": [
+    "Image availability and source/overlay bindings are engineering checks. Scans, signatures, runtime rehearsal, identity, source rights, recovery and named acceptance remain separate release requirements."
+  ]
+}

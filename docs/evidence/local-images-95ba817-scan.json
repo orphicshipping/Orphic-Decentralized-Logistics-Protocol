@@ -1,0 +1,131 @@
+{
+  "contract": "pilot.image-security-scan.v2",
+  "generatedAt": "2026-10-28T04:41:23.632Z",
+  "release": "local-95ba817",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "scanner": {
+    "image": "aquasec/trivy:0.67.2@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08",
+    "id": "sha256:02e41b284e4683df8bd9a24064278037008e6a9348b4f41c58a4633516a22b34",
+    "severities": [
+      "HIGH",
+      "CRITICAL"
+    ],
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-10-28T19:17:44.708952538Z",
+      "UpdatedAt": "2026-10-27T19:17:44.708952708Z",
+      "DownloadedAt": "2026-10-27T23:05:57.761695553Z",
+      "metadataSha256": "e0b5113fb3a25bc0631f395491e2016e97186cf11f14c9a3a89dd28ade2deb53",
+      "databaseSha256": "244d77b4ad3894e67dcee68a8b972a40f44111a5017ae6c87c7d41ef322cc037"
+    }
+  },
+  "images": [
+    {
+      "name": "app",
+      "image": "sha256:ff197742a1af272993e0e7794a6a602fa2fa41f84f6f0e59c22156220bbf32dc",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 4,
+        "sbomComponents": 155
+      },
+      "vulnerabilityReportSha256": "4053a4581d7641d3d14b3bf9edb7e77e4b2a0c13cb2671301229118f00565cb3",
+      "sbomSha256": "bc5f5c2d51bc578325b4467cca97ffccc64e190f05cf7344a774f1fa40428214"
+    },
+    {
+      "name": "node",
+      "image": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 3,
+        "sbomComponents": 131
+      },
+      "vulnerabilityReportSha256": "31b332cf9bad5b277da3574b581e95d8f6a2b42261800a47c9f4908d2f94283e",
+      "sbomSha256": "029ef852c8e76c761e3ab41dbe4a220d4ed6e7356847241ef5dd1239881b2fb7"
+    },
+    {
+      "name": "python",
+      "image": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 4,
+        "sbomComponents": 143
+      },
+      "vulnerabilityReportSha256": "72a3d10391f77754ad88153e5ea7553080409fc8a442e032928c79238075cd96",
+      "sbomSha256": "7c71d3470961085ac3da3f9e9db5a1c0832024ab2d115542a0459585e151cd83"
+    },
+    {
+      "name": "rust",
+      "image": "sha256:58066574355db2abfcf6c7f660c05812dab4308bcf4d39d85a77e0783c6acbd0",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 3,
+        "sbomComponents": 131
+      },
+      "vulnerabilityReportSha256": "cd28dd660ca1f915df3b4d5031628852621d7af1bb2aa6a4d745652ddd0b0184",
+      "sbomSha256": "db4a282accfdbc2a544b93d1cb947b6a2fdab4691e19d963d46ebccaae1b27ae"
+    },
+    {
+      "name": "julia",
+      "image": "sha256:1abdfdb7518892028bfd2974b9377aa61d0d37af69911803b7587b98cf096101",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 84,
+        "sbomComponents": 912
+      },
+      "vulnerabilityReportSha256": "63405cb2c4a84f9c575d43cf69d4b58f264d287416271f83f401bf77a2305c85",
+      "sbomSha256": "4274985b18a254f4726b1c7d3722d025f609e017c2ba3d0583a4cbe8ff09f86a"
+    },
+    {
+      "name": "twin",
+      "image": "sha256:7711465d275e68135e3fbf9d0ba33084211890800d56dfbfa8f2d5bfac079aad",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 0,
+        "sbomComponents": 22
+      },
+      "vulnerabilityReportSha256": "cf11e0873549ebf1f3fc7baadc8c7346d97999871732a7e02a72a142c27ea9f3",
+      "sbomSha256": "75f730f063b98bd9a85e0086a40f49c1d2ab4f3148597e0da66f485617fc3800"
+    },
+    {
+      "name": "gateway",
+      "image": "sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 1,
+        "sbomComponents": 76
+      },
+      "vulnerabilityReportSha256": "3513cdfd8619ba7d957eb0ce7752355b35495525e135aa8633c2c3dd0869f730",
+      "sbomSha256": "3dc425e4f37db73ad02350f223da4c11078446429b8c27a51f0db1be06a8ec04"
+    }
+  ],
+  "blockerCount": 0,
+  "reportDirectory": "deploy/pilot/reports/local-95ba817/scan-E4lmpm",
+  "sourceUnchangedAtCompletion": true,
+  "limits": [
+    "Seven source-built images only; other vendor services require their own qualification.",
+    "Coverage records actual OS/language sections and SBOM inventory; Julia package advisory support is not inferred.",
+    "Known HIGH/CRITICAL advisory findings only; no general security or production authorization."
+  ],
+  "result": "passed"
+}

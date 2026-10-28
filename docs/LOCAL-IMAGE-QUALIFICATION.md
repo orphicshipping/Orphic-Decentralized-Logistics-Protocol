@@ -2,6 +2,14 @@
 
 28 October 2026. This register separates source corrections from an executed, source-bound release. Production admission remains blocked until its required evidence exists.
 
+## Current checkpoint
+
+The clean `95ba817` seven-image release now passes all physical gates: seven content inspections, 99 method fixtures at executor UID 10002, 12 process guardian cases, three startup/cache isolation cases and seven pinned vulnerability/SBOM checks with zero known HIGH/CRITICAL findings. The [retained physical receipt index](evidence/local-images-95ba817-qualification.json) binds each original receipt. Its gateway rebuild records the full canonical builder-reference override and proves the other six image identities unchanged.
+
+The [fourth composed run](evidence/local-stack-95ba817-attempt4.json) passed 19 checks, including actual authenticated browser computation/storage/review/export and automatic worker restart with lease retry and a single successful outbox/journal publication. Python's advanced workbench and fresh export also passed. Chromium then lost a later response body before the harness copied it. No page errors occurred; both source checkouts stayed unchanged and all generated resources/secrets were removed. That run remains failed. The revised harness copies network evidence immediately on response events; remaining advanced profiles still require execution. Four auxiliary vendor families, signatures and broader load/recovery qualification remain separate local gates.
+
+The sections below retain earlier checkpoints and their original limits; their pending statements describe those earlier versions.
+
 ## Rejected image set
 
 The six images built from clean commit `6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50` were rejected. The app bundle contained development documentation/tests/evidence; actual kernel UID 10002 could not read `/app/package.json`; and the pinned image scanner found HIGH/CRITICAL findings. All 99 runtime fixtures passed at supervisor UID 10001, which did not qualify executor UID 10002. Four stack attempts failed during startup, before a complete browser path. The [retained rejection summary](evidence/local-rejected-images-6ccd94b.json) records image identities and results.

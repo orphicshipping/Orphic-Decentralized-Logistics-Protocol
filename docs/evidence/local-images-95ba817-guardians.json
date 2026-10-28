@@ -1,0 +1,125 @@
+{
+  "contract": "orphic.packaged-process-custody-set.v1",
+  "generatedAt": "2026-10-28T04:39:34.407596+00:00",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "probeSha256": "cf717866a65df86c1813a3f58d6ca5d3cfb32ef25e0d82365c434294a79dd286",
+  "runtimes": [
+    {
+      "image": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "node",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "python",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:58066574355db2abfcf6c7f660c05812dab4308bcf4d39d85a77e0783c6acbd0",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "rust",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:1abdfdb7518892028bfd2974b9377aa61d0d37af69911803b7587b98cf096101",
+      "contract": "orphic.packaged-process-custody.v1",
+      "runtime": "julia",
+      "cases": [
+        {
+          "case": "success",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "cancel",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        },
+        {
+          "case": "deadline",
+          "detachedGrandchildStarted": true,
+          "survived": false,
+          "result": "passed"
+        }
+      ],
+      "network": "none",
+      "readOnly": true,
+      "uid": 10002,
+      "result": "passed"
+    }
+  ],
+  "result": "passed"
+}

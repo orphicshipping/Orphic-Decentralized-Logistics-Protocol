@@ -1,0 +1,902 @@
+{
+  "contract": "pilot.image-content.v1",
+  "generatedAt": "2026-10-28T04:37:13.420Z",
+  "release": "local-95ba817",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "referencePattern": {
+    "repository": "orphicsystems/Notations-State-Ledger",
+    "commit": "4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec",
+    "script": "scripts/check-state-kernel-traces.mjs",
+    "adaptation": "forbidden-path and reverse-required-file checks over final container filesystems"
+  },
+  "images": [
+    {
+      "name": "app",
+      "image": "sha256:ff197742a1af272993e0e7794a6a602fa2fa41f84f6f0e59c22156220bbf32dc",
+      "user": "10001:10001",
+      "topLevelEntries": [
+        ".next",
+        "julia",
+        "node_modules",
+        "package.json",
+        "public",
+        "python",
+        "runtime-bundle.json",
+        "rust",
+        "server.js",
+        "src"
+      ],
+      "topLevelDigest": "c9ef7f70077858cf3d21176d5e9910a9aabcd7f79d20bca8711c4a801c110449",
+      "requiredFiles": [
+        "/app/server.js",
+        "/app/package.json",
+        "/app/runtime-bundle.json",
+        "/app/.next/static",
+        "/app/public",
+        "/app/src/pilot/operations-compute.ts",
+        "/app/src/platform/control-protocol-systems.ts",
+        "/app/src/app/api/pilot/replay/route.ts",
+        "/app/src/app/api/pilot/acquire/route.ts",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/julia/corridor_delay.jl",
+        "/usr/local/share/licenses/node/LICENSE"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "runtimeShellAbsent": true,
+      "packageInventory": {
+        "packages": [
+          {
+            "name": "base-files",
+            "version": "13.8+deb13u7",
+            "architecture": "amd64"
+          },
+          {
+            "name": "ca-certificates",
+            "version": "20250419+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "gcc-14-base",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libc6",
+            "version": "2.41-12+deb13u4",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgcc-s1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgomp1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libssl3t64",
+            "version": "3.5.7-1~deb13u3",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libstdc++6",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libzstd1",
+            "version": "1.5.7+dfsg-1",
+            "architecture": "amd64"
+          },
+          {
+            "name": "media-types",
+            "version": "13.0.0",
+            "architecture": "all"
+          },
+          {
+            "name": "netbase",
+            "version": "6.5",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata-legacy",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "zlib1g",
+            "version": "1:1.3.dfsg+really1.3.1-1+b1",
+            "architecture": "amd64"
+          }
+        ],
+        "statusFiles": 14,
+        "statusSha256": "1c4bdcbe1dcb13a9a6fafd4015fd2cd817d1396f1e91ffbcf9347bffb7f80c29",
+        "metadataPreserved": true
+      },
+      "pythonRuntimeBundle": null,
+      "kernelUidReadable": null,
+      "processGuardian": null,
+      "sourceBindings": {
+        "catalogMethods": 99,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "node",
+      "image": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+      "user": "10001:10001",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "6cc8ebe4831af9f17e4497e1d2276c7555b3fc123c282ef4f4d203b570e61408",
+      "requiredFiles": [
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/initialize-pilot-volumes.mjs",
+        "/app/scripts/install-pilot.ts",
+        "/app/scripts/pilot-journal-snapshot.ts",
+        "/app/scripts/pilot-object-snapshot.ts",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-outbox-publisher.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/scripts/verify-r2-storage.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json",
+        "/usr/local/share/licenses/node/LICENSE"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "runtimeShellAbsent": true,
+      "packageInventory": {
+        "packages": [
+          {
+            "name": "base-files",
+            "version": "13.8+deb13u7",
+            "architecture": "amd64"
+          },
+          {
+            "name": "ca-certificates",
+            "version": "20250419+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "gcc-14-base",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libc6",
+            "version": "2.41-12+deb13u4",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgcc-s1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgomp1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libssl3t64",
+            "version": "3.5.7-1~deb13u3",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libstdc++6",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libzstd1",
+            "version": "1.5.7+dfsg-1",
+            "architecture": "amd64"
+          },
+          {
+            "name": "media-types",
+            "version": "13.0.0",
+            "architecture": "all"
+          },
+          {
+            "name": "netbase",
+            "version": "6.5",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata-legacy",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "zlib1g",
+            "version": "1:1.3.dfsg+really1.3.1-1+b1",
+            "architecture": "amd64"
+          }
+        ],
+        "statusFiles": 14,
+        "statusSha256": "1c4bdcbe1dcb13a9a6fafd4015fd2cd817d1396f1e91ffbcf9347bffb7f80c29",
+        "metadataPreserved": true
+      },
+      "pythonRuntimeBundle": null,
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 96,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "python",
+      "image": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+      "user": "10001:10001",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "requirements.txt",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "b077c1233381acd8e0f0a258e52fe7f1bb9709d960e63303d4c32c8f5f89cd13",
+      "requiredFiles": [
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json",
+        "/usr/local/share/licenses/node/LICENSE",
+        "/usr/local/share/orphic/python-runtime.json",
+        "/usr/local/bin/python3.12",
+        "/usr/local/bin/python3"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "runtimeShellAbsent": true,
+      "packageInventory": {
+        "packages": [
+          {
+            "name": "base-files",
+            "version": "13.8+deb13u7",
+            "architecture": "amd64"
+          },
+          {
+            "name": "ca-certificates",
+            "version": "20250419+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "gcc-14-base",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libbz2-1.0",
+            "version": "1.0.8-6",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libc6",
+            "version": "2.41-12+deb13u4",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libcrypt1",
+            "version": "1:4.4.38-1",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libdb5.3t64",
+            "version": "5.3.28+dfsg2-9",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libffi8",
+            "version": "3.4.8-2",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgcc-s1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgdbm6t64",
+            "version": "1.24-2",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgomp1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "liblzma5",
+            "version": "5.8.1-1+deb13u2",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libsqlite3-0",
+            "version": "3.46.1-7+deb13u2",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libssl3t64",
+            "version": "3.5.7-1~deb13u3",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libstdc++6",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libzstd1",
+            "version": "1.5.7+dfsg-1",
+            "architecture": "amd64"
+          },
+          {
+            "name": "media-types",
+            "version": "13.0.0",
+            "architecture": "all"
+          },
+          {
+            "name": "netbase",
+            "version": "6.5",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata-legacy",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "zlib1g",
+            "version": "1:1.3.dfsg+really1.3.1-1+b1",
+            "architecture": "amd64"
+          }
+        ],
+        "statusFiles": 21,
+        "statusSha256": "646b92c73c9f6a96c373dbd1f9d7b476f4e69e69706c3fe60c5174a64db57418",
+        "metadataPreserved": true
+      },
+      "pythonRuntimeBundle": {
+        "contract": "pilot.python-runtime-bundle.v1",
+        "verifiedFiles": 840,
+        "supplementedPackages": 7,
+        "sourceBytesAndNoticesVerified": true,
+        "baseInventoryPreserved": true
+      },
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 1,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "rust",
+      "image": "sha256:58066574355db2abfcf6c7f660c05812dab4308bcf4d39d85a77e0783c6acbd0",
+      "user": "10001:10001",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "6cc8ebe4831af9f17e4497e1d2276c7555b3fc123c282ef4f4d203b570e61408",
+      "requiredFiles": [
+        "/app/bin/evidence-spatial-index",
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json",
+        "/usr/local/share/licenses/node/LICENSE"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "runtimeShellAbsent": true,
+      "packageInventory": {
+        "packages": [
+          {
+            "name": "base-files",
+            "version": "13.8+deb13u7",
+            "architecture": "amd64"
+          },
+          {
+            "name": "ca-certificates",
+            "version": "20250419+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "gcc-14-base",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libc6",
+            "version": "2.41-12+deb13u4",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgcc-s1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgomp1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libssl3t64",
+            "version": "3.5.7-1~deb13u3",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libstdc++6",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libzstd1",
+            "version": "1.5.7+dfsg-1",
+            "architecture": "amd64"
+          },
+          {
+            "name": "media-types",
+            "version": "13.0.0",
+            "architecture": "all"
+          },
+          {
+            "name": "netbase",
+            "version": "6.5",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata-legacy",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "zlib1g",
+            "version": "1:1.3.dfsg+really1.3.1-1+b1",
+            "architecture": "amd64"
+          }
+        ],
+        "statusFiles": 14,
+        "statusSha256": "1c4bdcbe1dcb13a9a6fafd4015fd2cd817d1396f1e91ffbcf9347bffb7f80c29",
+        "metadataPreserved": true
+      },
+      "pythonRuntimeBundle": null,
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 1,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "julia",
+      "image": "sha256:1abdfdb7518892028bfd2974b9377aa61d0d37af69911803b7587b98cf096101",
+      "user": "10001:10001",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "6cc8ebe4831af9f17e4497e1d2276c7555b3fc123c282ef4f4d203b570e61408",
+      "requiredFiles": [
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json",
+        "/usr/local/share/licenses/node/LICENSE"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "runtimeShellAbsent": true,
+      "packageInventory": {
+        "packages": [
+          {
+            "name": "base-files",
+            "version": "13.8+deb13u7",
+            "architecture": "amd64"
+          },
+          {
+            "name": "ca-certificates",
+            "version": "20250419+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "gcc-14-base",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libc6",
+            "version": "2.41-12+deb13u4",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgcc-s1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgomp1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libssl3t64",
+            "version": "3.5.7-1~deb13u3",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libstdc++6",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libzstd1",
+            "version": "1.5.7+dfsg-1",
+            "architecture": "amd64"
+          },
+          {
+            "name": "media-types",
+            "version": "13.0.0",
+            "architecture": "all"
+          },
+          {
+            "name": "netbase",
+            "version": "6.5",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata-legacy",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "zlib1g",
+            "version": "1:1.3.dfsg+really1.3.1-1+b1",
+            "architecture": "amd64"
+          }
+        ],
+        "statusFiles": 14,
+        "statusSha256": "1c4bdcbe1dcb13a9a6fafd4015fd2cd817d1396f1e91ffbcf9347bffb7f80c29",
+        "metadataPreserved": true
+      },
+      "pythonRuntimeBundle": null,
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 1,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "twin",
+      "image": "sha256:7711465d275e68135e3fbf9d0ba33084211890800d56dfbfa8f2d5bfac079aad",
+      "user": "101",
+      "topLevelEntries": [
+        "50x.html",
+        "assets",
+        "data",
+        "index.html",
+        "industrial.html",
+        "instrument-workbench.html",
+        "models",
+        "scene.html",
+        "twin.html"
+      ],
+      "topLevelDigest": "9d0ee1b3daf163d252cb1ddf34e596fca424c03513a2cd7125f46cc7f6307e99",
+      "requiredFiles": [
+        "/etc/nginx/conf.d/default.conf",
+        "/etc/nginx/instrument-api.inc",
+        "/usr/share/nginx/html/index.html",
+        "/usr/share/nginx/html/instrument-workbench.html"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": null,
+      "runtimeShellAbsent": null,
+      "packageInventory": null,
+      "pythonRuntimeBundle": null,
+      "kernelUidReadable": null,
+      "processGuardian": null,
+      "sourceBindings": null
+    },
+    {
+      "name": "gateway",
+      "image": "sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60",
+      "gateway": {
+        "contract": "orphic/oauth2-proxy-image-content/v1",
+        "version": "v7.15.5-orphic.1",
+        "goVersion": "go1.26.10",
+        "binarySha256": "811d5baf25371fd537b351f7dd83259c68dbcaa45c14cf2cd2620b0917a03d05",
+        "sourceManifestSha256": "35ccc08911b642d7e773c08e2b2f041cbff553b5cc88ccc82a6214becc12b954",
+        "buildManifestSha256": "d35294dd01dad5841853c67453a5631a889afc6b754a91d8aefd90d8f373cc17",
+        "linkedModules": 58,
+        "licenseFiles": 81,
+        "runtimePackages": [
+          {
+            "name": "base-files",
+            "version": "13.8+deb13u7",
+            "architecture": "amd64"
+          },
+          {
+            "name": "ca-certificates",
+            "version": "20250419+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "gcc-14-base",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libc6",
+            "version": "2.41-12+deb13u4",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgcc-s1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libgomp1",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libssl3t64",
+            "version": "3.5.7-1~deb13u3",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libstdc++6",
+            "version": "14.2.0-19",
+            "architecture": "amd64"
+          },
+          {
+            "name": "libzstd1",
+            "version": "1.5.7+dfsg-1",
+            "architecture": "amd64"
+          },
+          {
+            "name": "media-types",
+            "version": "13.0.0",
+            "architecture": "all"
+          },
+          {
+            "name": "netbase",
+            "version": "6.5",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "tzdata-legacy",
+            "version": "2026e-0+deb13u1",
+            "architecture": "all"
+          },
+          {
+            "name": "zlib1g",
+            "version": "1:1.3.dfsg+really1.3.1-1+b1",
+            "architecture": "amd64"
+          }
+        ],
+        "requiredFlags": [
+          "http-address",
+          "provider",
+          "insecure-oidc-skip-nonce",
+          "oidc-issuer-url",
+          "client-id",
+          "client-secret-file",
+          "redirect-url",
+          "relative-redirect-url",
+          "scope",
+          "email-domain",
+          "code-challenge-method",
+          "proxy-prefix",
+          "reverse-proxy",
+          "upstream",
+          "session-store-type",
+          "redis-connection-url",
+          "pass-access-token",
+          "set-xauthrequest",
+          "pass-authorization-header",
+          "pass-basic-auth",
+          "pass-user-headers",
+          "cookie-name",
+          "cookie-path",
+          "cookie-secret-file",
+          "cookie-secure",
+          "cookie-httponly",
+          "cookie-samesite",
+          "cookie-expire",
+          "cookie-refresh",
+          "skip-provider-button",
+          "silence-ping-logging"
+        ],
+        "elf": "ELF64/LSB/AMD64/static",
+        "cgoEnabled": "0",
+        "imageId": "sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60",
+        "actualVersion": "oauth2-proxy v7.15.5-orphic.1 (built with go1.26.10)",
+        "dockerClient": {
+          "host": "unix:///var/run/docker.sock",
+          "inheritedConnectionOverridesRemoved": true
+        },
+        "runtime": {
+          "user": "65532:65532",
+          "readOnly": true,
+          "network": "none",
+          "capDrop": [
+            "ALL"
+          ],
+          "noNewPrivileges": true
+        },
+        "helpFlagsPassed": 31,
+        "cleanup": {
+          "verificationContainersRemoved": true,
+          "temporaryDirectoryRemoved": true
+        },
+        "result": "passed"
+      }
+    }
+  ],
+  "sourceUnchangedAtCompletion": true,
+  "result": "passed"
+}

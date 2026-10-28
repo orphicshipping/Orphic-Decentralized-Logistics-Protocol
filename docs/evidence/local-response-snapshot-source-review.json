@@ -1,0 +1,72 @@
+{
+  "contract": "orphic.response-snapshot-source-review.v1",
+  "generatedAt": "2026-10-28T05:20:23.550Z",
+  "sourceCommit": "8ff8550e3ddf4db2be8dca58ed6526014b31383b",
+  "files": {
+    "/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/advanced-methods.ts": "843480106777ddea6bb90e7ea03a3df5bd978f9dad7a9df5b1088e78cecee46d",
+    "/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts": "cc7ba71836650720268ff62b88be55301088e144afd5af9b1086b3899d057a86"
+  },
+  "extractedHelperSha256": "dc2288917f06744ea3bffe318d6d4a2e1704d8399f5b318358486bc912559449",
+  "checks": [
+    {
+      "scenario": "success",
+      "unhandledBeforeAwait": 0,
+      "bodyReadStartedBeforeDelayedAwait": true,
+      "originalFailureStillPropagates": null,
+      "passed": true
+    },
+    {
+      "scenario": "status-error",
+      "unhandledBeforeAwait": 0,
+      "bodyReadStartedBeforeDelayedAwait": false,
+      "originalFailureStillPropagates": true,
+      "passed": true
+    },
+    {
+      "scenario": "body-error",
+      "unhandledBeforeAwait": 0,
+      "bodyReadStartedBeforeDelayedAwait": true,
+      "originalFailureStillPropagates": true,
+      "passed": true
+    },
+    {
+      "scenario": "waiter-error",
+      "unhandledBeforeAwait": 0,
+      "bodyReadStartedBeforeDelayedAwait": false,
+      "originalFailureStillPropagates": true,
+      "passed": true
+    },
+    {
+      "scenario": "advanced-download",
+      "unhandledBeforeAwait": 0,
+      "originalFailureStillPropagates": true,
+      "passed": true
+    },
+    {
+      "scenario": "core-download",
+      "unhandledBeforeAwait": 0,
+      "originalFailureStillPropagates": true,
+      "passed": true
+    }
+  ],
+  "negativeControl": {
+    "observerRemovedInMemory": true,
+    "unhandledRejectionsBeforeAwait": 1
+  },
+  "findings": [],
+  "resolvedFinding": "Immediate observation prevents early status/body/waiter rejection from bypassing outer cleanup; original promises remain awaited and rejecting. Advanced/core download and core export captures are also observed.",
+  "manualAssertionsRetained": [
+    "Expected 200/201/202 status",
+    "Exact retained request and source evidence/digests",
+    "Declared runtime and locked image",
+    "UNADMITTED standing, read/result digests and native method verification",
+    "DOM exact inspected JSON and XSS refusal",
+    "Fresh download byte equality and distinct linked receipt hashes"
+  ],
+  "limits": [
+    "Sandbox/extracted-helper and source review only; no browser, Docker, database or network execution.",
+    "Actual attempt4 remains a failed19-check receipt with source/cleanup evidence; attempt5 is still required.",
+    "No source files edited by reviewer."
+  ],
+  "result": "NO_MATERIAL_SOURCE_FINDINGS_WITHIN_SCOPE"
+}

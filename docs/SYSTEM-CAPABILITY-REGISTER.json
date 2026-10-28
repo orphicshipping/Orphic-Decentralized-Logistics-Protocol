@@ -6454,19 +6454,21 @@
       "scope": "Source review only; no Bevy renderer, donor queue, external tool runner or generic MCP execution transplanted."
     },
     "physicalImageQualification": {
-      "status": "core_images_qualified_browser_session_repair_pending",
-      "executedSource": "144739f040a4fdb90081d060fb1631f32bfc2dc9",
-      "executedImages": 6,
+      "status": "seven_physical_images_qualified_composed_profiles_pending",
+      "executedSource": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+      "executedImages": 7,
+      "sourceBuiltServiceBindings": 21,
       "kernelUid": 10002,
       "runtimeFixturesPassed": 99,
       "packagedGuardianCasesPassed": 12,
       "packagedStartupCasesPassed": 3,
       "high": 0,
       "critical": 0,
-      "fullStackBrowser": "All services healthy; genuine missing-CSRF 403 before redemption and correctly signed wrong-nonce 403 passed. Valid Chromium callback/root redirect loop; scoped cleanup and source custody passed.",
-      "evidence": "docs/evidence/local-images-144739f-qualification.json",
+      "fullStackBrowser": "Attempt4 passed19checks: trustedTLS/PKCE/nonce cookie identity, partial observation, real supervised computation, encrypted retention/export/reviewed delivery, process crash/autorestart/lease attempt2 with one publication, and Python advanced DOM/export. Later Chromium network-body capture failed; remaining profiles still pending. Source custody and cleanup passed.",
+      "evidence": "docs/evidence/local-images-95ba817-qualification.json",
+      "composedAttempt": "docs/evidence/local-stack-95ba817-attempt4.json",
       "corrections": "docs/LOCAL-IMAGE-QUALIFICATION.md",
-      "limits": "Auxiliary vendor images, remaining bindings, scanner hardening, signatures and the whole browser path remain separate local gates. Julia package vulnerability coverage is not implied by SBOM inventory."
+      "limits": "Other four vendor families, signatures, wider load/recovery and complete composed profiles remain separate local gates. No Julia advisory completeness, general100%, physical-model/rights/production authority."
     },
     "gatewaySourceBuild": {
       "status": "prototype_qualified_clean_seven_image_release_pending",

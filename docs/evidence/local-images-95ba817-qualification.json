@@ -1,0 +1,60 @@
+{
+  "contract": "orphic.seven-image-qualification-checkpoint.v1",
+  "generatedAt": "2026-10-28T05:17:23.450890+00:00",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "receipts": {
+    "preflight": {
+      "path": "docs/evidence/local-images-95ba817-preflight.json",
+      "sha256": "afcb2a5089957c5130a097810dd500ff8b7e79e09c57c6a5aefe09b502cd8a34",
+      "result": "READY_FOR_REHEARSAL"
+    },
+    "content": {
+      "path": "docs/evidence/local-images-95ba817-content.json",
+      "sha256": "2a4f899047c5273429f544a653cd46f16e439abbd1d71e7ed77d46b76f976f4f",
+      "result": "passed"
+    },
+    "runtime": {
+      "path": "docs/evidence/local-images-95ba817-runtime.json",
+      "sha256": "90a93d69f44a913f6eb4a9b9e028db6a2ef4de6e7109e7d3126f3b6b590b29e2",
+      "result": "passed"
+    },
+    "guardians": {
+      "path": "docs/evidence/local-images-95ba817-guardians.json",
+      "sha256": "51bf362c58b8e51c7782f95ed678eeca933d0f63db24156703669ba7a1684ecc",
+      "result": "passed"
+    },
+    "startup": {
+      "path": "docs/evidence/local-images-95ba817-startup.json",
+      "sha256": "0aee58cbc18b7e3a587bedad3b2cd4ed84c4b8f132b2b5f73fd5477f0239a5c9",
+      "result": "passed"
+    },
+    "scan": {
+      "path": "docs/evidence/local-images-95ba817-scan.json",
+      "sha256": "02e08f94b5931991f44dbd29072f82cd18660cfabd72075b5fcc7a116c21b866",
+      "result": "passed"
+    },
+    "gateway-rebuild-proof": {
+      "path": "docs/evidence/local-images-95ba817-gateway-rebuild-proof.json",
+      "sha256": "43e52b4c283f0e2353624e2c0f0e6a5b427e7a51f3d85b14377954a7fb2c3ce4",
+      "result": "rebuilt-awaiting-content-and-runtime-qualification"
+    }
+  },
+  "physicalChecks": {
+    "contentImages": 7,
+    "uid10002MethodFixtures": 99,
+    "guardianCases": 12,
+    "startupIsolationCases": 3,
+    "scannerImages": 7,
+    "knownHighFindings": 0,
+    "knownCriticalFindings": 0
+  },
+  "result": "PHYSICAL_IMAGE_GATES_PASSED",
+  "composedBrowserRun": "Not yet complete; attempt4 separately records19 passed checks including actual recovery and Python advanced profile before a response-capture failure.",
+  "limits": [
+    "Other four vendor image families remain separate qualification work.",
+    "Local synthetic identities/data; no source rights, hosted infrastructure, operational model accuracy, GPU/hardware authority or general zero-failure guarantee.",
+    "The supported full canonical Go builder-reference override and unchanged six earlier image IDs are retained in the gateway rebuild receipt.",
+    "Julia vulnerability advisory coverage is limited; actual inventory and OS/native checks are retained."
+  ],
+  "productionAuthorized": false
+}

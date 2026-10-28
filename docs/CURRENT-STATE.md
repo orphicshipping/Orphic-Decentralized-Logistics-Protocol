@@ -10,7 +10,7 @@ flowchart TD
   schedule["Recurring acquisition/checkpoints · P"] --> intake
   intake --> admission["Canonical source admission · P"]
   intake --> queue["Tenant quota / exact request / fenced job · Q"]
-  queue --> runtime["Node / Python / Rust / Julia execution · P"]
+  queue --> runtime["Node / Python / Rust / Julia execution · Q"]
   runtime --> verify["Supervisor result validation · Q"]
   verify --> retain["Artifact / audit / outbox retention · Q"]
   retain --> state["Valid-at / known-at claims · Q"]
@@ -25,10 +25,10 @@ flowchart TD
   workflow["Durable semantic workflow steps · P"] --> queue
   telemetry["Continuous telemetry / alerts · P"] --> intake
   restore["Encrypted restore / ACL / tenant checks · Q"] -.-> intake
-  images["Current six-image release qualification · P"] -.-> runtime
+  images["Seven-image composed release qualification · P"] -.-> runtime
 ```
 
-**Key:** `Q` means a bounded local contract has retained execution evidence; `P` means useful implementation exists with an integration or qualification boundary still open. Neither label establishes commercial rights, scientific calibration, production admission or equipment safety. The runtime node remains partial until the current physical image set is qualified, even though all four host runtimes execute.
+**Key:** `Q` means a bounded local contract has retained execution evidence; `P` means useful implementation exists with an integration or qualification boundary still open. Neither label establishes commercial rights, scientific calibration, production admission or equipment safety. All 99 method fixtures have now executed in the immutable images at executor UID 10002; the composed browser qualification remains separate.
 
 | Organization | Source of truth |
 | --- | --- |
@@ -45,4 +45,6 @@ The current catalog has **99 public compute identities**. The six previously mis
 
 Local work proceeds through one integration objective at a time: qualify the corrected physical images and supervised browser path, then add durable acquisition scheduling, semantic workflow custody and continuous telemetry. The [release checkpoint](LOCAL-IMAGE-QUALIFICATION.md) preserves the rejected image set, corrections and outstanding execution gates. The [full task register](SYSTEM-AUDIT-TASKS-2026-10-27.json) retains the broader backlog. Historical green evidence cannot satisfy a changed-source release gate.
 
-The active correction adds a source-built Go identity gateway after actual browser testing exposed the pinned vendor's Redis secret-file signing defect. The patched prototype passes source/runtime/license checks and scans with zero HIGH/CRITICAL findings. Seven-image lock v2, 21 service bindings, source-safe receipts and fail-closed report checks are now implemented; the fresh clean release and complete browser workflow are still pending. This adds an operations service while preserving the 99-method catalog and four compute runtimes.
+The clean `95ba817` [seven-image checkpoint](evidence/local-images-95ba817-qualification.json) passes content, all 99 UID-10002 fixtures, 12 guardian cases, three startup-isolation cases and pinned scans with zero known HIGH/CRITICAL findings. Lock v2 binds 21 source-built service aliases. Four other vendor image families remain separate qualification work. The source-built Go identity gateway repairs the reproduced Redis secret-file signing defect without adding another compute runtime.
+
+The [fourth composed run](evidence/local-stack-95ba817-attempt4.json) records 19 passed checks: real trusted TLS/PKCE/nonce login, retained partial observations, supervised computation, fresh export, reviewed delivery, encrypted result custody, automatic worker restart, expired-lease retry and one successful publication, plus the Python advanced workbench/export path. A later Chromium response-body capture error stopped the remaining profiles. The run is retained as failed with source and cleanup checks passed; it is not a complete composed qualification.

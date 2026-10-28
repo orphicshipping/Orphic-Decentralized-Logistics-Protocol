@@ -1,0 +1,27 @@
+{
+  "contract": "orphic.packaged-startup-isolation.v1",
+  "generatedAt": "2026-10-28T04:39:42.085693+00:00",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "uid": 10002,
+  "runtimes": [
+    {
+      "runtime": "node",
+      "image": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+      "tests": 1,
+      "result": "passed",
+      "logSha256": "4e36ee26353f618698d4cb9ab011fd27ecf0087559a1e561d24273cb99ce2d87"
+    },
+    {
+      "runtime": "python",
+      "image": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+      "tests": 2,
+      "result": "passed",
+      "logSha256": "9daee55a69672bdeae29c0d127c5450a1cfe0e65d8d99eae568be525dd8df43a"
+    }
+  ],
+  "probeFiles": {
+    "node-runtime-cache-isolation.test.ts": "5e1dfb0550997971a8f9370e52573cf3d5a90c507bd62d32c027741ecc8154cb",
+    "python-runtime-isolation.test.ts": "78e082644cf16c67c6c0e1ed3fddbda1cb5d0272cdd1e5abf43e26f100d728e1"
+  },
+  "result": "passed"
+}

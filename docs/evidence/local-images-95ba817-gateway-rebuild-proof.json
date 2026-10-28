@@ -1,0 +1,28 @@
+{
+  "contract": "orphic.same-source-component-rebuild.v1",
+  "generatedAt": "2026-10-28T04:35:47.893943+00:00",
+  "source": {
+    "commit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+    "dirty": false
+  },
+  "sourceCheckoutUnchanged": true,
+  "unchangedImages": {
+    "app": "sha256:ff197742a1af272993e0e7794a6a602fa2fa41f84f6f0e59c22156220bbf32dc",
+    "node": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "python": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+    "rust": "sha256:58066574355db2abfcf6c7f660c05812dab4308bcf4d39d85a77e0783c6acbd0",
+    "julia": "sha256:1abdfdb7518892028bfd2974b9377aa61d0d37af69911803b7587b98cf096101",
+    "twin": "sha256:7711465d275e68135e3fbf9d0ba33084211890800d56dfbfa8f2d5bfac079aad"
+  },
+  "replacedGateway": {
+    "before": "sha256:db40ef96e625bff240e27749cc134cb6c21ca945e7b58cbea8cfe74c30b4b4c6",
+    "after": "sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60"
+  },
+  "buildArgumentOverride": {
+    "PILOT_GATEWAY_GO_IMAGE": "docker.io/library/golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7"
+  },
+  "producer": "Unmodified final lock/env/overlay producer block from the same clean source script, following a gateway-only build with the documented build-argument override.",
+  "privateScriptSha256": "a83e74ce4a0ef5f4842132e5e645d8180b78bfa65c4830bc809d05f3bf12a4f9",
+  "originalBuildLogSha256": "1f1025df1323dc86b97c5182f5240132183a96ae3c33ff4a17edaa7e6ae512d9",
+  "result": "rebuilt-awaiting-content-and-runtime-qualification"
+}
