@@ -15,6 +15,8 @@ import {
 } from "../src/pilot/governed-compute"
 import { executeNodeTransformationIsolated } from "../src/pilot/node-kernel-process"
 import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
+import { executeOperationsTransformation, validateOperationsOutput } from "../src/pilot/operations-compute"
+import { capabilityCatalog } from "../src/capabilities/catalog"
 import { validateTransformationResult } from "../src/pilot/runtime-handlers"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { TransformationRegistry } from "../src/scaling/contracts"
@@ -25,6 +27,30 @@ import { repoRoot } from "./support"
 import { bindNativeRehearsalSources } from "../src/pilot/native-modules-rehearsal"
 
 const TENANT = "pilot-huron-south"
+
+test("source corroboration remains a bounded governed artifact with explicit source and authority limits", () => {
+  const item = operationsRehearsalCases().find(candidate => candidate.transformationId === "evidence.source-corroboration")!
+  const setup = preparation(item), request = structuredClone(setup.submission.payload)
+  const result = executeOperationsTransformation("evidence.source-corroboration", request, TENANT) as {
+    contract: string; standing: string; authoritative: boolean; executionAuthorized: boolean
+    result: { declaredDependencyGroupCount: number; comparisons: { status: string }[]; averagedValue: unknown; verifiedIndependentSourceCount: unknown; calibratedConfidence: unknown; independenceEstablished: boolean }
+  }
+  assert.equal(result.contract, "evidence.source-corroboration.receipt.v1")
+  assert.equal(result.result.declaredDependencyGroupCount, 2, "The source and its mirror are one declared dependency group.")
+  assert.equal(result.result.comparisons.filter(pair => pair.status === "DECLARED_INTERVAL_CONFLICT").length, 2)
+  assert.equal(result.result.averagedValue, null)
+  assert.equal(result.result.verifiedIndependentSourceCount, null)
+  assert.equal(result.result.calibratedConfidence, null)
+  assert.equal(result.result.independenceEstablished, false)
+  assert.equal(result.standing, "UNADMITTED"); assert.equal(result.authoritative, false); assert.equal(result.executionAuthorized, false)
+  const forged = structuredClone(result); forged.result.verifiedIndependentSourceCount = 3
+  assert.throws(() => validateOperationsOutput("evidence.source-corroboration", request, TENANT, forged), /exact tenant-bound deterministic request/)
+  assert.throws(() => executeOperationsTransformation("evidence.source-corroboration", request, "foreign-tenant"), /tenant/)
+  const catalog = capabilityCatalog(scalingTransformationCatalog(repoRoot)), definition = catalog.definitions.find(value => value.id === "evidence.source-corroboration")!
+  assert.equal(definition.bundle, "shared-infrastructure")
+  assert.equal(definition.capabilitySubmission, "REJECT_UNRESOLVED_PROFILE", "This legacy bounded adapter does not invent a capability semantic profile.")
+  assert.equal(setup.spec.runtime, "node"); assert.equal(setup.spec.resources.gpuCount, 0)
+})
 
 /** In-memory retained bytes are explicit test storage; all admission/kernel/worker code is real. */
 function retainedObjects() {

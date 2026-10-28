@@ -20,6 +20,7 @@ export const CAPABILITY_BUNDLES = [
 export type CapabilityBundleId = typeof CAPABILITY_BUNDLES[number]["id"]
 
 const OWNERS: Readonly<Record<string, CapabilityBundleId>> = {
+  "src/logistics/source-corroboration.ts": "shared-infrastructure",
   "src/scientific/acquisition-extractors.ts": "acquisition", "src/pilot/acquisition-plans.ts": "acquisition",
   "src/scientific/acquisition-bridge.ts": "acquisition", "python/stac_observation.py": "acquisition",
   "src/scientific/frame-transform.ts": "spatial-foundation", "src/scientific/geodetic-coordinates.ts": "spatial-foundation",

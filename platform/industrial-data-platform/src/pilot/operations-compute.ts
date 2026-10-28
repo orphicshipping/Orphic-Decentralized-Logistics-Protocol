@@ -46,6 +46,7 @@ import { FACILITY_RENDER_TRANSFORMATIONS, executeFacilityRender } from "../scien
 import { VESSEL_DOMAIN_TRANSFORMATIONS, executeVesselDomain } from "../logistics/vessel-domain"
 import { CARRIER_SAFER_TRANSFORMATIONS, executeCarrierSafer } from "../logistics/carrier-safer"
 import { SHIP_REPLAY_TRANSFORMATIONS, executeShipReplay } from "../scientific/ship-replay"
+import { SOURCE_CORROBORATION_TRANSFORMATIONS, executeSourceCorroboration } from "../logistics/source-corroboration"
 
 import { FREIGHT_PORTFOLIO_TRANSFORMATIONS, assessSatelliteActivity, assessTerminalReadiness, allocateTerminalLoads } from "../logistics/freight-portfolio"
 import { INFERENCE_TIME_TRANSFORMATIONS, executeClockAlignedHeading, executeTrajectoryPrefix } from "../scientific/inference-time-integration"
@@ -55,6 +56,7 @@ import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientif
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...SOURCE_CORROBORATION_TRANSFORMATIONS,
   ...VEHICLE_ROUTING_TRANSFORMATIONS,
   ...TERMINAL_EVENT_SIMULATION_TRANSFORMATIONS,
   ...FREIGHT_PORTFOLIO_TRANSFORMATIONS,
@@ -200,7 +202,8 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
     throw new FoundationError("compute-tenant", "The operational request must match the authenticated or leased tenant.", 403)
   }
   let value: unknown
-  if (id === "logistics.satellite-activity") value = assessSatelliteActivity(payload as Parameters<typeof assessSatelliteActivity>[0])
+  if (id === "evidence.source-corroboration") value = executeSourceCorroboration(id, payload)
+  else if (id === "logistics.satellite-activity") value = assessSatelliteActivity(payload as Parameters<typeof assessSatelliteActivity>[0])
   else if (id === "logistics.terminal-readiness") value = assessTerminalReadiness(payload as Parameters<typeof assessTerminalReadiness>[0])
   else if (id === "logistics.terminal-allocation") value = allocateTerminalLoads(payload as Parameters<typeof allocateTerminalLoads>[0])
   else if (id === "inference.clock-heading") value = executeClockAlignedHeading(payload)

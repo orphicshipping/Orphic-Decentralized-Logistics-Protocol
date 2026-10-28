@@ -39,9 +39,9 @@ function digest(value: unknown): string { return `sha256:${hashCanonical(value)}
 
 test("additive workbench methods share actual versioned Node dispatch while old runtimes remain registered", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.equal(catalog.length, 100)
-  assert.equal(catalog.filter((spec) => spec.runtime === "node").length, 96)
-  assert.equal(Object.keys(OPERATIONS_TRANSFORMATIONS).length, 88)
+  assert.equal(catalog.length, 101)
+  assert.equal(catalog.filter((spec) => spec.runtime === "node").length, 97)
+  assert.equal(Object.keys(OPERATIONS_TRANSFORMATIONS).length, 89)
   assert.deepEqual(catalog.filter((spec) => spec.runtime !== "node").map((spec) => [spec.id, spec.runtime]).sort(), [
     ["adapter.stac.pydantic", "python"], ["projection.corridor-delay.julia", "julia"], ["spatial.rtree", "rust"], ["uncertainty.covariance-propagate.julia", "julia"],
   ])

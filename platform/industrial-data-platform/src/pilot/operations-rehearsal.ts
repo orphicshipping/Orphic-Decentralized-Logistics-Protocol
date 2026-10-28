@@ -33,6 +33,7 @@ import { facilityRenderRehearsalCases } from "./facility-render-rehearsal"
 import { vesselDomainRehearsalCases } from "./vessel-domain-rehearsal"
 import { carrierSaferRehearsalCases } from "./carrier-safer-rehearsal"
 import { shipReplayRehearsalCases } from "./ship-replay-rehearsal"
+import { sourceCorroborationRehearsalCases } from "./source-corroboration-rehearsal"
 
 import { nativeModulesRehearsalCases } from "./native-modules-rehearsal"
 
@@ -42,6 +43,7 @@ const AT = "2026-10-27T12:00:00.000Z"
 /** Synthetic planning-only inputs; fresh objects and content-bound deterministic payloads on every call. */
 export function operationsRehearsalCases(): PilotRehearsalCase[] {
   return [
+    ...sourceCorroborationRehearsalCases(),
     { transformationId: "logistics.supply-chain-risk", outputKind: "artifact", payload: riskPayload() },
     { transformationId: "fleet.dispatch-feasibility", outputKind: "artifact", payload: fleetPayload() },
     { transformationId: "booking.intent-check", outputKind: "artifact", payload: bookingPayload() },

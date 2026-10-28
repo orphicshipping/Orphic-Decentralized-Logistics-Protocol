@@ -58,15 +58,15 @@ function queue() {
   return value
 }
 
-test("capability catalog covers 100 implementations for 99 capabilities and seven source-backed bundles without domain qualifications", () => {
+test("capability catalog covers 101 implementations for 100 capabilities and seven source-backed bundles without domain qualifications", () => {
   const existing = scalingTransformationCatalog(repoRoot), catalog = capabilityCatalog(existing)
-  assert.equal(existing.length, 100)
-  assert.equal(catalog.definitions.length, 99)
+  assert.equal(existing.length, 101)
+  assert.equal(catalog.definitions.length, 100)
   assert.equal(catalog.implementations.length, existing.length)
   assert.deepEqual(catalog.implementations.map(i => i.transformationId), existing.map(d => d.id))
   assert.equal(catalog.bundles.length, 7)
-  assert.equal(catalog.bundles.flatMap(b => b.contracts).length, 99)
-  assert.equal(catalog.definitions.filter(d => d.capabilitySubmission === "REJECT_UNRESOLVED_PROFILE").length, 95)
+  assert.equal(catalog.bundles.flatMap(b => b.contracts).length, 100)
+  assert.equal(catalog.definitions.filter(d => d.capabilitySubmission === "REJECT_UNRESOLVED_PROFILE").length, 96)
   for (const bundle of CAPABILITY_BUNDLES) for (const file of [...bundle.adapters, ...bundle.referenceFixtures, ...bundle.runtimeBuild]) assert.ok(fs.existsSync(path.join(repoRoot, file)), file)
   for (const definition of catalog.definitions) {
     assert.equal(definition.qualification.domain, "UNRESOLVED")
