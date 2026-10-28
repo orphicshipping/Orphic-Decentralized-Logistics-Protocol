@@ -1,0 +1,181 @@
+{
+  "contract": "orphic.release-checkpoint-independent-review.v1",
+  "generatedAt": "2026-10-28T00:06:06.263740+00:00",
+  "reviewer": "/root/release_checkpoint_review",
+  "baselineCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+  "sourceState": "Uncommitted B working source; hashes below bind reviewed bytes, not an image qualification.",
+  "scope": "Release packaging, exact source/image custody, UID10002 readability checks, synthetic TLS/OIDC/browser full-stack rehearsal and cleanup. Read-only review; no production code edits, Docker operations, external deployment, or shared database use.",
+  "files": [
+    {
+      "path": "deploy/twin/Dockerfile",
+      "sha256": "602302603f357193af8e64144bccdb61df024dae2b35c93766858dd99f607db3"
+    },
+    {
+      "path": "deploy/twin/Dockerfile.prebuilt",
+      "sha256": "bfaa7f38db28f9fe9128ab6ce58eef6a3644bc711d4a41beb28e5066c072ec75"
+    },
+    {
+      "path": "deploy/twin/nginx.conf",
+      "sha256": "61e606898e15e872d5e81e9b097c4ab9052106632aa155b64c4f2aa76cffdb16"
+    },
+    {
+      "path": "deploy/twin/instrument-api.inc",
+      "sha256": "802d923d68ee934a063bc3cf9ba2a2a5255c8b17491aa032831b746e8f638662"
+    },
+    {
+      "path": "platform/industrial-data-platform/Dockerfile",
+      "sha256": "3debb3d117043f838ef1e5989d9877e5858e50850d5987f0a0abf1bf3dc9accf"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "sha256": "df9a2ca0a80929f410523eda3961cfbf17fd705223da0eba08d6c10adc9efe59"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node",
+      "sha256": "5edfb48429b834c02b9c260fc229b62303cad7942c6a7da85ebe59bddcfb93fe"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.python",
+      "sha256": "df46e2f246684899d554909ad2ea0d25d7f06b6e2a2aeefca539dc7fcc8542be"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.rust",
+      "sha256": "1258f10312c968a837e38243faed68958731d3f083bd8405a9df36b2a834c144"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+      "sha256": "fe6aafe64e218925a4b51dff1088bbbd03af58672944075f7965b5e26a9c2c6d"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/prepare-pilot-standalone.ts",
+      "sha256": "3a140c44de602c2af2d1558fd223946c04eb9e36dbde5b94a0ff87422742bddd"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "sha256": "4d0c6afaba3e3b696ebf881e25168c7b9ddb124056bfa08e1865a60954975d69"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/rehearse-pilot-images.ts",
+      "sha256": "5931da7c43514fa9ce43d0344d72f7932ac6a35203693a78eec950023ff4a1bb"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/standalone-bundle.test.ts",
+      "sha256": "612bb4b1426774ef1dfadedc571ea29c113f010b6646ab5cee760cef587186f8"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-fixture.ts",
+      "sha256": "12882ff67ba3c6cef844dfacb54e903b6fcbefafe04f3b04be95457034816cf9"
+    },
+    {
+      "path": "scripts/rehearse-local-image-stack.ts",
+      "sha256": "e9edfae84fbd772e16a9071722e30ef0db80f816bc65683f2ef236d0add7a797"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/identity-and-tls.mjs",
+      "sha256": "5868b5920998e68196ee66ad7235c8a32c0f48793a81c1a2d8a20282acbb49bc"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/inspect-storage.mjs",
+      "sha256": "a3925f5252f8a520a4374b907860a3d21bd65f998533c1410044d5d5d80e275e"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/advanced-methods.ts",
+      "sha256": "fe717c9509619befa68efd2941be71308218179d961f5df248aee371dd7deaee"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/tsconfig.json",
+      "sha256": "24a7c429a455a22ac2eb7fcc0a5e5180dbe190429d7fea30e19a0f45555b9362"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RCP01",
+      "severity": "medium",
+      "category": "rehearsal-operability",
+      "location": "platform/industrial-data-platform/tests/catalog-public-fixture.ts:8",
+      "status": "fixed-and-rechecked",
+      "before": "Module-level process.cwd catalog lookup caused root-entrypoint import to fail before rehearsal try/evidence handling.",
+      "reproduction": "Root cwd import of scripts/local-stack-rehearsal/advanced-methods.ts exited1: missing src/logistics/vehicle-routing.ts.",
+      "fix": "Catalog root derives from fixture import.meta.url; harness requires canonical selected source path equal imported checkout root and rechecks Git identity/clean state at completion.",
+      "after": "Root import succeeds; actual mismatched-source launcher exits1 with0checks, failed evidence and no Docker stub invocation; isolated exact source guard covers same path, canonical symlink alias and distinct checkout."
+    },
+    {
+      "id": "RCP02",
+      "severity": "medium",
+      "category": "release-evidence-integrity",
+      "location": "scripts/rehearse-local-image-stack.ts:83",
+      "status": "fixed-and-rechecked",
+      "before": "An arbitrary --compose-file could qualify a different Compose definition while source/image lock referred to a clean release checkout.",
+      "fix": "Selected Compose bytes must have the exact SHA256 of the canonical Compose file from the selected clean source tree before snapshot/use.",
+      "after": "Isolated execution of the actual production guard accepts canonical and byte-identical copies and refuses changed external bytes."
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test tests/standalone-bundle.test.ts tests/catalog-public-request.test.ts",
+      "cwd": "platform/industrial-data-platform",
+      "exitCode": 0,
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --import ./platform/industrial-data-platform/node_modules/tsx/dist/loader.mjs --input-type=module -e import(advanced-methods.ts)",
+      "cwd": "repository root",
+      "exitCode": 0,
+      "result": "root import succeeds after file-rooted fixture repair"
+    },
+    {
+      "command": "platform/industrial-data-platform/node_modules/.bin/tsc -p scripts/local-stack-rehearsal/tsconfig.json",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check scripts/local-stack-rehearsal/identity-and-tls.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check scripts/local-stack-rehearsal/inspect-storage.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "ORPHIC_LOCAL_IMAGE_STACK=true ORPHIC_DOCKER=<review-only stub> node --import <backend tsx loader> scripts/rehearse-local-image-stack.ts --source-root /workspace/orphic-release-6ccd94b --output /tmp/orphic-release-review-cross-checkout.json",
+      "exitCode": 1,
+      "expected": "fail-closed mismatch before Docker",
+      "checkCount": 0,
+      "dockerStubInvoked": false,
+      "result": "passed negative case"
+    },
+    {
+      "command": "Isolated exact production source/Compose guard expressions from final harness bytes",
+      "exitCode": 0,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "limits": "Six isolated guard checks are not six full-stack cases."
+    }
+  ],
+  "verdict": {
+    "sourceReview": "No material unresolved finding in reviewed changed packaging/harness lines after the two bounded repairs.",
+    "specification": "partial",
+    "engineeringQuality": "partial",
+    "reason": "Focused source/guard checks pass, but actual B images, native execution at UID10002, fresh vulnerability/SBOM results and actual cookie-authenticated supervised Compose browser path have not been executed in this review."
+  },
+  "limits": [
+    "No Docker image was built, started, scanned, pruned or qualified by this reviewer.",
+    "No shared PostgreSQL/S3 state was touched.",
+    "Source pins and changed permission commands were reviewed; successful physical runtime behavior still requires exact-B image rehearsal, including Julia depot and packaged guardian behavior at UID10002.",
+    "Synthetic identity fixture is intentionally not production authentication; its successful local exercise would not establish real provider, Cloudflare IAM, commercial rights or field-model validity.",
+    "This is a scoped independent manual code review, not a certified or exhaustive security scan.",
+    "Default Compose and baseline authorities were reviewed only as consumers of this patch; unrelated full-system backlog is outside this independent target."
+  ],
+  "negativeEvidence": {
+    "path": "/tmp/orphic-release-review-cross-checkout.json",
+    "sha256": "551c7c003d32d98fb67058276f5357b574763b788bd73de3cde94c42a0eb90ee"
+  }
+}

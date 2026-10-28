@@ -2,6 +2,7 @@ import { runtimePlatformAccessTokenProvider } from '../data/platform/accessToken
 import { InstrumentApi } from './api';
 import { ACQUISITION_MAX_BYTES, decodeAcquisitionDocument, facilityProjection, identifier, inspectNumeric, oscillatorTrace, parseBoundedJson, prepareAcquisitionDraft, prepareDraft, record, validateCatalog, validateInspection, validateSource } from './model';
 import type { Catalog, Inspection, InstrumentSpec, Json, LoadedSource, SourceReceipt } from './types';
+import { requestProfile } from './request-profile';
 import './workbench.css';
 import '../controlPanel/embedded';
 
@@ -112,9 +113,12 @@ const keyInput=input('Submission idempotency key','New idempotency key'),request
 const submit=button('Review retention + compute…',()=>{
   if(!selected)throw new Error('Select a catalog operation first.');
   const api=client(),draft=prepareDraft(selected,parseBoundedJson(payload.value,58*1024),api.tenantId,sources,keyInput.value.trim(),requestId.value.trim());
-  review('Review request retention and computation',draft,'Confirmation first retains the exact operator request as an unadmitted observation, then submits a compute job. Source receipts are checked against retained bytes. No physical action is authorized.',async(current)=>{
-    const observation={id:draft.requestObservationId,contract:'pilot.operational-request.v1',tenantId:api.tenantId,request:draft.payload};
-    const receipt=await api.retainObservation(observation);current();say(`Request retained as ${receipt.observationId}. Awaiting compute submission; retention alone is not execution.`);
+  review('Review request and computation',draft,draft.requiresRequestEvidence ? 'Confirmation first retains the exact operator request, then submits a compute job. Source receipts are checked against retained bytes. No physical action is authorized.' : 'Confirmation submits this existing legacy request format. The server retains input custody and checks source receipts; settlement retains its decision envelope. No physical action is authorized.',async(current)=>{
+    let receipt:SourceReceipt|undefined;
+    if(draft.requiresRequestEvidence){
+      const observation={id:draft.requestObservationId,contract:'pilot.operational-request.v1',tenantId:api.tenantId,request:draft.payload};
+      receipt=await api.retainObservation(observation);current();say(`Request retained as ${receipt.observationId}. Awaiting compute submission; retention alone is not execution.`);
+    }
     const reply=await api.submit(draft,receipt);current();showSubmission(reply);say('Compute submission accepted. Retained request and sources remain unadmitted; inspect the new job for its outcome.');
   });
 },'iw-primary');
@@ -140,7 +144,7 @@ function renderCatalog(){operationList.replaceChildren();if(!catalog){operationL
 }
 function definition(rows:[string,string][]):HTMLElement{const list=node('dl');for(const[label,value]of rows){list.append(node('dt',label),node('dd',value));}return list;}
 function renderOperation(){selectedPanel.replaceChildren(node('p','METHOD / SOURCE BINDING','iw-eyebrow'),node('h2','Selected instrument'));if(!selected){selectedPanel.append(node('p','Choose an operation to inspect its declared method, schemas and software binding.','iw-empty'));submit.disabled=true;return;}
- selectedPanel.append(node('h3',selected.id),definition([['Version',selected.version],['Runtime',selected.runtime],['Input schema',selected.inputSchema],['Output schema',selected.outputSchema],['Source digest',selected.sourceDigest],['Network policy',selected.network],['Output standing',selected.outputAdmission]]));const details=node('details');details.append(node('summary','Resources and libraries'),node('pre',JSON.stringify({resources:selected.resources,libraries:selected.libraries},null,2)));selectedPanel.append(details,node('p','Installed source bindings do not establish that a production worker image is deployed.','iw-description'));submit.disabled=false;
+ selectedPanel.append(node('h3',selected.id),definition([['Version',selected.version],['Runtime',selected.runtime],['Input schema',selected.inputSchema],['Output schema',selected.outputSchema],['Source digest',selected.sourceDigest],['Network policy',selected.network],['Output standing',selected.outputAdmission],['Public request profile',requestProfile(selected).kind],['Request envelope',requestProfile(selected).payloadContract ?? 'Existing method-specific payload'],['Separate request receipt',requestProfile(selected).requiresRequestEvidence ? 'Required' : 'Legacy format: not sent']]));const details=node('details');details.append(node('summary','Resources and libraries'),node('pre',JSON.stringify({resources:selected.resources,libraries:selected.libraries},null,2)));selectedPanel.append(details,node('p','Installed source bindings do not establish that a production worker image is deployed.','iw-description'));submit.disabled=false;const profile=requestProfile(selected);requestId.disabled=!profile.requiresRequestEvidence;requestId.required=profile.requiresRequestEvidence;payload.placeholder=profile.kind==='CATALOG_INPUT'?'Use pilot.catalog-input.v1 with tenantId, inputObservationIds and the untouched native input object.':profile.kind==='OPERATIONAL'?'Use the exact request contract, tenantId and inputObservationIds.':'Use the existing method-specific payload. Select its exact source receipts; settlement carries its sources inside the decision.';if(selected.id==='adapter.stac.pydantic')selectedPanel.append(node('p','Select one retained pilot.stac-document-claim.v1 observation whose feature, sourceUrl and sourceDigest exactly match input. This preserves the document claim without certifying provider authenticity.','iw-description'));
 }
 function renderInspection(){resultPanel.replaceChildren(node('p','RETAINED RESULT / READ-ONLY','iw-eyebrow'));playbackPanel.replaceChildren();
  if(!inspection){resultPanel.append(node('h2','Evidence before action.'),node('p','Inspect a retained computation to see its values, uncertainty, residuals and source lineage. Nothing here is presented as a measured fact without its original record.','iw-intro'),node('div','No execution or result loaded','iw-result-empty'));playbackPanel.append(node('h2','Oscillator playback'),node('p','Load an oscillator result with retained sample times and state arrays. No trace is generated as a substitute.','iw-empty'));replay.disabled=true;return;}

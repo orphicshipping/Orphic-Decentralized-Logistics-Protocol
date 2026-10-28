@@ -1,0 +1,102 @@
+{
+  "contract": "pilot.base-image-remediation-research.v1",
+  "generatedAt": "2026-10-27T23:17:10.595906+00:00",
+  "sourceRelease": "local-6ccd94b",
+  "scope": "Read-only source/report inspection, official registry metadata and authorized small candidate Nginx pull/qualification. No source or Dockerfile edits; no Node/Python/Julia/Rust candidate layers pulled.",
+  "pins": {
+    "node": "node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf",
+    "python": "python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e",
+    "julia": "julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e",
+    "nginx": "nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6"
+  },
+  "pythonExactTagMetadata": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.16-slim-trixie/",
+  "pythonAliasCaveat": "The 3.12-slim-trixie alias index12316... differs from exact3.12.16 index962f..., while amd64 payload6d2b0577... matches. Exact pin above comes from official Docker Hub tag metadata.",
+  "runtimeNpm": {
+    "affectedImages": [
+      "app",
+      "node",
+      "python",
+      "rust"
+    ],
+    "findingsPerImage": 11,
+    "fixedInDatabase": 10,
+    "unfixedInDatabase": 1,
+    "allFindingPathsUnder": "/usr/local/lib/node_modules/npm",
+    "candidateAction": "Remove runtime npm/npx/corepack/yarn payloads after build-time dependency install; keep project node_modules and source contracts. All11 removals are expected from observed package paths, not yet confirmed by a rebuilt image scan."
+  },
+  "nginxCandidate": {
+    "actualImageId": "sha256:2ce838b4380858aff1683b797d095e01d42c6cf922ae7fc5510150444f123970",
+    "pulledVia": "mirror.gcr.io/nginxinc/nginx-unprivileged@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6",
+    "sameImmutableDigestVerified": true,
+    "user": 101,
+    "nginxVersion": "1.30.6",
+    "os": "Alpine3.24.2",
+    "authRequestModule": "actual nginx -V confirms",
+    "wget": "actual BusyBox command and HTTP request passed with -Y off",
+    "gatewayChecksPassed": 191,
+    "baseScan": {
+      "scannerImage": "aquasec/trivy:0.67.2@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08",
+      "offline": true,
+      "ignoreOrSeverityRelaxation": false,
+      "high": 0,
+      "critical": 0,
+      "packageCountFromScanner": 21,
+      "eolWarning": "Alpine3.24 absent this scanner version builtin EOL list; vendor repository3.24 was detected and scanned."
+    }
+  },
+  "loopbackHealthFinding": "Actual wget without -Y off inherited managed Docker proxy settings and tried the external proxy for127.0.0.1, failing under network=none. Same request with -Y off passed. Root advised to make twin/minio loopback health commands proxy-independent; production source remains root-owned.",
+  "zlibCve202345853": {
+    "vendor": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+    "vendorBookwormNote": "contrib/minizip not built and src:zlib not producing binary packages; no binary package built by the vulnerable source is affected in these older suites",
+    "observedCurrentImages": [
+      "app",
+      "python",
+      "julia"
+    ],
+    "packageAndFileInspection": "No installed libminizip1/minizip packages or matching file names were found; the packaged libz.so1.2.13 lacks the vulnerable MiniZip function-name string. This supports the narrow vendor applicability explanation, not a blanket statement about all bundled code.",
+    "remediation": "Trixie vendor tracker marks zlib fixed at1:1.3.dfsg+really1.3.1-1. Prefer the fixed distribution without scan exclusions."
+  },
+  "limits": [
+    "No predicted Debian13 HIGH/CRITICAL counts are presented as executed results. New Node/Python/Julia runtime images must be rebuilt, native methods replayed and final immutable images rescanned.",
+    "The Nginx qualification is for the selected base and existing gateway configuration, not a rebuilt six-image release or a security certification.",
+    "Docker Hub pull quota blocked further registry manifest/config reads; exact Python tag metadata was independently obtained from its official tag API. The authorized Nginx payload was retrieved from a public cache with identical digest verification."
+  ],
+  "artifactHashes": {
+    "CVE-2023-45853-debian.html": "a1da07155fe03fdb07afa99689384eb34f2ad53fab5303d0c41142fd42b5a8e7",
+    "CVE-2023-45853-debian.txt": "f67e84cc45ba1f9d0fa29e4072855463f068c02a78b38b15bea1f17387df8954",
+    "app-installed-payload.txt": "00bf440660b339854e653331bda6d19511dd54b6977b7a7215901b35a5727b82",
+    "exact-tag-config-summary.json": "652dfb71046f99eb000dc5be4d1d68c55eae715b82d278d57c7f3d949ee1666e",
+    "julia-installed-payload.txt": "80b0fd170ce641966ca6c1b6a982316ecc5ad7750addccd707f24e3898e20e97",
+    "julia_1.13.2-trixie.json": "38877af19a13de077f8d3d7610b7dacebce66b8ac26e989ec0725c9bb793864f",
+    "library_python_3.12.16-slim-trixie-hubtag.json": "f4acec4d8ebfa045cbc7942f30750806751287dfb9f8881625ee8f0b3d8d43f0",
+    "nginx-slim-base-scan.log": "6cd9442a86f6e642b00fe081bd8793244a1e98c5501a1e2fb757ecf6a6ea37db",
+    "nginx-slim-base-vulnerabilities.json": "206cb262253fbb12cabe5c173d8f4a99acc5ff416c136024cdb61013993f8045",
+    "nginx-slim-gateway.json": "ef64cca382a378210ec7b72f0b83f354c01e82231d68986ec664134b2930c726",
+    "nginx-slim-gateway.log": "7f7f9d81d0df4258cbb43b8d03c82f6756db687c70ea3b51ab66a2eaefbcadba",
+    "nginx-slim-health-proxy-independent.log": "d76212b63c16cb04f0ba4000ed07c37106181370010205f1554d18ef82b5e57b",
+    "nginx-slim-health.log": "fc3b94d99d08256f83cfe4c1b45a78c2401ac3ff7b8cccc89e932a756ae4b940",
+    "nginx-slim-public-mirror-pull.log": "8a72d3dae29e44bbad8d5cfe92d58e3758c2cafc58e1623e06ef1035ac056e8a",
+    "nginx-slim-pull.log": "a396afa93195e23abb3aa7413c31df21a77abfaea0f4151f4baf044b272b4d23",
+    "nginx-slim-runtime-features.log": "da584efa7578603dc72459545c799b8f9043bd2adf1ffcb180e5757e96c37663",
+    "nginx-slim-upstream.Dockerfile": "6014bf73e29672f8ca18c593bb63fc8890f22bff45e74808b203b38abc1f8999",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine-slim-Image.json": "4136ccddcde1d159b2dc470614ad30b5bbaed38a6e1f8a9786fddade6010ea22",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine-slim-Manifest.json": "c289ca46cf18d0cffe0bfcfca9748af48473fb51596449725e5d3546fb77c251",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine-slim-hubtag.json": "6306f9ee86eae21e701b5cb16f01b046a56a8e4a6bde6be654b4ec07afb1d2c0",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine-slim.json": "ae63a11e4b7d26958a4cbf7be70e9e2180453fbf153ecf75013310582687462c",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine.json": "f5eaf495847e37282b99b8fe71d9e894f2d58eef83c20a10c7aeaeff44caa506",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine3.24-slim-Image.json": "6b1f6bed6603b66a34ac8fda3550a0659dc0d70c4e2f87512a43c2d76dae2c70",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine3.24-slim-Manifest.json": "6b1f6bed6603b66a34ac8fda3550a0659dc0d70c4e2f87512a43c2d76dae2c70",
+    "nginxinc_nginx-unprivileged_1.30.6-alpine3.24.json": "f5eaf495847e37282b99b8fe71d9e894f2d58eef83c20a10c7aeaeff44caa506",
+    "node_22.23.4-trixie-slim.json": "9e1f04a6e885b448cf5d835617c31bd83560dfbde82cc7e2d67dfad801900dab",
+    "pkg-oss-alpine_Makefile": "be6bff22ed6471e6ccca79c621a230675579a84c94169652e44329e9df329e06",
+    "python-installed-payload.txt": "81538c1e75e49b910fad5b44edcab5f6e6eaeacdb26f1181ed3a2ce21ff6d77f",
+    "python_3.12-slim-trixie.json": "84ebf021759989f9760f3d291bcaf0806a9b34348272b09969d8a83fd05e392f",
+    "python_3.12.14-slim-trixie.json": "1616506721ca78ffc0e1134a02d1ed0c08590f6ca7122d2ba1a234cd6fee4205",
+    "python_3.12.15-slim-trixie.json": "7643029a24d5903515c57e11c5a2a9a1013c99f7eb4923219d6d579678861e8a",
+    "python_3.12.16-slim-trixie-Image.json": "bc4e3952a63b3ce79df4510789134399386e7a101a4ef6e3502d3d7651e3ed2b",
+    "python_3.12.16-slim-trixie-Manifest.json": "12079c81b48cb2c4fcbad44828e9948e1e067b0327972b9de785f38f13f4241d",
+    "registry-summary.json": "df23ddb9d7f7e7f0d5077c40238830cd54844d743d6df7cbdb83d09cfa29c029",
+    "rust_1.99.1-slim-trixie.json": "bfa41beffffe4c8596f6dea613f1ad3bb9aa2a42f845c67002c13d9ccb481c2e",
+    "twin-installed-payload.txt": "6d434ca66f8b4ba1415b8a1994a9344b24f1bb1c77d322c003a3576b1b2fb085"
+  }
+}

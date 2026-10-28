@@ -1,0 +1,192 @@
+{
+  "contract": "orphic.release-source-verification.v1",
+  "generatedAt": "2026-10-28",
+  "baselineCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+  "sourceState": "reviewed uncommitted candidate; exact source hashes below; immutable-image qualification pending",
+  "implementationHashes": {
+    "deploy/twin/Dockerfile": "602302603f357193af8e64144bccdb61df024dae2b35c93766858dd99f607db3",
+    "deploy/twin/Dockerfile.prebuilt": "bfaa7f38db28f9fe9128ab6ce58eef6a3644bc711d4a41beb28e5066c072ec75",
+    "platform/industrial-data-platform/Dockerfile": "3debb3d117043f838ef1e5989d9877e5858e50850d5987f0a0abf1bf3dc9accf",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "df9a2ca0a80929f410523eda3961cfbf17fd705223da0eba08d6c10adc9efe59",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia": "fe6aafe64e218925a4b51dff1088bbbd03af58672944075f7965b5e26a9c2c6d",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "5edfb48429b834c02b9c260fc229b62303cad7942c6a7da85ebe59bddcfb93fe",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.python": "df46e2f246684899d554909ad2ea0d25d7f06b6e2a2aeefca539dc7fcc8542be",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.rust": "1258f10312c968a837e38243faed68958731d3f083bd8405a9df36b2a834c144",
+    "platform/industrial-data-platform/scripts/prepare-pilot-standalone.ts": "3a140c44de602c2af2d1558fd223946c04eb9e36dbde5b94a0ff87422742bddd",
+    "platform/industrial-data-platform/scripts/rehearse-pilot-images.ts": "5931da7c43514fa9ce43d0344d72f7932ac6a35203693a78eec950023ff4a1bb",
+    "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts": "4d0c6afaba3e3b696ebf881e25168c7b9ddb124056bfa08e1865a60954975d69",
+    "platform/industrial-data-platform/scripts/verify-pilot-isolation.sh": "5334b2f4aeb049a24e96cdacdfa362ad38351cd84955b2ac25b70ebae6222b8d",
+    "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts": "b31c0a44c020088a8ed8c437dd77c0b6dffb08f6126fe01079ce34dc43a46c10",
+    "platform/industrial-data-platform/src/pilot/catalog-request-profile.ts": "aa7e02c2da38e6bf434e17e58f31473679915437024110c94a7e131d67461bb7",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "c07b6f15f92bc198ec9a87fb1c5dfdc4409322a9e48ca70757047ed2715f1cb1",
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "87149879fd3b6dc0fa9c041fc58971b3a64c7a1fe0833ad8be709d8f1d294798",
+    "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts": "c65fdb991320b90fda599a81c7496493ee297655570ed68667c69a55aa211778",
+    "platform/industrial-data-platform/tests/catalog-public-fixture.ts": "faf195a0f2eca66254c0e6c448a6efcb89b0192560d4ff1a58b6ac85a73bec3d",
+    "platform/industrial-data-platform/tests/catalog-public-request.test.ts": "b71b6a0ae235c04d430671f2282d7f93fb80a69354b88b615b6f11756182c70f",
+    "platform/industrial-data-platform/tests/governed-compute-api.test.ts": "a4855a22ed9e68d38e3f3cbcdc30b8437d99be0ac3afb3efb5e456743a32392c",
+    "platform/industrial-data-platform/tests/isolation-script-current.test.ts": "aaa36f2928ee34eee33412e44a5126300bef4c7f47e128c1f24ca895ebf41569",
+    "platform/industrial-data-platform/tests/pilot.test.ts": "3cbb2b95f462fdfc6e5588e61eb1acf77b8c7fba6c84b22670683970a2ac4d92",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "61ae930332e0f17a1288f74c33c8e1cc73698995dedae02bc420aa234ed4dc54",
+    "platform/industrial-data-platform/tests/standalone-bundle.test.ts": "612bb4b1426774ef1dfadedc571ea29c113f010b6646ab5cee760cef587186f8",
+    "scripts/local-stack-rehearsal/advanced-methods.ts": "fe717c9509619befa68efd2941be71308218179d961f5df248aee371dd7deaee",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs": "5868b5920998e68196ee66ad7235c8a32c0f48793a81c1a2d8a20282acbb49bc",
+    "scripts/local-stack-rehearsal/inspect-storage.mjs": "a3925f5252f8a520a4374b907860a3d21bd65f998533c1410044d5d5d80e275e",
+    "scripts/local-stack-rehearsal/tsconfig.json": "24a7c429a455a22ac2eb7fcc0a5e5180dbe190429d7fea30e19a0f45555b9362",
+    "scripts/rehearse-local-image-stack.ts": "e9edfae84fbd772e16a9071722e30ef0db80f816bc65683f2ef236d0add7a797",
+    "scripts/verify-instrument-gateway.py": "3d117bdf8b9676eb2142f9d68b784005321c5ce268aa1e972f7a4fc0c2697fa8",
+    "src/instrumentWorkbench/api.ts": "5cc68e58ffaca6a39f1063784c37aa39a47a38f680536523d67b74fc56aa1363",
+    "src/instrumentWorkbench/main.ts": "107e664d4725d39c516254ded63d9cbeaf4d602ecabf0771e51bbd9ccedf6f5f",
+    "src/instrumentWorkbench/model.ts": "651a7de9d231751e1433b60447b6d43fe7ae5572d792d62cfd0e8eb354eef3ee",
+    "src/instrumentWorkbench/request-profile.ts": "ee8dcbf174973c197abf9b63ce907e5cf6a0fe21ad64211edca0dcb2ba86c841",
+    "src/instrumentWorkbench/types.ts": "761f7263755bb0345f6dd938dc77f1a364f6aa247b14108b9d942e4ce49acbf0",
+    "tests/instrument-workbench.test.mjs": "f1b04962b9e58fabde8975f62b5264660bfbfdfdd199aa2260f211c032114a21"
+  },
+  "catalog": {
+    "total": 99,
+    "publicIdentities": 99,
+    "profiles": {
+      "OPERATIONAL": 88,
+      "CATALOG_INPUT": 6,
+      "COVARIANCE": 1,
+      "AFFINE": 1,
+      "GRAPH": 2,
+      "SETTLEMENT": 1
+    }
+  },
+  "verification": [
+    {
+      "name": "backend full conditional native/database/compiled HTTP/encrypted Docker restore run",
+      "tests": 1155,
+      "passed": 1154,
+      "failed": 1,
+      "skipped": 0,
+      "durationMs": 475207.599758,
+      "result": "failed-stale-test-assertion",
+      "failure": "pilot deployment metadata blocks external fonts and defines hardened services: old hard-coded base-image tag assertions",
+      "conditionsEnabled": [
+        "CLOSURE_PRODUCT_HTTP",
+        "PILOT_CATALOG_PUBLIC_DOCKER",
+        "PILOT_CATALOG_PUBLIC_COMPILED",
+        "PILOT_ENCRYPTED_RESTORE_DOCKER",
+        "local PostgreSQL/S3",
+        "native Rust/Julia/Python",
+        "optional unregistered compute-energy CPU"
+      ],
+      "log": "orphic-completion-catalog-full-test.log"
+    },
+    {
+      "name": "affected deployment suite after exact-pin assertion correction",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "productionCodeChangedAfterFullRun": false,
+      "log": "orphic-completion-catalog-pilot-fixed-final.log"
+    },
+    {
+      "name": "fresh combined deployment/curation/public request suite after fixture launch repair",
+      "tests": 27,
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "log": "orphic-release-candidate-focused.log"
+    },
+    {
+      "name": "native Python",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "name": "native Rust",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "name": "native Julia",
+      "passed": 24,
+      "failed": 0
+    },
+    {
+      "name": "report tests",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "frontend complete tests and five-entry production build",
+      "tests": 373,
+      "passed": 373,
+      "failed": 0,
+      "skipped": 0,
+      "typecheck": "passed",
+      "build": "passed",
+      "log": "orphic-completion-profile-frontend-build.log"
+    },
+    {
+      "name": "backend TypeScript and full ESLint",
+      "result": "passed",
+      "logs": [
+        "orphic-completion-profile-typecheck.log",
+        "orphic-completion-profile-eslint.log"
+      ]
+    },
+    {
+      "name": "container-target Turbopack standalone host build and source curation",
+      "result": "passed",
+      "catalogSourceBindings": 99,
+      "log": "orphic-completion-curated-standalone-build.log"
+    },
+    {
+      "name": "standalone curator unit checks",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": "orphic-standalone-bundle-tests.log"
+    },
+    {
+      "name": "independent release packaging and rehearsal review",
+      "result": "passed-scoped-source-only",
+      "focusedTests": 13,
+      "guardCases": 6,
+      "physicalImagesExecuted": false,
+      "evidence": "local-release-checkpoint-review-2026-10-28.json"
+    }
+  ],
+  "logSha256": {
+    "orphic-completion-catalog-full-test.log": "364eb7894de5f51f9faa6283d5595426881894aa9ebb79a06ab2bdf788cd8a47",
+    "orphic-completion-catalog-pilot-fixed-final.log": "63e500c2a0f40d241ff071e876d6c1d73213b63ffe503d823555f19f3421d034",
+    "orphic-release-candidate-focused.log": "97852f48029195a6f432609dfcd081f4de9096bcc80b02c414f0c592895a9a3e",
+    "orphic-completion-profile-frontend-build.log": "adfa58d2d97155150fcd243a95a177fabf2df62bc24b0d457dd38bbd850a5e80",
+    "orphic-completion-profile-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "orphic-completion-profile-eslint.log": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576",
+    "orphic-completion-curated-standalone-build.log": "4595c894ca93a8d8d2dfa7ece4502beff560a1836d92b90fbb70b835a879a9f6",
+    "orphic-standalone-bundle-tests.log": "85fbd1f0d47accca6d7275a560ce031985d99bd79d3a672cdadea6257c293f45"
+  },
+  "supportingEvidence": {
+    "local-isolation-cli-verification-2026-10-27.json": "ea907d1ec03123fa865ec1c7358354889007cd2bf83917576ed4f83a4091e2f8",
+    "local-public-profile-review-2026-10-27.json": "67d866786ec66a2d0395126fe76896f24019511c1b04fd38deb4a1993e2b34ac",
+    "local-public-profile-author-2026-10-27.json": "7690fef53130197662a3971aac3a02eb88f07166fd07d78a34a5a979a4f83888",
+    "local-output-identity-verification-2026-10-27.json": "ec2d00c89d742190633ff76cc65fb59db0dabebb69aa73de65024f227888475f",
+    "local-rejected-images-6ccd94b.json": "e6f4a6fe32b7bc6c8250e30a328d4e6c4fafd127234dc460cbb7d052de5f6bb0",
+    "local-base-image-research-2026-10-27.json": "7bcf095e7ef67adf3bf1a348604b967b90b4e60078c7cfdd9bb1abf7581b22d2",
+    "local-release-checkpoint-review-2026-10-28.json": "77c97273d4cbd8b077e95d2077a63e9e47d2d3126c6d60f2c04d5e5b873ab939"
+  },
+  "supersessions": [
+    "The output-identity proof supersedes two frontend model/test hashes in the earlier author proof; the independent review records the final frontend hashes.",
+    "The test-only catalog fixture now locates its source root from import.meta.url instead of process.cwd; fresh focused checks and root-directory imports qualify this launch repair. Production compute/API source hashes remain unchanged.",
+    "The deployment test now verifies complete immutable base-image references and Compose equality rather than stale version literals; this resolves the one broad-run failure without changing production code.",
+    "A final formatting-only removal of a blank EOF line in the fixture supersedes that file hash in the independent source review; behavior is unchanged."
+  ],
+  "physicalImages": {
+    "previousRelease": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+    "previousResult": "rejected; original scan, UID10002 and app-content failures retained",
+    "currentCorrectedRelease": "not yet built or qualified"
+  },
+  "limits": [
+    "Suites overlap and their counts must not be summed. The original full backend run remains a recorded failure, with its affected suite separately rechecked after the assertion fix.",
+    "Host compiled API and direct native custody checks do not qualify actual immutable-image executors or the browser/session/Compose path.",
+    "The newer Node/Python/Julia runtime base images have verified official metadata but no executed final-image vulnerability counts at this checkpoint; only the Nginx candidate base has executed clean HIGH/CRITICAL results.",
+    "Independent reviews are scoped manual code verification, not a standard generated security certification. No guarantee of absence of vulnerabilities is made.",
+    "No live source rights, production admission, model calibration, field hardware, GPU or zero-failure qualification is established."
+  ]
+}

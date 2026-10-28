@@ -2,9 +2,11 @@ import { canonical, FoundationError, hashCanonical, isFoundationError, sha256 } 
 import type { DecisionCase } from "../decision/workflow"
 import type { ComputeJob } from "../scaling/queue"
 import { isOperationsTransformation, operationsInputLineage, OPERATIONS_COMPUTE_CONTRACTS } from "./operations-compute"
+import { CATALOG_INPUT_CONTRACTS, catalogInputLineage, isCatalogInputContract, prepareCatalogInput } from "./catalog-request-profile"
 
 export const GOVERNED_COMPUTE_CONTRACTS = {
   ...OPERATIONS_COMPUTE_CONTRACTS,
+  ...CATALOG_INPUT_CONTRACTS,
   "uncertainty.covariance-propagate": "uncertainty.covariance-propagate.v1",
   "reconciliation.affine-exact": "reconciliation.affine-exact.v1",
   "graph.retrieve-bounded": "graph.retrieve-bounded.v1",
@@ -119,16 +121,19 @@ export function prepareGovernedComputeSubmission(input: {
     const retainedInputDigest = retainedEnvelopeDigest(envelope)
     payload = structuredClone({ tenantId, decisionEnvelope: envelope, retainedInputDigest, settlement: rawPayload.settlement })
     retainedInputs = [{ key: envelope.objectKey, digest: retainedInputDigest, value: envelope }]
+  } else if (isCatalogInputContract(contractId)) {
+    payload = prepareCatalogInput(contractId, rawPayload, tenantId)
   } else {
     payload = structuredClone({ ...rawPayload, tenantId })
   }
   const inputObservationIds = lineage(contractId, payload, tenantId)
   const sourceEvidence = retainedObservationReferences(input.sourceEvidence)
-  const requestEvidence = isOperationsTransformation(contractId)
+  const requiresRequestEvidence = isOperationsTransformation(contractId) || isCatalogInputContract(contractId)
+  const requestEvidence = requiresRequestEvidence
     ? retainedObservationReferences([input.requestEvidence])[0]!
     : undefined
-  if (!isOperationsTransformation(contractId) && input.requestEvidence != null) {
-    throw new FoundationError("compute-request-evidence", "Only operational contracts accept a retained request snapshot.")
+  if (!requiresRequestEvidence && input.requestEvidence != null) {
+    throw new FoundationError("compute-request-evidence", "This legacy contract does not accept a retained request snapshot.")
   }
   if (requestEvidence && inputObservationIds.includes(requestEvidence.observationId)) {
     throw new FoundationError("compute-request-evidence", "Request custody must use a distinct observation identity from the declared source evidence.")
@@ -261,7 +266,7 @@ export async function verifyRetainedSourceEvidence(
       }
     }
   }
-  if (isOperationsTransformation(submission.contractId)) {
+  if (isOperationsTransformation(submission.contractId) || isCatalogInputContract(submission.contractId)) {
     const reference = submission.parameters.requestEvidence
     if (!reference) throw new FoundationError("compute-request-evidence", "Operational compute requires a separately retained exact request snapshot.", 409)
     const retained = validateRetainedObservationEnvelope(await load(reference.objectKey), tenantId, reference)
@@ -270,6 +275,14 @@ export async function verifyRetainedSourceEvidence(
       throw new FoundationError("compute-request-evidence", "The submitted operational values differ from their immutable retained request claim.", 409)
     }
     verified.push(retained)
+  }
+  if (submission.contractId === "adapter.stac.pydantic") {
+    const input = record(submission.payload.input, "STAC kernel input")
+    const source = verified.find(item => item.observationId === submission.inputObservationIds[0])?.observation
+    if (!source || source.contract !== "pilot.stac-document-claim.v1" || source.sourceDigest !== input.sourceDigest
+      || source.sourceUrl !== input.sourceUrl || canonical(source.feature) !== canonical(input.feature)) {
+      throw new FoundationError("compute-source-evidence", "STAC input must match its exact retained source document claim, digest and URL.", 409)
+    }
   }
   return verified
 }
@@ -458,6 +471,7 @@ function governedContract(value: unknown): GovernedComputeContractId {
 
 function lineage(contractId: GovernedComputeContractId, payload: Record<string, unknown>, tenantId: string): string[] {
   if (isOperationsTransformation(contractId)) return operationsInputLineage(contractId, payload, tenantId)
+  if (isCatalogInputContract(contractId)) return catalogInputLineage(contractId, record(payload.input, "catalog kernel input"), sourceIds(payload.inputObservationIds, "payload.inputObservationIds"))
   if (contractId === "uncertainty.covariance-propagate") {
     requireContract(payload, "governed-covariance-propagation.request.v1")
     return uniqueSources(sourceIds(record(payload.input, "payload.input").sourceObservationIds, "payload.input.sourceObservationIds"))

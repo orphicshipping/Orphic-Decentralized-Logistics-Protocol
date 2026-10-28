@@ -1,4 +1,5 @@
-import type { AcquisitionDraft, Catalog, ComputeDraft, FacilityPreview, FacilityProjectionView, Inspection, InstrumentSpec, Json, JsonRecord, LoadedSource, NoaaRequestContext, NumericView, SourceReceipt, TracePoint } from './types';
+import { requestProfile } from './request-profile.ts';
+import type { AcquisitionDraft, Catalog, ComputeDraft, FacilityPreview, FacilityProjectionView, Inspection, InstrumentSpec, Json, JsonRecord, LoadedSource, NoaaRequestContext, NumericView, SourceReceipt, TracePoint, RequestProfile } from './types';
 
 export const JSON_LIMITS = { bytes: 1_048_576, nodes: 20_000, depth: 24, array: 4096 } as const;
 export const ACQUISITION_MAX_BYTES = 40 * 1024;
@@ -14,6 +15,17 @@ export function record(value: unknown): JsonRecord { requireValue(value !== null
 export function identifier(value: unknown): string { requireValue(typeof value === 'string' && ID.test(value), 'Enter a bounded identifier using letters, numbers, dots, colons, underscores or hyphens.'); return value; }
 function hash(value: unknown): value is string { return typeof value === 'string' && HASH.test(value); }
 function stringList(value: unknown): value is string[] { return Array.isArray(value) && value.length <= 512 && value.every(item => typeof item === 'string' && ID.test(item)) && new Set(value).size === value.length; }
+/** Output labels are opaque display data, never job/source selectors, paths or commands.
+ * Match normalizeComputeOutputIds: at most 512 UTF-16 units, trimmed, C0/DEL-free. */
+function opaqueOutputIds(value: unknown): value is string[] {
+  if (!Array.isArray(value) || value.length > 1000) return false;
+  const ids = new Set<string>();
+  for (const item of value) {
+    if (typeof item !== 'string' || item.length < 1 || item.length > 512 || item.trim() !== item || /[\u0000-\u001f\u007f]/.test(item) || ids.has(item)) return false;
+    ids.add(item);
+  }
+  return true;
+}
 
 /** Bounded JSON reader that rejects duplicate members and ambiguous numeric input before rendering. */
 export function parseBoundedJson(source: string, maximumBytes: number = JSON_LIMITS.bytes, profile?: { nodes?: number; array?: number; string?: number }): Json {
@@ -65,6 +77,7 @@ export function validateCatalog(input: Json, tenantId: string): Catalog {
     const spec = record(item); const id = identifier(spec.id); requireValue(!ids.has(id), 'Duplicate transformation identity.'); ids.add(id);
     for (const key of ['version','runtime','inputSchema','outputSchema','entrypoint','network']) requireValue(typeof spec[key] === 'string' && (spec[key] as string).length <= 512, 'Invalid transformation metadata.');
     requireValue(hash(spec.sourceDigest) && spec.outputAdmission === 'UNADMITTED', 'Transformation source binding or admission is invalid.'); record(spec.resources); record(spec.libraries);
+    if (spec.requestProfile !== undefined) validateRequestProfile(spec.requestProfile, spec);
   }
   return structuredClone(raw) as unknown as Catalog;
 }
@@ -89,7 +102,12 @@ export function validateInspection(input: Json, tenantId: string, custody: Inspe
   requireValue(job.contract === 'pilot.governed-compute-job.v1' && job.tenantId === tenantId && job.admission === 'UNADMITTED', 'Execution tenant, contract or admission mismatch.');
   identifier(job.id); identifier(transformation.id); requireValue(typeof transformation.version === 'string' && transformation.version.length <= 128, 'Invalid operation version.');
   requireValue(['queued','leased','retry','succeeded','dead-letter','cancelled'].includes(String(job.state)) && hash(job.inputDigest), 'Invalid execution state or input digest.');
-  for (const key of ['inputObservationIds','outputObservationIds','outputArtifactIds']) requireValue(stringList(job[key]), 'Invalid execution identity list.');
+  requireValue(stringList(job.inputObservationIds), 'Invalid execution identity list.');
+  const observations = job.outputObservationIds, artifacts = job.outputArtifactIds;
+  requireValue(opaqueOutputIds(observations) && opaqueOutputIds(artifacts), 'Invalid execution output identity list.');
+  const outputCount = observations.length + artifacts.length;
+  requireValue(outputCount <= 1000 && (job.state !== 'succeeded' || outputCount > 0)
+    && new Set([...observations, ...artifacts]).size === outputCount, 'Invalid execution output identity union.');
   requireValue(job.outputDigest === null || hash(job.outputDigest), 'Invalid execution output digest.');
   let artifact: Json = null, imageDigest: string | null = null;
   if (raw.result !== undefined) {
@@ -213,15 +231,18 @@ export function oscillatorTrace(artifact: Json): TracePoint[] {
 }
 
 export function prepareDraft(spec: InstrumentSpec, payload: Json, tenantId: string, sources: LoadedSource[], idempotencyKey: string, requestObservationId: string): ComputeDraft {
-  const input = record(payload); identifier(idempotencyKey); identifier(requestObservationId);
-  requireValue(input.contract === spec.inputSchema && input.tenantId === tenantId, 'Request schema and tenant must exactly match the selected operation.');
-  requireValue(stringList(input.inputObservationIds), 'Request needs unique inputObservationIds.');
-  const selected = sources.filter(source => source.selected);
-  requireValue(selected.length > 0 && selected.length <= 128 && new Set(selected.map(source => source.receipt.observationId)).size === selected.length, 'Select unique retained evidence receipts.');
-  requireValue(JSON.stringify([...input.inputObservationIds].sort()) === JSON.stringify(selected.map(source => source.receipt.observationId).sort()), 'Selected receipts must exactly match request inputObservationIds.');
-  requireValue(!input.inputObservationIds.includes(requestObservationId), 'The request observation must have its own distinct identity.');
+  const input = record(payload), profile = requestProfile(spec); identifier(idempotencyKey); identifier(tenantId);
+  if (profile.requiresRequestEvidence) identifier(requestObservationId);
+  requireValue(input.tenantId === undefined || input.tenantId === tenantId, 'Request tenant must exactly match the authenticated workspace.');
+  if (profile.payloadContract !== null) requireValue(input.contract === profile.payloadContract, 'Request schema must exactly match the selected operation profile.');
+  if (profile.kind === 'OPERATIONAL' || profile.kind === 'CATALOG_INPUT') requireValue(input.tenantId === tenantId, 'Request schema and tenant must exactly match the selected operation.');
+  if (profile.kind === 'CATALOG_INPUT') record(input.input);
+  const sourceIds = draftSourceIds(profile, input), selected = sources.filter(source => source.selected);
+  requireValue(selected.length <= 128 && new Set(selected.map(source => source.receipt.observationId)).size === selected.length && (profile.kind === 'SETTLEMENT' || selected.length > 0), 'Select unique retained evidence receipts.');
+  requireValue(JSON.stringify(sourceIds) === JSON.stringify(selected.map(source => source.receipt.observationId).sort()), 'Selected receipts must exactly match request source identities.');
+  if (profile.requiresRequestEvidence) requireValue(!sourceIds.includes(requestObservationId), 'The request observation must have its own distinct identity.');
   requireValue(new TextEncoder().encode(JSON.stringify(input)).length <= 58 * 1024, 'Request is too large for retained custody.');
-  return { contractId: spec.id, contractVersion: spec.version, idempotencyKey, payload: structuredClone(input), requestObservationId,
+  return { contractId: spec.id, contractVersion: spec.version, idempotencyKey, payload: structuredClone(input), requestObservationId, requiresRequestEvidence: profile.requiresRequestEvidence,
     sourceEvidence: selected.map(source => ({ observationId: source.receipt.observationId, observationDigest: source.receipt.observationDigest })) };
 }
 
@@ -272,4 +293,34 @@ function noaaCalendarLabel(value: string): boolean {
   const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
   const days = [31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
   return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= days[month-1] && hour <= 23 && minute <= 59;
+}
+
+export function validateRequestProfile(value: Json, spec: JsonRecord): void {
+  const profile = record(value);
+  requireValue(Object.keys(profile).length === 4 && profile.contract === 'pilot.compute-request-profile.v1' && ['OPERATIONAL','CATALOG_INPUT','COVARIANCE','AFFINE','GRAPH','SETTLEMENT'].includes(String(profile.kind)), 'Unsupported compute request profile.');
+  requireValue(profile.requiresRequestEvidence === (profile.kind === 'OPERATIONAL' || profile.kind === 'CATALOG_INPUT'), 'Invalid request custody profile.');
+  const schema = profile.kind === 'CATALOG_INPUT' ? 'pilot.catalog-input.v1' : profile.kind === 'GRAPH' || profile.kind === 'SETTLEMENT' ? null : spec.inputSchema;
+  requireValue(profile.payloadContract === schema, 'Request profile schema differs from its declared shape.');
+}
+export function draftSourceIds(profile: RequestProfile, payload: JsonRecord): string[] {
+  if (profile.kind === 'SETTLEMENT') return [];
+  const list = (value: Json | undefined): string[] => {
+    requireValue(Array.isArray(value) && value.length > 0 && value.length <= 1000, 'Request needs bounded source observation identities.');
+    return value.map(identifier);
+  };
+  let ids: string[];
+  if (profile.kind === 'OPERATIONAL' || profile.kind === 'CATALOG_INPUT') {
+    ids = list(payload.inputObservationIds);
+    requireValue(new Set(ids).size === ids.length, 'Request needs unique inputObservationIds.');
+  } else if (profile.kind === 'COVARIANCE') ids = list(record(payload.input).sourceObservationIds);
+  else if (profile.kind === 'AFFINE') {
+    requireValue(Array.isArray(payload.constraints), 'Affine constraints must be a collection.');
+    ids = [...list(record(payload.covariance).sourceObservationIds), ...payload.constraints.flatMap(row => list(record(row).sourceObservationIds))];
+  } else {
+    const graph = record(payload.graph);
+    requireValue(Array.isArray(graph.nodes) && Array.isArray(graph.edges), 'Graph nodes and edges must be collections.');
+    ids = [...graph.nodes, ...graph.edges].flatMap(row => list(record(row).sourceObservationIds));
+    if (payload.binding !== undefined) ids.push(...list(record(payload.binding).sourceObservationIds));
+  }
+  return [...new Set(ids)].sort();
 }

@@ -6,10 +6,10 @@ x-build-proxy: &build-proxy
   NO_PROXY: ${NO_PROXY:-}
   NPM_CONFIG_REGISTRY: ${PILOT_NPM_REGISTRY:-https://registry.npmjs.org/}
   NPM_CONFIG_REPLACE_REGISTRY_HOST: ${PILOT_NPM_REPLACE_REGISTRY_HOST:-never}
-  NODE_IMAGE: ${PILOT_NODE_BASE_IMAGE:-node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d}
-  PYTHON_IMAGE: ${PILOT_PYTHON_BASE_IMAGE:-python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c}
+  NODE_IMAGE: ${PILOT_NODE_BASE_IMAGE:-node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf}
+  PYTHON_IMAGE: ${PILOT_PYTHON_BASE_IMAGE:-python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e}
   RUST_IMAGE: ${PILOT_RUST_BASE_IMAGE:-rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be}
-  JULIA_IMAGE: ${PILOT_JULIA_BASE_IMAGE:-julia:1.13.2-bookworm@sha256:7e2b2359be87df80d90cdd3190ca9c9b4c81f3699f1c60f8d22694f43a499a3a}
+  JULIA_IMAGE: ${PILOT_JULIA_BASE_IMAGE:-julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e}
 
 x-build-secrets: &build-secrets
   - proxy_ca
@@ -105,7 +105,7 @@ services:
         NPM_CONFIG_REGISTRY: ${PILOT_NPM_REGISTRY:-https://registry.npmjs.org/}
         NPM_CONFIG_REPLACE_REGISTRY_HOST: ${PILOT_NPM_REPLACE_REGISTRY_HOST:-never}
         NODE_IMAGE: ${TWIN_NODE_BASE_IMAGE:-node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8}
-        NGINX_IMAGE: ${TWIN_NGINX_BASE_IMAGE:-nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6}
+        NGINX_IMAGE: ${TWIN_NGINX_BASE_IMAGE:-nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6}
         VITE_TWIN_PROVIDER: platform
         VITE_PLATFORM_TWIN_URL: /api/pilot/twin
         VITE_TWIN_TENANT_ID: ${PILOT_TENANT_ID:-pilot-huron-south}
@@ -124,7 +124,7 @@ services:
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     healthcheck:
-      test: [CMD, wget, -qO-, http://127.0.0.1:8080/health]
+      test: [CMD, wget, -Y, "off", -qO-, http://127.0.0.1:8080/health]
       interval: 15s
       timeout: 5s
       retries: 4
@@ -179,13 +179,14 @@ services:
   twin-auth-session:
     image: ${PILOT_TWIN_SESSION_IMAGE:-redis:7.4.6-alpine@sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98}
     restart: unless-stopped
+    user: "999:1000"
     command: [redis-server, --save, "", --appendonly, "no", --protected-mode, "no"]
     networks: [identity]
     mem_limit: 128m
     cpus: 0.25
     pids_limit: 64
     read_only: true
-    tmpfs: [/data]
+    tmpfs: ["/data:uid=999,gid=1000,mode=0700"]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     healthcheck:
@@ -270,7 +271,7 @@ services:
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     healthcheck:
-      test: [CMD, wget, -qO-, http://127.0.0.1:9000/status]
+      test: [CMD, wget, -Y, "off", -qO-, http://127.0.0.1:9000/status]
       interval: 5s
       timeout: 5s
       retries: 20

@@ -1,9 +1,14 @@
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 export type JsonRecord = { [key: string]: Json };
+export type RequestProfile = {
+  contract: 'pilot.compute-request-profile.v1';
+  kind: 'OPERATIONAL' | 'CATALOG_INPUT' | 'COVARIANCE' | 'AFFINE' | 'GRAPH' | 'SETTLEMENT';
+  payloadContract: string | null; requiresRequestEvidence: boolean;
+};
 export type InstrumentSpec = {
   id: string; version: string; runtime: string; inputSchema: string; outputSchema: string;
   sourceDigest: string; entrypoint: string; outputAdmission: 'UNADMITTED'; network: string;
-  resources: JsonRecord; libraries: JsonRecord;
+  resources: JsonRecord; libraries: JsonRecord; requestProfile?: RequestProfile;
 };
 export type Catalog = {
   contract: 'instrumentation.local-catalog.v1'; tenantId: string;
@@ -36,7 +41,7 @@ export type NumericView = {
 export type ComputeDraft = {
   contractId: string; contractVersion: string; idempotencyKey: string; payload: JsonRecord;
   sourceEvidence: { observationId: string; observationDigest: string }[];
-  requestObservationId: string;
+  requestObservationId: string; requiresRequestEvidence?: boolean;
 };
 export type ReadResult = { value: Json; readReceiptHash: string | null; resultDigest: string | null; sourceReadReceiptHash?: string | null; responseCanonicalDigest?: string | null; surface?: string | null };
 export type NoaaRequestContext = {

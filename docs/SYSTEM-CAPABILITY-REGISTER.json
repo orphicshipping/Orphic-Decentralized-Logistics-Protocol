@@ -6365,7 +6365,7 @@
   },
   "activeIntegrationSlot": {
     "owner": "root",
-    "scope": "T14 exact observation serving and durable authenticated denial custody",
+    "scope": "T14 read/refusal closure and public method-profile integration; current physical image qualification pending",
     "baseline": "Missing at e7dcc42",
     "requiredBeforeUpdating": [
       "Actual source/schema changes",
@@ -6380,7 +6380,10 @@
       "docs/evidence/local-encrypted-restore-gate-2026-10-27.json",
       "docs/evidence/local-process-guardian-2026-10-27.json",
       "docs/SECURITY-AUDIT-2026-10-27.md",
-      "docs/evidence/local-read-security-verification-2026-10-27.json"
+      "docs/evidence/local-read-security-verification-2026-10-27.json",
+      "docs/PUBLIC-COMPUTE-PROFILES.md",
+      "docs/LOCAL-IMAGE-QUALIFICATION.md",
+      "docs/evidence/local-release-source-verification-2026-10-28.json"
     ],
     "status": "locally_qualified",
     "schemaVersion": "0009",
@@ -6405,10 +6408,11 @@
     "followUpFindings": [
       {
         "id": "PUBLIC-METHOD-PROFILES",
-        "status": "confirmed_gap",
+        "status": "closed_local_source_and_api",
         "catalogMethods": 99,
-        "publiclyAdmittedMethods": 93,
-        "missing": [
+        "publiclyAdmittedMethods": 99,
+        "required": "Explicit exact request custody, complete lineage and fixed native-input projections; advanced workbench must select declared request profiles.",
+        "previouslyMissing": [
           "adapter.stac.pydantic",
           "spatial.rtree",
           "projection.corridor-delay.julia",
@@ -6416,7 +6420,13 @@
           "registration.rigid-correlated",
           "replay.recorded-multimodal"
         ],
-        "required": "Explicit exact request custody, complete lineage and fixed native-input projections; advanced workbench must select declared request profiles."
+        "remaining": "Actual browser submissions through the corrected immutable image set remain a distinct release gate.",
+        "evidence": [
+          "docs/evidence/local-public-profile-author-2026-10-27.json",
+          "docs/evidence/local-public-profile-review-2026-10-27.json",
+          "docs/evidence/local-output-identity-verification-2026-10-27.json",
+          "docs/evidence/local-release-source-verification-2026-10-28.json"
+        ]
       },
       {
         "id": "FRONTEND-DEPENDENCIES",
@@ -6442,6 +6452,13 @@
         "docs/studies/ADDITIONAL-GEOSPATIAL-SOURCE-INTAKE.md"
       ],
       "scope": "Source review only; no Bevy renderer, donor queue, external tool runner or generic MCP execution transplanted."
+    },
+    "physicalImageQualification": {
+      "status": "pending_corrected_clean_source_build",
+      "rejectedSource": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+      "evidence": "docs/evidence/local-rejected-images-6ccd94b.json",
+      "corrections": "docs/LOCAL-IMAGE-QUALIFICATION.md",
+      "limits": "No physical image pass is inferred from host/API tests; original rejected image findings and startup failures retained."
     }
   },
   "localDependencyQueue": [

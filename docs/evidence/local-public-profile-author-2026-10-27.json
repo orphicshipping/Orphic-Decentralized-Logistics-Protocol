@@ -1,0 +1,140 @@
+{
+  "contract": "orphic.catalog-public-integration-verification.v1",
+  "createdAt": "2026-10-27T23:14:53.075452+00:00",
+  "baselineCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+  "dirtyTree": true,
+  "scope": "New public profiles for six existing catalog kernels; all99 exact public identities; existing93 API formats preserved. Shared authority, SQL, Docker/release, dependency manifests and .next builds were not changed by this task.",
+  "implementationFiles": {
+    "platform/industrial-data-platform/src/pilot/catalog-request-profile.ts": "aa7e02c2da38e6bf434e17e58f31473679915437024110c94a7e131d67461bb7",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "c07b6f15f92bc198ec9a87fb1c5dfdc4409322a9e48ca70757047ed2715f1cb1",
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "87149879fd3b6dc0fa9c041fc58971b3a64c7a1fe0833ad8be709d8f1d294798",
+    "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts": "b31c0a44c020088a8ed8c437dd77c0b6dffb08f6126fe01079ce34dc43a46c10",
+    "platform/industrial-data-platform/tests/catalog-public-fixture.ts": "2a43e0725c49d6e318273673bc35d59127e1911d17e3adda0571d6f21f39a2c2",
+    "platform/industrial-data-platform/tests/catalog-public-request.test.ts": "b71b6a0ae235c04d430671f2282d7f93fb80a69354b88b615b6f11756182c70f",
+    "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts": "c65fdb991320b90fda599a81c7496493ee297655570ed68667c69a55aa211778",
+    "platform/industrial-data-platform/tests/governed-compute-api.test.ts": "a4855a22ed9e68d38e3f3cbcdc30b8437d99be0ac3afb3efb5e456743a32392c",
+    "src/instrumentWorkbench/types.ts": "761f7263755bb0345f6dd938dc77f1a364f6aa247b14108b9d942e4ce49acbf0",
+    "src/instrumentWorkbench/request-profile.ts": "ee8dcbf174973c197abf9b63ce907e5cf6a0fe21ad64211edca0dcb2ba86c841",
+    "src/instrumentWorkbench/model.ts": "b4285c92654b13c988d1b3b648adf614e5156675a5471e1d74a22575ed3a0672",
+    "src/instrumentWorkbench/api.ts": "5cc68e58ffaca6a39f1063784c37aa39a47a38f680536523d67b74fc56aa1363",
+    "src/instrumentWorkbench/main.ts": "107e664d4725d39c516254ded63d9cbeaf4d602ecabf0771e51bbd9ccedf6f5f",
+    "tests/instrument-workbench.test.mjs": "f98a66a80c101f5138e3baebb09cd10e21c68ff2dc8769d4739c9fd25e0da18c"
+  },
+  "publicRequest": {
+    "schema": "pilot.catalog-input.v1",
+    "fields": [
+      "contract",
+      "tenantId",
+      "inputObservationIds",
+      "input"
+    ],
+    "requiresExactRetainedRequest": true,
+    "nativeInputProjection": "Only fixed wrapper.input reaches existing native kernel; same projection binds supervisor validation. Existing native CLI requests remain supported.",
+    "stacSource": "Exactly one retained pilot.stac-document-claim.v1 matching feature/sourceUrl/sourceDigest; provider authenticity is not established."
+  },
+  "counts": {
+    "catalog": 99,
+    "governedPublicIdentities": 99,
+    "profiles": {
+      "OPERATIONAL": 88,
+      "CATALOG_INPUT": 6,
+      "COVARIANCE": 1,
+      "AFFINE": 1,
+      "GRAPH": 2,
+      "SETTLEMENT": 1
+    }
+  },
+  "verification": [
+    {
+      "name": "before implementation",
+      "tests": 7,
+      "passed": 0,
+      "failed": 7,
+      "log": "/tmp/orphic-catalog-public-before.log",
+      "scope": "Catalog99/public93 mismatch and all six public preparation403 refusals."
+    },
+    {
+      "name": "unsupported cost coverage before correction",
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "log": "/tmp/orphic-cost-coverage-before.log",
+      "scope": "Unsupported coverage was accepted as complete; public profile now refuses unknown/null/absent enum."
+    },
+    {
+      "name": "final source focused admission/custody/zero/coverage and old API regression",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-catalog-adjacent-final.log"
+    },
+    {
+      "name": "final source actual owned Docker direct-route qualification",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-catalog-public-e2e-final.log",
+      "scope": "Six kernels plus zero-volume cost, signed route Requests/JWKS, real PostgreSQL16.10 API+runtime logins, exact cost reservation+atomic audit, actual guarded Python/Rust/Julia and isolated Node, encrypted SeaweedFS3.97 retention/outbox, governed allowed/denied reads. Containers/network/database/buckets removed. Synthetic image bindings are not physical image identity evidence."
+    },
+    {
+      "name": "neighboring native/runtime/operations regression",
+      "tests": 135,
+      "passed": 135,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-catalog-native-regression.log",
+      "scope": "All96 Node fixtures, all88 operational retained/in-memory queue/isolation integration, native request binding and forged outputs. This broad suite preceded only the final3-line unsupported-cost-coverage restriction; final18focused and8Docker checks qualify that final change. Suites overlap; do not add counts."
+    },
+    {
+      "name": "frontend model/API/control regression",
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-profile-front-final.log"
+    },
+    {
+      "name": "final backend TypeScript",
+      "exitCode": 0,
+      "log": "/tmp/orphic-catalog-types-final.log"
+    },
+    {
+      "name": "final owned ESLint",
+      "exitCode": 0,
+      "log": "/tmp/orphic-catalog-lint-final.log"
+    },
+    {
+      "name": "final frontend TypeScript",
+      "exitCode": 0,
+      "log": "/tmp/orphic-profile-front-types-final.log"
+    },
+    {
+      "name": "git diff check",
+      "exitCode": 0
+    }
+  ],
+  "logSha256": {
+    "/tmp/orphic-catalog-public-before.log": "4fcf80f03cde81bfd2e3f90b65a1dc0975345450b98ab52edf2bf01e78ebde3f",
+    "/tmp/orphic-cost-coverage-before.log": "e9fe47557c1866986bcc45607893adc42c0dfd5106579c85c1c1e3fc7c155a5d",
+    "/tmp/orphic-catalog-adjacent-final.log": "b2fbf9bde7fa1f9e3f12e23b213350a378c2509f3725a86d79e0f6ff9d18f059",
+    "/tmp/orphic-catalog-public-e2e-final.log": "049c6e12b1822730e07c8528b302d5ba4615e23a78fe156d079aca2f2a693597",
+    "/tmp/orphic-catalog-native-regression.log": "11f777cbddea879834e09aaa2ca17a566d902e22f3f47aab638bca9b9d222cfa",
+    "/tmp/orphic-profile-front-final.log": "65045f1a74e06bdfb2bf69a01c2942674425862dbcf77473097fa9739f4e49ea",
+    "/tmp/orphic-catalog-types-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-catalog-lint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-profile-front-types-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "harnessCorrections": [
+    "First owned Docker network was internal and did not publish loopback ports; changed only owned fixture network to normal bridge with loopback publication.",
+    "Initial runtime-role fixture called private complete/fail functions; retained production ACLs and corrected harness to exact maximum-cost reservation plus completeWithAudit/failWithAudit.",
+    "Initial zero-volume supervisor check still used nonempty outputIds before its zero exception; regression isolated and fixed without changing pure cost or weakening positive-volume validation."
+  ],
+  "limits": [
+    "Final Docker proof is direct source route-handler execution, not compiled HTTP. PILOT_CATALOG_PUBLIC_COMPILED=true supports a separate rerun through a freshly rebuilt .next; not executed by this task.",
+    "No frontend browser/production build or full immutable image qualification was performed by this task. Root owns combined builds/image gates.",
+    "No provider authenticity, source admission, physical model fitness, live commercial deployment or whole-system100% qualification is established.",
+    "Existing replay-comparison API remains scoped to operational methods; each newly public kernel can be explicitly submitted as a fresh governed invocation."
+  ]
+}

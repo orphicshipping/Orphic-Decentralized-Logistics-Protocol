@@ -1,0 +1,63 @@
+{
+  "contract": "orphic.frontend-output-identity-verification.v1",
+  "createdAt": "2026-10-27T23:28:44.156546+00:00",
+  "implementationFiles": {
+    "src/instrumentWorkbench/model.ts": "651a7de9d231751e1433b60447b6d43fe7ae5572d792d62cfd0e8eb354eef3ee",
+    "tests/instrument-workbench.test.mjs": "f1b04962b9e58fabde8975f62b5264660bfbfdfdd199aa2260f211c032114a21"
+  },
+  "scope": "Only frontend inspection output identity validation and its tests. Strict job/transformation/source selectors unchanged. Backend kernels/profiles, .next, Docker and release files untouched.",
+  "outputIdentityProfile": {
+    "maxCombinedCount": 1000,
+    "successfulMinimumCombinedCount": 1,
+    "maxStringLengthUtf16": 512,
+    "trimmed": true,
+    "refusedControlProfile": "U+0000\u2013U+001F and U+007F, matching normalizeComputeOutputIds",
+    "withinAndAcrossKindsUnique": true,
+    "interpretation": "Opaque data preserved in original order, never a URL, command, path or HTML."
+  },
+  "verification": [
+    {
+      "name": "new regressions before fix",
+      "tests": 3,
+      "failed": 3,
+      "scope": "Valid opaque strings rejected,1000 outputs rejected, typed output overlap incorrectly accepted.",
+      "log": "/tmp/orphic-output-identity-front-before.log"
+    },
+    {
+      "name": "workbench/control focused",
+      "tests": 37,
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-output-identity-front-after.log"
+    },
+    {
+      "name": "full frontend",
+      "tests": 373,
+      "passed": 373,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-output-identity-front-full.log"
+    },
+    {
+      "name": "frontend TypeScript",
+      "exitCode": 0,
+      "log": "/tmp/orphic-output-identity-front-types.log"
+    },
+    {
+      "name": "git diff check",
+      "exitCode": 0
+    }
+  ],
+  "logSha256": {
+    "/tmp/orphic-output-identity-front-before.log": "d0ec05c26ce866e620b01ef6e7bb1b1588a702aa9c20f1d7e2a9727d85f50129",
+    "/tmp/orphic-output-identity-front-after.log": "121d6a8fb955d6b5bb8c0559d05b89b7a18b398bea5540bcfb4f992dc5d6a218",
+    "/tmp/orphic-output-identity-front-full.log": "048b91f4115f37c7391f582773c0cb5dac5646ac74d41bd024dfb0df4fcd17b6",
+    "/tmp/orphic-output-identity-front-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": [
+    "Suites overlap; do not sum their counts.",
+    "This is model/API validation and frontend regression evidence, not a new browser/rendering/build certificate.",
+    "This supersedes the frontend model/test hashes in /tmp/orphic-catalog-public-verification.json; backend source from that task remains frozen."
+  ]
+}

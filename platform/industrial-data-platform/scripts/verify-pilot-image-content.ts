@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
+import { scalingTransformationCatalog } from "../src/scaling/catalog"
 
 type ImageName = "app" | "node" | "python" | "rust" | "julia" | "twin"
 type ImageLock = {
@@ -35,11 +36,20 @@ function main(): void {
     if (leaked.length) throw new Error(`${name} image contains forbidden development paths: ${leaked.join(", ")}`)
     const required = name === "app" ? appFiles() : name === "twin" ? twinFiles() : workerFiles(name)
     run(image, required.map((file) => `test -r ${shellPath(file)}`).join(" && "))
+    const workerImage = name === "node" || name === "python" || name === "rust" || name === "julia"
+    if (workerImage) run(image, required.map(file => `test -r ${shellPath(file)}`).join(" && "), "10002:10002")
     const user = execFileSync("docker", ["image", "inspect", "--format", "{{.Config.User}}", image], { encoding: "utf8" }).trim()
     if (user !== "app" && user !== "10001:10001" && user !== "10001" && !(name === "twin" && user === "101")) throw new Error(`${name} image has unexpected runtime user ${user || "root"}.`)
-    const guardian = name === "node" || name === "python" || name === "rust" || name === "julia"
-      ? JSON.parse(run(image, 'TSX_DISABLE_CACHE=1 node --import tsx --input-type=module -e \'import { processGuardianCommand } from "./src/pilot/process-guardian.ts"; const command=processGuardianCommand(); console.log(JSON.stringify({sourceBound:true,nativeProbe:"passed",file:command.file}));\'')) as { sourceBound: boolean; nativeProbe: string; file: string }
+    // Runtime execution uses fixed installed providers. Global package-manager
+    // payloads are build tools and must not enlarge the deployed attack surface.
+    if (name !== "twin") run(image, ["/usr/local/lib/node_modules/npm", "/usr/local/lib/node_modules/corepack",
+      "/usr/local/bin/npm", "/usr/local/bin/npx", "/usr/local/bin/corepack", "/usr/local/bin/yarn", "/usr/local/bin/yarnpkg"]
+      .map(file => `test ! -e ${shellPath(file)}`).join(" && "))
+    const guardian = workerImage
+      ? JSON.parse(run(image, 'TSX_DISABLE_CACHE=1 node --import tsx --input-type=module -e \'import { processGuardianCommand } from "./src/pilot/process-guardian.ts"; const command=processGuardianCommand(); console.log(JSON.stringify({sourceBound:true,nativeProbe:"passed",file:command.file}));\'', "10002:10002")) as { sourceBound: boolean; nativeProbe: string; file: string }
       : null
+    const sourceBindings = name === "twin" ? null : verifyCatalogSources(image,
+      scalingTransformationCatalog(root).filter(spec => name === "app" || spec.runtime === name), name === "app")
     return {
       name,
       image,
@@ -48,7 +58,10 @@ function main(): void {
       topLevelDigest: createHash("sha256").update(`${entries.join("\n")}\n`).digest("hex"),
       requiredFiles: required,
       forbiddenPathsAbsent: true,
+      runtimePackageManagersAbsent: name === "twin" ? null : true,
+      kernelUidReadable: workerImage ? 10002 : null,
       processGuardian: guardian,
+      sourceBindings,
     }
   })
   const evidence = {
@@ -71,7 +84,7 @@ function main(): void {
 }
 
 function appFiles(): string[] {
-  return ["/app/server.js", "/app/package.json", "/app/.next/static", "/app/public",
+  return ["/app/server.js", "/app/package.json", "/app/runtime-bundle.json", "/app/.next/static", "/app/public",
     "/app/src/pilot/operations-compute.ts", "/app/src/platform/control-protocol-systems.ts",
     "/app/src/app/api/pilot/replay/route.ts", "/app/src/app/api/pilot/acquire/route.ts", "/app/python/stac_observation.py",
     "/app/rust/spatial-index/src/main.rs", "/app/julia/corridor_delay.jl"]
@@ -101,16 +114,32 @@ function workerFiles(name: Exclude<ImageName, "app" | "twin">): string[] {
   return files.sort()
 }
 
-function run(image: string, command: string): string {
+function run(image: string, command: string, user?: string): string {
   return execFileSync("docker", [
     "run", "--rm", "--network", "none", "--read-only",
     "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
+    ...(user ? ["--user", user] : []),
     "--entrypoint", "/bin/sh", image, "-eu", "-c", command,
   ], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 })
 }
 
 function lines(value: string): string[] {
   return value.split("\n").map((line) => line.trim()).filter(Boolean)
+}
+
+function verifyCatalogSources(image: string, sources: Array<{ id: string; version: string; entrypoint: string; sourceDigest: string }>, manifest: boolean): unknown {
+  const bindings = sources.map(({ id, version, entrypoint, sourceDigest }) => ({ id, version, entrypoint, sourceDigest }))
+  const encoded = Buffer.from(JSON.stringify(bindings)).toString("base64")
+  const program = `const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+const expected=JSON.parse(Buffer.from("${encoded}","base64").toString("utf8"));
+${manifest ? 'const manifest=JSON.parse(fs.readFileSync("/app/runtime-bundle.json","utf8"));if(manifest.contract!=="pilot.standalone-bundle.v1"||manifest.developmentCorpusIncluded!==false||JSON.stringify(manifest.catalogSources)!==JSON.stringify(expected))throw Error("Runtime manifest differs from current catalog.");' : ""}
+for(const source of expected){const actual=crypto.createHash("sha256").update(fs.readFileSync(path.join("/app",source.entrypoint))).digest("hex");if(actual!==source.sourceDigest)throw Error("Runtime source identity differs: "+source.id);}
+console.log(JSON.stringify({catalogMethods:expected.length,exactSourceBytes:true,result:"passed"}));`
+  return JSON.parse(run(image, `node -e ${shellLiteral(program)}`, manifest ? undefined : "10002:10002"))
+}
+
+function shellLiteral(value: string): string {
+  return `'${value.replace(/'/g, `'\\''`)}'`
 }
 
 function shellPath(value: string): string {

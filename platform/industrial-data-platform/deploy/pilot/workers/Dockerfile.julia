@@ -1,5 +1,5 @@
-ARG NODE_IMAGE=node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
-ARG JULIA_IMAGE=julia:1.13.2-bookworm@sha256:7e2b2359be87df80d90cdd3190ca9c9b4c81f3699f1c60f8d22694f43a499a3a
+ARG NODE_IMAGE=node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+ARG JULIA_IMAGE=julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
 ARG RUST_IMAGE=rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
 FROM ${NODE_IMAGE} AS node
 FROM ${RUST_IMAGE} AS guardian
@@ -36,6 +36,7 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/; \
     rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces; \
     chown -R 10001:10001 /app /opt/julia-depot; \
+    chmod -R a=rX /app /opt/julia-depot; \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 
 USER 10001:10001

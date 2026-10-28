@@ -326,7 +326,7 @@ test("compute status redacts payload and retained results are bound to the compl
     (error: unknown) => isFoundationError(error) && error.code === "compute-result-integrity",
   )
   assert.throws(
-    () => governedComputeJobView(computeJob({ contractId: "cost.volume-breakpoint", contractVersion: "cost.volume-breakpoint.v1" })),
+    () => governedComputeJobView(computeJob({ contractId: "not-a-registered-method", contractVersion: "unregistered.v1" })),
     (error: unknown) => isFoundationError(error) && error.code === "compute-contract" && error.http === 403,
   )
   assert.throws(

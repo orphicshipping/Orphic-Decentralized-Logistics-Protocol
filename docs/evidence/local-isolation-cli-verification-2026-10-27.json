@@ -1,0 +1,38 @@
+{
+  "contract": "pilot.isolation-cli-local-fix.v1",
+  "generatedAt": "2026-10-27T23:04:50.214059+00:00",
+  "result": "passed-bounded",
+  "actualPostgresTests": {
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0
+  },
+  "affectedScalingStaticTests": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "implementationHashes": {
+    "scripts/verify-pilot-isolation.sh": "5334b2f4aeb049a24e96cdacdfa362ad38351cd84955b2ac25b70ebae6222b8d",
+    "scripts/verify-pilot-postgres-restore.sh": "057a71665a30a0180867a853a5e49b2bf109ca536031b1185e6f942180776806",
+    "tests/isolation-script-current.test.ts": "aaa36f2928ee34eee33412e44a5126300bef4c7f47e128c1f24ca895ebf41569",
+    "tests/scaling.test.ts": "61ae930332e0f17a1288f74c33c8e1cc73698995dedae02bc420aa234ed4dc54"
+  },
+  "logHashes": {
+    "/tmp/orphic-isolation-script-red-clean.log": "eafcf649a720edd3de40531ada2c212b8d0f4d7c628a5ba17ea866b9af5d57b0",
+    "/tmp/orphic-isolation-script-current-final.log": "40ae241422b8fb2e06aab9ba393031389b2f530883688ecc8d5d0af582842273",
+    "/tmp/orphic-isolation-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-isolation-scaling-static.log": "1ff0915607ed15c4330fc72ab9049d63d3c75a6ab58fc42393b75aec0e03120b",
+    "/tmp/orphic-isolation-tsc.log": "b8df3ca22055304f461c0ec91080da0da9beae7baf64e8cb73155c6a1ac2def8"
+  },
+  "sourceBeforeFailure": "pilot_api retains an unapproved scale_runtime function capability",
+  "unchangedTransactionalProbes": true,
+  "unchangedV5Receipt": true,
+  "sharedRuntimePasswordsChanged": false,
+  "limits": [
+    "The actual shell script and SQL execute against disposable real PostgreSQL, with only Docker container transport replaced by a fixed test shim. This does not qualify deployed Compose networking.",
+    "Full TypeScript run at this checkpoint was blocked by unowned catalog-public-e2e.test.ts ProcessEnv typing errors. Owned ESLint, bash syntax, diff and affected schema check passed."
+  ]
+}

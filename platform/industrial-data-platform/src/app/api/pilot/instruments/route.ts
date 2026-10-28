@@ -9,6 +9,7 @@ import { scalingTransformationCatalog } from "@/scaling/catalog"
 import { PostgresComputeStore } from "@/scaling/postgres"
 import { requirePilotRead } from "@/pilot/read-policy"
 import { withDeniedRead } from "@/pilot/read-denial"
+import { computeRequestProfile } from "@/pilot/catalog-request-profile"
 
 export const dynamic = "force-dynamic"
 
@@ -27,6 +28,7 @@ async function inspect(request:Request) {
       id: item.id, version: item.version, runtime: item.runtime, entrypoint: item.entrypoint,
       inputSchema: item.inputSchema, outputSchema: item.outputSchema, sourceDigest: item.sourceDigest,
       network: item.network, libraries: item.libraries, resources: item.resources, outputAdmission: item.outputAdmission,
+      requestProfile: computeRequestProfile(item.id, item.inputSchema),
     }))
     const systems = [...CONTROL_PROTOCOL_SYSTEMS, ...NATIVE_DOMAIN_SOURCES, ...FREIGHT_MARITIME_SOURCES]
     const body = {

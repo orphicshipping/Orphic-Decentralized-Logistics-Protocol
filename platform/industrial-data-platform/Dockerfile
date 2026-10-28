@@ -1,4 +1,4 @@
-ARG NODE_IMAGE=node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+ARG NODE_IMAGE=node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
 
 FROM ${NODE_IMAGE} AS dependencies
 ARG NPM_CONFIG_REGISTRY
@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
 
 FROM dependencies AS build
 COPY . .
-RUN npm run build
+RUN npm run build && node --import tsx scripts/prepare-pilot-standalone.ts
 
 FROM ${NODE_IMAGE} AS runtime
 WORKDIR /app
@@ -26,7 +26,9 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
     PORT=4317
-RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/public ./public

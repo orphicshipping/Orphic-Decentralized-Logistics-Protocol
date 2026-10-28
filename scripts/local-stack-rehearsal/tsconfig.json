@@ -1,0 +1,11 @@
+{
+  "extends": "../../platform/industrial-data-platform/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false,
+    "types": ["node"],
+    "typeRoots": ["../../platform/industrial-data-platform/node_modules/@types"]
+  },
+  "include": ["../rehearse-local-image-stack.ts"],
+  "exclude": []
+}

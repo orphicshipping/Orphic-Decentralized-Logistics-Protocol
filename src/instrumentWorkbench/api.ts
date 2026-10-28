@@ -63,12 +63,15 @@ export class InstrumentApi {
     requireValue(receipt.observationId === observation.id, 'Retention response observation identity mismatch.');
     return receipt;
   }
-  async submit(draft: ComputeDraft, requestReceipt: SourceReceipt): Promise<JsonRecord> {
-    requireValue(draft.payload.tenantId === this.tenantId && requestReceipt.observationId === draft.requestObservationId, 'Retained request identity mismatch.');
+  async submit(draft: ComputeDraft, requestReceipt?: SourceReceipt): Promise<JsonRecord> {
+    requireValue(draft.payload.tenantId === undefined || draft.payload.tenantId === this.tenantId, 'Retained request identity mismatch.');
+    const needsRequest = draft.requiresRequestEvidence !== false;
+    if (needsRequest) requireValue(requestReceipt?.observationId === draft.requestObservationId, 'Retained request identity mismatch.');
+    else requireValue(requestReceipt === undefined, 'This legacy method does not accept a retained request snapshot.');
     return record((await this.request('/api/pilot/compute', 'POST', null, {
       contractId: draft.contractId, contractVersion: draft.contractVersion, idempotencyKey: draft.idempotencyKey,
       payload: draft.payload, sourceEvidence: draft.sourceEvidence,
-      requestEvidence: { observationId: requestReceipt.observationId, observationDigest: requestReceipt.observationDigest },
+      ...(needsRequest ? { requestEvidence: { observationId: requestReceipt!.observationId, observationDigest: requestReceipt!.observationDigest } } : {}),
     })).value);
   }
   private async request(path: string, method: 'GET' | 'POST', purpose: string | null, body?: Json): Promise<ReadResult> {

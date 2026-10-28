@@ -69,12 +69,20 @@ The [independent scoped review](SECURITY-AUDIT-2026-10-27.md) closed seven valid
 
 The task overlay is now **13 completed locally, 12 partial, 5 latent and 7 requiring initiation**. The [current system map](CURRENT-STATE.md) and [category/language/gate/pipeline register](SYSTEM-CAPABILITY-REGISTER.md) separate baseline evidence from this closure. Ten additional unique Rust/spatial/geospatial archives received source review; four oversized uploads remain unreviewed at the transfer tool's 32 MiB limit. Source review does not install or qualify those donor runtimes.
 
+## Public compute profiles and release corrections — 28 October 2026
+
+The [public request profiles](PUBLIC-COMPUTE-PROFILES.md) close the catalog/public API mismatch: all 99 identities now have a supported public submission format. Six fixed adapters preserve exact retained request/source custody and unchanged native inputs; the workbench selects their declared profiles. A separately retained STAC claim remains a supplied claim, not provider authentication. Opaque output IDs render as literal display data while job/source selectors retain their strict grammar. Independent review reproduced and then rechecked that output-ID correction.
+
+[Combined source verification](evidence/local-release-source-verification-2026-10-28.json) preserves the full conditional backend run: 1,155 tests, 1,154 passed, one failed, zero skipped. The sole failure was a stale deployment test assertion about base-image tags; its corrected exact-pin checks passed all 14 tests in the affected suite. No production code changed after that run. Actual compiled HTTP public-adapter and encrypted Docker restore checks ran in that full run. Frontend tests passed 373 with zero skips, and the five-entry production build, backend TypeScript and full lint passed. These suites overlap and are not added together.
+
+The earlier six-image set from `6ccd94b` was rejected for development-corpus inclusion, UID 10002 read permissions and HIGH/CRITICAL scanner findings. Its four stack startup attempts did not qualify a browser-to-worker path. The corrected source curates the standalone API bundle before its final image layer, verifies all 99 exact kernel entrypoint bytes, removes runtime package managers, repairs worker readability and pins newer base images. The isolation CLI also now checks current schema/role capabilities; 22 actual PostgreSQL checks passed, including deliberate privilege damage. See [image qualification](LOCAL-IMAGE-QUALIFICATION.md) for the remaining physical checks. Source corrections do not establish an image pass.
+
 ## Next local queue
 
 Advance this list sequentially. Keep completed primitives distinct from a working durable integration; retain failures and explicit limitations instead of converting them into green status.
 
 1. Qualify the current coherent physical image set, worker containment and supervised browser-to-worker/storage path; retain current scan/SBOM and local fault/load/recovery evidence (T01/T07/T09/T10).
-2. Close the six-method public compute/profile gap: catalog 99 versus public API 93, plus advanced workbench request-profile assumptions. Preserve native schemas and retained request/source custody.
+2. Retain the actual image-stack browser proof for the six newly supported public profiles; the source/API profile gap is closed locally.
 3. Fenced acquisition scheduling/checkpoints and bounded retry/backpressure (T15).
 4. Semantic workflow handoffs and retained per-step successes/failures (T17).
 5. Continuous local telemetry intake, query/retention and alert-delivery rehearsal (T18).

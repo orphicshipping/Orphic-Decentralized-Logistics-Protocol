@@ -24,7 +24,7 @@ function main(): void {
   const results = runtimes.map((runtime) => {
     const stdout = execFileSync("docker", [
       "run", "--rm", "--network", "none", "--read-only", "--tmpfs", "/tmp",
-      "--security-opt", "no-new-privileges", "--cap-drop", "ALL", "--user", "10001:10001",
+      "--security-opt", "no-new-privileges", "--cap-drop", "ALL", "--user", "10002:10002",
       lock.images[runtime], "node", "--import", "tsx", "scripts/rehearse-pilot-runtime.ts", runtime,
     ], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 4 * 1024 * 1024 })
     return { image: lock.images[runtime], ...JSON.parse(stdout) as Record<string, unknown> }
@@ -34,7 +34,7 @@ function main(): void {
     generatedAt: new Date().toISOString(),
     release: lock.release,
     sourceCommit: head,
-    controls: { network: "none", readOnly: true, noNewPrivileges: true, capabilitiesDropped: "ALL", uid: 10001 },
+    controls: { network: "none", readOnly: true, noNewPrivileges: true, capabilitiesDropped: "ALL", uid: 10002, supervisorUid: 10001 },
     runtimes: results,
     admission: "UNADMITTED",
     authority: "synthetic-rehearsal-only",

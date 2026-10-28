@@ -203,3 +203,75 @@ test('facility projection refuses accessor/prototype and sparse collections with
  const symbol=facilityArtifact();symbol.result.views[0][Symbol('untrusted')]=true;assert.equal(facilityProjection(symbol),null);
  const large=facilityArtifact();large.result.views[0].bounds.max[0]=1e100;assert.equal(facilityProjection(large),null);
 });
+
+const profile=(kind,payloadContract,requiresRequestEvidence)=>({contract:'pilot.compute-request-profile.v1',kind,payloadContract,requiresRequestEvidence});
+test('catalog input profiles preserve native data and exact selected source custody without imposing native root fields',()=>{
+ const input={sourceDigest:'c'.repeat(64),feature:{id:'native-stac',properties:{amount:null,zero:0}}};
+ const nativeSpec={...spec,id:'adapter.stac.pydantic',version:'1.0.0',runtime:'python',inputSchema:'stac.feature.v1',requestProfile:profile('CATALOG_INPUT','pilot.catalog-input.v1',true)};
+ const payload={contract:'pilot.catalog-input.v1',tenantId:tenant,inputObservationIds:['obs-pilot-input'],input};
+ const draft=prepareDraft(nativeSpec,payload,tenant,[validateSource(source(),tenant)],'native-key','native-request');
+ assert.equal(draft.requiresRequestEvidence,true);assert.deepEqual(draft.payload.input,input);assert.equal('tenantId'in draft.payload.input,false);
+ assert.equal('inputObservationIds'in draft.payload.input,false);assert.equal(draft.payload.input.feature.properties.zero,0);assert.equal(draft.payload.input.feature.properties.amount,null);
+ assert.throws(()=>prepareDraft(nativeSpec,{...payload,contract:'stac.feature.v1'},tenant,[validateSource(source(),tenant)],'key','req'),/schema/);
+ assert.throws(()=>prepareDraft(nativeSpec,{...payload,tenantId:'foreign'},tenant,[validateSource(source(),tenant)],'key','req'),/tenant/);
+ const imported=catalog();imported.transformations=[nativeSpec];assert.equal(validateCatalog(imported,tenant).transformations[0].requestProfile.kind,'CATALOG_INPUT');
+ nativeSpec.requestProfile.requiresRequestEvidence=false;assert.throws(()=>validateCatalog(imported,tenant),/custody/);
+});
+
+test('legacy covariance, affine and graph editors select their actual lineage and omit unsupported request custody',async()=>{
+ const sources=[validateSource(source(),tenant)];
+ for(const [id,kind,payload]of[
+  ['uncertainty.covariance-propagate','COVARIANCE',{contract:'governed-covariance-propagation.request.v1',input:{sourceObservationIds:['obs-pilot-input']}}],
+  ['reconciliation.affine-exact','AFFINE',{contract:'governed-affine-reconciliation.request.v1',covariance:{sourceObservationIds:['obs-pilot-input']},constraints:[{sourceObservationIds:['obs-pilot-input']}]}],
+  ['graph.retrieve-bounded','GRAPH',{graph:{tenantId:tenant,nodes:[{sourceObservationIds:['obs-pilot-input']}],edges:[]},query:{}}],
+  ['graph.kernel-eligibility','GRAPH',{graph:{tenantId:tenant,nodes:[{sourceObservationIds:['obs-pilot-input']}],edges:[]},binding:{sourceObservationIds:['obs-pilot-input']}}],
+ ]){
+   const legacySpec={...spec,id,inputSchema:payload.contract??`${id}.request.v1`,requestProfile:profile(kind,kind==='GRAPH'?null:payload.contract,false)};
+   const draft=prepareDraft(legacySpec,payload,tenant,sources,'legacy-key','');assert.equal(draft.requiresRequestEvidence,false);
+   let submitted;const api=new InstrumentApi({tenantId:tenant,origin:'http://localhost',fetcher:async(_url,options)=>{submitted=JSON.parse(options.body);return Response.json({job:{id:'job-legacy'}});}});
+   await api.submit(draft);assert.equal(Object.hasOwn(submitted,'requestEvidence'),false);assert.deepEqual(submitted.payload,payload);
+   await assert.rejects(()=>api.submit(draft,source()),/does not accept/);
+ }
+});
+
+test('settlement editor retains the existing decision payload without inventing an external source list',()=>{
+ const legacySpec={...spec,id:'decision.settlement-capture',requestProfile:profile('SETTLEMENT',null,false)};
+ const payload={decision:{id:'case-1',observations:[{id:'embedded-source'}],admission:'UNADMITTED',production:'NO-GO'},settlement:{settlementId:'settlement-1'}};
+ const draft=prepareDraft(legacySpec,payload,tenant,[],'settlement-key','');assert.deepEqual(draft.payload,payload);assert.deepEqual(draft.sourceEvidence,[]);assert.equal(draft.requiresRequestEvidence,false);
+ assert.throws(()=>prepareDraft(legacySpec,payload,tenant,[validateSource(source(),tenant)],'settlement-key',''),/exactly match/);
+});
+
+test('opaque output identities preserve Unicode, slash, internal space and markup literally without becoming API selectors',async()=>{
+ const outputIds=['cost/42','cost 42','coût-42','📦/yard-42','<img src=x onerror=alert(1)>','https://opaque.example.test/not-a-fetch','a'.repeat(512)];
+ const reply=result();reply.job.outputArtifactIds=outputIds;reply.job.outputObservationIds=['obs/camera 42'];
+ const inspected=validateInspection(reply,tenant,{origin:'gateway',readReceiptHash:hash,resultDigest:hash});
+ assert.deepEqual(inspected.job.outputArtifactIds,outputIds);assert.deepEqual(inspected.job.outputObservationIds,['obs/camera 42']);
+ const calls=[];const api=new InstrumentApi({tenantId:tenant,origin:'https://workbench.example',fetcher:async(url,options)=>{calls.push({url:String(url),method:options.method});return Response.json(reply,{headers:{'x-read-receipt-hash':hash,'x-result-digest':hash}});}});
+ const loaded=await api.inspect('job-original');assert.deepEqual(loaded.job.outputArtifactIds,outputIds);
+ assert.deepEqual(calls,[{url:'https://workbench.example/api/pilot/compute?jobId=job-original&include=result',method:'GET'}]);
+ for(const invalidSelector of ['job/42','job 42','jób-42','<job>']){
+   const wrong=result();wrong.job.id=invalidSelector;wrong.result.jobId=invalidSelector;
+   assert.throws(()=>validateInspection(wrong,tenant,{origin:'imported',readReceiptHash:null,resultDigest:null}),/bounded identifier/);
+   wrong.job.id='job-original';wrong.result.jobId='job-original';wrong.job.inputObservationIds=[invalidSelector];
+   assert.throws(()=>validateInspection(wrong,tenant,{origin:'imported',readReceiptHash:null,resultDigest:null}),/identity list/);
+ }
+});
+
+test('output identity collection bounds match the shared 1000-output backend contract',()=>{
+ const reply=result();reply.job.outputArtifactIds=Array.from({length:1000},(_,i)=>`opaque/${i}`);
+ assert.equal(validateInspection(reply,tenant,{origin:'imported',readReceiptHash:null,resultDigest:null}).job.outputArtifactIds.length,1000);
+ reply.job.outputObservationIds=['one-more'];assert.throws(()=>validateInspection(reply,tenant,{origin:'imported',readReceiptHash:null,resultDigest:null}),/identity/);
+ reply.job.outputArtifactIds=[];reply.job.outputObservationIds=[];assert.throws(()=>validateInspection(reply,tenant,{origin:'imported',readReceiptHash:null,resultDigest:null}),/identity/);
+});
+
+test('opaque output validation refuses duplicates, typed overlap, controls, whitespace padding and oversize values',()=>{
+ const malformed=[['same','same'],[''],[' '],[' padded'],['padded '],['x'.repeat(513)],[null],[42]];
+ for(let code=0;code<32;code++) malformed.push([`opaque${String.fromCharCode(code)}id`]);
+ malformed.push(['opaque\u007fid']);
+ for(const ids of malformed) for(const key of ['outputObservationIds','outputArtifactIds']){
+   const reply=result();reply.job[key]=ids;
+   assert.throws(()=>validateInspection(reply,tenant,{origin:'imported',readReceiptHash:null,resultDigest:null}),/identity/);
+ }
+ const overlap=result();overlap.job.outputObservationIds=['same-output'];overlap.job.outputArtifactIds=['same-output'];
+ assert.throws(()=>validateInspection(overlap,tenant,{origin:'imported',readReceiptHash:null,resultDigest:null}),/identity/);
+});

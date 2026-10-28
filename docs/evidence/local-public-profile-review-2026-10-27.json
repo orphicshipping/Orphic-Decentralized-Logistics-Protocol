@@ -1,0 +1,146 @@
+{
+  "contract": "orphic.catalog-public-independent-review.v1",
+  "generatedAt": "2026-10-27T23:26:09.493683+00:00",
+  "baselineCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+  "result": "partial-packaging-qualification-separate",
+  "readOnly": true,
+  "reviewScope": [
+    "new6publicmethodenvelope/retainedsource/preparation/nativeprojection/supervisorvalidation",
+    "frontendrequestprofiles/submission/inspection",
+    "catalogmetadataandNexttracingexcludes"
+  ],
+  "implementationHashes": {
+    "platform/industrial-data-platform/src/pilot/catalog-request-profile.ts": "aa7e02c2da38e6bf434e17e58f31473679915437024110c94a7e131d67461bb7",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "c07b6f15f92bc198ec9a87fb1c5dfdc4409322a9e48ca70757047ed2715f1cb1",
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "87149879fd3b6dc0fa9c041fc58971b3a64c7a1fe0833ad8be709d8f1d294798",
+    "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts": "b31c0a44c020088a8ed8c437dd77c0b6dffb08f6126fe01079ce34dc43a46c10",
+    "platform/industrial-data-platform/tests/catalog-public-fixture.ts": "2a43e0725c49d6e318273673bc35d59127e1911d17e3adda0571d6f21f39a2c2",
+    "platform/industrial-data-platform/tests/catalog-public-request.test.ts": "b71b6a0ae235c04d430671f2282d7f93fb80a69354b88b615b6f11756182c70f",
+    "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts": "c65fdb991320b90fda599a81c7496493ee297655570ed68667c69a55aa211778",
+    "platform/industrial-data-platform/tests/governed-compute-api.test.ts": "a4855a22ed9e68d38e3f3cbcdc30b8437d99be0ac3afb3efb5e456743a32392c",
+    "src/instrumentWorkbench/types.ts": "761f7263755bb0345f6dd938dc77f1a364f6aa247b14108b9d942e4ce49acbf0",
+    "src/instrumentWorkbench/request-profile.ts": "ee8dcbf174973c197abf9b63ce907e5cf6a0fe21ad64211edca0dcb2ba86c841",
+    "src/instrumentWorkbench/model.ts": "b4285c92654b13c988d1b3b648adf614e5156675a5471e1d74a22575ed3a0672",
+    "src/instrumentWorkbench/api.ts": "5cc68e58ffaca6a39f1063784c37aa39a47a38f680536523d67b74fc56aa1363",
+    "src/instrumentWorkbench/main.ts": "107e664d4725d39c516254ded63d9cbeaf4d602ecabf0771e51bbd9ccedf6f5f",
+    "tests/instrument-workbench.test.mjs": "5de73b8c086a67212d811cef7278cb86b7bbe4528b6e50fc1d30f94879f42f2b"
+  },
+  "implementationChangesSinceAuthorProof": [
+    "tests/instrument-workbench.test.mjs"
+  ],
+  "nextConfigSha256": "3ac20d42b7d322664d19ef4b7fcdd7ee10af6800b0161f27afa34ff8c87c8c81",
+  "findings": [
+    {
+      "id": "CATALOG-UI-OPAQUE-OUTPUT-IDS",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "location": "src/instrumentWorkbench/model.ts stringList and validateInspection",
+      "behavior": "Newly public cost jobs with valid input.id cost/42, cost 42 or coût-42 pass server preparation, exact retained evidence validation and runtime output checks, but workbench inspection refuses the completed job output identity list. Safe ASCII control passes.",
+      "cause": "Frontend applies its ASCII source-selector identifier grammar to outputObservationIds and outputArtifactIds, while existing supervisor and SQL output identity contracts allow bounded non-control opaque text.",
+      "reproductionLog": "/tmp/orphic-catalog-independent-output-ids.log",
+      "risk": "Bounded UI interoperability/readability failure for accepted computations; no object-path traversal or authority bypass demonstrated.",
+      "remediationDirection": "Preserve strict job/source selectors. Validate output identity arrays according to the existing bounded opaque identity contract and render them as literal text. Add an actual backend-output to frontend-inspection regression.",
+      "status": "closed-independently-rechecked",
+      "closedAt": "2026-10-27T23:31:05.389916+00:00",
+      "remediation": "Frontend now uses separate bounded opaque output identity arrays, preserves strict job/source selectors and rejects controls, duplicates, cross-kind overlap and excess output count.",
+      "recheck": {
+        "log": "/tmp/orphic-catalog-independent-output-ids-fixed.log",
+        "actualServerPreparationRetainedEvidenceRuntimeToFrontendCases": 6,
+        "allOriginalRegressionCasesNowPass": true,
+        "negativeInspectionCasesRefused": 50,
+        "strictSelectorCasesRefused": 4,
+        "maximumOutputCountAccepted": 1000,
+        "maximumOutputStringLengthAccepted": 512,
+        "actualDatabaseUsed": false
+      }
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --import tsx --test tests/catalog-public-request.test.ts tests/governed-compute-api.test.ts",
+      "cwd": "/workspace/orphic-real-time-system/platform/industrial-data-platform",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "node --test tests/instrument-workbench.test.mjs tests/control-panel.test.mjs",
+      "cwd": "/workspace/orphic-real-time-system",
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "temporary direct preparation/retained-evidence/runtime/job-view/front-inspection reproduction",
+      "cases": 4,
+      "frontendAccepted": 1,
+      "frontendRejectedValidBackendOutputs": 3,
+      "exitCode": 0
+    },
+    {
+      "command": "node --test tests/instrument-workbench.test.mjs tests/control-panel.test.mjs",
+      "stage": "independent-recheck-after-owner-fix",
+      "tests": 37,
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "/tmp/orphic-catalog-independent-frontend-fixed.log"
+    }
+  ],
+  "noDemonstratedBypass": [
+    "unchanged verified JWT/tenant/compute role checks",
+    "fixed exact method/version allowlist",
+    "separately retained exact request and complete source union",
+    "private object keys and digest-bound result custody",
+    "non-authority flags and explicit partial/zero/null handling"
+  ],
+  "limits": [
+    "Source/pure checks do not independently re-execute the author direct-route Docker or new compiled HTTP proof. No databases, roles, services, .next outputs, source, tests or configuration were changed.",
+    "Review is targeted manual code verification, not a standard generated security scan or certification.",
+    "The four-case reproduction uses actual retained-source helpers, runtime computation and public job-view code with a synthetic completed job; it does not persist those cases through a live database/API.",
+    "Existing native Julia nonzero-noise checking does not prove Monte Carlo bit-equivalence; source/data rights, model fitness and production authority remain separate.",
+    "The output-ID finding is closed by fresh independent code execution. This does not close the separately observed tracing/build/image-permission gates, and does not relabel owner-reported373frontend tests as independently executed here."
+  ],
+  "logHashes": {
+    "/tmp/orphic-catalog-independent-pure.log": "c12225eda40b9dbcc458efdb2b59097463b3d141e87f9f67f332df92f5f98b2d",
+    "/tmp/orphic-catalog-independent-frontend.log": "e8d5c8971821b662614d40f22d9f1a30863140df843c31473b610f8188cac161",
+    "/tmp/orphic-catalog-independent-output-ids.log": "7f1d05adf4c17f33885fc5f7684a501f1a9b297392ca811608ca01441560aa8d",
+    "/tmp/orphic-catalog-independent-output-ids-fixed.log": "41429bd74cd893b9f07704f53ee8585f22dd869e362247b0472e811303e43b0f",
+    "/tmp/orphic-catalog-independent-frontend-fixed.log": "c276243a529b52725013e5aa909fb52fc013ae47212abb323d8d0f8a99d70878"
+  },
+  "targetedSourceVerdict": "pass-no-open-confirmed-findings",
+  "lastIndependentRecheckAt": "2026-10-27T23:31:05.389916+00:00",
+  "currentImplementationHashes": {
+    "platform/industrial-data-platform/src/pilot/catalog-request-profile.ts": "aa7e02c2da38e6bf434e17e58f31473679915437024110c94a7e131d67461bb7",
+    "platform/industrial-data-platform/src/pilot/governed-compute.ts": "c07b6f15f92bc198ec9a87fb1c5dfdc4409322a9e48ca70757047ed2715f1cb1",
+    "platform/industrial-data-platform/src/pilot/runtime-handlers.ts": "87149879fd3b6dc0fa9c041fc58971b3a64c7a1fe0833ad8be709d8f1d294798",
+    "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts": "b31c0a44c020088a8ed8c437dd77c0b6dffb08f6126fe01079ce34dc43a46c10",
+    "platform/industrial-data-platform/tests/catalog-public-fixture.ts": "2a43e0725c49d6e318273673bc35d59127e1911d17e3adda0571d6f21f39a2c2",
+    "platform/industrial-data-platform/tests/catalog-public-request.test.ts": "b71b6a0ae235c04d430671f2282d7f93fb80a69354b88b615b6f11756182c70f",
+    "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts": "c65fdb991320b90fda599a81c7496493ee297655570ed68667c69a55aa211778",
+    "platform/industrial-data-platform/tests/governed-compute-api.test.ts": "a4855a22ed9e68d38e3f3cbcdc30b8437d99be0ac3afb3efb5e456743a32392c",
+    "src/instrumentWorkbench/types.ts": "761f7263755bb0345f6dd938dc77f1a364f6aa247b14108b9d942e4ce49acbf0",
+    "src/instrumentWorkbench/request-profile.ts": "ee8dcbf174973c197abf9b63ce907e5cf6a0fe21ad64211edca0dcb2ba86c841",
+    "src/instrumentWorkbench/model.ts": "651a7de9d231751e1433b60447b6d43fe7ae5572d792d62cfd0e8eb354eef3ee",
+    "src/instrumentWorkbench/api.ts": "5cc68e58ffaca6a39f1063784c37aa39a47a38f680536523d67b74fc56aa1363",
+    "src/instrumentWorkbench/main.ts": "107e664d4725d39c516254ded63d9cbeaf4d602ecabf0771e51bbd9ccedf6f5f",
+    "tests/instrument-workbench.test.mjs": "f1b04962b9e58fabde8975f62b5264660bfbfdfdd199aa2260f211c032114a21"
+  },
+  "ownerFixProof": {
+    "path": "/tmp/orphic-output-identity-frontend-verification.json",
+    "sha256": "ec2d00c89d742190633ff76cc65fb59db0dabebb69aa73de65024f227888475f",
+    "currentOwnerBindingsMatch": true
+  },
+  "nextTracingAssessmentHistorical": "No source-level pilot-runtime dependency on excluded docs/evidence/data was found: inventory metadata is in TS literals; catalog source hashing uses99entrypoints covered by existing src/Python/Rust/Julia includes. Actual new standalone image catalog/replay/acquire and entrypoint digest checks remain required. Legacy fixture SSR pages that use excluded data/reports are outside this production API claim.",
+  "nextTracingCurrentQualification": {
+    "sourceInspection": "No new public-profile source dependency on excluded docs/evidence/data was identified. This is a source inspection, not proof that Next tracing exclusions apply.",
+    "ownerReportedExecution": "Root reports Next15 Turbopack still retains249 development files in API route traces despite configured exclusions and is testing the supported Webpack build sequentially.",
+    "verdict": "unqualified-in-this-review",
+    "requiredEvidence": "Fresh packaged standalone catalog/replay/acquire source bindings,99entrypoint hashes, no development/secrets corpus, final image content guard and current compiled HTTP checks must pass under root coordination."
+  }
+}

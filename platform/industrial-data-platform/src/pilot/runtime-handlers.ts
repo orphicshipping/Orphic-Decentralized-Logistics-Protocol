@@ -15,11 +15,13 @@ import { validateRetainedDecisionEnvelope } from "./governed-compute"
 import { runTerminableJsonProcess } from "./node-kernel-process"
 import { executeOperationsTransformation, isOperationsTransformation, OPERATIONS_TRANSFORMATIONS, validateOperationsOutput } from "./operations-compute"
 import { parseStrictJson } from "./strict-json"
+import { projectCatalogKernelJob } from "./catalog-request-profile"
 
 export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<{ value: unknown; observationIds: string[]; artifactIds: string[] }> {
+  const kernelJob = projectCatalogKernelJob(job)
   const emitted = spec.runtime === "node"
-    ? executeNodeTransformation(job, spec)
-    : await runProcess(command(spec.runtime), job.payload, signal)
+    ? executeNodeTransformation(kernelJob, spec)
+    : await runProcess(command(spec.runtime), kernelJob.payload, signal)
   const value = validateTransformationOutput(job, spec, emitted)
   if (Buffer.byteLength(canonical(value), "utf8") > 8 * 1024 * 1024) {
     throw new FoundationError("worker-output-limit", "The transformation exceeded the 8 MiB output boundary.")
@@ -69,6 +71,7 @@ const OUTPUT_DECLARATIONS: Readonly<Record<string, OutputDeclaration>> = {
  * Node handlers pass through the same explicit contract boundary.
  */
 export function validateTransformationOutput(job: ComputeJob, spec: RegisteredTransformation, emitted: unknown): unknown {
+  job = projectCatalogKernelJob(job)
   const declaration = OUTPUT_DECLARATIONS[spec.id]
   if (!declaration
     || declaration.version !== spec.version
@@ -364,9 +367,12 @@ function validateNodeOutput(job: ComputeJob, spec: RegisteredTransformation, val
 
   if (spec.id === "cost.volume-breakpoint") {
     requireOutputHeader(output, spec, "cost.volume-breakpoint", "admission")
-    const sources = outputIds(output.sourceObservationIds, spec)
+    const exactZeroInput = output.volume === 0 && output.amount === 0 && outputRecord(job.payload).volume === 0
+    const sources = exactZeroInput && Array.isArray(output.sourceObservationIds) && output.sourceObservationIds.length === 0
+      ? [] : outputIds(output.sourceObservationIds, spec)
     if (!boundedId(output.id) || !finiteNonnegative(output.volume) || !finiteNonnegative(output.amount)
-      || !boundedId(output.volumeUnit) || !boundedId(output.currency) || sources.length < 1
+      || !boundedId(output.volumeUnit) || !boundedId(output.currency)
+      || (sources.length < 1 && !exactZeroInput)
       || (output.status !== "projected" && output.status !== "partial") || typeof output.executableCost !== "boolean"
       || (output.status === "partial") !== (output.executableCost === false)) refuseOutput(spec, "has an invalid cost projection shape")
   } else if (spec.id === "registration.rigid-correlated") {

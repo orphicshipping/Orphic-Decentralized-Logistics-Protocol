@@ -1,0 +1,39 @@
+# Local image qualification
+
+28 October 2026. This register separates source corrections from an executed, source-bound release. Production admission remains blocked until its required evidence exists.
+
+## Rejected image set
+
+The six images built from clean commit `6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50` were rejected. The app bundle contained development documentation/tests/evidence; actual kernel UID 10002 could not read `/app/package.json`; and the pinned image scanner found HIGH/CRITICAL findings. All 99 runtime fixtures passed at supervisor UID 10001, which did not qualify executor UID 10002. Four stack attempts failed during startup, before a complete browser path. The [retained rejection summary](evidence/local-rejected-images-6ccd94b.json) records image identities and results.
+
+Only these six generated rejected images and unused regenerable build cache were retired to recover local disk space. Service volumes, the source repository and retained host fixtures were preserved. The original image lock now correctly cannot pass availability checks.
+
+## Source corrections
+
+| Area | Correction | Executed source check / remaining gate |
+| --- | --- | --- |
+| App bundle | Curate the generated standalone payload in the builder, before final-image COPY; require all 99 exact catalog entrypoint bytes and a deterministic manifest. | Four curator cases and the container-target host build passed; final physical image inspection remains required. |
+| Executors | Make packaged providers readable at actual UID 10002; remove runtime npm/Corepack/Yarn tooling. | Content and runtime harnesses now use UID 10002; all four physical worker images must execute. |
+| Base images | Pin Node 22.23.4 trixie, Python 3.12.16 trixie, Julia 1.13.2 trixie and unprivileged Nginx 1.30.6 Alpine slim by verified immutable digests. Rust's bookworm image remains a build stage. | [Official metadata and candidate research](evidence/local-base-image-research-2026-10-27.json). Only the candidate Nginx base has an executed clean HIGH/CRITICAL scan at this checkpoint; other images need rebuilding and scanning. |
+| Local services | Run Redis with its declared non-root UID and correctly quoted owned tmpfs; bypass inherited proxies only for literal loopback health probes. | Static deployment guards pass; actual composed startup remains required. |
+| Database isolation CLI | Reuse current exact API/reviewer/metrics capabilities, then check every worker/publisher table and sequence grant. | [22 actual PostgreSQL checks](evidence/local-isolation-cli-verification-2026-10-27.json) passed, including 19 damaged configurations; fixed role passwords were not rotated. |
+| Public workbench | All 99 declared public profiles; six fixed native/legacy adapters and literal opaque result identities. | Direct/compiled API, native and frontend checks pass; browser submission through the current packaged stack remains required. |
+
+## Sequential physical gates
+
+1. Commit the reviewed source, create a clean release checkout and build all six images serially. Retain an exact current-commit image lock; never waive dirty/missing/stale-source rejection.
+2. Inspect final payloads, all 99 source bindings and UID 10002 readability. Execute all 99 fixtures and all four packaged process guardians, including success, cancellation and deadline cleanup.
+3. Generate pinned-scanner vulnerability reports and SBOMs for each final immutable image. Preserve scanner coverage limits and any remaining findings; an SBOM alone does not establish vulnerability coverage.
+4. With builds stopped and sufficient local disk, run the actual composed application, reviewer, all supervisors/executors, outbox, PostgreSQL, encrypted object store, Nginx and cookie/OIDC services. Exercise browser submission, retained results, current-permission export, exact-action package review and worker interruption/recovery.
+5. Retain exact source/image/configuration identities, failures, cleanup checks and scope. Then continue durable acquisition, semantic workflow and telemetry work.
+
+The repeatable harness is [rehearse-local-image-stack.ts](../scripts/rehearse-local-image-stack.ts). Run it from the same clean release checkout that supplied the images, using the backend's installed `tsx` loader. A different `--source-root` is rejected so imported code cannot come from another checkout:
+
+```bash
+ORPHIC_LOCAL_IMAGE_STACK=true node \
+  --import ./platform/industrial-data-platform/node_modules/tsx/dist/loader.mjs \
+  scripts/rehearse-local-image-stack.ts \
+  --output /tmp/orphic-local-image-stack-evidence.json
+```
+
+It needs Docker Compose, OpenSSL, NSS `certutil`, Chromium and Playwright. It creates one disposable labelled project with private generated secrets and a synthetic TLS/OIDC identity. Certificate verification, JWT validation, PKCE and secure cookie requirements remain enabled. It removes only that project's containers, volumes, network and private directory. Its synthetic identities and source documents establish local integration, not live provider rights, hosted IAM, physical accuracy or authority to operate vehicles/equipment. General throughput/soak qualification is separate.

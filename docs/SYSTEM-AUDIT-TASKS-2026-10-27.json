@@ -1828,7 +1828,7 @@
     }
   },
   "followUp": {
-    "date": "2026-10-27",
+    "date": "2026-10-28",
     "scope": "Current local overlay; original audit findings and verification above remain the baseline.",
     "statusOverrides": {
       "T12": "COMPLETE_LOCAL",
@@ -1843,7 +1843,7 @@
     },
     "evidence": "docs/evidence/local-read-security-verification-2026-10-27.json",
     "completedScope": "T12 immutable tenant temporal history; T13 immutable product/grant/release/correction custody; T14 bounded local seven-surface reads and authenticated refused-read custody. Broader task and release boundaries remain explicit.",
-    "nextLocalTask": "Current six-image and public method/profile qualification, then T15 acquisition scheduling, T17 durable semantic workflows and T18 continuous telemetry.",
+    "nextLocalTask": "Corrected clean-source six-image/browser/supervisor qualification, then T15 acquisition scheduling, T17 durable semantic workflows and T18 continuous telemetry.",
     "externalSetup": "Deferred until locally constructible work is complete.",
     "additionalLocalWork": {
       "controlPanel": "default root entry, four isolated retained views, fixed command grammar and exact preview before writes/releases",
@@ -1856,8 +1856,11 @@
       "readCoverage": "Exact retained observations and typed current-resource UI/export/dossier/object/graph/MCP reads; bounded authenticated denial receipts and atomic audits. Anonymous/foreign identities cannot mint custody; standalone hosted identity remains unqualified.",
       "sourceBatch": "Bounded routing.vehicle-routing and logistics.terminal-events registered through existing worker custody; ten-family Julia closure preflight remains unregistered. Native corridor uncertainty and startup guards qualified.",
       "limits": "No overall 100% completion, production authorization, field-model accuracy or complete immutable release qualification is inferred.",
-      "publicApiMethods": 93,
-      "publicApiCatalogGap": 6
+      "publicApiMethods": 99,
+      "publicApiCatalogGap": 0,
+      "publicProfileEvidence": "docs/evidence/local-release-source-verification-2026-10-28.json",
+      "imageQualification": "docs/LOCAL-IMAGE-QUALIFICATION.md",
+      "publicProfileLimit": "Source/API integration complete locally; current physical image/browser proof pending. Historical evidence remains unchanged."
     }
   }
 }
