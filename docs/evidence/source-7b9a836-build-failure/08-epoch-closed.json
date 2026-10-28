@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "7b9a8363e3ffc018677941b3433ed1add43a2261",
+  "release": "local-7b9a8363e3ff",
+  "closed": true,
+  "reason": "Julia payload trusted-CA setup failed before package preparation because the pinned Node slim build stage has no system CA update tools. No complete lock was published.",
+  "completeImageLock": false,
+  "retirementReport": "/tmp/orphic-7b9a836-incomplete-image-retirement.json",
+  "retirementSha256": "f678fe3c4e1b51f8af5e05b2f930c53d9118cf8fe2d3c4506db21b568b634557"
+}

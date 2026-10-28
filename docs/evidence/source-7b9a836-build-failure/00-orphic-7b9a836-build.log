@@ -1,0 +1,891 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.45kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.60kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#4 DONE 1.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 224B done
+#5 DONE 0.0s
+
+#6 [runtime 1/7] FROM gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#6 CACHED
+
+#7 [dependencies 1/4] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#7 resolve docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 0.0s done
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 0B / 49.93MB 0.1s
+#7 sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 5.18kB / 5.18kB done
+#7 sha256:93c4ef18bd9f668c013e8800677f6709fe426db3f29fe758d34dd72600018a7e 1.92kB / 1.92kB done
+#7 sha256:76cf041d2fd2b5fb0eee340990228d8d60bf75d2c6b235ad31d1ea43731dd92a 6.77kB / 6.77kB done
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0B / 29.84MB 0.2s
+#7 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 0B / 3.31kB 0.2s
+#7 ...
+
+#8 [runtime 2/7] WORKDIR /app
+#8 DONE 0.4s
+
+#7 [dependencies 1/4] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 2.10MB / 29.84MB 0.6s
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 8.39MB / 29.84MB 0.8s
+#7 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 3.31kB / 3.31kB 0.6s done
+#7 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 0B / 1.72MB 0.8s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 3.15MB / 49.93MB 0.9s
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 11.53MB / 29.84MB 0.9s
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 14.68MB / 29.84MB 1.0s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 7.34MB / 49.93MB 1.1s
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 17.83MB / 29.84MB 1.1s
+#7 ...
+
+#9 [internal] load build context
+#9 transferring context: 42.87MB 1.2s done
+#9 DONE 1.2s
+
+#7 [dependencies 1/4] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 11.53MB / 49.93MB 1.3s
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 24.12MB / 29.84MB 1.3s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 15.73MB / 49.93MB 1.5s
+#7 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.4s done
+#7 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.72MB / 1.72MB 1.3s done
+#7 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 0B / 448B 1.5s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 18.87MB / 49.93MB 1.6s
+#7 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 23.07MB / 49.93MB 1.8s
+#7 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 448B / 448B 1.8s done
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 27.26MB / 49.93MB 2.0s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 34.60MB / 49.93MB 2.3s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 41.94MB / 49.93MB 2.6s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 46.14MB / 49.93MB 2.8s
+#7 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 49.93MB / 49.93MB 2.9s done
+#7 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 1.7s done
+#7 extracting sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 done
+#7 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10
+#7 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 2.0s done
+#7 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072
+#7 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.4s done
+#7 extracting sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b done
+#7 DONE 9.2s
+
+#10 [dependencies 2/4] WORKDIR /app
+#10 DONE 1.8s
+
+#11 [dependencies 3/4] COPY package.json package-lock.json ./
+#11 DONE 2.0s
+
+#12 [dependencies 4/4] RUN --mount=type=cache,target=/root/.npm,sharing=locked     --mount=type=secret,id=proxy_ca,required=false     set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     npm install --global npm@11.9.0 --no-audit --no-fund;     npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4
+#12 6.635 
+#12 6.635 removed 41 packages, and changed 92 packages in 4s
+#12 15.02 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#12 27.80 
+#12 27.80 added 668 packages in 21s
+#12 27.81 npm notice
+#12 27.81 npm notice New major version of npm available! 11.9.0 -> 12.2.1
+#12 27.81 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#12 27.81 npm notice To update run: npm install -g npm@12.2.1
+#12 27.81 npm notice
+#12 DONE 27.9s
+
+#13 [runtime 3/7] COPY --from=dependencies /usr/local/LICENSE /usr/local/share/licenses/node/LICENSE
+#13 DONE 0.4s
+
+#14 [build 1/2] COPY . .
+#14 ...
+
+#15 [runtime 4/7] COPY --from=dependencies /usr/local/bin/node /usr/local/bin/node
+#15 DONE 1.3s
+
+#14 [build 1/2] COPY . .
+#14 DONE 9.6s
+
+#16 [build 2/2] RUN npm run build && node --import tsx scripts/prepare-pilot-standalone.ts
+#16 10.32 
+#16 10.32 > huron-ledger@0.1.0 build
+#16 10.32 > next build --turbopack
+#16 10.32 
+#16 11.91    ▲ Next.js 15.5.28 (Turbopack)
+#16 11.91 
+#16 11.95    Creating an optimized production build ...
+#16 27.37  ✓ Finished writing to disk in 135ms
+#16 27.42  ✓ Compiled successfully in 14.1s
+#16 27.43    Linting and checking validity of types ...
+#16 41.92    Collecting page data ...
+#16 43.41    Generating static pages (0/18) ...
+#16 44.08    Generating static pages (4/18) 
+#16 44.08    Generating static pages (8/18) 
+#16 44.11    Generating static pages (13/18) 
+#16 44.12  ✓ Generating static pages (18/18)
+#16 44.64    Finalizing page optimization ...
+#16 44.65    Collecting build traces ...
+#16 59.99 
+#16 60.00 Route (app)                         Size  First Load JS
+#16 60.00 ┌ ƒ /                                0 B         119 kB
+#16 60.00 ├ ○ /_not-found                      0 B         119 kB
+#16 60.00 ├ ƒ /api/[...path]                   0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/acquire               0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/acquisition           0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/compute               0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/health                0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/instruments           0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/live                  0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/mcp                   0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/metrics               0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/observations          0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/packages              0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/read                  0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/replay                0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/review                0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/review/health         0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/review/read           0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/shadow                0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/state                 0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/twin                  0 B            0 B
+#16 60.00 ├ ƒ /api/pilot/workflows             0 B            0 B
+#16 60.00 ├ ● /area/[activity]                 0 B         119 kB
+#16 60.00 ├   ├ /area/platform
+#16 60.00 ├   ├ /area/acquisition
+#16 60.00 ├   ├ /area/corpus
+#16 60.00 ├   └ [+3 more paths]
+#16 60.00 ├ ƒ /commerce                        0 B         119 kB
+#16 60.00 ├ ƒ /construction                    0 B         119 kB
+#16 60.00 ├ ƒ /decision                    5.09 kB         279 kB
+#16 60.00 ├ ƒ /desk                        60.1 kB         179 kB
+#16 60.00 ├ ƒ /flows                       5.11 kB         269 kB
+#16 60.00 ├ ƒ /industrial                      0 B         119 kB
+#16 60.00 ├ ƒ /offering                        0 B         119 kB
+#16 60.00 ├ ● /offering/[surface]           2.1 kB         276 kB
+#16 60.00 ├   ├ /offering/services
+#16 60.00 ├   ├ /offering/industries
+#16 60.00 ├   ├ /offering/case-studies
+#16 60.00 ├   └ [+5 more paths]
+#16 60.00 ├ ƒ /operations                  3.83 kB         278 kB
+#16 60.00 ├ ƒ /path                            0 B         119 kB
+#16 60.00 ├ ƒ /portfolio                     732 B         135 kB
+#16 60.00 └ ƒ /retrieve                        0 B         119 kB
+#16 60.00 + First Load JS shared by all     130 kB
+#16 60.00   ├ chunks/841f20390e229d44.js   59.2 kB
+#16 60.00   ├ chunks/9ece1f4f3767a2f9.js   21.3 kB
+#16 60.00   └ chunks/c20516c263ef3a09.js   17.2 kB
+#16 60.00   ├ chunks/14b1163e4c998528.css  10.8 kB
+#16 60.00   └ other shared chunks (total)  21.3 kB
+#16 60.00 
+#16 60.00 
+#16 60.00 ○  (Static)   prerendered as static content
+#16 60.00 ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+#16 60.00 ƒ  (Dynamic)  server-rendered on demand
+#16 60.00 
+#16 61.00 {"contract":"pilot.standalone-bundle.v1","catalogMethods":100,"removedTopLevel":["AGENTS.md","Dockerfile","E27-GGTO-20261024-ASSET.md","README.md","SCALING.md","SECURITY.md","SYSTEM-GRAPH.md","assets-08-parts","components.json","deploy","docs","e27-ggto-source","eslint.config.mjs","evidence","fixtures","governance","native","next.config.ts","owners","package-lock.json","pilot","postcss.config.mjs","restore_e27.py","restore_wls_assets.py","rust-toolchain.toml","scripts","seams","tests","tools","tsconfig.json","vendor","wls-scientific-assets-08"],"result":"passed"}
+#16 DONE 61.0s
+
+#17 [runtime 5/7] COPY --from=build --chown=10001:10001 /app/.next/standalone ./
+#17 DONE 1.1s
+
+#18 [runtime 6/7] COPY --from=build --chown=10001:10001 /app/.next/static ./.next/static
+#18 DONE 0.6s
+
+#19 [runtime 7/7] COPY --from=build --chown=10001:10001 /app/public ./public
+#19 DONE 0.6s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.8s done
+#20 writing image sha256:6b25682f7f7d0c5a1418055dcd22fd8be122ed052a36f451d43c082783fb39a5 done
+#20 naming to docker.io/library/idp-pilot-app:local-7b9a8363e3ff done
+#20 DONE 0.8s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ idp-pilot-app:local-7b9a8363e3ff  Built
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.60kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.node
+#2 transferring dockerfile: 2.52kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#3 ...
+
+#4 [internal] load metadata for gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#5 ...
+
+#3 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#3 DONE 1.1s
+
+#5 [internal] load metadata for docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#5 DONE 1.7s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 224B done
+#6 DONE 0.0s
+
+#7 [stage-2 1/5] FROM gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#7 DONE 0.0s
+
+#8 [payload 1/2] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#8 resolve docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 0.0s done
+#8 sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 5.18kB / 5.18kB done
+#8 sha256:93c4ef18bd9f668c013e8800677f6709fe426db3f29fe758d34dd72600018a7e 1.92kB / 1.92kB done
+#8 sha256:76cf041d2fd2b5fb0eee340990228d8d60bf75d2c6b235ad31d1ea43731dd92a 6.77kB / 6.77kB done
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0B / 29.84MB 0.1s
+#8 ...
+
+#9 [internal] load build context
+#9 transferring context: 320.21kB 0.2s done
+#9 DONE 0.3s
+
+#8 [payload 1/2] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 3.15MB / 29.84MB 0.7s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 5.24MB / 29.84MB 0.8s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 8.39MB / 29.84MB 0.9s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 10.49MB / 29.84MB 1.0s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 12.58MB / 29.84MB 1.1s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 16.78MB / 29.84MB 1.3s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 23.07MB / 29.84MB 1.5s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 26.21MB / 29.84MB 1.6s
+#8 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.7s done
+#8 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 0B / 3.31kB 1.8s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 0B / 49.93MB 1.8s
+#8 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034
+#8 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 3.31kB / 3.31kB 2.1s done
+#8 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 0B / 1.72MB 2.2s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 3.15MB / 49.93MB 2.5s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 6.29MB / 49.93MB 2.7s
+#8 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.72MB / 1.72MB 2.6s done
+#8 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 0B / 448B 2.7s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 9.44MB / 49.93MB 2.9s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 14.68MB / 49.93MB 3.2s
+#8 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 448B / 448B 3.1s done
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 18.87MB / 49.93MB 3.4s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 24.12MB / 49.93MB 3.7s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 28.31MB / 49.93MB 3.9s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 33.55MB / 49.93MB 4.2s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 36.70MB / 49.93MB 4.4s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 42.99MB / 49.93MB 4.7s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 46.14MB / 49.93MB 4.9s
+#8 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 49.93MB / 49.93MB 5.1s done
+#8 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 3.3s done
+#8 extracting sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 done
+#8 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10
+#8 ...
+
+#10 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#10 resolve docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be 0.0s done
+#10 sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be 6.52kB / 6.52kB done
+#10 sha256:04f6411f947b7caf4b10bbf28ce2716cae46013e690403c371076db598b2951e 1.37kB / 1.37kB done
+#10 sha256:6f88ab0c7ae8fd646cb8de372eaea069ed724db5fcad893035c18c0a14f02ed5 3.11kB / 3.11kB done
+#10 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 1.7s done
+#10 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 225.44MB / 292.43MB 9.0s
+#10 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 3.6s done
+#10 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 240.12MB / 292.43MB 9.6s
+#10 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 259.00MB / 292.43MB 10.3s
+#10 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 274.73MB / 292.43MB 10.9s
+#10 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 290.46MB / 292.43MB 11.5s
+#10 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 292.43MB / 292.43MB 11.6s done
+#10 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6
+#10 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 5.0s
+#10 ...
+
+#8 [payload 1/2] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#8 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 4.3s done
+#8 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 4.0s done
+#8 extracting sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b done
+#8 ...
+
+#10 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#10 ...
+
+#8 [payload 1/2] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#8 DONE 20.7s
+
+#10 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#10 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 8.8s done
+#10 DONE 23.0s
+
+#11 [guardian 2/2] RUN --mount=type=bind,source=native,target=/guardian-src,ro     sh /guardian-src/build-process-guardian.sh /guardian-src/process-guardian.c /guardian
+#11 DONE 4.5s
+
+#12 [payload 2/2] RUN --mount=type=bind,source=.,target=/context,ro     --mount=from=guardian,source=/guardian,target=/guardian,ro     --mount=type=secret,id=proxy_ca,required=false     set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     mkdir -p /app/bin /app/scripts /app/rust;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/src /context/python /context/julia /context/native /app/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /guardian/* /app/bin/;     cp /context/scripts/initialize-local-object-storage.ts /context/scripts/initialize-pilot-volumes.mjs /context/scripts/install-pilot.ts /context/scripts/pilot-journal-snapshot.ts /context/scripts/pilot-object-snapshot.ts /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-outbox-publisher.ts /context/scripts/run-pilot-worker.ts /context/scripts/run-acquisition-controller.ts /context/scripts/run-workflow-controller.ts /context/scripts/verify-r2-storage.ts /app/scripts/;     chown -R 10001:10001 /app; chmod -R a=rX /app
+#12 4.180 
+#12 4.180 added 55 packages in 3s
+#12 4.182 npm notice
+#12 4.182 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+#12 4.182 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#12 4.182 npm notice To update run: npm install -g npm@12.2.1
+#12 4.182 npm notice
+#12 DONE 4.3s
+
+#13 [stage-2 2/5] WORKDIR /app
+#13 CACHED
+
+#14 [stage-2 3/5] COPY --from=payload /usr/local/LICENSE /usr/local/share/licenses/node/LICENSE
+#14 CACHED
+
+#15 [stage-2 4/5] COPY --from=payload /usr/local/bin/node /usr/local/bin/node
+#15 CACHED
+
+#16 [stage-2 5/5] COPY --from=payload /app /app
+#16 DONE 1.0s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.6s done
+#17 writing image sha256:5fe3c987ac91475156c0447339bf02b08ed51a1d65cd89ce8fce9782a6789720 done
+#17 naming to docker.io/library/idp-pilot-worker-node:local-7b9a8363e3ff done
+#17 DONE 0.6s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ idp-pilot-worker-node:local-7b9a8363e3ff  Built
+{"contract":"pilot.julia-guardian-build-context.v1","sourceCommit":"7b9a8363e3ffc018677941b3433ed1add43a2261","nodeImageId":"sha256:5fe3c987ac91475156c0447339bf02b08ed51a1d65cd89ce8fce9782a6789720","contextPath":"/tmp/orphic-julia-guardian.xWIW1hvT/qualified","canonicalNodeBuild":{"service":"worker-node","reference":"idp-pilot-worker-node:local-7b9a8363e3ff","successfulAttempt":1,"selectedImageId":"sha256:5fe3c987ac91475156c0447339bf02b08ed51a1d65cd89ce8fce9782a6789720","sourceCommit":"7b9a8363e3ffc018677941b3433ed1add43a2261","selection":"Exact physical ID selected by canonical builder only after its successful source-epoch-labelled Compose build","sourceCheckedBeforeAndAfterExtraction":true},"sourceSha256":"1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9","binarySha256":"72d6385c7357fc8b18d25ca03eda6d43b1cc259e66dd401558cfb39579ce2a43","manifestSha256":"0248635b65481a90e6c9a6ba1df79b9b0ee9b01c772b7bf3ef0fa61ce2e947e4","binaryBytes":21840,"buildScriptSha256":"59736c1737a18f442c7812f711297ed6400b80d50b914125367e6a054988df27","nodeDockerfileSha256":"d32b8acfd96733dc13eae82dd6cb1210a3e676fd34e86f283c6dbc5c82fe4197","files":["orphic-process-guardian","orphic-process-guardian.manifest.json"],"extractionContainer":"orphic-julia-guardian-36751da8c9b6bfc2e0083606","extractionContainerRemoved":true,"containerExecuted":false,"productionAuthorized":false}
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.78kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.python
+#2 transferring dockerfile: 3.52kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#5 DONE 1.4s
+
+#6 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#6 DONE 1.4s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e
+#4 DONE 1.8s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 224B done
+#7 DONE 0.0s
+
+#8 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 DONE 0.0s
+
+#9 [stage-4 2/3] WORKDIR /app
+#9 CACHED
+
+#10 [runtime-base 1/1] FROM gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#10 CACHED
+
+#11 [payload 1/2] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e
+#11 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e 0.0s done
+#11 sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e 9.09kB / 9.09kB done
+#11 sha256:6d2b0577e6d1632f077331de8e4780535f54839d163ded7abb4b7dd37b5d37ac 1.75kB / 1.75kB done
+#11 sha256:3a1b98be05abc7ac60c8712a943688620a602c3e0e6bfbc567afbeabe2085b28 5.66kB / 5.66kB done
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0B / 29.84MB 0.1s
+#11 sha256:f5b253875fcbce1c3ed3bf3431019fc52d83f106ccf45e58e083985648ad4ec7 0B / 1.55MB 0.1s
+#11 sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c 0B / 12.12MB 0.1s
+#11 ...
+
+#12 [internal] load build context
+#12 transferring context: 320.21kB 0.2s done
+#12 DONE 0.2s
+
+#11 [payload 1/2] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 3.15MB / 29.84MB 0.5s
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 6.29MB / 29.84MB 0.6s
+#11 sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c 2.10MB / 12.12MB 0.6s
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 9.44MB / 29.84MB 0.7s
+#11 sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c 4.19MB / 12.12MB 0.7s
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 15.73MB / 29.84MB 0.9s
+#11 sha256:f5b253875fcbce1c3ed3bf3431019fc52d83f106ccf45e58e083985648ad4ec7 1.55MB / 1.55MB 0.7s done
+#11 sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c 8.39MB / 12.12MB 0.9s
+#11 sha256:86586d55cc56d61ea925eceb95264d80c84fae62b3f013b4022710968a0bcf73 0B / 254B 0.9s
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 19.92MB / 29.84MB 1.0s
+#11 sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c 10.49MB / 12.12MB 1.0s
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 23.07MB / 29.84MB 1.1s
+#11 sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c 12.12MB / 12.12MB 1.0s done
+#11 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.3s done
+#11 sha256:86586d55cc56d61ea925eceb95264d80c84fae62b3f013b4022710968a0bcf73 254B / 254B 1.3s done
+#11 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034
+#11 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 3.1s done
+#11 extracting sha256:f5b253875fcbce1c3ed3bf3431019fc52d83f106ccf45e58e083985648ad4ec7
+#11 extracting sha256:f5b253875fcbce1c3ed3bf3431019fc52d83f106ccf45e58e083985648ad4ec7 1.4s done
+#11 extracting sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c
+#11 extracting sha256:ca30a39e3f58fe12fab1873dcbc2295c56c29222f8aca17c0765e9777c59615c 1.1s done
+#11 extracting sha256:86586d55cc56d61ea925eceb95264d80c84fae62b3f013b4022710968a0bcf73 done
+#11 ...
+
+#8 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 resolve docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be done
+#8 sha256:6f88ab0c7ae8fd646cb8de372eaea069ed724db5fcad893035c18c0a14f02ed5 3.11kB / 3.11kB done
+#8 sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be 6.52kB / 6.52kB done
+#8 sha256:04f6411f947b7caf4b10bbf28ce2716cae46013e690403c371076db598b2951e 1.37kB / 1.37kB done
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 3.0s done
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 121.63MB / 292.43MB 7.0s
+#8 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 2.6s done
+#8 ...
+
+#11 [payload 1/2] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e
+#11 DONE 7.6s
+
+#8 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 ...
+
+#13 [node 1/1] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#13 resolve docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 0.0s done
+#13 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.3s done
+#13 sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 5.18kB / 5.18kB done
+#13 sha256:93c4ef18bd9f668c013e8800677f6709fe426db3f29fe758d34dd72600018a7e 1.92kB / 1.92kB done
+#13 sha256:76cf041d2fd2b5fb0eee340990228d8d60bf75d2c6b235ad31d1ea43731dd92a 6.77kB / 6.77kB done
+#13 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 3.31kB / 3.31kB 1.3s done
+#13 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 49.93MB / 49.93MB 4.6s done
+#13 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.72MB / 1.72MB 1.9s done
+#13 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 448B / 448B 1.7s done
+#13 extracting sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 done
+#13 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 1.4s
+#13 ...
+
+#8 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 137.36MB / 292.43MB 7.6s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 155.19MB / 292.43MB 8.3s
+#8 ...
+
+#13 [node 1/1] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#13 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 1.7s done
+#13 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 0.5s done
+#13 extracting sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b done
+#13 DONE 8.9s
+
+#8 [guardian 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 173.02MB / 292.43MB 9.0s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 188.74MB / 292.43MB 9.6s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 204.47MB / 292.43MB 10.2s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 220.20MB / 292.43MB 10.8s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 234.88MB / 292.43MB 11.4s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 253.76MB / 292.43MB 12.1s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 268.44MB / 292.43MB 12.7s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 285.21MB / 292.43MB 13.3s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 292.43MB / 292.43MB 13.7s done
+#8 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6
+#8 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 5.1s
+#8 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 5.7s done
+#8 DONE 20.3s
+
+#14 [guardian 2/2] RUN --mount=type=bind,source=native,target=/guardian-src,ro     sh /guardian-src/build-process-guardian.sh /guardian-src/process-guardian.c /guardian
+#14 DONE 2.1s
+
+#15 [payload 2/2] RUN --mount=type=bind,source=.,target=/context,ro     --mount=from=node,source=/usr/local,target=/node-local,ro     --mount=from=guardian,source=/guardian,target=/guardian,ro     --mount=from=runtime-base,source=/,target=/runtime-base,ro     --mount=type=cache,target=/root/.cache/pip     --mount=type=cache,target=/root/.npm,sharing=locked     --mount=type=secret,id=proxy_ca,required=false     set -eu; added=0;     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi;     cp -a /node-local/. /usr/local/;     mkdir -p /app/scripts /app/rust /app/bin;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /context/python/requirements.txt /app/;     pip install --no-cache-dir --only-binary=:all: --require-hashes -r /app/requirements.txt;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/src /context/python /context/julia /context/native /app/;     cp /guardian/* /app/bin/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/;     chown -R 10001:10001 /app;     chmod -R a=rX /app;     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi;     python3 /context/scripts/prepare-pilot-python-runtime.py --runtime-base /runtime-base --output /runtime-rootfs;     mkdir -p /runtime-rootfs/app /runtime-rootfs/usr/local/share/licenses/node;     cp -a /app/. /runtime-rootfs/app/;     cp /node-local/LICENSE /runtime-rootfs/usr/local/share/licenses/node/LICENSE;     chmod 644 /runtime-rootfs/usr/local/share/licenses/node/LICENSE
+#15 3.675 rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL
+#15 5.904 Collecting annotated-types==0.8.0 (from -r /app/requirements.txt (line 2))
+#15 6.092   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#15 6.300 Collecting pydantic==2.13.4 (from -r /app/requirements.txt (line 3))
+#15 6.395   Downloading pydantic-2.13.4-py3-none-any.whl (472 kB)
+#15 7.241 Collecting pydantic_core==2.46.4 (from -r /app/requirements.txt (line 4))
+#15 7.285   Downloading pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#15 7.377      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 28.7 MB/s eta 0:00:00
+#15 7.416 Collecting typing_extensions==4.16.0 (from -r /app/requirements.txt (line 5))
+#15 7.504   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#15 7.550 Collecting typing-inspection==0.4.4 (from -r /app/requirements.txt (line 6))
+#15 7.581   Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+#15 7.601 Installing collected packages: typing_extensions, annotated-types, typing-inspection, pydantic_core, pydantic
+#15 8.010 Successfully installed annotated-types-0.8.0 pydantic-2.13.4 pydantic_core-2.46.4 typing-inspection-0.4.4 typing_extensions-4.16.0
+#15 8.012 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 8.215 
+#15 8.215 [notice] A new release of pip is available: 25.0.1 -> 26.2.2
+#15 8.215 [notice] To update, run: pip install --upgrade pip
+#15 11.30 
+#15 11.30 added 55 packages in 3s
+#15 11.30 npm notice
+#15 11.30 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+#15 11.30 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#15 11.30 npm notice To update run: npm install -g npm@12.2.1
+#15 11.30 npm notice
+#15 13.24 rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL
+#15 15.20 {"contract": "pilot.python-runtime-bundle.v1", "extraLibraries": 7, "result": "passed", "retainedFiles": 840, "supplementedPackages": 7}
+#15 DONE 15.7s
+
+#16 [stage-4 3/3] COPY --from=payload /runtime-rootfs/ /
+#16 DONE 2.2s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.1s done
+#17 writing image sha256:c5289ad07fa66aecc9da5d8055c4bec3d5e82bd71cab19b8b64a1707a2eb23df done
+#17 naming to docker.io/library/idp-pilot-worker-python:local-7b9a8363e3ff done
+#17 DONE 1.2s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ idp-pilot-worker-python:local-7b9a8363e3ff  Built
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.77kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.rust
+#2 transferring dockerfile: 3.16kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#3 ...
+
+#4 [internal] load metadata for gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#5 DONE 1.3s
+
+#3 [internal] load metadata for docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#3 DONE 1.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 224B done
+#6 DONE 0.0s
+
+#7 [stage-2 1/5] FROM gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#7 DONE 0.0s
+
+#8 [kernel 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 resolve docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be 0.0s done
+#8 sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be 6.52kB / 6.52kB done
+#8 sha256:04f6411f947b7caf4b10bbf28ce2716cae46013e690403c371076db598b2951e 1.37kB / 1.37kB done
+#8 sha256:6f88ab0c7ae8fd646cb8de372eaea069ed724db5fcad893035c18c0a14f02ed5 3.11kB / 3.11kB done
+#8 ...
+
+#9 [internal] load build context
+#9 transferring context: 320.21kB 0.2s done
+#9 DONE 0.3s
+
+#10 [payload 1/2] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#10 resolve docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 0.0s done
+#10 sha256:93c4ef18bd9f668c013e8800677f6709fe426db3f29fe758d34dd72600018a7e 1.92kB / 1.92kB done
+#10 sha256:76cf041d2fd2b5fb0eee340990228d8d60bf75d2c6b235ad31d1ea43731dd92a 6.77kB / 6.77kB done
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 1.05MB / 29.84MB 0.5s
+#10 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 0B / 3.31kB 0.5s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 0B / 49.93MB 0.5s
+#10 sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 5.18kB / 5.18kB done
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 4.19MB / 29.84MB 0.8s
+#10 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 3.31kB / 3.31kB 0.7s done
+#10 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 0B / 1.72MB 0.8s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 10.49MB / 29.84MB 1.0s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 6.29MB / 49.93MB 1.0s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 13.63MB / 29.84MB 1.1s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 20.97MB / 29.84MB 1.3s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 13.63MB / 49.93MB 1.3s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 27.26MB / 29.84MB 1.5s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 17.83MB / 49.93MB 1.5s
+#10 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.72MB / 1.72MB 1.4s done
+#10 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 0B / 448B 1.5s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.5s done
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 20.97MB / 49.93MB 1.6s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 24.12MB / 49.93MB 1.7s
+#10 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0.1s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 29.36MB / 49.93MB 1.9s
+#10 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 448B / 448B 1.8s done
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 34.60MB / 49.93MB 2.1s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 39.85MB / 49.93MB 2.3s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 45.09MB / 49.93MB 2.5s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 48.23MB / 49.93MB 2.6s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 49.93MB / 49.93MB 2.6s done
+#10 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 2.8s done
+#10 extracting sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 done
+#10 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10
+#10 ...
+
+#8 [kernel 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 3.1s done
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 143.65MB / 292.43MB 9.3s
+#8 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 3.3s done
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 158.33MB / 292.43MB 10.0s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 173.02MB / 292.43MB 10.7s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 190.84MB / 292.43MB 11.6s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 207.62MB / 292.43MB 12.4s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 222.30MB / 292.43MB 13.1s
+#8 ...
+
+#10 [payload 1/2] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#10 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 2.9s done
+#10 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 2.2s done
+#10 extracting sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b done
+#10 DONE 13.7s
+
+#8 [kernel 1/2] FROM docker.io/library/rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 236.98MB / 292.43MB 13.8s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 251.66MB / 292.43MB 14.5s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 266.34MB / 292.43MB 15.2s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 281.02MB / 292.43MB 16.0s
+#8 sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 292.43MB / 292.43MB 16.7s done
+#8 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6
+#8 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 5.0s
+#8 extracting sha256:7b7c6ad1bd3c404243643907bbd1fc5a220befa934f3936b5dff3047453a4cf6 7.3s done
+#8 DONE 24.7s
+
+#11 [kernel 2/2] RUN --mount=type=bind,source=rust/spatial-index,target=/src/rust/spatial-index,ro     --mount=type=bind,source=native,target=/guardian-src,ro     --mount=type=secret,id=proxy_ca,required=false     set -eu; added=0;     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi;     CARGO_TARGET_DIR=/kernel-target cargo build --locked --release --manifest-path /src/rust/spatial-index/Cargo.toml;     mkdir -p /kernel; cp /kernel-target/release/evidence-spatial-index /kernel/evidence-spatial-index;     sh /guardian-src/build-process-guardian.sh /guardian-src/process-guardian.c /kernel/guardian;     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+#11 5.058 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#11 5.153     Updating crates.io index
+#11 6.138  Downloading crates ...
+#11 6.366   Downloaded autocfg v1.5.1
+#11 6.397   Downloaded libm v0.2.16
+#11 6.411   Downloaded heapless v0.8.0
+#11 6.418   Downloaded byteorder v1.5.0
+#11 6.430   Downloaded ryu v1.0.23
+#11 6.463   Downloaded serde_core v1.0.228
+#11 6.507   Downloaded hash32 v0.3.1
+#11 6.512   Downloaded serde_json v1.0.145
+#11 6.526   Downloaded syn v2.0.119
+#11 6.544   Downloaded num-traits v0.2.19
+#11 6.549   Downloaded itoa v1.0.18
+#11 6.563   Downloaded memchr v2.8.3
+#11 6.577   Downloaded rstar v0.12.2
+#11 6.591   Downloaded quote v1.0.47
+#11 6.604   Downloaded smallvec v1.16.4
+#11 6.615   Downloaded unicode-ident v1.0.27
+#11 6.619   Downloaded stable_deref_trait v1.2.1
+#11 6.620   Downloaded serde_derive v1.0.228
+#11 6.625   Downloaded proc-macro2 v1.0.107
+#11 6.629   Downloaded serde v1.0.228
+#11 6.655    Compiling proc-macro2 v1.0.107
+#11 6.655    Compiling quote v1.0.47
+#11 6.655    Compiling unicode-ident v1.0.27
+#11 6.655    Compiling autocfg v1.5.1
+#11 6.655    Compiling libm v0.2.16
+#11 6.802    Compiling serde_core v1.0.228
+#11 6.950    Compiling byteorder v1.5.0
+#11 6.979    Compiling heapless v0.8.0
+#11 7.174    Compiling hash32 v0.3.1
+#11 7.186    Compiling num-traits v0.2.19
+#11 7.303    Compiling stable_deref_trait v1.2.1
+#11 7.370    Compiling serde v1.0.228
+#11 7.437    Compiling serde_json v1.0.145
+#11 7.832    Compiling syn v2.0.119
+#11 7.881    Compiling ryu v1.0.23
+#11 8.275    Compiling memchr v2.8.3
+#11 10.24    Compiling smallvec v1.16.4
+#11 10.33    Compiling itoa v1.0.18
+#11 10.49    Compiling serde_derive v1.0.228
+#11 10.50    Compiling rstar v0.12.2
+#11 13.27    Compiling evidence-spatial-index v0.1.0 (/src/rust/spatial-index)
+#11 14.30     Finished `release` profile [optimized] target(s) in 9.20s
+#11 16.09 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#11 DONE 16.1s
+
+#12 [payload 2/2] RUN --mount=type=bind,source=.,target=/context,ro     --mount=from=kernel,source=/kernel,target=/kernel,ro     --mount=type=secret,id=proxy_ca,required=false     set -eu;     if [ -s /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi;     mkdir -p /payload/app/bin /payload/app/scripts;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /payload/app/;     npm ci --prefix /payload/app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/src /context/python /context/julia /context/native /payload/app/;     mkdir -p /payload/app/rust; cp -R /context/rust/spatial-index /payload/app/rust/;     cp /context/tsconfig.json /payload/app/;     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /payload/app/scripts/;     cp /kernel/evidence-spatial-index /payload/app/bin/evidence-spatial-index;     cp /kernel/guardian/* /payload/app/bin/;     chown -R 10001:10001 /payload; chmod -R a=rX /payload
+#12 4.139 
+#12 4.139 added 55 packages in 3s
+#12 4.140 npm notice
+#12 4.140 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+#12 4.140 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#12 4.140 npm notice To update run: npm install -g npm@12.2.1
+#12 4.140 npm notice
+#12 DONE 4.3s
+
+#13 [stage-2 2/5] WORKDIR /app
+#13 CACHED
+
+#14 [stage-2 3/5] COPY --from=payload /usr/local/LICENSE /usr/local/share/licenses/node/LICENSE
+#14 CACHED
+
+#15 [stage-2 4/5] COPY --from=payload /usr/local/bin/node /usr/local/bin/node
+#15 CACHED
+
+#16 [stage-2 5/5] COPY --from=payload /payload /
+#16 DONE 1.3s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.0s done
+#17 writing image sha256:e008c794a815049c21f727fa0346878dc64e2d0e46e4e229ab211405065c7647 done
+#17 naming to docker.io/library/idp-pilot-worker-rust:local-7b9a8363e3ff done
+#17 DONE 1.0s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ idp-pilot-worker-rust:local-7b9a8363e3ff  Built
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.98kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.julia
+#2 transferring dockerfile: 3.75kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#3 DONE 0.0s
+
+#4 [context guardian_payload] load .dockerignore
+#4 transferring guardian_payload: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#5 DONE 1.6s
+
+#6 [internal] load metadata for docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#6 DONE 1.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 224B done
+#7 DONE 0.0s
+
+#8 [stage-3 1/7] FROM gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+#8 DONE 0.0s
+
+#9 [context guardian_payload] load from client
+#9 transferring guardian_payload: 22.17kB done
+#9 DONE 0.0s
+
+#10 [payload 1/3] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#10 resolve docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 0.0s done
+#10 ...
+
+#11 [internal] load build context
+#11 transferring context: 320.21kB 0.2s done
+#11 DONE 0.2s
+
+#10 [payload 1/3] FROM docker.io/library/node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
+#10 sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf 5.18kB / 5.18kB done
+#10 sha256:93c4ef18bd9f668c013e8800677f6709fe426db3f29fe758d34dd72600018a7e 1.92kB / 1.92kB done
+#10 sha256:76cf041d2fd2b5fb0eee340990228d8d60bf75d2c6b235ad31d1ea43731dd92a 6.77kB / 6.77kB done
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0B / 29.84MB 0.2s
+#10 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 0B / 3.31kB 0.2s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 0B / 49.93MB 0.2s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 2.10MB / 29.84MB 0.5s
+#10 sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 3.31kB / 3.31kB 0.5s done
+#10 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 0B / 1.72MB 0.5s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 5.24MB / 29.84MB 0.6s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 8.39MB / 29.84MB 0.7s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 4.19MB / 49.93MB 0.7s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 15.73MB / 29.84MB 0.9s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 8.39MB / 49.93MB 0.9s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 19.92MB / 29.84MB 1.0s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 23.07MB / 29.84MB 1.1s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 12.58MB / 49.93MB 1.1s
+#10 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.05MB / 1.72MB 1.1s
+#10 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.3s done
+#10 sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 1.72MB / 1.72MB 1.1s done
+#10 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 0B / 448B 1.3s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 16.78MB / 49.93MB 1.5s
+#10 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0.2s
+#10 sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b 448B / 448B 1.6s done
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 20.97MB / 49.93MB 1.7s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 24.12MB / 49.93MB 1.9s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 30.41MB / 49.93MB 2.2s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 34.60MB / 49.93MB 2.4s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 38.80MB / 49.93MB 2.6s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 42.99MB / 49.93MB 2.8s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 47.19MB / 49.93MB 3.0s
+#10 sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 49.93MB / 49.93MB 3.1s done
+#10 extracting sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337
+#10 extracting sha256:c1f87252290b498e6c534a3751ad2da0554b2c21327c63d08e82cf44aadd4337 done
+#10 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 0.1s
+#10 extracting sha256:f57543c2ecee371793696192a2a1ccc723cb4c64e643e8f717d79ec4417bca10 1.5s done
+#10 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072
+#10 extracting sha256:5c28a6dd865e39eb2564d513384555b3b5d8ba28cb5f59fa4272299a924aa072 0.5s done
+#10 extracting sha256:2e321d024f07df773afe75c15ece967e2f16441411ca8b0b5535043f0c355c5b done
+#10 DONE 6.2s
+
+#12 [payload 2/3] WORKDIR /app
+#12 DONE 0.6s
+
+#13 [julia_source 1/1] FROM docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
+#13 resolve docker.io/library/julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e 0.0s done
+#13 sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e 3.90kB / 3.90kB done
+#13 sha256:605f429b384309f3c1a70484ec63b5b8a481feafa261d5424bd1066f6a5b1da8 1.74kB / 1.74kB done
+#13 sha256:9fe1d2c0ad8f2eba384660ef9db55b4252af43d600da3297592959434eff8f24 3.98kB / 3.98kB done
+#13 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 1.3s done
+#13 sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd 6.25MB / 6.25MB 1.9s done
+#13 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 1.7s done
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 79.69MB / 306.04MB 6.7s
+#13 sha256:c00e7ff050edf5f852888343c83231563416e64983c139e581dbc40f0bb33bf8 373B / 373B 2.3s done
+#13 extracting sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd 0.5s done
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 95.42MB / 306.04MB 7.6s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 111.15MB / 306.04MB 8.5s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 128.97MB / 306.04MB 9.5s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 146.80MB / 306.04MB 10.5s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 163.58MB / 306.04MB 11.5s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 182.45MB / 306.04MB 12.6s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 199.23MB / 306.04MB 13.6s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 214.96MB / 306.04MB 14.5s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 232.78MB / 306.04MB 15.5s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 248.51MB / 306.04MB 16.4s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 264.24MB / 306.04MB 17.3s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 279.97MB / 306.04MB 18.2s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 296.75MB / 306.04MB 19.2s
+#13 sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 306.04MB / 306.04MB 19.8s done
+#13 extracting sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6
+#13 extracting sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 5.1s
+#13 extracting sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6 7.0s done
+#13 extracting sha256:c00e7ff050edf5f852888343c83231563416e64983c139e581dbc40f0bb33bf8
+#13 extracting sha256:c00e7ff050edf5f852888343c83231563416e64983c139e581dbc40f0bb33bf8 done
+#13 DONE 29.6s
+
+#14 [payload 3/3] RUN --mount=type=bind,source=.,target=/context,ro     --mount=from=julia_source,source=/usr/local/julia,target=/usr/local/julia,ro     --mount=from=guardian_payload,source=/,target=/guardian,ro     --mount=type=secret,id=proxy_ca,required=false     set -eu; added=0;     node /context/scripts/julia-guardian-context.mjs /guardian /context/native/process-guardian.c "72d6385c7357fc8b18d25ca03eda6d43b1cc259e66dd401558cfb39579ce2a43";     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi;     mkdir -p /app/scripts /app/rust /app/bin /opt/julia-depot /usr/local/bin;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/julia /app/julia;     JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     JULIA_DEPOT_PATH=/opt/julia-depot julia --startup-file=no --project=/app/julia/covariance -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     cp -R /context/src /context/python /context/native /app/;     cp /guardian/* /app/bin/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/;     rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces;     chown -R 10001:10001 /app /opt/julia-depot;     chmod -R a=rX /app /opt/julia-depot;     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+#14 3.118 cp: cannot create regular file '/usr/local/share/ca-certificates/pilot-build-proxy.crt': No such file or directory
+#14 ERROR: process "/bin/sh -c set -eu; added=0;     node /context/scripts/julia-guardian-context.mjs /guardian /context/native/process-guardian.c \"$GUARDIAN_BINARY_SHA256\";     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi;     mkdir -p /app/scripts /app/rust /app/bin /opt/julia-depot /usr/local/bin;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/julia /app/julia;     JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     JULIA_DEPOT_PATH=/opt/julia-depot julia --startup-file=no --project=/app/julia/covariance -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     cp -R /context/src /context/python /context/native /app/;     cp /guardian/* /app/bin/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/;     rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces;     chown -R 10001:10001 /app /opt/julia-depot;     chmod -R a=rX /app /opt/julia-depot;     if [ \"$added\" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi" did not complete successfully: exit code: 1
+------
+ > [payload 3/3] RUN --mount=type=bind,source=.,target=/context,ro     --mount=from=julia_source,source=/usr/local/julia,target=/usr/local/julia,ro     --mount=from=guardian_payload,source=/,target=/guardian,ro     --mount=type=secret,id=proxy_ca,required=false     set -eu; added=0;     node /context/scripts/julia-guardian-context.mjs /guardian /context/native/process-guardian.c "72d6385c7357fc8b18d25ca03eda6d43b1cc259e66dd401558cfb39579ce2a43";     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi;     mkdir -p /app/scripts /app/rust /app/bin /opt/julia-depot /usr/local/bin;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/julia /app/julia;     JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     JULIA_DEPOT_PATH=/opt/julia-depot julia --startup-file=no --project=/app/julia/covariance -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     cp -R /context/src /context/python /context/native /app/;     cp /guardian/* /app/bin/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/;     rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces;     chown -R 10001:10001 /app /opt/julia-depot;     chmod -R a=rX /app /opt/julia-depot;     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi:
+3.118 cp: cannot create regular file '/usr/local/share/ca-certificates/pilot-build-proxy.crt': No such file or directory
+------
+Dockerfile.julia:19
+
+--------------------
+
+  18 |     ENV TSX_DISABLE_CACHE=1 HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot PATH=/usr/local/julia/bin:$PATH
+
+  19 | >>> RUN --mount=type=bind,source=.,target=/context,ro \
+
+  20 | >>>     --mount=from=julia_source,source=/usr/local/julia,target=/usr/local/julia,ro \
+
+  21 | >>>     --mount=from=guardian_payload,source=/,target=/guardian,ro \
+
+  22 | >>>     --mount=type=secret,id=proxy_ca,required=false \
+
+  23 | >>>     set -eu; added=0; \
+
+  24 | >>>     node /context/scripts/julia-guardian-context.mjs /guardian /context/native/process-guardian.c "$GUARDIAN_BINARY_SHA256"; \
+
+  25 | >>>     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+
+  26 | >>>     mkdir -p /app/scripts /app/rust /app/bin /opt/julia-depot /usr/local/bin; \
+
+  27 | >>>     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/; \
+
+  28 | >>>     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
+
+  29 | >>>     cp -R /context/julia /app/julia; \
+
+  30 | >>>     JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+
+  31 | >>>     JULIA_DEPOT_PATH=/opt/julia-depot julia --startup-file=no --project=/app/julia/covariance -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'; \
+
+  32 | >>>     cp -R /context/src /context/python /context/native /app/; \
+
+  33 | >>>     cp /guardian/* /app/bin/; \
+
+  34 | >>>     cp -R /context/rust/spatial-index /app/rust/; \
+
+  35 | >>>     cp /context/tsconfig.json /app/; \
+
+  36 | >>>     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/; \
+
+  37 | >>>     rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces; \
+
+  38 | >>>     chown -R 10001:10001 /app /opt/julia-depot; \
+
+  39 | >>>     chmod -R a=rX /app /opt/julia-depot; \
+
+  40 | >>>     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+
+  41 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c set -eu; added=0;     node /context/scripts/julia-guardian-context.mjs /guardian /context/native/process-guardian.c \"$GUARDIAN_BINARY_SHA256\";     if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi;     mkdir -p /app/scripts /app/rust /app/bin /opt/julia-depot /usr/local/bin;     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/;     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4;     cp -R /context/julia /app/julia;     JULIA_DEPOT_PATH=/opt/julia-depot julia --project=/app/julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     JULIA_DEPOT_PATH=/opt/julia-depot julia --startup-file=no --project=/app/julia/covariance -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()';     cp -R /context/src /context/python /context/native /app/;     cp /guardian/* /app/bin/;     cp -R /context/rust/spatial-index /app/rust/;     cp /context/tsconfig.json /app/;     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/;     rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces;     chown -R 10001:10001 /app /opt/julia-depot;     chmod -R a=rX /app /opt/julia-depot;     if [ \"$added\" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi" did not complete successfully: exit code: 1
+
+Build kernel-julia failed after 1 attempts.

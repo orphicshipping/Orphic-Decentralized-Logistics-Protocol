@@ -1,0 +1,85 @@
+{
+  "contract": "orphic.local-incomplete-build-report.v1",
+  "generatedAt": "2026-10-28T17:22:47.808482+00:00",
+  "sourceCommit": "7b9a8363e3ffc018677941b3433ed1add43a2261",
+  "completedImageRoles": [
+    "app",
+    "node",
+    "python",
+    "rust"
+  ],
+  "guardianExtraction": "Actual successful canonical same-source Node image guardian extraction, digest/source/ELF verified and unstarted extraction container removed. Receipt retained in raw build log.",
+  "failure": {
+    "stage": "Julia payload build, before either Pkg command",
+    "cause": "Node22 slim payload does not contain the assumed system certificate-update directory/tools; copying the mounted proxy CA failed.",
+    "exitCode": 1
+  },
+  "completeImageLock": false,
+  "qualifiedRuntimeRoles": [],
+  "partialImagesRetired": true,
+  "protectedVolumesPreserved": 73,
+  "protectedCacheIdsPreserved": 91,
+  "epochClosed": true,
+  "limits": [
+    "No complete release or Julia package/native/image compatibility was established.",
+    "No composed browser/controller/storage, scanner or restore qualification occurred.",
+    "Partial images are historical actual build outputs, not current deployable evidence.",
+    "All GPU, physical and production execution remains unqualified."
+  ],
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-7b9a836-build.log",
+      "retained": "00-orphic-7b9a836-build.log",
+      "bytes": 69549,
+      "sha256": "0eb6174e0cb40b12447094c64ab42b25b0d9b8cb15495b1b21b52d968a4497b1"
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-prebuild-inventory.json",
+      "retained": "01-orphic-7b9a836-prebuild-inventory.json",
+      "bytes": 49854,
+      "sha256": "1d3a1f7f79fb0cc0244318b549afc24d7ece72c4f17babb216d9ef6a61cba03d"
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-requirements.json",
+      "retained": "02-orphic-7b9a836-requirements.json",
+      "bytes": 31229,
+      "sha256": "65ec12788bd35a91f2829fdd631bb103c7ff1ccd3a18dd810251fd922c69df39"
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-incomplete-image-retirement.json",
+      "retained": "03-orphic-7b9a836-incomplete-image-retirement.json",
+      "bytes": 5401,
+      "sha256": "f678fe3c4e1b51f8af5e05b2f930c53d9118cf8fe2d3c4506db21b568b634557"
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-retire-incomplete-build.py",
+      "retained": "04-orphic-7b9a836-retire-incomplete-build.py",
+      "bytes": 5590,
+      "sha256": "6e4e4fd9a76883e59ee94a2108190331dfb10aafa643d8645db288a76f9e7fd4"
+    },
+    {
+      "original": "/tmp/orphic-7b9a836-retire-incomplete-build.log",
+      "retained": "05-orphic-7b9a836-retire-incomplete-build.log",
+      "bytes": 122,
+      "sha256": "8fbce4a4a1a236bbf6d11d240f12d425a153c24f84c91c1c494875ac32b32982"
+    },
+    {
+      "original": "/tmp/orphic-budget-build-state-7b9a8363e3ff/state.json",
+      "retained": "06-state.json",
+      "bytes": 2547,
+      "sha256": "f296780310f0aaf12e34b35de00c9db9d3a84608663c98c23599c2c4f9befcf1"
+    },
+    {
+      "original": "/tmp/orphic-budget-build-state-7b9a8363e3ff/events.jsonl",
+      "retained": "07-events.jsonl",
+      "bytes": 43440,
+      "sha256": "b5b4d611f816fce901cd1e86a6ec6e6b4587aeef01d8df919c736f49f59f94e9"
+    },
+    {
+      "original": "/tmp/orphic-budget-build-state-7b9a8363e3ff/epoch-closed.json",
+      "retained": "08-epoch-closed.json",
+      "bytes": 500,
+      "sha256": "4eee6935404eb0d500c8e263e6354f66a2c46bf0bbe30a9a8b35c324b16bd3a8"
+    }
+  ]
+}
