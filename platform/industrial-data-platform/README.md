@@ -17,7 +17,7 @@ The frozen source bundle from the prior review was not in this workspace. This t
 ```bash
 npm ci
 npm test
-npm run dev
+ORPHIC_FIXTURE_API=true npm run dev
 ```
 
 The native evidence bridge adds a scientific-ingestion path, a bounded hot path, and a nonlinear numerical projection:
@@ -35,7 +35,7 @@ npm test
 
 The workbench listens on [http://127.0.0.1:4317](http://127.0.0.1:4317). The materials instance is `/desk`. The source instance is `/portfolio`. Commerce knowledge is `/commerce`: five responsibilities and eight assets on the same ledger. The journal remains the writer. A local PostgreSQL rehearsal, when `psql` is available, is not a cutover and not a second authority. There is no customer book. `npm test` is the reproducible engineering check. It does not rebuild a private image or cache; those are not in the delivery.
 
-The desk clock is fixed at 24 Oct 2026, 6:00 PM ET, so expiry does not depend on the machine clock. Sessions are local-development fixtures (Ada Okonkwo, Ben Cho, Cleo March). They are not production identity.
+The desk clock is fixed at 24 Oct 2026, 6:00 PM ET, so expiry does not depend on the machine clock. Sessions are local-development fixtures (Ada Okonkwo, Ben Cho, Cleo March). They are not production identity. Fixture APIs and the `/desk`, `/retrieve` and `/path` pages require `ORPHIC_FIXTURE_API=true` in development/test. They return 404 by default and are always disabled in production or pilot deployment, even when the opt-in is set. Governed pilot routes retain their OIDC authentication independently.
 
 ## Source portfolio
 

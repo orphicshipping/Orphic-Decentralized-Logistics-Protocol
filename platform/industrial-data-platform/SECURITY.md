@@ -1,6 +1,6 @@
 # Security
 
-Sessions in the base profile are local-development fixtures. The pilot profile rejects them and verifies OIDC issuer, audience, tenant, and roles, but no real identity provider is configured in this repository.
+Fixture desk sessions require both `ORPHIC_FIXTURE_API=true` and an explicit development/test process. They are disabled by default and always disabled in production or pilot deployment, including cached desk access and reset. The pilot profile rejects fixture tokens and verifies OIDC issuer, audience, tenant, and roles, but no real identity provider is configured in this repository.
 
 Do not commit credentials, customer documents, or live journals. `.env.example` lists names only.
 

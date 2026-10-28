@@ -4,6 +4,7 @@ import path from "node:path"
 import { Foundation } from "./foundation"
 import { deskPayload } from "./http"
 import { preparePolyethylene, profileClock } from "./qualification"
+import { requireFixtureDesk } from "./fixture-policy"
 
 const globalKey = Symbol.for("huron.desk")
 
@@ -20,6 +21,7 @@ export function deskRoot(): string {
 }
 
 export function getDesk(): Foundation {
+  requireFixtureDesk()
   const current = slot()
   if (current.foundation) return current.foundation
   const root = deskRoot()
@@ -41,6 +43,7 @@ export function getDesk(): Foundation {
 }
 
 export function resetDesk(): Foundation {
+  requireFixtureDesk()
   fs.rmSync(path.join(process.cwd(), "data"), { recursive: true, force: true })
   slot().foundation = undefined
   return getDesk()
