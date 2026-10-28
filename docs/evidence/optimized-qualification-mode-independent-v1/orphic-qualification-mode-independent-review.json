@@ -1,0 +1,60 @@
+{
+  "contract": "orphic.qualification-mode-independent-review.v1",
+  "result": "PASS_BOUNDED_SOURCE_AND_PURE_SCOPE_ONLY",
+  "baseCommit": "0c18980",
+  "generatedAt": "2026-10-28T17:38:57.506188+00:00",
+  "findings": [],
+  "sourceFiles": [
+    {
+      "path": "scripts/verify-instrument-gateway.py",
+      "sha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1",
+      "bytes": 29049
+    },
+    {
+      "path": "scripts/tests/test_qualification_execution_mode.py",
+      "sha256": "385c543ee6d4bc151c47a7b8772c2c47d3b7c9e2a79948a835251d247891b122",
+      "bytes": 4036
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "769bbcfc6fd7d449ffbb88210ffb06cc1b2e493e4c51bf9f1869b703af98d7e6",
+      "bytes": 4092
+    }
+  ],
+  "normalMainBodyOtherwiseByteIdentical": true,
+  "ciOtherwiseByteIdentical": true,
+  "guardFirstMainOperation": true,
+  "sourceFreezeSha256": "3ade85bff0e35cdb42d5019f3871b2ed0e0c480081dc5959b9e9fa3536b52185",
+  "checks": {
+    "normalUnittestRunner": {
+      "pass": 5,
+      "fail": 0,
+      "skip": 0
+    },
+    "optimizedUnittestRunner": {
+      "pass": 5,
+      "fail": 0,
+      "skip": 0
+    },
+    "additionalIndependentInvocations": {
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "cases": [
+        "isolated optimized Python",
+        "ignored optimization environment preserves assertions and help",
+        "imported main under optimized Python"
+      ]
+    },
+    "privateDockerTripwireInvocations": 0,
+    "gitDiffCheck": "passed"
+  },
+  "assessment": "Explicit guard prevents assertion-stripped acceptance and receipt generation under interpreter flags, optimization environment, or separately optimized code. Existing ordinary main body and CI body are otherwise byte-identical. Python CI test is added after pinned Python setup in existing backend cwd.",
+  "limits": [
+    "Five normal/optimized runner tests are the same suite and must not be summed as ten unique tests.",
+    "Full Nginx/Docker/HTTP qualification was not executed. Private fake Docker commands and dependency-free Python subprocesses only.",
+    "No native scientific provider, external service, network, GPU or physical operation occurred.",
+    "This fixes qualification-harness false acceptance, not a demonstrated deployed gateway authorization bypass.",
+    "Parent root separately assigned the official integration reviewer; this bounded additional review does not replace that integration review."
+  ]
+}

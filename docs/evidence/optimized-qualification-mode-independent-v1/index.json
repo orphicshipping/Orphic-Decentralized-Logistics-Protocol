@@ -1,0 +1,54 @@
+{
+  "contract": "orphic.retained-qualification-mode-independent-review.v1",
+  "candidateCommit": "095ab45344a6a2d8ca92541f05b276b3f834784f",
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-review.json",
+      "retained": "orphic-qualification-mode-independent-review.json",
+      "bytes": 2468,
+      "sha256": "3fcd5551a5262dcae7e988cdb709e665a2df750d6eb24cb1e4e836aef151f882"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-source-comparison.json",
+      "retained": "orphic-qualification-mode-independent-source-comparison.json",
+      "bytes": 805,
+      "sha256": "c55561bf63de1ebe6e682c0a60aab8571841cee2d7d55aa6a7120c4c07793a69"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-tests.log",
+      "retained": "orphic-qualification-mode-independent-tests.log",
+      "bytes": 1043,
+      "sha256": "aae2274711ebf456b08fa1b5d330f04b34b2aa6265c5f7b0cb60f8999164e2ae"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-optimized-tests.log",
+      "retained": "orphic-qualification-mode-independent-optimized-tests.log",
+      "bytes": 1043,
+      "sha256": "6daa71a697bc9bfdf99cacc17b4bf70da8432987714aa0bf39b7656a3cf667dd"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-probe.py",
+      "retained": "orphic-qualification-mode-independent-probe.py",
+      "bytes": 2241,
+      "sha256": "73021302fc647c74141f36d9b441d4576ff42d9ed95810d130db6d2b555035f0"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-probe.json",
+      "retained": "orphic-qualification-mode-independent-probe.json",
+      "bytes": 843,
+      "sha256": "6f4962aeffbe1a76ca7516e2abe1723a011688f3dadabf58e40f5303f2297f65"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-probe.log",
+      "retained": "orphic-qualification-mode-independent-probe.log",
+      "bytes": 83,
+      "sha256": "8295f84be49e01921ebb7410e43da998565729b0af7e6c6118caa01d6329c050"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-independent-artifact-list.json",
+      "retained": "orphic-qualification-mode-independent-artifact-list.json",
+      "bytes": 1456,
+      "sha256": "d3134f96e74d5adf7925bcb72d31fa964044a34d78f2b986a352200d2a2d249c"
+    }
+  ]
+}

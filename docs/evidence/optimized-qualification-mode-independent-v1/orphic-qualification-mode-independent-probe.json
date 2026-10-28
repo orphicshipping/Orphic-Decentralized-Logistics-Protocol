@@ -1,0 +1,31 @@
+{
+  "contract": "orphic.qualification-mode-independent-invocation-probes.v1",
+  "result": "passed",
+  "cases": [
+    {
+      "case": "isolated-and-optimized",
+      "passed": true,
+      "exitCode": 1,
+      "dockerTripwireReached": false,
+      "receiptPublished": false
+    },
+    {
+      "case": "ignored-environment-does-not-strip-assertions",
+      "passed": true,
+      "exitCode": 0,
+      "dockerTripwireReached": false,
+      "receiptPublished": false
+    },
+    {
+      "case": "imported-main-optimized",
+      "passed": true,
+      "exitCode": 1,
+      "dockerTripwireReached": false,
+      "receiptPublished": false
+    }
+  ],
+  "limitations": [
+    "Private fake Docker command only; no daemon, HTTP, providers, native computation, GPU or physical action.",
+    "Does not execute or qualify the full Nginx gateway harness."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "contract": "orphic.qualification-optimize-independent-source-comparison.v1",
+  "base": "0c18980",
+  "normalGatewayBodyOtherwiseByteIdentical": true,
+  "ciOtherwiseByteIdentical": true,
+  "firstMainOperationIsFailClosedGuard": true,
+  "existingAssertStatements": 39,
+  "files": [
+    {
+      "path": "scripts/verify-instrument-gateway.py",
+      "sha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1",
+      "bytes": 29049
+    },
+    {
+      "path": "scripts/tests/test_qualification_execution_mode.py",
+      "sha256": "385c543ee6d4bc151c47a7b8772c2c47d3b7c9e2a79948a835251d247891b122",
+      "bytes": 4036
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "769bbcfc6fd7d449ffbb88210ffb06cc1b2e493e4c51bf9f1869b703af98d7e6",
+      "bytes": 4092
+    }
+  ]
+}
