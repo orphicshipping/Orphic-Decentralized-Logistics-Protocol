@@ -1,0 +1,2531 @@
+{
+  "scope": "Entirely synthetic declarations; no real customer, grade, equipment, timing, price, process approval or physical action is established.",
+  "request": {
+    "contract": "logistics.molding-readiness.request.v1",
+    "tenantId": "pilot-huron-south",
+    "assessmentId": "linked-molding-demo-assessment",
+    "asOf": "2026-10-28T12:00:00.000Z",
+    "inputObservationIds": [
+      "obs-pilot-molding-air-and-earlier-tool-compatibility",
+      "obs-pilot-molding-air-and-earlier-tool-machine",
+      "obs-pilot-molding-air-and-earlier-tool-machine-install",
+      "obs-pilot-molding-air-and-earlier-tool-mold",
+      "obs-pilot-molding-air-and-earlier-tool-qualification",
+      "obs-pilot-molding-air-and-earlier-tool-ready",
+      "obs-pilot-molding-air-and-earlier-tool-setup",
+      "obs-pilot-molding-air-only-compatibility",
+      "obs-pilot-molding-air-only-machine",
+      "obs-pilot-molding-air-only-machine-install",
+      "obs-pilot-molding-air-only-mold",
+      "obs-pilot-molding-air-only-qualification",
+      "obs-pilot-molding-air-only-ready",
+      "obs-pilot-molding-air-only-setup",
+      "obs-pilot-molding-baseline-compatibility",
+      "obs-pilot-molding-baseline-machine",
+      "obs-pilot-molding-baseline-machine-install",
+      "obs-pilot-molding-baseline-mold",
+      "obs-pilot-molding-baseline-qualification",
+      "obs-pilot-molding-baseline-ready",
+      "obs-pilot-molding-baseline-setup",
+      "obs-pilot-molding-case",
+      "obs-pilot-molding-earlier-tool-compatibility",
+      "obs-pilot-molding-earlier-tool-machine",
+      "obs-pilot-molding-earlier-tool-machine-install",
+      "obs-pilot-molding-earlier-tool-mold",
+      "obs-pilot-molding-earlier-tool-qualification",
+      "obs-pilot-molding-earlier-tool-ready",
+      "obs-pilot-molding-earlier-tool-setup",
+      "obs-pilot-resin-CARRIER_CAPACITY",
+      "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+      "obs-pilot-resin-GRADE_AVAILABILITY",
+      "obs-pilot-resin-HANDLING_WINDOW",
+      "obs-pilot-resin-PORT_CONGESTION",
+      "obs-pilot-resin-RAIL_DWELL",
+      "obs-pilot-resin-VESSEL_RELIABILITY",
+      "obs-pilot-resin-capacity-air-critical",
+      "obs-pilot-resin-capacity-ocean",
+      "obs-pilot-resin-handling-air-critical",
+      "obs-pilot-resin-handling-ocean",
+      "obs-pilot-resin-scenario-air-critical",
+      "obs-pilot-resin-scenario-ocean",
+      "obs-pilot-resin-shipment-demo"
+    ],
+    "data": {
+      "case": {
+        "id": "linked-molding-demo",
+        "customerId": "customer-demo",
+        "siteId": "customer-site-demo",
+        "processSpecificationRevision": "process-revision-1",
+        "materialShipmentId": "shipment-resin-demo",
+        "requiredMaterialMassG": 20000,
+        "requiredByAt": "2026-11-20T12:00:00.000Z",
+        "usableUntilAt": "2026-11-22T00:00:00.000Z",
+        "support": {
+          "observedAt": "2026-10-28T11:00:00.000Z",
+          "receivedAt": "2026-10-28T11:05:00.000Z",
+          "validUntil": "2026-11-30T00:00:00.000Z",
+          "partial": false,
+          "conflictsWith": [],
+          "sourceObservationIds": [
+            "obs-pilot-molding-case"
+          ]
+        }
+      },
+      "policy": {
+        "maxEvidenceAgeSeconds": 86400,
+        "maxForecastSeconds": 5184000,
+        "minimumUsefulSeconds": 86400
+      },
+      "material": {
+        "targetSiteId": "customer-site-demo",
+        "milestone": "CUSTOMER_MATERIAL_AVAILABLE",
+        "inputObservationIds": [
+          "obs-pilot-resin-CARRIER_CAPACITY",
+          "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+          "obs-pilot-resin-GRADE_AVAILABILITY",
+          "obs-pilot-resin-HANDLING_WINDOW",
+          "obs-pilot-resin-PORT_CONGESTION",
+          "obs-pilot-resin-RAIL_DWELL",
+          "obs-pilot-resin-VESSEL_RELIABILITY",
+          "obs-pilot-resin-capacity-air-critical",
+          "obs-pilot-resin-capacity-ocean",
+          "obs-pilot-resin-handling-air-critical",
+          "obs-pilot-resin-handling-ocean",
+          "obs-pilot-resin-scenario-air-critical",
+          "obs-pilot-resin-scenario-ocean",
+          "obs-pilot-resin-shipment-demo"
+        ],
+        "data": {
+          "shipment": {
+            "id": "shipment-resin-demo",
+            "customerId": "customer-demo",
+            "producerId": "producer-demo",
+            "gradeId": "uv-engineering-demo",
+            "specificationRevision": "revision-1",
+            "totalMassG": 1000000,
+            "criticalMassG": 20000,
+            "requiredByAt": "2026-11-21T12:00:00.000Z",
+            "stockCoverUntil": "2026-11-21T12:00:00.000Z",
+            "handlingWindow": {
+              "required": true,
+              "untilAt": "2026-11-22T12:00:00.000Z"
+            },
+            "support": {
+              "observedAt": "2026-10-28T11:00:00.000Z",
+              "receivedAt": "2026-10-28T11:05:00.000Z",
+              "validUntil": "2026-11-30T00:00:00.000Z",
+              "partial": false,
+              "conflictsWith": [],
+              "sourceObservationIds": [
+                "obs-pilot-resin-shipment-demo"
+              ]
+            }
+          },
+          "policy": {
+            "maxEvidenceAgeSeconds": 86400,
+            "maxForecastSeconds": 5184000,
+            "requiredSignalKinds": [
+              "PORT_CONGESTION",
+              "RAIL_DWELL",
+              "VESSEL_RELIABILITY",
+              "CARRIER_CAPACITY",
+              "DOCUMENTATION_CUSTOMS",
+              "HANDLING_WINDOW",
+              "GRADE_AVAILABILITY"
+            ]
+          },
+          "signals": [
+            {
+              "id": "signal-PORT_CONGESTION",
+              "kind": "PORT_CONGESTION",
+              "scopeId": "declared-PORT_CONGESTION",
+              "state": "CONSTRAINT",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-PORT_CONGESTION"
+                ]
+              }
+            },
+            {
+              "id": "signal-RAIL_DWELL",
+              "kind": "RAIL_DWELL",
+              "scopeId": "declared-RAIL_DWELL",
+              "state": "CLEAR",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-RAIL_DWELL"
+                ]
+              }
+            },
+            {
+              "id": "signal-VESSEL_RELIABILITY",
+              "kind": "VESSEL_RELIABILITY",
+              "scopeId": "declared-VESSEL_RELIABILITY",
+              "state": "CLEAR",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-VESSEL_RELIABILITY"
+                ]
+              }
+            },
+            {
+              "id": "signal-CARRIER_CAPACITY",
+              "kind": "CARRIER_CAPACITY",
+              "scopeId": "declared-CARRIER_CAPACITY",
+              "state": "CLEAR",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-CARRIER_CAPACITY"
+                ]
+              }
+            },
+            {
+              "id": "signal-DOCUMENTATION_CUSTOMS",
+              "kind": "DOCUMENTATION_CUSTOMS",
+              "scopeId": "declared-DOCUMENTATION_CUSTOMS",
+              "state": "CLEAR",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-DOCUMENTATION_CUSTOMS"
+                ]
+              }
+            },
+            {
+              "id": "signal-HANDLING_WINDOW",
+              "kind": "HANDLING_WINDOW",
+              "scopeId": "declared-HANDLING_WINDOW",
+              "state": "CLEAR",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-HANDLING_WINDOW"
+                ]
+              }
+            },
+            {
+              "id": "signal-GRADE_AVAILABILITY",
+              "kind": "GRADE_AVAILABILITY",
+              "scopeId": "declared-GRADE_AVAILABILITY",
+              "state": "CLEAR",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-GRADE_AVAILABILITY"
+                ]
+              }
+            }
+          ],
+          "scenarios": [
+            {
+              "id": "ocean",
+              "kind": "KEEP_PLAN",
+              "routeId": "route-ocean",
+              "producerId": "producer-demo",
+              "gradeId": "uv-engineering-demo",
+              "specificationRevision": "revision-1",
+              "allocatedMassG": 1000000,
+              "baselineArrival": {
+                "earliestAt": "2026-11-10T12:00:00.000Z",
+                "latestAt": "2026-11-10T12:00:00.000Z"
+              },
+              "delayModel": "DECLARED_INCREMENTAL_SERIAL_STAGES",
+              "delayStages": [
+                {
+                  "id": "port-additional-delay",
+                  "delaySeconds": {
+                    "lower": 345600,
+                    "upper": 518400
+                  },
+                  "signalIds": [
+                    "signal-PORT_CONGESTION"
+                  ]
+                }
+              ],
+              "signalIds": [
+                "signal-PORT_CONGESTION",
+                "signal-RAIL_DWELL",
+                "signal-VESSEL_RELIABILITY",
+                "signal-CARRIER_CAPACITY",
+                "signal-DOCUMENTATION_CUSTOMS",
+                "signal-HANDLING_WINDOW",
+                "signal-GRADE_AVAILABILITY"
+              ],
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-scenario-ocean"
+                ]
+              },
+              "capacity": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-capacity-ocean"
+                ],
+                "confirmedMassG": 1000000
+              },
+              "handling": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-handling-ocean"
+                ],
+                "compatibility": "SUPPORTED"
+              },
+              "materialApproval": null,
+              "additionalCost": {
+                "currency": "USD",
+                "lowerMinor": 100000,
+                "upperMinor": 150000
+              }
+            },
+            {
+              "id": "air-critical",
+              "kind": "EXPEDITE_CRITICAL_LOT",
+              "routeId": "route-air-critical",
+              "producerId": "producer-demo",
+              "gradeId": "uv-engineering-demo",
+              "specificationRevision": "revision-1",
+              "allocatedMassG": 20000,
+              "baselineArrival": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              },
+              "delayModel": "DECLARED_INCREMENTAL_SERIAL_STAGES",
+              "delayStages": [],
+              "signalIds": [
+                "signal-PORT_CONGESTION",
+                "signal-RAIL_DWELL",
+                "signal-VESSEL_RELIABILITY",
+                "signal-CARRIER_CAPACITY",
+                "signal-DOCUMENTATION_CUSTOMS",
+                "signal-HANDLING_WINDOW",
+                "signal-GRADE_AVAILABILITY"
+              ],
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-scenario-air-critical"
+                ]
+              },
+              "capacity": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-capacity-air-critical"
+                ],
+                "confirmedMassG": 20000
+              },
+              "handling": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-resin-handling-air-critical"
+                ],
+                "compatibility": "SUPPORTED"
+              },
+              "materialApproval": null,
+              "additionalCost": {
+                "currency": "USD",
+                "lowerMinor": 300000,
+                "upperMinor": 400000
+              }
+            }
+          ]
+        }
+      },
+      "baselinePlanId": "baseline",
+      "plans": [
+        {
+          "id": "baseline",
+          "materialScenarioId": "ocean",
+          "terminalStepId": "ready",
+          "processCompatibility": {
+            "producerId": "producer-demo",
+            "gradeId": "uv-engineering-demo",
+            "materialSpecificationRevision": "revision-1",
+            "machineAssetId": "asset-machine",
+            "moldAssetId": "asset-mold",
+            "processSpecificationRevision": "process-revision-1",
+            "status": "SUPPORTED",
+            "support": {
+              "observedAt": "2026-10-28T11:00:00.000Z",
+              "receivedAt": "2026-10-28T11:05:00.000Z",
+              "validUntil": "2026-11-30T00:00:00.000Z",
+              "partial": false,
+              "conflictsWith": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-baseline-compatibility"
+              ]
+            }
+          },
+          "steps": [
+            {
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "assetId": "asset-mold",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-18T12:00:00.000Z",
+                "latestAt": "2026-11-19T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-baseline-mold"
+                ]
+              }
+            },
+            {
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-baseline-machine"
+                ]
+              }
+            },
+            {
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "machine"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-baseline-machine-install"
+                ]
+              }
+            },
+            {
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "mold",
+                "machine-install"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-baseline-setup"
+                ]
+              }
+            },
+            {
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "setup",
+                "material"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 43200,
+                "upper": 43200
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-baseline-qualification"
+                ]
+              }
+            },
+            {
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "assetId": "asset-ready",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "qualification"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-baseline-ready"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "air-only",
+          "materialScenarioId": "air-critical",
+          "terminalStepId": "ready",
+          "processCompatibility": {
+            "producerId": "producer-demo",
+            "gradeId": "uv-engineering-demo",
+            "materialSpecificationRevision": "revision-1",
+            "machineAssetId": "asset-machine",
+            "moldAssetId": "asset-mold",
+            "processSpecificationRevision": "process-revision-1",
+            "status": "SUPPORTED",
+            "support": {
+              "observedAt": "2026-10-28T11:00:00.000Z",
+              "receivedAt": "2026-10-28T11:05:00.000Z",
+              "validUntil": "2026-11-30T00:00:00.000Z",
+              "partial": false,
+              "conflictsWith": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-only-compatibility"
+              ]
+            }
+          },
+          "steps": [
+            {
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "assetId": "asset-mold",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-18T12:00:00.000Z",
+                "latestAt": "2026-11-19T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-only-mold"
+                ]
+              }
+            },
+            {
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-only-machine"
+                ]
+              }
+            },
+            {
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "machine"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-only-machine-install"
+                ]
+              }
+            },
+            {
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "mold",
+                "machine-install"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-only-setup"
+                ]
+              }
+            },
+            {
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "setup",
+                "material"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 43200,
+                "upper": 43200
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-only-qualification"
+                ]
+              }
+            },
+            {
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "assetId": "asset-ready",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "qualification"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-only-ready"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "earlier-tool",
+          "materialScenarioId": "ocean",
+          "terminalStepId": "ready",
+          "processCompatibility": {
+            "producerId": "producer-demo",
+            "gradeId": "uv-engineering-demo",
+            "materialSpecificationRevision": "revision-1",
+            "machineAssetId": "asset-machine",
+            "moldAssetId": "asset-mold",
+            "processSpecificationRevision": "process-revision-1",
+            "status": "SUPPORTED",
+            "support": {
+              "observedAt": "2026-10-28T11:00:00.000Z",
+              "receivedAt": "2026-10-28T11:05:00.000Z",
+              "validUntil": "2026-11-30T00:00:00.000Z",
+              "partial": false,
+              "conflictsWith": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-earlier-tool-compatibility"
+              ]
+            }
+          },
+          "steps": [
+            {
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "assetId": "asset-mold",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-14T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-earlier-tool-mold"
+                ]
+              }
+            },
+            {
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-earlier-tool-machine"
+                ]
+              }
+            },
+            {
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "machine"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-earlier-tool-machine-install"
+                ]
+              }
+            },
+            {
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "mold",
+                "machine-install"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-earlier-tool-setup"
+                ]
+              }
+            },
+            {
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "setup",
+                "material"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 43200,
+                "upper": 43200
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-earlier-tool-qualification"
+                ]
+              }
+            },
+            {
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "assetId": "asset-ready",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "qualification"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-earlier-tool-ready"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "air-and-earlier-tool",
+          "materialScenarioId": "air-critical",
+          "terminalStepId": "ready",
+          "processCompatibility": {
+            "producerId": "producer-demo",
+            "gradeId": "uv-engineering-demo",
+            "materialSpecificationRevision": "revision-1",
+            "machineAssetId": "asset-machine",
+            "moldAssetId": "asset-mold",
+            "processSpecificationRevision": "process-revision-1",
+            "status": "SUPPORTED",
+            "support": {
+              "observedAt": "2026-10-28T11:00:00.000Z",
+              "receivedAt": "2026-10-28T11:05:00.000Z",
+              "validUntil": "2026-11-30T00:00:00.000Z",
+              "partial": false,
+              "conflictsWith": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-and-earlier-tool-compatibility"
+              ]
+            }
+          },
+          "steps": [
+            {
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "assetId": "asset-mold",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-14T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-and-earlier-tool-mold"
+                ]
+              }
+            },
+            {
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [],
+              "availableAt": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              },
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-and-earlier-tool-machine"
+                ]
+              }
+            },
+            {
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "machine"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-and-earlier-tool-machine-install"
+                ]
+              }
+            },
+            {
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "mold",
+                "machine-install"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 86400,
+                "upper": 86400
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-and-earlier-tool-setup"
+                ]
+              }
+            },
+            {
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "assetId": "asset-machine",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "setup",
+                "material"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 43200,
+                "upper": 43200
+              },
+              "workWindow": {
+                "opensAt": "2026-11-10T00:00:00.000Z",
+                "closesAt": "2026-11-25T00:00:00.000Z"
+              },
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-and-earlier-tool-qualification"
+                ]
+              }
+            },
+            {
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "assetId": "asset-ready",
+              "siteId": "customer-site-demo",
+              "processSpecificationRevision": "process-revision-1",
+              "dependsOn": [
+                "qualification"
+              ],
+              "availableAt": null,
+              "durationSeconds": {
+                "lower": 0,
+                "upper": 0
+              },
+              "workWindow": null,
+              "compatibility": "SUPPORTED",
+              "support": {
+                "observedAt": "2026-10-28T11:00:00.000Z",
+                "receivedAt": "2026-10-28T11:05:00.000Z",
+                "validUntil": "2026-11-30T00:00:00.000Z",
+                "partial": false,
+                "conflictsWith": [],
+                "sourceObservationIds": [
+                  "obs-pilot-molding-air-and-earlier-tool-ready"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "asOf": "2026-10-28T12:00:00.000Z",
+    "assessmentId": "linked-molding-demo-assessment",
+    "authoritative": false,
+    "contentDigest": "sha256:d86fc8f194ed00c9c233e4bfec70fd8b0bcbaa6c4ae71a26f64e95430b630839",
+    "contract": "logistics.molding-readiness.receipt.v1",
+    "executionAuthorized": false,
+    "inputDigest": "sha256:e4954b09d0fa0331e2c69215b2d59ee2675fc4186697614991ef58a46ffd73ce",
+    "limitations": [
+      "Fixed local composition of the existing resin assessment and an AND/sequential timing graph. All prerequisites are required; this is not a universal scheduler, resource allocator or independent domain validator.",
+      "Availability means the declared asset is at the same customer site for the stated process revision. Durations are elapsed seconds; tasks succeed only as assumed. Work windows are closed endpoints, not a shift/holiday calendar or access authorization.",
+      "Latest-endpoint drivers and endpoint changes explain the supplied model. They do not establish a unique causal critical path, independent uncertainty, actual timing gain or calibrated probabilities.",
+      "Remaining use time is conditional on the supplied end date. Material cost is only its existing supplied delta; equipment, rigging, permits, installation, losses and residual proceeds are not valued or optimized here.",
+      "No source monitoring, asset valuation, grade/machine qualification, booking, customer notification, brokerage authority or physical production/equipment action is established."
+    ],
+    "measurementSupportEstablished": false,
+    "partial": false,
+    "result": {
+      "baselinePlanId": "baseline",
+      "caseId": "linked-molding-demo",
+      "customerId": "customer-demo",
+      "equipmentMovementAuthorized": false,
+      "externalActionsEmitted": false,
+      "materialProjection": {
+        "asOf": "2026-10-28T12:00:00.000Z",
+        "assessmentId": "resin-f3f92a6f0a62de079c77aad5331e78bdf38f2c5961db1a8e",
+        "authoritative": false,
+        "contentDigest": "sha256:aef3a849213a0dacdb0902ba16f5aa421b7496c2391d5e2067470107a05144dd",
+        "contract": "logistics.resin-shipment-assessment.receipt.v1",
+        "executionAuthorized": false,
+        "inputDigest": "sha256:3a35469f470e90a487786daf7074c53140908c91ccd595b03a9788770fae7127",
+        "limitations": [
+          "Inputs are retained declarations. Signal scope, delay model, capacity, compatibility and customer approvals are not independently verified by this calculation.",
+          "Stages represent nonoverlapping additional sequential delays beyond baseline. No delay is inferred from a signal label; supplied overlapping or already-included delays can invalidate the model. Bounds require no independence assumption and are not probabilities.",
+          "Stock cover and handling deadlines are client inputs, not an inventory consumption, moisture or calibrated risk model. Only the allocated critical mass is compared; other stock and lots remain outside this assessment.",
+          "Review order uses worst-case arrival only. Additional costs are supplied deltas, not all-in prices, realized margins or a cross-currency optimization. Unknown costs are never zero.",
+          "No monitoring loop, source acquisition, provider call, notification, booking, payment, material release, substitution or equipment control is installed or authorized."
+        ],
+        "measurementSupportEstablished": false,
+        "partial": false,
+        "result": {
+          "bookingChangesSubmitted": false,
+          "bottleneckIds": [
+            "signal-PORT_CONGESTION"
+          ],
+          "continuousMonitoringInstalled": false,
+          "criticalMassG": 20000,
+          "gradeSubstitutionAuthorized": false,
+          "notificationsEmitted": false,
+          "physicalActionsEmitted": false,
+          "rankingMethod": "SUPPORTED_CRITICAL_LOT_OPTIONS_BY_LATEST_ARRIVAL_THEN_ID",
+          "requiredSignalKinds": [
+            "PORT_CONGESTION",
+            "RAIL_DWELL",
+            "VESSEL_RELIABILITY",
+            "CARRIER_CAPACITY",
+            "DOCUMENTATION_CUSTOMS",
+            "HANDLING_WINDOW",
+            "GRADE_AVAILABILITY"
+          ],
+          "reviewOrder": [
+            "air-critical",
+            "ocean"
+          ],
+          "scenarios": [
+            {
+              "additionalCost": {
+                "currency": "USD",
+                "lowerMinor": 100000,
+                "upperMinor": 150000
+              },
+              "allocatedMassG": 1000000,
+              "arrivalWindow": {
+                "earliestAt": "2026-11-14T12:00:00.000Z",
+                "latestAt": "2026-11-16T12:00:00.000Z"
+              },
+              "assessmentComplete": true,
+              "criticalMassCovered": true,
+              "customerMaterialApproval": "ORIGINAL_MATERIAL",
+              "declaredSignalIds": [
+                "signal-CARRIER_CAPACITY",
+                "signal-DOCUMENTATION_CUSTOMS",
+                "signal-GRADE_AVAILABILITY",
+                "signal-HANDLING_WINDOW",
+                "signal-PORT_CONGESTION",
+                "signal-RAIL_DWELL",
+                "signal-VESSEL_RELIABILITY"
+              ],
+              "delayStages": [
+                {
+                  "delaySeconds": {
+                    "lower": 345600,
+                    "upper": 518400
+                  },
+                  "id": "port-additional-delay",
+                  "signalIds": [
+                    "signal-PORT_CONGESTION"
+                  ]
+                }
+              ],
+              "fullShipmentCovered": true,
+              "handlingWindow": {
+                "lateSeconds": {
+                  "lower": 0,
+                  "upper": 0
+                },
+                "status": "WITHIN"
+              },
+              "id": "ocean",
+              "kind": "KEEP_PLAN",
+              "material": {
+                "gradeId": "uv-engineering-demo",
+                "producerId": "producer-demo",
+                "specificationRevision": "revision-1"
+              },
+              "missingSignalKinds": [],
+              "processWindow": {
+                "lateSeconds": {
+                  "lower": 0,
+                  "upper": 0
+                },
+                "status": "WITHIN"
+              },
+              "reasons": [],
+              "routeId": "route-ocean",
+              "sourceObservationIds": [
+                "obs-pilot-resin-scenario-ocean"
+              ],
+              "status": "REVIEW_CANDIDATE",
+              "stockCover": {
+                "lateSeconds": {
+                  "lower": 0,
+                  "upper": 0
+                },
+                "status": "WITHIN"
+              }
+            },
+            {
+              "additionalCost": {
+                "currency": "USD",
+                "lowerMinor": 300000,
+                "upperMinor": 400000
+              },
+              "allocatedMassG": 20000,
+              "arrivalWindow": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              },
+              "assessmentComplete": true,
+              "criticalMassCovered": true,
+              "customerMaterialApproval": "ORIGINAL_MATERIAL",
+              "declaredSignalIds": [
+                "signal-CARRIER_CAPACITY",
+                "signal-DOCUMENTATION_CUSTOMS",
+                "signal-GRADE_AVAILABILITY",
+                "signal-HANDLING_WINDOW",
+                "signal-PORT_CONGESTION",
+                "signal-RAIL_DWELL",
+                "signal-VESSEL_RELIABILITY"
+              ],
+              "delayStages": [],
+              "fullShipmentCovered": false,
+              "handlingWindow": {
+                "lateSeconds": {
+                  "lower": 0,
+                  "upper": 0
+                },
+                "status": "WITHIN"
+              },
+              "id": "air-critical",
+              "kind": "EXPEDITE_CRITICAL_LOT",
+              "material": {
+                "gradeId": "uv-engineering-demo",
+                "producerId": "producer-demo",
+                "specificationRevision": "revision-1"
+              },
+              "missingSignalKinds": [],
+              "processWindow": {
+                "lateSeconds": {
+                  "lower": 0,
+                  "upper": 0
+                },
+                "status": "WITHIN"
+              },
+              "reasons": [],
+              "routeId": "route-air-critical",
+              "sourceObservationIds": [
+                "obs-pilot-resin-scenario-air-critical"
+              ],
+              "status": "REVIEW_CANDIDATE",
+              "stockCover": {
+                "lateSeconds": {
+                  "lower": 0,
+                  "upper": 0
+                },
+                "status": "WITHIN"
+              }
+            }
+          ],
+          "shipmentId": "shipment-resin-demo",
+          "signals": [
+            {
+              "conflictsWith": [],
+              "id": "signal-PORT_CONGESTION",
+              "kind": "PORT_CONGESTION",
+              "reasons": [],
+              "scopeId": "declared-PORT_CONGESTION",
+              "sourceObservationIds": [
+                "obs-pilot-resin-PORT_CONGESTION"
+              ],
+              "state": "CONSTRAINT"
+            },
+            {
+              "conflictsWith": [],
+              "id": "signal-RAIL_DWELL",
+              "kind": "RAIL_DWELL",
+              "reasons": [],
+              "scopeId": "declared-RAIL_DWELL",
+              "sourceObservationIds": [
+                "obs-pilot-resin-RAIL_DWELL"
+              ],
+              "state": "CLEAR"
+            },
+            {
+              "conflictsWith": [],
+              "id": "signal-VESSEL_RELIABILITY",
+              "kind": "VESSEL_RELIABILITY",
+              "reasons": [],
+              "scopeId": "declared-VESSEL_RELIABILITY",
+              "sourceObservationIds": [
+                "obs-pilot-resin-VESSEL_RELIABILITY"
+              ],
+              "state": "CLEAR"
+            },
+            {
+              "conflictsWith": [],
+              "id": "signal-CARRIER_CAPACITY",
+              "kind": "CARRIER_CAPACITY",
+              "reasons": [],
+              "scopeId": "declared-CARRIER_CAPACITY",
+              "sourceObservationIds": [
+                "obs-pilot-resin-CARRIER_CAPACITY"
+              ],
+              "state": "CLEAR"
+            },
+            {
+              "conflictsWith": [],
+              "id": "signal-DOCUMENTATION_CUSTOMS",
+              "kind": "DOCUMENTATION_CUSTOMS",
+              "reasons": [],
+              "scopeId": "declared-DOCUMENTATION_CUSTOMS",
+              "sourceObservationIds": [
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS"
+              ],
+              "state": "CLEAR"
+            },
+            {
+              "conflictsWith": [],
+              "id": "signal-HANDLING_WINDOW",
+              "kind": "HANDLING_WINDOW",
+              "reasons": [],
+              "scopeId": "declared-HANDLING_WINDOW",
+              "sourceObservationIds": [
+                "obs-pilot-resin-HANDLING_WINDOW"
+              ],
+              "state": "CLEAR"
+            },
+            {
+              "conflictsWith": [],
+              "id": "signal-GRADE_AVAILABILITY",
+              "kind": "GRADE_AVAILABILITY",
+              "reasons": [],
+              "scopeId": "declared-GRADE_AVAILABILITY",
+              "sourceObservationIds": [
+                "obs-pilot-resin-GRADE_AVAILABILITY"
+              ],
+              "state": "CLEAR"
+            }
+          ],
+          "totalMassG": 1000000,
+          "uncertaintyMeaning": "CALLER_DECLARED_BOUNDS_NOT_CALIBRATED_PROBABILITIES",
+          "units": {
+            "cost": "currency-minor-units",
+            "delay": "s",
+            "mass": "g"
+          }
+        },
+        "sourceLinkage": "DECLARED_REFERENCES",
+        "sourceObservationIds": [
+          "obs-pilot-resin-CARRIER_CAPACITY",
+          "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+          "obs-pilot-resin-GRADE_AVAILABILITY",
+          "obs-pilot-resin-HANDLING_WINDOW",
+          "obs-pilot-resin-PORT_CONGESTION",
+          "obs-pilot-resin-RAIL_DWELL",
+          "obs-pilot-resin-VESSEL_RELIABILITY",
+          "obs-pilot-resin-capacity-air-critical",
+          "obs-pilot-resin-capacity-ocean",
+          "obs-pilot-resin-handling-air-critical",
+          "obs-pilot-resin-handling-ocean",
+          "obs-pilot-resin-scenario-air-critical",
+          "obs-pilot-resin-scenario-ocean",
+          "obs-pilot-resin-shipment-demo"
+        ],
+        "standing": "UNADMITTED",
+        "status": "COMPUTED",
+        "tenantId": "pilot-huron-south"
+      },
+      "materialSubstitutionAuthorized": false,
+      "physicalProductionReady": false,
+      "processSpecificationRevision": "process-revision-1",
+      "profitabilityEstablished": false,
+      "rankingMethod": "SUPPORTED_PLANS_BY_LATEST_READINESS_THEN_ID",
+      "residualValuationEstablished": false,
+      "reviewOrder": [
+        "air-and-earlier-tool",
+        "earlier-tool"
+      ],
+      "scenarios": [
+        {
+          "assessmentComplete": true,
+          "conditionalReadinessWindow": {
+            "earliestAt": "2026-11-20T00:00:00.000Z",
+            "latestAt": "2026-11-21T00:00:00.000Z"
+          },
+          "criticalDependencyIds": [
+            "mold",
+            "qualification",
+            "ready",
+            "setup"
+          ],
+          "criticalWorkWindowStepIds": [],
+          "deadline": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 43200
+            },
+            "status": "OVERLAPS"
+          },
+          "id": "baseline",
+          "material": {
+            "gradeId": "uv-engineering-demo",
+            "producerId": "producer-demo",
+            "specificationRevision": "revision-1"
+          },
+          "materialAdditionalCost": {
+            "currency": "USD",
+            "lowerMinor": 100000,
+            "upperMinor": 150000
+          },
+          "materialScenarioId": "ocean",
+          "minimumUsefulSeconds": 86400,
+          "missingRequiredRoles": [],
+          "modeledEndpointAdvanceSeconds": {
+            "earliest": 0,
+            "latest": 0
+          },
+          "nodes": [
+            {
+              "assessmentComplete": true,
+              "assetId": "shipment-resin-demo",
+              "id": "material",
+              "kind": "MATERIAL_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-ocean",
+                "obs-pilot-resin-handling-ocean",
+                "obs-pilot-resin-scenario-ocean",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-14T12:00:00.000Z",
+                "latestAt": "2026-11-16T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-baseline-machine"
+              ],
+              "window": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "latestDrivers": [
+                {
+                  "id": "machine",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-baseline-machine",
+                "obs-pilot-molding-baseline-machine-install"
+              ],
+              "window": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-13T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-mold",
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-baseline-mold"
+              ],
+              "window": {
+                "earliestAt": "2026-11-18T12:00:00.000Z",
+                "latestAt": "2026-11-19T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "latestDrivers": [
+                {
+                  "id": "mold",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-baseline-machine",
+                "obs-pilot-molding-baseline-machine-install",
+                "obs-pilot-molding-baseline-mold",
+                "obs-pilot-molding-baseline-setup"
+              ],
+              "window": {
+                "earliestAt": "2026-11-19T12:00:00.000Z",
+                "latestAt": "2026-11-20T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "latestDrivers": [
+                {
+                  "id": "setup",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-baseline-machine",
+                "obs-pilot-molding-baseline-machine-install",
+                "obs-pilot-molding-baseline-mold",
+                "obs-pilot-molding-baseline-qualification",
+                "obs-pilot-molding-baseline-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-ocean",
+                "obs-pilot-resin-handling-ocean",
+                "obs-pilot-resin-scenario-ocean",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-20T00:00:00.000Z",
+                "latestAt": "2026-11-21T00:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-ready",
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "latestDrivers": [
+                {
+                  "id": "qualification",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-baseline-machine",
+                "obs-pilot-molding-baseline-machine-install",
+                "obs-pilot-molding-baseline-mold",
+                "obs-pilot-molding-baseline-qualification",
+                "obs-pilot-molding-baseline-ready",
+                "obs-pilot-molding-baseline-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-ocean",
+                "obs-pilot-resin-handling-ocean",
+                "obs-pilot-resin-scenario-ocean",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-20T00:00:00.000Z",
+                "latestAt": "2026-11-21T00:00:00.000Z"
+              }
+            }
+          ],
+          "processCompatibility": "SUPPORTED",
+          "reasons": [
+            "PROCESS_WINDOW:OVERLAPS"
+          ],
+          "remainingUseSeconds": {
+            "lower": 86400,
+            "upper": 172800
+          },
+          "sourceObservationIds": [
+            "obs-pilot-molding-baseline-compatibility",
+            "obs-pilot-molding-baseline-machine",
+            "obs-pilot-molding-baseline-machine-install",
+            "obs-pilot-molding-baseline-mold",
+            "obs-pilot-molding-baseline-qualification",
+            "obs-pilot-molding-baseline-ready",
+            "obs-pilot-molding-baseline-setup",
+            "obs-pilot-molding-case",
+            "obs-pilot-resin-CARRIER_CAPACITY",
+            "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+            "obs-pilot-resin-GRADE_AVAILABILITY",
+            "obs-pilot-resin-HANDLING_WINDOW",
+            "obs-pilot-resin-PORT_CONGESTION",
+            "obs-pilot-resin-RAIL_DWELL",
+            "obs-pilot-resin-VESSEL_RELIABILITY",
+            "obs-pilot-resin-capacity-ocean",
+            "obs-pilot-resin-handling-ocean",
+            "obs-pilot-resin-scenario-ocean",
+            "obs-pilot-resin-shipment-demo"
+          ],
+          "status": "HELD"
+        },
+        {
+          "assessmentComplete": true,
+          "conditionalReadinessWindow": {
+            "earliestAt": "2026-11-20T00:00:00.000Z",
+            "latestAt": "2026-11-21T00:00:00.000Z"
+          },
+          "criticalDependencyIds": [
+            "mold",
+            "qualification",
+            "ready",
+            "setup"
+          ],
+          "criticalWorkWindowStepIds": [],
+          "deadline": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 43200
+            },
+            "status": "OVERLAPS"
+          },
+          "id": "air-only",
+          "material": {
+            "gradeId": "uv-engineering-demo",
+            "producerId": "producer-demo",
+            "specificationRevision": "revision-1"
+          },
+          "materialAdditionalCost": {
+            "currency": "USD",
+            "lowerMinor": 300000,
+            "upperMinor": 400000
+          },
+          "materialScenarioId": "air-critical",
+          "minimumUsefulSeconds": 86400,
+          "missingRequiredRoles": [],
+          "modeledEndpointAdvanceSeconds": {
+            "earliest": 0,
+            "latest": 0
+          },
+          "nodes": [
+            {
+              "assessmentComplete": true,
+              "assetId": "shipment-resin-demo",
+              "id": "material",
+              "kind": "MATERIAL_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-air-critical",
+                "obs-pilot-resin-handling-air-critical",
+                "obs-pilot-resin-scenario-air-critical",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-only-machine"
+              ],
+              "window": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "latestDrivers": [
+                {
+                  "id": "machine",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-only-machine",
+                "obs-pilot-molding-air-only-machine-install"
+              ],
+              "window": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-13T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-mold",
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-only-mold"
+              ],
+              "window": {
+                "earliestAt": "2026-11-18T12:00:00.000Z",
+                "latestAt": "2026-11-19T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "latestDrivers": [
+                {
+                  "id": "mold",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-only-machine",
+                "obs-pilot-molding-air-only-machine-install",
+                "obs-pilot-molding-air-only-mold",
+                "obs-pilot-molding-air-only-setup"
+              ],
+              "window": {
+                "earliestAt": "2026-11-19T12:00:00.000Z",
+                "latestAt": "2026-11-20T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "latestDrivers": [
+                {
+                  "id": "setup",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-only-machine",
+                "obs-pilot-molding-air-only-machine-install",
+                "obs-pilot-molding-air-only-mold",
+                "obs-pilot-molding-air-only-qualification",
+                "obs-pilot-molding-air-only-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-air-critical",
+                "obs-pilot-resin-handling-air-critical",
+                "obs-pilot-resin-scenario-air-critical",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-20T00:00:00.000Z",
+                "latestAt": "2026-11-21T00:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-ready",
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "latestDrivers": [
+                {
+                  "id": "qualification",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-only-machine",
+                "obs-pilot-molding-air-only-machine-install",
+                "obs-pilot-molding-air-only-mold",
+                "obs-pilot-molding-air-only-qualification",
+                "obs-pilot-molding-air-only-ready",
+                "obs-pilot-molding-air-only-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-air-critical",
+                "obs-pilot-resin-handling-air-critical",
+                "obs-pilot-resin-scenario-air-critical",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-20T00:00:00.000Z",
+                "latestAt": "2026-11-21T00:00:00.000Z"
+              }
+            }
+          ],
+          "processCompatibility": "SUPPORTED",
+          "reasons": [
+            "PROCESS_WINDOW:OVERLAPS"
+          ],
+          "remainingUseSeconds": {
+            "lower": 86400,
+            "upper": 172800
+          },
+          "sourceObservationIds": [
+            "obs-pilot-molding-air-only-compatibility",
+            "obs-pilot-molding-air-only-machine",
+            "obs-pilot-molding-air-only-machine-install",
+            "obs-pilot-molding-air-only-mold",
+            "obs-pilot-molding-air-only-qualification",
+            "obs-pilot-molding-air-only-ready",
+            "obs-pilot-molding-air-only-setup",
+            "obs-pilot-molding-case",
+            "obs-pilot-resin-CARRIER_CAPACITY",
+            "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+            "obs-pilot-resin-GRADE_AVAILABILITY",
+            "obs-pilot-resin-HANDLING_WINDOW",
+            "obs-pilot-resin-PORT_CONGESTION",
+            "obs-pilot-resin-RAIL_DWELL",
+            "obs-pilot-resin-VESSEL_RELIABILITY",
+            "obs-pilot-resin-capacity-air-critical",
+            "obs-pilot-resin-handling-air-critical",
+            "obs-pilot-resin-scenario-air-critical",
+            "obs-pilot-resin-shipment-demo"
+          ],
+          "status": "HELD"
+        },
+        {
+          "assessmentComplete": true,
+          "conditionalReadinessWindow": {
+            "earliestAt": "2026-11-15T00:00:00.000Z",
+            "latestAt": "2026-11-17T00:00:00.000Z"
+          },
+          "criticalDependencyIds": [
+            "material",
+            "qualification",
+            "ready"
+          ],
+          "criticalWorkWindowStepIds": [],
+          "deadline": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 0
+            },
+            "status": "WITHIN"
+          },
+          "id": "earlier-tool",
+          "material": {
+            "gradeId": "uv-engineering-demo",
+            "producerId": "producer-demo",
+            "specificationRevision": "revision-1"
+          },
+          "materialAdditionalCost": {
+            "currency": "USD",
+            "lowerMinor": 100000,
+            "upperMinor": 150000
+          },
+          "materialScenarioId": "ocean",
+          "minimumUsefulSeconds": 86400,
+          "missingRequiredRoles": [],
+          "modeledEndpointAdvanceSeconds": {
+            "earliest": 432000,
+            "latest": 345600
+          },
+          "nodes": [
+            {
+              "assessmentComplete": true,
+              "assetId": "shipment-resin-demo",
+              "id": "material",
+              "kind": "MATERIAL_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-ocean",
+                "obs-pilot-resin-handling-ocean",
+                "obs-pilot-resin-scenario-ocean",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-14T12:00:00.000Z",
+                "latestAt": "2026-11-16T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-earlier-tool-machine"
+              ],
+              "window": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "latestDrivers": [
+                {
+                  "id": "machine",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-earlier-tool-machine",
+                "obs-pilot-molding-earlier-tool-machine-install"
+              ],
+              "window": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-13T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-mold",
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-earlier-tool-mold"
+              ],
+              "window": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-14T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "latestDrivers": [
+                {
+                  "id": "mold",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-earlier-tool-machine",
+                "obs-pilot-molding-earlier-tool-machine-install",
+                "obs-pilot-molding-earlier-tool-mold",
+                "obs-pilot-molding-earlier-tool-setup"
+              ],
+              "window": {
+                "earliestAt": "2026-11-14T12:00:00.000Z",
+                "latestAt": "2026-11-15T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "latestDrivers": [
+                {
+                  "id": "material",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-earlier-tool-machine",
+                "obs-pilot-molding-earlier-tool-machine-install",
+                "obs-pilot-molding-earlier-tool-mold",
+                "obs-pilot-molding-earlier-tool-qualification",
+                "obs-pilot-molding-earlier-tool-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-ocean",
+                "obs-pilot-resin-handling-ocean",
+                "obs-pilot-resin-scenario-ocean",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-15T00:00:00.000Z",
+                "latestAt": "2026-11-17T00:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-ready",
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "latestDrivers": [
+                {
+                  "id": "qualification",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-earlier-tool-machine",
+                "obs-pilot-molding-earlier-tool-machine-install",
+                "obs-pilot-molding-earlier-tool-mold",
+                "obs-pilot-molding-earlier-tool-qualification",
+                "obs-pilot-molding-earlier-tool-ready",
+                "obs-pilot-molding-earlier-tool-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-ocean",
+                "obs-pilot-resin-handling-ocean",
+                "obs-pilot-resin-scenario-ocean",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-15T00:00:00.000Z",
+                "latestAt": "2026-11-17T00:00:00.000Z"
+              }
+            }
+          ],
+          "processCompatibility": "SUPPORTED",
+          "reasons": [],
+          "remainingUseSeconds": {
+            "lower": 432000,
+            "upper": 604800
+          },
+          "sourceObservationIds": [
+            "obs-pilot-molding-case",
+            "obs-pilot-molding-earlier-tool-compatibility",
+            "obs-pilot-molding-earlier-tool-machine",
+            "obs-pilot-molding-earlier-tool-machine-install",
+            "obs-pilot-molding-earlier-tool-mold",
+            "obs-pilot-molding-earlier-tool-qualification",
+            "obs-pilot-molding-earlier-tool-ready",
+            "obs-pilot-molding-earlier-tool-setup",
+            "obs-pilot-resin-CARRIER_CAPACITY",
+            "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+            "obs-pilot-resin-GRADE_AVAILABILITY",
+            "obs-pilot-resin-HANDLING_WINDOW",
+            "obs-pilot-resin-PORT_CONGESTION",
+            "obs-pilot-resin-RAIL_DWELL",
+            "obs-pilot-resin-VESSEL_RELIABILITY",
+            "obs-pilot-resin-capacity-ocean",
+            "obs-pilot-resin-handling-ocean",
+            "obs-pilot-resin-scenario-ocean",
+            "obs-pilot-resin-shipment-demo"
+          ],
+          "status": "REVIEW_CANDIDATE"
+        },
+        {
+          "assessmentComplete": true,
+          "conditionalReadinessWindow": {
+            "earliestAt": "2026-11-15T00:00:00.000Z",
+            "latestAt": "2026-11-16T00:00:00.000Z"
+          },
+          "criticalDependencyIds": [
+            "mold",
+            "qualification",
+            "ready",
+            "setup"
+          ],
+          "criticalWorkWindowStepIds": [],
+          "deadline": {
+            "lateSeconds": {
+              "lower": 0,
+              "upper": 0
+            },
+            "status": "WITHIN"
+          },
+          "id": "air-and-earlier-tool",
+          "material": {
+            "gradeId": "uv-engineering-demo",
+            "producerId": "producer-demo",
+            "specificationRevision": "revision-1"
+          },
+          "materialAdditionalCost": {
+            "currency": "USD",
+            "lowerMinor": 300000,
+            "upperMinor": 400000
+          },
+          "materialScenarioId": "air-critical",
+          "minimumUsefulSeconds": 86400,
+          "missingRequiredRoles": [],
+          "modeledEndpointAdvanceSeconds": {
+            "earliest": 432000,
+            "latest": 432000
+          },
+          "nodes": [
+            {
+              "assessmentComplete": true,
+              "assetId": "shipment-resin-demo",
+              "id": "material",
+              "kind": "MATERIAL_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-air-critical",
+                "obs-pilot-resin-handling-air-critical",
+                "obs-pilot-resin-scenario-air-critical",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine",
+              "kind": "MACHINE_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-and-earlier-tool-machine"
+              ],
+              "window": {
+                "earliestAt": "2026-11-12T12:00:00.000Z",
+                "latestAt": "2026-11-12T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "machine-install",
+              "kind": "MACHINE_INSTALLATION",
+              "latestDrivers": [
+                {
+                  "id": "machine",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-and-earlier-tool-machine",
+                "obs-pilot-molding-air-and-earlier-tool-machine-install"
+              ],
+              "window": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-13T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-mold",
+              "id": "mold",
+              "kind": "MOLD_ON_SITE",
+              "latestDrivers": [],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-and-earlier-tool-mold"
+              ],
+              "window": {
+                "earliestAt": "2026-11-13T12:00:00.000Z",
+                "latestAt": "2026-11-14T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "setup",
+              "kind": "TOOL_SETUP",
+              "latestDrivers": [
+                {
+                  "id": "mold",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-and-earlier-tool-machine",
+                "obs-pilot-molding-air-and-earlier-tool-machine-install",
+                "obs-pilot-molding-air-and-earlier-tool-mold",
+                "obs-pilot-molding-air-and-earlier-tool-setup"
+              ],
+              "window": {
+                "earliestAt": "2026-11-14T12:00:00.000Z",
+                "latestAt": "2026-11-15T12:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-machine",
+              "id": "qualification",
+              "kind": "PROCESS_QUALIFICATION",
+              "latestDrivers": [
+                {
+                  "id": "setup",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-and-earlier-tool-machine",
+                "obs-pilot-molding-air-and-earlier-tool-machine-install",
+                "obs-pilot-molding-air-and-earlier-tool-mold",
+                "obs-pilot-molding-air-and-earlier-tool-qualification",
+                "obs-pilot-molding-air-and-earlier-tool-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-air-critical",
+                "obs-pilot-resin-handling-air-critical",
+                "obs-pilot-resin-scenario-air-critical",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-15T00:00:00.000Z",
+                "latestAt": "2026-11-16T00:00:00.000Z"
+              }
+            },
+            {
+              "assessmentComplete": true,
+              "assetId": "asset-ready",
+              "id": "ready",
+              "kind": "PROCESS_READY",
+              "latestDrivers": [
+                {
+                  "id": "qualification",
+                  "kind": "DEPENDENCY"
+                }
+              ],
+              "reasons": [],
+              "sourceObservationIds": [
+                "obs-pilot-molding-air-and-earlier-tool-machine",
+                "obs-pilot-molding-air-and-earlier-tool-machine-install",
+                "obs-pilot-molding-air-and-earlier-tool-mold",
+                "obs-pilot-molding-air-and-earlier-tool-qualification",
+                "obs-pilot-molding-air-and-earlier-tool-ready",
+                "obs-pilot-molding-air-and-earlier-tool-setup",
+                "obs-pilot-resin-CARRIER_CAPACITY",
+                "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+                "obs-pilot-resin-GRADE_AVAILABILITY",
+                "obs-pilot-resin-HANDLING_WINDOW",
+                "obs-pilot-resin-PORT_CONGESTION",
+                "obs-pilot-resin-RAIL_DWELL",
+                "obs-pilot-resin-VESSEL_RELIABILITY",
+                "obs-pilot-resin-capacity-air-critical",
+                "obs-pilot-resin-handling-air-critical",
+                "obs-pilot-resin-scenario-air-critical",
+                "obs-pilot-resin-shipment-demo"
+              ],
+              "window": {
+                "earliestAt": "2026-11-15T00:00:00.000Z",
+                "latestAt": "2026-11-16T00:00:00.000Z"
+              }
+            }
+          ],
+          "processCompatibility": "SUPPORTED",
+          "reasons": [],
+          "remainingUseSeconds": {
+            "lower": 518400,
+            "upper": 604800
+          },
+          "sourceObservationIds": [
+            "obs-pilot-molding-air-and-earlier-tool-compatibility",
+            "obs-pilot-molding-air-and-earlier-tool-machine",
+            "obs-pilot-molding-air-and-earlier-tool-machine-install",
+            "obs-pilot-molding-air-and-earlier-tool-mold",
+            "obs-pilot-molding-air-and-earlier-tool-qualification",
+            "obs-pilot-molding-air-and-earlier-tool-ready",
+            "obs-pilot-molding-air-and-earlier-tool-setup",
+            "obs-pilot-molding-case",
+            "obs-pilot-resin-CARRIER_CAPACITY",
+            "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+            "obs-pilot-resin-GRADE_AVAILABILITY",
+            "obs-pilot-resin-HANDLING_WINDOW",
+            "obs-pilot-resin-PORT_CONGESTION",
+            "obs-pilot-resin-RAIL_DWELL",
+            "obs-pilot-resin-VESSEL_RELIABILITY",
+            "obs-pilot-resin-capacity-air-critical",
+            "obs-pilot-resin-handling-air-critical",
+            "obs-pilot-resin-scenario-air-critical",
+            "obs-pilot-resin-shipment-demo"
+          ],
+          "status": "REVIEW_CANDIDATE"
+        }
+      ],
+      "siteId": "customer-site-demo",
+      "uncertaintyMeaning": "CONDITIONAL_INTERVAL_BOUNDS_NOT_CALIBRATED_PROBABILITIES"
+    },
+    "sourceLinkage": "DECLARED_REFERENCES",
+    "sourceObservationIds": [
+      "obs-pilot-molding-air-and-earlier-tool-compatibility",
+      "obs-pilot-molding-air-and-earlier-tool-machine",
+      "obs-pilot-molding-air-and-earlier-tool-machine-install",
+      "obs-pilot-molding-air-and-earlier-tool-mold",
+      "obs-pilot-molding-air-and-earlier-tool-qualification",
+      "obs-pilot-molding-air-and-earlier-tool-ready",
+      "obs-pilot-molding-air-and-earlier-tool-setup",
+      "obs-pilot-molding-air-only-compatibility",
+      "obs-pilot-molding-air-only-machine",
+      "obs-pilot-molding-air-only-machine-install",
+      "obs-pilot-molding-air-only-mold",
+      "obs-pilot-molding-air-only-qualification",
+      "obs-pilot-molding-air-only-ready",
+      "obs-pilot-molding-air-only-setup",
+      "obs-pilot-molding-baseline-compatibility",
+      "obs-pilot-molding-baseline-machine",
+      "obs-pilot-molding-baseline-machine-install",
+      "obs-pilot-molding-baseline-mold",
+      "obs-pilot-molding-baseline-qualification",
+      "obs-pilot-molding-baseline-ready",
+      "obs-pilot-molding-baseline-setup",
+      "obs-pilot-molding-case",
+      "obs-pilot-molding-earlier-tool-compatibility",
+      "obs-pilot-molding-earlier-tool-machine",
+      "obs-pilot-molding-earlier-tool-machine-install",
+      "obs-pilot-molding-earlier-tool-mold",
+      "obs-pilot-molding-earlier-tool-qualification",
+      "obs-pilot-molding-earlier-tool-ready",
+      "obs-pilot-molding-earlier-tool-setup",
+      "obs-pilot-resin-CARRIER_CAPACITY",
+      "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+      "obs-pilot-resin-GRADE_AVAILABILITY",
+      "obs-pilot-resin-HANDLING_WINDOW",
+      "obs-pilot-resin-PORT_CONGESTION",
+      "obs-pilot-resin-RAIL_DWELL",
+      "obs-pilot-resin-VESSEL_RELIABILITY",
+      "obs-pilot-resin-capacity-air-critical",
+      "obs-pilot-resin-capacity-ocean",
+      "obs-pilot-resin-handling-air-critical",
+      "obs-pilot-resin-handling-ocean",
+      "obs-pilot-resin-scenario-air-critical",
+      "obs-pilot-resin-scenario-ocean",
+      "obs-pilot-resin-shipment-demo"
+    ],
+    "standing": "UNADMITTED",
+    "status": "COMPUTED",
+    "tenantId": "pilot-huron-south"
+  }
+}

@@ -449,7 +449,7 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     assert.equal(instrumentResponse.status, 200)
     const instrumentBody = await instrumentResponse.json() as { systems: unknown[]; transformations: { id: string; network: string; outputAdmission: string }[]; executionAuthorized: boolean; tenantId: string }
     assert.equal(instrumentBody.systems.length, 40)
-    assert.equal(instrumentBody.transformations.length, 102)
+    assert.equal(instrumentBody.transformations.length, 103)
     assert.ok(instrumentBody.transformations.every((item) => item.network === "none" && item.outputAdmission === "UNADMITTED"))
     assert.equal(instrumentBody.tenantId, "tenant-a")
     assert.equal(instrumentBody.executionAuthorized, false)

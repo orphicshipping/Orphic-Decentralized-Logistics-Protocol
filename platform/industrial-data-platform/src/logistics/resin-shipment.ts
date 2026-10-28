@@ -45,7 +45,7 @@ const SCENARIO_KINDS = ["KEEP_PLAN", "EXPEDITE_CRITICAL_LOT", "REROUTE_GATEWAY",
 
 /** Conditional comparison of retained scenario claims. No acquisition, polling, notifications or external actions. */
 export function assessResinShipment(payload: unknown) {
-  inspect(payload)
+  inspectResinPlanningJson(payload)
   const input = object(payload)
   exact(input, ["contract", "tenantId", "assessmentId", "asOf", "inputObservationIds", "data"])
   if (input.contract !== "logistics.resin-shipment-assessment.request.v1") fail("Wrong resin shipment contract.")
@@ -249,7 +249,8 @@ function nullableInstant(value: unknown): number | null { return value === null 
 function interval(value: unknown, max: number): Interval | null { if (value === null) return null; const raw = object(value); exact(raw, ["lower", "upper"]); const lower = integer(raw.lower, 0, max), upper = integer(raw.upper, 0, max); if (lower > upper) fail("Reversed delay interval."); return { lower, upper } }
 function fail(message: string): never { throw new FoundationError("resin-shipment-invalid", message) }
 
-function inspect(value: unknown): void {
+/** Shared bounded JSON boundary for resin and linked molding planning. */
+export function inspectResinPlanningJson(value: unknown): void {
   const active = new Set<object>(); let nodes = 0
   const blocked = new Set(["__proto__", "prototype", "constructor", "authoritative", "standing", "admission", "executionAuthorized", "measurementSupportEstablished", "apiKey", "token", "password", "credentials", "authorization"])
   const visit = (entry: unknown, depth: number): void => {

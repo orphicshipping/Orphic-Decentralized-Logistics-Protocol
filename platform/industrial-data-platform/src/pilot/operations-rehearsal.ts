@@ -35,6 +35,7 @@ import { carrierSaferRehearsalCases } from "./carrier-safer-rehearsal"
 import { shipReplayRehearsalCases } from "./ship-replay-rehearsal"
 import { sourceCorroborationRehearsalCases } from "./source-corroboration-rehearsal"
 import { resinShipmentRehearsalCases } from "./resin-shipment-rehearsal"
+import { moldingReadinessRehearsalCases } from "./molding-readiness-rehearsal"
 
 import { nativeModulesRehearsalCases } from "./native-modules-rehearsal"
 
@@ -44,6 +45,7 @@ const AT = "2026-10-27T12:00:00.000Z"
 /** Synthetic planning-only inputs; fresh objects and content-bound deterministic payloads on every call. */
 export function operationsRehearsalCases(): PilotRehearsalCase[] {
   return [
+    ...moldingReadinessRehearsalCases(),
     ...resinShipmentRehearsalCases(),
     ...sourceCorroborationRehearsalCases(),
     { transformationId: "logistics.supply-chain-risk", outputKind: "artifact", payload: riskPayload() },

@@ -1,0 +1,59 @@
+{
+  "scope": "Source declarations and local-rehearsal metadata only; no installed immutable image or release certificate.",
+  "capabilityDefinitions": 102,
+  "implementationBindings": 103,
+  "nodeMethods": 99,
+  "operationalMethods": 91,
+  "enabledSemanticProfiles": 4,
+  "unresolvedSemanticAdapters": 98,
+  "method": {
+    "contract": "scale.transformation",
+    "contractVersion": "scale.compute.v1",
+    "id": "logistics.molding-readiness",
+    "version": "logistics.molding-readiness.v1",
+    "entrypoint": "src/logistics/molding-readiness.ts",
+    "inputSchema": "logistics.molding-readiness.request.v1",
+    "outputSchema": "logistics.molding-readiness.receipt.v1",
+    "runtime": "node",
+    "acceptsPartial": true,
+    "preserves": [
+      "tenant-boundary",
+      "source-lineage",
+      "partiality",
+      "explicit-assumptions",
+      "non-authority",
+      "deterministic-receipt"
+    ],
+    "invalidWhen": [
+      "request-malformed",
+      "tenant-mismatch",
+      "lineage-mismatch",
+      "non-finite-input",
+      "unsupported-contract"
+    ],
+    "libraries": {
+      "node": "22.23.4",
+      "typescript": "5.9.3"
+    },
+    "resources": {
+      "cpuMillis": 1000,
+      "memoryMiB": 256,
+      "gpuCount": 0,
+      "timeoutMs": 10000,
+      "maxConcurrency": 4
+    },
+    "sourceDigest": "0fb275ecd7810c0fb834ecd1dec53710344c50fdf4e4c74e327123117bfe46e3",
+    "imageDigest": null,
+    "deployment": "local-rehearsal",
+    "deterministic": true,
+    "cacheable": true,
+    "network": "none",
+    "outputAdmission": "UNADMITTED"
+  },
+  "requestProfile": {
+    "contract": "pilot.compute-request-profile.v1",
+    "kind": "OPERATIONAL",
+    "payloadContract": "logistics.molding-readiness.request.v1",
+    "requiresRequestEvidence": true
+  }
+}
