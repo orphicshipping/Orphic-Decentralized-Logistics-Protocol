@@ -1,0 +1,24 @@
+{
+  "contract": "independent.backup-recovery-ordering-static.v1",
+  "passed": true,
+  "sourceSha256": "eaa56d528105b9540f5d1bcecfbed845b28dc641a53513b1907b517f03589efe",
+  "orderedOperations": [
+    "await sourceCli('pilot-backup-manifest.ts', ['verify', archive])",
+    "await sourceCli('pilot-crypt.ts', ['decrypt', encrypted, authenticated, backupKey])",
+    "assert.equal(hash(fs.readFileSync(authenticated)), encryption.plaintextSha256)",
+    "await ctx.retireSourceProject()",
+    "restoreCapacity = capacity({ postgres: 1, object: 1, node: 2 })",
+    "git('clone', '--shared', '--no-checkout'",
+    "waitForRecoveryObjectReady(() =>",
+    "scripts/initialize-local-object-storage.ts",
+    "scripts/pilot-restore-rehearsal.sh",
+    "matched = correlateImageJobRestore",
+    "privateJson(correlationFile, correlation)"
+  ],
+  "completionForgerySqlAbsent": true,
+  "exactBucketOnlyAdminAction": true,
+  "fixedLocalDockerSocket": true,
+  "cloneChecksOutOriginalLockSourceCommit": true,
+  "cleanupFailurePreventsPassingReceiptPublication": true,
+  "scope": "SOURCE_STATIC_ONLY_NO_DOCKER_OR_DATABASE"
+}

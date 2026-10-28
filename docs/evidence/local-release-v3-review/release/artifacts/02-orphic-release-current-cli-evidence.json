@@ -1,0 +1,92 @@
+{
+  "contract": "pilot.release-profile-fix-independent-stub-probe.v1",
+  "result": "passed-in-declared-stub-scope",
+  "serviceCount": 28,
+  "artifactRoles": 11,
+  "sourceHashes": {
+    "package.json": "1df9612fb32821bbccea1b2a38330339bc9e79e1432018564b05a70d1d9bfc68",
+    "tsconfig.json": "91c6b07e45969b83f81731c8ed48b8e2af55b5a94f3fbbc301eb9182c763f3f1",
+    "scripts/pilot-compose.ts": "6c81ffc006665cf9234b871fcf4a753cff5ec2c891ea9ed81fe0cd6484aca4d5",
+    "src/foundation/canonical.ts": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+    "src/pilot/release-source.ts": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+    "src/pilot/release-image-map.ts": "baa57bf8e745a34eb9c7d6490dd288f7c7a12bdcdd8b4530e4f13692ad4a52a2",
+    "src/pilot/release-inventory.ts": "74e0e1fdef96ff98bc113229daff16a2f2c966f8a6ce9db80d614679c7df2597",
+    "src/pilot/release-readiness.ts": "1873cbf534fe7be10f12f0f3aabfeac315b7bab3d6b5a269b344ec0b3c64498c",
+    "src/pilot/release-launch.ts": "7c0ada765b90ee72b998f66a0ce7aecddd20f0e5616c3f4b61a77f76240cc1fb",
+    "src/pilot/release-lock-file.ts": "39ce8547283a0036a85704fd076aae3d83d1cd8c11eee7fcccf8d04b26288193",
+    "src/pilot/local-docker.ts": "ea751b76d95bc8c22172a2698273c25a6dbfba6718cbff2a46492d76142b93e4",
+    "src/pilot/strict-json.ts": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514"
+  },
+  "outcomes": [
+    {
+      "case": "actual-cli-maintenance-positive-control",
+      "passed": true,
+      "stubCalls": 14
+    },
+    {
+      "case": "mixed-generated-environment-refused-before-docker",
+      "passed": true
+    },
+    {
+      "case": "old-physical-project-refused-before-maintenance",
+      "passed": true,
+      "stubCalls": 14
+    },
+    {
+      "case": "dirty-source-refused-before-docker",
+      "passed": true
+    },
+    {
+      "case": "missing-workflow-service-refused-before-docker",
+      "passed": true
+    },
+    {
+      "case": "parent-only",
+      "passed": true,
+      "parentProfiles": "setup,recovery",
+      "fileProfiles": null,
+      "forwardedProfiles": "",
+      "explicitSelectedProfiles": [],
+      "finalAmbientSelectorsCleared": true,
+      "preflightSelectorsCleared": true
+    },
+    {
+      "case": "env-file-only",
+      "passed": true,
+      "parentProfiles": null,
+      "fileProfiles": "setup,recovery",
+      "forwardedProfiles": "",
+      "explicitSelectedProfiles": [],
+      "finalAmbientSelectorsCleared": true,
+      "preflightSelectorsCleared": true
+    },
+    {
+      "case": "parent-and-env-file",
+      "passed": true,
+      "parentProfiles": "backup",
+      "fileProfiles": "setup,recovery",
+      "forwardedProfiles": "",
+      "explicitSelectedProfiles": [],
+      "finalAmbientSelectorsCleared": true,
+      "preflightSelectorsCleared": true
+    },
+    {
+      "case": "explicit-only-survives",
+      "passed": true,
+      "parentProfiles": "backup",
+      "fileProfiles": "setup,recovery",
+      "forwardedProfiles": "",
+      "explicitSelectedProfiles": [
+        "local-object-storage"
+      ],
+      "finalAmbientSelectorsCleared": true,
+      "preflightSelectorsCleared": true
+    }
+  ],
+  "actualDockerInvoked": false,
+  "networkInvoked": false,
+  "productionAuthorized": false,
+  "limitations": [
+    "Disposable clean synthetic Git fixture and explicit Docker stub; no real image, Compose engine, database, profile or release qualification"
+  ]
+}

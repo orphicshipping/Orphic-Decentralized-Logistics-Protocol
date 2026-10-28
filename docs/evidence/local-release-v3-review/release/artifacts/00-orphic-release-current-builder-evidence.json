@@ -1,0 +1,27 @@
+{
+  "contract": "pilot.release-builder-independent-stub-probe.v1",
+  "result": "passed-reproduction-and-fixed-positive-control",
+  "actualDockerInvoked": false,
+  "networkInvoked": false,
+  "currentBuilderSha256": "1c68f77356aef40142095dde34dd684099f431ccacd2cfda3ddceb8c3a12f38c",
+  "previousVariant": "Current retained builder with only the3new infrastructure output exportlines removed, matching reviewed prior condition.",
+  "runs": {
+    "previous-unpinned": {
+      "exit": 0,
+      "lockMetricsId": "sha256:0000000000000000000000000000000000000000000000000000000000000009",
+      "freshMetricsId": "sha256:000000000000000000000000000000000000000000000000000000000000006c",
+      "sealedFreshMetrics": false,
+      "metricsBuildTarget": "different-output:tag",
+      "lockSourceMatchesFixture": true
+    },
+    "current-fixed": {
+      "exit": 0,
+      "lockMetricsId": "sha256:000000000000000000000000000000000000000000000000000000000000006c",
+      "freshMetricsId": "sha256:000000000000000000000000000000000000000000000000000000000000006c",
+      "sealedFreshMetrics": true,
+      "metricsBuildTarget": "idp-pilot-metrics:reused",
+      "lockSourceMatchesFixture": true
+    }
+  },
+  "limitations": "Docker build/inspect behavior is a bounded explicit stub; proves shell environment and actual lock-writer tag selection, not real image construction or qualification."
+}

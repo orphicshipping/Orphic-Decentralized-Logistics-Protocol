@@ -1,0 +1,30 @@
+✔ the recovery object identity grants Admin only for its exact owned bucket (9.038028ms)
+✔ recovery waits for successful readiness and exhausts bounded failures before bucket initialization (1.263422ms)
+✔ actual recovery requires two distinct encrypted and published original worker storage proofs (8.206607ms)
+✔ v6 correlation matches both original tenant/job/output tuples while allowing other restored jobs (3.034603ms)
+✔ restored identities alone cannot bypass source/image/archive/ACL/journal and cleanup custody (3.659866ms)
+✔ checkpoint SQL comes from the selected backup producer and preserves shell quote semantics (6.569167ms)
+﹣ six newly public methods execute via signed source handler API, separate runtime DB roles, native processes, encrypted custody and governed reads (1.142521ms) # SKIP
+✔ disabled Docker release selection does not inspect a checkout or generated lock (0.931097ms)
+✔ Docker capacity reserves 1.4 times peak full image copies plus 512 MiB before admitting a fixture (7.372544ms)
+✔ host object clients require one owned loopback port instead of an internal bridge route (2.120645ms)
+✔ Docker fixture selection requires a strict complete lock from the harness's clean source commit (270.212086ms)
+✔ recovery fixture consumes the backup producer's literal checkpoint SQL with shell quote semantics (5.278809ms)
+﹣ actual sealed encrypted restore of synthetic recovery seeds qualifies exact database privileges before publishing any passing receipt (0.39569ms) # SKIP
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (875.694754ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (2556.787181ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (1416.454675ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (761.872382ms)
+✔ verification uses the current clock and exact frozen source (605.519241ms)
+✔ full unit contract closes only when both actual composed result identities survive restore (1982.916461ms)
+✔ a distinct clean attester commit preserves original application and producer identities (842.190493ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1047.947201ms)
+✔ composed source census requires the retained backup/recovery helper (115.369385ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 13722.36967

@@ -1,0 +1,9 @@
+{
+  "contract": "independent.attestation-required-label-delta.v1",
+  "passed": true,
+  "requiredLabelsRemovedAndRejected": [
+    "Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities",
+    "Built control panel reads the complete implementation and capability catalogs through its cookie gateway"
+  ],
+  "scope": "SYNTHETIC_UNIT_CONTRACTS_ONLY"
+}

@@ -1,0 +1,14 @@
+✔ the recovery object identity grants Admin only for its exact owned bucket (13.165924ms)
+✔ recovery waits for successful readiness and exhausts bounded failures before bucket initialization (1.988678ms)
+✔ actual recovery requires two distinct encrypted and published original worker storage proofs (11.360051ms)
+✔ v6 correlation matches both original tenant/job/output tuples while allowing other restored jobs (2.872209ms)
+✔ restored identities alone cannot bypass source/image/archive/ACL/journal and cleanup custody (4.695669ms)
+✔ checkpoint SQL comes from the selected backup producer and preserves shell quote semantics (7.681643ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 564.816647

@@ -1,0 +1,14 @@
+{
+  "contract": "independent.backup-recovery-probes.v1",
+  "passed": true,
+  "extraRefusals": 28,
+  "readinessExhausted": {
+    "probes": 30,
+    "pauses": 29
+  },
+  "immediateReadiness": {
+    "attempts": 1,
+    "maxAttempts": 1
+  },
+  "scope": "PURE_SYNTHETIC_CONTRACT_PROBES_NO_DOCKER_OR_DATABASE"
+}

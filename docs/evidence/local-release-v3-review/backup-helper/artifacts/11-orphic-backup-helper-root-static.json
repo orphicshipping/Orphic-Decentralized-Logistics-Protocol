@@ -1,0 +1,28 @@
+{
+  "contract": "independent.backup-recovery-integration-static.v1",
+  "passed": true,
+  "exactProducerCensus": [
+    "scripts/rehearse-local-image-stack.ts",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs",
+    "scripts/local-stack-rehearsal/inspect-storage.mjs",
+    "scripts/local-stack-rehearsal/tsconfig.json",
+    "scripts/local-stack-rehearsal/advanced-methods.ts",
+    "scripts/local-stack-rehearsal/browser-response-capture.ts",
+    "scripts/local-stack-rehearsal/browser-fetch-observer.js",
+    "scripts/local-stack-rehearsal/source-custody.ts",
+    "platform/industrial-data-platform/src/pilot/release-source.ts",
+    "platform/industrial-data-platform/src/pilot/release-artifacts.ts",
+    "platform/industrial-data-platform/src/pilot/local-docker.ts",
+    "scripts/local-stack-rehearsal/backup-recovery.ts"
+  ],
+  "producerLabelsMatch": [
+    "Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities",
+    "Built control panel reads the complete implementation and capability catalogs through its cookie gateway"
+  ],
+  "attestationDeltaReconstructsPreviouslyReviewedModuleSha256": "95a1db0fbca1320e0c10fd3c7b0a5a95415000a771076633a1b3988f3b273f08",
+  "retirementRandomProjectLabelOnly": true,
+  "threeResourceKindsRepeatedQuiescence": true,
+  "containerVolumesRemoved": true,
+  "browserClosedBeforeBackup": true,
+  "scope": "SOURCE_STATIC_ONLY_NO_DOCKER"
+}
