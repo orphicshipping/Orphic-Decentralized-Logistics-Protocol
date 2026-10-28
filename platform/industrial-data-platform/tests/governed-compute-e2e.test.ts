@@ -113,7 +113,10 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
         imageDigest: `sha256:${"7".repeat(64)}`,
       })).spec)
     }
-    assert.equal(operationsSpecs.length, 89)
+    // Every registered operation must have exactly one independent rehearsal.
+    // Identity coverage survives catalog growth; a stale count must not block it.
+    const cases = operationsRehearsalCases()
+    assert.deepEqual(operationsSpecs.map(item => item.id).sort(), cases.map(item => item.transformationId).sort())
     await store.replaceWorkerContractBindings([spec, settlementSpec, ...operationsSpecs])
     await store.setQuota({ tenantId: "tenant-a", maxQueued: 4, maxActive: 1, maxPayloadBytes: 1_048_576 })
     await store.setBudget("tenant-a", 1_000_000)
@@ -332,8 +335,6 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
     // Each donor-inspired operation uses the same real API, PostgreSQL leases,
     // secret-free Node child, supervisor validation, encrypted store and read custody.
     const operationEvidence = new Map<string, RetainedObservationReceipt>()
-    const cases = operationsRehearsalCases()
-    assert.deepEqual(new Set(cases.map((item) => item.transformationId)), new Set(operationsSpecs.map((item) => item.id)))
     for (const [index, item] of cases.entries()) {
       const operationSpec = operationsSpecs.find((candidate) => candidate.id === item.transformationId)
       assert.ok(operationSpec)
@@ -421,7 +422,9 @@ test("authenticated request flows through PostgreSQL, worker, encrypted object, 
       const edges = await store.pool.query<{ input_observation_id: string; output_artifact_id: string }>(
         "SELECT input_observation_id, output_artifact_id FROM scale_runtime.compute_artifact_lineage WHERE job_id = $1 ORDER BY input_observation_id", [operationExecution.job.id],
       )
-      assert.deepEqual(edges.rows.map((edge) => edge.input_observation_id), [...declaredSources].sort())
+      // Lineage membership is unordered; database locale collation need not
+      // match JavaScript code-point ordering for mixed-case source identities.
+      assert.deepEqual(edges.rows.map((edge) => edge.input_observation_id).sort(), [...declaredSources].sort())
       assert.ok(edges.rows.every((edge) => edge.output_artifact_id === operationExecution.job.outputArtifactIds[0]))
       const durableOperation = await store.pool.query<{ outbox_count: string; observation_edges: string; read_receipts: string; enqueue_audits: string; read_audits: string }>(
         `SELECT
