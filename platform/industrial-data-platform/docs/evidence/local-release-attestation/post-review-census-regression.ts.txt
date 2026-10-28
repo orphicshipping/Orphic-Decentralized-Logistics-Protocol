@@ -1,0 +1,9 @@
+
+
+test("composed source census requires the retained backup/recovery helper", () => {
+  const value = fixture()
+  try {
+    value.mutate("composed.json", row => { delete row.sourceHashes["scripts/local-stack-rehearsal/backup-recovery.ts"] })
+    assert.throws(value.seal, /Unexpected or missing contract fields/)
+  } finally { cleanup(value) }
+})

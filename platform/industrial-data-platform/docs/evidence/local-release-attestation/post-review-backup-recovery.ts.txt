@@ -1,0 +1,231 @@
+/** Back up actual locked-worker results before retiring the owned source stack,
+ * then use the production restore entrypoint on separate disposable resources.
+ * Receipt correlation does not invent an execution witness or grant admission.
+ */
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import type { CompleteReleaseLock } from '../../platform/industrial-data-platform/src/pilot/release-inventory';
+import { importApplicationInput, verifyRehearsalSource, type RehearsalSourceCustody } from './source-custody';
+
+type JobIdentity = { tenantId: string; jobId: string; outputDigest: string };
+type StorageProof = JobIdentity & { contract: string; state: string; imageDigest: string; attempt: number; encryptedMagic: string; authenticatedDecryption: boolean; outboxPublications: number; journalPublications: number; admission: string };
+export type BackupRecoveryContext = {
+  sourceRoot: string; backend: string; directory: string; lock: CompleteReleaseLock; imageLockSha256: string;
+  sourceCustody: RehearsalSourceCustody; firstJob: unknown; recoveredJob: unknown;
+  compose(args: string[], timeout?: number): Promise<string>;
+  command(program: string, args: string[], timeout?: number, cwd?: string): Promise<string>;
+  /** Remove only the main owned project/volumes and clear its outer cleanup flag. */
+  retireSourceProject(): Promise<void>;
+  check(label: string): void;
+  dockerProgram?: string;
+};
+const MAX_DUMP_BYTES = 64 * 1024 * 1024, MAX_CORPUS_BYTES = 128 * 1024 * 1024;
+const WRITERS = ['app', 'reviewer', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'outbox', 'acquisition-controller', 'workflow-controller', 'install', 'journal-init', 'minio-init', 'object-restore', 'r2-verify'];
+const hash = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex');
+const json = (file: string) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const privateJson = (file: string, value: unknown) => fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
+
+export function recoveryObjectIdentity(targetBucket: string, accessKey: string, secretKey: string) {
+  assert.match(targetBucket, /^image-stack-recovery-[a-f0-9]{32}$/, 'The recovery identity must select one exact owned target bucket.');
+  return { identities: [{ name: 'owned-image-stack-recovery', credentials: [{ accessKey, secretKey }], actions: [`Admin:${targetBucket}`] }] };
+}
+
+export async function waitForRecoveryObjectReady(probe: () => boolean | Promise<boolean>, pause = () => new Promise<void>(resolve => setTimeout(resolve, 1_000)), maxAttempts = 30) {
+  assert.ok(Number.isSafeInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 30, 'Recovery readiness attempts must be bounded.');
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try { if (await probe()) return { attempts: attempt, maxAttempts }; } catch { /* A starting server may refuse the bounded health probe. */ }
+    if (attempt < maxAttempts) await pause();
+  }
+  throw new Error('Owned recovery object server did not become ready within the bounded health checks; bucket initialization withheld.');
+}
+
+export function selectedBackupCheckpointSql(script: string): string {
+  const match = /^checkpoint_sql="\n([\s\S]*?)"\n\ncapture_checkpoint\(\)/m.exec(script);
+  assert.ok(match && !/[`$]/.test(match[1]), 'The selected backup producer must retain a literal checkpoint SQL assignment.');
+  return match[1].replace(/\\(["\\\n])/g, '$1');
+}
+
+export function actualRecoveryJobIdentities(first: unknown, recovered: unknown, images: Record<string, string>): JobIdentity[] {
+  const proofs = [first, recovered] as StorageProof[];
+  return proofs.map((proof, index) => {
+    assert.ok(proof && proof.contract === 'orphic.local-stack-storage-proof.v1' && proof.state === 'succeeded');
+    assert.match(proof.tenantId, /^[a-z0-9][a-z0-9_-]{0,62}$/i); assert.match(proof.jobId, /^[a-z0-9][a-z0-9_.:-]{0,255}$/i); assert.match(proof.outputDigest, /^[a-f0-9]{64}$/);
+    assert.ok(Number.isSafeInteger(proof.attempt) && proof.attempt >= (index === 1 ? 2 : 1));
+    assert.ok(['node', 'python', 'rust', 'julia'].some(role => images[role] === proof.imageDigest), 'Original jobs must bind a qualified worker image.');
+    assert.equal(proof.encryptedMagic, 'IDPOBJ01'); assert.equal(proof.authenticatedDecryption, true);
+    assert.equal(proof.outboxPublications, 1); assert.equal(proof.journalPublications, 1); assert.equal(proof.admission, 'UNADMITTED');
+    assert.ok(index === 0 || proof.tenantId !== proofs[0].tenantId || proof.jobId !== proofs[0].jobId, 'Two distinct original executed jobs are required.');
+    return { tenantId: proof.tenantId, jobId: proof.jobId, outputDigest: proof.outputDigest };
+  });
+}
+
+export function correlateImageJobRestore(receipt: any, jobs: JobIdentity[], lock: Pick<CompleteReleaseLock, 'source' | 'images'>, imageLockSha256: string, encryption: any) {
+  assert.equal(jobs.length, 2, 'The first and interrupted/recovered worker jobs must both be correlated.');
+  assert.notEqual(`${jobs[0].tenantId}\0${jobs[0].jobId}`, `${jobs[1].tenantId}\0${jobs[1].jobId}`);
+  assert.equal(receipt.contract, 'pilot.restore-rehearsal.v6'); assert.equal(receipt.result, 'passed');
+  assert.equal(receipt.sourceCommit, lock.source.commit); assert.equal(receipt.imageLockSha256, imageLockSha256); assert.deepEqual(receipt.images, lock.images);
+  assert.equal(receipt.sourceDirty, false); assert.equal(receipt.sourceUnchangedAtCompletion, true);
+  assert.equal(new Date(receipt.generatedAt).toISOString(), receipt.generatedAt);
+  assert.equal(receipt.schemaVersion, '0012'); assert.equal(receipt.postgresTables, 35);
+  assert.equal(receipt.databaseOwner, 'pilot_admin'); assert.equal(receipt.databaseAclsPreserved, true); assert.equal(receipt.sourceRoleCredentialsRestored, false);
+  assert.equal(receipt.databaseValidation?.contract, 'pilot.postgres-restore.v4'); assert.equal(receipt.databaseValidation?.result, 'passed'); assert.equal(receipt.databaseValidation?.schemaVersion, '0012'); assert.equal(receipt.databaseValidation?.scaleRuntimeTables, 35);
+  assert.equal(receipt.databaseValidation?.exactCatalogIdentities, 'passed'); assert.equal(receipt.databaseValidation?.apiReviewerAclPreflight, 'passed'); assert.equal(receipt.databaseValidation?.metricsAclPreflight, 'passed');
+  assert.equal(receipt.computeResultObjectsVerified, true); assert.equal(receipt.journalReplayed, true); assert.equal(receipt.liveVolumesModified, false); assert.equal(receipt.generatedResourcesRemoved, true);
+  assert.equal(receipt.admission, 'UNADMITTED'); assert.equal(receipt.productionAuthorized, false); assert.equal(receipt.physicalActionAuthorized, false);
+  assert.equal(receipt.executionProvenance, 'CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT');
+  assert.equal(encryption.contract, 'pilot.encrypted-backup.v1'); assert.equal(encryption.algorithm, 'aes-256-gcm');
+  assert.match(encryption.ciphertextSha256, /^[a-f0-9]{64}$/); assert.match(encryption.plaintextSha256, /^[a-f0-9]{64}$/);
+  assert.equal(receipt.archiveCiphertextSha256, encryption.ciphertextSha256); assert.equal(receipt.archivePlaintextSha256, encryption.plaintextSha256);
+  assert.ok(Array.isArray(receipt.restoredComputeResults) && receipt.computeResults === receipt.restoredComputeResults.length);
+  for (const job of jobs) assert.equal(receipt.restoredComputeResults.filter((row: JobIdentity) => row.tenantId === job.tenantId && row.jobId === job.jobId && row.outputDigest === job.outputDigest).length, 1, 'Both original worker job identity/digest tuples must occur exactly once in the restored database.');
+  return jobs.map(job => ({ ...job, encryptedObjectAndJournalSourceProof: true, restoredIdentityAndDigestMatched: true }));
+}
+
+function localEnvironment(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
+  const env = { ...process.env, ...extra };
+  for (const key of ['DOCKER_HOST', 'DOCKER_CONTEXT', 'DOCKER_TLS', 'DOCKER_TLS_VERIFY', 'DOCKER_CERT_PATH', 'COMPOSE_FILE', 'COMPOSE_ENV_FILES', 'COMPOSE_PROJECT_NAME', 'COMPOSE_PROFILES', 'COMPOSE_PATH_SEPARATOR', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES']) delete env[key];
+  return env;
+}
+function ordinaryDirectory(directory: string) {
+  fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+  const stat = fs.lstatSync(directory); assert.ok(stat.isDirectory() && !stat.isSymbolicLink()); assert.equal(fs.realpathSync(directory), directory);
+}
+function corpusBytes(directory: string): number {
+  let bytes = 0;
+  for (const name of fs.readdirSync(directory)) {
+    const file = path.join(directory, name), stat = fs.lstatSync(file);
+    assert.ok(!stat.isSymbolicLink(), 'Backup staging must not follow symlinks.');
+    bytes += stat.isDirectory() ? corpusBytes(file) : (assert.ok(stat.isFile() && stat.nlink === 1), stat.size);
+    assert.ok(bytes <= MAX_CORPUS_BYTES, 'Actual rehearsal backup corpus exceeds its private disk reserve bound.');
+  }
+  return bytes;
+}
+
+export async function rehearseImageJobBackupRecovery(ctx: BackupRecoveryContext) {
+  verifyRehearsalSource(ctx.sourceCustody);
+  assert.equal(fs.realpathSync(ctx.sourceRoot), ctx.sourceCustody.application.root);
+  assert.equal(fs.realpathSync(ctx.backend), path.join(ctx.sourceRoot, 'platform/industrial-data-platform'));
+  const releaseModule = await importApplicationInput(ctx.sourceCustody, 'releaseLock');
+  const release = releaseModule.readCompleteReleaseLock(ctx.backend); assert.deepEqual(release.lock, ctx.lock); assert.equal(release.sha256, ctx.imageLockSha256);
+  const jobs = actualRecoveryJobIdentities(ctx.firstJob, ctx.recoveredJob, ctx.lock.images);
+  const dockerProgram = ctx.dockerProgram ?? 'docker', uid = `${process.getuid!()}:${process.getgid!()}`;
+  const docker = (args: string[], maximum = 8 * 1024 * 1024, timeout = 120_000) => execFileSync(dockerProgram, ['--host=unix:///var/run/docker.sock', ...args], { env: localEnvironment(), encoding: 'utf8', timeout, maxBuffer: maximum, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const capacity = (copies: Record<string, number>) => {
+    const storage = JSON.parse(docker(['info', '--format', '{"driver":{{json .Driver}},"root":{{json .DockerRootDir}}}']));
+    assert.ok(typeof storage.driver === 'string' && path.isAbsolute(storage.root));
+    const images = Object.fromEntries(Object.entries(copies).map(([role, count]) => {
+      const image = ctx.lock.images[role as keyof typeof ctx.lock.images], value = JSON.parse(docker(['image', 'inspect', image, '--format', '{"id":{{json .Id}},"size":{{json .Size}}}']));
+      assert.equal(value.id, image); assert.ok(Number.isSafeInteger(value.size) && value.size > 0);
+      return [role, { image, copies: count, sizeBytes: value.size }];
+    }));
+    const estimatedContainerCopiesBytes = Object.values(images).reduce((sum, value) => sum + value.copies * value.sizeBytes, 0);
+    const stat = fs.statfsSync(storage.root), availableBytes = stat.bavail * stat.bsize, requiredBytes = Math.ceil(estimatedContainerCopiesBytes * 1.4 + 512 * 1024 * 1024);
+    assert.ok(Number.isSafeInteger(requiredBytes) && Number.isSafeInteger(availableBytes) && availableBytes >= requiredBytes, 'Insufficient Docker root capacity; actual backup/recovery resource creation withheld.');
+    return { scope: 'additional-peak-full-image-copies', driver: storage.driver, images, estimatedContainerCopiesBytes, requiredBytes, availableBytes };
+  };
+  const backupCapacity = capacity({ node: 1 });
+  const deployment = path.join(ctx.backend, 'deploy/pilot'), backups = path.join(deployment, 'backups'); ordinaryDirectory(backups);
+  const work = fs.mkdtempSync(path.join(backups, '.image-stack-')), archive = path.join(work, 'archive'), control = path.join(work, 'control');
+  fs.mkdirSync(archive, { mode: 0o700 }); fs.mkdirSync(control, { mode: 0o700 });
+  const nonce = randomUUID().replaceAll('-', ''), project = `orphic-recovery-${nonce}`, server = `${project}-objects`, initializer = `${project}-init`;
+  const recoveryDirectory = path.join(ctx.directory, `recovery-${nonce}`), cloneRoot = path.join(recoveryDirectory, 'source');
+  const backupKey = path.join(control, 'backup_encryption_key'), encrypted = path.join(work, 'actual-jobs.tar.enc');
+  let recoveryBackend = '', recoveryEnv: NodeJS.ProcessEnv = {}, projectPrepared = false, sourceRetired = false;
+  let receipt: any, backupVerification: any, manifest: any, encryption: any, restoreCapacity: unknown, matched: unknown, targetReadiness: unknown;
+  const sourceCli = (script: string, args: string[], timeout = 120_000) => ctx.command(process.execPath, ['--import', 'tsx', path.join(ctx.backend, 'scripts', script), ...args], timeout, ctx.backend);
+  const sourceSql = (query: string) => ctx.compose(['exec', '-T', 'postgres', 'psql', '--username', 'pilot_admin', '--dbname', 'pilot', '--quiet', '--tuples-only', '--no-align', '--set', 'ON_ERROR_STOP=1', '--command', query]);
+  const recoveryCompose = (args: string[]) => execFileSync(process.execPath, ['--import', 'tsx', 'scripts/pilot-compose.ts', '--project', project, '--profile', 'recovery', '--', ...args], { cwd: recoveryBackend, env: recoveryEnv, timeout: 120_000, maxBuffer: 8 * 1024 * 1024, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  try {
+    for (const relative of [`deploy/pilot/backups/${path.basename(work)}`, `deploy/pilot/reports/image-job-recovery-${nonce}.json`]) {
+      execFileSync('git', ['--no-replace-objects', '-C', ctx.backend, 'check-ignore', '--no-index', '--quiet', relative], { env: localEnvironment(), stdio: ['ignore', 'pipe', 'pipe'] });
+    }
+    fs.copyFileSync(path.join(ctx.directory, 'secrets/backup_encryption_key'), backupKey); fs.chmodSync(backupKey, 0o600);
+    await ctx.compose(['stop', ...WRITERS]);
+    const running = (await ctx.compose(['ps', '--status', 'running', '--services'])).split('\n');
+    assert.ok(WRITERS.every(service => !running.includes(service)), 'Every backup writer must be stopped.');
+    const sourceJobs = JSON.parse(await sourceSql("SELECT coalesce(json_agg(json_build_object('tenantId',tenant_id,'jobId',id,'outputDigest',output_digest)), '[]'::json) FROM scale_runtime.compute_job WHERE state='succeeded'"));
+    for (const job of jobs) assert.equal(sourceJobs.filter((row: JobIdentity) => row.tenantId === job.tenantId && row.jobId === job.jobId && row.outputDigest === job.outputDigest).length, 1);
+    const schema = JSON.parse(await sourceSql("SELECT json_build_object('version',(SELECT max(version) FROM scale_runtime.schema_version),'tables',(SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime'))"));
+    assert.equal(schema.version, '0012'); assert.equal(schema.tables, 35);
+    const postgres = (await ctx.compose(['ps', '-aq', 'postgres'])).trim(); assert.match(postgres, /^[a-f0-9]{12,64}$/);
+    assert.equal(docker(['inspect', postgres, '--format', '{{.Image}}']), ctx.lock.images.postgres);
+    const dump = () => execFileSync(dockerProgram, ['--host=unix:///var/run/docker.sock', 'exec', postgres, 'pg_dump', '--username', 'pilot_admin', '--dbname', 'pilot', '--format=custom'], { env: localEnvironment(), timeout: 120_000, maxBuffer: MAX_DUMP_BYTES, stdio: ['ignore', 'pipe', 'pipe'] });
+    dump(); await sourceSql('CHECKPOINT;');
+    const checkpointSql = selectedBackupCheckpointSql(fs.readFileSync(path.join(ctx.backend, 'scripts/pilot-backup.sh'), 'utf8'));
+    const checkpoints = [JSON.parse(await sourceSql(checkpointSql))];
+    assert.equal(checkpoints[0].contract, 'pilot.backup-checkpoint.v4'); assert.equal(checkpoints[0].schemaVersion, '0012');
+    fs.writeFileSync(path.join(archive, 'postgres.dump'), dump(), { flag: 'wx', mode: 0o600 });
+    checkpoints.push(JSON.parse(await sourceSql(checkpointSql)));
+    const relativeArchive = `/backups/${path.basename(work)}/archive`;
+    const backupRun = (service: string, args: string[]) => ctx.compose(['--profile', 'backup', 'run', '--rm', '--no-deps', '-T', '--user', uid, service, ...args], 120_000);
+    const journalBefore = JSON.parse(await backupRun('journal-backup', ['verify', '/ledger']));
+    await backupRun('object-backup', ['export', `${relativeArchive}/objects`]);
+    const journalAfter = JSON.parse(await backupRun('journal-backup', ['export', '/ledger', `${relativeArchive}/journal`]));
+    checkpoints.push(JSON.parse(await sourceSql(checkpointSql)));
+    const checkpointFiles = checkpoints.map((value, index) => { const file = path.join(control, `checkpoint-${index}.json`); privateJson(file, value); return file; });
+    const beforeFile = path.join(control, 'journal-before.json'), afterFile = path.join(control, 'journal-after.json'); privateJson(beforeFile, journalBefore); privateJson(afterFile, journalAfter);
+    await sourceCli('pilot-backup-manifest.ts', ['create', archive, randomUUID(), new Date().toISOString(), ...checkpointFiles, beforeFile, afterFile, path.join(archive, 'backup-manifest.json')]);
+    backupVerification = JSON.parse(await sourceCli('pilot-backup-manifest.ts', ['verify', archive])); manifest = json(path.join(archive, 'backup-manifest.json'));
+    assert.equal(backupVerification.result, 'passed'); assert.equal(backupVerification.journalReplayed, true); corpusBytes(archive);
+    const tar = path.join(work, 'actual-jobs.tar'); await ctx.command('tar', ['-C', archive, '-cf', tar, 'backup-manifest.json', 'postgres.dump', 'objects', 'journal']);
+    await sourceCli('pilot-crypt.ts', ['encrypt', tar, encrypted, backupKey]); encryption = json(`${encrypted}.json`);
+    const authenticated = path.join(control, 'authenticated.tar'); await sourceCli('pilot-crypt.ts', ['decrypt', encrypted, authenticated, backupKey]);
+    assert.equal(hash(fs.readFileSync(authenticated)), encryption.plaintextSha256); assert.equal(hash(fs.readFileSync(encrypted)), encryption.ciphertextSha256);
+    verifyRehearsalSource(ctx.sourceCustody); assert.equal(releaseModule.readCompleteReleaseLock(ctx.backend).sha256, ctx.imageLockSha256);
+    ctx.check('Actual locked-worker jobs, encrypted objects and replayed journal form one authenticated quiescent backup');
+    fs.rmSync(archive, { recursive: true }); fs.unlinkSync(tar); fs.unlinkSync(authenticated);
+    await ctx.retireSourceProject(); sourceRetired = true;
+    assert.equal((await ctx.compose(['ps', '-aq'])).trim(), '', 'The main owned stack must be retired before restore copies are allocated.');
+    restoreCapacity = capacity({ postgres: 1, object: 1, node: 2 });
+    ordinaryDirectory(recoveryDirectory);
+    const git = (...args: string[]) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null', ...args], { env: localEnvironment(), timeout: 30_000, stdio: ['ignore', 'pipe', 'pipe'] });
+    git('clone', '--shared', '--no-checkout', '--', ctx.sourceRoot, cloneRoot); git('-C', cloneRoot, 'checkout', '--detach', ctx.lock.source.commit);
+    recoveryBackend = path.join(cloneRoot, 'platform/industrial-data-platform');
+    fs.symlinkSync(fs.realpathSync(path.join(ctx.backend, 'node_modules')), path.join(recoveryBackend, 'node_modules'), 'dir');
+    const targetDeployment = path.join(recoveryBackend, 'deploy/pilot'), secrets = path.join(targetDeployment, 'secrets'); ordinaryDirectory(secrets); ordinaryDirectory(path.join(targetDeployment, 'backups'));
+    const render = await importApplicationInput(ctx.sourceCustody, 'releaseImages');
+    fs.writeFileSync(path.join(targetDeployment, 'image-lock.json'), fs.readFileSync(release.file), { mode: 0o600 });
+    fs.writeFileSync(path.join(targetDeployment, '.image-digests.env'), render.renderReleaseImageEnvironment(ctx.lock.images), { mode: 0o600 });
+    fs.writeFileSync(path.join(targetDeployment, 'compose.images.yml'), render.renderReleaseOverlay(ctx.lock.images), { mode: 0o600 });
+    const targetBucket = `image-stack-recovery-${nonce}`, accessKey = randomBytes(24).toString('hex'), secretKey = randomBytes(32).toString('hex');
+    assert.notEqual(targetBucket, 'pilot-evidence');
+    for (const [name, value] of Object.entries({ restore_object_access_key: accessKey, restore_object_secret_key: secretKey })) fs.writeFileSync(path.join(secrets, name), value, { mode: 0o600 });
+    fs.copyFileSync(backupKey, path.join(secrets, 'backup_encryption_key'));
+    fs.copyFileSync(path.join(ctx.directory, 'secrets/object_encryption_key'), path.join(secrets, 'object_encryption_key'));
+    const environment = { PILOT_COMPOSE_PROJECT: project, PILOT_BACKUP_UID: String(process.getuid!()), PILOT_BACKUP_GID: String(process.getgid!()), PILOT_RESTORE_OBJECT_PROVIDER: 'minio', PILOT_RESTORE_OBJECT_ENDPOINT: 'http://minio:9000', PILOT_RESTORE_OBJECT_BUCKET: targetBucket, PILOT_RESTORE_OBJECT_REGION: 'us-east-1', PILOT_RESTORE_OBJECT_FORCE_PATH_STYLE: 'true', PILOT_RESTORE_OBJECT_RETENTION_MODE: 'object-lock', PILOT_RESTORE_OBJECT_RETENTION_POLICY_ID: 'synthetic-image-stack-recovery', PILOT_RETENTION_DAYS: '1', PILOT_GOSU_GO_SDK_CONTEXT: targetDeployment, PILOT_HEALTH_COMPILER_CONTEXT: targetDeployment, PILOT_SEAWEED_BUILD_CONTEXT: targetDeployment, PILOT_GATEWAY_BUILD_CONTEXT: targetDeployment };
+    recoveryEnv = localEnvironment(environment);
+    fs.writeFileSync(path.join(targetDeployment, '.env.pilot'), fs.readFileSync(path.join(targetDeployment, '.env.pilot.example'), 'utf8') + '\n' + Object.entries(environment).map(([key, value]) => `${key}=${value}`).join('\n') + '\n', { mode: 0o600 });
+    projectPrepared = true; recoveryCompose(['up', '--no-start', '--no-deps', 'object-restore']);
+    const auth = path.join(recoveryDirectory, 's3.json'); privateJson(auth, recoveryObjectIdentity(targetBucket, accessKey, secretKey)); fs.chmodSync(auth, 0o644);
+    docker(['run', '--detach', '--rm', '--pull=never', '--name', server, '--network', `${project}_backend`, '--network-alias', 'minio', '--read-only', '--tmpfs', '/tmp', '--tmpfs', '/data:mode=1777', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', '--memory', '768m', '--cpus', '1', '--pids-limit', '256', '--mount', `type=bind,src=${auth},dst=/run/s3.json,readonly`, ctx.lock.images.object, 'server', '-ip=127.0.0.1', '-ip.bind=0.0.0.0', '-dir=/data', '-s3', '-s3.port=9000', '-s3.config=/run/s3.json', '-master.volumeSizeLimitMB=1', '-volume.max=128']);
+    targetReadiness = { profile: 'seaweedfs', perProbeTimeoutMs: 3_000, pauseMs: 1_000, ...await waitForRecoveryObjectReady(() => {
+      docker(['exec', server, '/usr/local/bin/orphic-http-health', 'seaweedfs'], 256 * 1024, 3_000); return true;
+    }) };
+    const initEnvironment = { PILOT_OBJECT_PROVIDER: 'minio', PILOT_OBJECT_ENDPOINT: 'http://minio:9000', PILOT_OBJECT_BUCKET: targetBucket, PILOT_OBJECT_REGION: 'us-east-1', PILOT_OBJECT_FORCE_PATH_STYLE: 'true', PILOT_OBJECT_RETENTION_MODE: 'object-lock', PILOT_RETENTION_DAYS: '1', PILOT_OBJECT_ACCESS_KEY_FILE: '/run/secrets/restore_object_access_key', PILOT_OBJECT_SECRET_KEY_FILE: '/run/secrets/restore_object_secret_key', PILOT_OBJECT_ENCRYPTION_KEY_FILE: '/run/secrets/object_encryption_key' };
+    const initialized = JSON.parse(docker(['run', '--rm', '--pull=never', '--name', initializer, '--network', `${project}_backend`, '--user', uid, '--read-only', '--tmpfs', '/tmp', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', ...Object.entries(initEnvironment).flatMap(([key, value]) => ['--env', `${key}=${value}`]), ...['restore_object_access_key', 'restore_object_secret_key', 'object_encryption_key'].flatMap(name => ['--mount', `type=bind,src=${path.join(secrets, name)},dst=/run/secrets/${name},readonly`]), ctx.lock.images.node, 'node', '--import', 'tsx', 'scripts/initialize-local-object-storage.ts']));
+    assert.equal(initialized.result, 'ready'); assert.equal(initialized.bucket, targetBucket); assert.equal(initialized.versioning, 'Enabled'); assert.equal(initialized.objectLock, 'Enabled');
+    ctx.check('Source stack retired before allocating separate sealed restore services and a private versioned object-lock target');
+    receipt = JSON.parse(execFileSync('bash', ['scripts/pilot-restore-rehearsal.sh', encrypted], { cwd: recoveryBackend, env: recoveryEnv, encoding: 'utf8', timeout: 180_000, maxBuffer: 8 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
+    matched = correlateImageJobRestore(receipt, jobs, ctx.lock, ctx.imageLockSha256, encryption);
+    assert.equal(receipt.backupManifestSha256, backupVerification.backupManifestSha256); assert.equal(receipt.checkpointDigest, backupVerification.checkpointDigest);
+    verifyRehearsalSource(ctx.sourceCustody); assert.equal(releaseModule.readCompleteReleaseLock(ctx.backend).sha256, ctx.imageLockSha256);
+  } finally {
+    const errors: unknown[] = [];
+    for (const name of [initializer, server]) try { if (docker(['ps', '--all', '--filter', `name=^/${name}$`, '--format', '{{.Names}}'])) docker(['rm', '--force', name]); } catch (error) { errors.push(error); }
+    if (projectPrepared) try { recoveryCompose(['down', '--volumes', '--remove-orphans']); } catch (error) { errors.push(error); }
+    for (const directory of [recoveryDirectory, work]) try { fs.rmSync(directory, { recursive: true, force: true }); } catch (error) { errors.push(error); }
+    if (errors.length) throw new AggregateError(errors, 'Owned image-job recovery resources could not be removed; no passing evidence published.');
+  }
+  assert.equal(sourceRetired, true); verifyRehearsalSource(ctx.sourceCustody);
+  const reports = path.join(deployment, 'reports'); ordinaryDirectory(reports);
+  const backupFile = path.join(reports, `image-job-backup-${nonce}.json`), restoreFile = path.join(reports, `image-job-restore-${nonce}.json`), correlationFile = path.join(reports, `image-job-recovery-${nonce}.json`);
+  const backupReport = { contract: 'orphic.actual-image-job-backup.v1', generatedAt: new Date().toISOString(), sourceCommit: ctx.lock.source.commit, sourceDirty: false, sourceUnchangedAtCompletion: true, imageLockSha256: ctx.imageLockSha256, images: ctx.lock.images, result: 'passed', jobs, verification: backupVerification, backupManifest: manifest, encryption, capacityPreflight: backupCapacity, sourceProjectRetired: true, admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false };
+  privateJson(backupFile, backupReport); privateJson(restoreFile, receipt);
+  const correlation = { contract: 'orphic.actual-image-job-backup-recovery.v1', generatedAt: new Date().toISOString(), sourceCommit: ctx.lock.source.commit, sourceDirty: false, imageLockSha256: ctx.imageLockSha256, images: ctx.lock.images, result: 'passed', jobs: matched, archiveCiphertextSha256: encryption.ciphertextSha256, archivePlaintextSha256: encryption.plaintextSha256, backupReceiptSha256: hash(fs.readFileSync(backupFile)), restoreReceiptSha256: hash(fs.readFileSync(restoreFile)), capacityPreflight: restoreCapacity, targetObjectIdentityScope: 'exact-recovery-bucket', targetReadiness, sourceProjectRetired: true, ownRecoveryResourcesRemoved: true, sourceUnchangedAtCompletion: true, executionProvenance: 'CORRELATED_WITH_ORIGINAL_LOCKED_WORKER_STORAGE_PROOFS', admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false };
+  privateJson(correlationFile, correlation);
+  ctx.check('Production v6 restore preserved both original image-job identity/digest tuples, exact database ACLs, encrypted object custody and replayed journal; owned recovery resources removed');
+  return { backupFile, restoreFile, correlationFile, backup: backupReport, restore: receipt, correlation };
+}

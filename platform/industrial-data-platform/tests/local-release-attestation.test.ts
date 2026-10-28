@@ -21,7 +21,7 @@ function fixture(distinctCounts = false) {
   const configFiles: Record<string, string> = {}
   for (const file of RELEASE_CONFIGURATION_FILES) { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), `unit fixture ${file}\n`); configFiles[file] = sha(`unit fixture ${file}\n`) }
   fs.writeFileSync(path.join(root, "method.txt"), "unit-source")
-  const producerFiles = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts"]
+  const producerFiles = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts"]
   const applicationModules = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
   const dependencies = ["platform/industrial-data-platform/package.json", "platform/industrial-data-platform/package-lock.json"]
   for (const file of [...producerFiles, ...Object.values(applicationModules).map(file => `platform/industrial-data-platform/${file}`), ...dependencies]) { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), "unit producer") }
@@ -189,4 +189,13 @@ test("composed implementation count and capability definition count remain disti
     const value = fixture(true)
     try { value.mutate("composed.json", row => { row[field]-- }); assert.throws(value.seal) } finally { cleanup(value) }
   }
+})
+
+
+test("composed source census requires the retained backup/recovery helper", () => {
+  const value = fixture()
+  try {
+    value.mutate("composed.json", row => { delete row.sourceHashes["scripts/local-stack-rehearsal/backup-recovery.ts"] })
+    assert.throws(value.seal, /Unexpected or missing contract fields/)
+  } finally { cleanup(value) }
 })

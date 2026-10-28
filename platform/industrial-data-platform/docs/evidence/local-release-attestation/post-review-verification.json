@@ -1,28 +1,37 @@
 {
   "contract": "local.attestation-post-independent-review-delta.v1",
-  "generatedAt": "2026-10-28T11:18:29.654217+00:00",
+  "generatedAt": "2026-10-28T11:21:52.947899+00:00",
   "independentReviewFile": "independent-review.json",
   "independentReviewSha256": "b4da28108304e69535ac9e070c709a0237842ff2037771cb0f06bf40cb0a0937",
-  "independentReviewCovers": "Exact original source hashes retained in reviewed-source. It predates the label-only delta below.",
+  "independentReviewCovers": "Exact original source hashes retained in reviewed-source. It predates the label and census deltas below.",
   "delta": {
     "files": [
       "src/pilot/local-release-attestation.ts",
       "tests/local-release-attestation.test.ts"
     ],
-    "description": "Add exactly the two current count-free composed stage labels to required checks and valid unit fixture checks. No other source or test bytes changed.",
+    "description": "Add exactly two current count-free composed stage labels and the twelfth backup/recovery source census entry to validator and valid unit fixture; add one missing-helper census regression. No other source or test bytes changed.",
     "requiredLabelsAdded": [
       "Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities",
       "Built control panel reads the complete implementation and capability catalogs through its cookie gateway"
     ],
+    "sourceCensusFileAdded": "scripts/local-stack-rehearsal/backup-recovery.ts",
+    "sourceCensusCount": 12,
+    "sourceCensusHelperOriginalPath": "/workspace/orphic-recovery-fixtures/scripts/local-stack-rehearsal/backup-recovery.ts",
+    "sourceCensusHelperCommit": "6b36f07",
+    "sourceCensusHelperRetainedFile": "post-review-backup-recovery.ts.txt",
+    "sourceCensusHelperSha256": "eaa56d528105b9540f5d1bcecfbed845b28dc641a53513b1907b517f03589efe",
+    "censusRegressionFile": "post-review-census-regression.ts.txt",
+    "censusRegressionSha256": "35faa68c47ae07148ae9fd677674e409cd2ad4576e1e97d8093ae5a1b1897e4c",
     "exactDeltaReconstructionValidated": true,
     "rootProducerReference": "/workspace/orphic-release-gates/scripts/rehearse-local-image-stack.ts",
     "rootProducerSha256": "ed0856881c91ff8ce399f0e54cb435e7ccc969bb9e5a278aab88b93ac02af55a",
-    "producerLabelsMatched": true
+    "producerLabelsAndHelperCensusMatched": true,
+    "integrationLimit": "The root harness names the helper; the actual helper source was retained from its recovery worktree commit. Root owns integration before qualification."
   },
   "postDeltaSourceHashes": {
-    "src/pilot/local-release-attestation.ts": "be03a0f186d180252d07d01d1a7ea00ae8e58dad451a4f10362b3a3f20722988",
+    "src/pilot/local-release-attestation.ts": "63691e1b9754e9d31260230cbd78d8a181734072ade14081fdb9a22f2e7ac699",
     "scripts/seal-local-release.ts": "cd5e4e47df012090636989c2a85e006b144a2ea025bbc31064f233c5a74be5db",
-    "tests/local-release-attestation.test.ts": "75b42e867e79b880faf8b9dbd6c077d8646ef67fe3ab6529d417596b6e22ecbe",
+    "tests/local-release-attestation.test.ts": "37059a5cb2cc00859e1b0cbb36f521756fba0b1a3bae84c255abe6a72a115d52",
     "docs/local-release-attestation.md": "abe60f13f680e3c5c5539dab02d50fda777699723fcf4d4e418fb806411cca9a"
   },
   "postDeltaDependencyHashes": {
@@ -41,7 +50,7 @@
       ],
       "exitCode": 0,
       "log": "post-review-tests.log",
-      "logSha256": "06adcd2e88de476af2fcdd098694de33cbd097c1f91a9e878e394760ea4f8ac9"
+      "logSha256": "129e01e0519ebc6368cc2880646a90efec4a94c9f79ec77c8bd6d70bc257c70d"
     },
     {
       "command": [
@@ -83,5 +92,8 @@
       "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "scope": "Author post-review label-only verification;8 synthetic unit contract tests and real cryptography. Original independent report is retained unchanged, not relabeled as review of this delta. No actual runtime/scanner/browser/restore evidence."
+  "verificationHistory": [
+    "After all three commands returned zero, the proof writer initially looked for the helper in the root worktree before it had been integrated. Proof construction was corrected to use the original reviewed recovery worktree source, with exact helper hash verified. No source/test bytes or logs changed after the successful checks."
+  ],
+  "scope": "Author post-review label/census-only verification;9 synthetic unit contract tests and real cryptography. Original independent report is retained unchanged, not relabeled as review of these deltas. No actual runtime/scanner/browser/restore evidence."
 }
