@@ -137,7 +137,7 @@ services:
       dockerfile: deploy/pilot/gateway/Dockerfile
       args:
         <<: *build-proxy
-        GO_IMAGE: ${PILOT_GATEWAY_GO_IMAGE:-golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7}
+        GO_IMAGE: ${PILOT_GATEWAY_GO_IMAGE:-docker.io/library/golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7}
       secrets: *build-secrets
     image: ${PILOT_TWIN_AUTH_IMAGE:-idp-pilot-gateway:${PILOT_RELEASE:-local}}
     restart: unless-stopped

@@ -1,0 +1,5 @@
+{
+  "contract": "orphic/oauth2-proxy-image-content/v1",
+  "result": "failed",
+  "failure": "Gateway build base differs from its pinned source contract"
+}

@@ -369,6 +369,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.ok(compose.includes(`TWIN_NGINX_BASE_IMAGE:-${twinRuntimeDefault[1]}}`), "Compose must preserve the exact Dockerfile runtime pin.")
   assert.match(compose, /dockerfile: deploy\/pilot\/gateway\/Dockerfile/, "The session gateway must be built from retained patched source.")
   assert.match(compose, /golang:1\.26\.10-trixie@sha256:[a-f0-9]{64}/, "The patched gateway toolchain must use an immutable source-build provider.")
+  const gatewaySource = JSON.parse(fs.readFileSync(path.join(repoRoot, "vendor/oauth2-proxy/orphic-source.json"), "utf8")) as { toolchain: { image: string } }
+  assert.equal(/GO_IMAGE: \$\{PILOT_GATEWAY_GO_IMAGE:-([^}]+)\}/.exec(compose)?.[1], gatewaySource.toolchain.image, "The default builder reference must exactly match the retained gateway source contract.")
   assert.match(compose, /--insecure-oidc-skip-nonce=false/, "The pinned gateway defaults to skipping OIDC nonce checks; the pilot must explicitly enforce them.")
   assert.match(compose, /--client-secret-file=\/run\/secrets\/twin_oidc_client_secret/, "The OIDC client secret must enter through a mounted secret file.")
   assert.match(compose, /--cookie-secret-file=\/run\/secrets\/twin_cookie_secret/, "The session cookie key must enter through a mounted secret file.")
