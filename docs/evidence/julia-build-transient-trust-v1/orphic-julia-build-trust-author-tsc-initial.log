@@ -1,0 +1,2 @@
+tests/julia-build-trust.test.ts(23,113): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ PATH: string; NODE_ENV: "production" | "development" | "test"; }'.
+  No index signature with a parameter of type 'string' was found on type '{ PATH: string; NODE_ENV: "production" | "development" | "test"; }'.

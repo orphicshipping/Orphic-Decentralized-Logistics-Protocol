@@ -1,0 +1,31 @@
+✔ same-source immutable Node selection produces only two byte-identical files and removes its unstarted copy container (17.297747ms)
+✔ mutable, option, zero and malformed selections refuse before any Docker call (10.951483ms)
+✔ source label alone cannot replace exact ID, platform, Node identity and volume checks (3.129151ms)
+✔ copied source/script/binary/manifest drift and unsafe copied links fail with owned cleanup (56.482867ms)
+✔ dirty/changed source, nonprivate workspaces and copy interruption refuse without publishing a context (8.877821ms)
+✔ the build-side verifier refuses foreign/malformed ELF, digest/manifest changes, extra/link/large/writable context files (3.906854ms)
+✔ canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit (638.146475ms)
+✔ the complete v3 lock retains actual guardian custody source digests and refuses each missing dependency (11.221767ms)
+✔ inactive raw Compose callers need no guardian selector and its existing fallback cannot qualify a Julia build (0.952607ms)
+✔ pilot authentication verifies issuer, audience, tenant, and roles (90.288314ms)
+✔ pilot configuration reads secrets from files and refuses weak boundaries (5.401941ms)
+✔ object results are tenant-prefixed, encrypted, immutable, and digest-checked (7.575783ms)
+✔ concurrent immutable object writers cannot overwrite the winner (1.563095ms)
+✔ object reads classify only an S3 missing-key response as not found (0.689023ms)
+✔ Cloudflare R2 uses external bucket locks instead of unsupported S3 object-lock headers (0.580846ms)
+✔ shadow decisions remain held while commercial approvals are absent (1.585928ms)
+✔ pilot reviews authorize one exact tenant action and never execute a shadow decision (1.325349ms)
+✔ runtime rehearsal fixtures retain the non-authoritative boundary (85.013308ms)
+✔ native runtime JSON rejects duplicate members and ambiguous values (1.71862ms)
+✔ pilot request JSON rejects duplicate members and invalid UTF-8 (0.827321ms)
+✔ pilot lifecycle withdraws readiness before termination (0.185415ms)
+✔ pilot deployment metadata blocks external fonts and defines hardened services (4.57378ms)
+✔ pilot liveness is dependency-free and non-authoritative (5.947747ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4420.759488

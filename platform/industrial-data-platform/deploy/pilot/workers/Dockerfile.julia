@@ -20,9 +20,10 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     --mount=from=julia_source,source=/usr/local/julia,target=/usr/local/julia,ro \
     --mount=from=guardian_payload,source=/,target=/guardian,ro \
     --mount=type=secret,id=proxy_ca,required=false \
-    set -eu; added=0; \
+    --mount=type=tmpfs,target=/build-trust \
+    set -eu; build_ca_bundle=; \
     node /context/scripts/julia-guardian-context.mjs /guardian /context/native/process-guardian.c "$GUARDIAN_BINARY_SHA256"; \
-    if [ -s /run/secrets/proxy_ca ]; then cp /run/secrets/proxy_ca /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates >/dev/null; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; added=1; fi; \
+    if [ -s /run/secrets/proxy_ca ]; then build_ca_bundle=/build-trust/roots.pem; { cat /usr/local/julia/share/julia/cert.pem; printf '\n'; cat /run/secrets/proxy_ca; } > "$build_ca_bundle"; export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca JULIA_SSL_CA_ROOTS_PATH="$build_ca_bundle" SSL_CERT_FILE="$build_ca_bundle"; fi; \
     mkdir -p /app/scripts /app/rust /app/bin /opt/julia-depot /usr/local/bin; \
     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /app/; \
     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
@@ -37,7 +38,7 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     rm -rf /opt/julia-depot/registries /opt/julia-depot/clones /opt/julia-depot/downloads /opt/julia-depot/logs /opt/julia-depot/scratchspaces; \
     chown -R 10001:10001 /app /opt/julia-depot; \
     chmod -R a=rX /app /opt/julia-depot; \
-    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+    if [ -n "$build_ca_bundle" ]; then rm -f "$build_ca_bundle"; fi
 
 FROM ${RUNTIME_IMAGE}
 WORKDIR /app

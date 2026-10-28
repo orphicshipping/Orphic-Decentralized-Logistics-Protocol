@@ -1,0 +1,55 @@
+{
+  "contract": "orphic.evidence-artifact-inventory.v1",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
+      "bytes": 20
+    },
+    {
+      "file": "README.md",
+      "sha256": "d20d4e54c71945f1db462fa9dee589c5b05e72c6a8a5384bd70aed885147f814",
+      "bytes": 1604
+    },
+    {
+      "file": "author-verification.json",
+      "sha256": "68497ab817f0660b6735560ea10fc51177b2adc1d1ba8e8e75aff506c581a7a8",
+      "bytes": 1704
+    },
+    {
+      "file": "orphic-julia-build-trust-author-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "orphic-julia-build-trust-author-freeze.json",
+      "sha256": "ae28e06344d776e0ad69e1c66fd47cac21d7cca5d725cbd896b3e6134bd1275b",
+      "bytes": 421
+    },
+    {
+      "file": "orphic-julia-build-trust-author-tests.log",
+      "sha256": "bd8ff1fbd714161ce4ae0995669874e8e96b0f2634e818fd1f761c29cb585081",
+      "bytes": 627
+    },
+    {
+      "file": "orphic-julia-build-trust-author-tsc-initial.log",
+      "sha256": "2c0dcb9a964754b68fcfcd1b03a06ce79fb50dae378fa4dbbdecf22cf0f2e6a3",
+      "bytes": 369
+    },
+    {
+      "file": "orphic-julia-build-trust-author-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "orphic-julia-build-trust-related-tests.log",
+      "sha256": "0d02fbe536e921cfb9883dd82ba7bcc1759898e7849094bf2506c2346c2a6dff",
+      "bytes": 2398
+    },
+    {
+      "file": "orphic-julia-build-trust-vendor-source-review.json",
+      "sha256": "9d48f957749ad1732947c3c4169499e7958b4069fc8948eace3cc5b10477a538",
+      "bytes": 1694
+    }
+  ]
+}

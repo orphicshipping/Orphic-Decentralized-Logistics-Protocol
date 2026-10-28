@@ -1,0 +1,13 @@
+✔ optional proxy trust preserves public roots, sets both Julia consumers and removes its transient bundle without system CA tools (14.516561ms)
+✔ an absent optional proxy does not replace default trust (7.504655ms)
+✔ an empty optional proxy does not replace default trust (3.772928ms)
+✔ missing vendor roots fail the optional proxy branch instead of substituting only the proxy (5.429539ms)
+✔ build-only trust uses tmpfs and retains both pinned Julia projects and the read-only vendor mount (1.30849ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 454.63796

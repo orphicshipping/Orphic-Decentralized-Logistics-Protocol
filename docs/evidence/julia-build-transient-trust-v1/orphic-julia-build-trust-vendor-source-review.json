@@ -1,0 +1,31 @@
+{
+  "contract": "orphic.julia-build-trust.vendor-source-review.v1",
+  "juliaVersion": "1.13.2",
+  "sources": {
+    "share/julia/stdlib/v1.13/NetworkOptions/src/ca_roots.jl": {
+      "sha256": "db2d0aa8a4ee8e464d5d3c53f026eb7d6aa921853afd43b52c5a9b3d979ffcbe",
+      "bytes": 5053
+    },
+    "share/julia/stdlib/v1.13/Downloads/src/Downloads.jl": {
+      "sha256": "15f447c99ed2aefefcff4db289de464a2de62ef3ee03b3d7da529a24f376ba66",
+      "bytes": 21804
+    },
+    "share/julia/stdlib/v1.13/LibGit2/src/LibGit2.jl": {
+      "sha256": "2a6bf8b682c37953b97cd2e31677d8ad8c60cef1f22aafb1d944f87235b6cb61",
+      "bytes": 37642
+    },
+    "share/julia/cert.pem": {
+      "sha256": "f66dff1bdf8f96060b8177976f8b7d9254bc89bc4db933d769f7384d28480bc9",
+      "bytes": 188900
+    }
+  },
+  "readOnlySourceReview": true,
+  "juliaExecuted": false,
+  "findings": [
+    "NetworkOptions actual CA_ROOTS_VARS order: JULIA_SSL_CA_ROOTS_PATH, SSL_CERT_FILE, SSL_CERT_DIR. Nonempty explicit path wins; an empty Julia override suppresses other CA environment variables.",
+    "Julia vendor bundle path is normpath(Sys.BINDIR, .., share, julia, cert.pem). The pinned distribution includes this ordinary nonempty PEM bundle.",
+    "Downloads.get_ca_roots calls NetworkOptions.ca_roots or ca_roots_path; LibGit2.initialize uses NetworkOptions.ca_roots then sets SSL certificate locations.",
+    "A nonempty JULIA_SSL_CA_ROOTS_PATH to a merged vendor-public-roots plus optional proxy PEM bundle covers both Julia clients; Node NODE_EXTRA_CA_CERTS is additive.",
+    "The tmpfs-mounted merged file and shell-only exports are not copied into the runtime stage. TLS certificate and host verification remain enabled."
+  ]
+}

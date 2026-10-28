@@ -1,0 +1,35 @@
+{
+  "contract": "orphic.julia-build-trust.author-verification.v1",
+  "baseCommit": "83968ffbe47df4397ba4fca6cc67c98ead268bc0",
+  "sourceFiles": {
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia": "a09bcc49b3944498b7d3e32ac801d117c9c5345b9593d21dbaf9c393e9dcacc0",
+    "platform/industrial-data-platform/tests/julia-build-trust.test.ts": "b4d6576fbd07f421c7442428c0e69ed46d05d06989611d5c3565d6d2f4b43cae"
+  },
+  "unchangedPinnedEnvironments": {
+    "platform/industrial-data-platform/julia/Project.toml": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15",
+    "platform/industrial-data-platform/julia/Manifest.toml": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8",
+    "platform/industrial-data-platform/julia/covariance/Project.toml": "d3c3287a1f4166ea68c8f6ee764ff49cd760be18f528e8e7aa30e0443d7fc88a",
+    "platform/industrial-data-platform/julia/covariance/Manifest.toml": "2d4815ac3a0b1c47a12a56647a992a3b104245611f1be4d4bd1966665266c0bb"
+  },
+  "newTests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "relatedTests": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+  },
+  "fullBackendTypeScriptExitCode": 0,
+  "focusedESLintExitCode": 0,
+  "gitDiffCheckExitCode": 0,
+  "initialCompilerFailure": "New test environment inferred without string index signature; corrected explicit NodeJS.ProcessEnv annotation, retained initial failure log, reran TypeScript and five new tests.",
+  "actualDockerExecuted": false,
+  "networkExecuted": false,
+  "juliaExecuted": false,
+  "gpuExecuted": false,
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false,
+  "result": "passed-pure-and-extracted-shell-checks"
+}
