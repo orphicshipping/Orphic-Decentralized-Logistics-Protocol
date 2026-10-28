@@ -251,7 +251,7 @@ export async function verifyImage({ role, image, sourceDirectory }) {
       inventory = { family: 'debian', version: '13.7', packages: actual.length, inventorySha256: hash(JSON.stringify(source.runtimeInventory)), approvedBase: source.runtimeBase };
       const version = run(definition.binaries[0].path, role === 'object' ? ['version'] : ['--version'], ['--user', definition.user]).stdout.trim();
       insist(version.includes(definition.version), 'Actual vendor CLI version differs');
-      runtime = await verifyServiceProfile({ role, imageId, definition, sourceDirectory, prefix, containers, networks, imageConfig: config, inspectOwned });
+      runtime = await verifyServiceProfile({ role, imageId, definition, sourceDirectory, temporary, prefix, containers, networks, imageConfig: config, inspectOwned });
       runtime.version = version;
       if (sourceBuild) runtime.sourceBuild = sourceBuild;
       runtime.healthHelper = { sha256: hash(helper), sourceSha256: build.sourceSha256, compilerProfileSha256: build.compilerProfileSha256, arbitraryDestinationRejected: true, originalNoticesVerified: source.healthLicenses.length };
@@ -276,16 +276,29 @@ export async function verifyImage({ role, image, sourceDirectory }) {
   }
 }
 
-async function verifyServiceProfile({ role, imageId, definition, prefix, containers, networks, imageConfig, inspectOwned }) {
+async function verifyServiceProfile({ role, imageId, definition, temporary, prefix, containers, networks, imageConfig, inspectOwned }) {
   const network = `${prefix}-internal`; networks.push(network);
   docker(['network', 'create', '--internal', network]);
   const name = `${prefix}-service`; containers.push(name);
+  let identityFile, credentialFile;
+  if (role === 'object') {
+    const directory = path.join(temporary, 'synthetic-identity'); fs.mkdirSync(directory, { mode: 0o700 });
+    const bucket = `orphic-probe-${randomBytes(16).toString('hex')}`;
+    const accessKey = `ORPHICPROBE${randomBytes(12).toString('hex')}`;
+    const secretKey = randomBytes(32).toString('hex');
+    identityFile = path.join(directory, 'server.json'); credentialFile = path.join(directory, 'probe.json');
+    fs.writeFileSync(identityFile, JSON.stringify({ identities: [{ name: 'orphic-owned-probe', credentials: [{ accessKey, secretKey }], actions: [`Admin:${bucket}`] }] }), { mode: 0o444, flag: 'wx' });
+    fs.writeFileSync(credentialFile, JSON.stringify({ accessKey, secretKey, bucket }), { mode: 0o444, flag: 'wx' });
+    fs.chmodSync(identityFile, 0o444); fs.chmodSync(credentialFile, 0o444);
+  }
   const args = ['run', '--detach', '--name', name, '--network', network, '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', '--user', definition.user, '--cpus', '1.5', '--memory', '512m', '--pids-limit', '128', '--env', 'GOMAXPROCS=2',
     '--tmpfs', `/tmp:rw,noexec,nosuid,nodev,size=32m,uid=${definition.user.split(':')[0]},gid=${definition.user.split(':')[1]}`,
     '--tmpfs', `${definition.dataDirectory}:rw,noexec,nosuid,nodev,size=192m,uid=${definition.user.split(':')[0]},gid=${definition.user.split(':')[1]}`];
   for (const key of ['HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy']) args.push('--env', `${key}=`);
-  args.push('--env', 'NO_PROXY=*', '--env', 'no_proxy=*', imageId);
-  if (role === 'object') args.push('server', '-s3', '-s3.port=9000', '-dir=/data', '-ip=127.0.0.1', '-ip.bind=0.0.0.0', '-master.volumePreallocate=false', '-master.volumeSizeLimitMB=8', '-volume.max=8');
+  args.push('--env', 'NO_PROXY=*', '--env', 'no_proxy=*', '--log-driver', 'none');
+  if (identityFile) args.push('--mount', `type=bind,src=${identityFile},dst=/run/orphic-object-identity.json,readonly`);
+  args.push(imageId);
+  if (role === 'object') args.push('-logtostderr=true', '-v=0', 'server', '-s3', '-s3.port=9000', '-dir=/data', '-ip=127.0.0.1', '-ip.bind=0.0.0.0', '-master.volumePreallocate=false', '-master.volumeSizeLimitMB=8', '-volume.max=8', '-s3.config=/run/orphic-object-identity.json');
   else args.push('--config.file=/etc/prometheus/prometheus.yml', '--storage.tsdb.path=/prometheus', '--storage.tsdb.retention.time=1h', '--web.listen-address=0.0.0.0:9090');
   docker(args);
   const inspected = inspectOwned(name);
@@ -306,13 +319,14 @@ async function verifyServiceProfile({ role, imageId, definition, prefix, contain
   const info = parseGoBinary(probeBytes, { allowNoDependencies: true });
   insist(hash(probeBytes) === probe.binarySha256 && probe.sourceBuildSha256 === hash(read(path.dirname(COPY_HELPER), 'http-probe/build.json')) && info.goVersion === 'go1.26.10' && info.settings.CGO_ENABLED === '0' && info.settings.GOOS === 'linux' && info.settings.GOARCH === 'amd64' && info.settings.GOAMD64 === 'v1' && probe.sdkArchiveSha256 === 'ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5' && probe.sdkFileManifestSha256 === '432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12' && info.modules.length === 0 && probe.linkedThirdPartyModules === 0 && probe.testOnly === true, 'Fixed HTTP probe source/SDK/static/no-dependency identity changed');
   const clientName = `${prefix}-fixed-probe`; containers.push(clientName);
-  const result = docker(['run', '--rm', '--name', clientName, '--network', `container:${name}`, '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', '--user', definition.user, '--cpus', '0.5', '--memory', '64m', '--pids-limit', '32', '--env', 'GOMAXPROCS=1', ...declaredVolumeTmpfs(imageConfig), '--mount', `type=bind,src=${probe.binaryPath},dst=/usr/local/bin/orphic-test-http-probe,readonly`, '--entrypoint', '/usr/local/bin/orphic-test-http-probe', imageId, role]);
+  const credentialMount = credentialFile ? ['--mount', `type=bind,src=${credentialFile},dst=/run/orphic-probe-credentials.json,readonly`] : [];
+  const result = docker(['run', '--rm', '--name', clientName, '--network', `container:${name}`, '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', '--user', definition.user, '--cpus', '0.5', '--memory', '64m', '--pids-limit', '32', '--env', 'GOMAXPROCS=1', ...declaredVolumeTmpfs(imageConfig), ...credentialMount, '--mount', `type=bind,src=${probe.binaryPath},dst=/usr/local/bin/orphic-test-http-probe,readonly`, '--entrypoint', '/usr/local/bin/orphic-test-http-probe', imageId, role]);
   const answer = JSON.parse(result.stdout);
   insist(answer.contract === 'orphic.fixed-service-http-probe.v1' && answer.role === role && answer.result === 'passed' && answer.readiness === true, 'Isolated fixed HTTP probe did not qualify this role');
   const profile = { user: definition.user, readOnlyRoot: true, capabilities: [], cpus: 1.5, memoryBytes: 512 * 1024 * 1024, pidsLimit: 128, gomaxprocs: 2, network: 'owned internal bridge; no published ports', storage: 'owned bounded ephemeral tmpfs', healthProfile: definition.healthProfile, healthProbe: 'passed', httpClient: { imageId, kind: 'test-only static fixed-loopback probe', sourcePath: 'http-probe/main.go', boundBinaryPath: probe.binaryPath, elf: info.elf, goVersion: info.goVersion, binarySha256: probe.binarySha256, sourceBuildSha256: probe.sourceBuildSha256, sdkArchiveSha256: probe.sdkArchiveSha256, sdkFileManifestSha256: probe.sdkFileManifestSha256, linkedThirdPartyModules: 0, readOnlyBind: true, arbitraryUrlProxyAuthRedirectInput: false, clientCpus: 0.5 } };
   if (role === 'object') {
-    insist(['bucketCreate', 'objectPutGetDelete', 'deletedObjectMissing', 'bucketDelete'].every((key) => answer.s3?.[key] === true), 'Isolated fixed S3 CRUD failed');
-    profile.s3 = { ...answer.s3, requestDeadlineSeconds: 30, authentication: 'default anonymous isolated test; no existing endpoint accessed' };
+    insist(['bucketCreate', 'objectPutGetDelete', 'deletedObjectMissing', 'bucketDelete', 'wrongKeyDenied', 'wrongSecretDenied', 'anonymousDenied'].every((key) => answer.s3?.[key] === true), 'Isolated fixed S3 CRUD failed');
+    profile.s3 = { ...answer.s3, requestDeadlineSeconds: 30, authentication: 'SigV4 with owned synthetic bucket-scoped identity; wrong key, wrong secret and anonymous requests rejected403; no existing endpoint accessed', syntheticIdentity: { parentMode: '0700', fileMode: '0444', serverLogDriver: 'none', scope: 'Admin:one-owned-random-bucket', filesRemovedWithPrivateDirectory: true } };
   } else {
     insist(answer.prometheus?.queryVectorOne === true, 'Prometheus query API did not evaluate vector one');
     insist(docker(['exec', name, '/bin/promtool', 'check', 'config', '/etc/prometheus/prometheus.yml']).stdout.includes('SUCCESS'), 'Original Prometheus configuration did not pass promtool');

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"io"
@@ -40,7 +41,8 @@ func TestNoArbitraryURLRoleOrExtraArgument(t *testing.T) {
 	}
 }
 
-func TestObjectActualCRUDDoesNotSendCredentialsOrUseProxies(t *testing.T) {
+func TestObjectActualCRUDSignsOnlyOwnedIdentityAndRejectsInvalidKeys(t *testing.T) {
+	identity := fixtureCredentials()
 	t.Setenv("HTTP_PROXY", "http://192.0.2.1:1")
 	t.Setenv("HTTPS_PROXY", "http://192.0.2.1:1")
 	t.Setenv("ALL_PROXY", "http://192.0.2.1:1")
@@ -52,13 +54,27 @@ func TestObjectActualCRUDDoesNotSendCredentialsOrUseProxies(t *testing.T) {
 		mutex.Lock()
 		defer mutex.Unlock()
 		requests.Add(1)
-		if r.Header.Get("Authorization") != "" || r.Header.Get("Proxy-Authorization") != "" || r.Header.Get("Cookie") != "" || r.URL.RawQuery != "" {
+		if r.Header.Get("Proxy-Authorization") != "" || r.Header.Get("Cookie") != "" || r.URL.RawQuery != "" {
 			t.Error("unexpected authentication or query")
 		}
 		if r.URL.Path == "/status" {
 			_, _ = io.WriteString(w, "ok")
 			return
 		}
+		payload, _ := io.ReadAll(r.Body)
+		timestamp, err := time.Parse("20060102T150405Z", r.Header.Get("X-Amz-Date"))
+		if err != nil || !strings.Contains(r.Header.Get("Authorization"), "Credential="+identity.AccessKey+"/") {
+			w.WriteHeader(403)
+			return
+		}
+		expected := r.Clone(context.Background())
+		expected.Header = r.Header.Clone()
+		sign(expected, payload, identity, timestamp)
+		if expected.Header.Get("Authorization") != r.Header.Get("Authorization") || r.Header.Get("X-Amz-Content-Sha256") != sumHex(payload) {
+			w.WriteHeader(403)
+			return
+		}
+		r.Body = io.NopCloser(bytes.NewReader(payload))
 		if !strings.HasPrefix(r.URL.Path, "/orphic-probe-") {
 			t.Error("unexpected path")
 			w.WriteHeader(400)
@@ -84,8 +100,8 @@ func TestObjectActualCRUDDoesNotSendCredentialsOrUseProxies(t *testing.T) {
 			w.WriteHeader(400)
 		}
 	})
-	result, err := exercise(context.Background(), []string{"object"})
-	if err != nil || result.Result != "passed" || len(result.S3) != 4 || requests.Load() != 7 {
+	result, err := exerciseWithCredentials(context.Background(), []string{"object"}, &identity)
+	if err != nil || result.Result != "passed" || len(result.S3) != 7 || requests.Load() != 10 {
 		t.Fatalf("CRUD failed: %+v %v requests=%d", result, err, requests.Load())
 	}
 }
@@ -152,5 +168,22 @@ func TestContextDeadlineCoversStalledResponse(t *testing.T) {
 	}
 	if time.Since(start) > 90*time.Millisecond {
 		t.Fatal("context deadline ignored")
+	}
+}
+
+func fixtureCredentials() credentials {
+	return credentials{AccessKey: "UNITACCESS0000000000", SecretKey: strings.Repeat("1", 64), Bucket: "orphic-probe-" + strings.Repeat("a", 32)}
+}
+
+func TestSignatureV4MatchesIndependentStdlibFixture(t *testing.T) {
+	identity := fixtureCredentials()
+	req, _ := http.NewRequest("PUT", "http://127.0.0.1:9000/"+identity.Bucket+"/probe.txt", bytes.NewReader([]byte("fixture")))
+	timestamp, _ := time.Parse("20060102T150405Z", "20261028T000000Z")
+	sign(req, []byte("fixture"), identity, timestamp)
+	if !strings.HasSuffix(req.Header.Get("Authorization"), ", Signature=d4e3ef5a7c781a3e55796288de8fbf60faa13f5cb0ee61bc720914ef8ebf8731") {
+		t.Fatal("SigV4 differed from independent cryptographic fixture")
+	}
+	if req.Header.Get("X-Amz-Content-Sha256") != sumHex([]byte("fixture")) {
+		t.Fatal("payload hash differs")
 	}
 }

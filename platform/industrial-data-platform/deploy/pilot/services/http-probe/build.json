@@ -4,8 +4,8 @@
   "sdkArchiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
   "sdkFileManifestSha256": "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12",
   "sdkFileCount": 15045,
-  "binarySha256": "bea1b11faeac2279055395a36a7cf9a52e93c03d38c1f2c9700067fb2552b9e2",
-  "binaryBytes": 6160546,
+  "binarySha256": "bfca852d542a8ec847e3b8cef46ca9473e2f3538a38e3267c6233fc8798af891",
+  "binaryBytes": 6439074,
   "sourceFiles": [
     {
       "path": "go.mod",
@@ -13,11 +13,11 @@
     },
     {
       "path": "main.go",
-      "sha256": "02424062df0d0c37e00a3b318aaa88f06449caf9b0cd200b8d5dc576ed2d40e9"
+      "sha256": "a8fb9e373ff511b7ebb432829252d05fd9fa7e3197050cad9203b160b54d3661"
     },
     {
       "path": "main_test.go",
-      "sha256": "75a36b94385fbf5e8817502e3e8ba8ab2ca449450b8fa6184ca5aff9822ee244"
+      "sha256": "6c25f7eb3a1fb419e861c9ff07b33cce8f1c81d28a74ff411c67d3f2d4da35d2"
     }
   ],
   "linkedThirdPartyModules": 0,
@@ -66,5 +66,5 @@
     "object",
     "metrics"
   ],
-  "destinationPolicy": "Fixed literal loopback ports9000/9090; fixed paths; no URL/proxy/auth/redirect input"
+  "destinationPolicy": "Fixed loopback roles/paths only; owned synthetic SigV4 identity file only; no URL/proxy/credential arguments/redirect input"
 }

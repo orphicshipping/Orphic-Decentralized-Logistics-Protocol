@@ -87,17 +87,23 @@ an internal bridge and bounded tmpfs storage, with no published ports. HTTP smok
 requests use a test-only static Go probe with zero third-party dependencies. Its
 source and complete Go SDK identities are verified; it is bound read-only into
 the same qualified image and joins only the owned service network namespace.
-Only fixed loopback roles/paths are accepted; proxies, authentication, redirects
-and arbitrary URL input are unavailable. No probe utility is added to a runtime
+Only fixed loopback roles/paths are accepted; proxies, redirects, credential
+arguments and arbitrary URL input are unavailable. The object test reads only a
+fixed-path synthetic credential file, signs requests with standard-library AWS
+Signature V4, and requires wrong-key, wrong-secret and anonymous requests to return
+403. Its generated identity grants Admin only on one owned random bucket, as
+required for Seaweed bucket creation. Identity/credential files are 0444 inside a
+private host directory (0700), mounted read-only and removed after the test. The
+transient server disables log storage so credentials are not retained in logs. No probe utility is added to a runtime
 image layer. The service and probe share a two-CPU budget, with explicit memory
 and PID limits.
-Object storage exercises temporary anonymous S3 bucket/object CRUD with the
-unchanged default authentication policy. Its first PUT has a 30-second bound
+Object storage exercises authenticated temporary S3 bucket/object CRUD with an
+explicit owned identity configuration; real pilot credentials are never used. Its first PUT has a 30-second bound
 because a fresh master deliberately delays volume-ID allocation for about 15
 seconds; `/status` alone does not establish first-write readiness. Metrics checks
 the original configuration with promtool
 and evaluates `vector(1)`. These checks do not access existing database or S3
-instances, establish authenticated S3 behavior, or qualify the whole application.
+instances, establish production R2 IAM policy, or qualify the whole application.
 Read-only copied notices retain their image permissions during inspection;
 host-only owned directory permissions are changed solely for cleanup. Docker
 copy streams, tar entry types/paths/counts, expanded bytes and the private
