@@ -98,10 +98,11 @@ $restore_owner_guard$;
 SQL
 postgres_validation="${control}/postgres-validation.json"
 docker exec -i "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 < "${postgres_validation_sql}" > "${postgres_validation}"
-read -r table_count schema_version < <(node --input-type=commonjs - "${postgres_validation}" <<'NODE'
+read -r table_count schema_version < <(node --import tsx --input-type=commonjs - "${postgres_validation}" "${repo_root}/src/scaling/postgres.ts" <<'NODE'
 const fs = require("node:fs"), receipt = JSON.parse(fs.readFileSync(process.argv[2],"utf8"))
+const { SCALE_SCHEMA_VERSION } = require(process.argv[3])
 if (receipt.result!=="passed" || receipt.exactCatalogIdentities!=="passed" || receipt.apiReviewerAclPreflight!=="passed" || receipt.metricsAclPreflight!=="passed"
- || !Number.isSafeInteger(receipt.scaleRuntimeTables) || receipt.scaleRuntimeTables<35 || receipt.schemaVersion!=="0012") throw new Error("Restored database qualification is incomplete.")
+ || !Number.isSafeInteger(receipt.scaleRuntimeTables) || receipt.scaleRuntimeTables<35 || receipt.schemaVersion!==SCALE_SCHEMA_VERSION) throw new Error("Restored database qualification is incomplete.")
 process.stdout.write(receipt.scaleRuntimeTables+" "+receipt.schemaVersion+"\n")
 NODE
 )

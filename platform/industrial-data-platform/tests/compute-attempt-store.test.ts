@@ -11,7 +11,7 @@ import test from "node:test"
 import { setTimeout as delay } from "node:timers/promises"
 import { Pool } from "pg"
 import { FoundationError, hashCanonical, sha256 } from "../src/foundation/canonical"
-import { PostgresComputeStore } from "../src/scaling/postgres"
+import { PostgresComputeStore, SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { ComputeWorker } from "../src/scaling/worker"
 import { TransformationRegistry } from "../src/scaling/contracts"
@@ -143,7 +143,7 @@ test("actual PostgreSQL leases retain immutable failures, real expiry, timeout, 
     const backupSource = await readFile(new URL("../scripts/pilot-backup.sh", import.meta.url), "utf8")
     const checkpointSql = backupSource.match(/checkpoint_sql="([\s\S]*?)"\n\ncapture_checkpoint/)![1].replaceAll('\\"', '"')
     const checkpoint = (await owner.pool.query(checkpointSql)).rows[0].json_build_object
-    assert.equal(checkpoint.schemaVersion, "0012")
+    assert.equal(checkpoint.schemaVersion, SCALE_SCHEMA_VERSION)
     assert.equal(checkpoint.attemptEventCount, 10)
     assert.ok(checkpoint.attemptEventWatermark)
     for (const contract of scalingTransformationCatalog(process.cwd())) if (contract.id !== spec.id) await owner.registerTransformation(contract)

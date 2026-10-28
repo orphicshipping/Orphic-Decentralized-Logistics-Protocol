@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../scaling/postgres"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify, type KeyObject } from "node:crypto"
@@ -251,6 +252,7 @@ export function buildLocalReleaseManifest(roots: LocalReleaseRoots, rawInputs: L
 function validateComposed(value: unknown, lock: CompleteReleaseLock, lockDigest: string, producerCommit: string, profile: LocalEngineeringProfile, now: number) {
   const receipt = passed(value, "orphic.local-immutable-image-stack-rehearsal.v3", lock, now)
   equalJson(receipt.imageLock, lock); assert.equal(receipt.imageLockSha256, lockDigest)
+  assert.equal(receipt.installedSchema, SCALE_SCHEMA_VERSION, "Composed schema differs from the declared owner contract.")
   const configuration = object(receipt.canonicalReleaseConfiguration)
   assert.equal(configuration.contract, "pilot.complete-release-configuration.v1"); assert.equal(configuration.serviceCount, Object.keys(RELEASE_SERVICES).length); assert.equal(configuration.artifactRoles, RELEASE_IMAGE_NAMES.length); assert.equal(configuration.internalBuildRoles, RELEASE_IMAGE_NAMES.length - 1); assert.equal(configuration.physicalImageCount, new Set(Object.values(lock.images)).size); assert.equal(configuration.productionAuthorized, false)
   equalJson(configuration.imagesByService, Object.fromEntries(Object.entries(RELEASE_SERVICES).map(([service, role]) => [service, lock.images[role]])))
@@ -294,7 +296,7 @@ function validateRecovery(value: unknown, composed: unknown, lock: CompleteRelea
     assert.equal(receipt.executionProvenance, "CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT")
     assert.equal(receipt.databaseOwner, "pilot_admin"); assert.equal(receipt.databaseAclsPreserved, true); assert.equal(receipt.sourceRoleCredentialsRestored, false); assert.equal(receipt.generatedResourcesRemoved, true)
     const database = object(receipt.databaseValidation)
-    assert.equal(database.contract, "pilot.postgres-restore.v4"); assert.equal(database.result, "passed"); assert.equal(database.schemaVersion, "0012"); assert.equal(database.scaleRuntimeTables, receipt.postgresTables)
+    assert.equal(database.contract, "pilot.postgres-restore.v4"); assert.equal(database.result, "passed"); assert.equal(database.schemaVersion, SCALE_SCHEMA_VERSION); assert.equal(database.scaleRuntimeTables, receipt.postgresTables)
     for (const field of ["exactCatalogIdentities", "apiReviewerAclPreflight", "metricsAclPreflight"]) assert.equal(database[field], "passed", "Restored database contract check was not reached.")
     assert.equal(database.liveVolumeModified, false)
     trueFields(receipt, ["journalReplayed", "computeResultObjectsVerified"]); assert.equal(receipt.liveVolumesModified, false)
@@ -308,7 +310,7 @@ function validateRecovery(value: unknown, composed: unknown, lock: CompleteRelea
     if (Number(receipt.journalEntries) > 0) assert.match(text(receipt.journalHeadHash), SHA)
     else assert.equal(receipt.journalHeadHash, null)
     for (const field of ["firstJob", "recoveredJob"]) { const job = object(object(composed)[field]); const matches = results.filter(entry => object(entry).tenantId === job.tenantId && object(entry).jobId === job.jobId && object(entry).outputDigest === job.outputDigest); assert.equal(matches.length, 1, "Recovery does not retain the actual composed worker result.") }
-    assert.ok(Number.isSafeInteger(receipt.postgresTables) && Number(receipt.postgresTables) >= 35); assert.ok(Number.isSafeInteger(receipt.objectFiles) && Number(receipt.objectFiles) > 0); assert.equal(Number(receipt.restoredObjectFiles) + Number(receipt.duplicateObjectFiles), receipt.objectFiles); assert.equal(receipt.schemaVersion, "0012")
+    assert.ok(Number.isSafeInteger(receipt.postgresTables) && Number(receipt.postgresTables) >= 35); assert.ok(Number.isSafeInteger(receipt.objectFiles) && Number(receipt.objectFiles) > 0); assert.equal(Number(receipt.restoredObjectFiles) + Number(receipt.duplicateObjectFiles), receipt.objectFiles); assert.equal(receipt.schemaVersion, SCALE_SCHEMA_VERSION)
     return
   }
   const receipt = passed(value, "pilot.local-recovery-rehearsal.v1", lock, now)

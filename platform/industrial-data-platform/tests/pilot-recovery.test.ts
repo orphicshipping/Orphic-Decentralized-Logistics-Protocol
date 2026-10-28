@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
@@ -145,7 +146,7 @@ test("recovery receipt propagates actual object and journal results", () => {
   const bound = recoveryBinding()
   const receipt = buildRecoveryReceipt({
     postgresTables: 35,
-    schemaVersion: "0012",
+    schemaVersion: SCALE_SCHEMA_VERSION,
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -166,7 +167,7 @@ test("recovery receipt propagates actual object and journal results", () => {
   assert.equal(receipt.computeResultObjectsVerified, true)
   assert.throws(() => buildRecoveryReceipt({
     postgresTables: 35,
-    schemaVersion: "0012",
+    schemaVersion: SCALE_SCHEMA_VERSION,
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 2, duplicates: 1, result: "passed" },
@@ -177,7 +178,7 @@ test("recovery receipt propagates actual object and journal results", () => {
   }), /inconsistent/)
   assert.throws(() => buildRecoveryReceipt({
     postgresTables: 35,
-    schemaVersion: "0012",
+    schemaVersion: SCALE_SCHEMA_VERSION,
     objectFiles: 1,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 1, restored: 1, duplicates: 0, result: "passed" },
@@ -188,7 +189,7 @@ test("recovery receipt propagates actual object and journal results", () => {
   }), /digest-mismatched/)
   assert.throws(() => buildRecoveryReceipt({
     postgresTables: 35,
-    schemaVersion: "0012",
+    schemaVersion: SCALE_SCHEMA_VERSION,
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -200,7 +201,7 @@ test("recovery receipt propagates actual object and journal results", () => {
   }), /not bound/)
   assert.throws(() => buildRecoveryReceipt({
     postgresTables: 35,
-    schemaVersion: "0012",
+    schemaVersion: SCALE_SCHEMA_VERSION,
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -215,7 +216,7 @@ test("recovery receipt propagates actual object and journal results", () => {
 function backupCheckpoint() {
   return {
     contract: "pilot.backup-checkpoint.v4",
-    schemaVersion: "0012",
+    schemaVersion: SCALE_SCHEMA_VERSION,
     walLsn: "0/16B6C50",
     activeJobs: 0,
     activeWorkflows: 0,

@@ -1,0 +1,18 @@
+{
+  "contract": "independent.owner-schema-core-probe.v1",
+  "passed": true,
+  "ownerSchema": "0012",
+  "wrongVersions": [
+    "0011",
+    "0013",
+    "9999",
+    "",
+    null,
+    12,
+    "0012-suffix"
+  ],
+  "refusals": 56,
+  "validCurrentOwnerAccepted": true,
+  "consistentSelfDeclaredWrongVersionsRefused": true,
+  "scope": "PURE_SYNTHETIC_RECEIPT_CONTRACTS_NO_DB_OR_DOCKER"
+}

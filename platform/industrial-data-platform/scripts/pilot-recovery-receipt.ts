@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
@@ -26,7 +27,7 @@ export type RecoveryReceipt = {
   journalCorpusSha256: string
   journalReplayed: true
   postgresTables: number
-  schemaVersion: "0012"
+  schemaVersion: typeof SCALE_SCHEMA_VERSION
   objectFiles: number
   restoredObjectFiles: number
   duplicateObjectFiles: number
@@ -56,7 +57,7 @@ export function buildRecoveryReceipt(input: {
   archivePlaintextSha256: unknown
   archiveCiphertextSha256: unknown
 }): RecoveryReceipt {
-  if (!positiveInteger(input.postgresTables) || input.postgresTables < 35 || input.schemaVersion !== "0012"
+  if (!positiveInteger(input.postgresTables) || input.postgresTables < 35 || input.schemaVersion !== SCALE_SCHEMA_VERSION
     || !nonnegativeInteger(input.objectFiles) || !bounded(input.recoveryBucket, 255)) {
     throw new Error("Recovery receipt inputs are invalid.")
   }
@@ -125,7 +126,7 @@ export function buildRecoveryReceipt(input: {
     journalCorpusSha256: verification.journalCorpusSha256,
     journalReplayed: true,
     postgresTables: input.postgresTables,
-    schemaVersion: "0012",
+    schemaVersion: SCALE_SCHEMA_VERSION,
     objectFiles: input.objectFiles,
     restoredObjectFiles: object.restored,
     duplicateObjectFiles: object.duplicates,

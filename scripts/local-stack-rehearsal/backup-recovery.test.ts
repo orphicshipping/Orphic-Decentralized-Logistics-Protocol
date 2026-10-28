@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../../platform/industrial-data-platform/src/scaling/postgres"
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -32,8 +33,8 @@ function fixtures() {
   const jobs = actualRecoveryJobIdentities(first, recovered, images);
   const encryption = { contract: 'pilot.encrypted-backup.v1', algorithm: 'aes-256-gcm', ciphertextSha256: digest('f'), plaintextSha256: digest('0') };
   const receipt = { contract: 'pilot.restore-rehearsal.v6', generatedAt: '2026-10-28T00:00:00.000Z', result: 'passed', sourceCommit: lock.source.commit, imageLockSha256: lockHash, images, sourceDirty: false, sourceUnchangedAtCompletion: true,
-    schemaVersion: '0012', postgresTables: 35, databaseOwner: 'pilot_admin', databaseAclsPreserved: true, sourceRoleCredentialsRestored: false,
-    databaseValidation: { contract: 'pilot.postgres-restore.v4', result: 'passed', schemaVersion: '0012', scaleRuntimeTables: 35, exactCatalogIdentities: 'passed', apiReviewerAclPreflight: 'passed', metricsAclPreflight: 'passed' },
+    schemaVersion: SCALE_SCHEMA_VERSION, postgresTables: 35, databaseOwner: 'pilot_admin', databaseAclsPreserved: true, sourceRoleCredentialsRestored: false,
+    databaseValidation: { contract: 'pilot.postgres-restore.v4', result: 'passed', schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: 35, exactCatalogIdentities: 'passed', apiReviewerAclPreflight: 'passed', metricsAclPreflight: 'passed' },
     computeResultObjectsVerified: true, journalReplayed: true, liveVolumesModified: false, generatedResourcesRemoved: true, admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false,
     executionProvenance: 'CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT', archiveCiphertextSha256: encryption.ciphertextSha256, archivePlaintextSha256: encryption.plaintextSha256,
     restoredComputeResults: [...jobs, { tenantId: 'pilot-huron-south', jobId: 'another-completed-job', outputDigest: digest('1') }], computeResults: 3 };

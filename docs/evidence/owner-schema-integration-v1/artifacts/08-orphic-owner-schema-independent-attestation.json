@@ -1,0 +1,10 @@
+{
+  "contract": "independent.owner-schema-attestation-probe.v1",
+  "passed": true,
+  "ownerSchema": "0012",
+  "refusals": 9,
+  "currentOwnerLimitedAndFullDocumentFixturesAccepted": true,
+  "consistentSelfDeclaredOldOrFutureVersionsRefused": true,
+  "missingInstalledOwnerVersionRefused": true,
+  "scope": "SYNTHETIC_DOCUMENT_FIXTURES_ONLY_NO_EXPERIMENT_OR_DB"
+}

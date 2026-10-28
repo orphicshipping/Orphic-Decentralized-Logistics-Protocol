@@ -108,3 +108,6 @@ and all four worker runtimes. Derive it from the selected frozen application,
 review it as engineering policy, and retain it with the receipts. The unit test
 fixtures model contract shapes and real cryptography only; they are not retained
 runtime, scanner, browser, or recovery evidence.
+# Schema compatibility
+
+The verifier targets the current source owner's `SCALE_SCHEMA_VERSION` and checks the composed install and restore against it. Application, producer and attester commits may differ while they declare that same schema. Historical receipts for another schema remain historical; they are not promoted or rewritten by changing the verifier.

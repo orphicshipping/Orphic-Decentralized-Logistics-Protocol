@@ -16,6 +16,8 @@ set -a; source deploy/pilot/.image-digests.env; set +a
 
 `pilot:images` builds ten internal images and pins the session-cache vendor image. One `pilot.image-lock.v3` inventory binds all eleven roles and every service, including inactive maintenance profiles, to a clean source commit, critical configuration hashes and the Linux/amd64 platform. It publishes the ignored image environment and build-free overlay first, then the lock. Launch preflight refuses interrupted or mixed generations. These local image IDs do not establish registry publication or remote deployment qualification.
 
+Backup, restore, composed rehearsal and local attestation require the schema declared by the source owner in `SCALE_SCHEMA_VERSION`. Application, driver and attester commits may differ while that schema remains compatible. Historical receipts retain their original schema; checking them requires their matching source and does not rewrite them into a later release.
+
 Register the exact `${PILOT_TWIN_PUBLIC_URL}/oauth2/callback` URI with the identity provider before startup. The supplied client-secret file is copied into the pilot secret directory; it is never accepted through a Vite variable or written to an image. The identity provider must issue API access tokens with the configured pilot audience, tenant claim, and `pilot:twin-read` role. `twin_cookie_secret` signs the Secure HttpOnly browser ticket. OAuth tokens stay in the memory-only `twin-auth-session` service on its dedicated internal network, so a browser never stores token material and a session-service restart safely signs everyone out.
 
 On a builder behind an intercepting proxy, provide the proxy settings and CA file to BuildKit:

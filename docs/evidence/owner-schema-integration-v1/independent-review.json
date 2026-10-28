@@ -1,0 +1,139 @@
+{
+  "contract": "independent.current-owner-schema-refactor-review.v1",
+  "reviewer": "/root/workflow_fixes_recovery",
+  "timestampUtc": "2026-10-28T12:25:40.185932+00:00",
+  "worktree": "/workspace/orphic-real-time-system",
+  "baseCommit": "f9d5a915cd504cd800154f297cbc3b6fd1d44df6",
+  "verdict": "PASS_STATIC_AND_PURE",
+  "materialFindings": [],
+  "reviewedSourceHashes": {
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "bba256eab02d959f114f8fddd3cea7c4b105334e4a20decb10018da0e4fadd5f",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "9effcb8a4031cf14f008c482444165533948dc4464c8149e3a59fdf58529ccc3",
+    "platform/industrial-data-platform/scripts/pilot-restore-rehearsal.sh": "c30a8c9d5e7af9c0b4fcb189e66345f971b27aef5bb0e983a89300f04756bc7a",
+    "platform/industrial-data-platform/src/pilot/local-release-attestation.ts": "4f7284d349218df6de9ae0fa055162329420624d94213538cbb948dde6b91620",
+    "platform/industrial-data-platform/src/pilot/restore-release-custody.ts": "334fa07ac1376da08f3ca9931e5a7016b933c2217a53064380db67fa61e599f6",
+    "platform/industrial-data-platform/tests/compute-attempt-store.test.ts": "80f3ce3a4e0fff036730bc1a6a03ef725ada5f5525da2efb754594752c6f253c",
+    "platform/industrial-data-platform/tests/local-release-attestation.test.ts": "6b53e42f8dfd86092b658abd5bb80e71a69932ca9759d92d8a92955573d38b65",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "44e915df2e3877786286e040edd6122a14304078f3ba192ad867af8f861eae0f",
+    "platform/industrial-data-platform/tests/restore-release-custody.test.ts": "c44e7db8fa985e58a1becd3ddedaeaf7d8b603e780c5316cc98edc5ed498dadb",
+    "scripts/local-stack-rehearsal/backup-recovery.test.ts": "63e4ac56c0273e0e4a43482af0523f91b8158377d1b3f394883fe9a55a90d98a",
+    "scripts/local-stack-rehearsal/backup-recovery.ts": "890897cf80904ed2a5c39f711959af4e9925fa7042046ec9df59194d5dba4d3e",
+    "scripts/rehearse-local-image-stack.ts": "a5ce82a1c4f6c12caf86757ed661939d46f651eec599f75c3a00d5c855c5d3ac"
+  },
+  "owner": {
+    "file": "platform/industrial-data-platform/src/scaling/postgres.ts",
+    "sha256": "7ee090dcf098aec50b6d6284e9e45ec8d62ece353fe4f84ab37508cd59ec4786",
+    "schemaVersion": "0012",
+    "sourceFileChangedByRefactor": false
+  },
+  "freshIndependentChecks": {
+    "backendPureSuite": {
+      "passed": 17,
+      "failed": 0,
+      "nativeDatabaseGatedSkips": 2,
+      "exitCode": 0,
+      "command": "node --import tsx --test tests/pilot-recovery.test.ts tests/restore-release-custody.test.ts tests/local-release-attestation.test.ts tests/compute-attempt-store.test.ts",
+      "log": "/tmp/orphic-owner-schema-independent-tests.log"
+    },
+    "helperPureSuite": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": "node --import ./platform/industrial-data-platform/node_modules/tsx/dist/loader.mjs --test scripts/local-stack-rehearsal/backup-recovery.test.ts",
+      "log": "/tmp/orphic-owner-schema-independent-helper-tests.log"
+    },
+    "fullBackendTypeScript": {
+      "exitCode": 0,
+      "log": "/tmp/orphic-owner-schema-independent-tsc.log"
+    },
+    "harnessTypeScript": {
+      "exitCode": 0,
+      "log": "/tmp/orphic-owner-schema-independent-harness-tsc.log"
+    },
+    "bashSyntax": {
+      "exitCode": 0,
+      "command": "bash -n scripts/pilot-restore-rehearsal.sh"
+    },
+    "diffCheck": {
+      "exitCode": 0
+    },
+    "additionalWrongSchemaRefusals": {
+      "total": 72,
+      "core": {
+        "contract": "independent.owner-schema-core-probe.v1",
+        "passed": true,
+        "ownerSchema": "0012",
+        "wrongVersions": [
+          "0011",
+          "0013",
+          "9999",
+          "",
+          null,
+          12,
+          "0012-suffix"
+        ],
+        "refusals": 56,
+        "validCurrentOwnerAccepted": true,
+        "consistentSelfDeclaredWrongVersionsRefused": true,
+        "scope": "PURE_SYNTHETIC_RECEIPT_CONTRACTS_NO_DB_OR_DOCKER"
+      },
+      "attestation": {
+        "contract": "independent.owner-schema-attestation-probe.v1",
+        "passed": true,
+        "ownerSchema": "0012",
+        "refusals": 9,
+        "currentOwnerLimitedAndFullDocumentFixturesAccepted": true,
+        "consistentSelfDeclaredOldOrFutureVersionsRefused": true,
+        "missingInstalledOwnerVersionRefused": true,
+        "scope": "SYNTHETIC_DOCUMENT_FIXTURES_ONLY_NO_EXPERIMENT_OR_DB"
+      },
+      "shellParser": {
+        "contract": "independent.owner-schema-shell-probe.v1",
+        "passed": true,
+        "sourceSha256": "c30a8c9d5e7af9c0b4fcb189e66345f971b27aef5bb0e983a89300f04756bc7a",
+        "ownerSchema": "0012",
+        "currentOwnerReceiptAccepted": true,
+        "wrongVersionsRefused": [
+          "0011",
+          "0013",
+          "9999",
+          "",
+          null,
+          12,
+          "0012-suffix"
+        ],
+        "zeroOutputOnRefusal": true,
+        "scope": "EXTRACTED_UNCHANGED_NODE_RECEIPT_VALIDATION_ONLY_NO_SHELL_DOCKER_OR_DB"
+      }
+    }
+  },
+  "findingsAndReasoning": [
+    "All changed validators compare the receipt/checkpoint/schema witness against the existing source-owned SCALE_SCHEMA_VERSION. Receipt values do not select policy. Matching self-declared wrong component/database versions are still refused.",
+    "Backup checkpoint and recovery receipt types now carry the source-owner literal type; strict shape, drained checkpoint, digest, archive, identity, ACL, image, cleanup and authority checks remain intact.",
+    "Composed driver now checks actual installer.version against the qualification driver owner before recording it; attester additionally requires composed.installedSchema to match its source owner.",
+    "Helper checks original database schema, backup checkpoint schema and both restored schema fields against its owner. Restore shell resolves the same source module through tsx and refuses malformed/wrong versions before emitting count/version output.",
+    "Importing the existing postgres module for its constant does not create a connection: Pool construction remains inside PostgresComputeStore constructor. Pure import/check runs completed with native PG cases explicitly gated off.",
+    "Source-owner schema remains0012 in this reviewed snapshot. This refactor does not mutate the schema, grants, migration history or retained historical evidence; no second version authority or store was added."
+  ],
+  "scopeLimits": [
+    "No PostgreSQL, Docker, S3, provider/network, GPU, real archive restore or physical action used by reviewer; native PG checks remained explicitly skipped.",
+    "Attestation and wrong-schema probe documents were synthetic unit contract fixtures. Extracted restore-shell Node validation body ran directly; the surrounding restore shell/Docker workflow was not executed.",
+    "The separate21-file corridor0013 increment was neither edited nor reviewed here. Forward adaptation is established by direct source-owner references; actual0013 migration/runtime/recovery qualification remains separate.",
+    "Application, harness and attester may use distinct source commits but must declare the same owner schema. A historical receipt from a different schema is rejected rather than rewritten or silently accepted. Root will add this planned documentation note after this source verdict.",
+    "No edits, commits or pushes performed by reviewer. Root author tests/ESLint logs are separate from this independent proof; this report binds only these12 reviewed source paths and current owner bytes."
+  ],
+  "artifactHashes": {
+    "/tmp/orphic-owner-schema-independent-tests.log": "026507ea718915b1b9dcbac342790092bf97ff16caff6d7307f1687a93f30b66",
+    "/tmp/orphic-owner-schema-independent-helper-tests.log": "dd867992046f237007f67a4eeb06520c536ee1a1c21bb6f501c9c1de19938ad8",
+    "/tmp/orphic-owner-schema-independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-owner-schema-independent-harness-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-owner-schema-core-probe.mts": "a4aa844157678fa7e3ddfd189f1e90be13be729b18adc5212923016cf8b582c0",
+    "/tmp/orphic-owner-schema-independent-core.json": "7c7ef1b410caab89418d605c6643c3f55ad7deb969035365b413db00511f837b",
+    "/tmp/orphic-owner-schema-independent-core-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-owner-schema-attestation-probe.mts": "5a844e7f3ffbaa59896ec8a4835275f9d26107f52ffdb8b5fe19daeab9486022",
+    "/tmp/orphic-owner-schema-independent-attestation.json": "b985eb85586ade3aa0df152c6eb4e066b05e2046cff9d10584f7f19625e6cc1a",
+    "/tmp/orphic-owner-schema-independent-attestation-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-owner-schema-independent-shell.json": "04c370645743aea7916dfca862fc3e44b02e56310a5c8ef5434bc48ab8e81bbd"
+  }
+}

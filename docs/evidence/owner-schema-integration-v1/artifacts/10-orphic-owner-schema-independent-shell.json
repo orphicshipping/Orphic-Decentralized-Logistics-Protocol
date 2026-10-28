@@ -1,0 +1,18 @@
+{
+  "contract": "independent.owner-schema-shell-probe.v1",
+  "passed": true,
+  "sourceSha256": "c30a8c9d5e7af9c0b4fcb189e66345f971b27aef5bb0e983a89300f04756bc7a",
+  "ownerSchema": "0012",
+  "currentOwnerReceiptAccepted": true,
+  "wrongVersionsRefused": [
+    "0011",
+    "0013",
+    "9999",
+    "",
+    null,
+    12,
+    "0012-suffix"
+  ],
+  "zeroOutputOnRefusal": true,
+  "scope": "EXTRACTED_UNCHANGED_NODE_RECEIPT_VALIDATION_ONLY_NO_SHELL_DOCKER_OR_DB"
+}

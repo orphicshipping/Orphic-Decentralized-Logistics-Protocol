@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../../platform/industrial-data-platform/src/scaling/postgres"
 /** Back up actual locked-worker results before retiring the owned source stack,
  * then use the production restore entrypoint on separate disposable resources.
  * Receipt correlation does not invent an execution witness or grant admission.
@@ -69,9 +70,9 @@ export function correlateImageJobRestore(receipt: any, jobs: JobIdentity[], lock
   assert.equal(receipt.sourceCommit, lock.source.commit); assert.equal(receipt.imageLockSha256, imageLockSha256); assert.deepEqual(receipt.images, lock.images);
   assert.equal(receipt.sourceDirty, false); assert.equal(receipt.sourceUnchangedAtCompletion, true);
   assert.equal(new Date(receipt.generatedAt).toISOString(), receipt.generatedAt);
-  assert.equal(receipt.schemaVersion, '0012'); assert.equal(receipt.postgresTables, 35);
+  assert.equal(receipt.schemaVersion, SCALE_SCHEMA_VERSION); assert.equal(receipt.postgresTables, 35);
   assert.equal(receipt.databaseOwner, 'pilot_admin'); assert.equal(receipt.databaseAclsPreserved, true); assert.equal(receipt.sourceRoleCredentialsRestored, false);
-  assert.equal(receipt.databaseValidation?.contract, 'pilot.postgres-restore.v4'); assert.equal(receipt.databaseValidation?.result, 'passed'); assert.equal(receipt.databaseValidation?.schemaVersion, '0012'); assert.equal(receipt.databaseValidation?.scaleRuntimeTables, 35);
+  assert.equal(receipt.databaseValidation?.contract, 'pilot.postgres-restore.v4'); assert.equal(receipt.databaseValidation?.result, 'passed'); assert.equal(receipt.databaseValidation?.schemaVersion, SCALE_SCHEMA_VERSION); assert.equal(receipt.databaseValidation?.scaleRuntimeTables, 35);
   assert.equal(receipt.databaseValidation?.exactCatalogIdentities, 'passed'); assert.equal(receipt.databaseValidation?.apiReviewerAclPreflight, 'passed'); assert.equal(receipt.databaseValidation?.metricsAclPreflight, 'passed');
   assert.equal(receipt.computeResultObjectsVerified, true); assert.equal(receipt.journalReplayed, true); assert.equal(receipt.liveVolumesModified, false); assert.equal(receipt.generatedResourcesRemoved, true);
   assert.equal(receipt.admission, 'UNADMITTED'); assert.equal(receipt.productionAuthorized, false); assert.equal(receipt.physicalActionAuthorized, false);
@@ -149,14 +150,14 @@ export async function rehearseImageJobBackupRecovery(ctx: BackupRecoveryContext)
     const sourceJobs = JSON.parse(await sourceSql("SELECT coalesce(json_agg(json_build_object('tenantId',tenant_id,'jobId',id,'outputDigest',output_digest)), '[]'::json) FROM scale_runtime.compute_job WHERE state='succeeded'"));
     for (const job of jobs) assert.equal(sourceJobs.filter((row: JobIdentity) => row.tenantId === job.tenantId && row.jobId === job.jobId && row.outputDigest === job.outputDigest).length, 1);
     const schema = JSON.parse(await sourceSql("SELECT json_build_object('version',(SELECT max(version) FROM scale_runtime.schema_version),'tables',(SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime'))"));
-    assert.equal(schema.version, '0012'); assert.equal(schema.tables, 35);
+    assert.equal(schema.version, SCALE_SCHEMA_VERSION); assert.equal(schema.tables, 35);
     const postgres = (await ctx.compose(['ps', '-aq', 'postgres'])).trim(); assert.match(postgres, /^[a-f0-9]{12,64}$/);
     assert.equal(docker(['inspect', postgres, '--format', '{{.Image}}']), ctx.lock.images.postgres);
     const dump = () => execFileSync(dockerProgram, ['--host=unix:///var/run/docker.sock', 'exec', postgres, 'pg_dump', '--username', 'pilot_admin', '--dbname', 'pilot', '--format=custom'], { env: localEnvironment(), timeout: 120_000, maxBuffer: MAX_DUMP_BYTES, stdio: ['ignore', 'pipe', 'pipe'] });
     dump(); await sourceSql('CHECKPOINT;');
     const checkpointSql = selectedBackupCheckpointSql(fs.readFileSync(path.join(ctx.backend, 'scripts/pilot-backup.sh'), 'utf8'));
     const checkpoints = [JSON.parse(await sourceSql(checkpointSql))];
-    assert.equal(checkpoints[0].contract, 'pilot.backup-checkpoint.v4'); assert.equal(checkpoints[0].schemaVersion, '0012');
+    assert.equal(checkpoints[0].contract, 'pilot.backup-checkpoint.v4'); assert.equal(checkpoints[0].schemaVersion, SCALE_SCHEMA_VERSION);
     fs.writeFileSync(path.join(archive, 'postgres.dump'), dump(), { flag: 'wx', mode: 0o600 });
     checkpoints.push(JSON.parse(await sourceSql(checkpointSql)));
     const relativeArchive = `/backups/${path.basename(work)}/archive`;

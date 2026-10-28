@@ -1,0 +1,11 @@
+✔ the sealed isolation fixture labels Docker metadata stubs and refuses image drift without a database (7883.718115ms)
+﹣ the isolation CLI qualifies the valid current schema without weakening its negative probes (0.541731ms) # SKIP
+✔ the actual Julia handler ignores user startup code outside its pinned profile (14634.434113ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 23939.502234

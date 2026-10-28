@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import assert from "node:assert/strict"
 import test from "node:test"
 import { createCompleteReleaseLock, RELEASE_CONFIGURATION_FILES } from "../src/pilot/release-inventory"
@@ -7,8 +8,8 @@ import { bindRestoreReleaseCustody, validateRestoredComputeIdentities } from "..
 function fixture() {
   const lock = createCompleteReleaseLock({ release: "restore-unit", commit: "a".repeat(40), images: Object.fromEntries(RELEASE_IMAGE_NAMES.map((role, index) => [role, `sha256:${(index + 1).toString(16).padStart(64, "0")}`])), configurationFiles: Object.fromEntries(RELEASE_CONFIGURATION_FILES.map(file => [file, "b".repeat(64)])) })
   return { lock, imageLockSha256: "c".repeat(64), generatedAt: "2026-10-28T12:00:00.000Z",
-    component: { contract: "pilot.restore-rehearsal.v4", result: "passed", schemaVersion: "0012", postgresTables: 35, computeResults: 2, computeResultObjectsVerified: true, journalReplayed: true, liveVolumesModified: false },
-    database: { contract: "pilot.postgres-restore.v4", result: "passed", schemaVersion: "0012", scaleRuntimeTables: 35, exactCatalogIdentities: "passed", apiReviewerAclPreflight: "passed", metricsAclPreflight: "passed", liveVolumeModified: false },
+    component: { contract: "pilot.restore-rehearsal.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, postgresTables: 35, computeResults: 2, computeResultObjectsVerified: true, journalReplayed: true, liveVolumesModified: false },
+    database: { contract: "pilot.postgres-restore.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: 35, exactCatalogIdentities: "passed", apiReviewerAclPreflight: "passed", metricsAclPreflight: "passed", liveVolumeModified: false },
     results: [{ tenantId: "tenant-b", jobId: "job-2", outputDigest: "e".repeat(64) }, { tenantId: "tenant-a", jobId: "job-1", outputDigest: "d".repeat(64) }],
   }
 }

@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
@@ -16,7 +17,7 @@ const MAX_COMPONENT_BYTES = 40 * 1024 * 1024 * 1024
 
 export type BackupCheckpoint = {
   contract: "pilot.backup-checkpoint.v4"
-  schemaVersion: "0012"
+  schemaVersion: typeof SCALE_SCHEMA_VERSION
   walLsn: string
   activeAcquisitionRuns: 0
   acquisitionRevisionCount: number
@@ -237,7 +238,7 @@ export function validateBackupVerification(value: unknown): BackupVerification {
 
 function validateCheckpoint(value: unknown): BackupCheckpoint {
   if (!plain(value) || !exactKeys(value, new Set(["contract", "schemaVersion", "walLsn", "activeJobs", "activeWorkflows", "workflowDefinitionCount", "workflowRunCount", "workflowStepCount", "workflowOccurrenceCount", "workflowWatermark", "activeAcquisitionRuns", "acquisitionRevisionCount", "acquisitionRunCount", "acquisitionPageCount", "acquisitionCheckpointCount", "acquisitionWatermark", "unpublishedOutbox", "inFlightOutbox", "attemptEventCount", "attemptEventWatermark", "jobCount", "outboxCount", "succeededJobs", "jobWatermark", "outboxWatermark"]))) throw new Error("Backup checkpoint has an invalid shape.")
-  if (value.contract !== "pilot.backup-checkpoint.v4" || value.schemaVersion !== "0012" || typeof value.walLsn !== "string" || !WAL_LSN.test(value.walLsn)
+  if (value.contract !== "pilot.backup-checkpoint.v4" || value.schemaVersion !== SCALE_SCHEMA_VERSION || typeof value.walLsn !== "string" || !WAL_LSN.test(value.walLsn)
     || value.activeWorkflows !== 0 || !nonnegative(value.workflowDefinitionCount) || !nonnegative(value.workflowRunCount) || !nonnegative(value.workflowStepCount) || !nonnegative(value.workflowOccurrenceCount) || !optionalTimestamp(value.workflowWatermark)
     || value.activeAcquisitionRuns !== 0 || !nonnegative(value.acquisitionRevisionCount) || !nonnegative(value.acquisitionRunCount) || !nonnegative(value.acquisitionPageCount) || !nonnegative(value.acquisitionCheckpointCount) || !optionalTimestamp(value.acquisitionWatermark)
     || value.activeJobs !== 0 || value.unpublishedOutbox !== 0 || value.inFlightOutbox !== 0

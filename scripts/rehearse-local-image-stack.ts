@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_VERSION } from "../platform/industrial-data-platform/src/scaling/postgres"
 /** Repeatable synthetic LOCAL rehearsal of the existing immutable Compose stack.
  * Run with the backend's tsx loader. Requires Docker, OpenSSL, NSS certutil and
  * Chromium/Playwright. It creates and removes only its own project and secrets.
@@ -215,7 +216,7 @@ try {
   await compose(['up', '-d', '--no-build', 'postgres', 'minio', 'local-fixture', 'twin-auth-session']); await healthy('postgres'); await healthy('minio'); await healthy('twin-auth-session');
   await waitFor('TLS fixture', async () => { try { return (await tlsCall(origin, ca, '/local-fixture/health')).status === 200; } catch { return false; } });
   await compose(['up', '-d', '--no-build', 'postgres-role-reconcile']); await waitFor('role reconciliation', async () => { const s = (await inspect('postgres-role-reconcile')).State; if (s.Status === 'exited' && s.ExitCode !== 0) throw new Error('Role reconciliation failed'); return s.Status === 'exited' && s.ExitCode === 0; });
-  await compose(['run', '--rm', '--no-deps', 'minio-init']); const installed = JSON.parse(await compose(['run', '--rm', '--no-deps', 'install'])); assert.equal(installed.registered.length, 100); evidence.installedSchema = installed.version; evidence.catalogCount = installed.registered.length;
+  await compose(['run', '--rm', '--no-deps', 'minio-init']); const installed = JSON.parse(await compose(['run', '--rm', '--no-deps', 'install'])); assert.equal(installed.registered.length, 100); assert.equal(installed.version, SCALE_SCHEMA_VERSION, "The application and qualification driver must declare the same schema version."); evidence.installedSchema = installed.version; evidence.catalogCount = installed.registered.length;
   check('Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities');
   if (evidence.capacityPreflight) { const fs = await statfs(dockerStorage.DockerRootDir); const availableBytes = fs.bavail * fs.bsize; const initial = evidence.capacityPreflight as any; const requiredRemainingBytes = Math.ceil(initial.estimatedContainerCopiesBytes * 1.35); evidence.capacityBeforeSupervisors = { availableBytes, requiredRemainingBytes }; assert.ok(availableBytes >= requiredRemainingBytes, 'VFS free capacity changed during installation; full service creation withheld.'); }
   await compose(['up', '-d', '--no-build', 'app', 'reviewer', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'outbox', 'twin-auth', 'twin']);

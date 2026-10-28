@@ -1,0 +1,32 @@
+✔ the recovery object identity grants Admin only for its exact owned bucket (10.205473ms)
+✔ recovery waits for successful readiness and exhausts bounded failures before bucket initialization (1.609908ms)
+✔ actual recovery requires two distinct encrypted and published original worker storage proofs (14.582275ms)
+✔ v6 correlation matches both original tenant/job/output tuples while allowing other restored jobs (1.796011ms)
+✔ restored identities alone cannot bypass source/image/archive/ACL/journal and cleanup custody (3.625844ms)
+✔ checkpoint SQL comes from the selected backup producer and preserves shell quote semantics (12.604754ms)
+✔ the complete encrypted restore preserves ACLs and shares the exact catalog/privilege gate (2.447005ms)
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (1924.699904ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (5401.104324ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (3214.669987ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (1327.937116ms)
+✔ verification uses the current clock and exact frozen source (912.08121ms)
+✔ full unit contract closes only when both actual composed result identities survive restore (2666.276609ms)
+✔ a distinct clean attester commit preserves original application and producer identities (914.832448ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1157.656995ms)
+✔ composed source census requires the retained backup/recovery helper (129.56735ms)
+✔ journal backup copies and verifies the authoritative chain and blobs (25.037221ms)
+✔ journal backup represents an empty initialized authority and rejects changed blobs (14.840707ms)
+✔ journal backup refuses an uninitialized authority and missing referenced bytes (1.232923ms)
+✔ backup manifest binds a drained PostgreSQL checkpoint, exact component bytes, and replayed journal (39.883302ms)
+✔ recovery receipt propagates actual object and journal results (4.134822ms)
+✔ restore custody binds frozen release and tenant/job/result identities without inventing execution authority (11.954674ms)
+✔ duplicate or malformed restored identities and unbounded inventories refuse (1.920992ms)
+✔ incomplete, stale or inconsistent database/component evidence never acquires release custody (4.98575ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21565.409849
