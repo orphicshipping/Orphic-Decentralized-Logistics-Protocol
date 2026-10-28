@@ -1,0 +1,56 @@
+{
+  "contract": "orphic.gateway-jose-image-scans.v1",
+  "createdAt": "2026-10-28T10:10:49.388323+00:00",
+  "scanner": {
+    "reference": "aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c",
+    "imageId": "sha256:ac7fdaf3e1f1442ec467a00d1ec900bc8dc20f694d172b11ff43d32f83162fb6"
+  },
+  "databaseBefore": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-10-29T07:10:42.861393507Z",
+      "UpdatedAt": "2026-10-28T07:10:42.861393948Z",
+      "DownloadedAt": "2026-10-28T09:08:53.203763417Z"
+    },
+    "metadataSha256": "6330f70c1782e9a29997ad5d5581d41f9c47c78791b0d562320d27ffa2fde056",
+    "databaseSha256": "2c8f4b04f224aded9ecd149b9b5304146736668220dfa403403358fb423a52fd",
+    "databaseBytes": 1639968768
+  },
+  "directory": "/tmp/orphic-gateway-jose-maintenance/scans",
+  "images": {
+    "gateway": {
+      "imageId": "sha256:1a4fee58f6485bb6fa6ece09aca0da24a4abb8e55d459971c2b6deb8691684ea",
+      "osFamily": "debian",
+      "osVersion": "13.7",
+      "architecture": "amd64"
+    }
+  },
+  "runs": [
+    {
+      "role": "gateway",
+      "format": "json",
+      "exitCode": 0,
+      "sha256": "3a53be35395cd1e52e18df588398d52f0c025a1c9ee6e7dd05b57d889464c83c",
+      "freeBeforeBytes": 4767973376
+    },
+    {
+      "role": "gateway",
+      "format": "cyclonedx",
+      "exitCode": 0,
+      "sha256": "6348d5fc688df29e5bb1fc93f219dd00b6d5bd09f1af431af70e0005eafa5949",
+      "freeBeforeBytes": 4767973376
+    }
+  ],
+  "result": "reports_generated_pending_strict_validation",
+  "databaseAfter": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-10-29T07:10:42.861393507Z",
+      "UpdatedAt": "2026-10-28T07:10:42.861393948Z",
+      "DownloadedAt": "2026-10-28T09:08:53.203763417Z"
+    },
+    "metadataSha256": "6330f70c1782e9a29997ad5d5581d41f9c47c78791b0d562320d27ffa2fde056",
+    "databaseSha256": "2c8f4b04f224aded9ecd149b9b5304146736668220dfa403403358fb423a52fd",
+    "databaseBytes": 1639968768
+  }
+}

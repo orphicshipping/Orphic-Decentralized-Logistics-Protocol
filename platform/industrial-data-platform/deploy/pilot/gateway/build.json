@@ -1,0 +1,27 @@
+{
+  "contract": "orphic.gateway-prepared-build.v1",
+  "version": "v7.15.5-orphic.2",
+  "buildMethod": "verified-sdk-host-compile; isolated-container-qualification",
+  "binarySha256": "48953eb0d2d2fb46816ede81c0f8056dd0921bc0d9da1b10874c9339662ff758",
+  "sourceManifestSha256": "69bdabf38b0f97d1dc76b440e9b4ad5839fb7b9d8986e9c803565abad32cfab9",
+  "buildManifestSha256": "63298ff544b79fc9ec851e833acc9bc1c422d38dd770d97acdd91ad06b36bd64",
+  "sdkArchiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+  "sdkFileManifestSha256": "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12",
+  "artifactFileManifestSha256": "5a8686065a4965f2989a53caa51ded67cd84da6e83dce9835584945206f9f597",
+  "ldflags": "-s -w -X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v7.15.5-orphic.2",
+  "linkedModules": 57,
+  "licenseFiles": 79,
+  "testOnlyDependencies": [
+    {
+      "module": "github.com/go-jose/go-jose/v3",
+      "version": "v3.0.5",
+      "reason": "Existing verifier and mockoidc test dependencies; explicitly rejected from runtime ELF closure."
+    }
+  ],
+  "tooling": {
+    "build-helper.go": "ce3829f5376989093f571f1cf1fc0a2715be5fca23a297bfc827fa6d8a2bec6a",
+    "build-helper_test.go": "ac871ae89e697ef4ce33458ca84332766aa25dd93fa68c66648c42272dd4f4e6",
+    "ensure-gateway-build.py": "139ed4df657cd0097d8f458ecdde3e6c969491a14104a766e4d92f00b881b68a",
+    "Dockerfile": "23cab195907f79f669558b29effe16f8000a1110b50d2b20aa719582c91fa676"
+  }
+}

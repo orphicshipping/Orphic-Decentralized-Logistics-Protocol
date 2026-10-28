@@ -1,0 +1,159 @@
+{
+  "contract": "orphic.gateway-jose-security-maintenance.v1",
+  "advisory": {
+    "id": "CVE-2026-116587",
+    "ghsa": "GHSA-mgcc-cww5-fp2q",
+    "source": "https://github.com/advisories/GHSA-mgcc-cww5-fp2q",
+    "publishedAt": "2026-10-27T19:01:30Z",
+    "upstreamFixCommit": "a0111f82742fa92bceec9ede40845e73319e6230",
+    "checksumSource": "https://sum.golang.org/lookup/github.com/go-jose/go-jose/v4@v4.1.6"
+  },
+  "before": {
+    "runtimeModules": [
+      "github.com/go-jose/go-jose/v3@v3.0.5",
+      "github.com/go-jose/go-jose/v4@v4.1.5"
+    ],
+    "boundedPublicJWKRegression": "fails as expected: oversized 4097-bit modulus was accepted"
+  },
+  "after": {
+    "runtimeModules": [
+      "github.com/go-jose/go-jose/v4@v4.1.6"
+    ],
+    "boundedPublicJWKRegression": "passes: rejected before expensive validation",
+    "testOnlyAffectedModule": "v3.0.5 remains solely for upstream verifier/mockoidc tests; runtime verifiers require its absence",
+    "content": {
+      "version": "v7.15.5-orphic.2",
+      "binarySha256": "48953eb0d2d2fb46816ede81c0f8056dd0921bc0d9da1b10874c9339662ff758",
+      "sourceManifestSha256": "69bdabf38b0f97d1dc76b440e9b4ad5839fb7b9d8986e9c803565abad32cfab9",
+      "buildManifestSha256": "63298ff544b79fc9ec851e833acc9bc1c422d38dd770d97acdd91ad06b36bd64",
+      "linkedModules": 57,
+      "licenseFiles": 79,
+      "requiredFlags": [
+        "http-address",
+        "provider",
+        "insecure-oidc-skip-nonce",
+        "oidc-issuer-url",
+        "client-id",
+        "client-secret-file",
+        "redirect-url",
+        "relative-redirect-url",
+        "scope",
+        "email-domain",
+        "code-challenge-method",
+        "proxy-prefix",
+        "reverse-proxy",
+        "upstream",
+        "session-store-type",
+        "redis-connection-url",
+        "pass-access-token",
+        "set-xauthrequest",
+        "pass-authorization-header",
+        "pass-basic-auth",
+        "pass-user-headers",
+        "cookie-name",
+        "cookie-path",
+        "cookie-secret-file",
+        "cookie-secure",
+        "cookie-httponly",
+        "cookie-samesite",
+        "cookie-expire",
+        "cookie-refresh",
+        "skip-provider-button",
+        "silence-ping-logging"
+      ],
+      "elf": "ELF64/LSB/AMD64/static",
+      "cgoEnabled": "0"
+    }
+  },
+  "tests": {
+    "imageId": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+    "network": "none",
+    "cpus": 2,
+    "memory": "1g",
+    "hostSourceExecution": false,
+    "results": [
+      {
+        "test": "build-helper",
+        "exitCode": 0,
+        "expected": 0
+      },
+      {
+        "test": "jose-v4.1.5",
+        "exitCode": 1,
+        "expected": 1
+      },
+      {
+        "test": "jose-v4.1.6",
+        "exitCode": 0,
+        "expected": 0
+      },
+      {
+        "test": "providers",
+        "exitCode": 0,
+        "expected": 0
+      },
+      {
+        "test": "persistence",
+        "exitCode": 0,
+        "expected": 0
+      },
+      {
+        "test": "oidc",
+        "exitCode": 0,
+        "expected": 0
+      }
+    ]
+  },
+  "canonicalBuild": {
+    "method": "verified-sdk-host-compile; isolated-container-qualification",
+    "defaultDockerTarget": "runtime",
+    "additionalContext": "gateway_build",
+    "fallbackDockerTarget": "source-runtime",
+    "preparedArtifactManifestSha256": "5a8686065a4965f2989a53caa51ded67cd84da6e83dce9835584945206f9f597",
+    "actualFinalImageId": "sha256:1a4fee58f6485bb6fa6ece09aca0da24a4abb8e55d459971c2b6deb8691684ea"
+  },
+  "scanner": {
+    "reference": "aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c",
+    "imageId": "sha256:ac7fdaf3e1f1442ec467a00d1ec900bc8dc20f694d172b11ff43d32f83162fb6"
+  },
+  "database": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-10-29T07:10:42.861393507Z",
+      "UpdatedAt": "2026-10-28T07:10:42.861393948Z",
+      "DownloadedAt": "2026-10-28T09:08:53.203763417Z"
+    },
+    "metadataSha256": "6330f70c1782e9a29997ad5d5581d41f9c47c78791b0d562320d27ffa2fde056",
+    "databaseSha256": "2c8f4b04f224aded9ecd149b9b5304146736668220dfa403403358fb423a52fd",
+    "databaseBytes": 1639968768
+  },
+  "scan": {
+    "role": "gateway",
+    "imageId": "sha256:1a4fee58f6485bb6fa6ece09aca0da24a4abb8e55d459971c2b6deb8691684ea",
+    "osFamily": "debian",
+    "osVersion": "13.7",
+    "architecture": "amd64",
+    "high": 0,
+    "critical": 0,
+    "vulnerabilityIds": [],
+    "coverage": {
+      "osResults": 1,
+      "languageResults": 1,
+      "sbomComponents": 75
+    },
+    "actualOS": {
+      "Family": "debian",
+      "Name": "13.7"
+    },
+    "actualCdxVersion": "1.7"
+  },
+  "reportSha256": {
+    "gateway.vulnerabilities.json": "3a53be35395cd1e52e18df588398d52f0c025a1c9ee6e7dd05b57d889464c83c",
+    "gateway.cdx.json": "6348d5fc688df29e5bb1fc93f219dd00b6d5bd09f1af431af70e0005eafa5949",
+    "strict-validation.json": "1de7824be1f98fb0fa5b8fa13af00c38a7e49fcc6c6a640bc0037d0afd6f06c1"
+  },
+  "limits": [
+    "Fresh exact-image maintenance evidence; not a clean-source integrated release scan, full TLS/identity/browser rehearsal, deployment authorization, or production readiness.",
+    "Historical release receipts were not rewritten."
+  ]
+}

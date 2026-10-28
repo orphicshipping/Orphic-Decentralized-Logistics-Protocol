@@ -1,0 +1,53 @@
+# Governed computational platform
+
+Capabilities define the boundaries; languages implement them. The existing control panel, evidence ledger, PostgreSQL queue and encrypted object store remain the platform authorities. Workers are isolated implementations, not separate applications or separate durable stores.
+
+## Current status key
+
+- **Implemented / locally exercised:** the stated bounded behavior has execution evidence; it does not establish scientific accuracy or production authority.
+- **Partial:** executable parts exist, with the stated integration or qualification still pending.
+- **Planned / disabled:** no qualified execution path is exposed.
+
+The current catalog has **99 capability definitions and 100 implementation bindings**, organized into seven bundles. Four capability semantic profiles accept governed capability jobs; the other 95 retain their existing bounded submission paths and remain unresolved in the new semantic adapter. Covariance has interchangeable guarded Node and Julia implementations. This is not a claim that every implementation is interchangeable.
+
+```mermaid
+flowchart TD
+  UI["Presentation: shared control panel / command terminal\nImplemented locally"] --> JOB["Tenant-bound job: immutable references, selection,\nbudget, deadline and idempotency\nImplemented for enabled profiles"]
+  ACQ["Acquisition: retained bytes, claims and partial observations\nImplemented bounded sources; rights separately gated"] --> SUPPORT["Spatial / temporal / unit and support checks\nExplicit profiles; broader coverage partial"]
+  SUPPORT --> JOB
+  JOB --> Q["Existing queue, leases and immutable attempt history\nImplemented locally"]
+  Q --> WORKERS["Analysis / simulation / logistics implementations\nNode, Python, Rust and pinned Julia CPU workers"]
+  WORKERS --> OUTCOME["Execution outcome and retained implementation evidence\nImplemented locally; result remains UNADMITTED"]
+  OUTCOME --> VALID["Independent numerical and domain validation\nGate contracts implemented; owner integration partial"]
+  OUTCOME --> STORE["Existing encrypted object store / journal / PostgreSQL\nCustody implemented; current composed recovery pending"]
+  STORE --> UI
+  VALID --> REVIEW["Existing admission and exact-action review\nSeparate authority"]
+  REVIEW --> ACTION["External or physical action\nSeparate authorization required"]
+  GPU["C++ / CUDA acceleration and jlrs embedding\nDisabled / unqualified"]
+```
+
+## Capability bundles and language responsibilities
+
+| Bundle | Existing implementation boundary | Current extent |
+| --- | --- | --- |
+| Acquisition | Intake and acquisition controller; Python/network adapters | Bounded source portfolios and retained lineage; no general live-source or commercial-rights qualification |
+| Spatial foundation | Native Rust AABB index; coordinate, geometry and support contracts | Explicit declared frames; STAC metadata, abstract boxes and sampled corridor coordinates do not imply interchangeable physical support |
+| Analysis | Existing Node methods, Python normalization and separate Julia model environments | Numerical and uncertainty products retain their stated limits; covariance demonstrates actual language interchange |
+| Simulation and design | Existing dynamics, scenario, optimization and explicitly synthetic kernels | Bounded declared models; successful simulation is not physical validation |
+| Logistics | Existing transport, routing, allocation and candidate-verification implementations | Algorithms retained; typed corridor handoffs and one parent corridor evidence trail remain under construction |
+| Presentation | TypeScript/JavaScript maps, workbench, command terminal, read/export interfaces | Submits governed jobs and reads evidence; cannot authorize arbitrary computation or dispatch |
+| Shared infrastructure | Existing identity, queue, journal, database/object retention, replay and release tooling | Immutable attempt custody is exercised; final current-source image/recovery qualification is pending |
+
+Rust remains the target for bounded systems work where justified. The existing TypeScript supervisor and C process guardian are retained. A language preference does not justify replacing working scheduling or routing behavior. Durable data remains in the database/object store.
+
+Julia corridor and covariance models use separate pinned projects. C++/CUDA acceleration requires a qualified equivalence check and a whole-workload benchmark, including transfer and synchronization. No GPU test or thermal-gate bypass is authorized. Warm-worker reuse and jlrs embedding require their own isolation and deadline evidence.
+
+## Fittings and gates
+
+Enabled jobs bind capability and implementation versions, schemas, units, coordinate/time conventions, immutable tenant references, runtime/source/image identities, uncertainty meaning, resource ceilings and deadlines. Every actual lease generation has its own retained attempt events. Legacy history has an explicit cutover boundary; missing historical attempts are not manufactured.
+
+Source eligibility, support validity, runtime qualification, execution outcome, independent validation, retention/admission and physical authority remain separate decisions. A solver result cannot satisfy all those gates merely by returning successfully. Independent gate assessment consumes trusted owner evidence; its pure transition functions are not a second approval ledger.
+
+Control messages stay bounded. Larger data belongs behind immutable artifact references. Current numerical workers use bounded JSON; typed-array and Arrow descriptors do not yet supply an Arrow byte consumer or a universal zero-copy path. Arrow C Data shares compatible in-process buffers, not network or GPU memory automatically.
+
+See [capability contracts and implementation details](../platform/industrial-data-platform/docs/capability-architecture.md), [immutable attempt custody](../platform/industrial-data-platform/docs/compute-attempt-custody.md), [release operations](../platform/industrial-data-platform/deploy/pilot/README.md), and [the historical audit and current follow-up log](LOCAL-COMPLETION.md). Historical receipts retain their original source and scope; later source fixes do not relabel older images as qualified.

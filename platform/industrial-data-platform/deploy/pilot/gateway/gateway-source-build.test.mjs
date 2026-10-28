@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -15,11 +16,19 @@ function sourceFixture(t) {
   return root;
 }
 
-test('vendored source retains exact upstream bytes with only the declared dependency lock and regression additions', () => {
+test('vendored source retains exact upstream bytes except declared locks, JOSE import migration and regressions', () => {
   const { source: manifest } = verifySource(source);
-  assert.deepEqual(manifest.files.filter((file) => file.disposition === 'modified-upstream').map((file) => file.path), ['go.mod', 'go.sum']);
-  assert.deepEqual(manifest.files.filter((file) => file.disposition === 'orphic-regression').map((file) => file.path), ['pkg/sessions/persistence/orphic_cookie_secret_file_test.go']);
+  assert.deepEqual(manifest.files.filter((file) => file.disposition === 'modified-upstream').map((file) => file.path), ['go.mod', 'go.sum', 'providers/logingov.go', 'providers/logingov_test.go']);
+  assert.deepEqual(manifest.files.filter((file) => file.disposition === 'orphic-regression').map((file) => file.path), ['pkg/sessions/persistence/orphic_cookie_secret_file_test.go', 'providers/orphic_jose_test.go']);
   assert.equal(manifest.requiredFlags.length, 31);
+  for (const name of ['providers/logingov.go', 'providers/logingov_test.go']) {
+    const restored = fs.readFileSync(path.join(source, name), 'utf8').replace('github.com/go-jose/go-jose/v4', 'github.com/go-jose/go-jose/v3');
+    assert.equal(createHash('sha256').update(restored).digest('hex'), manifest.files.find((file) => file.path === name).upstreamSha256, 'The only login.gov change is the patched JOSE import');
+  }
+  assert.ok(fs.readFileSync(path.join(source, 'go.mod'), 'utf8').includes('github.com/go-jose/go-jose/v4 v4.1.6'));
+  assert.ok(fs.readFileSync(path.join(source, 'providers/logingov.go'), 'utf8').includes('github.com/go-jose/go-jose/v4'));
+  assert.ok(!fs.readFileSync(path.join(source, 'go.sum'), 'utf8').includes('github.com/go-jose/go-jose/v4 v4.1.5'));
+  assert.equal(manifest.dependencyDelta.find((delta) => delta.module === 'github.com/go-jose/go-jose/v4').sum, 'h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=');
   assert.ok(fs.readFileSync(path.join(source, 'go.mod'), 'utf8').includes('golang.org/x/net v0.60.0'));
   assert.ok(!fs.readFileSync(path.join(source, 'go.sum'), 'utf8').includes('golang.org/x/net v0.59.0'));
 });

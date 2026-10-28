@@ -1,0 +1,9 @@
+{
+  "contract": "orphic.reviewed-auxiliary-git-byte-custody.v1",
+  "reviewedSourceInventorySha256": "2266d56346e398f098826d0837dccc60dc07eb17bcfe78961e10c3b5afb5db2a",
+  "originalReviewedFiles": 719,
+  "allOriginalGitBlobSha256Match": true,
+  "commit": "600d7cbe4ec451a48eb7dabc6b1a26ef6023ddce",
+  "additionalFile": ".gitattributes",
+  "reason": "Disable inherited text/eol normalization and retain ignored nested upstream notice; reviewed working-tree bytes unchanged."
+}

@@ -1,6 +1,6 @@
 {
   "contract": "orphic/oauth2-proxy-source/v1",
-  "version": "v7.15.5-orphic.1",
+  "version": "v7.15.5-orphic.2",
   "upstream": {
     "repository": "https://github.com/oauth2-proxy/oauth2-proxy",
     "version": "v7.15.5",
@@ -10,7 +10,7 @@
     "license": "MIT"
   },
   "selection": {
-    "included": "Root Go source/tests, go.mod/go.sum, LICENSE, pkg/, providers/, static/ and testdata/; exact unchanged bytes except the declared dependency lock delta and new regression.",
+    "included": "Root Go source/tests, go.mod/go.sum, LICENSE, pkg/, providers/, static/ and testdata/; exact unchanged bytes except declared dependency locks, login.gov JOSE import migration, and regression additions.",
     "excluded": "Git metadata, node tooling, deployment examples, documentation, unrelated build/CI/editor configuration."
   },
   "dependencyDelta": [
@@ -20,8 +20,17 @@
       "to": "v0.60.0",
       "sum": "h1:79p50tfZlm0J9YfoDsSi639qSXNGVwEzOPLCxM2FsYU=",
       "goModSum": "h1:2DA/G1UfVbCpQPeWTmMPGY7Cs2PkBkwu743bVX5PIVg=",
-      "reason": "CVE-2026-78669; no other module version changes.",
+      "reason": "CVE-2026-78669; retained earlier narrow dependency update.",
       "checksumSource": "https://sum.golang.org/lookup/golang.org/x/net@v0.60.0"
+    },
+    {
+      "module": "github.com/go-jose/go-jose/v4",
+      "from": "v4.1.5",
+      "to": "v4.1.6",
+      "sum": "h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=",
+      "goModSum": "h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=",
+      "reason": "CVE-2026-116587 / GHSA-mgcc-cww5-fp2q: bound RSA JWK modulus and prime validation. No transitive version changes.",
+      "checksumSource": "https://sum.golang.org/lookup/github.com/go-jose/go-jose/v4@v4.1.6"
     }
   ],
   "toolchain": {
@@ -84,13 +93,13 @@
     },
     {
       "path": "go.mod",
-      "sha256": "3613d61ab754ad14a47c33825074cb7352d9453be0ebacffd9cd5a363479f283",
+      "sha256": "398e8e07d7a13f4b0dc326e4f2a161ee7013736da44e5890c6b16bac4820ac51",
       "disposition": "modified-upstream",
       "upstreamSha256": "858d50b13c17fbbef51eca9faeceeba8bf2e998ccfbc23ea197d67790026c7db"
     },
     {
       "path": "go.sum",
-      "sha256": "6b366d69b080a627a2386dfabc19f2cab393c01dcb2fbaba09628f96d057b038",
+      "sha256": "b57a95fcf48a9713b765c8172ee808e6af8ac61f4b7634d6abd47cdb9ecd623b",
       "disposition": "modified-upstream",
       "upstreamSha256": "f3fa01cd1a206a86974cb5944bf7f3ed9b729506ae99b1a04ae81ff7e3e4b92f"
     },
@@ -1463,14 +1472,14 @@
     },
     {
       "path": "providers/logingov.go",
-      "sha256": "04fb3a97c8b81b800c1afa6bfb9a99ebf52741985dfea68c50a195a7111937b9",
-      "disposition": "unchanged-upstream",
+      "sha256": "00d4d5149a5d8a91361a32c137f7df8d3fe0e6a449301d101d2771bacb9adcf4",
+      "disposition": "modified-upstream",
       "upstreamSha256": "04fb3a97c8b81b800c1afa6bfb9a99ebf52741985dfea68c50a195a7111937b9"
     },
     {
       "path": "providers/logingov_test.go",
-      "sha256": "8ebaedc24d0fba89bd48a263e2948c9bd3e5553ae326aaac5fe74bcf4e8192df",
-      "disposition": "unchanged-upstream",
+      "sha256": "4588133f7ab88da1996d73c4bc6938cf775936e42656bdeebf90997baa5796fa",
+      "disposition": "modified-upstream",
       "upstreamSha256": "8ebaedc24d0fba89bd48a263e2948c9bd3e5553ae326aaac5fe74bcf4e8192df"
     },
     {
@@ -1508,6 +1517,11 @@
       "sha256": "df6ed781b6384e651e37474fb2f0f44c4e08a0ddb1b796ff3598e18f1711218e",
       "disposition": "unchanged-upstream",
       "upstreamSha256": "df6ed781b6384e651e37474fb2f0f44c4e08a0ddb1b796ff3598e18f1711218e"
+    },
+    {
+      "path": "providers/orphic_jose_test.go",
+      "sha256": "a6bf27aff08d8fa5c9e2ba60c10ea198015087edbdd459097ed7c85f207b9a83",
+      "disposition": "orphic-regression"
     },
     {
       "path": "providers/provider_data.go",
@@ -1610,6 +1624,16 @@
       "sha256": "98d52891a0aa428308c0cd46ba602682dbd28402f77c909aa41bb6a464092621",
       "disposition": "unchanged-upstream",
       "upstreamSha256": "98d52891a0aa428308c0cd46ba602682dbd28402f77c909aa41bb6a464092621"
+    }
+  ],
+  "sourceDelta": [
+    {
+      "paths": [
+        "providers/logingov.go",
+        "providers/logingov_test.go"
+      ],
+      "change": "Migrate login.gov JWK parsing and matching tests from unpatched go-jose/v3 to checksum-bound go-jose/v4 v4.1.6. No other implementation changes.",
+      "reason": "The same advisory affects v3 <=3.0.5 without a fixed v3 release. Existing test-only mockoidc/verifier retain v3; the runtime binary must not link v3."
     }
   ]
 }

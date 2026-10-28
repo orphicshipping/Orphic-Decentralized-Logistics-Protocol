@@ -1,0 +1,288 @@
+{
+  "contract": "orphic.gateway-maintenance-evidence-copies.v1",
+  "description": "Exact copies of independent review and cited author/reviewer evidence; source freeze predates only addition of this evidence directory. Historical release receipts are not rewritten.",
+  "files": [
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-review.json",
+      "retainedPath": "independent-review.json",
+      "sha256": "3b8de9e1f1587613bf5d93257105c947b000edfddbf7b8d6e202dec4e0bf9c27",
+      "bytes": 82437
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-node.log",
+      "retainedPath": "independent/orphic-gateway-independent-node.log",
+      "sha256": "8605c7d6f6cfb4d35859acecb15a504dfc618d45b7cfb33192ef7409418f8d89",
+      "bytes": 867
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-python.log",
+      "retainedPath": "independent/orphic-gateway-independent-python.log",
+      "sha256": "a3a3623586cbe4deb7733fb377eefd8b891f8a69b44db2b0f7676733651fa87c",
+      "bytes": 101
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-cache-probe.json",
+      "retainedPath": "independent/orphic-gateway-independent-cache-probe.json",
+      "sha256": "216ffd7c0b510679575e829bb82dcb9ff4a26494ae6a2dbd3e3ec1c6471036e1",
+      "bytes": 1452
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-elf.json",
+      "retainedPath": "independent/orphic-gateway-independent-elf.json",
+      "sha256": "9bc27d14f521513e78c32446917614b3d4d175a5a10e1a39a1760feed8253b72",
+      "bytes": 788
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-sdk.json",
+      "retainedPath": "independent/orphic-gateway-independent-sdk.json",
+      "sha256": "edd9f1970090dbac5df8a42385474e960c519acb63444738a5ae58541e933061",
+      "bytes": 530
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-license.json",
+      "retainedPath": "independent/orphic-gateway-independent-license.json",
+      "sha256": "d4ed78ee6f3677d73ffcd1ba3b48e77fc0bfe52e59e624ea1bc9ac2116843b03",
+      "bytes": 374
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-go-mod-verify.log",
+      "retainedPath": "independent/orphic-gateway-independent-go-mod-verify.log",
+      "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+      "bytes": 21
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-scan-probe.cjs",
+      "retainedPath": "independent/orphic-gateway-independent-scan-probe.cjs",
+      "sha256": "c3f459be422ea9154eecf9770d1e2e8d09857a2cec927925e542e9120c35deab",
+      "bytes": 3011
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-scan.log",
+      "retainedPath": "independent/orphic-gateway-independent-scan.log",
+      "sha256": "6070fdfe63e046d6f97483f43ae314ca4f664c2ac3e46cf6fe3068516946a215",
+      "bytes": 918
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-independent-scan.json",
+      "retainedPath": "independent/orphic-gateway-independent-scan.json",
+      "sha256": "cdc3e91d2dde3420b4b4d34d8fd35442492173c728002115c0c70644bc7560da",
+      "bytes": 1042
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/review-source-freeze.json",
+      "retainedPath": "author/review-source-freeze.json",
+      "sha256": "e400a17165329746d1a935b136e9136c4ace66dd110099c059e54639e461d352",
+      "bytes": 74155
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/test-execution.json",
+      "retainedPath": "author/test-execution.json",
+      "sha256": "633f9ddd97ffdd059796cf068241b9475b7b7a7e2ecfb1a6fffa6746b33474c7",
+      "bytes": 684
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/jose-v4.1.5-tests.log",
+      "retainedPath": "author/jose-v4.1.5-tests.log",
+      "sha256": "4f98dfcc68830fcb1df19aa943b346645de282e83e2302e580cc10ce1f6b25d2",
+      "bytes": 189
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/jose-v4.1.6-tests.log",
+      "retainedPath": "author/jose-v4.1.6-tests.log",
+      "sha256": "c1cc25f922e5389cd9606bc1d7cd02fe3d955b29610242e268e6f40123287793",
+      "bytes": 97
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/providers-tests.log",
+      "retainedPath": "author/providers-tests.log",
+      "sha256": "81e8c727cb46b961d811faae90c6f03193891a3efbe17fe022c062c7d6c15e88",
+      "bytes": 455
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/persistence-tests.log",
+      "retainedPath": "author/persistence-tests.log",
+      "sha256": "f9ff7678c4c3f116f5693414812101b147178c19abe549e25a66625fd2378e10",
+      "bytes": 3404
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/oidc-tests.log",
+      "retainedPath": "author/oidc-tests.log",
+      "sha256": "9920f363db07afc13bd44e8eb2fd71f0b31d3e1ed9232ecc4e78fc3f79720149",
+      "bytes": 1064
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/canonical-image-content.json",
+      "retainedPath": "author/canonical-image-content.json",
+      "sha256": "bb48a2e29817ad1bd85e22404b7bfe95e7a34266348b87269ae3f8200a835027",
+      "bytes": 3282
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/canonical-prepare-cached.json",
+      "retainedPath": "author/canonical-prepare-cached.json",
+      "sha256": "e8212805e65d6e0ebd105c293631b7fcd5c19a7d5877f0c6ec24eeb7ae4ac8b0",
+      "bytes": 445
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/scan.py",
+      "retainedPath": "author/scan.py",
+      "sha256": "15d9226c47114dcdaaa4bc1a61cf94e79580b1d2ff446ec010a18c91dbe4f820",
+      "bytes": 3851
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/scans/proof.json",
+      "retainedPath": "author/current-scans/proof.json",
+      "sha256": "4e05901c0dfd4fab78f22b3a356b77c73b4ac8354eb2415735a3d76c6d95ff8d",
+      "bytes": 1985
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/scans/strict-validation.json",
+      "retainedPath": "author/current-scans/strict-validation.json",
+      "sha256": "1de7824be1f98fb0fa5b8fa13af00c38a7e49fcc6c6a640bc0037d0afd6f06c1",
+      "bytes": 1698
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/scans/gateway.vulnerabilities.json",
+      "retainedPath": "author/current-scans/gateway.vulnerabilities.json",
+      "sha256": "3a53be35395cd1e52e18df588398d52f0c025a1c9ee6e7dd05b57d889464c83c",
+      "bytes": 139835
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/scans/gateway.cdx.json",
+      "retainedPath": "author/current-scans/gateway.cdx.json",
+      "sha256": "6348d5fc688df29e5bb1fc93f219dd00b6d5bd09f1af431af70e0005eafa5949",
+      "bytes": 166653
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/helper.log",
+      "retainedPath": "author/canonical-helper-logs/helper.log",
+      "sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "bytes": 5
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/providers.log",
+      "retainedPath": "author/canonical-helper-logs/providers.log",
+      "sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "bytes": 5
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/persistence.log",
+      "retainedPath": "author/canonical-helper-logs/persistence.log",
+      "sha256": "8686c86a22de6f246ade93298c747431c7829d8d17f63308fd95f229330baa20",
+      "bytes": 3146
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/oidc.log",
+      "retainedPath": "author/canonical-helper-logs/oidc.log",
+      "sha256": "37d12367a97ae7db2dbb97bad9228ae2c3fd10bf4f65d7f9591fdc5d17272f77",
+      "bytes": 1020
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/advisory.json",
+      "retainedPath": "author/advisory.json",
+      "sha256": "57ce8298bce2b0e3c00aac65b71baa36c9a46637e0ef783d0276e4cc3ce5f36b",
+      "bytes": 4383
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/jose-v4.1.6.sumdb",
+      "retainedPath": "author/jose-v4.1.6.sumdb",
+      "sha256": "b4ea14924a7111339afd754991603b494e711ae86231cc0f302087afad0aab4c",
+      "bytes": 375
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/jose-v4.1.6.mod",
+      "retainedPath": "author/jose-v4.1.6.mod",
+      "sha256": "e069e6002d29495b8c2dc6cf0d3b56a075ec5be7abb6c2eb1a1c0845cb66b8b3",
+      "bytes": 48
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/canonical-prepare.log",
+      "retainedPath": "author/canonical-prepare.log",
+      "sha256": "e8212805e65d6e0ebd105c293631b7fcd5c19a7d5877f0c6ec24eeb7ae4ac8b0",
+      "bytes": 445
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/canonical-docker-build.log",
+      "retainedPath": "author/canonical-docker-build.log",
+      "sha256": "0fca648407a1473d68c0834f370d64188f6076fe3655a3c15d0580c47105401a",
+      "bytes": 1588
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/canonical-image-content.log",
+      "retainedPath": "author/canonical-image-content.log",
+      "sha256": "bb48a2e29817ad1bd85e22404b7bfe95e7a34266348b87269ae3f8200a835027",
+      "bytes": 3282
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/qualify.py",
+      "retainedPath": "author/qualify.py",
+      "sha256": "a46c9ea48d6a5307c4c54b934903f3a35fa35bd30722b188dfe538a5a37f8ef7",
+      "bytes": 2250
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/qualification.log",
+      "retainedPath": "author/qualification.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/validate-scans.mts",
+      "retainedPath": "author/validate-scans.mts",
+      "sha256": "c1a8f2938bcdd2af7849a472b96b69d1eab7b172047c134dc1ecea3657757894",
+      "bytes": 1901
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-jose-maintenance/final-node-tests.log",
+      "retainedPath": "author/final-node-tests.log",
+      "sha256": "2bb0a7def1ef647a5ef5a0cf1af2ebc5a7019795c58829d94a68624c7c4133d7",
+      "bytes": 868
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/compile.log",
+      "retainedPath": "author/canonical-helper-logs/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/download.log",
+      "retainedPath": "author/canonical-helper-logs/download.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/helper-compile.log",
+      "retainedPath": "author/canonical-helper-logs/helper-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/oidc-compile.log",
+      "retainedPath": "author/canonical-helper-logs/oidc-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/persistence-compile.log",
+      "retainedPath": "author/canonical-helper-logs/persistence-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/providers-compile.log",
+      "retainedPath": "author/canonical-helper-logs/providers-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-gateway-build-logs-lehy6usy/verify.log",
+      "retainedPath": "author/canonical-helper-logs/verify.log",
+      "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+      "bytes": 21
+    },
+    {
+      "originalPath": "generated from the two actual retained ELF files by reviewed parseGoBinary",
+      "retainedPath": "author/runtime-module-delta.json",
+      "sha256": "0f63707affd53d0d7acb4026c7d8fe0f56245ee501e70206f50556adf6616850",
+      "bytes": 1235
+    }
+  ]
+}

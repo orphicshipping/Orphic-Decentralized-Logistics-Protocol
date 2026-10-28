@@ -1,0 +1,22 @@
+{
+  "contract": "pilot.gateway-independent-elf-binding.v1",
+  "result": "passed",
+  "binarySha256": "48953eb0d2d2fb46816ede81c0f8056dd0921bc0d9da1b10874c9339662ff758",
+  "sourceManifestSha256": "69bdabf38b0f97d1dc76b440e9b4ad5839fb7b9d8986e9c803565abad32cfab9",
+  "goVersion": "go1.26.10",
+  "elf": "ELF64/LSB/AMD64/static",
+  "cgoEnabled": "0",
+  "linkedModules": 57,
+  "patchedJose": {
+    "path": "github.com/go-jose/go-jose/v4",
+    "version": "v4.1.6",
+    "sum": "h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4="
+  },
+  "unpatchedRuntimeJoseV3Absent": true,
+  "licenseFiles": 79,
+  "requiredFlags": 31,
+  "buildMethod": "verified-sdk-host-compile; isolated-container-qualification",
+  "noGoContainerBuilderClaim": true,
+  "applicationExecutedOnHost": false,
+  "dockerUsed": false
+}

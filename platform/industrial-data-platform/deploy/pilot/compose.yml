@@ -135,6 +135,7 @@ services:
     build:
       context: ../..
       dockerfile: deploy/pilot/gateway/Dockerfile
+      additional_contexts: { gateway_build: "${PILOT_GATEWAY_BUILD_CONTEXT:?prepare the verified patched gateway build}" }
       args:
         <<: *build-proxy
         GO_IMAGE: ${PILOT_GATEWAY_GO_IMAGE:-docker.io/library/golang:1.26.10-trixie@sha256:e18951cff6896c16909458a8e0cbd52364a347826ff1f5b86d095fe0670d52e7}
@@ -186,7 +187,7 @@ services:
     cap_drop: [ALL]
 
   twin-auth-session:
-    image: ${PILOT_TWIN_SESSION_IMAGE:-redis:7.4.6-alpine@sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98}
+    image: ${PILOT_TWIN_SESSION_IMAGE:-docker.io/library/redis@sha256:6ba19c50b56777f5c11c58eff8ddb69d0d5f27ba131cffb63f180ccfd43c66af}
     restart: unless-stopped
     user: "999:1000"
     command: [redis-server, --save, "", --appendonly, "no", --protected-mode, "no"]
@@ -206,8 +207,17 @@ services:
       start_period: 5s
 
   postgres:
-    image: postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74
+    build:
+      context: ../..
+      dockerfile: deploy/pilot/services/Dockerfile.postgres
+      additional_contexts: { go_sdk: "${PILOT_GOSU_GO_SDK_CONTEXT:?prepare the verified Go SDK context}" }
+      args: *build-proxy
+      secrets: *build-secrets
+    image: ${PILOT_POSTGRES_IMAGE:-idp-pilot-postgres:${PILOT_RELEASE:-local}}
     restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
     environment:
       POSTGRES_DB: pilot
       POSTGRES_USER: pilot_admin
@@ -235,7 +245,7 @@ services:
     security_opt: [no-new-privileges:true]
 
   postgres-role-reconcile:
-    image: postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74
+    image: ${PILOT_POSTGRES_IMAGE:-idp-pilot-postgres:${PILOT_RELEASE:-local}}
     restart: "no"
     depends_on:
       postgres: { condition: service_started }
@@ -262,8 +272,21 @@ services:
 
   minio:
     profiles: [local-object-storage]
-    image: ${PILOT_OBJECT_SERVER_IMAGE:-chrislusf/seaweedfs:3.97@sha256:bb05d66d2963b1cc48073190781c3dd29e2c4c88a2ae2986bf58e38c86d89c6e}
+    build:
+      context: ../..
+      dockerfile: deploy/pilot/services/Dockerfile.object
+      additional_contexts:
+        health_compiler: "${PILOT_HEALTH_COMPILER_CONTEXT:?prepare the verified health compiler context}"
+        seaweed_build: "${PILOT_SEAWEED_BUILD_CONTEXT:?prepare the verified patched object-server build}"
+      args: *build-proxy
+      secrets: *build-secrets
+    image: ${PILOT_OBJECT_SERVER_IMAGE:-idp-pilot-object:${PILOT_RELEASE:-local}}
     restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 256
+    read_only: true
+    tmpfs: [/tmp]
     environment:
       HTTP_PROXY: ""
       HTTPS_PROXY: ""
@@ -273,14 +296,15 @@ services:
       https_proxy: ""
       all_proxy: ""
       no_proxy: "*"
-    command: [server, -s3, -s3.port=9000, -dir=/data, -master.volumePreallocate=false, -master.volumeSizeLimitMB=64, -volume.max=64]
+    command: [server, -s3, -s3.port=9000, -s3.config=/run/secrets/object_server_identity, -dir=/data, -master.volumePreallocate=false, -master.volumeSizeLimitMB=64, -volume.max=64]
+    secrets: [object_server_identity]
     volumes: [minio-data:/data]
     ports: ["127.0.0.1:59000:9000"]
     networks: [backend]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     healthcheck:
-      test: [CMD, wget, -Y, "off", -qO-, http://127.0.0.1:9000/status]
+      test: [CMD, /usr/local/bin/orphic-http-health, seaweedfs]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -718,8 +742,17 @@ services:
     networks: [backend]
 
   prometheus:
-    image: prom/prometheus:v3.7.3@sha256:49214755b6153f90a597adcbff0252cc61069f8ab69ce8411285cd4a560e8038
+    build:
+      context: ../..
+      dockerfile: deploy/pilot/services/Dockerfile.metrics
+      additional_contexts: { health_compiler: "${PILOT_HEALTH_COMPILER_CONTEXT:?prepare the verified health compiler context}" }
+      args: *build-proxy
+      secrets: *build-secrets
+    image: ${PILOT_METRICS_IMAGE:-idp-pilot-metrics:${PILOT_RELEASE:-local}}
     restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
     depends_on: [app]
     command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=30d]
     secrets: [metrics_token]
@@ -732,6 +765,11 @@ services:
     tmpfs: [/tmp]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, /usr/local/bin/orphic-http-health, prometheus]
+      interval: 15s
+      timeout: 5s
+      retries: 4
 
 networks:
   edge: {}
@@ -750,6 +788,8 @@ volumes:
   kernel-julia: {}
 
 secrets:
+  object_server_identity:
+    file: ./secrets/object_server_identity
   workflow_controller_token:
     file: ./secrets/workflow_controller_token
 

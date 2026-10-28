@@ -1,0 +1,40 @@
+# Context: platform/industrial-data-platform; named context health_compiler is
+# prepared by ensure-health-compiler.py. The signed, exact APK closure is build-only.
+ARG VENDOR_IMAGE=prom/prometheus:latest@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2
+ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+FROM ${VENDOR_IMAGE} AS vendor
+FROM scratch AS health-source
+COPY deploy/pilot/services/health.c deploy/pilot/services/health-compiler.json deploy/pilot/services/health-compiler.sha256 /services/
+COPY deploy/pilot/services/licenses/health/ /services/licenses/health/
+FROM postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab AS health-builder
+RUN --mount=from=health-source,source=/services,target=/services,readonly \
+    --mount=from=health_compiler,source=/,target=/compiler,readonly \
+    set -eu; cd /compiler; \
+    sha256sum -c /services/health-compiler.sha256; \
+    apk add --no-cache --no-network --virtual .orphic-health-build-deps /compiler/*.apk; \
+    test "$(gcc -dumpfullversion)" = '15.2.0'; \
+    printf '%s  %s\n' 'c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f' '/services/health.c' | sha256sum -c -; \
+    mkdir -p /out/bin /out/share/orphic /out/share/licenses/health /out/data; \
+    gcc -std=c11 -Os -static -fno-ident -fno-asynchronous-unwind-tables \
+      -Wall -Wextra -Werror -Wl,--build-id=none -s /services/health.c -o /out/bin/orphic-http-health; \
+    binary_sha="$(sha256sum /out/bin/orphic-http-health | cut -d ' ' -f 1)"; \
+    printf '{"contract":"orphic.http-health-build.v1","sourceSha256":"c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f","compilerProfileSha256":"5ab766ccc254aef189f43e7f61f67053407f46e15bfd5415bea421b4521ab18d","compilerVersion":"15.2.0","muslVersion":"1.2.6-r3","static":true,"binarySha256":"%s"}\n' "$binary_sha" > /out/share/orphic/health-build.json; \
+    cp -R /services/licenses/health/. /out/share/licenses/health/; \
+    apk del --no-cache --no-network .orphic-health-build-deps; \
+    chmod -R a=rX /out; chmod 0555 /out/bin/orphic-http-health; chmod 0755 /out/data
+FROM ${RUNTIME_IMAGE} AS runtime
+COPY --from=health-builder /out/bin/orphic-http-health /usr/local/bin/orphic-http-health
+COPY --from=health-builder /out/share/orphic/health-build.json /usr/local/share/orphic/health-build.json
+COPY --from=health-builder /out/share/licenses/health /usr/local/share/licenses/health
+# Retain the vendor's dirty-build identity, promtool, configuration and notices.
+COPY --from=vendor /etc/prometheus/prometheus.yml /etc/prometheus/prometheus.yml
+COPY --from=vendor /LICENSE /LICENSE
+COPY --from=vendor /NOTICE /NOTICE
+COPY deploy/pilot/services/licenses/metrics/ /usr/local/share/licenses/metrics/
+COPY --from=health-builder --chown=65534:65534 /out/data /prometheus
+WORKDIR /prometheus
+COPY --from=vendor --chmod=0555 /bin/prometheus /bin/promtool /bin/
+USER 65534:65534
+EXPOSE 9090
+ENTRYPOINT ["/bin/prometheus"]
+CMD ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]

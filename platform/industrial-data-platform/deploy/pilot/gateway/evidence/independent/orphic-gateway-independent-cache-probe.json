@@ -1,0 +1,43 @@
+{
+  "contract": "pilot.gateway-independent-cache-probe.v1",
+  "result": "passed",
+  "positivePreparedContext": {
+    "contextPath": "/tmp/orphic-gateway-build-v7.15.5-orphic.2",
+    "version": "v7.15.5-orphic.2",
+    "binarySha256": "48953eb0d2d2fb46816ede81c0f8056dd0921bc0d9da1b10874c9339662ff758",
+    "sourceManifestSha256": "69bdabf38b0f97d1dc76b440e9b4ad5839fb7b9d8986e9c803565abad32cfab9",
+    "artifactFileManifestSha256": "5a8686065a4965f2989a53caa51ded67cd84da6e83dce9835584945206f9f597",
+    "buildMethod": "verified-sdk-host-compile; isolated-container-qualification"
+  },
+  "negativeChecks": [
+    {
+      "case": "changed ELF byte",
+      "result": "refused",
+      "message": "Gateway artifact bytes differ: bin/oauth2-proxy"
+    },
+    {
+      "case": "changed build receipt",
+      "result": "refused",
+      "message": "Gateway artifact bytes differ: share/orphic/gateway-build.json"
+    },
+    {
+      "case": "missing license notice",
+      "result": "refused",
+      "message": "Gateway context has missing or extra files"
+    },
+    {
+      "case": "extra context file",
+      "result": "refused",
+      "message": "Gateway context has missing or extra files"
+    },
+    {
+      "case": "byte-identical binary symlink",
+      "result": "refused",
+      "message": "Context contains a symlink"
+    }
+  ],
+  "ownedTemporaryContextRemoved": true,
+  "dockerUsed": false,
+  "networkUsed": false,
+  "applicationExecutedOnHost": false
+}

@@ -1,0 +1,175 @@
+{
+  "contract": "local.attestation-review-retention.v1",
+  "independentReportSha256": "b4da28108304e69535ac9e070c709a0237842ff2037771cb0f06bf40cb0a0937",
+  "artifacts": [
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-final-tests.log",
+      "retainedFile": "artifacts/orphic-attestation-independent-final-tests.log",
+      "sha256": "dfc3cab92bffe97606994693faef2d54b545b90d1999e8211e85b8d5b6a1c09b",
+      "bytes": 956
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-final-tsc.log",
+      "retainedFile": "artifacts/orphic-attestation-independent-final-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-final-eslint.log",
+      "retainedFile": "artifacts/orphic-attestation-independent-final-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-final-negatives.json",
+      "retainedFile": "artifacts/orphic-attestation-independent-final-negatives.json",
+      "sha256": "0de9ef005861a7a8cedab89d84f7d0ce0dad851008e14f71bb7a341e7fbcdcbf",
+      "bytes": 4280
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-final-negatives-errors.log",
+      "retainedFile": "artifacts/orphic-attestation-independent-final-negatives-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-crypto.json",
+      "retainedFile": "artifacts/orphic-attestation-independent-crypto.json",
+      "sha256": "d8b565e8a72f3321bd46e1e4c4664c3683930d4f9ca9ff170db5e51f68287be2",
+      "bytes": 1080
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-crypto-errors.log",
+      "retainedFile": "artifacts/orphic-attestation-independent-crypto-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-count-reproduction.json",
+      "retainedFile": "artifacts/orphic-attestation-count-reproduction.json",
+      "sha256": "ca0b0f233e9849b0c201a20da63388df9e47fb7bd27b28f264f90e3188f71a96",
+      "bytes": 346
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-count-reproduction-errors.log",
+      "retainedFile": "artifacts/orphic-attestation-count-reproduction-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-count-fixed.json",
+      "retainedFile": "artifacts/orphic-attestation-count-fixed.json",
+      "sha256": "2e1af5cc6336036e8e3b9be681a77505e1a2c81fb6219fcb6836ac68be65bf92",
+      "bytes": 197
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-count-fixed-errors.log",
+      "retainedFile": "artifacts/orphic-attestation-count-fixed-errors.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/tests/independent-negative-probe.ts",
+      "retainedFile": "artifacts/independent-negative-probe.ts.txt",
+      "sha256": "e0182698fc47a8c7cf8d2b19292736d0d91c0862e309aa4f67e9a751a1c61d0c",
+      "bytes": 24443
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/tests/independent-crypto-probe.ts",
+      "retainedFile": "artifacts/independent-crypto-probe.ts.txt",
+      "sha256": "d83b722f0f28a1155c2dd3f2b28765ab67b0b7f9e317fa7e71cabafa699ae6a9",
+      "bytes": 18786
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/tests/independent-count-fixed-probe.ts",
+      "retainedFile": "artifacts/independent-count-fixed-probe.ts.txt",
+      "sha256": "18c29d1c4d8c70c50fd3d3aaf92755f4de0085435c920d945d2fc81e44760760",
+      "bytes": 16307
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/tests/independent-count-probe.ts",
+      "retainedFile": "artifacts/independent-count-probe.ts.txt",
+      "sha256": "ec575a3352546ca813046614cff2ec8e920753847b2a7fad4c247902f79a321c",
+      "bytes": 16701
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/source-snapshot.json",
+      "retainedFile": "artifacts/source-snapshot.json",
+      "sha256": "1143f9429b75335c7d84ed2c2bcad26ffaf8d69e05e2a4c2a8db7313617c0976",
+      "bytes": 2683
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/final-source-snapshot.json",
+      "retainedFile": "artifacts/final-source-snapshot.json",
+      "sha256": "0b107dc0b961d9e99a69caa3ad813b5f22170092e84c3e6df1a47fbea6aab4e5",
+      "bytes": 2683
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/pilot/local-release-attestation.ts",
+      "retainedFile": "reviewed-source/src/pilot/local-release-attestation.ts.txt",
+      "sha256": "95a1db0fbca1320e0c10fd3c7b0a5a95415000a771076633a1b3988f3b273f08",
+      "bytes": 38044
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/scripts/seal-local-release.ts",
+      "retainedFile": "reviewed-source/scripts/seal-local-release.ts.txt",
+      "sha256": "cd5e4e47df012090636989c2a85e006b144a2ea025bbc31064f233c5a74be5db",
+      "bytes": 2005
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/tests/local-release-attestation.test.ts",
+      "retainedFile": "reviewed-source/tests/local-release-attestation.test.ts.txt",
+      "sha256": "119adf15bc209e0099e9cfd43713cc0e1a90c14cdca6d53b8cd83730461aaee8",
+      "bytes": 25205
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/docs/local-release-attestation.md",
+      "retainedFile": "reviewed-source/docs/local-release-attestation.md.txt",
+      "sha256": "abe60f13f680e3c5c5539dab02d50fda777699723fcf4d4e418fb806411cca9a",
+      "bytes": 6537
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/foundation/canonical.ts",
+      "retainedFile": "reviewed-source/src/foundation/canonical.ts.txt",
+      "sha256": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+      "bytes": 3100
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/pilot/strict-json.ts",
+      "retainedFile": "reviewed-source/src/pilot/strict-json.ts.txt",
+      "sha256": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514",
+      "bytes": 3329
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/pilot/release-source.ts",
+      "retainedFile": "reviewed-source/src/pilot/release-source.ts.txt",
+      "sha256": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+      "bytes": 3035
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/pilot/release-artifacts.ts",
+      "retainedFile": "reviewed-source/src/pilot/release-artifacts.ts.txt",
+      "sha256": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916",
+      "bytes": 6050
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/pilot/image-scan-report.ts",
+      "retainedFile": "reviewed-source/src/pilot/image-scan-report.ts.txt",
+      "sha256": "b94cfc0bb4163c0be16273c4167e0c1d3da5182c5b9f9a148ded360425071ed8",
+      "bytes": 6707
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/pilot/release-inventory.ts",
+      "retainedFile": "reviewed-source/src/pilot/release-inventory.ts.txt",
+      "sha256": "74e0e1fdef96ff98bc113229daff16a2f2c966f8a6ce9db80d614679c7df2597",
+      "bytes": 8919
+    },
+    {
+      "originalPath": "/tmp/orphic-attestation-independent-dxkm0rrw/src/pilot/release-image-map.ts",
+      "retainedFile": "reviewed-source/src/pilot/release-image-map.ts.txt",
+      "sha256": "f3dd5437c180d20cd2811f35620f8842cdaf04c5786c587195c4d8774540ba2c",
+      "bytes": 3293
+    }
+  ],
+  "scope": "Exact independent pre-label-delta source and proof bytes. Synthetic contract fixtures plus real cryptography; no runtime/scanner/restore qualification."
+}

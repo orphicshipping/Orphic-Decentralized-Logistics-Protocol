@@ -1,0 +1,11 @@
+{
+  "contract": "pilot.gateway-independent-license-check.v1",
+  "result": "passed",
+  "runtimeModuleGoSumAndCacheHashesChecked": 57,
+  "noticesComparedToActualUpstreamSourceBytes": 79,
+  "sdkLicenseAndPatentsPreserved": true,
+  "mainMitLicensePreserved": true,
+  "runtimeJoseV3NoticeRemovalConsistentWithBinaryClosure": true,
+  "networkUsed": false,
+  "dockerUsed": false
+}

@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { rehearseAdvancedMethods } from './local-stack-rehearsal/advanced-methods';
+import { rehearseImageJobBackupRecovery } from './local-stack-rehearsal/backup-recovery';
 import { installBrowserResponseCapture } from './local-stack-rehearsal/browser-response-capture';
 import { captureRehearsalSource, importApplicationInput, verifyRehearsalSource, type RehearsalSourceCustody } from './local-stack-rehearsal/source-custody';
 import { localDockerEnvironment } from '../platform/industrial-data-platform/src/pilot/local-docker';
@@ -44,9 +45,9 @@ let directory = '', override = '', envFile = '', selectedCompose = composeFile, 
 const cancellation = new AbortController();
 const interpolationEnvironment: Record<string, string> = {};
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => cancellation.abort(new Error(`Rehearsal interrupted by ${signal}`)));
-const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
+const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/backup-recovery.ts', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
 const initialHarnessHashes = Object.fromEntries(await Promise.all(harnessFiles.map(async file => [file, sha(await readFile(path.join(root, file)))])));
-let lock: any = null, configurationDigest: string | null = null, browserVersion: string | null = null;
+let lock: any = null, imageLockSha256: string | null = null, configurationDigest: string | null = null, browserVersion: string | null = null;
 let sourceCustody: RehearsalSourceCustody | null = null;
 let failure: string | null = null, generatedAt = new Date().toISOString();
 const evidence: Record<string, unknown> = {};
@@ -81,17 +82,46 @@ async function tlsCall(origin: string, ca: string, route: string, method = 'GET'
   });
 }
 
+async function closeBrowser() {
+  if (responseCapture) { responseCapture.close(); evidence.responseCapture = responseCapture.metadata(); responseCapture = null; }
+  if (browserContext && typeof evidence.localOrigin === 'string') {
+    try { evidence.browserCookieStore = (await browserContext.cookies(evidence.localOrigin)).map((cookie: any) => ({ name: cookie.name, domain: cookie.domain, path: cookie.path, secure: cookie.secure, httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, valueLength: cookie.value.length })); } catch { /* A failed browser may no longer supply cookie metadata. */ }
+  }
+  if (browser) await browser.close();
+  browser = null; browserContext = null;
+}
+
+async function retireSourceProject() {
+  if (!resourcesMayExist) { cleanup.composeRemoved = true; return; }
+  await compose(['down', '--volumes', '--remove-orphans', '--timeout', '10']).catch(() => {});
+  // A failed parallel create can finish after down. Restrict every sweep to
+  // this unpredictable project's label and verify repeated quiescence.
+  let empty = 0;
+  for (let round = 0; round < 14 && empty < 4; round++) {
+    const selected = async (kind: string) => (await command(docker, kind === 'container' ? ['ps', '-aq', '--filter', `label=com.docker.compose.project=${project}`] : [kind, 'ls', '-q', '--filter', `label=com.docker.compose.project=${project}`])).split(/\s+/).filter(Boolean);
+    const containers = await selected('container'); if (containers.length) await command(docker, ['rm', '-f', '--volumes', ...containers]);
+    const volumes = await selected('volume'); for (const volume of volumes) await command(docker, ['volume', 'rm', volume]).catch(() => {});
+    const networks = await selected('network'); for (const network of networks) await command(docker, ['network', 'rm', network]).catch(() => {});
+    const remaining = (await Promise.all(['container', 'volume', 'network'].map(selected))).flat(); empty = remaining.length ? 0 : empty + 1;
+    await pause(600);
+  }
+  assert.equal(empty, 4, 'Project resources must remain absent after parallel-create cleanup');
+  cleanup.composeRemoved = true; resourcesMayExist = false;
+}
+
 try {
   assert.equal(process.env.ORPHIC_LOCAL_IMAGE_STACK, 'true', 'Set ORPHIC_LOCAL_IMAGE_STACK=true to create this disposable local project.');
   lock = JSON.parse(await readFile(path.join(backend, 'deploy/pilot/image-lock.json'), 'utf8'));
   sourceCustody = captureRehearsalSource(await realpath(root), await realpath(source), lock);
-  const [{ operationsRehearsalCases }, { createOperationsRequestObservation }, { PILOT_APPROVALS }, { RELEASE_SERVICES }] = await Promise.all([
+  const [{ operationsRehearsalCases }, { createOperationsRequestObservation }, { PILOT_APPROVALS }, { RELEASE_SERVICES, RELEASE_IMAGE_NAMES }, { verifyResolvedReleaseConfiguration }, { readCompleteReleaseLock }] = await Promise.all([
     importApplicationInput(sourceCustody, 'operations'), importApplicationInput(sourceCustody, 'custody'), importApplicationInput(sourceCustody, 'approvals'), importApplicationInput(sourceCustody, 'releaseImages'),
+    importApplicationInput(sourceCustody, 'releaseInventory'), importApplicationInput(sourceCustody, 'releaseLock'),
   ]);
-  assert.equal(lock.contract, 'pilot.image-lock.v2'); assert.equal(lock.source.dirty, false);
+  const validatedLock = readCompleteReleaseLock(backend); assert.deepEqual(validatedLock.lock, lock); imageLockSha256 = validatedLock.sha256;
+  assert.equal(lock.contract, 'pilot.image-lock.v3'); assert.equal(lock.source.dirty, false);
   assert.equal(lock.source.commit, await command('git', ['rev-parse', 'HEAD'], 10_000, source));
   assert.equal(await command('git', ['status', '--porcelain'], 10_000, source), '', 'The image source checkout must remain clean.');
-  const lockedNames = ['app', 'twin', 'node', 'python', 'rust', 'julia', 'gateway'];
+  const lockedNames = RELEASE_IMAGE_NAMES;
   for (const name of lockedNames) { assert.match(lock.images[name], /^sha256:[a-f0-9]{64}$/); assert.equal(JSON.parse(await command(docker, ['image', 'inspect', lock.images[name]]))[0].Id, lock.images[name]); }
   check(`${lockedNames.length} physical immutable images match a clean source-bound lock`);
   directory = await mkdtemp(path.join(tmpdir(), 'orphic-local-image-stack-')); await chmod(directory, 0o700);
@@ -117,6 +147,7 @@ try {
   }
   for (const name of ['object_access_key', 'object_secret_key', 'restore_object_access_key', 'restore_object_secret_key', 'metrics_token', 'minio_root_user', 'minio_root_password', 'twin_oidc_client_secret']) await putSecret(name, randomBytes(24).toString('hex'));
   for (const name of ['object_encryption_key', 'backup_encryption_key']) await putSecret(name, randomBytes(32).toString('base64'));
+  await putSecret('object_server_identity', JSON.stringify({ identities: [{ name: 'pilot-application', credentials: [{ accessKey: (await readFile(path.join(secrets, 'object_access_key'), 'utf8')).trim(), secretKey: (await readFile(path.join(secrets, 'object_secret_key'), 'utf8')).trim() }], actions: ['Admin:pilot-evidence'] }] }));
   // OAuth2 Proxy reads key-file bytes directly; a textual encoding plus LF is
   // not interchangeable with a 32-byte AES key. Keep other secrets textual.
   const cookieKey = randomBytes(32); secretNames.add('twin_cookie_secret'); secretValues.push(cookieKey.toString('base64'), cookieKey.toString('hex'));
@@ -133,18 +164,24 @@ try {
   const nss = path.join(home, '.pki/nssdb'); await mkdir(nss, { recursive: true, mode: 0o700 });
   await command('certutil', ['-N', '--empty-password', '-d', `sql:${nss}`]); await command('certutil', ['-A', '-d', `sql:${nss}`, '-n', 'Orphic local stack CA', '-t', 'C,,', '-i', caFile]);
   const environment: Record<string, string> = { PILOT_OIDC_ISSUER: `${origin}/oidc`, PILOT_OIDC_JWKS_URL: `${origin}/oidc/jwks`, PILOT_OIDC_AUDIENCE: 'orphic-local-pilot', PILOT_TWIN_PUBLIC_URL: origin, PILOT_TWIN_OIDC_CLIENT_ID: 'orphic-local-control', PILOT_TENANT_ID: 'pilot-huron-south', PILOT_OBJECT_ENDPOINT: 'http://minio:9000', PILOT_OBJECT_BUCKET: 'pilot-evidence', PILOT_RELEASE: lock.release, PILOT_TWIN_AUTH_IMAGE: lock.images.gateway, PILOT_NODE_IMAGE_DIGEST: lock.images.node, PILOT_PYTHON_IMAGE_DIGEST: lock.images.python, PILOT_RUST_IMAGE_DIGEST: lock.images.rust, PILOT_JULIA_IMAGE_DIGEST: lock.images.julia };
+  Object.assign(environment, { PILOT_APP_IMAGE_DIGEST: lock.images.app, PILOT_TWIN_IMAGE_DIGEST: lock.images.twin, PILOT_POSTGRES_IMAGE: lock.images.postgres, PILOT_OBJECT_SERVER_IMAGE: lock.images.object, PILOT_METRICS_IMAGE: lock.images.metrics, PILOT_TWIN_SESSION_IMAGE: lock.images.redis, PILOT_GOSU_GO_SDK_CONTEXT: path.dirname(composeFile), PILOT_HEALTH_COMPILER_CONTEXT: path.dirname(composeFile), PILOT_SEAWEED_BUILD_CONTEXT: path.dirname(composeFile), PILOT_GATEWAY_BUILD_CONTEXT: path.dirname(composeFile) });
   Object.assign(interpolationEnvironment, environment);
   envFile = path.join(directory, 'local.env'); await writeFile(envFile, Object.entries(environment).map(([key, value]) => `${key}=${value}`).join('\n') + '\n', { mode: 0o600 });
   const localBypass = [...new Set([...(process.env.NO_PROXY || process.env.no_proxy || '').split(',').filter(Boolean), 'orphic-stack.test', 'twin', 'twin-auth', 'twin-auth-session', 'minio', 'postgres', 'localhost', '127.0.0.1'])].join(',');
   const serviceOverrides: Record<string, any> = { postgres: { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/docker-entrypoint-initdb.d/010-runtime-roles.sh', read_only: true }, { type: 'bind', source: path.join(mountedPostgres, 'healthcheck.sh'), target: '/usr/local/bin/pilot-healthcheck', read_only: true }] }, 'postgres-role-reconcile': { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/usr/local/bin/reconcile-runtime-roles', read_only: true }] } };
-  for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) serviceOverrides[name] = { image: lock.images[image] };
+  for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) serviceOverrides[name] = { ...(serviceOverrides[name] || {}), image: lock.images[image], build: null };
   for (const name of ['app', 'reviewer']) Object.assign(serviceOverrides[name], { environment: { NODE_EXTRA_CA_CERTS: '/local-trust/ca.pem', NO_PROXY: localBypass, no_proxy: localBypass }, volumes: [{ type: 'bind', source: caFile, target: '/local-trust/ca.pem', read_only: true }] });
   serviceOverrides['worker-node'].environment = { PILOT_WORKER_LEASE_MS: '30000' };
   serviceOverrides['twin-auth'] = { ...(lock.images.gateway ? { image: lock.images.gateway } : {}), environment: { SSL_CERT_FILE: '/etc/ssl/certs/ca-certificates.crt', NO_PROXY: localBypass, no_proxy: localBypass }, volumes: [{ type: 'bind', source: caFile, target: '/local-trust/ca.pem', read_only: true }] };
   // Append CA trust through the provider's supported flag, preserving every
   // existing secure cookie, PKCE, Redis and token-privacy argument.
-  const originalResolved = await command(docker, ['compose', '--project-name', project, '--project-directory', path.dirname(composeFile), '--env-file', envFile, '-f', selectedCompose, 'config', '--format', 'json']);
+  // A small private seal lets the authoritative renderer inspect canonical
+  // configuration without resolving a mutable build or a default vendor tag.
+  const seal = path.join(directory, 'images.override.yml');
+  await writeFile(seal, `services:\n${Object.entries(RELEASE_SERVICES).map(([name, role]) => `  ${name}: { image: "${lock.images[role as string]}", build: null }`).join('\n')}\n`, { mode: 0o600 });
+  const originalResolved = await command(docker, ['compose', '--project-name', project, '--project-directory', path.dirname(composeFile), '--env-file', envFile, '-f', selectedCompose, '-f', seal, '--profile', '*', 'config', '--format', 'json']);
   const originalConfiguration = JSON.parse(originalResolved);
+  evidence.canonicalReleaseConfiguration = verifyResolvedReleaseConfiguration(originalConfiguration, lock);
   serviceOverrides['twin-auth'].command = [...originalConfiguration.services['twin-auth'].command, '--provider-ca-file=/local-trust/ca.pem'];
   evidence.resolvedBaseComposeSha256 = sha(originalResolved);
   serviceOverrides['local-fixture'] = { image: lock.images.node, command: ['node', '/local/identity-and-tls.mjs'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only', LOCAL_TLS_PORT: String(port), LOCAL_PUBLIC_ORIGIN: origin }, volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, { type: 'bind', source: tls, target: '/local-tls', read_only: true }], secrets: ['twin_oidc_client_secret'], networks: { edge: { aliases: ['orphic-stack.test'] } }, ports: [`127.0.0.1:${port}:${port}`], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
@@ -156,9 +193,9 @@ try {
   // Inspect every declared binding, including inactive backup/restore profiles.
   // Execution continues to use only the two explicit rehearsal profiles.
   const resolved = await command(docker, [...composeArgs([]), '--profile', '*', 'config', '--format', 'json']); configurationDigest = sha(resolved); const configuration = JSON.parse(resolved);
-  evidence.configurationScope = { inspectedProfiles: 'all', executionProfiles: ['local-object-storage', 'local-inspection'], sourceBuiltBindings: Object.keys(RELEASE_SERVICES).length };
+  evidence.configurationScope = { inspectedProfiles: 'all', executionProfiles: ['local-object-storage', 'local-inspection'], lockedServiceBindings: Object.keys(RELEASE_SERVICES).length, lockedArtifactRoles: lockedNames.length };
   evidence.configuredServiceImages = Object.fromEntries(Object.entries(configuration.services).map(([name, service]: [string, any]) => [name, service.image]));
-  for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) assert.equal(configuration.services[name].image, lock.images[image], `Every source-built service must use its locked image: ${name}`);
+  for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) { assert.equal(configuration.services[name].image, lock.images[image], `Every declared service must use its locked image: ${name}`); assert.equal(configuration.services[name].build, undefined); }
   for (const runtime of ['node', 'python', 'rust', 'julia']) { const kernel = configuration.services[`kernel-${runtime}`]; assert.equal(kernel.network_mode, 'none'); assert.equal(kernel.secrets, undefined); assert.equal(kernel.read_only, true); assert.equal(kernel.image, lock.images[runtime]); }
   assert.equal(configuration.services.app.image, lock.images.app); assert.equal(configuration.services.twin.image, lock.images.twin);
   for (const service of ['app', 'reviewer', 'twin', 'minio', 'postgres']) assert.ok(!configuration.services[service].ports?.length, `${service} cannot publish a host port`);
@@ -178,8 +215,8 @@ try {
   await compose(['up', '-d', '--no-build', 'postgres', 'minio', 'local-fixture', 'twin-auth-session']); await healthy('postgres'); await healthy('minio'); await healthy('twin-auth-session');
   await waitFor('TLS fixture', async () => { try { return (await tlsCall(origin, ca, '/local-fixture/health')).status === 200; } catch { return false; } });
   await compose(['up', '-d', '--no-build', 'postgres-role-reconcile']); await waitFor('role reconciliation', async () => { const s = (await inspect('postgres-role-reconcile')).State; if (s.Status === 'exited' && s.ExitCode !== 0) throw new Error('Role reconciliation failed'); return s.Status === 'exited' && s.ExitCode === 0; });
-  await compose(['run', '--rm', '--no-deps', 'minio-init']); const installed = JSON.parse(await compose(['run', '--rm', '--no-deps', 'install'])); assert.equal(installed.registered.length, 99); evidence.installedSchema = installed.version; evidence.catalogCount = installed.registered.length;
-  check('Actual pinned PostgreSQL/S3 services install 99 contracts with the six-image runtime identities');
+  await compose(['run', '--rm', '--no-deps', 'minio-init']); const installed = JSON.parse(await compose(['run', '--rm', '--no-deps', 'install'])); assert.equal(installed.registered.length, 100); evidence.installedSchema = installed.version; evidence.catalogCount = installed.registered.length;
+  check('Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities');
   if (evidence.capacityPreflight) { const fs = await statfs(dockerStorage.DockerRootDir); const availableBytes = fs.bavail * fs.bsize; const initial = evidence.capacityPreflight as any; const requiredRemainingBytes = Math.ceil(initial.estimatedContainerCopiesBytes * 1.35); evidence.capacityBeforeSupervisors = { availableBytes, requiredRemainingBytes }; assert.ok(availableBytes >= requiredRemainingBytes, 'VFS free capacity changed during installation; full service creation withheld.'); }
   await compose(['up', '-d', '--no-build', 'app', 'reviewer', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'outbox', 'twin-auth', 'twin']);
   for (const service of ['app', 'reviewer', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'twin']) await healthy(service);
@@ -265,7 +302,7 @@ try {
     return read();
   };
   const browserFetch = async (route: string, purpose: string, method = 'GET', body?: unknown) => page.evaluate(async (input: any) => { const response = await fetch(input.route, { method: input.method, credentials: 'same-origin', headers: { 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': input.purpose, ...(input.body === undefined ? {} : { 'content-type': 'application/json' }) }, ...(input.body === undefined ? {} : { body: JSON.stringify(input.body) }) }); return { status: response.status, headers: Object.fromEntries(response.headers), value: await response.json() }; }, { route, purpose, method, body });
-  await run('catalog', '/api/pilot/instruments'); const catalog = await read(); assert.equal(catalog.transformations.length, 99); check('Built control panel reads all 99 catalog methods through its cookie gateway');
+  await run('catalog', '/api/pilot/instruments'); const catalog = await read(); assert.equal(catalog.transformations.length, 100); assert.equal(catalog.capabilities.definitions.length, 99); evidence.capabilityDefinitionCount = catalog.capabilities.definitions.length; check('Built control panel reads the complete implementation and capability catalogs through its cookie gateway');
   const item = operationsRehearsalCases().find((entry: { transformationId: string }) => entry.transformationId === 'acquisition.extract-usgs')!; const payload = structuredClone(item.payload) as any;
   const sourceId = payload.inputObservationIds[0]; const partial = { id: sourceId, tenantId: 'pilot-huron-south', synthetic: true, partial: true, zero: 0, unknown: null, coverage: { status: 'partial', fraction: 0.25 }, valid: { from: '2026-10-27T12:00:00.000Z', to: '2026-10-27T13:00:00.000Z' }, conflictsWith: ['synthetic-competing-capture'], rawDocumentJson: payload.rawDocumentJson };
   const retained = await stage('observation', { observation: partial }); assert.equal(retained.standing, 'UNADMITTED'); const reference = { observationId: retained.observationId, observationDigest: retained.observationDigest };
@@ -325,6 +362,10 @@ process.kill(matches[0],'SIGKILL');`;
   for (const service of ['app', 'reviewer', 'twin', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox', 'postgres', 'minio', 'twin-auth', 'twin-auth-session']) { const state = await inspect(service); identities[service] = { imageId: state.Image, running: state.State.Running, restartCount: state.RestartCount, networkMode: state.HostConfig.NetworkMode, readOnly: state.HostConfig.ReadonlyRootfs, pidLimit: state.HostConfig.PidsLimit }; if (service.startsWith('kernel-')) { assert.equal(state.HostConfig.NetworkMode, 'none'); assert.ok(!state.Config.Env.some((value: string) => /(?:DATABASE|OBJECT_|OIDC|TOKEN|SECRET|PASSWORD)/i.test(value))); assert.ok(!state.Mounts.some((mount: any) => mount.Destination.startsWith('/run/secrets'))); } }
   evidence.serviceIdentities = identities; const counters = await tlsCall(origin, ca, '/local-fixture/counters'); evidence.identityCounters = JSON.parse(counters.body); assert.ok((evidence.identityCounters as any).token >= 1); assert.ok((evidence.identityCounters as any).jwks >= 1);
   await pause(200); assert.deepEqual(privacyFailures, []); assert.deepEqual(pageErrors, []); check('Kernel containers retain no storage/identity credentials and browser responses expose no server-side token headers');
+  // Stop browser polling before deliberately retiring the source services.
+  // Its retained observations describe the live workflow, not this teardown.
+  await closeBrowser();
+  evidence.backupRecovery = await rehearseImageJobBackupRecovery({ sourceRoot: source, backend, directory, lock, imageLockSha256: imageLockSha256!, sourceCustody, firstJob: evidence.firstJob, recoveredJob: evidence.recoveredJob, compose, command, retireSourceProject, check, dockerProgram: docker });
 } catch (error: any) {
   failure = redact(String(error?.stack || error)); console.error(failure);
   // Retain bounded service states before removing this disposable project.
@@ -337,28 +378,12 @@ process.kill(matches[0],'SIGKILL');`;
   evidence.failureServices = states;
 }
 finally {
-  if (responseCapture) { responseCapture.close(); evidence.responseCapture = responseCapture.metadata(); }
-  if (browserContext && typeof evidence.localOrigin === 'string') {
-    try { evidence.browserCookieStore = (await browserContext.cookies(evidence.localOrigin)).map((cookie: any) => ({ name: cookie.name, domain: cookie.domain, path: cookie.path, secure: cookie.secure, httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, valueLength: cookie.value.length })); } catch { /* Closing a failed browser may make metadata unavailable. */ }
-  }
-  if (browser) await browser.close().catch(() => {});
+  await closeBrowser().catch(() => {});
   shuttingDown = true;
   if (!resourcesMayExist) cleanup.composeRemoved = true;
   else if (directory && override) {
     try {
-      await compose(['down', '--volumes', '--remove-orphans', '--timeout', '10']).catch(() => {});
-      // Failed parallel creation can finish after Compose down returns. Sweep
-      // exclusively by this unpredictable project's label and verify quiescence.
-      let empty = 0;
-      for (let round = 0; round < 14 && empty < 4; round++) {
-        const selected = async (kind: string) => (await command(docker, kind === 'container' ? ['ps', '-aq', '--filter', `label=com.docker.compose.project=${project}`] : [kind, 'ls', '-q', '--filter', `label=com.docker.compose.project=${project}`])).split(/\s+/).filter(Boolean);
-        const containers = await selected('container'); if (containers.length) await command(docker, ['rm', '-f', ...containers]);
-        const volumes = await selected('volume'); for (const volume of volumes) await command(docker, ['volume', 'rm', volume]).catch(() => {});
-        const networks = await selected('network'); for (const network of networks) await command(docker, ['network', 'rm', network]).catch(() => {});
-        const remaining = (await Promise.all(['container', 'volume', 'network'].map(selected))).flat(); empty = remaining.length ? 0 : empty + 1;
-        await pause(600);
-      }
-      assert.equal(empty, 4, 'Project resources must remain absent after parallel-create cleanup'); cleanup.composeRemoved = true;
+      await retireSourceProject();
     } catch (error) { failure ||= redact(String(error)); }
   }
   if (directory && cleanup.composeRemoved) { await rm(directory, { recursive: true, force: true }); cleanup.privateDirectoryRemoved = true; }
@@ -368,9 +393,10 @@ finally {
     assert.ok(sourceCustody, 'A complete rehearsal/application source identity is required.'); verifyRehearsalSource(sourceCustody);
     assert.equal(await command('git', ['rev-parse', 'HEAD'], 10_000, source), lock?.source?.commit);
     assert.equal(await command('git', ['status', '--porcelain'], 10_000, source), '');
+    assert.equal(sha(await readFile(path.join(backend, 'deploy/pilot/image-lock.json'))), imageLockSha256, 'Generated image lock changed during execution.');
     evidence.sourceUnchangedAtCompletion = true;
   } catch (error) { evidence.sourceUnchangedAtCompletion = false; failure ||= redact(String(error)); }
-  const result = { contract: 'orphic.local-immutable-image-stack-rehearsal.v2', generatedAt, completedAt: new Date().toISOString(), project, sourceCommit: lock?.source?.commit || null, sourceCustody, imageLock: lock, resolvedComposeSha256: configurationDigest, sourceHashes, checks, checkCount: checks.length, requests, browserVersion, pageErrors, cleanup, ...evidence, result: failure ? 'failed' : 'passed', failure, limits: ['Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification', 'Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.', 'One operational Node method and six catalog-input methods use actual supervised services; workbench DOM and control-panel export coverage are labelled separately; wider model/hardware qualification is separate', 'Synthetic exact-action reviews do not grant production or hardware operating authority', 'No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee'] };
+  const result = { contract: 'orphic.local-immutable-image-stack-rehearsal.v3', generatedAt, completedAt: new Date().toISOString(), project, sourceCommit: lock?.source?.commit || null, sourceCustody, imageLock: lock, imageLockSha256, resolvedComposeSha256: configurationDigest, sourceHashes, checks, checkCount: checks.length, requests, browserVersion, pageErrors, cleanup, ...evidence, result: failure ? 'failed' : 'passed', failure, limits: ['Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification', 'Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.', 'One operational Node method and six catalog-input methods use actual supervised services; workbench DOM and control-panel export coverage are labelled separately; wider model/hardware qualification is separate', 'Synthetic exact-action reviews do not grant production or hardware operating authority', 'No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee'] };
   const evidencePath = publishReleaseEvidence({ root: backend, release: lock?.release || 'unconfigured', kind: 'local-stack', evidence: result, output, validateSource: () => { if (!failure) { assert.ok(sourceCustody); verifyRehearsalSource(sourceCustody); } } });
   console.log(JSON.stringify({ result: result.result, checks: checks.length, output: evidencePath, cleanup })); if (failure) process.exitCode = 1;
 }

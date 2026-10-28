@@ -1,0 +1,57 @@
+{
+  "contract": "orphic.seaweed-source.v1",
+  "version": "4.50-orphic.1",
+  "upstreamVersion": "4.50",
+  "sourceCommit": "ec8f9793502c59ce3381cc4151bfc0806afd92e8",
+  "sourceUrl": "https://codeload.github.com/seaweedfs/seaweedfs/tar.gz/ec8f9793502c59ce3381cc4151bfc0806afd92e8",
+  "sourceArchiveSha256": "a8b202167bb73d3853c22238cae8322c94096aac0856b9058cc904a228692636",
+  "sourceArchiveBytes": 81877286,
+  "archivePrefix": "seaweedfs-ec8f9793502c59ce3381cc4151bfc0806afd92e8",
+  "upstreamFileCount": 4385,
+  "upstreamFileManifestSha256": "2e49a80b7859b6042b23a0fb5dd87389935b74ace06599d5e60bdbf7acaa8072",
+  "patchPath": "jose-4.1.6.patch",
+  "patchSha256": "c859e224a5e2f0fe93e325e44f5508b4f29054a20e39670e84a85897e9520b9b",
+  "patches": [
+    {
+      "path": "go.mod",
+      "beforeSha256": "4980945b680fa12c0457f0aa909926401860d66e816eccc6f8508c71a5290ee8",
+      "afterSha256": "889ab3b5e4f2496311ed4a632f31664c5c03fc961ba6d016526da925ca4014c5",
+      "retainedPath": "patched/go.mod"
+    },
+    {
+      "path": "go.sum",
+      "beforeSha256": "78c8b44110c4633c5721e0f7dad0fe99308116ebb7bdd5dafb160dc378f31d89",
+      "afterSha256": "af6bd2623f3adc51002e6081546ff4463c51126a9025e57bddc80b49b55e112e",
+      "retainedPath": "patched/go.sum"
+    },
+    {
+      "path": "weed/util/version/constants.go",
+      "beforeSha256": "76fa7212544d2dc1753faf9047a7cd8636a6d5b1f14e4e48c16103fb231e567a",
+      "afterSha256": "7db76ec1ec9fa0887153b7bf958278ec93b0f4026d34e6981ed6327eaceec982",
+      "retainedPath": "patched/weed/util/version/constants.go"
+    }
+  ],
+  "dependencyChange": {
+    "path": "github.com/go-jose/go-jose/v4",
+    "before": "v4.1.5",
+    "after": "v4.1.6",
+    "sum": "h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=",
+    "goModSum": "h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=",
+    "fixCommit": "a0111f82742fa92bceec9ede40845e73319e6230",
+    "advisory": "CVE-2026-116587",
+    "transitiveDriftPolicy": "Only the named JOSE module may change. The actual binary must retain every other linked module path, version and h1 sum."
+  },
+  "identityChange": "Only the displayed/metrics version adds -orphic.1; no feature tags or storage/business logic changed.",
+  "build": {
+    "goVersion": "go1.26.10",
+    "cgoEnabled": false,
+    "goos": "linux",
+    "goarch": "amd64",
+    "goamd64": "v1",
+    "tags": [],
+    "trimpath": true,
+    "buildvcs": false,
+    "ldflags": "-extldflags -static -X github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=ec8f97935-orphic.1",
+    "method": "Verified official Go SDK on host; build does not execute application source; application/test execution isolated in pinned Alpine container."
+  }
+}

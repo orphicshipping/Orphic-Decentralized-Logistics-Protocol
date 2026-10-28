@@ -1,0 +1,35 @@
+{
+  "contract": "orphic.gateway-jose-runtime-module-delta.v1",
+  "scope": "Actual retained pre-maintenance executable versus the newly qualified prepared executable. This is ELF evidence, separate from any historical scanner receipt.",
+  "before": {
+    "originalPath": "/tmp/orphic-gateway-source-build/native/bin/oauth2-proxy",
+    "binarySha256": "811d5baf25371fd537b351f7dd83259c68dbcaa45c14cf2cd2620b0917a03d05",
+    "goVersion": "go1.26.10",
+    "linkedModules": 58,
+    "jose": [
+      {
+        "path": "github.com/go-jose/go-jose/v3",
+        "version": "v3.0.5",
+        "sum": "h1:BLLJWbC4nMZOfuPVxoZIxeYsn6Nl2r1fITaJ78UQlVQ="
+      },
+      {
+        "path": "github.com/go-jose/go-jose/v4",
+        "version": "v4.1.5",
+        "sum": "h1:RjgjO2LOtWOJKUC5wpwY9LR3B3vwVAz6JS2YHfYU6eA="
+      }
+    ]
+  },
+  "after": {
+    "originalPath": "/tmp/orphic-gateway-jose-maintenance/bin/oauth2-proxy",
+    "binarySha256": "48953eb0d2d2fb46816ede81c0f8056dd0921bc0d9da1b10874c9339662ff758",
+    "goVersion": "go1.26.10",
+    "linkedModules": 57,
+    "jose": [
+      {
+        "path": "github.com/go-jose/go-jose/v4",
+        "version": "v4.1.6",
+        "sum": "h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4="
+      }
+    ]
+  }
+}

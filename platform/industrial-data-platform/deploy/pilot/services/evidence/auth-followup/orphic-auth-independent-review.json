@@ -1,0 +1,104 @@
+{
+  "contract": "orphic.authenticated-s3-independent-review.v1",
+  "recordedAt": "2026-10-28T11:23:34.365484+00:00",
+  "commit": "9de92eebe3e59be69110cd91b1d0670d1f18e5c5",
+  "baselineCommits": [
+    "0e3a420",
+    "600d7cbe4ec451a48eb7dabc6b1a26ef6023ddce"
+  ],
+  "baselineReviewSha256": "73b872a36a335725bbe4debafc1ba4a79f9341d51a1f7d22184f4b6b3beeba1b",
+  "scope": "Read-only source and receipt review of five-file delta. Independent test-only Go/Python signing and local-loopback fixtures; no Docker/database/external-network/scanner actions.",
+  "sourceSha256": {
+    "platform/industrial-data-platform/deploy/pilot/services/README.md": "ee6026d34f935122ba3f068e7f6b5279d07b3a06c04f509dadc919155937d0f4",
+    "platform/industrial-data-platform/deploy/pilot/services/http-probe/build.json": "f0d21499fe1cd483573966684f28f413a2d6eee1430c52957a2e6bc726d4b685",
+    "platform/industrial-data-platform/deploy/pilot/services/http-probe/main.go": "a8fb9e373ff511b7ebb432829252d05fd9fa7e3197050cad9203b160b54d3661",
+    "platform/industrial-data-platform/deploy/pilot/services/http-probe/main_test.go": "6c25f7eb3a1fb419e861c9ff07b33cce8f1c81d28a74ff411c67d3f2d4da35d2",
+    "platform/industrial-data-platform/deploy/pilot/services/verify-image.mjs": "7ced18429e1ce57ab759eab9014bb902f68c7ac92522561d66b0968341304791"
+  },
+  "changedFileInventorySha256": "f1c1257f9aa58810f9ffbcdcd991a4ba1c2e08ff539cc2350ee7458ec9412412",
+  "proofSha256": "8fb2dc476a3d62c7368e3c24017b3f0874b2909f884e951e3a733a1cc006fd1c",
+  "workingTreeClean": true,
+  "currentFilesAndCommittedGitBlobsMatched": true,
+  "findings": [],
+  "verdict": "PASS in declared authenticated local test-probe scope",
+  "specification": "passed",
+  "engineeringQuality": "passed",
+  "independentVerification": {
+    "baseGoUnitGroups": 6,
+    "addedIndependentGroups": 3,
+    "independentHmacSha256Vectors": 4,
+    "credentialFileSchemaModeAndSymlinkCases": 12,
+    "weakenedAuthBehaviorsRejected": 4,
+    "nodeVerifierTestsPassed": 6,
+    "testSourceCopiesOnly": "Production constant credential path redirected in owned temporary copy; owner files untouched. Extra tests were temporary only.",
+    "sdk": "Previously byte-verified official Go1.26.10; 2workers, module network off",
+    "probeCache": {
+      "binaryPath": "/tmp/orphic-fixed-http-probe/probe",
+      "binarySha256": "bfca852d542a8ec847e3b8cef46ca9473e2f3538a38e3267c6233fc8798af891",
+      "sourceBuildSha256": "f0d21499fe1cd483573966684f28f413a2d6eee1430c52957a2e6bc726d4b685",
+      "goVersion": "go1.26.10",
+      "sdkArchiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+      "sdkFileManifestSha256": "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12",
+      "linkedThirdPartyModules": 0,
+      "testOnly": true
+    },
+    "diffCheck": "passed"
+  },
+  "sourceConclusions": {
+    "onlySyntheticFreshCredentialsGenerated": true,
+    "fixedReadOnlyCredentialPathNoCredentialArguments": true,
+    "hostParent0700AndFiles0444": true,
+    "identityGrant": "Admin:one exact owned random bucket, no wildcard; unmodified upstream CanDo uses exact bucket comparisons and bare Admin is distinct",
+    "signatureScope": "Fixed ASCII path-style S3, region us-east-1; generic arbitrary URL/query signing not claimed",
+    "noSecretMaterialInReceiptsOrCommandArguments": true,
+    "serverLogDriver": "none",
+    "strict403RequiredForWrongKeySecretAnonymous": true,
+    "sameImageReadOnlyProbeBind": true,
+    "originalIsolationAndResourceLimitsPreserved": true
+  },
+  "authorEvidence": {
+    "attribution": "Actual SigV4 CRUD, physical403 denials and three lifecycle profiles executed by runtime_payload_recovery; reviewer inspected source/hash/fields only.",
+    "profiles": {
+      "postgres": "/tmp/orphic-seaweed-security-repair/postgres-auth-lifecycle-qualified.json",
+      "object": "/tmp/orphic-seaweed-security-repair/object-auth-lifecycle-qualified.json",
+      "metrics": "/tmp/orphic-seaweed-security-repair/metrics-auth-lifecycle-qualified.json"
+    },
+    "imageIds": {
+      "postgres": "sha256:60150e177955ef3cc628f25453639c7f373887c44583f84f7d1010b9304a7743",
+      "object": "sha256:cb97cea0578361f0fa0424197136830b2da2860565b605e4b4890205fd926f3d",
+      "metrics": "sha256:c411dfa1e6cde84b04b48c5ee5f2f8819e365492ed6feb8ae108974b1df5ae1d"
+    },
+    "volumeCensusBefore": 73,
+    "volumeCensusAfter": 73,
+    "added": [],
+    "removed": []
+  },
+  "unchangedImagesAndScans": {
+    "applicationDockerfilesAndPayloadsUnchanged": true,
+    "scanReuseExplicit": {
+      "directory": "/tmp/orphic-aux-patched-scans-nucbey87",
+      "reason": "All application image IDs and qualified application payload bytes unchanged; only transient test-only probe/source and verifier configuration changed.",
+      "high": 0,
+      "critical": 0
+    },
+    "newImagesOrScansClaimed": false
+  },
+  "artifactSha256": {
+    "/tmp/orphic-auth-independent-pure-evidence.json": "a59db77bb7c1476c2bf31afecb2acaf8257d3a79ad0f0a212ba0d4e02a16151f",
+    "/tmp/orphic-auth-independent-go-tests.log": "aeddcc4c8bfe6d1d12b0f5d14bb57244fc1ad7ebbea19be34ae4f571422d4e3b",
+    "/tmp/orphic-auth-independent-node-tests.log": "4f162b87d60f049c3abe6a6b71b7b67a17389525ae58ba07e6042703e87c4539",
+    "/tmp/orphic-seaweed-security-repair/auth-followup-proof.json": "8fb2dc476a3d62c7368e3c24017b3f0874b2909f884e951e3a733a1cc006fd1c",
+    "/tmp/orphic-seaweed-security-repair/auth-volume-lifecycle.json": "6304ef84701e6caa79d329144d6c5ae536e6db7326be6f0995d97983a07f553a",
+    "/tmp/orphic-seaweed-security-repair/postgres-auth-lifecycle-qualified.json": "87901b54077b4b5b44e888b68cf0f46651efd2360e04609561ca3224e7863bee",
+    "/tmp/orphic-seaweed-security-repair/object-auth-lifecycle-qualified.json": "73903b4713443817f97c82789f979e394da25ffba7cf5f45f767f2db3e42acf3",
+    "/tmp/orphic-seaweed-security-repair/metrics-auth-lifecycle-qualified.json": "9bab0eab72d88e423e3414b63bc91bc33c2bf3076e64d04ae9c6b699b7575c05"
+  },
+  "productionAuthorized": false,
+  "standing": "UNADMITTED",
+  "limitations": [
+    "No actual Docker/database/scanner execution by reviewer",
+    "Physical valid-key wrong-bucket403 was not exercised or claimed; scope definition reviewed against unchanged upstream exact-bucket semantics",
+    "Does not qualify production R2 IAM, real credentials, source rights or whole application",
+    "Canonical Compose and real secret generation belong to the separate parent integration"
+  ]
+}

@@ -2,17 +2,17 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-compose_file="${repo_root}/deploy/pilot/compose.yml"
+source "${repo_root}/scripts/pilot-compose-common.sh"
 
 # Keep API/reviewer/metrics grants, current catalog identities, PUBLIC/column
 # ACLs and tenant RLS aligned with the full restore gate. Its receipt is an
 # intermediate preflight; only the isolation receipt below is published.
 capability_sql="$(bash "${repo_root}/scripts/verify-pilot-postgres-restore.sh" --emit-validation-sql)"
-docker compose -f "${compose_file}" exec -T postgres psql \
+pilot_compose exec -T postgres psql \
   --quiet --tuples-only --no-align --set=ON_ERROR_STOP=1 \
   --username pilot_admin --dbname pilot --command "${capability_sql}" >/dev/null
 
-docker compose -f "${compose_file}" exec -T postgres psql \
+pilot_compose exec -T postgres psql \
   --quiet --tuples-only --no-align --set=ON_ERROR_STOP=1 \
   --username pilot_admin --dbname pilot <<'SQL'
 BEGIN;

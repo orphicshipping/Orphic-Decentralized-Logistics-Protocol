@@ -19,6 +19,7 @@ import { pilotRehearsalPayload, verifyPilotRehearsalOutput } from "../src/pilot/
 import { createShadowPilotAction, runShadowPilot } from "../src/pilot/shadow"
 import { parseStrictJson } from "../src/pilot/strict-json"
 import { PilotTelemetry } from "../src/pilot/telemetry"
+import { REDIS_SOURCE } from "../src/pilot/release-inventory"
 import { GET as pilotLiveness } from "../src/app/api/pilot/live/route"
 import { repoRoot } from "./support"
 
@@ -310,7 +311,6 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   const juliaProject = fs.readFileSync(path.join(repoRoot, "julia/Project.toml"), "utf8")
   const imageScanner = fs.readFileSync(path.join(repoRoot, "scripts/scan-pilot-images.ts"), "utf8")
   const imageBuilder = fs.readFileSync(path.join(repoRoot, "scripts/build-pilot-images.sh"), "utf8")
-  const imageLockWriter = fs.readFileSync(path.join(repoRoot, "scripts/write-image-lock.ts"), "utf8")
   const imageContentVerifier = fs.readFileSync(path.join(repoRoot, "scripts/verify-pilot-image-content.ts"), "utf8")
   const twinDockerfile = fs.readFileSync(path.join(repoRoot, "../../deploy/twin/Dockerfile"), "utf8")
   const twinNginx = fs.readFileSync(path.join(repoRoot, "../../deploy/twin/nginx.conf"), "utf8")
@@ -346,16 +346,9 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(imageBuilder, /attempts > 10/, "The release build retry count must remain bounded.")
   assert.match(imageBuilder, /PILOT_TWIN_OIDC_CLIENT_ID:-pilot-build/, "Image construction must not require a live IdP client registration just to interpolate Compose.")
   assert.match(imageBuilder, /PILOT_TWIN_PUBLIC_URL:-https:\/\/twin\.invalid/, "Image construction must use an inert public URL when no deployment URL exists.")
-  assert.match(imageBuilder, /worker-julia twin/, "The integrated twin must be built with the platform release images.")
-  assert.match(imageBuilder, /orphic-real-time-twin/, "The twin image content ID must be resolved after its release build.")
-  for (const [runtime, image] of [["node", "node"], ["python", "python"], ["rust", "rust"], ["julia", "julia"]] as const) {
-    assert.match(
-      imageBuilder,
-      new RegExp(`worker-${runtime}: \\{ image: "\\$\\{${image}\\}", build: null \\}[\\s\\S]*kernel-${runtime}: \\{ image: "\\$\\{${image}\\}" \\}`),
-      `The ${runtime} supervisor and credential-free executor must deploy the same locked image ID.`,
-    )
-  }
-  assert.match(imageLockWriter, /images: \{ app, node, python, rust, julia, twin, gateway \}/, "The release lock must bind the applications and session gateway.")
+  // Complete inventory, overlay bindings and actual CLI refusal behavior now
+  // belong to release-inventory/release-launch/runtime-image-lock-boundary tests.
+  // The builder delegates to that shared plan instead of embedding seven IDs.
   assert.match(imageScanner, /RELEASE_IMAGE_NAMES\.map/, "Every required release image must receive the same SBOM and vulnerability scan gate.")
   assert.match(imageContentVerifier, /check-state-kernel-traces\.mjs/, "Final image checks must retain the pinned reference pattern.")
   assert.match(imageContentVerifier, /forbidden development paths/, "Final image checks must reject development-only content.")
@@ -376,7 +369,7 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /--cookie-secret-file=\/run\/secrets\/twin_cookie_secret/, "The session cookie key must enter through a mounted secret file.")
   assert.match(compose, /--pass-access-token=true/, "The gateway must expose the access token only to Nginx's internal auth subrequest.")
   assert.match(compose, /--session-store-type=redis/, "OAuth tokens must remain in a server-side session store rather than the browser cookie.")
-  assert.match(compose, /redis:7\.4\.6-alpine@sha256:[a-f0-9]{64}/, "The isolated identity session store must use an immutable image.")
+  assert.ok(compose.includes(REDIS_SOURCE.reference), "The identity session store must use the exact reviewed immutable vendor reference.")
   assert.match(compose, /identity: \{ internal: true \}/, "The identity session store must remain on its own internal network.")
   assert.match(twinNginx, /auth_request \/_internal\/oauth2\/auth;/, "Static and API routes must require the OIDC session subrequest.")
   assert.match(twinNginx, /\$upstream_http_x_auth_request_access_token/, "Nginx must capture the verified OAuth access token.")

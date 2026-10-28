@@ -10,9 +10,14 @@ fi
 
 : "${PILOT_RESTORE_OBJECT_ENDPOINT:?set PILOT_RESTORE_OBJECT_ENDPOINT to an isolated recovery endpoint}"
 : "${PILOT_RESTORE_OBJECT_BUCKET:?set PILOT_RESTORE_OBJECT_BUCKET to an isolated recovery bucket}"
+source "${repo_root}/scripts/pilot-compose-common.sh"
+postgres_image="$(pilot_compose image-id postgres)"
+release_binding="$(cd "${repo_root}"; node --import tsx scripts/bind-restore-release.ts capture)"
+read -r release_source_commit release_lock_sha < <(node -e 'const b=JSON.parse(process.argv[1]);process.stdout.write(b.sourceCommit+" "+b.imageLockSha256+"\n")' "${release_binding}")
 mkdir -p -m 700 "${repo_root}/deploy/pilot/backups"
 work="$(mktemp -d "${repo_root}/deploy/pilot/backups/.restore-XXXXXX")"
 control="$(mktemp -d "${repo_root}/deploy/pilot/backups/.restore-control-XXXXXX")"
+printf '%s\n' "${release_binding}" > "${control}/release-binding.json"
 restore_id="$(node -e 'process.stdout.write(require("node:crypto").randomUUID().replaceAll("-",""))')"
 postgres_container="idp-pilot-restore-pg-${restore_id}"
 restore_network="idp-pilot-restore-${restore_id}"
@@ -51,7 +56,7 @@ bash "${repo_root}/scripts/verify-pilot-postgres-restore.sh" --emit-validation-s
 
 docker network create --internal "${restore_network}" >/dev/null
 network_created=true
-docker run --detach --rm --name "${postgres_container}" --network "${restore_network}" --env POSTGRES_HOST_AUTH_METHOD=trust postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74 >/dev/null
+docker run --detach --rm --name "${postgres_container}" --network "${restore_network}" --env POSTGRES_HOST_AUTH_METHOD=trust "${postgres_image}" >/dev/null
 postgres_started=true
 ready=false
 for _ in $(seq 1 60); do
@@ -96,7 +101,7 @@ docker exec -i "${postgres_container}" psql --username pilot_admin --dbname pilo
 read -r table_count schema_version < <(node --input-type=commonjs - "${postgres_validation}" <<'NODE'
 const fs = require("node:fs"), receipt = JSON.parse(fs.readFileSync(process.argv[2],"utf8"))
 if (receipt.result!=="passed" || receipt.exactCatalogIdentities!=="passed" || receipt.apiReviewerAclPreflight!=="passed" || receipt.metricsAclPreflight!=="passed"
- || !Number.isSafeInteger(receipt.scaleRuntimeTables) || receipt.scaleRuntimeTables<26 || !/^[0-9]{4}$/.test(receipt.schemaVersion)) throw new Error("Restored database qualification is incomplete.")
+ || !Number.isSafeInteger(receipt.scaleRuntimeTables) || receipt.scaleRuntimeTables<35 || receipt.schemaVersion!=="0012") throw new Error("Restored database qualification is incomplete.")
 process.stdout.write(receipt.scaleRuntimeTables+" "+receipt.schemaVersion+"\n")
 NODE
 )
@@ -107,7 +112,7 @@ docker exec "${postgres_container}" psql --username pilot_admin --dbname pilot_r
   > "${compute_results}"
 relative_work="${work#${repo_root}/deploy/pilot/backups/}"
 object_report="${control}/object-report.json"
-docker compose -f "${repo_root}/deploy/pilot/compose.yml" --profile recovery run --rm --no-deps -T \
+pilot_compose --profile recovery run --rm --no-deps -T \
   object-restore import "/backups/${relative_work}/objects" > "${object_report}"
 component_receipt="${control}/component-receipt.json"
 node --import tsx "${repo_root}/scripts/pilot-recovery-receipt.ts" \
@@ -115,13 +120,9 @@ node --import tsx "${repo_root}/scripts/pilot-recovery-receipt.ts" \
   "${object_report}" "${journal_report}" "${compute_results}" "${work}/objects/manifest.json" \
   "${work}/backup-manifest.json" "${backup_verification}" "${encrypted_backup}.json" \
   "${encrypted_backup}" "${control}/backup.tar" > "${component_receipt}"
-final_receipt="$(node --input-type=commonjs - "${component_receipt}" "${postgres_validation}" <<'NODE'
-const fs=require("node:fs"), receipt=JSON.parse(fs.readFileSync(process.argv[2],"utf8")), databaseValidation=JSON.parse(fs.readFileSync(process.argv[3],"utf8"))
-if (receipt.result!=="passed" || databaseValidation.result!=="passed" || receipt.schemaVersion!==databaseValidation.schemaVersion) throw new Error("Recovery component and database qualifications differ.")
-process.stdout.write(JSON.stringify({...receipt,contract:"pilot.restore-rehearsal.v5",componentCustodyContract:receipt.contract,databaseValidation,databaseOwner:"pilot_admin",databaseAclsPreserved:true,sourceRoleCredentialsRestored:false,generatedResourcesRemoved:true}))
-NODE
-)"
+final_receipt="$(cd "${repo_root}"; node --import tsx scripts/bind-restore-release.ts create "${component_receipt}" "${postgres_validation}" "${compute_results}" "${control}/release-binding.json")"
 # Nothing can print a passing full-restore receipt until every component and
 # the shared database gate pass and our own container/network/scratch are gone.
 cleanup
+( cd "${repo_root}"; node --import tsx scripts/bind-restore-release.ts assert-source "${release_source_commit}" "${release_lock_sha}" )
 printf '%s\n' "${final_receipt}"

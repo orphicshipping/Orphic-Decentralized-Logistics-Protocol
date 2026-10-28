@@ -1,0 +1,120 @@
+{
+  "contract": "orphic.auxiliary-runtime-image.v1",
+  "role": "metrics",
+  "imageId": "sha256:c411dfa1e6cde84b04b48c5ee5f2f8819e365492ed6feb8ae108974b1df5ae1d",
+  "result": "passed",
+  "sourceProvenanceSha256": "a4e527c08d42009e405f32cd3c5d0f3d143b9d3d24fd7de8ef7ab08d23215270",
+  "vendorReference": "prom/prometheus:latest@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2",
+  "vendorSourceModified": true,
+  "binaries": [
+    {
+      "path": "/bin/prometheus",
+      "sha256": "bbd11cb0084f0ed962ec32163ee22622ff920990af29b5de802e44c570187989",
+      "goVersion": "go1.27.3",
+      "mainPath": "github.com/prometheus/prometheus/cmd/prometheus",
+      "linkedModules": 239,
+      "moduleIdentitySha256": "c9ae74f0e16ac355bd30c59bb44093b99121f0df283df69138c13172d3a7ec2b",
+      "cgoEnabled": "0",
+      "elf": "ELF64/LSB/AMD64/static",
+      "vendorVcsModified": true,
+      "vcsModifiedDeclaration": "true",
+      "declaredModuleVersion": "v0.0.0-20261021132403-bae3eced0a53+dirty"
+    },
+    {
+      "path": "/bin/promtool",
+      "sha256": "d0d2e0b6de44079416d2e5ea3c3fa8c9eed83bed1ad2cdd549a1bb644d8b4456",
+      "goVersion": "go1.27.3",
+      "mainPath": "github.com/prometheus/prometheus/cmd/promtool",
+      "linkedModules": 196,
+      "moduleIdentitySha256": "eb4173903c6bee31c7be796bbb819dce2e407048b590f9940d917978107d3a57",
+      "cgoEnabled": "0",
+      "elf": "ELF64/LSB/AMD64/static",
+      "vendorVcsModified": true,
+      "vcsModifiedDeclaration": "true",
+      "declaredModuleVersion": "v0.0.0-20261021132403-bae3eced0a53+dirty"
+    }
+  ],
+  "licenses": {
+    "files": 329,
+    "linkedModuleIdentities": 240,
+    "censusSha256": "da0fa4f75655f05b55272a878650c2116b39980efa2abc7f3790612d95bc445d"
+  },
+  "assetsVerified": 3,
+  "inventory": {
+    "family": "debian",
+    "version": "13.7",
+    "packages": 14,
+    "inventorySha256": "3c2336f8accac001ee7e70f14cb3ff5942f1c4cc2157577dbd58d6cd2c114d23",
+    "approvedBase": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e"
+  },
+  "runtime": {
+    "user": "65534:65534",
+    "readOnlyRoot": true,
+    "capabilities": [],
+    "cpus": 1.5,
+    "memoryBytes": 536870912,
+    "pidsLimit": 128,
+    "gomaxprocs": 2,
+    "network": "owned internal bridge; no published ports",
+    "storage": "owned bounded ephemeral tmpfs",
+    "healthProfile": "prometheus",
+    "healthProbe": "passed",
+    "httpClient": {
+      "imageId": "sha256:c411dfa1e6cde84b04b48c5ee5f2f8819e365492ed6feb8ae108974b1df5ae1d",
+      "kind": "test-only static fixed-loopback probe",
+      "sourcePath": "http-probe/main.go",
+      "boundBinaryPath": "/tmp/orphic-fixed-http-probe/probe",
+      "elf": "ELF64/LSB/AMD64/static",
+      "goVersion": "go1.26.10",
+      "binarySha256": "bfca852d542a8ec847e3b8cef46ca9473e2f3538a38e3267c6233fc8798af891",
+      "sourceBuildSha256": "f0d21499fe1cd483573966684f28f413a2d6eee1430c52957a2e6bc726d4b685",
+      "sdkArchiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+      "sdkFileManifestSha256": "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12",
+      "linkedThirdPartyModules": 0,
+      "readOnlyBind": true,
+      "arbitraryUrlProxyAuthRedirectInput": false,
+      "clientCpus": 0.5
+    },
+    "prometheus": {
+      "originalConfigPromtoolCheck": true,
+      "queryVectorOne": true
+    },
+    "version": "prometheus, version 3.15.1 (branch: HEAD, revision: bae3eced0a5369e050e83ea73bc381d7c4b1a719)\n  build user:       root@03bc6b0f3ef7\n  build date:       20261021-13:31:17\n  go version:       go1.27.3\n  platform:         linux/amd64\n  tags:             netgo,builtinassets",
+    "healthHelper": {
+      "sha256": "ef0d682abe91824967ec3b1ef10ada389c4487eb7e6cd4da3e8b582cbae19beb",
+      "sourceSha256": "c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f",
+      "compilerProfileSha256": "5ab766ccc254aef189f43e7f61f67053407f46e15bfd5415bea421b4521ab18d",
+      "arbitraryDestinationRejected": true,
+      "originalNoticesVerified": 4
+    }
+  },
+  "dockerClient": {
+    "host": "unix:///var/run/docker.sock",
+    "inheritedConnectionOverridesRemoved": true
+  },
+  "cleanup": {
+    "ownedContainersRemoved": true,
+    "privateDirectoryRemoved": true,
+    "declaredImageVolumesOverriddenWithTmpfs": [],
+    "ownedAnonymousVolumesRecorded": [],
+    "ownedAnonymousVolumesRemoved": true,
+    "mountSnapshots": [
+      {
+        "name": "orphic-services-verify-dcfc28887de159d3c5-copy",
+        "anonymousVolumes": [],
+        "tmpfs": []
+      },
+      {
+        "name": "orphic-services-verify-dcfc28887de159d3c5-service",
+        "anonymousVolumes": [],
+        "tmpfs": [
+          "/prometheus",
+          "/tmp"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Standalone bounded service profile only; full application qualification remains a separate gate."
+  ]
+}

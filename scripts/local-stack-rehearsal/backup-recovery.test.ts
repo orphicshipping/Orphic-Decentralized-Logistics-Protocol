@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import test from 'node:test';
+import { actualRecoveryJobIdentities, correlateImageJobRestore, recoveryObjectIdentity, selectedBackupCheckpointSql, waitForRecoveryObjectReady } from './backup-recovery';
+
+const digest = (byte: string) => byte.repeat(64);
+const images = { app: `sha256:${digest('1')}`, node: `sha256:${digest('2')}`, python: `sha256:${digest('3')}`, rust: `sha256:${digest('4')}`, julia: `sha256:${digest('5')}`, twin: `sha256:${digest('6')}`, gateway: `sha256:${digest('7')}`, object: `sha256:${digest('8')}`, metrics: `sha256:${digest('9')}`, postgres: `sha256:${digest('a')}`, redis: `sha256:${digest('b')}` };
+const lock = { source: { commit: 'a'.repeat(40), dirty: false as const }, images }, lockHash = digest('c');
+
+test('the recovery object identity grants Admin only for its exact owned bucket', () => {
+  const bucket = `image-stack-recovery-${'a'.repeat(32)}`, identity = recoveryObjectIdentity(bucket, 'private-access', 'private-secret');
+  assert.deepEqual(identity.identities[0].actions, [`Admin:${bucket}`]);
+  for (const value of ['*', 'pilot-evidence', `${bucket}:*`, `${bucket}/*`, 'image-stack-recovery-*']) {
+    assert.throws(() => recoveryObjectIdentity(value, 'private-access', 'private-secret'), /exact owned target bucket/);
+  }
+});
+
+test('recovery waits for successful readiness and exhausts bounded failures before bucket initialization', async () => {
+  let calls = 0, pauses = 0;
+  const ready = await waitForRecoveryObjectReady(() => { calls++; if (calls === 1) throw new Error('not listening'); return calls === 3; }, async () => { pauses++; }, 3);
+  assert.deepEqual(ready, { attempts: 3, maxAttempts: 3 }); assert.equal(calls, 3); assert.equal(pauses, 2);
+  calls = 0; pauses = 0;
+  await assert.rejects(waitForRecoveryObjectReady(() => { calls++; return false; }, async () => { pauses++; }, 3), /bucket initialization withheld/);
+  assert.equal(calls, 3); assert.equal(pauses, 2);
+  for (const attempts of [0, -1, 1.5, 31, NaN]) await assert.rejects(waitForRecoveryObjectReady(() => true, async () => {}, attempts), /bounded/);
+});
+
+function fixtures() {
+  const proof = (jobId: string, outputDigest: string, attempt: number) => ({ contract: 'orphic.local-stack-storage-proof.v1', tenantId: 'pilot-huron-south', jobId, outputDigest, attempt, state: 'succeeded', imageDigest: images.node, encryptedMagic: 'IDPOBJ01', authenticatedDecryption: true, outboxPublications: 1, journalPublications: 1, admission: 'UNADMITTED' });
+  const first = proof('first-real-job', digest('d'), 1), recovered = proof('recovered-real-job', digest('e'), 2);
+  const jobs = actualRecoveryJobIdentities(first, recovered, images);
+  const encryption = { contract: 'pilot.encrypted-backup.v1', algorithm: 'aes-256-gcm', ciphertextSha256: digest('f'), plaintextSha256: digest('0') };
+  const receipt = { contract: 'pilot.restore-rehearsal.v6', generatedAt: '2026-10-28T00:00:00.000Z', result: 'passed', sourceCommit: lock.source.commit, imageLockSha256: lockHash, images, sourceDirty: false, sourceUnchangedAtCompletion: true,
+    schemaVersion: '0012', postgresTables: 35, databaseOwner: 'pilot_admin', databaseAclsPreserved: true, sourceRoleCredentialsRestored: false,
+    databaseValidation: { contract: 'pilot.postgres-restore.v4', result: 'passed', schemaVersion: '0012', scaleRuntimeTables: 35, exactCatalogIdentities: 'passed', apiReviewerAclPreflight: 'passed', metricsAclPreflight: 'passed' },
+    computeResultObjectsVerified: true, journalReplayed: true, liveVolumesModified: false, generatedResourcesRemoved: true, admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false,
+    executionProvenance: 'CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT', archiveCiphertextSha256: encryption.ciphertextSha256, archivePlaintextSha256: encryption.plaintextSha256,
+    restoredComputeResults: [...jobs, { tenantId: 'pilot-huron-south', jobId: 'another-completed-job', outputDigest: digest('1') }], computeResults: 3 };
+  return { first, recovered, jobs, encryption, receipt };
+}
+
+test('actual recovery requires two distinct encrypted and published original worker storage proofs', () => {
+  const f = fixtures(); assert.equal(f.jobs.length, 2);
+  for (const changed of [{ authenticatedDecryption: false }, { outboxPublications: 0 }, { journalPublications: 2 }, { state: 'queued' }, { admission: 'ADMITTED' }, { imageDigest: images.postgres }, { outputDigest: 'not-a-digest' }]) {
+    assert.throws(() => actualRecoveryJobIdentities({ ...f.first, ...changed }, f.recovered, images));
+  }
+  assert.throws(() => actualRecoveryJobIdentities(f.first, { ...f.first, attempt: 2 }, images), /distinct/);
+  assert.throws(() => actualRecoveryJobIdentities(f.first, { ...f.recovered, attempt: 1 }, images));
+});
+
+test('v6 correlation matches both original tenant/job/output tuples while allowing other restored jobs', () => {
+  const f = fixtures(), matched = correlateImageJobRestore(f.receipt, f.jobs, lock, lockHash, f.encryption);
+  assert.equal(matched.length, 2); assert.ok(matched.every(job => job.restoredIdentityAndDigestMatched));
+  for (const field of ['tenantId', 'jobId', 'outputDigest'] as const) {
+    const receipt = structuredClone(f.receipt); receipt.restoredComputeResults[1][field] = field === 'outputDigest' ? digest('1') : 'foreign';
+    assert.throws(() => correlateImageJobRestore(receipt, f.jobs, lock, lockHash, f.encryption), /Both original worker job/);
+  }
+  const duplicate = structuredClone(f.receipt); duplicate.restoredComputeResults.push(f.jobs[0]); duplicate.computeResults++;
+  assert.throws(() => correlateImageJobRestore(duplicate, f.jobs, lock, lockHash, f.encryption), /exactly once/);
+  assert.throws(() => correlateImageJobRestore(f.receipt, [], lock, lockHash, f.encryption), /both be correlated/);
+});
+
+test('restored identities alone cannot bypass source/image/archive/ACL/journal and cleanup custody', () => {
+  const f = fixtures();
+  for (const changed of [{ contract: 'pilot.restore-rehearsal.v5' }, { sourceCommit: 'b'.repeat(40) }, { imageLockSha256: digest('d') }, { images: { ...images, node: images.postgres } }, { sourceDirty: true }, { sourceUnchangedAtCompletion: false }, { schemaVersion: '0011' }, { postgresTables: 34 }, { databaseAclsPreserved: false }, { sourceRoleCredentialsRestored: true }, { computeResultObjectsVerified: false }, { journalReplayed: false }, { generatedResourcesRemoved: false }, { archiveCiphertextSha256: digest('2') }, { archivePlaintextSha256: digest('3') }, { productionAuthorized: true }, { physicalActionAuthorized: true }, { executionProvenance: 'SOLVER_EXECUTED' }]) {
+    assert.throws(() => correlateImageJobRestore({ ...f.receipt, ...changed }, f.jobs, lock, lockHash, f.encryption));
+  }
+  assert.throws(() => correlateImageJobRestore({ ...f.receipt, databaseValidation: { ...f.receipt.databaseValidation, metricsAclPreflight: 'failed' } }, f.jobs, lock, lockHash, f.encryption));
+});
+
+test('checkpoint SQL comes from the selected backup producer and preserves shell quote semantics', () => {
+  const script = fs.readFileSync(new URL('../../platform/industrial-data-platform/scripts/pilot-backup.sh', import.meta.url), 'utf8');
+  const start = script.indexOf('checkpoint_sql="'), end = script.indexOf('\n\ncapture_checkpoint()', start);
+  assert.ok(start >= 0 && end > start);
+  const expected = execFileSync('bash', ['-c', `${script.slice(start, end)}\nprintf '%s' "$checkpoint_sql"`], { encoding: 'utf8' });
+  assert.equal(selectedBackupCheckpointSql(script).trim(), expected.trim());
+  assert.throws(() => selectedBackupCheckpointSql('checkpoint_sql="\n$(unexpected-command)"\n\ncapture_checkpoint()'), /literal/);
+});

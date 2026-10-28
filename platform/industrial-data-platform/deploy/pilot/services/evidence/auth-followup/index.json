@@ -1,0 +1,187 @@
+{
+  "contract": "orphic.auxiliary-auth-retained-evidence.v1",
+  "authCommit": "9de92eebe3e59be69110cd91b1d0670d1f18e5c5",
+  "baselineCommits": [
+    "0e3a420",
+    "600d7cbe4ec451a48eb7dabc6b1a26ef6023ddce"
+  ],
+  "reviewSha256": "83c664965e8ea025bfbbe16bfc8a4b1beab3a969a55113e8de5aca89420ef853",
+  "baselineFileCount": 719,
+  "baselineInventorySha256": "2266d56346e398f098826d0837dccc60dc07eb17bcfe78961e10c3b5afb5db2a",
+  "authFileCount": 5,
+  "authInventorySha256": "f1c1257f9aa58810f9ffbcdcd991a4ba1c2e08ff539cc2350ee7458ec9412412",
+  "artifacts": [
+    {
+      "originalPath": "/tmp/orphic-auth-independent-go-tests.log",
+      "path": "orphic-auth-independent-go-tests.log",
+      "sha256": "aeddcc4c8bfe6d1d12b0f5d14bb57244fc1ad7ebbea19be34ae4f571422d4e3b",
+      "bytes": 4551,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-auth-independent-node-tests.log",
+      "path": "orphic-auth-independent-node-tests.log",
+      "sha256": "4f162b87d60f049c3abe6a6b71b7b67a17389525ae58ba07e6042703e87c4539",
+      "bytes": 683,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-auth-independent-probe.log",
+      "path": "orphic-auth-independent-probe.log",
+      "sha256": "1ce4e52d3b058ec13ded2290e99cb4180a58ab584a1f826ccdbd0c61aee6b679",
+      "bytes": 1034,
+      "role": "independent pure-fixture summary"
+    },
+    {
+      "originalPath": "/tmp/orphic-auth-independent-probe.py",
+      "path": "orphic-auth-independent-probe.py",
+      "sha256": "c4f1839077abb6df0658a0cfa7d994ede327fca9530d02299123e49c0ed9260c",
+      "bytes": 8123,
+      "role": "independent pure-fixture runner, retained without execution"
+    },
+    {
+      "originalPath": "/tmp/orphic-auth-independent-pure-evidence.json",
+      "path": "orphic-auth-independent-pure-evidence.json",
+      "sha256": "a59db77bb7c1476c2bf31afecb2acaf8257d3a79ad0f0a212ba0d4e02a16151f",
+      "bytes": 1090,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-auth-independent-review.json",
+      "path": "orphic-auth-independent-review.json",
+      "sha256": "83c664965e8ea025bfbbe16bfc8a4b1beab3a969a55113e8de5aca89420ef853",
+      "bytes": 6445,
+      "role": "independent auth review"
+    },
+    {
+      "originalPath": "/tmp/orphic-aux-independent-review.json",
+      "path": "orphic-aux-independent-review.json",
+      "sha256": "73b872a36a335725bbe4debafc1ba4a79f9341d51a1f7d22184f4b6b3beeba1b",
+      "bytes": 16665,
+      "role": "original 719-file independent baseline review, historical anchor"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/auth-followup-proof.json",
+      "path": "auth-followup-proof.json",
+      "sha256": "8fb2dc476a3d62c7368e3c24017b3f0874b2909f884e951e3a733a1cc006fd1c",
+      "bytes": 5828,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/auth-lifecycle-profiles.log",
+      "path": "auth-lifecycle-profiles.log",
+      "sha256": "1481d86ca643519bf7b2a0075e68c2634e20fa8433e2a332c79eac93d35bdb4a",
+      "bytes": 112,
+      "role": "author lifecycle runner log"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/auth-lifecycle-profiles.py",
+      "path": "auth-lifecycle-profiles.py",
+      "sha256": "d9ac53b30a224e84919e622b6310d25551884fad19906c749676471d5f012dfb",
+      "bytes": 2397,
+      "role": "author lifecycle runner, retained without execution"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/auth-probe-cache-proof.json",
+      "path": "auth-probe-cache-proof.json",
+      "sha256": "05270cb6534792c7af0c53d5e760be74567b6ed6df3a38a1973047a46908566e",
+      "bytes": 481,
+      "role": "author probe cache identity"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/auth-volume-lifecycle.json",
+      "path": "auth-volume-lifecycle.json",
+      "sha256": "6304ef84701e6caa79d329144d6c5ae536e6db7326be6f0995d97983a07f553a",
+      "bytes": 13385,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/fixed-probe-auth-unit-tests.log",
+      "path": "fixed-probe-auth-unit-tests.log",
+      "sha256": "c6bae5a547f11004c1d8f56ec57927f83c0d15b6bda07cb834951f7362146911",
+      "bytes": 1475,
+      "role": "author Go probe unit tests"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/metrics-auth-lifecycle-qualified.json",
+      "path": "metrics-auth-lifecycle-qualified.json",
+      "sha256": "9bab0eab72d88e423e3414b63bc91bc33c2bf3076e64d04ae9c6b699b7575c05",
+      "bytes": 4895,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/object-auth-lifecycle-qualified.json",
+      "path": "object-auth-lifecycle-qualified.json",
+      "sha256": "73903b4713443817f97c82789f979e394da25ffba7cf5f45f767f2db3e42acf3",
+      "bytes": 5295,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/postgres-auth-lifecycle-qualified.json",
+      "path": "postgres-auth-lifecycle-qualified.json",
+      "sha256": "87901b54077b4b5b44e888b68cf0f46651efd2360e04609561ca3224e7863bee",
+      "bytes": 2564,
+      "role": "hash-cited auth evidence"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/reviewed-git-byte-custody.json",
+      "path": "reviewed-git-byte-custody.json",
+      "sha256": "286fa90da9cbfc51ee7a6117ca525a5fe97eb48fe0eac7b6bf7be66b1f4f4252",
+      "bytes": 474,
+      "role": "exact Git byte-custody correction anchor"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/services-source-final-freeze.json",
+      "path": "services-source-final-freeze.json",
+      "sha256": "0638fbf0e50860e81707e4cb9567aafcf652c1700e34ab0e2695c10891f486f4",
+      "bytes": 164878,
+      "role": "original 719-file source freeze, preserved unchanged"
+    },
+    {
+      "originalPath": "/tmp/orphic-seaweed-security-repair/verifier-auth-tests.log",
+      "path": "verifier-auth-tests.log",
+      "sha256": "f190812b92ee2d53c05e29a79ae6c4909acba37f91035ad239537304623d55fe",
+      "bytes": 683,
+      "role": "author verifier unit tests"
+    },
+    {
+      "originalPath": null,
+      "path": "auth-source-freeze.json",
+      "sha256": "a2dd4b02c479b9ead3ca2a52e907107f410ec6fe3cbc02ab15480dd9b0e7a900",
+      "bytes": 1729,
+      "role": "separate five-file auth inventory derived verbatim from author reviewed changedFiles; validated against Git commit"
+    }
+  ],
+  "preservation": [
+    "All artifacts with an originalPath are exact byte copies; embedded temporary paths remain unchanged and are mapped by this index.",
+    "The original 719-file freeze is historical and unchanged. The separate five-file auth freeze describes only commit 9de92ee. Evidence additions are outside both inventories.",
+    "The 600d7cb correction preserves all original reviewed source/notice bytes in Git and adds .gitattributes.",
+    "All eight artifactSha256 entries cited by the independent auth report are retained and checked."
+  ],
+  "attribution": [
+    "Author executed the three actual image profiles and observed 73 volumes before and after, with no additions or removals.",
+    "Reviewer executed independent pure fixtures and verifier tests; no reviewer Docker/database/scanner execution is claimed.",
+    "Fixture runner copies are historical evidence only; this retention step executed no tests, application binaries, Docker, or scans."
+  ],
+  "unchangedImageIds": {
+    "postgres": "sha256:60150e177955ef3cc628f25453639c7f373887c44583f84f7d1010b9304a7743",
+    "object": "sha256:cb97cea0578361f0fa0424197136830b2da2860565b605e4b4890205fd926f3d",
+    "metrics": "sha256:c411dfa1e6cde84b04b48c5ee5f2f8819e365492ed6feb8ae108974b1df5ae1d"
+  },
+  "scanReuse": {
+    "directory": "/tmp/orphic-aux-patched-scans-nucbey87",
+    "reason": "All application image IDs and qualified application payload bytes unchanged; only transient test-only probe/source and verifier configuration changed.",
+    "high": 0,
+    "critical": 0
+  },
+  "excludedReproducibleCache": [
+    "The test-only probe executable is identified by its exact SHA-256, verified SDK identity and retained build metadata; executable/cache copies are not committed.",
+    "Prior unchanged scan directory remains referenced by original path; no new scan or image qualification is claimed."
+  ],
+  "limits": [
+    "No actual Docker/database/scanner execution by reviewer",
+    "Physical valid-key wrong-bucket403 was not exercised or claimed; scope definition reviewed against unchanged upstream exact-bucket semantics",
+    "Does not qualify production R2 IAM, real credentials, source rights or whole application",
+    "Canonical Compose and real secret generation belong to the separate parent integration"
+  ]
+}

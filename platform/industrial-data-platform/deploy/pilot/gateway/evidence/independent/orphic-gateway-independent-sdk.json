@@ -1,0 +1,12 @@
+{
+  "contextPath": "/tmp/orphic-service-go1.26.10-ccfe7ae822d2",
+  "goVersion": "go1.26.10",
+  "archiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+  "fileManifestSha256": "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12",
+  "fileCount": 15045,
+  "contract": "pilot.gateway-independent-sdk-verification.v1",
+  "helperSha256": "98cc716f900ac4bcb38829f50cc8afcf5e72328992ea80c7d2ed08351e45e2ba",
+  "actualSDKCompilerExecution": false,
+  "networkUsed": false,
+  "dockerUsed": false
+}

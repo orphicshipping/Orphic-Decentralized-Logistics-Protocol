@@ -1,0 +1,46 @@
+{
+  "src/pilot/local-release-attestation.ts": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/src/pilot/local-release-attestation.ts",
+    "sha256": "95a1db0fbca1320e0c10fd3c7b0a5a95415000a771076633a1b3988f3b273f08"
+  },
+  "scripts/seal-local-release.ts": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/scripts/seal-local-release.ts",
+    "sha256": "cd5e4e47df012090636989c2a85e006b144a2ea025bbc31064f233c5a74be5db"
+  },
+  "tests/local-release-attestation.test.ts": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/tests/local-release-attestation.test.ts",
+    "sha256": "119adf15bc209e0099e9cfd43713cc0e1a90c14cdca6d53b8cd83730461aaee8"
+  },
+  "docs/local-release-attestation.md": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/docs/local-release-attestation.md",
+    "sha256": "abe60f13f680e3c5c5539dab02d50fda777699723fcf4d4e418fb806411cca9a"
+  },
+  "src/foundation/canonical.ts": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/src/foundation/canonical.ts",
+    "sha256": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b"
+  },
+  "src/pilot/strict-json.ts": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/src/pilot/strict-json.ts",
+    "sha256": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514"
+  },
+  "src/pilot/release-source.ts": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/src/pilot/release-source.ts",
+    "sha256": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0"
+  },
+  "src/pilot/release-artifacts.ts": {
+    "origin": "/workspace/orphic-release-attestation/platform/industrial-data-platform/src/pilot/release-artifacts.ts",
+    "sha256": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916"
+  },
+  "src/pilot/image-scan-report.ts": {
+    "origin": "/workspace/orphic-release-gates/platform/industrial-data-platform/src/pilot/image-scan-report.ts",
+    "sha256": "b94cfc0bb4163c0be16273c4167e0c1d3da5182c5b9f9a148ded360425071ed8"
+  },
+  "src/pilot/release-inventory.ts": {
+    "origin": "/workspace/orphic-release-gates/platform/industrial-data-platform/src/pilot/release-inventory.ts",
+    "sha256": "74e0e1fdef96ff98bc113229daff16a2f2c966f8a6ce9db80d614679c7df2597"
+  },
+  "src/pilot/release-image-map.ts": {
+    "origin": "/workspace/orphic-release-gates/platform/industrial-data-platform/src/pilot/release-image-map.ts",
+    "sha256": "f3dd5437c180d20cd2811f35620f8842cdaf04c5786c587195c4d8774540ba2c"
+  }
+}

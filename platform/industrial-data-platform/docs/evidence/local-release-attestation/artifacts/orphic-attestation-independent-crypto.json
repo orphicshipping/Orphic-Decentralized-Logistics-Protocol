@@ -1,0 +1,45 @@
+{
+  "contract": "independent.attestation-crypto-probes.v1",
+  "passed": true,
+  "publicTrustRefusals": 2,
+  "validSignatureReconstructionRefusals": 4,
+  "results": [
+    {
+      "case": "different signing key same claimed fingerprint",
+      "rejected": true
+    },
+    {
+      "case": "different signing key different fingerprint",
+      "rejected": true
+    },
+    {
+      "case": "trusted signer production grant",
+      "rejected": true
+    },
+    {
+      "case": "trusted signer physical grant",
+      "rejected": true
+    },
+    {
+      "case": "trusted signer false closure",
+      "rejected": true
+    },
+    {
+      "case": "trusted signer altered application source",
+      "rejected": true
+    },
+    {
+      "case": "unknown envelope field",
+      "rejected": true
+    },
+    {
+      "case": "canonical object ordering and envelope whitespace",
+      "accepted": true
+    },
+    {
+      "case": "actual CLI verifies external anchor and preserves limited authority",
+      "accepted": true
+    }
+  ],
+  "scope": "REAL_ED25519_AND_CLI_ON_SYNTHETIC_UNIT_RECEIPTS_ONLY"
+}

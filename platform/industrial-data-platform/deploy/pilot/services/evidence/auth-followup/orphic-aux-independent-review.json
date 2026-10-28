@@ -1,0 +1,309 @@
+{
+  "contract": "orphic.auxiliary-independent-review.v1",
+  "recordedAt": "2026-10-28T10:23:22.191112+00:00",
+  "scope": "Independent read-only source and retained-receipt review. No Docker, database, external-network or scanner execution. Bounded local C/Go test-helper fixtures and pure/cache/archive/ELF/report checks only.",
+  "originalAuthorFreeze": {
+    "path": "/tmp/orphic-seaweed-security-repair/services-source-freeze.json",
+    "sha256": "3390195487fd25acaae8593d45e8aab3a884be3f6673c1d6a27adadb9ee6017b",
+    "files": 712,
+    "qualification": "Historical before verifier containment repairs; final source freeze pending."
+  },
+  "findings": [
+    {
+      "id": "AUX-R1",
+      "severity": "medium",
+      "confidence": "high",
+      "issue": "Verification copy/client containers can allocate inherited anonymousvolumes, while oldcleanup rm-f omitted --volumes.",
+      "location": "verify-image.mjs ownedcontainer lifecycle",
+      "status": "resolved-on-final-frozen-source",
+      "direction": "Override declaredVOLUME paths with boundedtmpfs; track ownedanonymousvolume IDs, removeownedcontainerswith--volumes, verifyabsence.",
+      "historicalReceiptImpact": "Oldreceipts claim containers/private directory removal only; no falsevolumeabsence claim.",
+      "verification": "Independent lifecycle source review and declared-volume negative tests; author fresh3role receipts all passed with exact73before=73after, no added/removed volumes, zero anonymous volumes, PG data path observed as tmpfs. Actual Docker actions attributed to author."
+    },
+    {
+      "id": "AUX-R2",
+      "severity": "medium",
+      "confidence": "high",
+      "issue": "Docker copy/archive/read had no stream/expanded/workspace/per-file bounds beforehash refusal.",
+      "location": "verify-image.mjs copied/extractCopiedArchive/read",
+      "status": "resolved-on-final-frozen-source",
+      "reproduction": "/tmp/orphic-aux-independent-copy-bound-evidence.json",
+      "evidence": "Actualoldextractor accepted10,240byte sparsetar\u21925GiBlogicalfile,0allocatedpayloadbytes; no contentsread orresourceexhaustion.",
+      "direction": "Bound stream, membercount/type/path/expanded/workspace sizes beforeextraction and bound file reads.",
+      "fixedEvidence": "/tmp/orphic-aux-independent-copy-fixed-evidence.json",
+      "verification": "Independent original sparse reproduction now rejected before destination creation; new copied-archive path/type/link/special/sparse/duplicate/expanded-size tests pass; bounded stream/workspace/read logic inspected."
+    },
+    {
+      "id": "AUX-R3",
+      "severity": "low",
+      "confidence": "high",
+      "issue": "License collector unconditional cleanup deletes preexisting deterministic.partial when transport fails before this invocation creates it.",
+      "location": "collect-go-licenses.py module_zip",
+      "status": "resolved-on-final-frozen-source",
+      "evidence": "/tmp/orphic-aux-independent-license-partial-evidence.json",
+      "direction": "Use unique owned same-directory staging file and unlink only that invocation-owned path.",
+      "verification": "Independent mocked-transport reproduction now preserves preexisting.partial and leaves no owned staging file; source uses unique NamedTemporaryFile; regression test passes."
+    }
+  ],
+  "independentResults": {
+    "pythonTests": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-aux-independent-final-python-tests.log"
+    },
+    "nodeVerifierTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-aux-independent-final-verifier-tests.log"
+    },
+    "verifiedCaches": {
+      "sdkFiles": 15045,
+      "patchedSourceFiles": 4385,
+      "compilerApks": 16,
+      "qualifiedArtifactHash": "0cc3eb415a7be8ab4bb627318c06b741dd6a6f8aca9e4586338f8b0a9086ceb0"
+    },
+    "originalArchive": {
+      "bytes": 81877286,
+      "files": 4385,
+      "members": 4985,
+      "expandedBytes": 180664751,
+      "linksOrSpecialFiles": 0,
+      "allFileHashesMatched": true
+    },
+    "sourcePatch": {
+      "exactFiles": 3,
+      "appliedInOwnedTemporaryDirectory": true,
+      "matchesRetainedReplacements": true
+    },
+    "actualCachedObjectBinary": {
+      "bytes": 228647497,
+      "format": "ELF64/LSB/AMD64/static",
+      "goVersion": "go1.26.10",
+      "modules": 243,
+      "onlyModuleChange": "github.com/go-jose/go-jose/v4 v4.1.5\u2192v4.1.6"
+    },
+    "retainedLicenseFiles": {
+      "object": 321,
+      "metrics": 329,
+      "postgres": 7,
+      "allHashesAndModuleCensusesMatched": true
+    },
+    "retainedScans": {
+      "scanner": "Trivy0.76.1",
+      "roles": 4,
+      "high": 0,
+      "critical": 0,
+      "cycloneDx": "1.7",
+      "reportHashesAndSameBeforeAfterDbIdentityMatched": true,
+      "negativeReportMutationsRejected": 12,
+      "validatorSourceHashMatchedHistoricalProof": true,
+      "freshScannerExecuted": false
+    },
+    "fixedProbeGoTests": {
+      "groupsPassed": 5,
+      "negativeHttpSubcasesPassed": 5,
+      "log": "/tmp/orphic-aux-independent-final-probe-tests.log",
+      "execution": "Test-only helper fixtures executed on host using previously byte-verified Go1.26.10 SDK,2workers, no module network; Seaweed/application binaries not executed by reviewer."
+    },
+    "fixedProbeCache": {
+      "artifact": "/tmp/orphic-aux-independent-http-probe-cache.json",
+      "binarySha256": "bea1b11faeac2279055395a36a7cf9a52e93c03d38c1f2c9700067fb2552b9e2",
+      "bytes": 6160546,
+      "format": "ELF64/LSB/AMD64/static",
+      "linkedThirdPartyModules": 0,
+      "primaryParserStillRequiresDependencies": true
+    }
+  },
+  "sourceReview": {
+    "archiveAndModuleInputsAuthenticatedBeforeUse": true,
+    "sdkAllFilesCheckedBeforeGoToolExecution": true,
+    "sourceAndBuildCachesRejectChangedExtraAndLinkedFiles": true,
+    "goApplicationSourceNotExecutedOnHostByBuildHelper": true,
+    "selectedTestsCompiledHostExecutedIsolatedAsDeclared": true,
+    "objectInternalSecurityPatchClearlyIdentified": true,
+    "metricsOriginalDirtyVcsDeclarationPreserved": true,
+    "postgresOriginalOsAndPostgresBytesKeptWithExplicitGosuRebuild": true,
+    "licenseCustodyEngineeringScopeNotLegalOpinion": true,
+    "noCveIgnorePolicyIntroduced": true
+  },
+  "artifactSha256": {
+    "/tmp/orphic-aux-independent-python-tests.log": "f609d956649c7cb81b859cd5edfecde036dfdfdb0be44b4ab9a53ed783c3400f",
+    "/tmp/orphic-aux-independent-verifier-tests.log": "021b57a691e6aede8eb8c206e03312e21492bd76d2e4042437abcc860cdcd7c3",
+    "/tmp/orphic-aux-independent-cache-evidence.json": "63c4061956426d46094a3aa458cc2608cd12ffef51bdc4d66007fc1783c01fd8",
+    "/tmp/orphic-aux-independent-binary-evidence.json": "d91c6c004269a7faee06f54554e5ebae27b7574b2a61e5ef25506f48f70983d3",
+    "/tmp/orphic-aux-independent-scan-evidence.json": "475f19a66eb6cfcdf62f3b101fde57a657af0b6712728b9551d30fe9a8194015",
+    "/tmp/orphic-aux-independent-patch-evidence.json": "b54c850d461e4768e590663b5a60cf510ce44e2845c922053b59981d3f072f3d",
+    "/tmp/orphic-aux-independent-archive-evidence.json": "910740fa1f480ff2446b7e995da2afe49239c00d13f4d681f80583b85dd3e482",
+    "/tmp/orphic-aux-independent-copy-bound-evidence.json": "ddd6139bfa384d3ef2aef484200fdb922b6c4fd578943baf6469bab3adc1f7bf",
+    "/tmp/orphic-aux-independent-copy-fixed-evidence.json": "5c56398e6037521c761d80120fd80f83cdaff95ede3285c02d2dcb34a5092150",
+    "/tmp/orphic-aux-independent-license-partial-evidence.json": "95e5b61fc07211f479388b62dfdaa49a6fd04af166f81c4b833bef31f1e0a940",
+    "/tmp/orphic-aux-independent-scan-runner-evidence.json": "1bd9c17ae797d6ff45bf46e4a92fddac0fcea67dfc566be2c605c6fb1a0e160f",
+    "/tmp/orphic-aux-independent-final-python-tests.log": "58c1a571a6aa760f9f51cfd9f064405cdf0c672e746bb372f2828813a6ca8df7",
+    "/tmp/orphic-aux-independent-final-verifier-tests.log": "4a9b8c43af9ad54b2090496eefc49981d27ed35fe4e2a68054c268f5eb651200",
+    "/tmp/orphic-aux-independent-final-probe-tests.log": "1ac436d7851b80c53112a83e7bdf417835e58130d7eb4ba4a14b874e88362dbf",
+    "/tmp/orphic-aux-independent-license-partial-fixed-evidence.json": "50806c646dd59c361b62409a8611fec8f05ccc317731cdbf6a3c36240647c9a2",
+    "/tmp/orphic-aux-independent-http-probe-cache.json": "e0d1fc8622cbb65b00dffcd257995cddf8fa6ed8c26e6b1c5c28e0dd278672fa",
+    "/tmp/orphic-aux-independent-final-receipt-evidence.json": "a71373c739b9e87404cbf067d9caeb54134f603396706e34ccc8a6eef832f39d",
+    "/tmp/orphic-seaweed-security-repair/services-source-final-freeze.json": "0638fbf0e50860e81707e4cb9567aafcf652c1700e34ab0e2695c10891f486f4",
+    "/tmp/orphic-seaweed-security-repair/final-volume-lifecycle.json": "e90763b2379a51f23f0213dd3ae4c0ad8e498125142c907802151bdcd4a3f579",
+    "/tmp/orphic-aux-patched-scans-nucbey87/producer-policy-binding.json": "dc0f103de59d249b0cfb6d193ab732af9cac37c726ac4bb6b0db037bde8923f6"
+  },
+  "verdict": "PASS in independent frozen-source/pure/cache/retained-report scope; all3findings resolved. Full clean-source release and production remain NO-GO.",
+  "productionAuthorized": false,
+  "standing": "UNADMITTED",
+  "limitations": [
+    "Four exact diagnostic prototype image IDs and source custody only; no clean-source eleven-image releasequalification",
+    "No reviewerDocker/image execution or sourcebuild reproduction; existingauthorruntime/build proof is separatelyattributed",
+    "No fullapplication/authenticatedS3/productionidentity/source-rights/equipment/model/hardware qualification",
+    "Old0.67 reports and blockedoldvendorHIGH remain historical and were not rewritten"
+  ],
+  "updatedAt": "2026-10-28T10:50:35.379329+00:00",
+  "retainedScanRunner": {
+    "path": "/tmp/orphic-seaweed-security-repair/scan-patched-images.py",
+    "sha256": "6b456986dd339cabaf010024626c0a416deb7e40937207cf575a9390bc76cd5b",
+    "ignoreFile": "/dev/null",
+    "ignoreUnfixed": false,
+    "network": "none",
+    "offline": true,
+    "derivativeSourceChangesIndependentlyChecked": "Only object imageID and reportdirectoryprefix differ from earlier retained runner; executionassociation attributed to author."
+  },
+  "finalSourceFreeze": {
+    "path": "/tmp/orphic-seaweed-security-repair/services-source-final-freeze.json",
+    "fileSha256": "0638fbf0e50860e81707e4cb9567aafcf652c1700e34ab0e2695c10891f486f4",
+    "inventorySha256": "2266d56346e398f098826d0837dccc60dc07eb17bcfe78961e10c3b5afb5db2a",
+    "fileCount": 719,
+    "allHashesAndSizesIndependentlyMatched": true,
+    "sourceProvenanceSha256": "a4e527c08d42009e405f32cd3c5d0f3d143b9d3d24fd7de8ef7ab08d23215270"
+  },
+  "criticalSourceSha256": {
+    "verify-image.mjs": "590b4233d2471ae5e6bbc8c7b2dbbcd27dc84ad22966e77bf1ca270958015201",
+    "bounded-image-copy.py": "d65c36b2e8618fbf0193979760eb2b4e21d81418fdd323b9c2e79d0a997d8f32",
+    "collect-go-licenses.py": "5a08ea99a3d7c4ccb1b8542c56ab54375129f58de8a2f865f32f0f129d6ad7ea",
+    "elf.mjs": "b463757b5de663557e5fc84959cc43068f7d735a80c6619e2d76bbeeea0d1086",
+    "ensure-go-sdk.py": "98cc716f900ac4bcb38829f50cc8afcf5e72328992ea80c7d2ed08351e45e2ba",
+    "ensure-health-compiler.py": "3f879ec8880a4cf04aa4cdccaf4291be3bb5f2f3a3217f3dec604dcb9fdf2ddf",
+    "ensure-seaweed-source.py": "b786bd5b6f4e7bc5059c93bcfa6ca98437e8c770e8fa7d26553d5b67bd18a517",
+    "ensure-seaweed-build.py": "ad996ef92ef6b0d0d688b5bff91c38780d0c60d7cc04bd6d17dd2f033fb61288",
+    "ensure-http-probe.py": "51b153662edc23ce6d387a3a79b6b73ff6bb795ac0904ef3088d1aa458baee58",
+    "http-probe/main.go": "02424062df0d0c37e00a3b318aaa88f06449caf9b0cd200b8d5dc576ed2d40e9",
+    "http-probe/main_test.go": "75a36b94385fbf5e8817502e3e8ba8ab2ca449450b8fa6184ca5aff9822ee244",
+    "http-probe/build.json": "bb9c9238e6cef3121fde08213b20ca75d23c60d2e4f38236811e1a2b1989acbd",
+    "test_image_copy.py": "c81ac484bd30681c457162dbefdfd40967e032d10c7524a8d69c2335ccf6a27f",
+    "verify-image.test.mjs": "401c7167da678189312c5bba69c4053322bbb04c0afd26d2c15cd8800a187897",
+    "Dockerfile.postgres": "df5f8a9aef451d894a17c4b67ce12697bf887f35b9e504838dba15afe7d0b7a3",
+    "Dockerfile.object": "10204ac8a54dfc5a4c897ae5fd8cd1d18522ff31c094db161e8037b94234c092",
+    "Dockerfile.metrics": "520a73e1e649419f987ada638501b7e50fc89eea95656370f3f2d3485b0ba9d6",
+    "provenance.json": "a4e527c08d42009e405f32cd3c5d0f3d143b9d3d24fd7de8ef7ab08d23215270"
+  },
+  "authorFinalRuntimeEvidence": {
+    "attribution": "Executed by runtime_payload_recovery; independently inspected receipt field bindings and hashes only. No Docker or database actions by this reviewer.",
+    "receiptReview": "/tmp/orphic-aux-independent-final-receipt-evidence.json",
+    "profiles": {
+      "postgres": {
+        "imageId": "sha256:60150e177955ef3cc628f25453639c7f373887c44583f84f7d1010b9304a7743",
+        "receipt": "/tmp/orphic-seaweed-security-repair/postgres-final-lifecycle-qualified.json",
+        "sha256": "8840deef378436d9aa30fade5a28a685b44e09a3d476be735266231f5a000a21",
+        "cleanup": {
+          "ownedContainersRemoved": true,
+          "privateDirectoryRemoved": true,
+          "declaredImageVolumesOverriddenWithTmpfs": [
+            "/var/lib/postgresql/data"
+          ],
+          "ownedAnonymousVolumesRecorded": [],
+          "ownedAnonymousVolumesRemoved": true,
+          "mountSnapshots": [
+            {
+              "name": "orphic-services-verify-10545bd3f3e48f657c-copy",
+              "anonymousVolumes": [],
+              "tmpfs": [
+                "/var/lib/postgresql/data"
+              ]
+            }
+          ]
+        },
+        "runtimeScope": "Author-executed fresh bounded profile, independently inspected receipt fields; no Docker by reviewer."
+      },
+      "object": {
+        "imageId": "sha256:cb97cea0578361f0fa0424197136830b2da2860565b605e4b4890205fd926f3d",
+        "receipt": "/tmp/orphic-seaweed-security-repair/object-final-lifecycle-qualified.json",
+        "sha256": "cfe784599cfae966370da44d25af7e74c0b29a9e11c2d06f6a05240e1da82010",
+        "cleanup": {
+          "ownedContainersRemoved": true,
+          "privateDirectoryRemoved": true,
+          "declaredImageVolumesOverriddenWithTmpfs": [],
+          "ownedAnonymousVolumesRecorded": [],
+          "ownedAnonymousVolumesRemoved": true,
+          "mountSnapshots": [
+            {
+              "name": "orphic-services-verify-1fd44162c637f89139-copy",
+              "anonymousVolumes": [],
+              "tmpfs": []
+            },
+            {
+              "name": "orphic-services-verify-1fd44162c637f89139-service",
+              "anonymousVolumes": [],
+              "tmpfs": [
+                "/data",
+                "/tmp"
+              ]
+            }
+          ]
+        },
+        "runtimeScope": "Author-executed fresh bounded profile, independently inspected receipt fields; no Docker by reviewer."
+      },
+      "metrics": {
+        "imageId": "sha256:c411dfa1e6cde84b04b48c5ee5f2f8819e365492ed6feb8ae108974b1df5ae1d",
+        "receipt": "/tmp/orphic-seaweed-security-repair/metrics-final-lifecycle-qualified.json",
+        "sha256": "3cf96b230235b12c8f407fb4b3837e591c450ff7342322b579c7516e61958abc",
+        "cleanup": {
+          "ownedContainersRemoved": true,
+          "privateDirectoryRemoved": true,
+          "declaredImageVolumesOverriddenWithTmpfs": [],
+          "ownedAnonymousVolumesRecorded": [],
+          "ownedAnonymousVolumesRemoved": true,
+          "mountSnapshots": [
+            {
+              "name": "orphic-services-verify-6513bef91861cf8ea3-copy",
+              "anonymousVolumes": [],
+              "tmpfs": []
+            },
+            {
+              "name": "orphic-services-verify-6513bef91861cf8ea3-service",
+              "anonymousVolumes": [],
+              "tmpfs": [
+                "/prometheus",
+                "/tmp"
+              ]
+            }
+          ]
+        },
+        "runtimeScope": "Author-executed fresh bounded profile, independently inspected receipt fields; no Docker by reviewer."
+      }
+    },
+    "volumeInventory": {
+      "beforeCount": 73,
+      "afterCount": 73,
+      "added": [],
+      "removed": []
+    },
+    "sourceFreezeMatches": true
+  },
+  "additionalContainmentReview": {
+    "sameCurrentImageTestProbeReplacesBlockedVendorClient": true,
+    "servicePlusClientCpuLimit": 2,
+    "serviceMemoryBytes": 536870912,
+    "servicePids": 128,
+    "probeMemoryBytes": 67108864,
+    "probePids": 32,
+    "probeNoProxyDnsCredentialsRedirectArbitraryDestination": true,
+    "fixedProbeHttpHeadersBytes": 8192,
+    "fixedProbeHttpBodyBytes": 65536,
+    "httpAggregateDeadlineSeconds": 70,
+    "copyEntryLimit": 4096,
+    "perCopyBytes": 301989888,
+    "workspaceBytes": 805306368,
+    "noRuntimeImageRecipeOrMainBinaryChangedByContainmentFixes": true
+  }
+}

@@ -7,8 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const APP_VERSION = 'v7.15.5-orphic.1';
+export const APP_VERSION = 'v7.15.5-orphic.2';
 export const GO_VERSION = 'go1.26.10';
+const JOSE_SUM = 'h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=';
 const NET_SUM = 'h1:79p50tfZlm0J9YfoDsSi639qSXNGVwEzOPLCxM2FsYU=';
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const insist = (condition, message) => { if (!condition) throw new Error(message); };
@@ -59,8 +60,8 @@ export function verifySource(sourceDirectory) {
     expected.add(file.path);
     insist(hash(regularBytes(sourceDirectory, file.path)) === file.sha256, `Source hash mismatch: ${file.path}`);
     if (file.disposition === 'unchanged-upstream') insist(file.upstreamSha256 === file.sha256, 'Unchanged upstream source record differs');
-    else if (file.disposition === 'modified-upstream') insist(['go.mod', 'go.sum'].includes(file.path) && /^[a-f0-9]{64}$/u.test(file.upstreamSha256), 'Undeclared upstream code modification');
-    else insist(file.disposition === 'orphic-regression' && file.path === 'pkg/sessions/persistence/orphic_cookie_secret_file_test.go' && file.upstreamSha256 === undefined, 'Unexpected local upstream source addition');
+    else if (file.disposition === 'modified-upstream') insist(['go.mod', 'go.sum', 'providers/logingov.go', 'providers/logingov_test.go'].includes(file.path) && /^[a-f0-9]{64}$/u.test(file.upstreamSha256), 'Undeclared upstream code modification');
+    else insist(file.disposition === 'orphic-regression' && ['pkg/sessions/persistence/orphic_cookie_secret_file_test.go', 'providers/orphic_jose_test.go'].includes(file.path) && file.upstreamSha256 === undefined, 'Unexpected local upstream source addition');
   }
   const actual = allFiles(sourceDirectory);
   insist(actual.length === expected.size && actual.every((name) => expected.has(name)), 'Source closure contains unrecorded files');
@@ -187,7 +188,14 @@ export function verifyContents(extracted, sourceDirectory) {
   const build = JSON.parse(rawBuild);
   insist(build.contract === 'orphic/oauth2-proxy-build/v1' && build.version === APP_VERSION && build.goVersion === GO_VERSION, 'Unexpected gateway build contract');
   insist(build.sourceManifestSha256 === custody.sha256 && build.binarySha256 === hash(binary), 'Binary or source provenance hash differs from actual content');
-  insist([custody.source.toolchain.image, ...(custody.source.toolchain.mirrors ?? [])].includes(build.goImage) && build.runtimeImage === custody.source.runtime.image, 'Gateway build base differs from its pinned source contract');
+  insist(build.runtimeImage === custody.source.runtime.image, 'Gateway runtime differs from its pinned source contract');
+  if (build.buildMethod === 'verified-sdk-host-compile; isolated-container-qualification') {
+    insist(build.goImage === undefined && build.sdkArchiveSha256 === custody.source.toolchain.officialSdkSha256 && build.sdkFileManifestSha256 === '432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12', 'Gateway host SDK differs from its verified source contract');
+    const profile = JSON.parse(fs.readFileSync(new URL('./build.json', import.meta.url), 'utf8'));
+    insist(profile.binarySha256 === hash(binary) && profile.sourceManifestSha256 === custody.sha256 && profile.buildManifestSha256 === hash(rawBuild), 'Gateway differs from the exact qualified prepared build');
+  } else {
+    insist(build.buildMethod === 'pinned-container-source-build' && [custody.source.toolchain.image, ...(custody.source.toolchain.mirrors ?? [])].includes(build.goImage), 'Gateway builder differs from its pinned source contract');
+  }
   const info = parseGoBinary(binary);
   insist(info.goVersion === GO_VERSION && info.settings.CGO_ENABLED === '0' && info.settings.GOARCH === 'amd64' && info.settings.GOOS === 'linux', 'Binary toolchain or static build settings differ');
   insist(build.cgoEnabled === '0' && build.elf === info.elf, 'Build manifest misstates the ELF target');
@@ -195,6 +203,8 @@ export function verifyContents(extracted, sourceDirectory) {
   const declared = build.modules?.map(({ path: modulePath, version, sum }) => ({ path: modulePath, version, sum })).sort((a, b) => a.path.localeCompare(b.path));
   insist(JSON.stringify(modules) === JSON.stringify(declared), 'Actual linked dependencies differ from build provenance');
   insist(modules.some((m) => m.path === 'golang.org/x/net' && m.version === 'v0.60.0' && m.sum === NET_SUM), 'Gateway lacks the checksum-bound patched x/net');
+  insist(modules.some((m) => m.path === 'github.com/go-jose/go-jose/v4' && m.version === 'v4.1.6' && m.sum === JOSE_SUM), 'Gateway lacks the checksum-bound patched go-jose/v4');
+  insist(!modules.some((m) => m.path === 'github.com/go-jose/go-jose/v3'), 'Gateway links unpatched go-jose/v3');
   insist(JSON.stringify(build.requiredFlags) === JSON.stringify(custody.source.requiredFlags), 'Required gateway flag contract differs');
   insist(Array.isArray(build.licenses) && build.licenses.length >= modules.length + 3 && build.licenses.length < 4096, 'Incomplete license custody');
   const licensePaths = new Set();

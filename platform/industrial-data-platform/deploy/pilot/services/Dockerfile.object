@@ -1,0 +1,47 @@
+# Context: platform/industrial-data-platform; named context health_compiler is
+# prepared by ensure-health-compiler.py. The signed, exact APK closure is build-only.
+ARG VENDOR_IMAGE=chrislusf/seaweedfs:latest@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860
+ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+FROM ${VENDOR_IMAGE} AS vendor
+FROM scratch AS health-source
+COPY deploy/pilot/services/health.c deploy/pilot/services/health-compiler.json deploy/pilot/services/health-compiler.sha256 /services/
+COPY deploy/pilot/services/licenses/health/ /services/licenses/health/
+FROM postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab AS health-builder
+RUN --mount=from=health-source,source=/services,target=/services,readonly \
+    --mount=from=health_compiler,source=/,target=/compiler,readonly \
+    set -eu; cd /compiler; \
+    sha256sum -c /services/health-compiler.sha256; \
+    apk add --no-cache --no-network --virtual .orphic-health-build-deps /compiler/*.apk; \
+    test "$(gcc -dumpfullversion)" = '15.2.0'; \
+    printf '%s  %s\n' 'c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f' '/services/health.c' | sha256sum -c -; \
+    mkdir -p /out/bin /out/share/orphic /out/share/licenses/health /out/data; \
+    gcc -std=c11 -Os -static -fno-ident -fno-asynchronous-unwind-tables \
+      -Wall -Wextra -Werror -Wl,--build-id=none -s /services/health.c -o /out/bin/orphic-http-health; \
+    binary_sha="$(sha256sum /out/bin/orphic-http-health | cut -d ' ' -f 1)"; \
+    printf '{"contract":"orphic.http-health-build.v1","sourceSha256":"c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f","compilerProfileSha256":"5ab766ccc254aef189f43e7f61f67053407f46e15bfd5415bea421b4521ab18d","compilerVersion":"15.2.0","muslVersion":"1.2.6-r3","static":true,"binarySha256":"%s"}\n' "$binary_sha" > /out/share/orphic/health-build.json; \
+    cp -R /services/licenses/health/. /out/share/licenses/health/; \
+    apk del --no-cache --no-network .orphic-health-build-deps; \
+    chmod -R a=rX /out; chmod 0555 /out/bin/orphic-http-health; chmod 0755 /out/data
+FROM ${RUNTIME_IMAGE} AS runtime
+COPY --from=health-builder /out/bin/orphic-http-health /usr/local/bin/orphic-http-health
+COPY --from=health-builder /out/share/orphic/health-build.json /usr/local/share/orphic/health-build.json
+COPY --from=health-builder /out/share/licenses/health /usr/local/share/licenses/health
+# The original filer configuration is retained; weed is an explicit internal
+# 4.50-orphic.1 source build with the JOSE 4.1.6 security repair.
+COPY --from=vendor /etc/seaweedfs/filer.toml /etc/seaweedfs/filer.toml
+COPY --from=seaweed_build /share/licenses/object/ /usr/local/share/licenses/object/
+COPY --from=seaweed_build /share/orphic/ /usr/local/share/orphic/
+COPY --from=health-builder --chown=1000:1000 /out/data /data
+ENV GODEBUG=fips140=on
+WORKDIR /data
+COPY --from=seaweed_build --chmod=0555 /bin/weed /usr/bin/weed
+USER 1000:1000
+LABEL io.orphic.service.role="object" \
+      org.opencontainers.image.version="4.50-orphic.1" \
+      io.orphic.seaweed.vendor-source-modified="true" \
+      io.orphic.seaweed.upstream="ec8f9793502c59ce3381cc4151bfc0806afd92e8" \
+      io.orphic.seaweed.patch-sha256="c859e224a5e2f0fe93e325e44f5508b4f29054a20e39670e84a85897e9520b9b" \
+      io.orphic.seaweed.build-method="verified-official-host-go-sdk"
+EXPOSE 9000
+ENTRYPOINT ["/usr/bin/weed"]
+CMD ["server", "-s3", "-s3.port=9000", "-dir=/data", "-master.volumePreallocate=false", "-master.volumeSizeLimitMB=64", "-volume.max=64"]

@@ -1,0 +1,19 @@
+import { BUILT_IMAGE_NAMES, BUILT_IMAGE_TARGETS } from "../src/pilot/release-image-map"
+import { REDIS_SOURCE } from "../src/pilot/release-inventory"
+import { validateBuildImageInputs } from "../src/pilot/build-image-inputs"
+import { runLocalDocker } from "../src/pilot/local-docker"
+
+const [command] = process.argv.slice(2)
+if (process.argv.length !== 3) throw new Error("Supply one bounded release build-plan operation.")
+if (command === "services") process.stdout.write(BUILT_IMAGE_NAMES.map(role => BUILT_IMAGE_TARGETS[role].service).join("\n"))
+else if (command === "vendor-reference") process.stdout.write(REDIS_SOURCE.reference)
+else if (command === "validate-inputs" || command === "image-environment") {
+  const result = validateBuildImageInputs(process.cwd(), process.env, image => {
+    const value = JSON.parse(runLocalDocker(["image", "inspect", image], { stdio: ["ignore", "pipe", "pipe"] })) as { Id: string; RepoDigests?: string[]; Os: string; Architecture: string }[]
+    if (value.length !== 1) throw new Error("Ambiguous local build input identity.")
+    return { id: value[0].Id, repoDigests: value[0].RepoDigests ?? [], os: value[0].Os, architecture: value[0].Architecture }
+  })
+  if (command === "image-environment") process.stdout.write(Object.entries(result.references).map(([variable, value]) => `${variable}=${value.reference}`).join("\n"))
+  else process.stdout.write(JSON.stringify({ contract: result.contract, validatedInputs: Object.keys(result.references).length, productionAuthorized: false }))
+}
+else throw new Error("Unknown release build-plan operation.")

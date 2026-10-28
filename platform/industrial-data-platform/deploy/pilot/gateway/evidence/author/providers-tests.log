@@ -1,0 +1,11 @@
+=== RUN   TestLoginGovProviderOverrides
+--- PASS: TestLoginGovProviderOverrides (0.06s)
+=== RUN   TestLoginGovProviderSessionData
+--- PASS: TestLoginGovProviderSessionData (0.20s)
+=== RUN   TestLoginGovProviderBadNonce
+--- PASS: TestLoginGovProviderBadNonce (0.12s)
+=== RUN   TestLoginGovProviderGetLoginURL
+--- PASS: TestLoginGovProviderGetLoginURL (0.17s)
+=== RUN   TestOrphicRejectOversizedRSAJWK
+--- PASS: TestOrphicRejectOversizedRSAJWK (0.00s)
+PASS

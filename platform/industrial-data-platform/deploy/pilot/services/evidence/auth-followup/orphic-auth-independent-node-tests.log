@@ -1,0 +1,14 @@
+✔ Docker connection overrides cannot redirect local verification (1.443265ms)
+✔ APK identities reject incomplete and duplicate package records (0.734101ms)
+✔ Docker archive extraction preserves readable read-only notices and permits owned cleanup under private umask (54.341201ms)
+✔ qualified binary hashes and malformed ELF cannot be accepted as retained Go payloads (1.151796ms)
+✔ retained notice census exactly covers every linked module and byte (4.629084ms)
+✔ image-declared data volumes become bounded private tmpfs without unsafe paths (0.528282ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.673893

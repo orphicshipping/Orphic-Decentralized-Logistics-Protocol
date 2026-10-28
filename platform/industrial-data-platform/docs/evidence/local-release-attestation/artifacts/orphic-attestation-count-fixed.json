@@ -1,0 +1,7 @@
+{
+  "contract": "independent.attestation-count-fixed.v1",
+  "passed": true,
+  "profileImplementations": 7,
+  "profileDefinitions": 6,
+  "scope": "UNIT_CONTRACT_FIXTURE_ONLY_NOT_RUNTIME_EVIDENCE"
+}

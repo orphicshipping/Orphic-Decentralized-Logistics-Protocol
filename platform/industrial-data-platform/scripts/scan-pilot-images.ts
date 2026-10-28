@@ -2,33 +2,28 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { createHash } from "node:crypto"
-import { RELEASE_IMAGE_NAMES, type ReleaseImageName } from "../src/pilot/release-readiness"
-import { verifyImageScanReports } from "../src/pilot/image-scan-report"
+import { RELEASE_IMAGE_NAMES } from "../src/pilot/release-readiness"
+import { IMAGE_OS_FAMILIES, IMAGE_OS_VERSIONS } from "../src/pilot/release-inventory"
+import { verifyImageScanReports, type VerifiedImageScanReports } from "../src/pilot/image-scan-report"
+import { readCompleteReleaseLock } from "../src/pilot/release-lock-file"
 import { parseStrictJson } from "../src/pilot/strict-json"
 import { captureCleanReleaseSource, assertReleaseSourceUnchanged } from "../src/pilot/release-source"
 import { publishReleaseEvidence } from "../src/pilot/release-artifacts"
 import { runLocalDocker, assertLocalReleaseImages } from "../src/pilot/local-docker"
 
-type ImageName = ReleaseImageName
-type ImageLock = {
-  contract: string
-  release: string
-  source: { commit: string; dirty: boolean }
-  images: Record<ImageName, string>
-}
-
 async function main(): Promise<void> {
   const root = process.cwd()
-  const lockFile = path.join(root, "deploy/pilot/image-lock.json"), originalLockDigest = digest(lockFile)
-  const lock = readReport(lockFile, 16_384) as ImageLock
+  const { file: lockFile, sha256: originalLockDigest, lock } = readCompleteReleaseLock(root)
   const source = captureCleanReleaseSource(root), head = source.commit
-  if (lock.contract !== "pilot.image-lock.v2" || lock.source.dirty !== false || lock.source.commit !== head) {
+  if (lock.source.dirty !== false || lock.source.commit !== head) {
     throw new Error("Image scanning requires a clean current-commit image lock.")
   }
-  const scanner = "aquasec/trivy:0.67.2@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08"
+  const scanner = "aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c"
   if (process.env.PILOT_TRIVY_IMAGE?.trim() && process.env.PILOT_TRIVY_IMAGE.trim() !== scanner) throw new Error("An unreviewed scanner cannot receive the Docker socket.")
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(lock.release) || lock.release.includes("..")) throw new Error("Invalid bounded release name.")
   const scannerId = inspectImage(scanner)
+  const scannerVersion = runLocalDocker(["run", "--rm", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", scanner, "--version"]).trim()
+  if (Buffer.byteLength(scannerVersion) > 16_384 || !/(?:^|\n)Version:\s*0\.76\.1(?:\s|$)/.test(scannerVersion)) throw new Error("The reviewed scanner did not report its exact supported version.")
   const lockedImages = assertLocalReleaseImages(lock.images)
   const reportParent = path.join(root, "deploy/pilot/reports", lock.release)
   fs.mkdirSync(reportParent, { recursive: true, mode: 0o700 })
@@ -38,21 +33,30 @@ async function main(): Promise<void> {
   fs.mkdirSync(cacheRoot, { recursive: true, mode: 0o700 })
   // Bootstrap or refresh through the same pinned scanner before recording the
   // advisory snapshot; every subsequent image must use that unchanged snapshot.
-  runTrivy(scanner, cacheRoot, reportRoot, ["image", "--download-db-only"])
+  runTrivy(scanner, cacheRoot, reportRoot, ["image", "--download-db-only"], true)
   const databaseBefore = await databaseIdentity(cacheRoot)
+  const physicalScans = new Map<string, { osFamily: string; osVersion: string; verified: VerifiedImageScanReports; vulnerabilityReportSha256: string; sbomSha256: string }>()
   const images = RELEASE_IMAGE_NAMES.map((name) => {
+    const prior = physicalScans.get(lockedImages[name])
+    if (prior) {
+      if (prior.osFamily !== IMAGE_OS_FAMILIES[name] || prior.osVersion !== IMAGE_OS_VERSIONS[name]) throw new Error("One physical image cannot claim conflicting OS identities.")
+      return { name, image: lockedImages[name], ...prior.verified, vulnerabilityReportSha256: prior.vulnerabilityReportSha256, sbomSha256: prior.sbomSha256 }
+    }
     const vulnerabilityReport = path.join(reportRoot, `${name}.vulnerabilities.json`)
     const sbom = path.join(reportRoot, `${name}.cdx.json`)
-    runTrivy(scanner, cacheRoot, reportRoot, ["image", "--scanners", "vuln", "--severity", "HIGH,CRITICAL", "--format", "json", "--output", `/reports/${path.basename(vulnerabilityReport)}`, lockedImages[name]])
-    runTrivy(scanner, cacheRoot, reportRoot, ["image", "--scanners", "vuln", "--format", "cyclonedx", "--output", `/reports/${path.basename(sbom)}`, lockedImages[name]])
-    const verified = verifyImageScanReports(readReport(vulnerabilityReport), readReport(sbom), { imageId: lockedImages[name], osFamily: name === "twin" ? "alpine" : "debian", architecture: "amd64" })
-    return {
+    const offline = ["--skip-db-update", "--skip-java-db-update", "--offline-scan", "--ignorefile", "/dev/null", "--ignore-unfixed=false"]
+    runTrivy(scanner, cacheRoot, reportRoot, ["image", ...offline, "--scanners", "vuln", "--severity", "HIGH,CRITICAL", "--format", "json", "--output", `/reports/${path.basename(vulnerabilityReport)}`, lockedImages[name]])
+    runTrivy(scanner, cacheRoot, reportRoot, ["image", ...offline, "--scanners", "vuln", "--format", "cyclonedx", "--output", `/reports/${path.basename(sbom)}`, lockedImages[name]])
+    const verified = verifyImageScanReports(readReport(vulnerabilityReport), readReport(sbom), { imageId: lockedImages[name], osFamily: IMAGE_OS_FAMILIES[name], osVersion: IMAGE_OS_VERSIONS[name], architecture: "amd64" })
+    const receipt = {
       name,
       image: lockedImages[name],
       ...verified,
       vulnerabilityReportSha256: digest(vulnerabilityReport),
       sbomSha256: digest(sbom),
     }
+    physicalScans.set(lockedImages[name], { osFamily: IMAGE_OS_FAMILIES[name], osVersion: IMAGE_OS_VERSIONS[name], verified, vulnerabilityReportSha256: receipt.vulnerabilityReportSha256, sbomSha256: receipt.sbomSha256 })
+    return receipt
   })
   const databaseAfter = await databaseIdentity(cacheRoot)
   if (JSON.stringify(databaseBefore) !== JSON.stringify(databaseAfter)) throw new Error("Advisory database changed during the release scan; rerun against one retained database identity.")
@@ -60,16 +64,19 @@ async function main(): Promise<void> {
   if (digest(lockFile) !== originalLockDigest || inspectImage(scanner) !== scannerId) throw new Error("Image lock or scanner changed during execution.")
   const blockerCount = images.reduce((total, image) => total + image.high + image.critical, 0)
   const evidence = {
-    contract: "pilot.image-security-scan.v2",
+    contract: "pilot.image-security-scan.v3",
     generatedAt: new Date().toISOString(),
     release: lock.release,
     sourceCommit: head,
-    scanner: { image: scanner, id: scannerId, severities: ["HIGH", "CRITICAL"], database: databaseAfter },
+    scanner: { image: scanner, id: scannerId, version: scannerVersion, upstreamCommit: "e713f67f7d54decdcd9b3132c9751833dcced698", severities: ["HIGH", "CRITICAL"], database: databaseAfter },
     images,
+    physicalImageScans: physicalScans.size,
     blockerCount,
     reportDirectory: path.relative(root, reportRoot),
     sourceUnchangedAtCompletion: true,
-    limits: ["Seven source-built images only; other vendor services require their own qualification.", "Coverage records actual OS/language sections and SBOM inventory; Julia package advisory support is not inferred.", "Known HIGH/CRITICAL advisory findings only; no general security or production authorization."],
+    services: lock.services,
+    imageLockSha256: originalLockDigest,
+    limits: ["Complete declared artifact-role inventory; execution of every profile, signatures and recovery remain separate gates.", "Actual OS/version/lifecycle, language sections and SBOM inventory are bound; Julia package advisory support is not inferred.", "Known HIGH/CRITICAL advisory findings only; no general security or production authorization."],
     result: blockerCount === 0 ? "passed" : "blocked",
   }
   const evidencePath = publishReleaseEvidence({ root, release: lock.release, kind: "image-security-scan", evidence, output: process.argv[2], validateSource: () => {
@@ -80,8 +87,8 @@ async function main(): Promise<void> {
   if (blockerCount > 0) throw new Error(`Image scan found ${blockerCount} HIGH or CRITICAL vulnerabilities.`)
 }
 
-function runTrivy(scanner: string, cacheRoot: string, reportRoot: string, args: string[]): void {
-  const networkArgs: string[] = []
+function runTrivy(scanner: string, cacheRoot: string, reportRoot: string, args: string[], online = false): void {
+  const networkArgs: string[] = online ? [] : ["--network", "none"]
   for (const name of ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy"]) {
     if (process.env[name]?.trim()) networkArgs.push("--env", name)
   }
@@ -96,6 +103,7 @@ function runTrivy(scanner: string, cacheRoot: string, reportRoot: string, args: 
   }
   runLocalDocker([
     "run", "--rm",
+    "--read-only", "--tmpfs", "/tmp:size=134217728", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
     "--volume", "/var/run/docker.sock:/var/run/docker.sock",
     "--volume", `${cacheRoot}:/root/.cache/trivy`,
     "--volume", `${reportRoot}:/reports`,

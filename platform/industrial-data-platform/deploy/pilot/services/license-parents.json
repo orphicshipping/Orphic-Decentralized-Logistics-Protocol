@@ -1,0 +1,10 @@
+{
+  "github.com/google/flatbuffers/go@v0.0.0-20230108230133-3b8644d32c50": {
+    "sourceCommit": "3b8644d32c50e86872584829af4b8caf180235ab",
+    "sourceUrl": "https://raw.githubusercontent.com/google/flatbuffers/3b8644d32c50e86872584829af4b8caf180235ab/LICENSE.txt",
+    "sourcePath": "LICENSE.txt",
+    "retainedPath": "license-parents/google-flatbuffers/LICENSE.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "reason": "The authenticated go/ submodule ZIP omits the parent repository LICENSE; retain its exact bytes at the pseudo-version commit, never synthesize a license."
+  }
+}

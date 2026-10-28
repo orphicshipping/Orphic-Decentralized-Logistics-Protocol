@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.auxiliary-final-image-scan-validation.v1",
+  "directory": "/tmp/orphic-gateway-jose-maintenance/scans",
+  "scanner": {
+    "reference": "aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c",
+    "imageId": "sha256:ac7fdaf3e1f1442ec467a00d1ec900bc8dc20f694d172b11ff43d32f83162fb6"
+  },
+  "database": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-10-29T07:10:42.861393507Z",
+      "UpdatedAt": "2026-10-28T07:10:42.861393948Z",
+      "DownloadedAt": "2026-10-28T09:08:53.203763417Z"
+    },
+    "metadataSha256": "6330f70c1782e9a29997ad5d5581d41f9c47c78791b0d562320d27ffa2fde056",
+    "databaseSha256": "2c8f4b04f224aded9ecd149b9b5304146736668220dfa403403358fb423a52fd",
+    "databaseBytes": 1639968768
+  },
+  "sourceValidator": "/workspace/orphic-release-gates/platform/industrial-data-platform/src/pilot/image-scan-report.ts",
+  "sourceValidatorSha256": "b94cfc0bb4163c0be16273c4167e0c1d3da5182c5b9f9a148ded360425071ed8",
+  "results": [
+    {
+      "role": "gateway",
+      "imageId": "sha256:1a4fee58f6485bb6fa6ece09aca0da24a4abb8e55d459971c2b6deb8691684ea",
+      "osFamily": "debian",
+      "osVersion": "13.7",
+      "architecture": "amd64",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "coverage": {
+        "osResults": 1,
+        "languageResults": 1,
+        "sbomComponents": 75
+      },
+      "actualOS": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "actualCdxVersion": "1.7"
+    }
+  ],
+  "high": 0,
+  "critical": 0,
+  "limits": [
+    "Exact gateway diagnostic image ID; this is not a clean-source full-release scan or production authorization."
+  ]
+}
