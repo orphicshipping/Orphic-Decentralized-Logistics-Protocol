@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:9fe1d2c0ad8f2eba384660ef9db55b4252af43d600da3297592959434eff8f24",
+    "size": 3982
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034",
+      "size": 29843579
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:7251038b43fb4f309c084b32e12c0da0d8773e20998f24fead7a448a09bf27cd",
+      "size": 6247392
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:ebf0bfe0798587a30517f155962d507481607c83f3325d8ff79118e24077abb6",
+      "size": 306043225
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:c00e7ff050edf5f852888343c83231563416e64983c139e581dbc40f0bb33bf8",
+      "size": 373
+    }
+  ],
+  "annotations": {
+    "com.docker.official-images.bashbrew.arch": "amd64",
+    "org.opencontainers.image.base.digest": "sha256:4876fdea29cac1a33a3195f1eb1952feb1fca7dd6dd00be3e2f1879cf20d34d2",
+    "org.opencontainers.image.base.name": "debian:trixie-slim",
+    "org.opencontainers.image.created": "2026-10-21T00:17:31Z",
+    "org.opencontainers.image.revision": "670fa838c89ef40b10e57f392f867221863d8f10",
+    "org.opencontainers.image.source": "https://github.com/docker-library/julia.git#670fa838c89ef40b10e57f392f867221863d8f10:stable/trixie",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/julia",
+    "org.opencontainers.image.version": "1.13.2-trixie"
+  }
+}

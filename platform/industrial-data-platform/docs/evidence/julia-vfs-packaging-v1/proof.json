@@ -1,0 +1,55 @@
+{
+  "contract": "orphic.julia-vfs-packaging-proof.v1",
+  "baseCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+  "sourceFile": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+  "sourceSha256": "646032ada2fa46419bc3d8133ce5943db84a33a9d200fb6779cc56b94d930413",
+  "sourceChangedFiles": 1,
+  "unchangedGuards": {
+    "allFourImmutableImagePins": true,
+    "guardianStageAndBuildCommand": true,
+    "bothJuliaProjectPreparationCommands": true,
+    "projectAndManifestBytes": true,
+    "depotCleanupOwnershipPermissions": true,
+    "finalStageExceptJuliaCopySource": true,
+    "uidCommandEnvironmentAndRuntimePin": true
+  },
+  "reasoning": [
+    "The prior writable payload inherits the complete Julia vendor rootfs; WORKDIR/ENV/RUN snapshots can duplicate that large VFS parent before runtime assembly.",
+    "The payload now inherits the already required pinned Node trixie-slim image; Julia remains an immutable source stage mounted read-only at /usr/local/julia only for the single preparation RUN.",
+    "The full unmodified vendor Julia tree is copied directly from julia_source into the same final path. No Julia files are copied into the writable builder. Node npm/node are already present, removing the node-local mount and redundant executable copy.",
+    "PATH prepends /usr/local/julia/bin to the inherited Node PATH, preserving /usr/sbin for update-ca-certificates and the exact absolute Julia preparation path.",
+    "Inspected executable uses /lib64/ld-linux-x86-64.so.2, system glibc sonames and libjulia.so.1.13 with ORIGIN-relative bundled-library paths. Keeping the tree at the same absolute path preserves these lookups.",
+    "Existing retained pin/config and vendor Dockerfile identify the glibc Debian trixie Julia distribution. The Node image is pinned trixie-slim. No musl/glibc replacement or vendored library substitution occurs.",
+    "There is no Julia curator invocation at this base commit. Python curator, ELF-closure policy, runtime content verifier and final CC13 base are unchanged. Dynamic loading/precompilation and peak-disk savings require a fresh physical build; static inspection does not prove them."
+  ],
+  "tests": [
+    {
+      "command": "node --import tsx --test --test-name-pattern='pilot deployment metadata blocks external fonts and defines hardened services' tests/pilot.test.ts",
+      "passed": 1,
+      "log": "pilot-metadata-tests.log"
+    },
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/standalone-bundle.test.ts tests/api-runtime-boundary.test.ts",
+      "passed": 6,
+      "log": "pure-packaging-boundary-tests.log"
+    },
+    {
+      "command": "python3 -m unittest discover -s python/tests -p test_runtime_bundle.py",
+      "passed": 13,
+      "log": "runtime-bundle-tests.log"
+    }
+  ],
+  "executionBounds": {
+    "docker": false,
+    "database": false,
+    "s3": false,
+    "gpu": false,
+    "externalNetwork": false,
+    "juliaBinaryExecuted": false,
+    "readOnlyStaticElfInspection": true
+  },
+  "limits": [
+    "No new image IDs, runtime/content qualification, scan results or measured peak-disk savings are claimed.",
+    "Parent owns independent review, clean-source Docker builds and physical qualification. Existing 987aaa6 images remain historical and are not relabelled."
+  ]
+}
