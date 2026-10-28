@@ -1,0 +1,99 @@
+{
+  "contract": "pilot.compute-attempt-custody-evidence-inventory.v1",
+  "sourceFreezeDigest": "80327a24b0b2c945949773a8fecd6d070967cba12c1a831e6358001043e21771",
+  "independentReviewSha256": "d66b3698893c09a9d580fe3b3e2659b4fcadcced034740768c045f18f683c4ee",
+  "classification": {
+    "current": "Final passing source-bound author and independent review records.",
+    "historical": "Two reviewer fixture construction failures, explicitly diagnosed and corrected without author source changes; neither is passing product evidence."
+  },
+  "artifacts": [
+    {
+      "originalArtifact": "/tmp/orphic-attempt-independent-review.json",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/independent-review.json",
+      "sha256": "d66b3698893c09a9d580fe3b3e2659b4fcadcced034740768c045f18f683c4ee",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-independent-source-freeze.json",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/source-freeze.json",
+      "sha256": "80327a24b0b2c945949773a8fecd6d070967cba12c1a831e6358001043e21771",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-independent-native.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/independent-native.log",
+      "sha256": "6ce9e5fbab84645c0afbaede03bc03b2a1f0ca4cc1886d1b460121d5df856257",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-independent-pure.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/independent-pure.log",
+      "sha256": "b3b8ba8f304e7713972da099d29821a5f5a830b8ef59ea9fc49975800a96c0ff",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-independent-tsc.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-independent-eslint.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/independent-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-capability-integration-final.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/capability-first-slice-integration.log",
+      "sha256": "1b612139ba2277479d7506f2f2fa70846380535ccbb5be56f7fb5b9017b28b2b",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-capability-integration.json",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/capability-first-slice-integration.json",
+      "sha256": "827d90eb61612dfe67148f45d9b8f7008749c1bc5901173d75955e4807c2302e",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-capability-integration.cjs",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/capability-first-slice-integration.cjs",
+      "sha256": "5db6cff384a96d89335e52a899c56026233b56172fa925832caf7655612b124c",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-restore-null-probe.cjs",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/restore-null-probe.cjs",
+      "sha256": "e8f566b53741e6caead0faf21b8861717668965c8fbb2912bee13f60ea7a93ea",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-restore-null-probe.json",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/restore-null-probe.json",
+      "sha256": "283ebc0167b1cc387d1242035f09d68c1f1927475b74ac838f17682faa8d0e85",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-restore-null-probe.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/current/restore-null-probe.log",
+      "sha256": "3e3cf06cb0ca9e7a2a9926eeaf649ae0c1cb453ba98efcf99e29953807cda9f2",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-capability-integration.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/historical/capability-registration-fixture-failure.log",
+      "sha256": "5d3a8f55787ec7fb89286fae168926141c63c8f62adc48b25101e7c8700937ff",
+      "classification": "historical"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-attempt-capability-integration-diagnose.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/historical/capability-guardian-archive-fixture-failure.log",
+      "sha256": "e7e09402d48452f0dae58ea2830b9397d6c5ef36fd9d6c9da7381fcaea746f97",
+      "classification": "historical"
+    }
+  ],
+  "authorVerification": {
+    "retainedArtifact": "docs/evidence/retained-compute-attempts/current/author-verification.json",
+    "sha256": "717581a11e9ccb66eef2482d38f4c9292cb73157f208c9f88a09c2095af531fd"
+  }
+}

@@ -60,7 +60,7 @@ WITH workflow_state AS (
   FROM scale_runtime.compute_outbox
 )
 SELECT json_build_object(
-  'contract', 'pilot.backup-checkpoint.v3',
+  'contract', 'pilot.backup-checkpoint.v4',
   'schemaVersion', (SELECT max(version) FROM scale_runtime.schema_version),
   'walLsn', pg_current_wal_lsn()::text,
   'activeJobs', job_state.active_jobs,
@@ -78,6 +78,8 @@ SELECT json_build_object(
   'acquisitionWatermark', CASE WHEN acquisition_inventory.watermark IS NULL THEN NULL ELSE to_char(acquisition_inventory.watermark AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') END,
   'unpublishedOutbox', outbox_state.unpublished_outbox,
   'inFlightOutbox', outbox_state.in_flight_outbox,
+  'attemptEventCount', (SELECT count(*) FROM scale_runtime.compute_attempt_event),
+  'attemptEventWatermark', (SELECT to_char(max(recorded_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') FROM scale_runtime.compute_attempt_event),
   'jobCount', job_state.job_count,
   'outboxCount', outbox_state.outbox_count,
   'succeededJobs', job_state.succeeded_jobs,

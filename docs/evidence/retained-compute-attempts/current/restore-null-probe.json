@@ -1,0 +1,9 @@
+{
+  "contract": "pilot.attempt-restore-null-probe.v1",
+  "result": "refused",
+  "missingExpectedFunction": true,
+  "actualTriggerSecurityDefiner": false,
+  "actualTriggerSearchPath": "public",
+  "restoreValidatorAccepted": false,
+  "error": "Restore compute attempt custody table, exact job visibility policy or immutable transition triggers differ."
+}

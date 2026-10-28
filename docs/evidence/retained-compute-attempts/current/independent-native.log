@@ -1,0 +1,13 @@
+{"case":"compute-attempt-native-populated-restore","result":"passed","tables":35,"retainedEvents":10,"aclPreserved":true,"exactTenantJobPolicyVerified":true,"immutableTriggersVerified":true}
+{"case":"compute-attempt-native-custody","result":"passed","actualLeaseGenerations":5,"terminalOutcomes":["failed","lease-expired","succeeded","cancelled","timeout"],"realExpiryWaitMs":116,"forgedFenceRefused":true,"wrongTenantRefused":true,"custodyWriteFailureRolledBackLeaseAndReservation":true,"failedAuditRolledBackTerminal":true,"admission":"UNADMITTED"}
+✔ actual PostgreSQL leases retain immutable failures, real expiry, timeout, cancellation and success with fail-closed custody (3004.47031ms)
+{"case":"compute-attempt-cutover-and-bound","result":"passed","legacyGenerationsExplicitlyUnrecorded":[2,3],"queueClockLeasedRetryGenerations":52,"retainedEvents":104,"returnedEvents":100,"backfilledExecutions":0}
+✔ legacy cutover preserves explicit unrecorded generations and the read model bounds actual retry history (987.333427ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4661.196827

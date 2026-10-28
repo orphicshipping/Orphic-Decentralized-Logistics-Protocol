@@ -144,8 +144,8 @@ test("recovery receipt propagates actual object and journal results", () => {
   const manifest = objectManifest([computeObject("tenant-a", "job-1", "d".repeat(64)), plainObject("tenants/tenant-a/evidence/source.json")])
   const bound = recoveryBinding()
   const receipt = buildRecoveryReceipt({
-    postgresTables: 34,
-    schemaVersion: "0011",
+    postgresTables: 35,
+    schemaVersion: "0012",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -165,8 +165,8 @@ test("recovery receipt propagates actual object and journal results", () => {
   assert.equal(receipt.computeResults, 1)
   assert.equal(receipt.computeResultObjectsVerified, true)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 34,
-    schemaVersion: "0011",
+    postgresTables: 35,
+    schemaVersion: "0012",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 2, duplicates: 1, result: "passed" },
@@ -176,8 +176,8 @@ test("recovery receipt propagates actual object and journal results", () => {
     ...bound,
   }), /inconsistent/)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 34,
-    schemaVersion: "0011",
+    postgresTables: 35,
+    schemaVersion: "0012",
     objectFiles: 1,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 1, restored: 1, duplicates: 0, result: "passed" },
@@ -187,8 +187,8 @@ test("recovery receipt propagates actual object and journal results", () => {
     ...bound,
   }), /digest-mismatched/)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 34,
-    schemaVersion: "0011",
+    postgresTables: 35,
+    schemaVersion: "0012",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -199,8 +199,8 @@ test("recovery receipt propagates actual object and journal results", () => {
     backupVerification: { ...bound.backupVerification, postgresDumpSha256: "9".repeat(64) },
   }), /not bound/)
   assert.throws(() => buildRecoveryReceipt({
-    postgresTables: 34,
-    schemaVersion: "0011",
+    postgresTables: 35,
+    schemaVersion: "0012",
     objectFiles: 2,
     recoveryBucket: "pilot-recovery",
     objectReport: { contract: "pilot.object-restore.v1", operation: "import", bucket: "pilot-recovery", objects: 2, restored: 1, duplicates: 1, result: "passed" },
@@ -214,8 +214,8 @@ test("recovery receipt propagates actual object and journal results", () => {
 
 function backupCheckpoint() {
   return {
-    contract: "pilot.backup-checkpoint.v3",
-    schemaVersion: "0011",
+    contract: "pilot.backup-checkpoint.v4",
+    schemaVersion: "0012",
     walLsn: "0/16B6C50",
     activeJobs: 0,
     activeWorkflows: 0,
@@ -232,7 +232,7 @@ function backupCheckpoint() {
     acquisitionWatermark: null,
     unpublishedOutbox: 0,
     inFlightOutbox: 0,
-    jobCount: 1,
+    attemptEventCount: 2, attemptEventWatermark: "2026-10-28T00:00:00.000Z", jobCount: 1,
     outboxCount: 1,
     succeededJobs: 1,
     jobWatermark: "2026-10-27T00:00:00.000Z",

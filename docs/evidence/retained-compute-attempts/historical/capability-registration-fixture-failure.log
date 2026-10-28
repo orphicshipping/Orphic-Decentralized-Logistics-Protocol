@@ -1,0 +1,9 @@
+FoundationError: The exact worker contract bindings do not match the registered transformation catalog.
+    at <anonymous> (/workspace/orphic-compute-attempts/platform/industrial-data-platform/src/scaling/postgres.ts:3365:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async PostgresComputeStore.transaction (/workspace/orphic-compute-attempts/platform/industrial-data-platform/src/scaling/postgres.ts:4373:22)
+    at async PostgresComputeStore.replaceWorkerContractBindings (/workspace/orphic-compute-attempts/platform/industrial-data-platform/src/scaling/postgres.ts:3302:5)
+    at async /tmp/orphic-attempt-capability-integration.cjs:7:564 {
+  code: 'worker-catalog-binding',
+  http: 503
+}

@@ -1,4 +1,6 @@
 import { workflowSchemaSql } from "../pilot/workflow-schema"
+import { computeAttemptSchemaSql } from "./attempt-schema"
+import type { ComputeAttemptEvent, ComputeAttemptHistory } from "./attempt-history"
 import { acquisitionSchemaSql } from "../pilot/acquisition-schema"
 import { randomUUID } from "node:crypto"
 
@@ -22,7 +24,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0011"
+export const SCALE_SCHEMA_VERSION = "0012"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -2743,6 +2745,7 @@ ${workflowSchemaSql(SCALE_SCHEMA)}
 ${observationReadSchemaSql(SCALE_SCHEMA)}
 ${surfaceReadSchemaSql(SCALE_SCHEMA)}
 ${readDenialSchemaSql(SCALE_SCHEMA)}
+${computeAttemptSchemaSql(SCALE_SCHEMA)}
 
 ALTER TABLE ${SCALE_SCHEMA}.worker_contract_binding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
@@ -2999,6 +3002,7 @@ BEGIN
     REVOKE ALL ON ALL SEQUENCES IN SCHEMA ${SCALE_SCHEMA} FROM pilot_api;
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.compute_job TO pilot_api;
+    GRANT SELECT ON ${SCALE_SCHEMA}.compute_attempt_event TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.temporal_claim TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_workflow_control_v1(text,text,text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_acquisition_control_v1(text,text,text,text,jsonb) TO pilot_api;
@@ -3049,7 +3053,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('0010'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('0010'), ('0011'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -3934,6 +3938,60 @@ export class PostgresComputeStore {
       if (!result.rows[0]) throw new FoundationError("compute-job", "The tenant-bound compute job does not exist.", 404)
       return rowToJob(result.rows[0])
     })
+  }
+
+  /** At most fifty actual leased generations; no payload, error detail or token.
+   * The job lookup and the event policy both enforce existing job visibility.
+   */
+  async tenantAttemptHistory(tenantId: string, id: string): Promise<ComputeAttemptHistory> {
+    return (await this.tenantJobStatus(tenantId, id)).attemptHistory
+  }
+
+  async tenantJobStatus(tenantId: string, id: string): Promise<{ job: ComputeJob; attemptHistory: ComputeAttemptHistory }> {
+    if (!/^[a-z0-9][a-z0-9_-]{1,62}$/i.test(tenantId) || !/^[a-z0-9][a-z0-9_.:-]{0,255}$/i.test(id)) {
+      throw new FoundationError("compute-job", "A tenant-scoped attempt lookup needs bounded tenant and job identities.")
+    }
+    return this.transaction(async (client) => {
+      await client.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId])
+      const job = await client.query(
+        `SELECT * FROM ${SCALE_SCHEMA}.compute_job WHERE tenant_id=$1 AND id=$2`, [tenantId, id],
+      )
+      if (!job.rows[0]) throw new FoundationError("compute-job", "The tenant-bound compute job does not exist.", 404)
+      const current = job.rows[0]
+      const result = await client.query(
+        `SELECT * FROM ${SCALE_SCHEMA}.compute_attempt_event WHERE tenant_id=$1 AND job_id=$2 AND generation>$3 AND generation<=$4 ORDER BY generation,phase`,
+        [tenantId, id, Math.max(current.attempt_unrecorded_through, current.attempt - 50), current.attempt],
+      )
+      return { job: rowToJob(current), attemptHistory: {
+        contract: "scale.compute-attempt-history.v1",
+        unrecordedThroughGeneration: current.attempt_unrecorded_through,
+        latestGenerationsLimit: 50,
+        truncated: current.attempt - current.attempt_unrecorded_through > 50,
+        events: result.rows.map((row): ComputeAttemptEvent => ({
+          eventId: row.event_id, attemptId: row.attempt_id, generation: row.generation, phase: row.phase,
+          leaseTokenHash: row.lease_token_hash, inputDigest: row.input_digest, parameterDigest: row.parameter_digest,
+          selection: { contractId: row.contract_id, contractVersion: row.contract_version, specDigest: row.spec_digest,
+            runtime: row.runtime, sourceDigest: row.source_digest, imageDigest: row.image_digest, resources: row.resources },
+          recordedAt: new Date(row.recorded_at).toISOString(), outcome: row.outcome, errorCode: row.error_code,
+          outputDigest: row.output_digest, outputObservationIds: row.output_observation_ids, outputArtifactIds: row.output_artifact_ids,
+          resultKey: row.result_key, partialResult: row.partial_result, admission: row.admission, authoritative: row.authoritative,
+        })),
+      } }
+    })
+  }
+
+  /** Installer/admin cancellation uses the same transactional custody trigger.
+   * No runtime role gains direct UPDATE or an additional write capability.
+   */
+  async cancel(tenantId: string, id: string): Promise<ComputeJob> {
+    const result = await this.pool.query(
+      `UPDATE ${SCALE_SCHEMA}.compute_job SET state='cancelled',lease_owner=NULL,lease_token=NULL,lease_until=NULL,
+       error_code=NULL,error_detail=NULL,updated_at=clock_timestamp()
+       WHERE tenant_id=$1 AND id=$2 AND state IN ('queued','retry','leased') RETURNING *`, [tenantId, id],
+    )
+    if (!result.rows[0]) throw new FoundationError("compute-cancel", "The tenant-bound compute job cannot be cancelled.", 409)
+    return rowToJob(result.rows[0])
   }
 
   async stateCounts(): Promise<Record<ComputeJobState, number>> {

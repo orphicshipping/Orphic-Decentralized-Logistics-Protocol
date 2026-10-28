@@ -170,8 +170,8 @@ test("the scaling catalog pins every implemented compute runtime by source diges
   assert.equal(registry.list().length, 99)
 })
 
-test("schema 0011 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
-  assert.equal(SCALE_SCHEMA_VERSION, "0011")
+test("schema 0012 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
+  assert.equal(SCALE_SCHEMA_VERSION, "0012")
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_proposal/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review_revocation/)
@@ -693,7 +693,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     if (runtimeRoles.has("pilot_metrics")) {
       for (const table of [
         "transformation_contract", "worker_principal", "worker_contract_binding", "tenant_quota",
-        "compute_job", "compute_lineage", "compute_artifact_lineage", "transformation_cache",
+        "compute_job", "compute_lineage", "compute_artifact_lineage", "compute_attempt_event", "transformation_cache",
         "compute_outbox", "tenant_budget", "compute_cost", "audit_log", "action_proposal",
         "action_review", "action_review_revocation", "read_receipt",
       ]) {
@@ -721,7 +721,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     }
     const capabilityTables = [
       "transformation_contract", "worker_principal", "worker_contract_binding", "tenant_quota",
-      "compute_job", "compute_lineage", "compute_artifact_lineage", "transformation_cache",
+      "compute_job", "compute_lineage", "compute_artifact_lineage", "compute_attempt_event", "transformation_cache",
       "compute_outbox", "tenant_budget", "compute_cost", "audit_log", "action_proposal",
       "action_review", "action_review_revocation", "read_receipt",
     ] as const
@@ -732,7 +732,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
     if (runtimeRoles.has("pilot_api")) {
       for (const table of capabilityTables) {
         for (const privilege of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
-          tableExpectations.push(["pilot_api", table, privilege, privilege === "SELECT" && table === "compute_job"])
+          tableExpectations.push(["pilot_api", table, privilege, privilege === "SELECT" && (table === "compute_job" || table === "compute_attempt_event")])
         }
       }
       for (const sequence of capabilitySequences) {
@@ -1941,6 +1941,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       "action_review_revocation_isolation",
       "audit_log_isolation",
       "compute_artifact_lineage_isolation",
+      "compute_attempt_event_tenant",
       "compute_cost_isolation",
       "compute_job_isolation",
       "compute_lineage_isolation",
@@ -1965,7 +1966,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       "workflow_step_tenant",
     ])
     const versions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(versions.rows.map((row) => row.version), ["0005", "0006", "0007", "0008", "0009", "0010", "0011"])
+    assert.deepEqual(versions.rows.map((row) => row.version), ["0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012"])
 
     const readMixedOutputState = async () => {
       const job = await store.pool.query<{ output_observation_ids: string[]; output_artifact_ids: string[] }>(
@@ -2213,7 +2214,7 @@ test("PostgreSQL persists compute leases, idempotency, lineage, cache, and outbo
       [longLegacyJobId, migratedLongArtifactId],
     )).rowCount, 1)
     const migratedVersions = await store.pool.query<{ version: string }>("SELECT version FROM scale_runtime.schema_version ORDER BY version")
-    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011"])
+    assert.deepEqual(migratedVersions.rows.map((row) => row.version), ["0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012"])
     await store.install()
     await assertRuntimeRolePrivileges()
     assert.equal((await metricsRuntimeStore.stateCounts()).succeeded, 2, "Reinstalling 0007 must preserve data and the metrics capability boundary.")
