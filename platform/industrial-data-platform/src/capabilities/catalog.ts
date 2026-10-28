@@ -1,16 +1,17 @@
-import { FoundationError, hashCanonical } from "../foundation/canonical"
+import { canonical, FoundationError, hashCanonical } from "../foundation/canonical"
 import { registerTransformation, type RegisteredTransformation, type TransformationSpec } from "../scaling/contracts"
-import { capabilityProfile, nativeCapabilityCore } from "./profiles"
+import { capabilityProfile, capabilityCore } from "./profiles"
 
 export const CAPABILITY_DEFINITION_VERSION = "capability.definition.v1" as const
 export const CAPABILITY_JOB_CONTRACT = "capability.job.v1" as const
 export const COVARIANCE_CAPABILITY = "uncertainty.covariance-propagate"
+export const CAPABILITY_DEFAULT_IMPLEMENTATIONS: Readonly<Record<string, string>> = { [COVARIANCE_CAPABILITY]: "uncertainty.covariance-propagate:node" }
 
 /** Logical ownership views over existing source, never separate deployment authorities. */
 export const CAPABILITY_BUNDLES = [
   { id: "acquisition", adapters: ["src/pilot/acquisition-broker.ts", "python/stac_observation.py"], referenceFixtures: ["tests/acquisition-capture.test.ts", "tests/capability-native.test.ts"], runtimeBuild: ["python/requirements.txt", "package-lock.json"] },
   { id: "spatial-foundation", adapters: ["src/decision/native-bridge.ts", "src/pilot/catalog-request-profile.ts"], referenceFixtures: ["tests/spatial.test.ts", "tests/capability-native.test.ts"], runtimeBuild: ["rust/spatial-index/Cargo.lock", "package-lock.json"] },
-  { id: "analysis", adapters: ["src/capabilities/submission.ts", "src/pilot/operations-compute.ts"], referenceFixtures: ["tests/covariance-scale.test.ts", "tests/capability-platform.test.ts"], runtimeBuild: ["package-lock.json"] },
+  { id: "analysis", adapters: ["src/capabilities/submission.ts", "src/pilot/operations-compute.ts", "src/pilot/julia-covariance.ts"], referenceFixtures: ["tests/covariance-scale.test.ts", "tests/capability-platform.test.ts", "tests/covariance-interchange.test.ts"], runtimeBuild: ["package-lock.json", "julia/covariance/Project.toml", "julia/covariance/Manifest.toml"] },
   { id: "simulation-design", adapters: ["src/pilot/operations-compute.ts"], referenceFixtures: ["tests/governed-runtime-integration.test.ts", "tests/capability-native.test.ts"], runtimeBuild: ["julia/Project.toml", "julia/Manifest.toml", "package-lock.json"] },
   { id: "logistics", adapters: ["src/pilot/operations-compute.ts"], referenceFixtures: ["tests/vehicle-routing.test.ts"], runtimeBuild: ["package-lock.json"] },
   { id: "presentation", adapters: ["src/pilot/surface-read.ts", "src/components/workbench-shell.tsx"], referenceFixtures: ["tests/workbench-coverage.test.ts"], runtimeBuild: ["package-lock.json"] },
@@ -41,7 +42,7 @@ export function capabilityDefinition(input: TransformationSpec) {
   // declarations. Hash the registry's canonical form at both boundaries.
   const spec = registeredCapabilitySpec(input)
   const profile = capabilityProfile(spec.id)
-  const core = nativeCapabilityCore(spec.id)
+  const core = capabilityCore(spec.id)
   const supported = profile !== null
   const definition = {
     contract: CAPABILITY_DEFINITION_VERSION,
@@ -68,10 +69,18 @@ export function capabilityDefinition(input: TransformationSpec) {
   return { ...definition, definitionDigest: hashCanonical(definition) }
 }
 
-/** One real implementation per existing transformation. No alternate-runtime equivalence is claimed. */
+/** One binding per transformation; covariance has two real, separately selected implementations. */
 export function capabilityImplementation(input: TransformationSpec | RegisteredTransformation) {
   const spec = registeredCapabilitySpec(input)
   const definition = capabilityDefinition(spec)
+  const core = capabilityCore(spec.id)
+  if (core && (spec.inputSchema !== core.inputSchema || spec.outputSchema !== core.outputSchema || spec.acceptsPartial !== core.acceptsPartial)) {
+    throw new FoundationError("capability-core-incompatible", "An implementation must preserve the capability's exact schemas and partiality contract.", 409)
+  }
+  if (definition.id === COVARIANCE_CAPABILITY && (canonical(spec.preserves) !== canonical([...definition.validity.preserves].sort())
+    || canonical(spec.invalidWhen) !== canonical([...definition.validity.invalidWhen].sort()))) {
+    throw new FoundationError("capability-core-incompatible", "Covariance implementations must preserve the same exact core guarantees and refusal contract.", 409)
+  }
   const binding = {
     contract: "capability.implementation.v1", id: `${spec.id}:${spec.runtime}`, version: spec.version,
     capabilityId: definition.id, capabilityVersion: definition.version, capabilityDefinitionDigest: definition.definitionDigest,
@@ -82,6 +91,11 @@ export function capabilityImplementation(input: TransformationSpec | RegisteredT
     availability: spec.productionReady ? "PINNED_IMAGE_DECLARATION_NOT_DEPLOYMENT_ATTESTATION" : "LOCAL_REHEARSAL_ONLY",
     qualification: "EXISTING_RUNTIME_CONTRACT_ONLY", independentValidation: "NOT_ESTABLISHED",
     acceleration: "NONE", gpuAuthorized: false,
+    ...(spec.id === "uncertainty.covariance-propagate.julia" ? {
+      processProtocol: "capability.covariance-julia-kernel.v1", receiptAdapter: "src/pilot/julia-covariance.ts",
+      numericalValidation: "ACTUAL_JULIA_MATRIX_COMPARED_TO_CHECKED_TS_REFERENCE_EXACTLY_NO_DOMAIN_GRANT",
+      modelEnvironment: "julia/covariance/Project.toml+julia/covariance/Manifest.toml",
+    } : {}),
     interchange: { encoding: "BOUNDED_JSON_V1", arrowIpc: "ARTIFACT_DESCRIPTOR_ONLY_NO_RUNTIME_DECODER", cDataInterface: "IN_PROCESS_ONLY_NOT_IMPLEMENTED",
       typedArrayLayout: "NOT_ACCEPTED_WITHOUT_DTYPE_ENDIAN_SHAPE_STRIDES_LENGTH_AND_ARTIFACT_DIGEST" },
   } as const
@@ -112,6 +126,11 @@ export function capabilityCatalog(specs: readonly TransformationSpec[]) {
       validators: { contractBoundary: "src/pilot/runtime-handlers.ts", independent: "NOT_ESTABLISHED" },
     })),
     definitions, implementations,
+    defaultImplementations: definitions.flatMap(definition => {
+      const choices = implementations.filter(i => i.capabilityId === definition.id && i.capabilityVersion === definition.version)
+      const selected = choices.find(i => i.id === CAPABILITY_DEFAULT_IMPLEMENTATIONS[definition.id]) ?? (choices.length === 1 ? choices[0] : null)
+      return selected ? [{ capabilityId: definition.id, capabilityVersion: definition.version, implementationId: selected.id, implementationVersion: selected.version }] : []
+    }),
     executionSurface: "/api/pilot/compute", resultSurface: "/api/pilot/compute?jobId=...&include=result",
     limitations: ["Catalog presence and source tests do not establish source rights, deployed runtime availability, independent validation, domain qualification or admission.",
       "Four explicit profiles accept capability.job.v1: abstract covariance, STAC metadata retention, abstract 2D AABB and sampled 1D corridor. Other 95 semantic adapters remain unresolved; existing legacy submissions remain supported."],

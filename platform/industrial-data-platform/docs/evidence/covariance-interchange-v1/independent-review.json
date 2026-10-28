@@ -1,0 +1,210 @@
+{
+  "contract": "independent.covariance-interchange-review.v1",
+  "reviewer": "/root/workflow_fixes_recovery",
+  "timestampUtc": "2026-10-28T10:42:24.034182+00:00",
+  "worktree": "/workspace/orphic-capability-platform/platform/industrial-data-platform",
+  "branch": "codex/capability-platform",
+  "baseCommit": "118f5e0ce64790786acfc747515d5bd0b81066ee",
+  "result": "PASS_WITH_EXPLICIT_SCOPE",
+  "materialFindings": [],
+  "sourceFreeze": {
+    "path": "/tmp/orphic-covariance-interchange-frozen-source-sha256.json",
+    "sha256": "441bb20f548e90ab93437746f0a07c6bf954691148990dd0c53d931b01df5e40",
+    "paths": 29,
+    "allExactHashesIndependentlyRecomputed": true,
+    "sourceHashes": {
+      "deploy/pilot/workers/Dockerfile.julia": "b29eabca9330a3b7fb566ce608c159cbc20b12d549d18693f012af19bc1af2b0",
+      "docs/capability-architecture.md": "20aaa2f63cb8e30e9c2de9a15374c10972720b5a53ea27fd88bf6b04cbcccee6",
+      "julia/covariance/Manifest.toml": "2d4815ac3a0b1c47a12a56647a992a3b104245611f1be4d4bd1966665266c0bb",
+      "julia/covariance/Project.toml": "d3c3287a1f4166ea68c8f6ee764ff49cd760be18f528e8e7aa30e0443d7fc88a",
+      "julia/covariance/pushforward.jl": "96f3483c55140716ad64a2f0396342b52d928e25597bd04c04bf3a14e8b97cf9",
+      "next.config.ts": "c5fa8914044cbb5eb5a4949609ad52e5e8c755efa2cdee7d06595f85eadf37c0",
+      "scripts/benchmark-covariance-interchange.ts": "8e25422a26bddc529258042a985cd2c7530b24134a5eddf10f6b38878ac65fa8",
+      "scripts/run-pilot-worker.ts": "c78ac7827688e2a0732b7023f071761e9a59ec20b200e2009788543aceb94d99",
+      "scripts/verify-pilot-image-content.ts": "9e0692fd40afe740e806facfd7a52e176f41e949aa9d6ab15e0a4731a57f7afe",
+      "src/capabilities/catalog.ts": "f75e464e1720e586e631cb8914a92c7e669124a65da9f237d3872135ff641242",
+      "src/capabilities/profiles.ts": "fef2155469e4e68ab2815527e2790adbaaec83a4ab8db91bfb61cb2d95dd8a8b",
+      "src/capabilities/runtime-catalog.ts": "b5c0c6aabea9acf00e9833c1f25c2d5a5806b80de52c173d6b245f57c12d6206",
+      "src/pilot/catalog-request-profile.ts": "7d989e2bf6d7ece236d1627f3f599d3b2dfe18d4c61cc2e042a186c4ed461b09",
+      "src/pilot/governed-compute.ts": "bdaca6808d895098c236bf01548d92acdc2a348f2706c217220e6e58e4888527",
+      "src/pilot/julia-covariance.ts": "8dc238adf8b860cf869d047be4b5eff0e2c1a7f3c5d4877469d68df986054d0b",
+      "src/pilot/kernel-executor.ts": "23ffc1a64cd575903f6ea22de5f028c19739fb1d5d941a5f410ee4b0416d10b8",
+      "src/pilot/node-kernel-process.ts": "e8445a862d13a57725196a1f60791de5b78197515b8f81d3f8c6e24035d32334",
+      "src/pilot/rehearsal.ts": "84e82ee20d1652dcdb89ae795424497927759588924594a87e43084e441ff4a4",
+      "src/pilot/runtime-handlers.ts": "65de13b4935bc379bf697d4b4498936b14cb8924ac5e434f70dfc24b66037956",
+      "src/scaling/catalog.ts": "a42591161f934f32ebc619318acb1ec0d8d34f0a3b89bcebf88c04a425ec33cf",
+      "tests/capability-native.test.ts": "8d3bbaa79d6572503f87635537aa8b8c96a85a879d4305f1f233f166b857eaa8",
+      "tests/capability-platform.test.ts": "dc346a54bbdfdf48cd42534e3bb640b17d52fcc5fd0fde5c2efb6241f44290ef",
+      "tests/catalog-public-e2e.test.ts": "b28eaa0077e48cb61c82981649e63e3472984cde4d2fb0fd6e7e2483f5d43549",
+      "tests/catalog-public-request.test.ts": "abce1023a63c8d350abaae91d53c38ff25b6c777008c6e32ef58dcb059fc9407",
+      "tests/covariance-interchange-fixture.ts": "4a666c8f70caf620de616ee78a3967c21a1fee3d0222cf569ea714aac580a004",
+      "tests/covariance-interchange.test.ts": "3364acea3589888f4bd6548e778adcdf94bf1d83c86c90723a0a9042d37ee35c",
+      "tests/governed-compute-e2e.test.ts": "4307c399bedd315077d1a5bc2fd609b74b2f2771e73ee9f9785596145f3fed99",
+      "tests/scaling.test.ts": "25b8fc37b6e98a9dcb75d22d0f4d1402b9d76a9d7ec48509e99c6532166d7d0c",
+      "tests/workbench-coverage.test.ts": "bd1f1dc9a2f7cdbec1b2c5c71f8074f8a10900cf2d6f2aa0bfc0d88f9c95c8dc"
+    }
+  },
+  "unchangedContextSourceHashes": {
+    "AGENTS.md": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0",
+    "src/capabilities/execution.ts": "21a5d38ef5851077aaa3b9440e07cb09b9385d8b96af49ab74e2fd88e656d8b9",
+    "src/capabilities/submission.ts": "3f3a39d94e7a7022bdcd4b8fee0e699086c4ca79e9b4792744639ed826f64489",
+    "src/capabilities/gates.ts": "e4778a73620c2a633112ac63b266f2f6b1437c7d156364c2669776df5d023edc",
+    "src/capabilities/artifacts.ts": "d976ba2dc6b318834cd108ef0ea02d65c5d3c49eb5987ac7c676c7f9e9a36d99",
+    "src/scaling/contracts.ts": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599",
+    "src/scaling/queue.ts": "bd339d28166570481fbc4655e8710c628f7ad13a63059b9143732f17c4fe373c",
+    "src/scaling/worker.ts": "1e45d9a26f794e760fd2294df1e1ffad4334779d47c745c988f9f61db611b563",
+    "src/scientific/covariance-propagation.ts": "9f9465521fec7254fe213730152bbb73cf46d3c91904b876f2c9dd4dd5c605fe",
+    "src/pilot/instrument-replay.ts": "009cfcb9a88bd8c591ae37700693eec90fc9f575e07a3936ac5c1adb7cbc5d9a",
+    "src/pilot/strict-json.ts": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514",
+    "src/pilot/process-guardian.ts": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970",
+    "scripts/prepare-pilot-standalone.ts": "3a140c44de602c2af2d1558fd223946c04eb9e36dbde5b94a0ff87422742bddd",
+    "src/foundation/canonical.ts": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+    "julia/Project.toml": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15",
+    "julia/Manifest.toml": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8",
+    "julia/corridor_delay.jl": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+  },
+  "independentChecks": {
+    "focusedTests": {
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "actualGuardedRuntimes": [
+        "Node",
+        "Python STAC",
+        "Rust AABB",
+        "Julia corridor",
+        "Julia covariance"
+      ],
+      "log": "/tmp/orphic-covariance-independent-tests.log"
+    },
+    "compatibilityTests": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "scope": [
+        "covariance arithmetic/PSD/zero/underflow/scales",
+        "governed custody",
+        "existing operational replay",
+        "runtime validation",
+        "all96 original Node methods via host rehearsal",
+        "public request profiles"
+      ],
+      "log": "/tmp/orphic-covariance-independent-compat.log"
+    },
+    "additionalProbe": {
+      "contract": "independent.covariance-interchange-probes.v1",
+      "passed": true,
+      "refusals": 35,
+      "actualJuliaExecutions": 4,
+      "subnormalAndMaximumFiniteIdentityPreserved": true,
+      "submissionCustodyRoundtrip": true,
+      "repeatedExactOutput": true,
+      "sharedRequest": true,
+      "coreInvariant": true,
+      "scope": "CPU_GUARDED_PROCESS_AND_PURE_CUSTODY_NO_DOMAIN_OR_DEPLOYMENT_AUTHORITY"
+    },
+    "additionalProbeCases": [
+      "5 root job identity/input/parameter mutations",
+      "5 rehashed implementation identity mutations",
+      "5 incompatible core declarations",
+      "2 wrong implementation projection refusals",
+      "input custody payload mutation",
+      "12 recomputed kernel/evidence mutations",
+      "Julia evidence rejected for Node implementation",
+      "3 retained wrapper alterations against actual original custody digest",
+      "changed expired request mutation refused"
+    ],
+    "fullTypeScript": {
+      "exitCode": 0,
+      "log": "/tmp/orphic-covariance-independent-tsc.log"
+    },
+    "focusedEslint": {
+      "exitCode": 0,
+      "maxWarnings": 0,
+      "log": "/tmp/orphic-covariance-independent-eslint.log"
+    },
+    "gitDiffCheck": {
+      "exitCode": 0
+    },
+    "benchmark": {
+      "path": "/tmp/orphic-covariance-independent-benchmark.json",
+      "samples": 12,
+      "medians": [
+        {
+          "dimension": 2,
+          "implementation": "uncertainty.covariance-propagate:node",
+          "medianMs": 924.3235290000002
+        },
+        {
+          "dimension": 2,
+          "implementation": "uncertainty.covariance-propagate.julia:julia",
+          "medianMs": 1190.512768
+        },
+        {
+          "dimension": 8,
+          "implementation": "uncertainty.covariance-propagate:node",
+          "medianMs": 891.7642480000004
+        },
+        {
+          "dimension": 8,
+          "implementation": "uncertainty.covariance-propagate.julia:julia",
+          "medianMs": 1218.0846700000002
+        }
+      ],
+      "scientificValueDigestEqualAcrossBothImplementationsAtEachDimension": true,
+      "accelerationClaimed": false,
+      "scope": "HOST_CPU_GUARDED_PROCESS_ABSTRACT_NUMERICAL_ONLY",
+      "includes": [
+        "immutable in-memory request/source adapter",
+        "startup",
+        "serialization",
+        "IPC",
+        "kernel",
+        "parsing",
+        "checked reference validation",
+        "outer receipt digest"
+      ],
+      "excludes": [
+        "PostgreSQL",
+        "remote object-store IO",
+        "container/image attestation",
+        "GPU",
+        "energy measurement",
+        "physical/domain qualification"
+      ],
+      "caches": "Fresh child processes; host/package/file caches may be warm. No claim of isolated hardware or production throughput."
+    },
+    "existingCorridorProjectManifestKernelUnchangedFrom118f5e0": true
+  },
+  "assessedBoundaries": [
+    "100 implementation bindings deduplicate to99 capability definitions; exactly covariance has2 choices and Node remains default. All95 unresolved semantic profiles remain refused.",
+    "Public exact capability/implementation binding resolves only source-approved specs. Fixed schema/partiality/preservation/refusal core rejects incompatible bindings while runtime/source/resource changes remain implementation metadata.",
+    "Both implementations accept the same immutable retained request and source references. Chosen implementation changes job input commitment; existing idempotency and attempt binding checks remain in force.",
+    "Julia has a separate exact Project/Manifest pinned to Julia1.13.2, JSON1.12.2, LinearAlgebra1.13.0; old corridor environment remains byte-identical. No caller-selected code/model/path/evaluator was added.",
+    "Guardian executes real Julia CPU process. It emits actual J*C*J-transpose cells, exact canonical request digest and runtime/package versions. The adapter retains those actual cells after exact comparison against the checked TypeScript reference, including independent rational expected matrix [[1/2,-3/64],[-3/64,137/64]].",
+    "Supervisor validates complete Julia implementationEvidence against actual leased/projected request, chosen spec, model/reference/validator source pins and exact emitted kernel output. Self-rehashing forged fields does not bypass this validation.",
+    "Optional Julia evidence is included in content-addressed outer result digest; protected retained read rejects mutation against immutable completed-job custody. Node legacy scientific receipt/outer result omit evidence.",
+    "Existing capability input, metadata, source, runtime, no-GPU budget and deadline checks still apply before each attempt and before retention completion handling. Successful runtime or comparison grants no independent/domain/field/admission/physical authority.",
+    "Separate project precompile, app tracing and image-content required paths were reviewed statically; image composition/build/release qualification remains root-owned."
+  ],
+  "scopeLimits": [
+    "No PostgreSQL, S3, Docker, image build, deployed worker, provider network, GPU, physical action or independent domain/field validation was exercised by this reviewer.",
+    "Reference queue and actual guarded host processes establish software execution/custody behavior within the tested scope, not deployed hardware isolation or production readiness.",
+    "Generic instrumentation.replay-check remains restricted to existing operational Node methods; neither covariance implementation is currently exposed by that replay endpoint. This review verifies exact submission-custody reconstruction and repeat execution of the unchanged immutable covariance request, not a new replay API capability.",
+    "Implementation evidence is supervisor-validated content custody within existing trust boundaries, not an external signature or execution/hardware attestation.",
+    "The guarded benchmark includes startup/serialization/IPC/reference validation but excludes PostgreSQL/remote storage/image qualification/energy; warm host caches and concurrent workloads are possible. Julia was slower in both independently measured sample medians, so no acceleration is established.",
+    "No source edits were performed; generated probes/reports/logs are under /tmp. Author106-pass1-PG-skip and2-case Julia host rehearsal are separate attributed evidence, not substituted for independent results.",
+    "No source-grant, admission, schema/store/role, GPU/thermal or physical authorization was added by this increment. Existing production NO-GO remains a separate release decision."
+  ],
+  "artifactHashes": {
+    "/tmp/orphic-covariance-independent-tests.log": "78c87a8623293a1cae42ea55d174c4e5104c538567ee525926fdd321a98ae692",
+    "/tmp/orphic-covariance-independent-compat.log": "8db9bb98983e371a46c6f98c88955bbbb34a2c72ff736f1c313e94748380e0f8",
+    "/tmp/orphic-covariance-independent-probe.mts": "dce8356bbe7a4e49bff979bb8b1d0a894d841be9ddfdec65ce3d885d7e73b991",
+    "/tmp/orphic-covariance-independent-probe.json": "d8dd2cdfb488acffe64021a12ea41e249f1c3b6a98302aae471a326d16e9dd91",
+    "/tmp/orphic-covariance-independent-probe-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-covariance-independent-benchmark.json": "9bfbe397f8544559e4546c4b5ab7f35609adbf866372ff9e0835bb7ac874dcf4",
+    "/tmp/orphic-covariance-independent-benchmark-errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-covariance-independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-covariance-independent-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

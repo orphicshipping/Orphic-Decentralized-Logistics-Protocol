@@ -91,7 +91,7 @@ for (const id of NATIVE_TRANSFORMATION_IDS) {
       { ...base, runtime: "node", entrypoint: "unapproved/alternate-node.ts", sourceDigest: "b".repeat(64), libraries: { node: "22.23.4" } },
       { ...base, imageDigest: `sha256:${"b".repeat(64)}` },
       { ...base, sourceDigest: "c".repeat(64), resources: { ...base.resources, cpuMillis: base.resources.cpuMillis + 100, memoryMiB: base.resources.memoryMiB * 2 } },
-      { ...base, version: "unapproved-implementation.v2", inputSchema: "unapproved-schema.v2", outputSchema: "unapproved-output.v2" },
+      { ...base, version: "unapproved-implementation.v2" },
     ]
     for (const variant of variants) {
       const implementation = capabilityImplementation(variant)
@@ -105,6 +105,8 @@ for (const id of NATIVE_TRANSFORMATION_IDS) {
     assert.equal(futureUnapprovedCatalog.definitions.length, 1)
     assert.equal(futureUnapprovedCatalog.implementations.length, 2)
     assert.equal(futureUnapprovedCatalog.definitions[0]!.definitionDigest, definition.definitionDigest)
+    assert.deepEqual(capabilityDefinition({ ...base, inputSchema: "unapproved-schema.v2" }), definition)
+    assert.throws(() => capabilityImplementation({ ...base, inputSchema: "unapproved-schema.v2" }), errorCode("capability-core-incompatible"))
   })
 
   test(`${id}: exact advertised native selection prepares retained custody and stable leased/retry binding`, async () => {

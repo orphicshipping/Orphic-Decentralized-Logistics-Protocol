@@ -1,0 +1,169 @@
+{
+  "contract": "capability.covariance-interchange-benchmark.v1",
+  "scope": "HOST_CPU_GUARDED_PROCESS_ABSTRACT_NUMERICAL_ONLY",
+  "samples": [
+    {
+      "dimension": 2,
+      "repetition": 0,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "fullWorkloadMs": 934.1256189999999,
+      "valueDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2",
+      "retainedDigest": "f7a587835ca418031b678b4e5b6577a9c25adc17eb889857e7cba5c55d7c5268",
+      "serializedInputBytes": 3034,
+      "serializedOutputBytes": 1978
+    },
+    {
+      "dimension": 2,
+      "repetition": 0,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "fullWorkloadMs": 1139.3700239999998,
+      "valueDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2",
+      "retainedDigest": "dfd2bbbe9c91aa67fedf7e84093ba2c72e2c30b7c8622f018a948ec2c59110ea",
+      "serializedInputBytes": 3049,
+      "serializedOutputBytes": 3237
+    },
+    {
+      "dimension": 2,
+      "repetition": 1,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "fullWorkloadMs": 817.9982909999999,
+      "valueDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2",
+      "retainedDigest": "487b02528621c5c2383d2280b26e150b4eeeec82794251e0e885d3ae5dee4bc7",
+      "serializedInputBytes": 3034,
+      "serializedOutputBytes": 1978
+    },
+    {
+      "dimension": 2,
+      "repetition": 1,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "fullWorkloadMs": 1190.512768,
+      "valueDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2",
+      "retainedDigest": "c1ea8412929cc0e738cdd20abf7ed456605ae7c26270a44ef2f3cc1ea55c54d5",
+      "serializedInputBytes": 3049,
+      "serializedOutputBytes": 3237
+    },
+    {
+      "dimension": 2,
+      "repetition": 2,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "fullWorkloadMs": 924.3235290000002,
+      "valueDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2",
+      "retainedDigest": "3875ecab0469ec24377ff43911cf78d6bce85d1d25d0b2f4153a8a981ea66613",
+      "serializedInputBytes": 3034,
+      "serializedOutputBytes": 1978
+    },
+    {
+      "dimension": 2,
+      "repetition": 2,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "fullWorkloadMs": 1265.6283899999999,
+      "valueDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2",
+      "retainedDigest": "0e74c80a3a91cd2fca44510d4bcc127dfe0e7a03161c87d0192a3d4f6fa06556",
+      "serializedInputBytes": 3049,
+      "serializedOutputBytes": 3237
+    },
+    {
+      "dimension": 8,
+      "repetition": 0,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "fullWorkloadMs": 891.7642480000004,
+      "valueDigest": "7105564920fdb18a243e326f108a54be531117dc6dbe7a0de5657408d0b80c1a",
+      "retainedDigest": "2ffd189afcbafe8f1bff485d4d3f3c1e2c3a0e73f0d40c7d5e31d0b34f92b425",
+      "serializedInputBytes": 4151,
+      "serializedOutputBytes": 2774
+    },
+    {
+      "dimension": 8,
+      "repetition": 0,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "fullWorkloadMs": 1256.1642790000005,
+      "valueDigest": "7105564920fdb18a243e326f108a54be531117dc6dbe7a0de5657408d0b80c1a",
+      "retainedDigest": "86da208ba4e76c92a47a25662b46df0b2c6177cf6a91c589d566ae76d5c913f5",
+      "serializedInputBytes": 4166,
+      "serializedOutputBytes": 4671
+    },
+    {
+      "dimension": 8,
+      "repetition": 1,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "fullWorkloadMs": 919.5615720000005,
+      "valueDigest": "7105564920fdb18a243e326f108a54be531117dc6dbe7a0de5657408d0b80c1a",
+      "retainedDigest": "6db8bb57dda57f49d5312bf9e8942e877adb20ded7a04c8e69a817b0f3eb1080",
+      "serializedInputBytes": 4151,
+      "serializedOutputBytes": 2774
+    },
+    {
+      "dimension": 8,
+      "repetition": 1,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "fullWorkloadMs": 1218.0846700000002,
+      "valueDigest": "7105564920fdb18a243e326f108a54be531117dc6dbe7a0de5657408d0b80c1a",
+      "retainedDigest": "6d0baa129fa05ff46be9e5571d5123779ac57d36f5dd5554a725103fee4af50f",
+      "serializedInputBytes": 4166,
+      "serializedOutputBytes": 4671
+    },
+    {
+      "dimension": 8,
+      "repetition": 2,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "fullWorkloadMs": 822.5320869999996,
+      "valueDigest": "7105564920fdb18a243e326f108a54be531117dc6dbe7a0de5657408d0b80c1a",
+      "retainedDigest": "2cfc68ea923f352ecc9a11acdae5c82fc9061daac630ccead60c6187d4afc682",
+      "serializedInputBytes": 4151,
+      "serializedOutputBytes": 2774
+    },
+    {
+      "dimension": 8,
+      "repetition": 2,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "fullWorkloadMs": 1165.1352480000005,
+      "valueDigest": "7105564920fdb18a243e326f108a54be531117dc6dbe7a0de5657408d0b80c1a",
+      "retainedDigest": "18c2cd979d845fc9d56701a4f9a52804b693aa2a7c4fd71cb222b1f6cfb1e8ce",
+      "serializedInputBytes": 4166,
+      "serializedOutputBytes": 4671
+    }
+  ],
+  "medians": [
+    {
+      "dimension": 2,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "medianMs": 924.3235290000002
+    },
+    {
+      "dimension": 2,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "medianMs": 1190.512768
+    },
+    {
+      "dimension": 8,
+      "implementation": "uncertainty.covariance-propagate:node",
+      "medianMs": 891.7642480000004
+    },
+    {
+      "dimension": 8,
+      "implementation": "uncertainty.covariance-propagate.julia:julia",
+      "medianMs": 1218.0846700000002
+    }
+  ],
+  "includes": [
+    "immutable in-memory request/source adapter",
+    "startup",
+    "serialization",
+    "IPC",
+    "kernel",
+    "parsing",
+    "checked reference validation",
+    "outer receipt digest"
+  ],
+  "excludes": [
+    "PostgreSQL",
+    "remote object-store IO",
+    "container/image attestation",
+    "GPU",
+    "energy measurement",
+    "physical/domain qualification"
+  ],
+  "caches": "Fresh child processes; host/package/file caches may be warm. No claim of isolated hardware or production throughput.",
+  "defaultImplementation": "uncertainty.covariance-propagate:node",
+  "accelerationClaimed": false
+}

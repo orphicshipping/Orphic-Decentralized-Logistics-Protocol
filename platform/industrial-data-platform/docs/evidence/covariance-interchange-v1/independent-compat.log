@@ -1,0 +1,41 @@
+✔ every catalogued exact method identity has a governed public submission/read profile (11.909119ms)
+✔ adapter.stac.pydantic: public preparation verifies exact request and complete retained source custody (189.244229ms)
+✔ spatial.rtree: public preparation verifies exact request and complete retained source custody (54.936668ms)
+✔ projection.corridor-delay.julia: public preparation verifies exact request and complete retained source custody (63.408443ms)
+✔ cost.volume-breakpoint: public preparation verifies exact request and complete retained source custody (69.437979ms)
+✔ registration.rigid-correlated: public preparation verifies exact request and complete retained source custody (41.864246ms)
+✔ replay.recorded-multimodal: public preparation verifies exact request and complete retained source custody (45.411987ms)
+✔ zero-volume costs preserve an exact zero without fabricated tier consumption; positive forged-empty costs fail (167.224236ms)
+✔ public cost admission refuses unknown tier coverage instead of treating it as complete (43.462735ms)
+✔ covariance eligibility rejects indefinite matrices independently of physical scale or mixed units (4.284374ms)
+✔ identity propagation preserves tiny, subnormal and maximum finite variances without clipping or average overflow (4.639976ms)
+✔ dimensionless eligibility preserves singular mixed-unit covariances and quantity permutations (2.113584ms)
+✔ a zero variance requires an exactly zero row and column at every scale (5.95677ms)
+✔ covariance symmetry is tested in correlation coordinates without repairing the source (0.331791ms)
+✔ exact singular cancellation and zero Jacobians remain valid while retaining partiality (2.003767ms)
+✔ nonrepresentable products and inexact zero covariance are refused instead of manufacturing certainty (0.689052ms)
+✔ catalogued graph transformations dispatch through the supervised Node runtime (111.138943ms)
+✔ settlement capture dispatches as an unadmitted transformation with real output lineage (44.849102ms)
+✔ the Node runtime refuses oversized transformation output before retention (195.758536ms)
+✔ explicit replay invokes the actual current kernel on unchanged input and preserves the original (51.591374ms)
+✔ numerical and scientific-content comparisons stay separate from changed software/image declarations (4.050858ms)
+✔ a changed declared historical comparison is reported as a mismatch without pretending commitments prove original custody (8.284951ms)
+✔ exact original/result/input binding, tenant, authority, source closure and unsafe requests fail closed (45.330066ms)
+✔ direct and indirect recursive replay are refused and release the reentrancy guard (4.430205ms)
+✔ large identified and calibrated retained compositions replay through bounded comparison commitments (378.986678ms)
+✔ fresh idempotency identities produce new replay input/result identities while same-key retry remains stable (23.15365ms)
+✔ durable submission custody reconstructs exact bindings and refuses payload/digest/tenant/ref substitution (52.8342ms)
+✔ the real supervisor recomputes replay and refuses a self-rehashed forged comparison (6.701251ms)
+✔ the real runtime image rehearsal entrypoint completes every Node contract with its declared lineage (1531.49351ms)
+✔ the Node host rehearsal covers and executes every catalogued Node transformation (470.387964ms)
+✔ runtime rehearsal identifier verification refuses observation/artifact type confusion (10.114447ms)
+✔ runtime output validation binds the catalog schema before identifier extraction (14.136148ms)
+✔ runtime output validation refuses a digest-invalid Node result (14.497997ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4783.913683

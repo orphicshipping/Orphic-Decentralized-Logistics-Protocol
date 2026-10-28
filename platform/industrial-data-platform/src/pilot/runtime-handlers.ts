@@ -17,9 +17,16 @@ import { executeOperationsTransformation, isOperationsTransformation, OPERATIONS
 import { parseStrictJson } from "./strict-json"
 import { projectCatalogKernelJob } from "./catalog-request-profile"
 import { projectCapabilityKernelJob } from "../capabilities/execution"
+import { executeJuliaCovariance, JULIA_COVARIANCE_ID, JULIA_COVARIANCE_VERSION, validateJuliaCovarianceEvidence, validateJuliaCovarianceReceipt } from "./julia-covariance"
+import type { TransformationOutput } from "./node-kernel-process"
 
-export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<{ value: unknown; observationIds: string[]; artifactIds: string[] }> {
+export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<TransformationOutput> {
   const kernelJob = projectCatalogKernelJob(projectCapabilityKernelJob(job, spec))
+  if (spec.id === JULIA_COVARIANCE_ID) {
+    const executed = await executeJuliaCovariance(kernelJob, spec, signal)
+    const value = validateTransformationOutput(job, spec, executed.value)
+    return { value, ...outputIdentifiers(spec, value), implementationEvidence: executed.implementationEvidence }
+  }
   const emitted = spec.runtime === "node"
     ? executeNodeTransformation(kernelJob, spec)
     : await runProcess(command(spec.runtime), kernelJob.payload, signal, spec.runtime === "julia" ? "canonical.v1" : undefined)
@@ -34,15 +41,18 @@ export async function executeTransformation(job: ComputeJob, spec: RegisteredTra
 export function validateTransformationResult(
   job: ComputeJob,
   spec: RegisteredTransformation,
-  result: { value: unknown; observationIds: string[]; artifactIds: string[] },
-): { value: unknown; observationIds: string[]; artifactIds: string[] } {
+  result: TransformationOutput,
+): TransformationOutput {
   const value = validateTransformationOutput(job, spec, result.value)
   const expected = outputIdentifiers(spec, value)
   if (canonical(expected.observationIds) !== canonical(result.observationIds)
     || canonical(expected.artifactIds) !== canonical(result.artifactIds)) {
     throw new FoundationError("worker-output-contract", "The executor's output identities differ from the validated transformation contract.")
   }
-  return { value, observationIds: [...expected.observationIds], artifactIds: [...expected.artifactIds] }
+  const implementationEvidence = spec.id === JULIA_COVARIANCE_ID
+    ? validateJuliaCovarianceEvidence(projectCapabilityKernelJob(job, spec), spec, value, result.implementationEvidence) : undefined
+  if (spec.id !== JULIA_COVARIANCE_ID && result.implementationEvidence !== undefined) throw new FoundationError("worker-output-contract", "This implementation cannot supply optional Julia covariance evidence.")
+  return { value, observationIds: [...expected.observationIds], artifactIds: [...expected.artifactIds], ...(implementationEvidence ? { implementationEvidence } : {}) }
 }
 
 type OutputDeclaration = {
@@ -60,6 +70,7 @@ const OUTPUT_DECLARATIONS: Readonly<Record<string, OutputDeclaration>> = {
   "registration.rigid-correlated": { version: "registration.rigid-correlated.v1", runtime: "node", schema: "registration.rigid-correlated.v1" },
   "replay.recorded-multimodal": { version: "replay.recorded-multimodal.v1", runtime: "node", schema: "replay.recorded-multimodal.v1" },
   "uncertainty.covariance-propagate": { version: "uncertainty.covariance-propagate.v1", runtime: "node", schema: "governed-covariance-propagation.receipt.v1" },
+  [JULIA_COVARIANCE_ID]: { version: JULIA_COVARIANCE_VERSION, runtime: "julia", schema: "governed-covariance-propagation.receipt.v1" },
   "reconciliation.affine-exact": { version: "reconciliation.affine-exact.v1", runtime: "node", schema: "governed-affine-reconciliation.receipt.v1" },
   "graph.retrieve-bounded": { version: "graph.retrieve-bounded.v1", runtime: "node", schema: "governed-system-graph.retrieval.v1" },
   "graph.kernel-eligibility": { version: "graph.kernel-eligibility.v1", runtime: "node", schema: "governed-kernel-eligibility.v1" },
@@ -84,6 +95,7 @@ export function validateTransformationOutput(job: ComputeJob, spec: RegisteredTr
   if (Buffer.byteLength(canonical(emitted), "utf8") > 8 * 1024 * 1024) {
     throw new FoundationError("worker-output-limit", "The transformation exceeded the 8 MiB output boundary.")
   }
+  if (spec.id === JULIA_COVARIANCE_ID) return validateJuliaCovarianceReceipt(job, emitted)
   if (spec.runtime === "python") {
     const accepted = acceptStacAdapterResult(emitted)
     bindPythonOutput(job, spec, accepted as unknown as Record<string, unknown>)
@@ -512,7 +524,7 @@ function outputIdentifiers(spec: RegisteredTransformation, value: unknown): { ob
     && output.recordedObservationIds.length > 0 && output.recordedObservationIds.every(boundedId)) {
     return { observationIds: [...new Set(output.recordedObservationIds)], artifactIds: [] }
   }
-  const semanticId = spec.id === "uncertainty.covariance-propagate" && boundedId(output.output?.id) ? output.output.id
+  const semanticId = (spec.id === "uncertainty.covariance-propagate" || spec.id === JULIA_COVARIANCE_ID) && boundedId(output.output?.id) ? output.output.id
     : spec.id !== "reconciliation.affine-exact" && boundedId(output.id) ? output.id
       : `artifact:${spec.id}:${hashCanonical(value)}`
   return { observationIds: [], artifactIds: [semanticId] }
