@@ -1,0 +1,17 @@
+{
+  "attempt-read-delta-eslint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "attempt-read-delta-tests.txt": "4507adad6eaab847f970bbd9f8eb90f8a7dede3e2ca9745b505614fd21994981",
+  "attempt-read-delta-tsc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "author-eslint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "author-tests.txt": "5fc726899721d1a3fda10de10eedb57f092e853433532f209fe0cb815152e2f3",
+  "author-tsc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "author-verification.json": "f07f826100ff622e6fdb659de9c57a04c2c2a2edee357f0e3ae948525da73bd0",
+  "before-c2-source-sha256.json": "d70f87da2426f8d7868e8dffd96fcb68d8dd871608ba24b3c00fc53519502254",
+  "broad-suite-source-sha256.json": "1b81151cfaa6e38c0630ccce0b2dfa4737e78658059419237566badc8c806609",
+  "c2-eslint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "c2-original-independent-probe.txt": "af639de3905da139e65be56d37a6efad9f8eaef8afb9dfcfd50cd19b6ccdbe1d",
+  "c2-tests.txt": "784e7a47ada8b8afd45697845d74eb49364d766e5460a062b70cc7945b436ead",
+  "c2-tsc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "frozen-source-sha256.json": "d4012fe8ea1f7e1773624135b3b007167f86e4fecda995f9933fe41cfab38e20",
+  "independent-review.json": "99f60b64647f3b5d1e0219046d5a7d5d1767c56e13ef18834c35cfdda36e754d"
+}

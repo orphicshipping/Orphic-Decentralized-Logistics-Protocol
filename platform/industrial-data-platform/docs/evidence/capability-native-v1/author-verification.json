@@ -1,0 +1,142 @@
+{
+  "contract": "capability.native-author-verification.v1",
+  "recordedAt": "2026-10-28T09:28:48.372031+00:00",
+  "baseCommit": "358bcfb",
+  "scope": "Three native capability profiles on existing immutable request/source custody and governed queue/runtime. Host CPU guarded processes only; no PostgreSQL, Docker, GPU, network providers, deployment or physical action.",
+  "profiles": [
+    {
+      "capability": "acquisition.stac-normalize",
+      "version": "1.0.0",
+      "implementation": "adapter.stac.pydantic",
+      "scope": "STAC source metadata retention; axes/datum/height/epoch UNKNOWN; no fetch or geographic qualification"
+    },
+    {
+      "capability": "spatial.aabb-query",
+      "version": "1.0.0",
+      "implementation": "spatial.rtree",
+      "scope": "Abstract2D x/y AABB, abstract-coordinate units, unknown universe coverage/datum/height/epoch"
+    },
+    {
+      "capability": "projection.corridor-delay",
+      "version": "1.0.0",
+      "implementation": "projection.corridor-delay.julia",
+      "scope": "Static sampled1D abstract corridor, dimensionless utilization/uncertainty, declared hour-valued scenario output; no epoch or field accuracy"
+    }
+  ],
+  "authorChecks": {
+    "combinedTests": {
+      "command": "ORPHIC_CAPABILITY_NATIVE_TEST=true with cached native binaries, CLOSURE_PG_URL unset: node --import tsx --test --test-concurrency=1 capability-platform capability-native governed-compute-api catalog-public-request instrument-replay legacy-output-validation runtime-rehearsal governed-runtime-integration node-runtime-cache-isolation scaling test files",
+      "passed": 92,
+      "failed": 0,
+      "skipped": 1,
+      "exitCode": 0,
+      "skippedReason": "PostgreSQL custody test; no database slot used",
+      "log": "author-tests.txt",
+      "nativeGuardedProcesses": [
+        "python",
+        "rust",
+        "julia"
+      ],
+      "nodeGuardedProcess": true,
+      "allExistingNodeMethodsRehearsed": 96
+    },
+    "fullTypeScript": {
+      "command": "npx tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "log": "author-tsc.txt"
+    },
+    "focusedEslint": {
+      "command": "npx eslint capability modules, five integration files and capability tests --max-warnings=0",
+      "exitCode": 0,
+      "log": "author-eslint.txt"
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  },
+  "architectureInvariants": [
+    "Native capability identities/versions independent of implementation language/version/source/image/resources/schemas",
+    "Capability core digest stable across equivalent hypothetical implementation variants; all variants rejected by approved resolver",
+    "Exactly one actual approved current implementation per capability; four submit-enabled profiles and95 unresolved",
+    "Existing99 transformation IDs, versions, schemas, numerical implementations and legacy submissions preserved",
+    "No new database grant/schema, queue, source-rights authority, admission or physical authority"
+  ],
+  "qualification": "Engineering profile and guarded host execution checks only. Independent/domain/field qualification remains UNRESOLVED, admission UNADMITTED, physical action denied.",
+  "sourceHashes": "frozen-source-sha256.json",
+  "independentReview": {
+    "file": "independent-review.json",
+    "sha256": "99f60b64647f3b5d1e0219046d5a7d5d1767c56e13ef18834c35cfdda36e754d",
+    "sourceFreezeDigest": "d4012fe8ea1f7e1773624135b3b007167f86e4fecda995f9933fe41cfab38e20",
+    "verdict": "pass-in-independent-source-public-adapter-and-guarded-host-scope",
+    "production": "NO-GO",
+    "openMaterialFindings": 0
+  },
+  "production": "NO-GO",
+  "initialBroadSuiteSourceHashes": "broad-suite-source-sha256.json",
+  "attemptHistoryIntegrationDelta": {
+    "scope": "Read-only projection and architecture integration correction; no native runtime or numerical behavior change.",
+    "files": [
+      "src/capabilities/execution.ts",
+      "tests/capability-platform.test.ts",
+      "docs/capability-architecture.md"
+    ],
+    "change": "Remove obsolete negative attemptOutcomeHistory field. Actual availability belongs to protected compute GET top-level attemptHistory from separately integrated backend schema0012, preserving real legacy cutover availability.",
+    "checks": {
+      "focusedViewTests": {
+        "passed": 2,
+        "failed": 0,
+        "exitCode": 0,
+        "log": "attempt-read-delta-tests.txt"
+      },
+      "fullTypeScript": {
+        "exitCode": 0,
+        "log": "attempt-read-delta-tsc.txt"
+      },
+      "focusedEslintMaxWarnings0": {
+        "exitCode": 0,
+        "log": "attempt-read-delta-eslint.txt"
+      },
+      "diffCheck": {
+        "exitCode": 0
+      }
+    },
+    "independentReview": "Resolved advisory; see independent-review.json. Availability remains the separately integrated backend owner contract.",
+    "verifiedSourceHashes": "before-c2-source-sha256.json"
+  },
+  "c2History": {
+    "issue": "STAC semantic parser admitted noncanonical UTC lexical forms that unchanged native observation validation rejects after process execution.",
+    "originalIndependentProbe": "c2-original-independent-probe.txt",
+    "authorRegressionBeforeFix": "New STAC noncanonical test failed with Missing expected rejection: receivedAt=2026-10-28T10:00:00Z.",
+    "repair": "Require exact canonical UTC millisecond form and toISOString equality before queueing; retain source claims unchanged, no normalization or native handler modifications.",
+    "newRegressionCoverage": "20 noncanonical point/start/end/receipt variants rejected before queueing; canonical present point/interval/receipt roundtrips through guarded Python; missing metadata still remains partial.",
+    "checks": {
+      "combinedCapabilityTests": {
+        "passed": 35,
+        "failed": 0,
+        "skipped": 0,
+        "exitCode": 0,
+        "log": "c2-tests.txt",
+        "guardedProcesses": [
+          "python",
+          "rust",
+          "julia",
+          "node"
+        ]
+      },
+      "fullTypeScript": {
+        "exitCode": 0,
+        "log": "c2-tsc.txt"
+      },
+      "focusedEslintMaxWarnings0": {
+        "exitCode": 0,
+        "log": "c2-eslint.txt"
+      },
+      "diffCheck": {
+        "exitCode": 0
+      }
+    },
+    "verifiedSourceHashes": "frozen-source-sha256.json",
+    "independentRevalidation": "Resolved and independently retested on final frozen source; see independent-review.json."
+  }
+}

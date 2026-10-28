@@ -1,0 +1,17 @@
+{
+  "src/capabilities/artifacts.ts": "d976ba2dc6b318834cd108ef0ea02d65c5d3c49eb5987ac7c676c7f9e9a36d99",
+  "src/capabilities/catalog.ts": "7131094708f9ddc5ec235fc2c54fe03129eb08bde6342599b423e215df4d41f2",
+  "src/capabilities/execution.ts": "21a5d38ef5851077aaa3b9440e07cb09b9385d8b96af49ab74e2fd88e656d8b9",
+  "src/capabilities/gates.ts": "e4778a73620c2a633112ac63b266f2f6b1437c7d156364c2669776df5d023edc",
+  "src/capabilities/profiles.ts": "4d9f4334b73cce075c7c096ec5297d21d2d80f1eb65415bd2ab22c21b3d0e204",
+  "src/capabilities/runtime-catalog.ts": "461872a159b6eb1367cc38c60217ce6a9d81a614d5bef368634ae49c2b4aded1",
+  "src/capabilities/submission.ts": "3f3a39d94e7a7022bdcd4b8fee0e699086c4ca79e9b4792744639ed826f64489",
+  "src/app/api/pilot/instruments/route.ts": "1de08ac182b993a53aa2227d8a3954d3dc0d85b9a8e3b9a80bdc733463f94404",
+  "src/pilot/governed-compute.ts": "8e8ce481122071ac01e35d9b6270043ff0ef61ce8b18f57257f5ed816218956b",
+  "src/pilot/governed-write.ts": "610907945c8f507c0bfa6afd33f8045e4e3aef8f87508f8c32c2238f63f60118",
+  "src/pilot/runtime-handlers.ts": "8a1ee18bd59a5c9d7e33cfb0baf3192e315cd3a4434e96f5edaf28c7fbea03f1",
+  "src/scaling/worker.ts": "1e45d9a26f794e760fd2294df1e1ffad4334779d47c745c988f9f61db611b563",
+  "docs/capability-architecture.md": "46cd6e768525429b4513f3cec399788ba7bf9684474e7d30cea147111d750070",
+  "tests/capability-platform.test.ts": "765dc5c7800eb1281f0b520457107f85033e61c08c2b21d7a7068fd513a0e0ed",
+  "tests/capability-native.test.ts": "15c3b6314522483e9e5a6b7ee2bec0273d3364d844607a7e48f615da9126d4c9"
+}

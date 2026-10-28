@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: The native observation must retain a valid point time and scale together.
++ actual - expected
+
++ 'retry'
+- 'succeeded'
+
+    at independentProbe (/tmp/orphic-capability-native-independent-probe.ts:117:47) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'retry',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

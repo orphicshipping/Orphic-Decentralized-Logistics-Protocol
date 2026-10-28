@@ -1,0 +1,43 @@
+✔ adapter.stac.pydantic: capability identity/core stays language independent while unapproved implementation variants cannot execute (235.650184ms)
+✔ adapter.stac.pydantic: exact advertised native selection prepares retained custody and stable leased/retry binding (116.402199ms)
+✔ adapter.stac.pydantic: wrong tenant, runtime image, request/source custody, deadline and GPU selection reject (266.13471ms)
+✔ adapter.stac.pydantic: no implicit units, clock, datum, height, epoch or physical-geography qualification (65.092069ms)
+✔ adapter.stac.pydantic: actual guarded native process preserves declared support, partiality and nonauthority (756.516052ms)
+✔ spatial.rtree: capability identity/core stays language independent while unapproved implementation variants cannot execute (453.937365ms)
+✔ spatial.rtree: exact advertised native selection prepares retained custody and stable leased/retry binding (130.271552ms)
+✔ spatial.rtree: wrong tenant, runtime image, request/source custody, deadline and GPU selection reject (256.117329ms)
+✔ spatial.rtree: no implicit units, clock, datum, height, epoch or physical-geography qualification (60.118268ms)
+✔ spatial.rtree: actual guarded native process preserves declared support, partiality and nonauthority (120.841262ms)
+✔ projection.corridor-delay.julia: capability identity/core stays language independent while unapproved implementation variants cannot execute (244.435927ms)
+✔ projection.corridor-delay.julia: exact advertised native selection prepares retained custody and stable leased/retry binding (113.696937ms)
+✔ projection.corridor-delay.julia: wrong tenant, runtime image, request/source custody, deadline and GPU selection reject (196.631935ms)
+✔ projection.corridor-delay.julia: no implicit units, clock, datum, height, epoch or physical-geography qualification (37.286652ms)
+✔ projection.corridor-delay.julia: actual guarded native process preserves declared support, partiality and nonauthority (20285.937151ms)
+✔ STAC source metadata must exactly match the retained document; malformed time and extra-dimensional bbox reject (446.110172ms)
+✔ STAC noncanonical point, interval and receipt timestamps reject before queueing (2206.928334ms)
+✔ STAC canonical present point/interval/receipt timestamps retain exact custody through guarded Python (967.409207ms)
+✔ abstract AABB refuses physical frames, missing bounds, third axes and malformed declared support (500.14535ms)
+✔ sampled corridor refuses missing uncertainty, insufficient support, all-outside targets and unqualified time/units (700.817378ms)
+✔ capability catalog covers all 99 existing methods and seven source-backed bundles without domain or independent qualifications (42.303258ms)
+✔ advertised capability definitions match all implementation bindings and roundtrip into governed submission (252.483495ms)
+✔ immutable capability request executes through existing queue/worker/runtime and retains legacy replay custody (24.724846ms)
+✔ tenant mismatch and wrong-tenant immutable request/source evidence are refused (6.155505ms)
+✔ capability bindings cross the existing guarded Node process with unchanged numerical schemas (2479.006199ms)
+✔ unknown or stale capability, implementation, runtime and source bindings fail closed (19.649804ms)
+✔ unknown units, coordinates, time and mismatched declarations cannot be supplied through labels (21.224496ms)
+✔ deadline, runtime resource ceiling, metadata and no-GPU budgets are checked before queueing (25.889862ms)
+✔ caller commands, paths, URLs, images and arbitrary inline payload cannot select executable code (1.955679ms)
+✔ retry reuses immutable binding; a changed binding with the same idempotency key cannot create another job (6.982407ms)
+✔ workers reject stale capability jobs before invoking handlers (4.386418ms)
+✔ runtime images require existing explicit deployment pins and never grant API database catalog access (153.664881ms)
+✔ execution, source rights, domain, independent validation, retention and physical authority remain separate gates (1.822602ms)
+✔ partial, failed and timed-out outcomes remain terminal and cannot authorize operational use (0.688835ms)
+✔ array artifact descriptors require bounded tenant/content identity and explicit dtype, endian and shape (1.359317ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32768.47032
