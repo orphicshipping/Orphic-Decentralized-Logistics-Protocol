@@ -2,6 +2,8 @@
 
 Capabilities define the boundaries; languages implement them. The existing control panel, evidence ledger, PostgreSQL queue and encrypted object store remain the platform authorities. Workers are isolated implementations, not separate applications or separate durable stores.
 
+The [supply-chain operating loop](SUPPLY-CHAIN-OPERATING-LOOP.md) maps these capabilities to visibility, digital-twin modelling, planning, separately authorized execution and outcome feedback. It records the current implementation limits and the interpretation of observability, controllability, coordination cost and chokepoint exposure.
+
 ## Current status key
 
 - **Implemented / locally exercised:** the stated bounded behavior has execution evidence; it does not establish scientific accuracy or production authority.
