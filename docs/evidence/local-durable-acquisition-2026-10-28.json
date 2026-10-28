@@ -1,0 +1,243 @@
+{
+  "contract": "orphic.local-durable-acquisition-source-and-host-verification.v1",
+  "generatedAt": "2026-10-28T06:12:00.321150+00:00",
+  "baseCommit": "8ff8550e3ddf4db2be8dca58ed6526014b31383b",
+  "workingTreeDirty": true,
+  "scope": "Bounded local source implementation and host execution, not a clean immutable release or source-rights approval.",
+  "implementation": {
+    "schemaVersion": "0010",
+    "acquisitionTables": 4,
+    "catalogMethodsUnchanged": 99,
+    "computeRuntimeFamiliesUnchanged": 4,
+    "sourceBuiltBindings": 22,
+    "declaredComposeServices": 27,
+    "paths": [
+      "existing authenticated retained observation service",
+      "existing governed compute queue/custody",
+      "PostgreSQL fenced acquisition controller",
+      "encrypted retained page and isolated USGS extractor",
+      "API/UI/fresh export/read-only MCP status",
+      "same control-panel terminal",
+      "opt-in token-only Node controller profile",
+      "acquisition-aware backup quiescence and exact restore capability inventory"
+    ],
+    "expectedMinimumRuntimeTables": 30
+  },
+  "verification": {
+    "pure": {
+      "file": "/tmp/orphic-acquisition-delivery-pure.log",
+      "sha256": "860233c51ca1a98dfc3ed99398c5c0bb036468334a710f74de9033ea632e5bbf",
+      "result": "passed",
+      "exitCode": 0,
+      "tests": 64,
+      "pass": 64,
+      "fail": 0,
+      "skipped": 0
+    },
+    "controlPanel": {
+      "file": "/tmp/orphic-acquisition-control-panel-final.log",
+      "sha256": "d39ccf0ad49f6b22c317ac1a65e15692799d31b5e7c3740edf6a538c734468f1",
+      "result": "passed",
+      "exitCode": 0,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0
+    },
+    "backendTypeScript": {
+      "file": "/tmp/orphic-acquisition-delivery-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "passed",
+      "exitCode": 0
+    },
+    "changedBackendEslint": {
+      "file": "/tmp/orphic-acquisition-delivery-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "passed",
+      "exitCode": 0
+    },
+    "actualRealServiceFinal": {
+      "file": "/tmp/orphic-acquisition-delivery-real-services.log",
+      "sha256": "fa1626ed15522526b8cb0c03878424050552b2725ec62591b79efe9688b5b032",
+      "result": "passed",
+      "exitCode": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0
+    },
+    "actualLongLeaseRecoveryDevelopmental": {
+      "file": "/tmp/orphic-acquisition-e2e-attempt8.log",
+      "sha256": "6694d645d4079fe34d6071115b20b015594658c1350dd5bd1cb3b841b5ad8ba8",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "result": "passed",
+      "exitCode": 0
+    },
+    "longRecoveryFacts": {
+      "realLeaseExpiry": true,
+      "testSqlStateModified": false,
+      "sameRunAttempts": 2,
+      "pages": 2,
+      "jobs": 2,
+      "checkpointHeads": 1,
+      "committedPageRefetches": 0,
+      "labels": "Earlier development snapshot before later read-scope/startup/portfolio validation reinforcements; not rebound to final file hashes."
+    },
+    "actualRealServiceFinalFacts": {
+      "realLeaseExpiryRepeated": false,
+      "pages": 2,
+      "jobs": 2,
+      "checkpoints": 1,
+      "checks": [
+        "actual signed narrow service JWT without broad compute roles",
+        "immutable encrypted source/request/result rereads",
+        "host-isolated exact extractor through existing queue",
+        "scoped API/UI/fresh export/MCP read custody",
+        "wrong-purpose denial custody",
+        "current-controller identity rotation denies old scoped GET/export",
+        "unscoped authorized operator and replacement controller remain readable",
+        "malformed direct capability controls including nulls/unsupported portfolio",
+        "one concurrent claimant and wrong owner/token refusal",
+        "completion without verified pages refused",
+        "forced audit failure rolls back control revision and lease fencing",
+        "private capabilities and table RLS/least privilege",
+        "owned DB/bucket/private directory cleanup verified"
+      ]
+    },
+    "sourceOnlyChecks": [
+      "Both changed shell scripts bash -n",
+      "gateway verifier Python compile",
+      "git diff --check"
+    ],
+    "newTransportDelta": {
+      "scope": "Final source-only private app:3000 local-profile selection and actual loopbackHTTP error/UTF8 classification regression; the two positive real-service tests used direct loopbackAPI and are not rebound into a physical controller/profile claim.",
+      "evidence": "Current64-test source batch includes actual HTTP500/429 HTML, malformed200UTF8/JSON, exact app:3000/otherhost-port guards, durable dead-letter state and wrong completion replies."
+    },
+    "deadLetterRegressionBefore": {
+      "file": "/tmp/orphic-acquisition-dead-letter-regression-before.log",
+      "sha256": "2fcf508bde7d4571d1a840b4163e9c5a83affe1e08d4a629fbc8aeaf38ad3f0f",
+      "result": "failed",
+      "exitCode": 1,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0
+    },
+    "deadLetterRegressionAfter": {
+      "file": "/tmp/orphic-acquisition-dead-letter-regression-after.log",
+      "sha256": "48276e8b3e03e9c5417a30fc39c2f2ad26361d95bda8a9fa8fc4d8a4e49b66e7",
+      "result": "passed",
+      "exitCode": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0
+    },
+    "independentSourceReview": {
+      "path": "docs/evidence/local-durable-acquisition-independent-review.json",
+      "sha256": "6d146b5f4b51b17c5276008fe12cde9330888daabcafc35e33762607ea39019d",
+      "result": "NO_REMAINING_MATERIAL_SOURCE_FINDING_WITHIN_SCOPE",
+      "independentInMemoryProbes": 19,
+      "actualServicesExecutedByReviewer": false
+    },
+    "independentProbes": {
+      "path": "docs/evidence/local-durable-acquisition-independent-probes.json",
+      "sha256": "c08cebd05ef8287fc201482c3d4f3fba9388bd0ad7651fa56214a2c0d4fa256e"
+    }
+  },
+  "sourceFileSha256": {
+    "deploy/twin/nginx.conf": "6b1b4bda7c158ae2a9aec1db24521c77f82bd9e2efd2d143ae6f4b5328581c75",
+    "docs/LOCAL-DURABLE-ACQUISITION.md": "5263a358daaaf33a13d5043721fca334ba8d9b659c705111a33dbb82ce853f6a",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "9fcd3eeaae017c1015f06aa7ece22e07c71f32b513f98806172f90e8b010eba8",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "be7970be1b2a776c1a05cb3de8d2139c8d2ab60c18447e7760a4c1066703623e",
+    "platform/industrial-data-platform/package.json": "918494caf27b77d9a6fb720b1b11efeb548213484b93d0a93abf41bc283b97e9",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "d6266ccb3bf6bf2576c11760d3445c50d1b332771ec3d6f065704d54f6066416",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "eb91ddc1a6e3e86c68e526de035ab50b74d83f4d0b23ba662ab1d5606aaa2ea7",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "026883a74148369722cdc88193c103e754a511101176b9420bb7e3b821941934",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "f26079d610b04a9a22528de85aafe503083c2347a5990515016ceeaefe3f7979",
+    "platform/industrial-data-platform/scripts/run-acquisition-controller.ts": "6f08d418679c73931fba9dedad6d514b413c3270470e06a18255da0bf1c0cdfc",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "875dbeac8ea1c7eecf3c9979d1241e5f1280f20099c0c75b0e2927ec9e86d865",
+    "platform/industrial-data-platform/src/app/api/pilot/acquisition/route.ts": "a3ddedba978a6904c02f401f9546a5433ab9261a9d4468b53d64776aefe7f0ea",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "23305899e8d8ecdb50c4a67f8328c24fbd7eaf53646fe20d3795eede8ce4ed60",
+    "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": "bf3589c53374e2b88fda369c98cacac8b901fbeb114312737a72068e025fc438",
+    "platform/industrial-data-platform/src/app/api/pilot/observations/route.ts": "4529f9f5f3e513a8d66f1c36a1f11bc0a523239ee6900608e40b07c37d090cfb",
+    "platform/industrial-data-platform/src/governance/read-denial-schema.ts": "c12052987c6ece4c17f5ee5c729d295138dba367a977a187257a9d0d13ce0d78",
+    "platform/industrial-data-platform/src/governance/surface-schema.ts": "a0894301ec83ded5b33fa98aaa35a4bb8c84c7d74c338d388a06c7e4df6e070a",
+    "platform/industrial-data-platform/src/pilot/acquisition-broker.ts": "424c4e0f4df4666cf07c9e5ac173e239364d628622d52f79294437b847daa0ac",
+    "platform/industrial-data-platform/src/pilot/acquisition-control.ts": "96dbd5413899fd40b10e5994061e0fbe605ee7092e6734da53b9407abc94ea1c",
+    "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "794915c2f6a0dd6c71b1c9d4c279f4485e5d057c66022d27a5d69afd425889cc",
+    "platform/industrial-data-platform/src/pilot/acquisition-fixture.ts": "708ce11474c7b0e55c5a3ee4aea562e24fb85f22b78580f9347cf141c8b992f2",
+    "platform/industrial-data-platform/src/pilot/acquisition-schema.ts": "43608212baae85048f94fe33573e2bb2596a7e3d09c034db5653a37554d537ed",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "8f73c88180501731dc31d3416f9cd3826ade3a77376780ed91e7db6dcca0b87c",
+    "platform/industrial-data-platform/src/pilot/governed-write.ts": "deec4678ce18a8836a884e0422426ac2a32de419ab8d6bf6ae770da828ad639d",
+    "platform/industrial-data-platform/src/pilot/read-denial.ts": "6253c0861ef1e752cb442832085eff6368aec4d9c428653103f4bad828c3ce1d",
+    "platform/industrial-data-platform/src/pilot/release-readiness.ts": "6b9f50722a13a0dda1f6f6d102bf13b11d33070b30cdbaf2986bdb5c70e6f45e",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "8616b911b532ff6d9e99568f6c74256ec8d183088b5ce82ef495245b8905f2c8",
+    "platform/industrial-data-platform/src/platform/transport.ts": "924c56c307678fe47882085001063c00237af20618260aaacfdb4e6fe387fdc0",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "1d4949873e6309730d9bdc6ccd85e87452e22cb850d666e7b5bceb793d0700d2",
+    "platform/industrial-data-platform/tests/acquisition-control-e2e.test.ts": "97cfeac8c2eb7abc0c61dfced2d7566bc64b678c7c1ceb284c6bbf8696847a2c",
+    "platform/industrial-data-platform/tests/acquisition-control.test.ts": "f37974465dff6ac5e17b72c791f9d6d738e8ed92efbb2bc437f321a5915e802c",
+    "platform/industrial-data-platform/tests/acquisition-scope-and-startup.test.ts": "3708d6b3f642f254746dec47f4358796df95d5f054757007cc3d9c05e99d0bd5",
+    "platform/industrial-data-platform/tests/acquisition-store.test.ts": "37b1b6b6bc32d96523dbb2f875173c7a346216f03aa93abf51fc9268248a91bb",
+    "platform/industrial-data-platform/tests/acquisition-surfaces.test.ts": "bb96bca58dbd0eb08bcb7949966307e90d586214796d512f539dda7db4b31397",
+    "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "a09003abb9faa10921af53438368b51617fe8bd83ea99f9fa30a3e23c737252b",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "88f34763d6d47cc3bf6aa1963f4a927aa2491be0a8ffe68e2ba630be956cf998",
+    "platform/industrial-data-platform/tests/release-readiness.test.ts": "52af328e7c5e916a4ca82c578e5860d67e0d8e92fadf37ddc3a79424f8186852",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "954f58e62c918fd80f06706e3993e6aa564c3170b333d5d507bfe30246e25eb4",
+    "scripts/verify-instrument-gateway.py": "fdeeb04d5de3afc55197342055ffed855f5e57f3bee44c8cfa04cf78f74bdc9c",
+    "src/controlPanel/api.ts": "4d6202f52087d93934074fcd7e95a5849cda5d618134da2206abfa0493a001f6",
+    "src/controlPanel/model.ts": "e3a6755442a67c51ee7919ee1ee6139a654f551c5b263b2471c31af3bc20bf4e",
+    "tests/control-panel.test.mjs": "25c421c8b299caa0a9c7365b8cd8dc8b8a27603607ae5f9bf3177da1fbe6cf8f"
+  },
+  "failureLogsRetained": [
+    {
+      "path": "/tmp/orphic-acquisition-e2e-attempt1.log",
+      "sha256": "fc31692324904e197f2bce3888865f0ec8206a8a5cbfbadb3865f028ca488fdd"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-e2e-attempt2.log",
+      "sha256": "9b2eb69596c4e5e5e9ba8691e4c4f51250d499d1da19c2aa59a31409b746e52f"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-e2e-attempt3.log",
+      "sha256": "3ac6f9b012ffdaa07acf0e6d29c2c707a9dc6becb18a52c57ca13277a71ccc0f"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-e2e-attempt4.log",
+      "sha256": "8d334a295197021df219aaa310ef603e28191a2c11dfdbbeee3812764c837744"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-e2e-attempt5.log",
+      "sha256": "5616b4f1009814bf97155966e3c7e63accbc28885c8080d004c9f2f9977ac347"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-e2e-attempt6.log",
+      "sha256": "2d1a68ed78cd6018a321a8dda6f9d75dc1146f6c00f3d41d598090661b01bc05"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-e2e-attempt7.log",
+      "sha256": "ccf7b6fa97188cacbd910201dfe5708b17ae5dcfa1c70ce7fc1c1a2ceb1d6d8e"
+    },
+    {
+      "file": "/tmp/orphic-acquisition-fast-real-services-attempt1.log",
+      "sha256": "3d57d6412c67488a79c720a04850c6234f3d88afd3913cb3aaae9021bd101486",
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "skipped": 0
+    }
+  ],
+  "limitations": [
+    "No Docker build/scan or hosted/production resources were changed by this implementation agent.",
+    "The final real-service test uses host isolation and a declared synthetic compute-image binding; it is not physical image qualification.",
+    "The final private app:3000 Compose local-only wiring is source/unit checked; actual controller image/profile and browser gateway require new-source immutable qualification.",
+    "The long lease-expiry proof is developmental and separately labelled; final read/startup/portfolio deltas have fresh focused/current real-service proofs.",
+    "Acquisition-aware encrypted backup restoration and sustained throughput/soak/load remain unqualified.",
+    "Only the installed synthetic USGS-shaped portfolio is executable. Live provider adapters, commercial data rights, calibration/physical completeness and canonical admission are not established.",
+    "Local checkpoint installation attests bounded local processing of adapter-declared listings; it does not prove scientific completeness or bucket-policy enforcement.",
+    "No all-system100%, zero-failure, production, autonomous hardware or commercial readiness claim."
+  ]
+}

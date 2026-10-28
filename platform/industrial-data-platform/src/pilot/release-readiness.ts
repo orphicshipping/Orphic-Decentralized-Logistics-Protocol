@@ -16,7 +16,7 @@ export const RELEASE_SERVICES: Record<string, ReleaseImageName> = {
   app: "app", reviewer: "app", "worker-node": "node", "kernel-node": "node",
   "worker-python": "python", "kernel-python": "python", "worker-rust": "rust", "kernel-rust": "rust",
   "worker-julia": "julia", "kernel-julia": "julia", twin: "twin", "twin-auth": "gateway", outbox: "node", install: "node",
-  "minio-init": "node", "kernel-socket-init": "node", "journal-init": "node",
+  "acquisition-controller": "node", "minio-init": "node", "kernel-socket-init": "node", "journal-init": "node",
   "object-backup": "node", "journal-backup": "node", "object-restore": "node", "r2-verify": "node",
 }
 

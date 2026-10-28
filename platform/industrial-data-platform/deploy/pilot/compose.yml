@@ -347,6 +347,8 @@ services:
       postgres-role-reconcile: { condition: service_completed_successfully }
     environment:
       <<: *pilot-environment
+      PILOT_LOCAL_REHEARSAL: ${PILOT_LOCAL_REHEARSAL:-false}
+      PILOT_ACQUISITION_SYNTHETIC: ${PILOT_ACQUISITION_SYNTHETIC:-false}
       PILOT_SERVICE_ID: pilot-api
       PILOT_APP_DRAIN_MS: "20000"
       PILOT_DATABASE_URL_FILE: /run/secrets/postgres_api_url
@@ -637,6 +639,37 @@ services:
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
 
+
+  acquisition-controller:
+    profiles: [acquisition-local]
+    image: ${PILOT_NODE_IMAGE_DIGEST:-idp-node-kernel:${PILOT_RELEASE:-dev}}
+    command: [node, --import, tsx, scripts/run-acquisition-controller.ts]
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp:rw,noexec,nosuid,size=64m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    environment:
+      PILOT_LOCAL_REHEARSAL: "true"
+      PILOT_ACQUISITION_SYNTHETIC: "true"
+      PILOT_ACQUISITION_BUILTIN_FIXTURE: "true"
+      PILOT_ACQUISITION_API: http://app:3000/api/pilot/acquisition
+      PILOT_ACQUISITION_TOKEN_FILE: /run/secrets/acquisition_controller_token
+      PILOT_ACQUISITION_PLAN_ID: ${PILOT_ACQUISITION_PLAN_ID:-synthetic-huron-usgs}
+      PILOT_TENANT_ID: ${PILOT_TENANT_ID:?set PILOT_TENANT_ID}
+    secrets: [acquisition_controller_token]
+    networks: [backend]
+    healthcheck:
+      test: [CMD, node, -e, "const fs=require('node:fs');const x=JSON.parse(fs.readFileSync('/tmp/acquisition-health.json'));if(Date.now()-x.checkedAt>360000)process.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
   outbox:
     <<: *worker
     build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, args: *build-proxy, secrets: *build-secrets }
@@ -687,6 +720,9 @@ volumes:
   kernel-julia: {}
 
 secrets:
+  acquisition_controller_token:
+    file: ./secrets/acquisition_controller_token
+
   proxy_ca: { file: "${PILOT_BUILD_CA_FILE:-/dev/null}" }
   postgres_admin_password: { file: ./secrets/postgres_admin_password }
   postgres_worker_node_password: { file: ./secrets/postgres_worker_node_password }

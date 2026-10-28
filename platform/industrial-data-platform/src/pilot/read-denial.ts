@@ -6,6 +6,7 @@ import { loadPilotConfig, loadPilotReviewerConfig } from "./config"
 import { PILOT_READ_HEADERS } from "./read-policy"
 
 const routes = {
+  "/api/pilot/acquisition":"acquisition",
   "/api/pilot/observations":"observations", "/api/pilot/compute":"compute", "/api/pilot/instruments":"instruments",
   "/api/pilot/twin":"twin", "/api/pilot/state":"state", "/api/pilot/packages":"packages",
   "/api/pilot/review":"review", "/api/pilot/read":"read", "/api/pilot/review/read":"review-read", "/api/pilot/mcp":"mcp",

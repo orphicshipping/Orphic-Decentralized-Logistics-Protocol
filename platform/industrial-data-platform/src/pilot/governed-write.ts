@@ -1,0 +1,124 @@
+import { FoundationError } from "../foundation/canonical"
+import type { PilotPrincipal } from "./auth"
+import type { PilotConfig } from "./config"
+import { MAX_RETAINED_OBSERVATION_BYTES, prepareGovernedComputeSubmission, verifyRetainedSourceEvidence, governedComputeJobView, prepareRetainedObservationRequest, validateRetainedObservationEnvelope, type RetainedObservationReceipt } from "./governed-compute"
+import { PilotObjectStore } from "./object-store"
+import { computeSubmissionCustodyKey, createComputeSubmissionCustody, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, validateComputeSubmissionCustody } from "./instrument-replay"
+import { PostgresComputeStore } from "../scaling/postgres"
+
+/** Shared application writes. Only authenticated, explicitly authorized route
+ * controllers call these; source retention, queue admission and audit remain
+ * the existing authorities. This module neither mints nor promotes identities. */
+export async function submitPilotCompute(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>) {
+  const store = new PostgresComputeStore(config.databaseUrl)
+  try {
+    const submission = prepareGovernedComputeSubmission({
+      tenantId: principal.tenantId,
+      contractId: raw.contractId,
+      contractVersion: raw.contractVersion,
+      idempotencyKey: raw.idempotencyKey,
+      payload: raw.payload,
+      sourceEvidence: raw.sourceEvidence,
+      requestEvidence: raw.requestEvidence,
+    })
+    const objects = new PilotObjectStore(config.objectStore)
+    const verifiedSources = await verifyRetainedSourceEvidence(
+      submission,
+      principal.tenantId,
+      (key) => objects.getJson(principal.tenantId, key, undefined, MAX_RETAINED_OBSERVATION_BYTES),
+    )
+    const enqueued = await store.enqueue({
+      tenantId: principal.tenantId,
+      contractId: submission.contractId,
+      contractVersion: submission.contractVersion,
+      idempotencyKey: submission.idempotencyKey,
+      inputDigest: submission.inputDigest,
+      inputObservationIds: submission.inputObservationIds,
+      parameters: submission.parameters,
+      payload: submission.payload,
+    })
+    // Admission, quota, idempotency, and transformation checks happen before
+    // immutable retained-input writes. Settlement jobs remain input_ready=false
+    // and cannot be leased until the exact retained envelope digest is activated.
+    const retainedInputs = []
+    for (const retained of submission.retainedInputs) {
+      retainedInputs.push(await objects.putJson(principal.tenantId, retained.key, retained.value))
+    }
+    let storedJob = enqueued.job
+    if (submission.retainedInputs.length > 0) {
+      if (submission.retainedInputs.length !== 1 || retainedInputs.length !== 1) {
+        throw new FoundationError("compute-decision-retention", "The settlement contract requires one exact retained decision envelope.", 409)
+      }
+      if (retainedInputs[0]!.digest !== submission.retainedInputs[0]!.digest) {
+        throw new FoundationError("compute-decision-retention", "The immutable retained decision digest does not match the staged request.", 409)
+      }
+      storedJob = await store.activateRetainedInput({
+        tenantId: principal.tenantId,
+        jobId: enqueued.job.id,
+        idempotencyKey: submission.idempotencyKey,
+        inputDigest: submission.inputDigest,
+        retainedObjectDigest: retainedInputs[0]!.digest,
+      })
+    }
+    // This immutable copy supplies future explicit replay with the exact digest
+    // bindings. It is replay custody, not an additional execution/admission gate.
+    // If storage fails after enqueue, retrying the same key recovers this copy.
+    const custodyKey = computeSubmissionCustodyKey(storedJob.id, storedJob.inputDigest)
+    const custody = await objects.putJson(principal.tenantId, custodyKey, createComputeSubmissionCustody(storedJob, submission))
+    validateComputeSubmissionCustody(await objects.getJson(principal.tenantId, custodyKey, undefined, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES), storedJob)
+    const job = governedComputeJobView(storedJob)
+    await store.recordAudit({
+      tenantId: principal.tenantId,
+      actorId: principal.subject,
+      serviceId: config.serviceId,
+      action: "compute.enqueue",
+      resource: enqueued.job.id,
+      outcome: "allowed",
+      detail: {
+        contractId: submission.contractId,
+        contractVersion: submission.contractVersion,
+        inputDigest: submission.inputDigest,
+        inputObservationCount: submission.inputObservationIds.length,
+        verifiedSourceEvidenceCount: verifiedSources.length,
+        retainedInputDigests: retainedInputs.map((item) => item.digest),
+        submissionCustodyDigest: custody.digest,
+        duplicate: enqueued.duplicate,
+        admission: "UNADMITTED",
+      },
+    })
+    return { duplicate: enqueued.duplicate, job }
+  } finally { await store.close() }
+}
+
+export async function retainPilotObservation(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>) {
+  const store = new PostgresComputeStore(config.databaseUrl)
+  try {
+    const envelope = prepareRetainedObservationRequest(principal.tenantId, raw)
+    const objects = new PilotObjectStore(config.objectStore)
+    const retained = await objects.putJson(principal.tenantId, envelope.objectKey, envelope)
+    validateRetainedObservationEnvelope(
+      await objects.getJson(principal.tenantId, envelope.objectKey, undefined, MAX_RETAINED_OBSERVATION_BYTES),
+      principal.tenantId,
+      envelope,
+    )
+    const receipt: RetainedObservationReceipt = {
+      observationId: envelope.observationId,
+      observationDigest: envelope.observationDigest,
+      objectKey: envelope.objectKey,
+      retainedObjectDigest: retained.digest,
+      duplicate: retained.duplicate,
+      standing: "UNADMITTED",
+      authoritative: false,
+    }
+    const audit = await store.recordAudit({
+      tenantId: principal.tenantId,
+      actorId: principal.subject,
+      serviceId: config.serviceId,
+      action: "observation.retain",
+      resource: envelope.objectKey,
+      outcome: "succeeded",
+      detail: receipt,
+    })
+    return { ...receipt, auditEventHash: audit.eventHash }
+  } finally { await store.close() }
+}

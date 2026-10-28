@@ -35,7 +35,9 @@
     "pilot:retain-twin": "node --import tsx scripts/retain-twin-projection.ts",
     "pilot:release-check": "node --import tsx scripts/check-pilot-release.ts",
     "pilot:rehearse-recovery": "node --import tsx scripts/rehearse-local-recovery.ts",
-    "test:gateway": "node --test deploy/pilot/gateway/gateway-source-build.test.mjs"
+    "test:gateway": "node --test deploy/pilot/gateway/gateway-source-build.test.mjs",
+    "pilot:acquisition": "node --import tsx scripts/run-acquisition-controller.ts",
+    "test:acquisition": "ORPHIC_ACQUISITION_TEST=true node --import tsx --test --test-concurrency=1 tests/acquisition-control.test.ts tests/acquisition-store.test.ts tests/acquisition-surfaces.test.ts tests/acquisition-control-e2e.test.ts"
   },
   "engines": {
     "node": "22.x"

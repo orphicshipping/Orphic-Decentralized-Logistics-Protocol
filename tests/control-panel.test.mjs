@@ -118,3 +118,15 @@ test('a refused read reports its bounded custody reference without accepting a h
   const api=new ControlApi({origin,tenantId,fetcher:async()=>Response.json({error:'forbidden'},{status:403,headers:{'x-denied-read-receipt-hash':hash}})});
   await assert.rejects(()=>api.request(parseCommand('status job-1').request),error=>error.message.includes('HTTP 403')&&error.message.includes(`Refused-read receipt ${hash}`));
 });
+
+
+test('acquisition control stays inside exact staged writes and purpose-bound plan inspection',async()=>{
+  const command=parseCommand('acquisition synthetic-huron-usgs').request;
+  assert.equal(command.path,'/api/pilot/acquisition?planId=synthetic-huron-usgs');assert.equal(command.purpose,'acquisition-status-inspection');assert.equal(command.method,'GET');
+  const staged=stageRequest('acquisition','{"operation":"configure","expectedRevision":1,"control":{"plan":{"enabled":false}}}',tenantId);
+  assert.equal(staged.path,'/api/pilot/acquisition');assert.equal(staged.effect,'change');assert.deepEqual(freshExportRequest(command).body.source,{kind:'acquisition',planId:'synthetic-huron-usgs'});
+  const calls=[];const api=new ControlApi({origin,tenantId,fetcher:async(url,options)=>{calls.push({url:String(url),options});return Response.json({tenantId,checkpoint:null},{headers:{'x-read-receipt-hash':hash}})}});
+  assert.equal(calls.length,0);await api.request(command);await api.request(staged);
+  assert.equal(calls[0].options.headers['x-read-purpose'],'acquisition-status-inspection');assert.equal(calls[1].options.method,'POST');assert.equal(calls[1].options.credentials,'same-origin');
+  for(const text of ['acquisition ../../etc','acquisition plan extra'])assert.throws(()=>parseCommand(text));
+});

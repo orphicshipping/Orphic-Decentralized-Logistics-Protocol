@@ -17,7 +17,7 @@ export class ControlApi {
   async request(request: ControlRequest, signal?: AbortSignal): Promise<ReadResult> {
     const url = new URL(request.path, this.origin);
     requireValue(url.origin === this.origin && !url.hash && !url.username && !url.password, 'Only fixed same-origin application routes are supported.');
-    const methods: Record<string, readonly string[]> = { '/api/pilot/instruments': ['GET'], '/api/pilot/compute': ['GET','POST'], '/api/pilot/state': ['GET','POST'], '/api/pilot/twin': ['GET'], '/api/pilot/packages': ['GET','POST'], '/api/pilot/review': ['GET','POST'], '/api/pilot/shadow': ['POST'], '/api/pilot/observations': ['GET','POST'], '/api/pilot/replay': ['POST'], '/api/pilot/acquire': ['POST'], '/api/pilot/read': ['POST'], '/api/pilot/review/read': ['POST'], '/api/pilot/mcp': ['POST'], '/health': ['GET'] };
+    const methods: Record<string, readonly string[]> = { '/api/pilot/instruments': ['GET'], '/api/pilot/compute': ['GET','POST'], '/api/pilot/state': ['GET','POST'], '/api/pilot/twin': ['GET'], '/api/pilot/packages': ['GET','POST'], '/api/pilot/review': ['GET','POST'], '/api/pilot/shadow': ['POST'], '/api/pilot/observations': ['GET','POST'], '/api/pilot/replay': ['POST'], '/api/pilot/acquire': ['POST'], '/api/pilot/acquisition': ['GET','POST'], '/api/pilot/read': ['POST'], '/api/pilot/review/read': ['POST'], '/api/pilot/mcp': ['POST'], '/health': ['GET'] };
     requireValue(Object.hasOwn(methods, url.pathname) && methods[url.pathname].includes(request.method), 'Unsupported application route or method.');
     requireValue(request.method !== 'GET' || request.body === undefined, 'Read requests cannot carry a hidden request body.');
     const releases = url.pathname === '/api/pilot/packages' && url.searchParams.get('mode') === 'delivery';
@@ -30,7 +30,7 @@ export class ControlApi {
     if (request.method === 'POST') {
       requireValue(request.effect === 'change' && request.body !== undefined, 'A write requires an explicitly staged body.');
       body = JSON.stringify(request.body);
-      parseBoundedJson(body, url.pathname === '/api/pilot/acquire' ? 128 * 1024 : 64 * 1024);
+      parseBoundedJson(body, ['/api/pilot/acquire','/api/pilot/acquisition'].includes(url.pathname) ? 128 * 1024 : 64 * 1024);
       headers['content-type'] = 'application/json';
     }
     const response = await this.fetcher(url, { method: request.method, body, headers, credentials: 'same-origin', redirect: 'error', cache: 'no-store', referrerPolicy: 'no-referrer', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(20_000)]) : AbortSignal.timeout(20_000) });

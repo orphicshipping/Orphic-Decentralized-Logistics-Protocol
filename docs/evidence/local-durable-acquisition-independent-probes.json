@@ -1,0 +1,100 @@
+{
+  "contract": "orphic.t15-read-only-sandbox-review.v1",
+  "when": "2026-10-28T06:10:37.054Z",
+  "runtime": "v24.19.0",
+  "sourceRoot": "/workspace/orphic-acquisition-local/platform/industrial-data-platform",
+  "sourceHashes": {
+    "src/pilot/acquisition-control.ts": "96dbd5413899fd40b10e5994061e0fbe605ee7092e6734da53b9407abc94ea1c",
+    "src/pilot/acquisition-controller.ts": "794915c2f6a0dd6c71b1c9d4c279f4485e5d057c66022d27a5d69afd425889cc",
+    "src/pilot/acquisition-schema.ts": "43608212baae85048f94fe33573e2bb2596a7e3d09c034db5653a37554d537ed",
+    "src/pilot/acquisition-broker.ts": "424c4e0f4df4666cf07c9e5ac173e239364d628622d52f79294437b847daa0ac",
+    "src/pilot/auth.ts": "8f73c88180501731dc31d3416f9cd3826ade3a77376780ed91e7db6dcca0b87c",
+    "src/app/api/pilot/acquisition/route.ts": "a3ddedba978a6904c02f401f9546a5433ab9261a9d4468b53d64776aefe7f0ea",
+    "scripts/run-acquisition-controller.ts": "6f08d418679c73931fba9dedad6d514b413c3270470e06a18255da0bf1c0cdfc"
+  },
+  "cases": [
+    {
+      "name": "control rejects source URLs, foreign adapter, unsupported time cursor and over-bounds",
+      "passed": true
+    },
+    {
+      "name": "only the installed synthetic portfolio can be configured",
+      "passed": true
+    },
+    {
+      "name": "exact retained page preserves CRLF, zero/null and stable capture identity",
+      "passed": true
+    },
+    {
+      "name": "malformed nullable or altered lease fields reject before broker use",
+      "passed": true
+    },
+    {
+      "name": "revision fence after source I/O prevents page capture and checkpoint install",
+      "passed": true
+    },
+    {
+      "name": "pending extraction reuses capture and never refetches source",
+      "passed": true
+    },
+    {
+      "name": "429 emits bounded delayed retry and no completion",
+      "passed": true
+    },
+    {
+      "name": "private HTTP API is limited to exact app:3000 and both local synthetic flags",
+      "passed": true
+    },
+    {
+      "name": "exhausted durable failure reports failed and cancelled reports fenced rather than retry",
+      "passed": true
+    },
+    {
+      "name": "wrong or still-leased completion reply cannot report success",
+      "passed": true
+    },
+    {
+      "name": "malformed durable fail reply is refused instead of inventing a retry outcome",
+      "passed": true
+    },
+    {
+      "name": "non-JSON 429/5xx preserve HTTP retry status and Retry-After",
+      "passed": true
+    },
+    {
+      "name": "successful malformed UTF8/JSON is a permanent409 source-format refusal",
+      "passed": true
+    },
+    {
+      "name": "fetch uses fixed source path/options and rejects altered token binding",
+      "passed": true
+    },
+    {
+      "name": "wire Content-Length bound rejects before parsing",
+      "passed": true
+    },
+    {
+      "name": "actual delivered response bytes bound even when wire length lies",
+      "passed": true
+    },
+    {
+      "name": "invalid UTF8 JSON and wrong content type fail closed",
+      "passed": true
+    },
+    {
+      "name": "stalled in-memory response body aborts within caller deadline",
+      "passed": true
+    },
+    {
+      "name": "verified malformed acquisition claims cannot fall back to tenant-wide scope",
+      "passed": true
+    }
+  ],
+  "servicesStarted": false,
+  "networkCalls": 0,
+  "mode": "in-memory dependency injection and synthetic Response bodies only",
+  "limits": [
+    "No PostgreSQL, Docker, immutable image, gateway/browser or backup restore exercised.",
+    "Host runtime is Node24; release runtime remains separate qualification."
+  ]
+}

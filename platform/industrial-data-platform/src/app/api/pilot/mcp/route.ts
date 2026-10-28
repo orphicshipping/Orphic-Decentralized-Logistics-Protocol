@@ -9,6 +9,7 @@ import { retainReadDenial, withDeniedRead, type DeniedReadContext } from "@/pilo
 export const dynamic = "force-dynamic"
 const sourceSchema = {
   oneOf: [
+    { type:"object",properties:{kind:{const:"acquisition"},planId:{type:"string"}},required:["kind","planId"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"compute"},jobId:{type:"string"},include:{enum:["status","result"]}},required:["kind","jobId","include"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"observation"},observationId:{type:"string"},observationDigest:{type:"string"}},required:["kind","observationId","observationDigest"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"catalog"}},required:["kind"],additionalProperties:false },
@@ -44,7 +45,7 @@ async function handle(request:Request,context:DeniedReadContext) {
     if (raw.method === "initialize") {
       const params = object(raw.params)
       if (params.protocolVersion !== MCP_PROTOCOL_VERSION) return rpc(id,undefined,{code:-32602,message:`This profile supports ${MCP_PROTOCOL_VERSION}.`},400)
-      return rpc(id,{protocolVersion:MCP_PROTOCOL_VERSION,capabilities:{tools:{listChanged:false}},serverInfo:{name:"orphic-retained-reads",version:"1.0.0"},instructions:"Read-only retained resources through the existing tenant, role, purpose and custody boundary. No execution, acquisition or package release tools."})
+      return rpc(id,{protocolVersion:MCP_PROTOCOL_VERSION,capabilities:{tools:{listChanged:false}},serverInfo:{name:"orphic-retained-reads",version:"1.0.0"},instructions:"Read-only retained resources through the existing tenant, role, purpose and custody boundary. No execution, acquisition-control, source-fetch or package release tools."})
     }
     if (raw.method === "ping") return rpc(id,{})
     if (raw.method === "tools/list") {

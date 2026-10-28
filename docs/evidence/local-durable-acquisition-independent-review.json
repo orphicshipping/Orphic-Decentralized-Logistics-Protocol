@@ -1,0 +1,158 @@
+{
+  "contract": "orphic.t15-independent-source-review.v1",
+  "createdAt": "2026-10-28T06:11:08.841748+00:00",
+  "sourceRoot": "/workspace/orphic-acquisition-local",
+  "branch": "codex/durable-acquisition",
+  "baselineCommit": "8ff8550e3ddf4db2be8dca58ed6526014b31383b",
+  "snapshotState": "Author-frozen production changes on uncommitted feature worktree; final merge/rebuild qualification remains separate.",
+  "reviewer": "/root/release_checkpoint_review",
+  "scope": [
+    "schema0010 four-table aggregate, private definer capability, RLS, runtime revokes/grants and transaction audit",
+    "controller JWT plan/service authority, revisions, lease tokens, retries and checkpoint compare-and-swap",
+    "retained exact sources, requests and isolated extraction-result custody; sequential pagination and bounded pressure",
+    "existing shared compute and retention service extraction without changing ordinary route roles",
+    "GET/UI/fresh export/MCP reuse of purpose-bound permissioned source; gateway exact route",
+    "backup-v2 acquisition drain/inventory consistency; restore capability inventory; release alias and curated controller script COPY"
+  ],
+  "instructions": {
+    "AGENTS": {
+      "path": "/workspace/orphic-acquisition-local/platform/industrial-data-platform/AGENTS.md",
+      "sha256": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0"
+    },
+    "designMap": {
+      "path": "/tmp/orphic-t15-local-implementation-map.md",
+      "sha256": "d028f7d38992887af2a24b3bd4c6b5fa71c9497e961f0346f9d5ce6dc5935264"
+    }
+  },
+  "resolvedFindings": [
+    {
+      "id": "T15-R1",
+      "issue": "Built-in fixture was started before the configuration-validation try/finally; invalid config could leave a live server and suppress process restart.",
+      "repair": "Entire fixture/config/controller lifecycle is enclosed in try/finally and closes the fixture.",
+      "files": [
+        "platform/industrial-data-platform/scripts/run-acquisition-controller.ts",
+        "platform/industrial-data-platform/tests/acquisition-scope-and-startup.test.ts"
+      ],
+      "independentVerification": "Source verified. Author-owned actual child process regression inspected; not executed by reviewer because task forbids opening sockets."
+    },
+    {
+      "id": "T15-R2",
+      "issue": "Malformed present acquisition_plan claims could be silently discarded or falsy, promoting a scoped identity into tenant-wide reads; rotated service identity was not checked in SQL status.",
+      "repair": "Verified present claim must be bounded/nonempty; scoped GET requires exact plan/service; status rejects a rotated service, preserving ordinary unscoped operator access.",
+      "files": [
+        "platform/industrial-data-platform/src/pilot/auth.ts",
+        "platform/industrial-data-platform/src/app/api/pilot/acquisition/route.ts",
+        "platform/industrial-data-platform/src/pilot/acquisition-schema.ts"
+      ],
+      "independentVerification": "Malformed signed claim cases executed against real auth function with local public key; no network. Source confirmed status service check occurs before status receipt."
+    },
+    {
+      "id": "T15-R3",
+      "issue": "Configuration accepted arbitrary portfolio IDs although the installed fixture supports only synthetic-huron-usgs.",
+      "repair": "TS validator and SQL control guard require exact installed portfolio literal.",
+      "files": [
+        "platform/industrial-data-platform/src/pilot/acquisition-control.ts",
+        "platform/industrial-data-platform/src/pilot/acquisition-schema.ts"
+      ],
+      "independentVerification": "Foreign portfolio negative executed; final SQL guard and direct SQL negative test source inspected."
+    }
+  ],
+  "openMaterialSourceFindings": [],
+  "independentChecks": {
+    "sandbox": {
+      "path": "/tmp/orphic-t15-review-sandbox-proof.json",
+      "sha256": "c08cebd05ef8287fc201482c3d4f3fba9388bd0ad7651fa56214a2c0d4fa256e",
+      "passed": 19,
+      "failed": 0,
+      "servicesStarted": false,
+      "networkCalls": 0,
+      "runtime": "v24.19.0"
+    },
+    "shellSyntax": {
+      "command": "bash -n scripts/pilot-backup.sh scripts/verify-pilot-postgres-restore.sh",
+      "result": "passed"
+    },
+    "typescriptSyntax": {
+      "files": 10,
+      "method": "TypeScript.transpileModule in memory",
+      "errors": 0,
+      "semanticTypecheck": false
+    }
+  },
+  "productionFilesSha256": {
+    "deploy/twin/nginx.conf": "6b1b4bda7c158ae2a9aec1db24521c77f82bd9e2efd2d143ae6f4b5328581c75",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "9fcd3eeaae017c1015f06aa7ece22e07c71f32b513f98806172f90e8b010eba8",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "be7970be1b2a776c1a05cb3de8d2139c8d2ab60c18447e7760a4c1066703623e",
+    "platform/industrial-data-platform/package.json": "918494caf27b77d9a6fb720b1b11efeb548213484b93d0a93abf41bc283b97e9",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "d6266ccb3bf6bf2576c11760d3445c50d1b332771ec3d6f065704d54f6066416",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "eb91ddc1a6e3e86c68e526de035ab50b74d83f4d0b23ba662ab1d5606aaa2ea7",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "026883a74148369722cdc88193c103e754a511101176b9420bb7e3b821941934",
+    "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts": "f26079d610b04a9a22528de85aafe503083c2347a5990515016ceeaefe3f7979",
+    "platform/industrial-data-platform/scripts/run-acquisition-controller.ts": "6f08d418679c73931fba9dedad6d514b413c3270470e06a18255da0bf1c0cdfc",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "875dbeac8ea1c7eecf3c9979d1241e5f1280f20099c0c75b0e2927ec9e86d865",
+    "platform/industrial-data-platform/src/app/api/pilot/acquisition/route.ts": "a3ddedba978a6904c02f401f9546a5433ab9261a9d4468b53d64776aefe7f0ea",
+    "platform/industrial-data-platform/src/app/api/pilot/compute/route.ts": "23305899e8d8ecdb50c4a67f8328c24fbd7eaf53646fe20d3795eede8ce4ed60",
+    "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": "bf3589c53374e2b88fda369c98cacac8b901fbeb114312737a72068e025fc438",
+    "platform/industrial-data-platform/src/app/api/pilot/observations/route.ts": "4529f9f5f3e513a8d66f1c36a1f11bc0a523239ee6900608e40b07c37d090cfb",
+    "platform/industrial-data-platform/src/governance/read-denial-schema.ts": "c12052987c6ece4c17f5ee5c729d295138dba367a977a187257a9d0d13ce0d78",
+    "platform/industrial-data-platform/src/governance/surface-schema.ts": "a0894301ec83ded5b33fa98aaa35a4bb8c84c7d74c338d388a06c7e4df6e070a",
+    "platform/industrial-data-platform/src/pilot/acquisition-broker.ts": "424c4e0f4df4666cf07c9e5ac173e239364d628622d52f79294437b847daa0ac",
+    "platform/industrial-data-platform/src/pilot/acquisition-control.ts": "96dbd5413899fd40b10e5994061e0fbe605ee7092e6734da53b9407abc94ea1c",
+    "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "794915c2f6a0dd6c71b1c9d4c279f4485e5d057c66022d27a5d69afd425889cc",
+    "platform/industrial-data-platform/src/pilot/acquisition-fixture.ts": "708ce11474c7b0e55c5a3ee4aea562e24fb85f22b78580f9347cf141c8b992f2",
+    "platform/industrial-data-platform/src/pilot/acquisition-schema.ts": "43608212baae85048f94fe33573e2bb2596a7e3d09c034db5653a37554d537ed",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "8f73c88180501731dc31d3416f9cd3826ade3a77376780ed91e7db6dcca0b87c",
+    "platform/industrial-data-platform/src/pilot/governed-write.ts": "deec4678ce18a8836a884e0422426ac2a32de419ab8d6bf6ae770da828ad639d",
+    "platform/industrial-data-platform/src/pilot/read-denial.ts": "6253c0861ef1e752cb442832085eff6368aec4d9c428653103f4bad828c3ce1d",
+    "platform/industrial-data-platform/src/pilot/release-readiness.ts": "6b9f50722a13a0dda1f6f6d102bf13b11d33070b30cdbaf2986bdb5c70e6f45e",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "8616b911b532ff6d9e99568f6c74256ec8d183088b5ce82ef495245b8905f2c8",
+    "platform/industrial-data-platform/src/platform/transport.ts": "924c56c307678fe47882085001063c00237af20618260aaacfdb4e6fe387fdc0",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "1d4949873e6309730d9bdc6ccd85e87452e22cb850d666e7b5bceb793d0700d2",
+    "scripts/verify-instrument-gateway.py": "fdeeb04d5de3afc55197342055ffed855f5e57f3bee44c8cfa04cf78f74bdc9c",
+    "src/controlPanel/api.ts": "4d6202f52087d93934074fcd7e95a5849cda5d618134da2206abfa0493a001f6",
+    "src/controlPanel/model.ts": "e3a6755442a67c51ee7919ee1ee6139a654f551c5b263b2471c31af3bc20bf4e"
+  },
+  "changedTestsSha256": {
+    "platform/industrial-data-platform/tests/acquisition-control-e2e.test.ts": "97cfeac8c2eb7abc0c61dfced2d7566bc64b678c7c1ceb284c6bbf8696847a2c",
+    "platform/industrial-data-platform/tests/acquisition-control.test.ts": "f37974465dff6ac5e17b72c791f9d6d738e8ed92efbb2bc437f321a5915e802c",
+    "platform/industrial-data-platform/tests/acquisition-scope-and-startup.test.ts": "3708d6b3f642f254746dec47f4358796df95d5f054757007cc3d9c05e99d0bd5",
+    "platform/industrial-data-platform/tests/acquisition-store.test.ts": "37b1b6b6bc32d96523dbb2f875173c7a346216f03aa93abf51fc9268248a91bb",
+    "platform/industrial-data-platform/tests/acquisition-surfaces.test.ts": "bb96bca58dbd0eb08bcb7949966307e90d586214796d512f539dda7db4b31397",
+    "platform/industrial-data-platform/tests/encrypted-restore-docker.test.ts": "a09003abb9faa10921af53438368b51617fe8bd83ea99f9fa30a3e23c737252b",
+    "platform/industrial-data-platform/tests/pilot-recovery.test.ts": "88f34763d6d47cc3bf6aa1963f4a927aa2491be0a8ffe68e2ba630be956cf998",
+    "platform/industrial-data-platform/tests/release-readiness.test.ts": "52af328e7c5e916a4ca82c578e5860d67e0d8e92fadf37ddc3a79424f8186852",
+    "platform/industrial-data-platform/tests/scaling.test.ts": "954f58e62c918fd80f06706e3993e6aa564c3170b333d5d507bfe30246e25eb4",
+    "tests/control-panel.test.mjs": "25c421c8b299caa0a9c7365b8cd8dc8b8a27603607ae5f9bf3177da1fbe6cf8f"
+  },
+  "documentation": {
+    "path": "docs/LOCAL-DURABLE-ACQUISITION.md",
+    "sha256": "5263a358daaaf33a13d5043721fca334ba8d9b659c705111a33dbb82ce853f6a"
+  },
+  "limits": [
+    "No repository source or task-status edits made by reviewer.",
+    "No Docker, shared PostgreSQL/S3, network source, browser/gateway or heavy integration tests executed by reviewer.",
+    "Author-reported real host integration/actual lease expiry and fast scoped read/ACL tests are separate evidence; this review does not elevate them into immutable image proof.",
+    "New seven-image payload with 22 source-service bindings/27 services still needs actual clean-source immutable build/content/runtime/full-stack qualification.",
+    "Populated acquisition tables/retained objects need current-source encrypted backup/restore qualification.",
+    "Only local synthetic portfolio is implemented; no provider authenticity, scientific listing completeness, rights, admission or physical execution authority is granted.",
+    "The fixed private HTTP app:3000 transport is deliberately local-only; this review does not grant production TLS qualification."
+  ],
+  "conclusion": "No remaining material source finding within the stated scope after original repairs and final bounded controller/transport deltas; actual immutable image, full-stack and populated recovery gates remain explicit.",
+  "priorReview": {
+    "path": "/tmp/orphic-t15-independent-source-review-initial.json",
+    "sha256": "f6780289fbee2d586118eb788fe315d475775b74ac3089ebe90f8e96f86463d4"
+  },
+  "finalDeltaReview": {
+    "productionChanges": [
+      "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "platform/industrial-data-platform/src/pilot/acquisition-controller.ts"
+    ],
+    "findings": [],
+    "facts": [
+      "Fixed HTTP app:3000 API endpoint is private backend-network local/synthetic-only transport; source remains numeric loopback. Public browser gateway/cookie/TLS policy unchanged.",
+      "NonJSON HTTP errors retain original bounded429/5xx retry classification and capped Retry-After; malformed successful UTF8/JSON is409.",
+      "Completion must establish correct runId and durable succeeded state. Failure state derives from returned retry/partial/dead-letter/cancelled result; malformed outcome is refused."
+    ],
+    "immutableImageOrComposedTransportProof": false
+  }
+}

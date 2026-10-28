@@ -82,7 +82,7 @@ export async function fetchFixed(sourceId: string): Promise<Fetched> {
   }
 }
 
-async function readBoundedBody(body: ReadableStream<Uint8Array> | null, sourceId: string, maximum: number, deadline: AbortSignal): Promise<Buffer> {
+export async function readBoundedBody(body: ReadableStream<Uint8Array> | null, sourceId: string, maximum: number, deadline: AbortSignal): Promise<Buffer> {
   if (!body) return Buffer.alloc(0)
   const reader = body.getReader(), parts: Buffer[] = []
   let bytes = 0

@@ -11,6 +11,7 @@ import { GET as state } from "../app/api/pilot/state/route"
 import { GET as twin } from "../app/api/pilot/twin/route"
 import { GET as packages } from "../app/api/pilot/packages/route"
 import { GET as review } from "../app/api/pilot/review/route"
+import { GET as acquisition } from "../app/api/pilot/acquisition/route"
 import { GET as observation } from "../app/api/pilot/observations/route"
 import { retainedObservationReferences } from "./governed-compute"
 
@@ -47,6 +48,8 @@ export function prepareSurfaceRead(value: unknown, reviewerOnly = false): Surfac
     path=query("/api/pilot/observations",{observationId:reference.observationId,observationDigest:reference.observationDigest});purpose="observation-inspection";read=observation
   } else if (source.kind === "catalog") {
     keys(source,["kind"]); path = "/api/pilot/instruments"; purpose = "instrumentation-catalog-inspection"; read = instruments
+  } else if (source.kind === "acquisition") {
+    keys(source,["kind","planId"]); path=query("/api/pilot/acquisition",{planId:id(source.planId)}); purpose="acquisition-status-inspection"; read=acquisition
   } else if (source.kind === "state") {
     keys(source,["kind","entityId","validAt","knownAt"])
     path = query("/api/pilot/state",{entityId:id(source.entityId),validAt:text(source.validAt),knownAt:text(source.knownAt)}); purpose = "temporal-state-inspection"; read = state

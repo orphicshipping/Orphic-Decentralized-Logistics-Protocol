@@ -3,9 +3,9 @@ import type { Json, JsonRecord } from '../instrumentWorkbench/types';
 
 export const VIEWS = ['overview', 'twin', 'scene', 'instruments', 'industrial', 'state', 'packages', 'review', 'operations'] as const;
 export type View = typeof VIEWS[number];
-export const WRITE_TARGETS = ['state', 'package', 'review', 'shadow', 'observation', 'compute', 'replay', 'acquire', 'read', 'review-read', 'mcp'] as const;
+export const WRITE_TARGETS = ['state', 'package', 'review', 'shadow', 'observation', 'compute', 'replay', 'acquire', 'acquisition', 'read', 'review-read', 'mcp'] as const;
 export type WriteTarget = typeof WRITE_TARGETS[number];
-const PATHS: Record<WriteTarget, string> = { state: '/api/pilot/state', package: '/api/pilot/packages', review: '/api/pilot/review', shadow: '/api/pilot/shadow', observation: '/api/pilot/observations', compute: '/api/pilot/compute', replay: '/api/pilot/replay', acquire: '/api/pilot/acquire', read: '/api/pilot/read', 'review-read': '/api/pilot/review/read', mcp: '/api/pilot/mcp' };
+const PATHS: Record<WriteTarget, string> = { state: '/api/pilot/state', package: '/api/pilot/packages', review: '/api/pilot/review', shadow: '/api/pilot/shadow', observation: '/api/pilot/observations', compute: '/api/pilot/compute', replay: '/api/pilot/replay', acquire: '/api/pilot/acquire', acquisition: '/api/pilot/acquisition', read: '/api/pilot/read', 'review-read': '/api/pilot/review/read', mcp: '/api/pilot/mcp' };
 export type ControlRequest = { path: string; method: 'GET' | 'POST'; purpose: string | null; effect: 'inspect' | 'change' | 'release'; body?: JsonRecord };
 export type Command =
   | { kind: 'help' | 'clear' | 'health' }
@@ -24,6 +24,7 @@ method <operation-id>         Inspect a loaded method and open its workbench
 status <job-id>               Read retained run status
 result <job-id>               Inspect a retained result; never replay it
 observation <id> <sha256:digest>   Inspect one exact retained observation
+acquisition <plan-id>         Inspect acquisition control, runs and installed checkpoints
 state <entity> <validAt> <knownAt>   Reconstruct state at two explicit UTC instants
 package <id> <version>        Inspect immutable package metadata
 delivery <grant> <delivery-id> <purpose>   Review a package release before retrieval
@@ -31,7 +32,7 @@ correction <id>               Inspect a proposed correction and notice closure
 notice <correction> <delivery>   Inspect your exact recipient notice
 reviews <action-sha256>       Inspect current exact-action reviews
 stage <target>                Preview the JSON editor request; confirmation sends it
-                             targets: state · package · review · shadow · observation · compute · replay · acquire · read · review-read · mcp
+                             targets: state · package · review · shadow · observation · compute · replay · acquire · acquisition · read · review-read · mcp
 twin <command>               Existing geographic search, layers, time and routes
 scene <command>              Existing bounded scene-workspace command grammar
 health                       Inspect gateway dependency readiness
@@ -61,6 +62,7 @@ export function parseCommand(raw: string): Command {
   if (verb === 'stage') { exact(parts, 2); const target = parts[1].toLowerCase(); requireValue((WRITE_TARGETS as readonly string[]).includes(target), 'Unknown request target.'); return { kind: 'stage', target: target as WriteTarget }; }
   if (verb === 'status' || verb === 'result') { exact(parts, 2); return query('/api/pilot/compute', { jobId: identifier(parts[1]), include: verb === 'status' ? 'status' : 'result' }, verb === 'status' ? 'compute-status' : 'compute-result-inspection'); }
   if (verb === 'observation') { exact(parts,3); requireValue(/^sha256:[a-f0-9]{64}$/.test(parts[2]),'Use the exact retained sha256: observation digest.'); return query('/api/pilot/observations',{observationId:identifier(parts[1]),observationDigest:parts[2]},'observation-inspection'); }
+  if (verb === 'acquisition') { exact(parts, 2); return query('/api/pilot/acquisition', { planId: identifier(parts[1]) }, 'acquisition-status-inspection'); }
   if (verb === 'state') { exact(parts, 4); return query('/api/pilot/state', { entityId: identifier(parts[1]), validAt: instant(parts[2]), knownAt: instant(parts[3]) }, 'temporal-state-inspection'); }
   if (verb === 'package') { exact(parts, 3); return query('/api/pilot/packages', { mode: 'manifest', packageId: identifier(parts[1]), version: identifier(parts[2]) }, 'package-management'); }
   if (verb === 'delivery') { exact(parts, 4); return query('/api/pilot/packages', { mode: 'delivery', grantId: identifier(parts[1]), deliveryId: identifier(parts[2]) }, identifier(parts[3]), 'release'); }
@@ -73,7 +75,7 @@ export function parseCommand(raw: string): Command {
 
 export function stageRequest(target: WriteTarget, raw: string, tenantId: string): ControlRequest {
   identifier(tenantId); requireValue(Object.hasOwn(PATHS, target), 'Unknown request target.');
-  const maximum = target === 'acquire' ? 128 * 1024 : target === 'state' ? 32 * 1024 : 64 * 1024;
+  const maximum = (target === 'acquire' || target === 'acquisition') ? 128 * 1024 : target === 'state' ? 32 * 1024 : 64 * 1024;
   const body = record(parseBoundedJson(raw, maximum));
   for (const value of [body, body.payload, body.observation]) {
     if (value && typeof value === 'object' && !Array.isArray(value)) requireValue(value.tenantId === undefined || value.tenantId === tenantId, 'The request belongs to a different tenant.');
@@ -99,6 +101,7 @@ export function freshExportRequest(request: ControlRequest): ControlRequest | nu
     if (url.pathname === '/api/pilot/instruments') source = { kind:'catalog' };
     else if (url.pathname === '/api/pilot/observations') source = { kind:'observation',observationId:selected('observationId'),observationDigest:selected('observationDigest') };
     else if (url.pathname === '/api/pilot/compute') source = { kind:'compute',jobId:selected('jobId'),include:q.get('include') || 'status' };
+    else if (url.pathname === '/api/pilot/acquisition') source = { kind:'acquisition',planId:selected('planId') };
     else if (url.pathname === '/api/pilot/state') source = { kind:'state',entityId:selected('entityId'),validAt:selected('validAt'),knownAt:selected('knownAt') };
     else if (url.pathname === '/api/pilot/twin') source = { kind:'twin',projectionId:selected('projectionId') };
     else if (url.pathname === '/api/pilot/review') { source = { kind:'review',actionDigest:selected('actionDigest') }; reviewer = true; }

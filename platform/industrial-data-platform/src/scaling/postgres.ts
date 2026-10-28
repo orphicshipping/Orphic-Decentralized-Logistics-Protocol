@@ -1,3 +1,4 @@
+import { acquisitionSchemaSql } from "../pilot/acquisition-schema"
 import { randomUUID } from "node:crypto"
 
 import { Pool, type PoolClient } from "pg"
@@ -20,7 +21,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0009"
+export const SCALE_SCHEMA_VERSION = "0010"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -2252,6 +2253,7 @@ BEGIN
             AND proposal.action_type = 'shadow.evaluate'
             AND proposal.resource = 'shadow/' || resource_value
         ))
+        OR ${SCALE_SCHEMA}.valid_acquisition_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR ${SCALE_SCHEMA}.valid_product_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR ${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR ${SCALE_SCHEMA}.valid_read_denial_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
@@ -2411,6 +2413,7 @@ BEGIN
           SELECT 1 FROM ${SCALE_SCHEMA}.compute_job job
           WHERE job.tenant_id = tenant_id_value AND job.id = substring(resource_value FROM 9)
         ))
+        OR ${SCALE_SCHEMA}.valid_acquisition_read_v1(tenant_id_value,subject_value,purpose_value,resource_value,result_digest_value,result_count_value)
         OR ${SCALE_SCHEMA}.valid_product_read_v1(tenant_id_value,subject_value,purpose_value,resource_value,result_digest_value)
         OR (purpose_value='observation-inspection' AND result_count_value=1
           AND ${SCALE_SCHEMA}.valid_observation_read_v1(tenant_id_value,resource_value,result_digest_value))
@@ -2732,6 +2735,7 @@ REVOKE ALL ON FUNCTION ${SCALE_SCHEMA}.metrics_current_month_costs_v1() FROM PUB
 ${temporalSchemaSql(SCALE_SCHEMA)}
 ${actionReviewStateSql(SCALE_SCHEMA)}
 ${productSchemaSql(SCALE_SCHEMA)}
+${acquisitionSchemaSql(SCALE_SCHEMA)}
 ${observationReadSchemaSql(SCALE_SCHEMA)}
 ${surfaceReadSchemaSql(SCALE_SCHEMA)}
 ${readDenialSchemaSql(SCALE_SCHEMA)}
@@ -2992,6 +2996,7 @@ BEGIN
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.compute_job TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.temporal_claim TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_acquisition_control_v1(text,text,text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_append_temporal_claim_v1(text, text, jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_create_package_v1(text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_get_package_v1(text,text,jsonb) TO pilot_api;
@@ -3039,7 +3044,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -3052,6 +3057,30 @@ export class PostgresComputeStore {
 
   async install(): Promise<void> {
     await this.pool.query(SCALE_SCHEMA_SQL)
+  }
+
+  /** Fixed operation capability; runtime logins have no acquisition table writes. */
+  async acquisitionControl<T = Record<string, unknown>>(tenantId: string, subject: string, serviceId: string | null, operation: string, input: Record<string, unknown>): Promise<T> {
+    if (!["configure","status","claim","heartbeat","inspect","page","confirm","complete","fail"].includes(operation)) throw new FoundationError("acquisition-operation", "Unknown acquisition operation.")
+    try {
+      return await this.transaction(async client => {
+        await client.query("SELECT set_config('app.tenant_id',$1,true)", [tenantId])
+        const result = await client.query<{ value: T }>(`SELECT ${SCALE_SCHEMA}.api_acquisition_control_v1($1,$2,$3,$4,$5::jsonb) AS value`, [tenantId,subject,serviceId,operation,JSON.stringify(input)])
+        if (!result.rows[0]?.value) throw new FoundationError("acquisition-unavailable", "Acquisition capability returned no result.", 500)
+        return result.rows[0].value
+      })
+    } catch (error) {
+      const code = (error as { code?: string }).code
+      if (code === "P1501") throw new FoundationError("acquisition-stale-head", "The exact control revision or checkpoint head has changed.", 409)
+      if (code === "P1502" || code === "23505") throw new FoundationError("acquisition-conflict", "The source, page or checkpoint identity conflicts with retained custody.", 409)
+      if (code === "P1503") throw new FoundationError("acquisition-stale-lease", "The acquisition lease expired, changed owner or was fenced by a control revision.", 409)
+      if (code === "P1504") throw new FoundationError("acquisition-not-found", "The tenant-bound acquisition plan does not exist.", 404)
+      if (code === "P1505") throw new FoundationError("acquisition-pending", "The complete retained extraction support is unavailable.", 409)
+      if (code === "P1513") throw new FoundationError("acquisition-budget", "A bounded acquisition budget was exhausted; the checkpoint was preserved.", 413)
+      if (code === "22023" || code === "22P02" || code === "22003") throw new FoundationError("acquisition-input", "The exact acquisition capability input is invalid.", 400)
+      if (code === "42501") throw new FoundationError("acquisition-forbidden", "The database session or controller scope cannot perform this operation.", 403)
+      throw error
+    }
   }
 
   async appendTemporalClaim(input: { tenantId: string; subject: string; draft: TemporalDraft }): Promise<{ claim: TemporalClaim; duplicate: boolean }> {

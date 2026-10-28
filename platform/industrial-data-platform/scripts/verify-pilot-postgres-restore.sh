@@ -29,6 +29,7 @@ CREATE TEMP TABLE restore_expected_contract(contract_id text, contract_version t
 INSERT INTO restore_expected_contract VALUES ${catalog_binding[2]};
 CREATE TEMP TABLE restore_expected_capability(role_name text, signature text, PRIMARY KEY(role_name,signature)) ON COMMIT DROP;
 INSERT INTO restore_expected_capability VALUES
+ ('pilot_api','scale_runtime.api_acquisition_control_v1(text,text,text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_append_temporal_claim_v1(text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_product_create_package_v1(text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_product_get_package_v1(text,text,jsonb)'),
@@ -66,7 +67,7 @@ DECLARE
   checked_roles text[] := ARRAY['pilot_api','pilot_reviewer','pilot_metrics'];
 BEGIN
  IF (SELECT max(version) FROM scale_runtime.schema_version) IS DISTINCT FROM '${catalog_binding[0]}'
-   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') < 26
+   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') < 30
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.tenant_quota)
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.audit_log)
  THEN RAISE EXCEPTION 'Restore schema, tables, tenant or audit seed validation failed.'; END IF;
