@@ -17,6 +17,8 @@
 
 Project cargo can reuse the case and oversize profile where its load actually requires it; the label alone does not establish oversize status or route eligibility. Cross-border work adds actual road owners, bridge/facility operators and US jurisdictions, not a presumed universal Ontario permit.
 
+The [polymer/resin logistics profile](designs/POLYMER-RESIN-LOGISTICS.md) specializes the shared lot/custody case for polymer-focused 3PLs, transloaders and materials distributors. It covers rail-to-truck/silo evidence, contamination controls, moisture/specification support, packaging conversion and grade segregation. It is a proposed domain profile alongside this sequence; ordinary resin movements need the oversize rules only when the actual load/vehicle requires them. No physical handling, inventory or quality-release workflow is installed by the profile.
+
 ## Verified corrections and unresolved commercial inputs
 
 | Input | Current assessment | Product implication |
