@@ -62,6 +62,10 @@ export PILOT_OBJECT_SERVER_IMAGE="idp-pilot-object:${release}"
 export PILOT_METRICS_IMAGE="idp-pilot-metrics:${release}"
 export PILOT_OIDC_ISSUER="${PILOT_OIDC_ISSUER:-https://identity.invalid/}"
 export PILOT_OIDC_AUDIENCE="${PILOT_OIDC_AUDIENCE:-pilot-build}"
+# Compose also interpolates inactive controller profiles during image builds.
+# Preserve the twin build's existing default and any supplied tenant selection;
+# this value does not grant an identity or authorize any operation.
+export PILOT_TENANT_ID="${PILOT_TENANT_ID:-pilot-huron-south}"
 export PILOT_OIDC_JWKS_URL="${PILOT_OIDC_JWKS_URL:-https://identity.invalid/.well-known/jwks.json}"
 # Compose interpolates the whole release definition even when `build` targets a
 # single service. These inert values make image construction independent of a

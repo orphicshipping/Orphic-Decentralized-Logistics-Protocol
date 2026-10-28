@@ -1,0 +1,26 @@
+{
+  "contract": "orphic.build-tenant-compose-config.v1",
+  "scope": "Actual source-controlled shell default and Compose interpolation only; no images, containers or volumes created. Image digests are inert metadata placeholders.",
+  "missingTenantRefusedBeforeDefault": true,
+  "cases": [
+    {
+      "supplied": null,
+      "selected": "pilot-huron-south",
+      "serviceCount": 28,
+      "bothControllersAndTwinBuildAgree": true
+    },
+    {
+      "supplied": "",
+      "selected": "pilot-huron-south",
+      "serviceCount": 28,
+      "bothControllersAndTwinBuildAgree": true
+    },
+    {
+      "supplied": "supplied-build-tenant",
+      "selected": "supplied-build-tenant",
+      "serviceCount": 28,
+      "bothControllersAndTwinBuildAgree": true
+    }
+  ],
+  "buildScriptSha256": "132db8c714a6a5832586e85e63ee79fc92203790369b15b5df6309abe5764645"
+}

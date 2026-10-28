@@ -1,0 +1,3 @@
+# Build-time tenant default correction
+
+The original b50ae22 build stopped during Compose interpolation before constructing an image. The first proposed fallback was independently rejected because the tenant also selects a twin build argument; no image was built from it. The final default preserves the existing twin selection and supplied values. Actual Compose interpolation checked all28service definitions for unset, empty and supplied tenant cases. Original failed output and both review/configuration stages remain unchanged. This is build/configuration evidence, not a runtime, image or production qualification.

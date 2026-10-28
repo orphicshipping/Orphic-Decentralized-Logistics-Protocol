@@ -1,0 +1,4 @@
+error while interpolating services.workflow-controller.environment.PILOT_TENANT_ID: required variable PILOT_TENANT_ID is missing a value: set PILOT_TENANT_ID
+Build app failed on attempt 1/2; retrying in 5 seconds.
+error while interpolating services.acquisition-controller.environment.PILOT_TENANT_ID: required variable PILOT_TENANT_ID is missing a value: set PILOT_TENANT_ID
+Build app failed after 2 attempts.

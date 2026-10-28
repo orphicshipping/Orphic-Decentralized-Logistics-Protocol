@@ -1,0 +1,38 @@
+{
+  "contract": "orphic.build-tenant-default-correction.v1",
+  "beforeSourceCommit": "b50ae2241249272a8d673479b06aba92299188d1",
+  "buildScriptSha256": "132db8c714a6a5832586e85e63ee79fc92203790369b15b5df6309abe5764645",
+  "scope": "Build preflight and actual28serviceComposeinterpolation only; no image built in failed attempt. The initial proposedpilot-buildfallback was rejected before building because it would alter twin compile-time tenant. Final fallback preserves pilot-huron-south and suppliedtenant; no identity/action authorization.",
+  "files": [
+    {
+      "original": "/tmp/orphic-b50ae22-build.log",
+      "file": "orphic-b50ae22-build.log",
+      "sha256": "651ed9ba62b6b0ace7a2e5f00b4d5a7e950260cc3b811ae54f4002077ddebfa0",
+      "bytes": 410
+    },
+    {
+      "original": "/tmp/orphic-build-tenant-compose-config-initial.json",
+      "file": "orphic-build-tenant-compose-config-initial.json",
+      "sha256": "816c83c4f23a0d51a755122971d094698bfea56af1fd1c836ed2a62f31420a1c",
+      "bytes": 589
+    },
+    {
+      "original": "/tmp/orphic-build-tenant-compose-config-final.json",
+      "file": "orphic-build-tenant-compose-config-final.json",
+      "sha256": "8b94f47b47190cf7f1b52d9e8107fe468ab3ca73bb47173ad53d03d805b28e25",
+      "bytes": 853
+    },
+    {
+      "original": "/tmp/orphic-build-tenant-independent-initial-review.json",
+      "file": "orphic-build-tenant-independent-initial-review.json",
+      "sha256": "a0891e428e7ca6f7ca3cab4a8b19bcd3ffdd817ff56be61f37cb3d6a6a2d5e5e",
+      "bytes": 563
+    },
+    {
+      "original": "/tmp/orphic-build-tenant-independent-final-review.json",
+      "file": "orphic-build-tenant-independent-final-review.json",
+      "sha256": "e4a204ba077a1e9df893986cad2f2e39d77dd2209f3a6d5933a13fe50825d049",
+      "bytes": 1887
+    }
+  ]
+}

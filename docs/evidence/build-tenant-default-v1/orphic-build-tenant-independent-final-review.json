@@ -1,0 +1,29 @@
+{
+  "contract": "orphic.build-tenant-default-independent-review.v1",
+  "result": "PASS_WITH_EXPLICIT_SCOPE",
+  "baseCommit": "b50ae2241249272a8d673479b06aba92299188d1",
+  "sourceFile": "platform/industrial-data-platform/scripts/build-pilot-images.sh",
+  "sha256": "132db8c714a6a5832586e85e63ee79fc92203790369b15b5df6309abe5764645",
+  "scope": "Read-only review of the four-line build-script delta only, Bash syntax and static interpolation consumers. No new tests, source edits or services.",
+  "checks": {
+    "bashSyntax": "PASS",
+    "diffWhitespace": "PASS",
+    "previous14RootIntegrationFiles": "UNCHANGED",
+    "default": "pilot-huron-south preserves existing twin.build.args.VITE_TWIN_TENANT_ID fallback in deploy/pilot/compose.yml:112.",
+    "suppliedTenant": "Quoted ${PILOT_TENANT_ID:-pilot-huron-south} preserves a nonempty supplied tenant; unset/empty falls back identically to previous Compose twin build default.",
+    "inactiveProfiles": "Export provides the required tenant for both controller environment interpolation at Compose lines688/718. This does not grant identity or execution authority."
+  },
+  "resolvedFinding": {
+    "initialSha256": "9ce7d2326dfa9ef0d8d553a90c8d620879671e0aae97b716318861b023d5b690",
+    "issue": "Initial pilot-build placeholder would also change the frontend compiled tenant; root corrected to prior pilot-huron-south default before image construction.",
+    "initialReadOnlyReview": {
+      "path": "/tmp/orphic-build-tenant-independent-initial-review.json",
+      "sha256": "a0891e428e7ca6f7ca3cab4a8b19bcd3ffdd817ff56be61f37cb3d6a6a2d5e5e"
+    }
+  },
+  "openMaterialFindings": [],
+  "limits": [
+    "No Compose rendering, Docker/image build, runtime application, PG/S3/provider/GPU execution by reviewer.",
+    "Root owns actual default-and-supplied-tenant Compose configuration assertions and subsequent image qualification."
+  ]
+}

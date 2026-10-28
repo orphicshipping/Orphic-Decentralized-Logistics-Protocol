@@ -1,0 +1,18 @@
+{
+  "contract": "orphic.inert-build-tenant-compose-config.v1",
+  "scope": "Actual Compose interpolation only; no images built, no containers or volumes created. Digests are inert metadata placeholders, not runtime identities.",
+  "missingTenantRefused": true,
+  "cases": [
+    {
+      "tenant": "pilot-build",
+      "serviceCount": 28,
+      "bothControllersBound": true
+    },
+    {
+      "tenant": "supplied-build-tenant",
+      "serviceCount": 28,
+      "bothControllersBound": true
+    }
+  ],
+  "buildScriptSha256": "9ce7d2326dfa9ef0d8d553a90c8d620879671e0aae97b716318861b023d5b690"
+}

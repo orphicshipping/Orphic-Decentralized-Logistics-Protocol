@@ -1,0 +1,10 @@
+{
+  "contract": "orphic.build-tenant-default-independent-review.v1",
+  "baseCommit": "b50ae2241249272a8d673479b06aba92299188d1",
+  "sourceFile": "platform/industrial-data-platform/scripts/build-pilot-images.sh",
+  "sha256": "9ce7d2326dfa9ef0d8d553a90c8d620879671e0aae97b716318861b023d5b690",
+  "bashSyntax": "PASS",
+  "openFinding": "Default pilot-build is also consumed by twin.build.args.VITE_TWIN_TENANT_ID and changes previous pilot-huron-south frontend default; not inert. Recommend preserving prior default.",
+  "sourceEdits": false,
+  "servicesUsed": []
+}
