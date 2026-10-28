@@ -1,0 +1,121 @@
+[
+  {
+    "id": "shadcn@4.22.1",
+    "name": "shadcn",
+    "version": "4.22.1",
+    "size": 58681,
+    "unpackedSize": 217175,
+    "shasum": "8b7a0e0b14c105c51d24e2ba6731a0dc2c54bcbb",
+    "integrity": "sha512-LbB4Lro+b0qSVki/tgL5edtKylEnXe1ppxMJC12d7NHPgaT+eSgJGMQULwP72V7X9tbiUq7xfx3VDAfB7jdGoA==",
+    "filename": "shadcn-4.22.1.tgz",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "size": 1063,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 1317,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-3W6BGJGE.js",
+        "size": 1040,
+        "mode": 420
+      },
+      {
+        "path": "dist/chunk-PXO6NDKT.js",
+        "size": 12696,
+        "mode": 420
+      },
+      {
+        "path": "dist/icons/index.d.ts",
+        "size": 595,
+        "mode": 420
+      },
+      {
+        "path": "dist/icons/index.js",
+        "size": 166,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 6674,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 160331,
+        "mode": 493
+      },
+      {
+        "path": "dist/mcp/index.d.ts",
+        "size": 1038,
+        "mode": 420
+      },
+      {
+        "path": "dist/mcp/index.js",
+        "size": 46,
+        "mode": 420
+      },
+      {
+        "path": "dist/preset/index.d.ts",
+        "size": 463,
+        "mode": 420
+      },
+      {
+        "path": "dist/preset/index.js",
+        "size": 410,
+        "mode": 420
+      },
+      {
+        "path": "dist/registry/index.d.ts",
+        "size": 34,
+        "mode": 420
+      },
+      {
+        "path": "dist/registry/index.js",
+        "size": 30,
+        "mode": 420
+      },
+      {
+        "path": "dist/schema/index.d.ts",
+        "size": 41,
+        "mode": 420
+      },
+      {
+        "path": "dist/schema/index.js",
+        "size": 37,
+        "mode": 420
+      },
+      {
+        "path": "dist/tailwind.css",
+        "size": 16340,
+        "mode": 420
+      },
+      {
+        "path": "dist/tailwind.d.ts",
+        "size": 111,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/index.d.ts",
+        "size": 1197,
+        "mode": 420
+      },
+      {
+        "path": "dist/utils/index.js",
+        "size": 9371,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 4175,
+        "mode": 420
+      }
+    ],
+    "entryCount": 21,
+    "bundled": []
+  }
+]

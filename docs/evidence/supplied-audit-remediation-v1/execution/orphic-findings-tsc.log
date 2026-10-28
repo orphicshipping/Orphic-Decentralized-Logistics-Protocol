@@ -1,0 +1,2 @@
+tests/fixture-boundary.test.ts(17,136): error TS2540: Cannot assign to 'NODE_ENV' because it is a read-only property.
+tests/fixture-boundary.test.ts(18,121): error TS2540: Cannot assign to 'NODE_ENV' because it is a read-only property.

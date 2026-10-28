@@ -1,5 +1,7 @@
 # Orphic operating system: current local map
 
+> Inventory scope: counts and qualification labels below retain their stated historical baseline. The current source catalogue is **100 definitions / 101 bindings**, with 97 Node methods, four enabled capability-job semantic profiles and 96 unresolved adapters. Use the [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) for current boundaries and the [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) for current verification and open hosted/release controls.
+
 28 October 2026. This is the navigation index for the current implementation. The [capability register](SYSTEM-CAPABILITY-REGISTER.md) and its [machine-readable companion](SYSTEM-CAPABILITY-REGISTER.json) organize the source by functional category, programming language, authority gate and pipeline. Their baseline inventory is pinned to `e7dcc42`; subsequent changes are recorded in the integration overlay, not silently applied to historical evidence.
 
 The application has one control panel and a bounded command terminal. Observations, computations, claims, reviews, deliveries and later corrections retain separate identities. The geographic twin displays those records; it does not promote them to accepted facts or physical control commands.

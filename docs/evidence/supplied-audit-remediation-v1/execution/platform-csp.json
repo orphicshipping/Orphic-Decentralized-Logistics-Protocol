@@ -1,0 +1,36 @@
+{
+  "contract": "orphic.local-platform-csp-browser-check.v1",
+  "result": "PASS",
+  "origin": "http://127.0.0.1:4357",
+  "node": "v24.19.0",
+  "checks": [
+    "fresh nonces replace supplied headers and bind all framework inline scripts",
+    "production refuses fixture pages and GET/POST catch-all paths despite explicit fixture opt-in",
+    "real Chromium hydrates and navigates without CSP page errors or external requests",
+    "browser refuses injected non-nonced inline script and event handler"
+  ],
+  "blocked": {
+    "inlineRan": false,
+    "eventRan": false,
+    "violations": [
+      "script-src-elem",
+      "script-src-attr"
+    ]
+  },
+  "headers": [
+    {
+      "nonce": "u0jvIUcUxjTKQeAgLNxwbw==",
+      "inline": 8,
+      "policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-u0jvIUcUxjTKQeAgLNxwbw=='; script-src-attr 'none'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    },
+    {
+      "nonce": "JpxxbwIr25N6qfKAlKeZ9A==",
+      "inline": 8,
+      "policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-JpxxbwIr25N6qfKAlKeZ9A=='; script-src-attr 'none'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    }
+  ],
+  "limits": [
+    "Host build and installed Chromium; not a packaged image or hosted CI qualification.",
+    "No GPU, provider acquisition, customer data, production identity or physical action used."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "main_report": "/tmp/orphic-fixture-final-review.md",
+  "repository": "/workspace/orphic-real-time-system",
+  "base": "4a133552b945252aadbcaf14b80ee0ba8a6f916c",
+  "head_at_review_end": "16812fd35a48c8c7659909ad7bacc9c9691798ba",
+  "complete_candidate_patch_sha256": "25db1dd46b1309530a43eea7c81ae3056370052e38ba2989d7b2cca82af9d232",
+  "tracked_diff_sha256": "a0f7b07114f41cd89e7dee454507a8ce8839797db95b0a5b9de6c5597b55c4d0",
+  "candidate_files": [
+    {
+      "path": "platform/industrial-data-platform/Dockerfile",
+      "sha256": "7cf9cf6c37651404655ecaf9f74a47d0191927f9f00406f2258bf7672a3fae3c",
+      "bytes": 1593
+    },
+    {
+      "path": "platform/industrial-data-platform/README.md",
+      "sha256": "4c0e47ec089c4dbb6b05e59eae0d2e5d6430180c39557704913437c5ff545097",
+      "bytes": 10875
+    },
+    {
+      "path": "platform/industrial-data-platform/SECURITY.md",
+      "sha256": "642a33f2949b171aba2305d6724073fef886e909920b37b999af9403d0491805",
+      "bytes": 972
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+      "sha256": "8c042f7eb76a1406e8ac504a9318d94fb329967c351426fee7a9f9c23fee5bcc",
+      "bytes": 701
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/desk/page.tsx",
+      "sha256": "fbead4906030ef7031a578a6c6249dd41c6ed9adfaf1146b5a40d1c5dc4adcb0",
+      "bytes": 409
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/path/page.tsx",
+      "sha256": "bc7783e0fd3250afc92cfb8d22f4a7bd2e36b10632fa40100a8904e51a9fbb17",
+      "bytes": 1786
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/retrieve/page.tsx",
+      "sha256": "ac73e17d0e94452dd907dab098fd030d5ecb0c001e15cd9590e906dba0c93330",
+      "bytes": 4011
+    },
+    {
+      "path": "platform/industrial-data-platform/src/foundation/desk.ts",
+      "sha256": "11f745aeda0b09364de2bc91ba562cf6f19fd40a2e08f80cfef34e16e781fa95",
+      "bytes": 1473
+    },
+    {
+      "path": "platform/industrial-data-platform/src/foundation/fixture-policy.ts",
+      "sha256": "ebc921be08f70f5129b4f455191264d6e05db9fdea3b23b7c6ff4b5665a1a656",
+      "bytes": 532
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/fixture-boundary.test.ts",
+      "sha256": "82656647e65f043ecd96c25b166331ae37c9a9a4365f7011cae7d1953692bb16",
+      "bytes": 3633
+    }
+  ],
+  "candidate_file_bytes_unchanged_at_review_end": true,
+  "complete_candidate_patch_reconstructed_at_review_end": true,
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-fixture-final-review.candidate.json",
+      "bytes": 3437,
+      "sha256": "faa58cf094f26bbb7cad7be6e60f5bd6c2d5f53e9d332d18b98059c91b4ca4dd"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.candidate.patch",
+      "bytes": 12808,
+      "sha256": "25db1dd46b1309530a43eea7c81ae3056370052e38ba2989d7b2cca82af9d232"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.diff-check.log",
+      "bytes": 31,
+      "sha256": "620be5739e840cf55cf884ddf34d19936c1f1cf9bd91afcc40555ecbbfec3805"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.focused-tests.log",
+      "bytes": 1242,
+      "sha256": "918b393a713369a6d73956bc48522b8efa3b30df836199a33915f51aa2f74ad9"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.independent-probe.log",
+      "bytes": 569,
+      "sha256": "fbfc68b82d25807f059a412d78952748fff25aca5689417996dd1283c40260ec"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.md",
+      "bytes": 6064,
+      "sha256": "7bf19a1839d9d734f3124524f2004b6016c648b5080aceb05267ad2baa87657e"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.oidc-test.log",
+      "bytes": 369,
+      "sha256": "5ce71e0c1099d4e96ed741d8d046d937e00c556ce4d87df24bcedd7ea1032972"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.probe.mjs",
+      "bytes": 6031,
+      "sha256": "830449d468d230f81b7a9f0f59a0bcf6ffab38ca24403efd889925fa3386aaaf"
+    },
+    {
+      "path": "/tmp/orphic-fixture-final-review.source-trace.log",
+      "bytes": 8273,
+      "sha256": "527621c33b4310fbc3d9b8ceceb7dd169e2cda41c7ed09a049d50a3cbe3167e6"
+    }
+  ]
+}

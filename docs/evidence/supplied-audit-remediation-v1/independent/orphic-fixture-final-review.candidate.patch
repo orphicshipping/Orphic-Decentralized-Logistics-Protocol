@@ -1,0 +1,231 @@
+diff --git a/platform/industrial-data-platform/Dockerfile b/platform/industrial-data-platform/Dockerfile
+index 486b2b3..5c0ab7f 100644
+--- a/platform/industrial-data-platform/Dockerfile
++++ b/platform/industrial-data-platform/Dockerfile
+@@ -24,6 +24,7 @@ RUN npm run build && node --import tsx scripts/prepare-pilot-standalone.ts
+ FROM ${RUNTIME_IMAGE} AS runtime
+ WORKDIR /app
+ ENV NODE_ENV=production \
++    PILOT_DEPLOYMENT=true \
+     TSX_DISABLE_CACHE=1 \
+     NEXT_TELEMETRY_DISABLED=1 \
+     HOME=/tmp \
+diff --git a/platform/industrial-data-platform/README.md b/platform/industrial-data-platform/README.md
+index 84e0fe8..4287f15 100644
+--- a/platform/industrial-data-platform/README.md
++++ b/platform/industrial-data-platform/README.md
+@@ -17,7 +17,7 @@ The frozen source bundle from the prior review was not in this workspace. This t
+ ```bash
+ npm ci
+ npm test
+-npm run dev
++ORPHIC_FIXTURE_API=true npm run dev
+ ```
+ 
+ The native evidence bridge adds a scientific-ingestion path, a bounded hot path, and a nonlinear numerical projection:
+@@ -35,7 +35,7 @@ npm test
+ 
+ The workbench listens on [http://127.0.0.1:4317](http://127.0.0.1:4317). The materials instance is `/desk`. The source instance is `/portfolio`. Commerce knowledge is `/commerce`: five responsibilities and eight assets on the same ledger. The journal remains the writer. A local PostgreSQL rehearsal, when `psql` is available, is not a cutover and not a second authority. There is no customer book. `npm test` is the reproducible engineering check. It does not rebuild a private image or cache; those are not in the delivery.
+ 
+-The desk clock is fixed at 24 Oct 2026, 6:00 PM ET, so expiry does not depend on the machine clock. Sessions are local-development fixtures (Ada Okonkwo, Ben Cho, Cleo March). They are not production identity.
++The desk clock is fixed at 24 Oct 2026, 6:00 PM ET, so expiry does not depend on the machine clock. Sessions are local-development fixtures (Ada Okonkwo, Ben Cho, Cleo March). They are not production identity. Fixture APIs and the `/desk`, `/retrieve` and `/path` pages require `ORPHIC_FIXTURE_API=true` in development/test. They return 404 by default and are always disabled in production or pilot deployment, even when the opt-in is set. Governed pilot routes retain their OIDC authentication independently.
+ 
+ ## Source portfolio
+ 
+diff --git a/platform/industrial-data-platform/SECURITY.md b/platform/industrial-data-platform/SECURITY.md
+index a4fbe09..20e0134 100644
+--- a/platform/industrial-data-platform/SECURITY.md
++++ b/platform/industrial-data-platform/SECURITY.md
+@@ -1,6 +1,6 @@
+ # Security
+ 
+-Sessions in the base profile are local-development fixtures. The pilot profile rejects them and verifies OIDC issuer, audience, tenant, and roles, but no real identity provider is configured in this repository.
++Fixture desk sessions require both `ORPHIC_FIXTURE_API=true` and an explicit development/test process. They are disabled by default and always disabled in production or pilot deployment, including cached desk access and reset. The pilot profile rejects fixture tokens and verifies OIDC issuer, audience, tenant, and roles, but no real identity provider is configured in this repository.
+ 
+ Do not commit credentials, customer documents, or live journals. `.env.example` lists names only.
+ 
+diff --git a/platform/industrial-data-platform/src/app/api/[...path]/route.ts b/platform/industrial-data-platform/src/app/api/[...path]/route.ts
+index 5c94a2e..947940b 100644
+--- a/platform/industrial-data-platform/src/app/api/[...path]/route.ts
++++ b/platform/industrial-data-platform/src/app/api/[...path]/route.ts
+@@ -1,5 +1,6 @@
+ import { getDesk, resetDesk } from "@/foundation/desk"
+ import { handleRequest } from "@/foundation/http"
++import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
+ 
+ export const dynamic = "force-dynamic"
+ 
+@@ -7,8 +8,8 @@ async function dispatch(
+   request: Request,
+   context: { params: Promise<{ path: string[] }> },
+ ) {
+-  if (process.env.PILOT_DEPLOYMENT === "true") {
+-    return Response.json({ error: "pilot-boundary", message: "Local fixture APIs are disabled in the pilot deployment." }, { status: 404 })
++  if (!fixtureDeskEnabled()) {
++    return Response.json({ error: "fixture-disabled", message: "Local fixture APIs are disabled." }, { status: 404, headers: { "cache-control": "no-store" } })
+   }
+   const { path: segments } = await context.params
+   return handleRequest(request, segments, {
+diff --git a/platform/industrial-data-platform/src/app/desk/page.tsx b/platform/industrial-data-platform/src/app/desk/page.tsx
+index 598d794..d569519 100644
+--- a/platform/industrial-data-platform/src/app/desk/page.tsx
++++ b/platform/industrial-data-platform/src/app/desk/page.tsx
+@@ -1,9 +1,12 @@
+ import { MaterialsDesk } from "@/components/materials-desk"
+ import { loadDeskView } from "@/foundation/desk"
++import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
++import { notFound } from "next/navigation"
+ 
+ export const dynamic = "force-dynamic"
+ 
+ export default function DeskPage() {
++  if (!fixtureDeskEnabled()) notFound()
+   const view = loadDeskView()
+   return <MaterialsDesk initial={view} />
+ }
+diff --git a/platform/industrial-data-platform/src/app/path/page.tsx b/platform/industrial-data-platform/src/app/path/page.tsx
+index 37a07ad..80e5f4f 100644
+--- a/platform/industrial-data-platform/src/app/path/page.tsx
++++ b/platform/industrial-data-platform/src/app/path/page.tsx
+@@ -1,9 +1,12 @@
+ import { observePath } from "@/architecture/observe"
++import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
++import { notFound } from "next/navigation"
+ import { walkPath } from "@/architecture/path"
+ 
+ export const dynamic = "force-dynamic"
+ 
+ export default function PathPage() {
++  if (!fixtureDeskEnabled()) notFound()
+   const observation = observePath()
+   const report = walkPath(observation)
+   return (
+diff --git a/platform/industrial-data-platform/src/app/retrieve/page.tsx b/platform/industrial-data-platform/src/app/retrieve/page.tsx
+index 9b9af14..c06f2ec 100644
+--- a/platform/industrial-data-platform/src/app/retrieve/page.tsx
++++ b/platform/industrial-data-platform/src/app/retrieve/page.tsx
+@@ -1,4 +1,6 @@
+ import { getDesk } from "@/foundation/desk"
++import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
++import { notFound } from "next/navigation"
+ import { isFoundationError } from "@/foundation/canonical"
+ import { PORTFOLIO } from "@/platform/pipeline"
+ import { spatialCoverage } from "@/platform/spatial-registry"
+@@ -6,6 +8,7 @@ import { spatialCoverage } from "@/platform/spatial-registry"
+ export const dynamic = "force-dynamic"
+ 
+ export default function RetrievePage() {
++  if (!fixtureDeskEnabled()) notFound()
+   const fx = getDesk()
+   const session = [...fx.fold().sessions.values()].find((item) => item.token === PORTFOLIO.token)
+   if (!session) {
+diff --git a/platform/industrial-data-platform/src/foundation/desk.ts b/platform/industrial-data-platform/src/foundation/desk.ts
+index d87b481..91aed7c 100644
+--- a/platform/industrial-data-platform/src/foundation/desk.ts
++++ b/platform/industrial-data-platform/src/foundation/desk.ts
+@@ -4,6 +4,7 @@ import path from "node:path"
+ import { Foundation } from "./foundation"
+ import { deskPayload } from "./http"
+ import { preparePolyethylene, profileClock } from "./qualification"
++import { requireFixtureDesk } from "./fixture-policy"
+ 
+ const globalKey = Symbol.for("huron.desk")
+ 
+@@ -20,6 +21,7 @@ export function deskRoot(): string {
+ }
+ 
+ export function getDesk(): Foundation {
++  requireFixtureDesk()
+   const current = slot()
+   if (current.foundation) return current.foundation
+   const root = deskRoot()
+@@ -41,6 +43,7 @@ export function getDesk(): Foundation {
+ }
+ 
+ export function resetDesk(): Foundation {
++  requireFixtureDesk()
+   fs.rmSync(path.join(process.cwd(), "data"), { recursive: true, force: true })
+   slot().foundation = undefined
+   return getDesk()
+diff --git a/platform/industrial-data-platform/src/foundation/fixture-policy.ts b/platform/industrial-data-platform/src/foundation/fixture-policy.ts
+new file mode 100644
+index 0000000..5bc2c5a
+--- /dev/null
++++ b/platform/industrial-data-platform/src/foundation/fixture-policy.ts
+@@ -0,0 +1,11 @@
++import { FoundationError } from "./canonical"
++
++/** Explicit local opt-in only. A production process cannot enable fixture identities. */
++export function fixtureDeskEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
++  return (env.NODE_ENV === "development" || env.NODE_ENV === "test")
++    && env.ORPHIC_FIXTURE_API === "true" && env.PILOT_DEPLOYMENT !== "true"
++}
++
++export function requireFixtureDesk(): void {
++  if (!fixtureDeskEnabled()) throw new FoundationError("fixture-disabled", "Local fixture APIs are disabled.", 404)
++}
+diff --git a/platform/industrial-data-platform/tests/fixture-boundary.test.ts b/platform/industrial-data-platform/tests/fixture-boundary.test.ts
+new file mode 100644
+index 0000000..b9e01b2
+--- /dev/null
++++ b/platform/industrial-data-platform/tests/fixture-boundary.test.ts
+@@ -0,0 +1,59 @@
++import assert from "node:assert/strict"
++import fs from "node:fs"
++import os from "node:os"
++import path from "node:path"
++import test from "node:test"
++import { GET, POST } from "../src/app/api/[...path]/route"
++import { API_PATHS } from "../src/foundation/http"
++import { getDesk, loadDeskView, resetDesk } from "../src/foundation/desk"
++import { isFoundationError } from "../src/foundation/canonical"
++import DeskPage from "../src/app/desk/page"
++import RetrievePage from "../src/app/retrieve/page"
++import PathPage from "../src/app/path/page"
++
++function withMode(mode: string | undefined, pilot: string | undefined, optIn: string | undefined, run: () => Promise<void>) {
++  const names = ["NODE_ENV", "PILOT_DEPLOYMENT", "ORPHIC_FIXTURE_API"] as const
++  const old = names.map(n => process.env[n])
++  for (const [i,n] of names.entries()) { const v = [mode,pilot,optIn][i]; if (v === undefined) delete process.env[n]; else Reflect.set(process.env,n,v) }
++  return run().finally(() => names.forEach((n,i) => { if (old[i] === undefined) delete process.env[n]; else Reflect.set(process.env,n,old[i]) }))
++}
++
++test("fixture GET/POST paths fail closed before parameter or body access", async () => {
++  for (const mode of [undefined, "production", "development", "test", "invalid"])
++    for (const pilot of [undefined, "false", "true"])
++      for (const optIn of [undefined, "false", "true"]) {
++        if ((mode === "development" || mode === "test") && pilot !== "true" && optIn === "true") continue
++        await withMode(mode,pilot,optIn,async () => {
++          for (const route of [...API_PATHS, "/unknown", "/unknown/nested"])
++            for (const dispatch of [GET,POST]) {
++              const req = new Request(`http://local.test${route}`, { method: dispatch === GET ? "GET" : "POST" })
++              const context = { get params(): Promise<{path: string[]}> { throw new Error("must not parse fixture route") } }
++              const result = await dispatch(req,context)
++              assert.equal(result.status,404,`${mode}/${pilot}/${optIn}/${route}`)
++              assert.equal(result.headers.get("cache-control"),"no-store")
++            }
++        })
++      }
++})
++
++test("disabled desk access cannot return a cached fixture or delete/create local data", async () => {
++  const owned = fs.mkdtempSync(path.join(os.tmpdir(),"orphic-fixture-boundary-")), oldCwd = process.cwd()
++  const key = Symbol.for("huron.desk"), oldSlot = Reflect.get(globalThis,key)
++  fs.mkdirSync(path.join(owned,"data")); fs.writeFileSync(path.join(owned,"data","sentinel"),"keep")
++  try {
++    process.chdir(owned)
++    Reflect.set(globalThis,key,{foundation:{fixtureSentinel:true}})
++    await withMode("production","false","true",async () => {
++      for (const access of [getDesk,loadDeskView,resetDesk]) assert.throws(access,e => isFoundationError(e) && e.code === "fixture-disabled")
++      assert.equal(fs.readFileSync(path.join(owned,"data","sentinel"),"utf8"),"keep")
++      assert.equal(fs.existsSync(path.join(owned,"data","desk")),false)
++    })
++    await withMode("development",undefined,"true",async () => assert.deepEqual(getDesk(),{fixtureSentinel:true}))
++  } finally { process.chdir(oldCwd); if (oldSlot === undefined) Reflect.deleteProperty(globalThis,key); else Reflect.set(globalThis,key,oldSlot); fs.rmSync(owned,{recursive:true,force:true}) }
++})
++
++test("all fixture-backed pages return Next404 before reading fixture state",async () => {
++  await withMode("production",undefined,"true",async () => {
++    for (const page of [DeskPage,RetrievePage,PathPage]) assert.throws(page,e => e instanceof Error && e.message.includes("NEXT_HTTP_ERROR_FALLBACK;404"))
++  })
++})

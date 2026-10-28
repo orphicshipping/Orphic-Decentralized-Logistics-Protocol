@@ -1,0 +1,4 @@
+
+> huron-ledger@0.1.0 inspect
+> node --import tsx -e "import { inspectHandoff } from './src/foundation/handoff.ts'; const r = inspectHandoff(process.cwd()); if (!r.ok) { console.log(r.problems.join('\n')); process.exit(1) }"
+

@@ -1,0 +1,44 @@
+✖ fixture GET/POST paths fail closed before parameter or body access (23.936291ms)
+✖ disabled desk access cannot return a cached fixture or delete/create local data (2.883875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 948.573314
+
+✖ failing tests:
+
+test at tests/fixture-boundary.test.ts:2:1752
+✖ fixture GET/POST paths fail closed before parameter or body access (23.936291ms)
+  Error: must not parse fixture route
+      at Object.get params (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixture-boundary.test.ts:27:81)
+      at dispatch (/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/api/[...path]/route.ts:13:44)
+      at <anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixture-boundary.test.ts:28:36)
+      at withMode (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixture-boundary.test.ts:15:10)
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixture-boundary.test.ts:23:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/fixture-boundary.test.ts:2:2658
+✖ disabled desk access cannot return a cached fixture or delete/create local data (2.883875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at <anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixture-boundary.test.ts:44:69)
+      at withMode (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixture-boundary.test.ts:15:10)
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/fixture-boundary.test.ts:43:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

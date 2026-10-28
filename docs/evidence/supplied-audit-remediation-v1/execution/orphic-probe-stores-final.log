@@ -1,0 +1,14 @@
+✔ concurrent probes reuse one store per purpose without sharing role slots (2.607509ms)
+✔ credential rotation closes its predecessor once before concurrent replacements (0.344113ms)
+✔ failed close stays quarantined and cannot allocate a replacement (0.349875ms)
+✔ drain during credential rotation cannot resurrect a new pool (0.508448ms)
+✔ real PostgreSQL probe pools reuse connections and enforce the two-client ceiling (1593.167886ms)
+✔ process drain closes cached PostgreSQL pools once and refuses new probes (498.208512ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2715.234345

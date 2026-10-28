@@ -1,0 +1,13 @@
+✔ production scripts require a nonce and refuse inline event attributes (1.516574ms)
+✔ middleware ignores supplied nonce/CSP and binds independent request and response nonces (5.392203ms)
+✔ fixture GET/POST paths fail closed before parameter or body access (123.964249ms)
+✔ disabled desk access cannot return a cached fixture or delete/create local data (2.132318ms)
+✔ all fixture-backed pages return Next404 before reading fixture state (0.54633ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1129.430834

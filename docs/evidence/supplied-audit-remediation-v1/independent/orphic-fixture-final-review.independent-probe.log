@@ -1,0 +1,8 @@
+$ node --import tsx /tmp/orphic-fixture-final-review.probe.mjs
+development: real initialization, cached reuse, GET/POST reads/reset, missing-session 401, reader 403, unknown 404, and three pages passed
+test: real initialization, cached reuse, GET/POST reads/reset, missing-session 401, reader 403, unknown 404, and three pages passed
+11 denied modes: cached/indirect access, reset sentinel, aliases, GET/POST pre-parse rejection, and three pages passed
+standalone runtime Dockerfile pins NODE_ENV=production and PILOT_DEPLOYMENT=true
+
+exit_code=0
+elapsed_seconds=1.049
