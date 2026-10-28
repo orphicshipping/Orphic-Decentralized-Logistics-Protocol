@@ -1,0 +1,133 @@
+{
+  "contract": "orphic.auxiliary-runtime-image.v1",
+  "role": "object",
+  "imageId": "sha256:cb97cea0578361f0fa0424197136830b2da2860565b605e4b4890205fd926f3d",
+  "result": "passed",
+  "sourceProvenanceSha256": "a4e527c08d42009e405f32cd3c5d0f3d143b9d3d24fd7de8ef7ab08d23215270",
+  "vendorReference": "chrislusf/seaweedfs:latest@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860",
+  "vendorSourceModified": true,
+  "binaries": [
+    {
+      "path": "/usr/bin/weed",
+      "sha256": "0cc3eb415a7be8ab4bb627318c06b741dd6a6f8aca9e4586338f8b0a9086ceb0",
+      "goVersion": "go1.26.10",
+      "mainPath": "github.com/seaweedfs/seaweedfs/weed",
+      "linkedModules": 243,
+      "moduleIdentitySha256": "84aeebb1bdad275889d01eb8cbaa01942ccf5f67aa1b7df851da19309f3f6d38",
+      "cgoEnabled": "0",
+      "elf": "ELF64/LSB/AMD64/static",
+      "vendorVcsModified": false,
+      "vcsModifiedDeclaration": null,
+      "declaredModuleVersion": "(devel)"
+    }
+  ],
+  "licenses": {
+    "files": 321,
+    "linkedModuleIdentities": 243,
+    "censusSha256": "0b4875a431f9e2e38617a0223265c53cfe8c3ab41b9d480da64c2f557a6d883c"
+  },
+  "assetsVerified": 1,
+  "inventory": {
+    "family": "debian",
+    "version": "13.7",
+    "packages": 14,
+    "inventorySha256": "3c2336f8accac001ee7e70f14cb3ff5942f1c4cc2157577dbd58d6cd2c114d23",
+    "approvedBase": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e"
+  },
+  "runtime": {
+    "user": "1000:1000",
+    "readOnlyRoot": true,
+    "capabilities": [],
+    "cpus": 1.5,
+    "memoryBytes": 536870912,
+    "pidsLimit": 128,
+    "gomaxprocs": 2,
+    "network": "owned internal bridge; no published ports",
+    "storage": "owned bounded ephemeral tmpfs",
+    "healthProfile": "seaweedfs",
+    "healthProbe": "passed",
+    "httpClient": {
+      "imageId": "sha256:cb97cea0578361f0fa0424197136830b2da2860565b605e4b4890205fd926f3d",
+      "kind": "test-only static fixed-loopback probe",
+      "sourcePath": "http-probe/main.go",
+      "boundBinaryPath": "/tmp/orphic-fixed-http-probe/probe",
+      "elf": "ELF64/LSB/AMD64/static",
+      "goVersion": "go1.26.10",
+      "binarySha256": "bfca852d542a8ec847e3b8cef46ca9473e2f3538a38e3267c6233fc8798af891",
+      "sourceBuildSha256": "f0d21499fe1cd483573966684f28f413a2d6eee1430c52957a2e6bc726d4b685",
+      "sdkArchiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+      "sdkFileManifestSha256": "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12",
+      "linkedThirdPartyModules": 0,
+      "readOnlyBind": true,
+      "arbitraryUrlProxyAuthRedirectInput": false,
+      "clientCpus": 0.5
+    },
+    "s3": {
+      "anonymousDenied": true,
+      "bucketCreate": true,
+      "bucketDelete": true,
+      "deletedObjectMissing": true,
+      "objectPutGetDelete": true,
+      "wrongKeyDenied": true,
+      "wrongSecretDenied": true,
+      "requestDeadlineSeconds": 30,
+      "authentication": "SigV4 with owned synthetic bucket-scoped identity; wrong key, wrong secret and anonymous requests rejected403; no existing endpoint accessed",
+      "syntheticIdentity": {
+        "parentMode": "0700",
+        "fileMode": "0444",
+        "serverLogDriver": "none",
+        "scope": "Admin:one-owned-random-bucket",
+        "filesRemovedWithPrivateDirectory": true
+      }
+    },
+    "version": "version 30GB 4.50-orphic.1 ec8f97935-orphic.1 linux amd64",
+    "sourceBuild": {
+      "method": "verified-official-host-go-sdk",
+      "version": "4.50-orphic.1",
+      "upstreamCommit": "ec8f9793502c59ce3381cc4151bfc0806afd92e8",
+      "sourceManifestSha256": "5d9a7003b49c550e931eb477c5861cf099a7fcd22b28f0c5db747a248906c946",
+      "patchSha256": "c859e224a5e2f0fe93e325e44f5508b4f29054a20e39670e84a85897e9520b9b",
+      "sdkArchiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+      "onlyLinkedModuleChange": "github.com/go-jose/go-jose/v4 v4.1.5 -> v4.1.6",
+      "otherLinkedModuleChanges": 0,
+      "qualifiedBeforeAfterRegression": true,
+      "vendorBinaryRetained": false
+    },
+    "healthHelper": {
+      "sha256": "ef0d682abe91824967ec3b1ef10ada389c4487eb7e6cd4da3e8b582cbae19beb",
+      "sourceSha256": "c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f",
+      "compilerProfileSha256": "5ab766ccc254aef189f43e7f61f67053407f46e15bfd5415bea421b4521ab18d",
+      "arbitraryDestinationRejected": true,
+      "originalNoticesVerified": 4
+    }
+  },
+  "dockerClient": {
+    "host": "unix:///var/run/docker.sock",
+    "inheritedConnectionOverridesRemoved": true
+  },
+  "cleanup": {
+    "ownedContainersRemoved": true,
+    "privateDirectoryRemoved": true,
+    "declaredImageVolumesOverriddenWithTmpfs": [],
+    "ownedAnonymousVolumesRecorded": [],
+    "ownedAnonymousVolumesRemoved": true,
+    "mountSnapshots": [
+      {
+        "name": "orphic-services-verify-398b97a8c30bc712c3-copy",
+        "anonymousVolumes": [],
+        "tmpfs": []
+      },
+      {
+        "name": "orphic-services-verify-398b97a8c30bc712c3-service",
+        "anonymousVolumes": [],
+        "tmpfs": [
+          "/data",
+          "/tmp"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Standalone bounded service profile only; full application qualification remains a separate gate."
+  ]
+}

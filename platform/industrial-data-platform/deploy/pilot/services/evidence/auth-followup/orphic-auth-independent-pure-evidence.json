@@ -1,0 +1,25 @@
+{
+  "contract": "orphic.auth-independent-pure-verification.v1",
+  "result": "passed",
+  "commit": "9de92eebe3e59be69110cd91b1d0670d1f18e5c5",
+  "sourceSha256": {
+    "go.mod": "536b8ce81b1333582a5cc7488907a75fbe455aca30eb2ea7152dbd3b188b00c8",
+    "main.go": "a8fb9e373ff511b7ebb432829252d05fd9fa7e3197050cad9203b160b54d3661",
+    "main_test.go": "6c25f7eb3a1fb419e861c9ff07b33cce8f1c81d28a74ff411c67d3f2d4da35d2"
+  },
+  "baseUnitGroups": 6,
+  "independentAddedGroups": 3,
+  "independentSignatureVectors": 4,
+  "credentialSchemaModeAndLinkCases": 12,
+  "weakenedAuthCasesRejected": 4,
+  "sdk": "Go1.26.10 previously byte-verified SDK",
+  "thirdPartyDependencies": 0,
+  "sourceCopyDifference": "Only fixed credential path redirected to owned temporary fixture; production source unchanged. Additional tests exist only in temporary copy.",
+  "log": "/tmp/orphic-auth-independent-go-tests.log",
+  "dockerInvoked": false,
+  "databaseMutated": false,
+  "externalNetworkInvoked": false,
+  "localLoopbackFixturesOnly": true,
+  "applicationBinaryExecuted": false,
+  "productionAuthorized": false
+}

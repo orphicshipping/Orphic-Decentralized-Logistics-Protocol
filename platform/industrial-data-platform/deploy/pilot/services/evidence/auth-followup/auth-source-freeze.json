@@ -1,0 +1,41 @@
+{
+  "contract": "orphic.auxiliary-auth-source-freeze.v1",
+  "commit": "9de92eebe3e59be69110cd91b1d0670d1f18e5c5",
+  "baselineCommits": [
+    "0e3a420",
+    "600d7cbe4ec451a48eb7dabc6b1a26ef6023ddce"
+  ],
+  "originalBaselineFileCount": 719,
+  "baselineInventorySha256": "2266d56346e398f098826d0837dccc60dc07eb17bcfe78961e10c3b5afb5db2a",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/README.md",
+      "sha256": "ee6026d34f935122ba3f068e7f6b5279d07b3a06c04f509dadc919155937d0f4",
+      "bytes": 7713
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/http-probe/build.json",
+      "sha256": "f0d21499fe1cd483573966684f28f413a2d6eee1430c52957a2e6bc726d4b685",
+      "bytes": 1810
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/http-probe/main.go",
+      "sha256": "a8fb9e373ff511b7ebb432829252d05fd9fa7e3197050cad9203b160b54d3661",
+      "bytes": 10086
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/http-probe/main_test.go",
+      "sha256": "6c25f7eb3a1fb419e861c9ff07b33cce8f1c81d28a74ff411c67d3f2d4da35d2",
+      "bytes": 6407
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/verify-image.mjs",
+      "sha256": "7ced18429e1ce57ab759eab9014bb902f68c7ac92522561d66b0968341304791",
+      "bytes": 33181
+    }
+  ],
+  "fileCount": 5,
+  "inventorySha256": "f1c1257f9aa58810f9ffbcdcd991a4ba1c2e08ff539cc2350ee7458ec9412412",
+  "inventoryEncoding": "SHA-256 of UTF-8 json.dumps(files, sort_keys=True, separators=(comma,colon)); no trailing newline",
+  "scope": "Only the five auth follow-up files; does not replace the original 719-file baseline."
+}

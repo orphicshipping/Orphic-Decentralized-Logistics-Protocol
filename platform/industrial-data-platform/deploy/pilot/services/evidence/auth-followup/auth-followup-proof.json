@@ -1,0 +1,162 @@
+{
+  "contract": "orphic.authenticated-local-s3-probe-followup.v1",
+  "baselineCommits": [
+    "0e3a420",
+    "600d7cbe4ec451a48eb7dabc6b1a26ef6023ddce"
+  ],
+  "baselineReviewSha256": "73b872a36a335725bbe4debafc1ba4a79f9341d51a1f7d22184f4b6b3beeba1b",
+  "baseline719InventorySha256": "2266d56346e398f098826d0837dccc60dc07eb17bcfe78961e10c3b5afb5db2a",
+  "changedFiles": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/README.md",
+      "sha256": "ee6026d34f935122ba3f068e7f6b5279d07b3a06c04f509dadc919155937d0f4",
+      "bytes": 7713
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/http-probe/build.json",
+      "sha256": "f0d21499fe1cd483573966684f28f413a2d6eee1430c52957a2e6bc726d4b685",
+      "bytes": 1810
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/http-probe/main.go",
+      "sha256": "a8fb9e373ff511b7ebb432829252d05fd9fa7e3197050cad9203b160b54d3661",
+      "bytes": 10086
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/http-probe/main_test.go",
+      "sha256": "6c25f7eb3a1fb419e861c9ff07b33cce8f1c81d28a74ff411c67d3f2d4da35d2",
+      "bytes": 6407
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/verify-image.mjs",
+      "sha256": "7ced18429e1ce57ab759eab9014bb902f68c7ac92522561d66b0968341304791",
+      "bytes": 33181
+    }
+  ],
+  "changedFileInventorySha256": "f1c1257f9aa58810f9ffbcdcd991a4ba1c2e08ff539cc2350ee7458ec9412412",
+  "imagesUnchanged": {
+    "postgres": "sha256:60150e177955ef3cc628f25453639c7f373887c44583f84f7d1010b9304a7743",
+    "object": "sha256:cb97cea0578361f0fa0424197136830b2da2860565b605e4b4890205fd926f3d",
+    "metrics": "sha256:c411dfa1e6cde84b04b48c5ee5f2f8819e365492ed6feb8ae108974b1df5ae1d"
+  },
+  "profiles": {
+    "postgres": "/tmp/orphic-seaweed-security-repair/postgres-auth-lifecycle-qualified.json",
+    "object": "/tmp/orphic-seaweed-security-repair/object-auth-lifecycle-qualified.json",
+    "metrics": "/tmp/orphic-seaweed-security-repair/metrics-auth-lifecycle-qualified.json"
+  },
+  "s3": {
+    "anonymousDenied": true,
+    "bucketCreate": true,
+    "bucketDelete": true,
+    "deletedObjectMissing": true,
+    "objectPutGetDelete": true,
+    "wrongKeyDenied": true,
+    "wrongSecretDenied": true,
+    "requestDeadlineSeconds": 30,
+    "authentication": "SigV4 with owned synthetic bucket-scoped identity; wrong key, wrong secret and anonymous requests rejected403; no existing endpoint accessed",
+    "syntheticIdentity": {
+      "parentMode": "0700",
+      "fileMode": "0444",
+      "serverLogDriver": "none",
+      "scope": "Admin:one-owned-random-bucket",
+      "filesRemovedWithPrivateDirectory": true
+    }
+  },
+  "unitProbeGroups": 6,
+  "httpNegativeCases": [
+    "redirect",
+    "truncated",
+    "oversized",
+    "headers",
+    "wrong-query"
+  ],
+  "signatureFixture": "Independent Python standard-library HMAC/SHA256 oracle matched Go signer",
+  "probeBuild": {
+    "contract": "orphic.fixed-http-probe-build.v1",
+    "goVersion": "go1.26.10",
+    "sdkArchiveSha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+    "sdkFileManifestSha256": "432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12",
+    "sdkFileCount": 15045,
+    "binarySha256": "bfca852d542a8ec847e3b8cef46ca9473e2f3538a38e3267c6233fc8798af891",
+    "binaryBytes": 6439074,
+    "sourceFiles": [
+      {
+        "path": "go.mod",
+        "sha256": "536b8ce81b1333582a5cc7488907a75fbe455aca30eb2ea7152dbd3b188b00c8"
+      },
+      {
+        "path": "main.go",
+        "sha256": "a8fb9e373ff511b7ebb432829252d05fd9fa7e3197050cad9203b160b54d3661"
+      },
+      {
+        "path": "main_test.go",
+        "sha256": "6c25f7eb3a1fb419e861c9ff07b33cce8f1c81d28a74ff411c67d3f2d4da35d2"
+      }
+    ],
+    "linkedThirdPartyModules": 0,
+    "buildInfo": {
+      "GoVersion": "go1.26.10",
+      "Path": "github.com/orphicsystems/pilot-service-http-probe",
+      "Main": {
+        "Path": "github.com/orphicsystems/pilot-service-http-probe",
+        "Version": "(devel)"
+      },
+      "Settings": [
+        {
+          "Key": "-buildmode",
+          "Value": "exe"
+        },
+        {
+          "Key": "-compiler",
+          "Value": "gc"
+        },
+        {
+          "Key": "-trimpath",
+          "Value": "true"
+        },
+        {
+          "Key": "CGO_ENABLED",
+          "Value": "0"
+        },
+        {
+          "Key": "GOARCH",
+          "Value": "amd64"
+        },
+        {
+          "Key": "GOOS",
+          "Value": "linux"
+        },
+        {
+          "Key": "GOAMD64",
+          "Value": "v1"
+        }
+      ]
+    },
+    "cgoEnabled": false,
+    "static": true,
+    "testOnly": true,
+    "profiles": [
+      "object",
+      "metrics"
+    ],
+    "destinationPolicy": "Fixed loopback roles/paths only; owned synthetic SigV4 identity file only; no URL/proxy/credential arguments/redirect input"
+  },
+  "volumeCensusBefore": 73,
+  "volumeCensusAfter": 73,
+  "volumeAdded": [],
+  "volumeRemoved": [],
+  "sourceProvenanceSha256": "a4e527c08d42009e405f32cd3c5d0f3d143b9d3d24fd7de8ef7ab08d23215270",
+  "scanReuse": {
+    "directory": "/tmp/orphic-aux-patched-scans-nucbey87",
+    "reason": "All application image IDs and qualified application payload bytes unchanged; only transient test-only probe/source and verifier configuration changed.",
+    "high": 0,
+    "critical": 0
+  },
+  "limits": [
+    "Owned synthetic identity only, scoped to one owned random bucket; no real pilot credentials or existing endpoints accessed.",
+    "No production R2 IAM or whole-application qualification claimed.",
+    "Canonical Compose/secret-generator wiring is owned by parent task, not this scoped patch."
+  ],
+  "commit": "9de92eebe3e59be69110cd91b1d0670d1f18e5c5",
+  "workingTreeClean": true
+}

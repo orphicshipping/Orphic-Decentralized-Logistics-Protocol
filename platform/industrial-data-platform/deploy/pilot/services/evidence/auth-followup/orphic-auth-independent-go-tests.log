@@ -1,0 +1,68 @@
+=== RUN   TestIndependentSignatureVectors
+=== RUN   TestIndependentSignatureVectors/PUT2026-10-28T00:00:00Z
+=== RUN   TestIndependentSignatureVectors/GET2026-10-29T02:11:07+05:30
+=== RUN   TestIndependentSignatureVectors/DELETE2026-11-01T23:59:59-07:00
+=== RUN   TestIndependentSignatureVectors/PUT2026-10-28T22:07:41Z
+--- PASS: TestIndependentSignatureVectors (0.00s)
+    --- PASS: TestIndependentSignatureVectors/PUT2026-10-28T00:00:00Z (0.00s)
+    --- PASS: TestIndependentSignatureVectors/GET2026-10-29T02:11:07+05:30 (0.00s)
+    --- PASS: TestIndependentSignatureVectors/DELETE2026-11-01T23:59:59-07:00 (0.00s)
+    --- PASS: TestIndependentSignatureVectors/PUT2026-10-28T22:07:41Z (0.00s)
+=== RUN   TestIndependentCredentialFileValidation
+=== RUN   TestIndependentCredentialFileValidation/valid
+=== RUN   TestIndependentCredentialFileValidation/trailing-whitespace
+=== RUN   TestIndependentCredentialFileValidation/unknown-field
+=== RUN   TestIndependentCredentialFileValidation/second-value
+=== RUN   TestIndependentCredentialFileValidation/empty
+=== RUN   TestIndependentCredentialFileValidation/oversized
+=== RUN   TestIndependentCredentialFileValidation/wrong-access-key
+=== RUN   TestIndependentCredentialFileValidation/wrong-secret
+=== RUN   TestIndependentCredentialFileValidation/wrong-bucket
+=== RUN   TestIndependentCredentialFileValidation/writable-mode
+=== RUN   TestIndependentCredentialFileValidation/owner-only-mode
+--- PASS: TestIndependentCredentialFileValidation (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/valid (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/trailing-whitespace (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/unknown-field (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/second-value (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/empty (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/oversized (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/wrong-access-key (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/wrong-secret (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/wrong-bucket (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/writable-mode (0.00s)
+    --- PASS: TestIndependentCredentialFileValidation/owner-only-mode (0.00s)
+=== RUN   TestIndependentProbeRejectsWeakenedAuth
+=== RUN   TestIndependentProbeRejectsWeakenedAuth/wrong-key-allowed
+=== RUN   TestIndependentProbeRejectsWeakenedAuth/wrong-secret-allowed
+=== RUN   TestIndependentProbeRejectsWeakenedAuth/anonymous-allowed
+=== RUN   TestIndependentProbeRejectsWeakenedAuth/denial-is404
+--- PASS: TestIndependentProbeRejectsWeakenedAuth (0.02s)
+    --- PASS: TestIndependentProbeRejectsWeakenedAuth/wrong-key-allowed (0.01s)
+    --- PASS: TestIndependentProbeRejectsWeakenedAuth/wrong-secret-allowed (0.00s)
+    --- PASS: TestIndependentProbeRejectsWeakenedAuth/anonymous-allowed (0.00s)
+    --- PASS: TestIndependentProbeRejectsWeakenedAuth/denial-is404 (0.00s)
+=== RUN   TestNoArbitraryURLRoleOrExtraArgument
+--- PASS: TestNoArbitraryURLRoleOrExtraArgument (0.00s)
+=== RUN   TestObjectActualCRUDSignsOnlyOwnedIdentityAndRejectsInvalidKeys
+--- PASS: TestObjectActualCRUDSignsOnlyOwnedIdentityAndRejectsInvalidKeys (0.01s)
+=== RUN   TestMetricsQueryMustActuallyReturnVectorOne
+--- PASS: TestMetricsQueryMustActuallyReturnVectorOne (0.00s)
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/redirect
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/truncated
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/oversized
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/headers
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/wrong-query
+--- PASS: TestRedirectTruncationOversizeAndWrongQueryFail (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/redirect (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/truncated (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/oversized (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/headers (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/wrong-query (0.00s)
+=== RUN   TestContextDeadlineCoversStalledResponse
+--- PASS: TestContextDeadlineCoversStalledResponse (0.02s)
+=== RUN   TestSignatureV4MatchesIndependentStdlibFixture
+--- PASS: TestSignatureV4MatchesIndependentStdlibFixture (0.00s)
+PASS
+ok  	github.com/orphicsystems/pilot-service-http-probe	0.057s

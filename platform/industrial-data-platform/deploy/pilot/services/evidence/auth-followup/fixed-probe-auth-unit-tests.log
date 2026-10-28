@@ -1,0 +1,23 @@
+=== RUN   TestNoArbitraryURLRoleOrExtraArgument
+--- PASS: TestNoArbitraryURLRoleOrExtraArgument (0.00s)
+=== RUN   TestObjectActualCRUDSignsOnlyOwnedIdentityAndRejectsInvalidKeys
+--- PASS: TestObjectActualCRUDSignsOnlyOwnedIdentityAndRejectsInvalidKeys (0.01s)
+=== RUN   TestMetricsQueryMustActuallyReturnVectorOne
+--- PASS: TestMetricsQueryMustActuallyReturnVectorOne (0.00s)
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/redirect
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/truncated
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/oversized
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/headers
+=== RUN   TestRedirectTruncationOversizeAndWrongQueryFail/wrong-query
+--- PASS: TestRedirectTruncationOversizeAndWrongQueryFail (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/redirect (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/truncated (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/oversized (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/headers (0.00s)
+    --- PASS: TestRedirectTruncationOversizeAndWrongQueryFail/wrong-query (0.00s)
+=== RUN   TestContextDeadlineCoversStalledResponse
+--- PASS: TestContextDeadlineCoversStalledResponse (0.02s)
+=== RUN   TestSignatureV4MatchesIndependentStdlibFixture
+--- PASS: TestSignatureV4MatchesIndependentStdlibFixture (0.00s)
+PASS

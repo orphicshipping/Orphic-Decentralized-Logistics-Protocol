@@ -1,0 +1,76 @@
+{
+  "contract": "orphic.auxiliary-runtime-image.v1",
+  "role": "postgres",
+  "imageId": "sha256:60150e177955ef3cc628f25453639c7f373887c44583f84f7d1010b9304a7743",
+  "result": "passed",
+  "sourceProvenanceSha256": "a4e527c08d42009e405f32cd3c5d0f3d143b9d3d24fd7de8ef7ab08d23215270",
+  "vendorReference": "postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab",
+  "vendorSourceModified": false,
+  "binaries": [
+    {
+      "path": "/usr/local/bin/gosu",
+      "sha256": "b53952dfcc64452e21a81aeb4a75b198e2317bdb6bef29308fa868f425bace32",
+      "goVersion": "go1.26.10",
+      "mainPath": "github.com/tianon/gosu",
+      "linkedModules": 2,
+      "moduleIdentitySha256": "c67c774a6e510106efc594899a4528b4b24fd450501e895a8b9cb1e47ba72009",
+      "cgoEnabled": "0",
+      "elf": "ELF64/LSB/AMD64/static",
+      "vendorVcsModified": false,
+      "vcsModifiedDeclaration": null,
+      "declaredModuleVersion": "(devel)"
+    }
+  ],
+  "licenses": {
+    "files": 7,
+    "linkedModuleIdentities": 2,
+    "censusSha256": "07892ad08ad6a1eb00984f19936197fc0f7f63c3901849c8775e6c3669f9a827"
+  },
+  "assetsVerified": 5,
+  "inventory": {
+    "family": "alpine",
+    "version": "3.24.3",
+    "packages": 45,
+    "installedDatabaseSha256": "5a59f0ff7e2933a6f191ad1ad494c31d271354b70f870703c3a40a8554726d42",
+    "vendorInventoryUnchanged": true
+  },
+  "runtime": {
+    "gosuVersion": "1.19 (go1.26.10 on linux/amd64; gc)",
+    "postgresVersion": "postgres (PostgreSQL) 16.15",
+    "uidDrop": {
+      "uid": 70,
+      "gid": 70,
+      "supplementaryGroups": [
+        70
+      ]
+    },
+    "network": "none",
+    "filesystem": "read-only root; declared data directory replaced by bounded private tmpfs",
+    "postgresInitTested": false
+  },
+  "dockerClient": {
+    "host": "unix:///var/run/docker.sock",
+    "inheritedConnectionOverridesRemoved": true
+  },
+  "cleanup": {
+    "ownedContainersRemoved": true,
+    "privateDirectoryRemoved": true,
+    "declaredImageVolumesOverriddenWithTmpfs": [
+      "/var/lib/postgresql/data"
+    ],
+    "ownedAnonymousVolumesRecorded": [],
+    "ownedAnonymousVolumesRemoved": true,
+    "mountSnapshots": [
+      {
+        "name": "orphic-services-verify-b81108945a46aa219d-copy",
+        "anonymousVolumes": [],
+        "tmpfs": [
+          "/var/lib/postgresql/data"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Verifies unchanged vendor bytes/inventory, new gosu source/build/licenses/version and UID drop. Does not initialize PostgreSQL, access an existing database, or qualify the full application."
+  ]
+}
