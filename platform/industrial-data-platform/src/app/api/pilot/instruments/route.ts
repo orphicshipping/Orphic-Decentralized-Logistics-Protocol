@@ -12,6 +12,7 @@ import { withDeniedRead } from "@/pilot/read-denial"
 import { computeRequestProfile } from "@/pilot/catalog-request-profile"
 import { capabilityCatalog } from "@/capabilities/catalog"
 import { configuredCapabilityRuntimeCatalog } from "@/capabilities/runtime-catalog"
+import { publicIntelligenceSourceCatalog } from "@/platform/public-intelligence-sources"
 
 export const dynamic = "force-dynamic"
 
@@ -37,6 +38,7 @@ async function inspect(request:Request) {
       contract: "instrumentation.local-catalog.v1", tenantId: principal.tenantId,
       sourceInventory: CONTROL_PROTOCOL_SOURCE, nativeSourceInventory: NATIVE_DOMAIN_SOURCE_INVENTORY, freightSourceInventory: FREIGHT_MARITIME_SOURCE_INVENTORY, systems, transformations,
       capabilities: capabilityCatalog(configuredCapabilityRuntimeCatalog(path.resolve(process.cwd()))),
+      publicIntelligenceSources: publicIntelligenceSourceCatalog(),
       executionSurface: "/api/pilot/compute", requestRetentionSurface: "/api/pilot/observations",
       authority: "DESCRIPTIVE_MANIFEST", executionAuthorized: false,
       limitations: ["Installed source capabilities are separate from deployed worker/image availability.",

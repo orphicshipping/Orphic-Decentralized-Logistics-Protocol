@@ -1,0 +1,1322 @@
+{
+  "contract": "orphic.public-intelligence-portfolio.snapshot.v1",
+  "reviewedOn": "2026-10-28",
+  "reviewTimezone": "America/Toronto",
+  "sources": [
+    {
+      "id": "noaa-cors",
+      "title": "NOAA CORS Network reference stations",
+      "areas": [
+        "position-integrity"
+      ],
+      "access": "ANONYMOUS_ARCHIVE_INDEX_AND_DOCUMENTATION_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "NOAA documentation and public archive verified; fetched general disclaimers concern external links, not a dataset commercial licence. Retain product/provider terms; do not infer all contributed station data rights from HTTP200."
+      },
+      "formats": [
+        "RINEX observation/navigation files",
+        "station/equipment logs",
+        "coordinates",
+        "orbit/broadcast products"
+      ],
+      "limits": [
+        "Station reference frame, coordinate epoch, antenna/equipment history, sampling rate, RINEX time scale/leap-second handling and observation interval must be retained.",
+        "Reference-station availability/quality is not a calibrated observation of a specific vehicle receiver or a local jammer.",
+        "Data documentation exposes https://noaa-cors-pds.s3.amazonaws.com/rinex/ paths and NCEI CLASS. No station file was downloaded or authenticated."
+      ],
+      "upstreamRisks": [
+        "NOAA archive and NOAA AWS mirror redistribute the same station observations.",
+        "Canadian stations may participate in both CORS and CACS/IGS; station+epoch identity matters, not portal name."
+      ],
+      "references": [
+        {
+          "url": "https://geodesy.noaa.gov/CORS/",
+          "finalUrl": "https://geodesy.noaa.gov/CORS/",
+          "httpStatus": 200,
+          "sha256": "02ee729ed71c6d1d3ed7641e9ad222ec3119e0b0e8d2d7fdd0e3dbd2304531a7",
+          "checkedAt": "2026-10-28T14:04:58.183467-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://geodesy.noaa.gov/CORS/data.shtml",
+          "finalUrl": "https://geodesy.noaa.gov/CORS/data.shtml",
+          "httpStatus": 200,
+          "sha256": "433094211c019af8bc394c56188f7db737773cf1ca4743a83cd2d39812192c8a",
+          "checkedAt": "2026-10-28T14:07:07.389946-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://geodesy.noaa.gov/corsdata/rinex/",
+          "finalUrl": "https://geodesy.noaa.gov/corsdata/rinex/",
+          "httpStatus": 200,
+          "sha256": "e1dfe911cc445110152266f181c8d8dd1879709e44252e3dac62d40d2774447f",
+          "checkedAt": "2026-10-28T14:07:07.255971-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "nrcan-cacs",
+      "title": "NRCan Canadian Active Control System",
+      "areas": [
+        "position-integrity"
+      ],
+      "access": "PUBLIC_DOCUMENTATION_VERIFIED_ANONYMOUS_RINEX_DOWNLOAD_NOT_ESTABLISHED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "Dataset-specific rights not established in this pass. Public interface and government terms link do not themselves establish a licence for every product."
+      },
+      "formats": [
+        "RINEX2/3/4",
+        "station metadata",
+        "station reports/time series",
+        "GNSS orbit/clock products"
+      ],
+      "limits": [
+        "Public page explicitly intercepts observation selection with \"Sign in to download this data\". No account was created and no protected download attempted.",
+        "Frame/epoch/time scale/antenna metadata and positioning-method support required.",
+        "The no-account claim needs a verified anonymous archive alternative before enabling raw-observation ingestion. Station documentation can still be retained as public metadata."
+      ],
+      "upstreamRisks": [
+        "CACS/CORS/IGS station and orbit products can share underlying observations; portals are not independent evidence."
+      ],
+      "references": [
+        {
+          "url": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/data-donnees/cacs-scca.php?locale=en",
+          "finalUrl": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/data-donnees/cacs-scca.php?locale=en",
+          "httpStatus": 200,
+          "sha256": "a98ae43a71664a1f18f6bd7647e9e679941c6e28e67ff39f0c395d4097ddf928",
+          "checkedAt": "2026-10-28T14:04:58.090999-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "noaa.swpc.planetary-kp",
+      "title": "NOAA SWPC planetary Kp",
+      "areas": [
+        "position-integrity"
+      ],
+      "access": "ANONYMOUS_JSON_PRODUCT_VERIFIED",
+      "captureStatus": "ONE_SHOT_DRAFT_ONLY",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "NOAA SWPC product documentation and live JSON verified. General NOAA external-link disclaimer is not a per-product rights certificate; preserve product attribution and review exact reuse terms."
+      },
+      "formats": [
+        "bounded JSON table",
+        "estimated3-hour planetary Kp"
+      ],
+      "limits": [
+        "Exact product URL succeeds without a key while directory root returns403. Never require directory listing.",
+        "Estimated planetary geomagnetic conditions are context, not proof of local GNSS failure cause or jamming.",
+        "Preserve UTC/product window, estimated versus definitive index, issuance/receipt times, revisions and source support.",
+        "Verified URL https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json; product documentation redirects to www.spaceweather.gov."
+      ],
+      "upstreamRisks": [
+        "Mirrors/apps redistributing the same SWPC Kp product count as one.",
+        "SWPC estimatedKp uses several magnetometer stations; a derivative based on those readings is not independent of them."
+      ],
+      "references": [
+        {
+          "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+          "finalUrl": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+          "httpStatus": 200,
+          "sha256": "4627df46d6cb30403771116547b3ecab30cda253396067d7532f6e66d2212e36",
+          "checkedAt": "2026-10-28T14:04:58.012337-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.swpc.noaa.gov/products/planetary-k-index",
+          "finalUrl": "https://www.spaceweather.gov/products/planetary-k-index",
+          "httpStatus": 200,
+          "sha256": "fac3f0e27cb10225edf74b42abb408cd0ee8cc0b5020a6a20502cb0cc6e10bf3",
+          "checkedAt": "2026-10-28T14:07:07.807930-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "uscg-gps-notices",
+      "title": "USCG NAVCEN GPS notices/NANUs",
+      "areas": [
+        "position-integrity"
+      ],
+      "access": "ACCESS_UNVERIFIED_FROM_THIS_ENVIRONMENT",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "Not verified: both official candidate pages returned403. A403 does not prove account/key requirement, absence of a public feed or commercial permission."
+      },
+      "formats": [
+        "official notice documents; exact machine feed unresolved"
+      ],
+      "limits": [
+        "Preserve satellite/region, scheduled versus actual outage, issue time, applicable time interval and cancellation/supersession.",
+        "A notice is contextual stated information, not direct proof that a particular receiver experienced its effect.",
+        "Keep connector disabled until exact current official public resource/terms are validated; do not invent an endpoint or create an account."
+      ],
+      "upstreamRisks": [
+        "NAVCEN and downstream navigation notices can redistribute the same underlying GPS control/notice issuance."
+      ],
+      "references": [
+        {
+          "url": "https://www.navcen.uscg.gov/gps-notices",
+          "finalUrl": "https://www.navcen.uscg.gov/gps-notices",
+          "httpStatus": 403,
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "checkedAt": "2026-10-28T14:04:58.493565-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.navcen.uscg.gov/gps-active-nanus",
+          "finalUrl": "https://www.navcen.uscg.gov/gps-active-nanus",
+          "httpStatus": 403,
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "checkedAt": "2026-10-28T14:08:40.542165-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "ised-spectrum-sites",
+      "title": "ISED Spectrum Management System site/authorization extracts",
+      "areas": [
+        "position-integrity"
+      ],
+      "access": "PUBLIC_DOWNLOAD_CATALOGUE_VERIFIED_ARCHIVES_NOT_DOWNLOADED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "Official download documentation verified; use-specific reuse terms remain unverified. Do not transfer the special purpose of6GHzAFC/white-space data to a general jamming product."
+      },
+      "formats": [
+        "terrestrial/satellite licence site extracts",
+        "radio authorization extracts",
+        "ZIP/CSV with field-description PDFs"
+      ],
+      "limits": [
+        "The former TAFL URL redirects to the current Spectrum Management System Data page. The guessed spectrum-management-telecommunications path is404.",
+        "Licence/site records identify declared authorized facilities; they are not live emissions, operating status or evidence of illegal interference.",
+        "Use exact dataset CRS/coordinate conventions and last-modified snapshot; do not assume WGS84.",
+        "Current download page https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/download-sms-data; site catalog currently advertises2026-10-05 extracts. No large ZIP requested."
+      ],
+      "upstreamRisks": [
+        "All Services aggregates aeronautical, broadcast, fixed, land-mobile, maritime and satellite-earth approvals. Do not count aggregate and component extracts separately."
+      ],
+      "references": [
+        {
+          "url": "https://sms-sgs.ic.gc.ca/eic/site/sms-sgs-prod.nsf/eng/h_00010.html",
+          "finalUrl": "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data",
+          "httpStatus": 200,
+          "sha256": "5cee900271546d29fa8d8a98cf41863febb7ab258fef1abbd8c1fae67d9e985a",
+          "checkedAt": "2026-10-28T14:07:07.969349-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://ised-isde.canada.ca/site/spectrum-management-system/en/download-sms-data",
+          "finalUrl": "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/download-sms-data",
+          "httpStatus": 200,
+          "sha256": "7e9b49e73d8a8018a18120c682d926cbac67e74930d19650a2acaa0b125bc772",
+          "checkedAt": "2026-10-28T14:08:40.037913-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "soo-locks",
+      "title": "USACE Soo Locks traffic",
+      "areas": [
+        "corridor"
+      ],
+      "access": "OFFICIAL_PAGE_OR_FEED_ACCESS_UNVERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "No source-use rights verified. Official Detroit District pages returned400; CorpsLocks proxy tunnel denied403. This is a bounded retrieval failure, not evidence a key is required."
+      },
+      "formats": [
+        "exact current lock movement/statistics feed unresolved"
+      ],
+      "limits": [
+        "Distinguish lock transit events, queue counts, tonnage and waterborne-commerce aggregates, direction and reporting interval.",
+        "Soo coverage is a choke-point sample, not complete Great Lakes or port activity.",
+        "Keep source a candidate until an exact anonymous data resource is verified. No API was invented."
+      ],
+      "upstreamRisks": [
+        "USACE lock dashboards and published statistics may derive from the same LPMS/transit records.",
+        "Radar detections and AIS tracks require co-temporal spatial support; lock events cannot be averaged with vessel detections as one quantity."
+      ],
+      "references": [
+        {
+          "url": "https://www.lre.usace.army.mil/Missions/Great-Lakes-Information/Soo-Locks/",
+          "finalUrl": "https://www.lre.usace.army.mil/Missions/Great-Lakes-Information/Soo-Locks/",
+          "httpStatus": 400,
+          "sha256": "571327c9aa386911540fc56717a0a22b75ffaa3450f59e700676c2a6b0ffe670",
+          "checkedAt": "2026-10-28T14:05:01.118938-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.lre.usace.army.mil/Missions/Great-Lakes-Navigation/Soo-Locks/",
+          "finalUrl": "https://www.lre.usace.army.mil/Missions/Great-Lakes-Navigation/Soo-Locks/",
+          "httpStatus": 400,
+          "sha256": "70b781cb2cfd8e367b95786187dd589d2aae71d1d397afc7f6518679abd61236",
+          "checkedAt": "2026-10-28T14:08:42.383107-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://corpslocks.usace.army.mil/",
+          "finalUrl": "https://corpslocks.usace.army.mil/",
+          "httpStatus": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checkedAt": "2026-10-28T14:05:35.265793-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "statcan-border-vehicles",
+      "title": "Statistics Canada monthly vehicles entering Canada by land",
+      "areas": [
+        "corridor"
+      ],
+      "access": "ANONYMOUS_TABLE_AND_DOWNLOAD_LINKS_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "Statistics Canada Open Licence text verified: use/reproduce/distribute/sell information and value-added products subject to attribution, accurate representation, no endorsement, and third-party exclusions."
+      },
+      "formats": [
+        "Table24-10-0052-01",
+        "CSV",
+        "SDMX"
+      ],
+      "limits": [
+        "Table24-10-0052-01 is monthly and geographically Canada/province/territory; do not present as crossing-specific or real-time truck flow.",
+        "Vehicle type and licence-plate dimension must be retained. Not all vehicles are freight trucks.",
+        "This table replaces24-10-0041-01; aliases are the same statistical lineage, not independent sources.",
+        "Official current table https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2410005201; source citation/reference date and value-added-product acknowledgement must be retained."
+      ],
+      "upstreamRisks": [
+        "Underlying Frontier Counts/border-administration statistics must be linked when corroborating other border products.",
+        "BTS counts and StatCan differ by direction, unit, reporting support and definitions. Wait times/traffic counts/satellite detections are related proxies, not automatically directly comparable measurements."
+      ],
+      "references": [
+        {
+          "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2410005201",
+          "finalUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2410005201",
+          "httpStatus": 200,
+          "sha256": "dfad69730e0ff29ed6d3589a8a78629ae989b0478faa70fc476b51f544caad70",
+          "checkedAt": "2026-10-28T14:05:35.264345-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2410004101",
+          "finalUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2410004101",
+          "httpStatus": 200,
+          "sha256": "5cbf9a94f1b4c351591ab62ea0fcff18a1ec69457881882fcfa93a2f18969851",
+          "checkedAt": "2026-10-28T14:05:34.539270-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.statcan.gc.ca/en/reference/licence",
+          "finalUrl": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+          "httpStatus": 200,
+          "sha256": "8a6c080e6d9458945815d558c15a1a787e27d01a33d8dd07a99daeaa9b4bacc2",
+          "checkedAt": "2026-10-28T14:07:08.489612-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "fmcsa-carriers",
+      "title": "FMCSA company registry/Census",
+      "areas": [
+        "corridor"
+      ],
+      "access": "ANONYMOUS_COMPANY_DOCUMENTATION_VERIFIED_DATA_QUERY_UNVERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "DOT dataset metadata declares Rights=public; no licenceId is provided. Do not equate public metadata with a licence for arbitrary personal data or every FMCSA report."
+      },
+      "formats": [
+        "Company Census File az4n-8mr2",
+        "Socrata JSON/CSV",
+        "public SAFER Company Snapshot"
+      ],
+      "limits": [
+        "Company Census includes active/inactive/pending entities; registry membership does not establish current available capacity, safety clearance or authority for a particular load.",
+        "Company-level whitelist only: USDOT number, legal/DBA business identity, status and declared carrier operation. Exclude driver/crew/person profiles, contact fields, and unintended personal data.",
+        "The zero-row SODA query returned503, so the actual dataendpoint is unverified here; it acquired no company or driver record. Full Company Safety Profile requires official/FOIA access per FMCSA docs, unlike public Snapshot.",
+        "Verified metadata https://data.transportation.gov/api/views/az4n-8mr2.json; the SODA endpoint https://data.transportation.gov/resource/az4n-8mr2.json with limit0/projection returned503 and is not qualified by the metadata response. QCDevsite returned504; do not assume its API needs no webKey. Original full private metadata includes staff-admin owner details; publish only purpose-minimal source metadata, not those personnel fields."
+      ],
+      "upstreamRisks": [
+        "SAFER, Census and downstream carriers databases often share MCMIS registration lineage; separate portals are not independent corroboration."
+      ],
+      "references": [
+        {
+          "url": "https://www.fmcsa.dot.gov/safety/company-safety-records",
+          "finalUrl": "https://www.fmcsa.dot.gov/safety/company-safety-records",
+          "httpStatus": 200,
+          "sha256": "00ef0a02c975bbcfe140e272c5ed489eebf70b56d5c4e45a3c0729ee09265ec8",
+          "checkedAt": "2026-10-28T14:07:08.073655-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
+          "finalUrl": "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
+          "httpStatus": 200,
+          "sha256": "c0763c6673ff4d1a0b8b520303d62f6a8aa882c7593322329c086f63a97e09c0",
+          "checkedAt": "2026-10-28T14:07:08.098868-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://data.transportation.gov/api/views/az4n-8mr2.json",
+          "finalUrl": "https://data.transportation.gov/api/views/az4n-8mr2.json",
+          "httpStatus": 200,
+          "sha256": "13f7e53fdd2e675adda83236b210bf044a95d94e8012fe2aa9865329f6a2fd0f",
+          "checkedAt": "2026-10-28T14:08:40.132550-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/az4n-8mr2.json?$select=dot_number,legal_name,dba_name,status_code,carrier_operation&$limit=0",
+          "finalUrl": "https://data.transportation.gov/resource/az4n-8mr2.json?$select=dot_number,legal_name,dba_name,status_code,carrier_operation&$limit=0",
+          "httpStatus": 503,
+          "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+          "checkedAt": "2026-10-28T14:10:45.621084-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "canada-national-road-network",
+      "title": "National Road Network—GeoBase Series",
+      "areas": [
+        "corridor"
+      ],
+      "access": "ANONYMOUS_OFFICIAL_CATALOGUE_AND_ONTARIO_RESOURCE_METADATA_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "Official catalogue explicitly names Open Government Licence–Canada, whose fetched terms expressly permit commercial use subject to attribution, exclusions and no endorsement. Current publisher is Statistics Canada."
+      },
+      "formats": [
+        "provincial/territorial GeoPackage/Shapefile",
+        "WMS",
+        "ArcGISREST"
+      ],
+      "limits": [
+        "Canada-only source; do not infer US road coverage.",
+        "Road/ferry geometries and attributes do not automatically form a qualified heavy-truck routing graph, turn restrictions, current closures, travel-time model or clearance certification.",
+        "Preserve original CRS/datum, data vintage, topology/connection rules and missing restrictions; do not assume WGS84.",
+        "Catalogue announces replacement of older English/French services by a bilingual one.",
+        "Verified catalogue ID3d282116-e556-400c-9306-ca1a3cada77f and OntarioGPKG resource d07a84dd-863c-4d60-9c08-0b33b6120427. Suitable independent-from-OSM source selection for Canadian geometry; redistribution still needs the licence attribution and source-pure lineage. No provincial geometry was downloaded."
+      ],
+      "upstreamRisks": [
+        "NRN can incorporate federal/provincial/municipal suppliers; compare upstream dataset/project identity when using other road services or OSM derivatives."
+      ],
+      "references": [
+        {
+          "url": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f",
+          "finalUrl": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f",
+          "httpStatus": 200,
+          "sha256": "352d714593cba20a2e6652e9c82e69ac2e8ba8e6afc0ad9b69847226960c457d",
+          "checkedAt": "2026-10-28T14:05:32.416097-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f/resource/d07a84dd-863c-4d60-9c08-0b33b6120427",
+          "finalUrl": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f/resource/d07a84dd-863c-4d60-9c08-0b33b6120427",
+          "httpStatus": 200,
+          "sha256": "1e6b68187e2b8c8b0ac1516032739e5ef3bf59de85c5a151d78a666c2cee9cd3",
+          "checkedAt": "2026-10-28T14:07:09.078233-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://open.canada.ca/en/open-government-licence-canada",
+          "finalUrl": "https://open.canada.ca/en/open-government-licence-canada",
+          "httpStatus": 200,
+          "sha256": "2f602fe14b73e6c9dd5449104f1640a894677fa2df9fbfea0e2e544f3d09974f",
+          "checkedAt": "2026-10-28T14:05:33.562508-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "nrcan-canelevation",
+      "title": "CanElevation HRDEM and point-cloud portfolio",
+      "areas": [
+        "elevation-3d",
+        "position-integrity",
+        "corridor"
+      ],
+      "access": "ANONYMOUS_HRDEM_CATALOGUE_VERIFIED_POINT_CLOUD_RESOURCE_NOT_YET_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "HRDEM catalogue expressly names Open Government Licence–Canada; commercial permission subject to its terms. This does not automatically qualify a separately acquired point-cloud product."
+      },
+      "formats": [
+        "HRDEM DTM",
+        "DSM",
+        "GeoTIFF derivatives",
+        "STAC/footprints links"
+      ],
+      "limits": [
+        "HRDEM is derived from airborne lidar mainly in the south and satellite imagery in the north; nationwide coverage is being established, not guaranteed complete lidar coverage.",
+        "DTM bare-earth elevations do not establish overhead clearance; use matching DSM/classified point clouds and independent support.",
+        "Height datum/geoid, horizontal CRS/epoch, units, acquisition date, quality/void mask and project metadata are mandatory.",
+        "Verified HRDEM catalogue957782bf-847c-4644-a757-e383c0057995. Dataset itself includesDTM/DSM; direct point-cloud portfolio needs its own exact resource/rights qualification."
+      ],
+      "upstreamRisks": [
+        "CanElevation/HRDEM, Ontario provincial lidar and redistributors can derive from the same acquisition project/tile; do not count each hosted derivative as independent."
+      ],
+      "references": [
+        {
+          "url": "https://open.canada.ca/data/en/dataset/957782bf-847c-4644-a757-e383c0057995",
+          "finalUrl": "https://open.canada.ca/data/en/dataset/957782bf-847c-4644-a757-e383c0057995",
+          "httpStatus": 200,
+          "sha256": "29b89f546df86236e91eab430d4c3dc8bbdedaf953e909b37a83a3d61f59bcf9",
+          "checkedAt": "2026-10-28T14:05:33.259748-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://open.canada.ca/en/open-government-licence-canada",
+          "finalUrl": "https://open.canada.ca/en/open-government-licence-canada",
+          "httpStatus": 200,
+          "sha256": "2f602fe14b73e6c9dd5449104f1640a894677fa2df9fbfea0e2e544f3d09974f",
+          "checkedAt": "2026-10-28T14:05:33.562508-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "ontario-lidar",
+      "title": "Ontario classified point cloud and lidar-derived DTM",
+      "areas": [
+        "elevation-3d",
+        "position-integrity",
+        "corridor"
+      ],
+      "access": "ANONYMOUS_OFFICIAL_DATA_CATALOGUE_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "Official CKAN metadata declares OGL-ON-1.0 and links Ontario Open Government Licence; the terms page returned403, so fresh text verification of licence conditions remains incomplete."
+      },
+      "formats": [
+        "classified LAZ1kmtiles",
+        "bare-earth DTM raster tiles",
+        "DSM linked as separate derivative"
+      ],
+      "limits": [
+        "Official dataset notes say compilation of multiple acquisition projects with variable specifications, accuracy, sensors and parameters. Do not claim uniform province-wide qualified coverage.",
+        "Public GeoHub page was an application shell; an exact tile/resource fetch was not verified.",
+        "Point classification lists ground/water/unclassified/noise, not guaranteed building/bridge structural semantic labels. Height datum/CRS/date/quality support must be per project.",
+        "Official CKAN package names ontario-classified-point-cloud-lidar-derived and ontario-digital-terrain-model-lidar-derived; no account used or large tile downloaded."
+      ],
+      "upstreamRisks": [
+        "Ontario DTM, DSM and point clouds can derive from the same pass; source ancestry must collapse them for independence."
+      ],
+      "references": [
+        {
+          "url": "https://data.ontario.ca/api/3/action/package_search?q=lidar&rows=3",
+          "finalUrl": "https://data.ontario.ca/api/3/action/package_search?q=lidar&rows=3",
+          "httpStatus": 200,
+          "sha256": "1ace77f7c9ab64e2c3668bc451250587e2f1f877dad3edbbaf031cc9f01cf9ec",
+          "checkedAt": "2026-10-28T14:08:39.731674-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://geohub.lio.gov.on.ca/",
+          "finalUrl": "https://geohub.lio.gov.on.ca/",
+          "httpStatus": 200,
+          "sha256": "cc28ceddc5051dbb008f9a81501708150b2a4d6a89bafde9f28f387c1b5ef806",
+          "checkedAt": "2026-10-28T14:04:59.408464-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://geohub.lio.gov.on.ca/pages/elevation",
+          "finalUrl": "https://geohub.lio.gov.on.ca/pages/elevation",
+          "httpStatus": 200,
+          "sha256": "ec6eb1c2e310190426b3a521ca6347f7ee8c86e25d2be558e2cfdf004cd00c9f",
+          "checkedAt": "2026-10-28T14:05:35.576867-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.ontario.ca/page/open-government-licence-ontario",
+          "finalUrl": "https://www.ontario.ca/page/open-government-licence-ontario",
+          "httpStatus": 403,
+          "sha256": "a64bb91e5bde3fc9be1adc9e9118d54e277cc4a02d31bac0e9ef08ffb7338935",
+          "checkedAt": "2026-10-28T14:07:08.432285-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.ontario.ca/page/ontario-elevation-mapping-program",
+          "finalUrl": "https://www.ontario.ca/page/ontario-elevation-mapping-program",
+          "httpStatus": 403,
+          "sha256": "70e3b8984bdf5bca8abef24856e0ab7a3e531bc1dbbe7f67730b5544427663f5",
+          "checkedAt": "2026-10-28T14:08:39.722395-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "usgs-3dep",
+      "title": "USGS3DEP via AWS and National Map",
+      "areas": [
+        "elevation-3d",
+        "position-integrity",
+        "corridor"
+      ],
+      "access": "ANONYMOUS_EPT_ROUTE_DECLARED_BY_PUBLIC_REGISTRY_RAW_LAZ_REQUESTER_PAYS",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "USGS official National Map FAQ says data are free and public domain; requests citation. AWS registry links those terms. Project metadata and third-party exceptions still need checking."
+      },
+      "formats": [
+        "public EntwinePointTile(EPT)",
+        "rawLAZ1.4 requester-pays alternative",
+        "DEM products separately"
+      ],
+      "limits": [
+        "AWS registry explicitly labels usgs-lidar-public as noAWSaccountrequired; usgs-lidar rawLAZ is RequesterPays. Hold raw requester-pays branch under user account/billing consent rule.",
+        "Registry says rawLAZ coverage is not complete and some items have incomplete/missing CRS metadata; reject unsupported coordinates rather than invent them.",
+        "Project-specific vertical/horizontal CRS, units, classification and survey date required before grade, flood or signal-occlusion analysis.",
+        "No EPT object or rawLAZ file was downloaded. Anonymous access documented for a specific public bucket must not be generalized to all AWS lidar products."
+      ],
+      "upstreamRisks": [
+        "NOAA Digital Coast may redistribute the same USGS/project lidar; those copies and derivatives are one acquisition lineage."
+      ],
+      "references": [
+        {
+          "url": "https://www.usgs.gov/3d-elevation-program",
+          "finalUrl": "https://www.usgs.gov/3d-elevation-program",
+          "httpStatus": 200,
+          "sha256": "1066b56c6db4400ac6d01632e8ba622146c8c3d9190a306d483843d14a3943e4",
+          "checkedAt": "2026-10-28T14:05:02.282436-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://registry.opendata.aws/usgs-lidar/",
+          "finalUrl": "https://registry.opendata.aws/usgs-lidar/",
+          "httpStatus": 200,
+          "sha256": "b569c51be8758b637c82668f3dea01fccf5f5b4c68d76bb17ef056dabdd51b4e",
+          "checkedAt": "2026-10-28T14:05:34.983325-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+          "finalUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+          "httpStatus": 200,
+          "sha256": "82e8cb4834ee5c46510fb4b73bd9bcd7da0fd364e5be536c2ece1900c9e0e9ee",
+          "checkedAt": "2026-10-28T14:07:10.849715-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "noaa-digital-coast",
+      "title": "NOAA Digital Coast coastal topographic lidar",
+      "areas": [
+        "elevation-3d",
+        "position-integrity",
+        "corridor"
+      ],
+      "access": "ANONYMOUS_CATALOGUE_VERIFIED_BULK_RESOURCE_LINKS_DECLARED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "REFERENCE_ONLY_NOT_RIGHTS_ADMISSION",
+        "assessment": "NOAA page identifies multiple providers; no blanket dataset-level commercial licence was verified for all tiles. Preserve project-specific rights/attribution and metadata."
+      },
+      "formats": [
+        "LAZ point clouds",
+        "DEMs",
+        "contours",
+        "bulk original-projection/tiling links",
+        "custom request emailed link"
+      ],
+      "limits": [
+        "NOAA explicitly warns coverage varies and it does not guarantee reported horizontal/vertical accuracies; critical uses require awareness of limitations.",
+        "Custom processing may involve email; use public bulk routes when no-account/no-contact acquisition is required.",
+        "Coordinate conversions offered by a portal do not remove need to retain original and output datums, vertical model and transformation provenance.",
+        "Official lidar page https://coast.noaa.gov/digitalcoast/data/coastallidar.html. No bulk lidar, custom request or email submission was performed."
+      ],
+      "upstreamRisks": [
+        "Multiple providers and USGS/local survey redistribution create shared upstream dependencies; NOAA hosting is not a new sensor pass."
+      ],
+      "references": [
+        {
+          "url": "https://coast.noaa.gov/digitalcoast/data/",
+          "finalUrl": "https://coast.noaa.gov/digitalcoast/data/",
+          "httpStatus": 200,
+          "sha256": "cc3514d6eefc98dc81c1e238830fb6dec6be2a7940821dfd18901fcf68a15cd2",
+          "checkedAt": "2026-10-28T14:04:59.879664-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://coast.noaa.gov/digitalcoast/data/coastallidar.html",
+          "finalUrl": "https://coast.noaa.gov/digitalcoast/data/coastallidar.html",
+          "httpStatus": 200,
+          "sha256": "c6461279970e39925f430db3cf0f8580b1427b61edb65020d4359631a59b1f36",
+          "checkedAt": "2026-10-28T14:07:08.804475-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "canadian-ice-service-charts",
+      "title": "Environment and Climate Change Canada / Canadian Ice Service",
+      "areas": [
+        "ice"
+      ],
+      "access": "PUBLIC_PRODUCT_LISTING_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "PRODUCT_SPECIFIC_OFFICIAL_CONDITIONAL_PERMISSION",
+        "userAssertion": "Commercial use confirmed by user.",
+        "evidence": "Five named CIS catalogue products are explicitly offered under Open Government Licence–Canada; licence expressly permits commercial use.",
+        "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+        "requirements": [
+          "Keep product-specific attribution and licence link.",
+          "No endorsement, logos, personal-information rights or unlicensed third-party rights granted.",
+          "Rights for derived ice charts do not grant access or rights to underlying raw satellite imagery."
+        ]
+      },
+      "formats": [
+        "PDF",
+        "GIF",
+        "text",
+        "catalogue lists historical GIF/E00; do not infer every product has every format"
+      ],
+      "limits": [
+        "Charts describe valid time and area, not continuous instantaneous truth.",
+        "Fetched Great Lakes listing on28October2026 showed May/June2026 products; retain issue/valid/acquisition times and freshness separately. Off-season absence is not zero ice.",
+        "Regional charts integrate satellite observations collected over several days; daily/image-analysis products have distinct support.",
+        "Data Mart resource URLs redirected to data-donnees.az.ec.gc.ca and returned an HTML JavaScript application shell despite HTTP200. Those responses are not ice data and must fail a binary/schema intake check."
+      ],
+      "upstreamRisks": [
+        "Daily charts integrate satellite, ship and aircraft observations. Image-analysis charts explicitly use SAR plus optical/visual context.",
+        "Raw SAR and a chart based on that same scene are dependent; provenance unknown must not be upgraded to independent."
+      ],
+      "references": [
+        {
+          "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions.html",
+          "finalUrl": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions.html",
+          "httpStatus": 200,
+          "sha256": "204a5b2f3a7a765dd7d95d8235f152e173d948c19092f6261e2b747ec19bafb8",
+          "checkedAt": "2026-10-28T14:04:46.873989-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://iceweb1.cis.ec.gc.ca/Prod/page2.xhtml?CanID=11080&lang=en",
+          "finalUrl": "https://iceweb1.cis.ec.gc.ca/Prod/page2.xhtml?CanID=11080&lang=en",
+          "httpStatus": 200,
+          "sha256": "872c610153a6b4655697c51d88ffcecd972dccefbf3f47c53dc29dedae036cfc",
+          "checkedAt": "2026-10-28T14:04:46.874733-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+          "finalUrl": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+          "httpStatus": 200,
+          "sha256": "9bfab7f0035a45570f35a4406496e8ac881102bdd99b6470067943d0e149e649",
+          "checkedAt": "2026-10-28T14:05:53.841076-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+          "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+          "httpStatus": 200,
+          "sha256": "56e2de5de176bace60dd18e7a27f8892604d48d8734d1b865eb226a251750ffe",
+          "checkedAt": "2026-10-28T14:07:14.055291-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+          "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+          "httpStatus": 200,
+          "sha256": "5ca0638cefa84b8749a6ce080f94c7d3e943e43eeec36ae8c197ce315e570e76",
+          "checkedAt": "2026-10-28T14:07:14.055578-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://open.canada.ca/en/open-government-licence-canada",
+          "finalUrl": "https://open.canada.ca/en/open-government-licence-canada",
+          "httpStatus": 200,
+          "sha256": "2f602fe14b73e6c9dd5449104f1640a894677fa2df9fbfea0e2e544f3d09974f",
+          "checkedAt": "2026-10-28T14:04:47.826290-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/",
+          "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/",
+          "httpStatus": 200,
+          "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+          "checkedAt": "2026-10-28T14:08:10.632035-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+          "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+          "httpStatus": 200,
+          "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+          "checkedAt": "2026-10-28T14:08:10.633691-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+          "finalUrl": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+          "httpStatus": 200,
+          "sha256": "c92d4718d5887677a5cdadf22b5cb846363fbff0d4983b533a976e152bc8921d",
+          "checkedAt": "2026-10-28T14:07:14.327983-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "noaa-glerl-great-lakes-ice",
+      "title": "NOAA Great Lakes Environmental Research Laboratory",
+      "areas": [
+        "ice"
+      ],
+      "access": "PUBLIC_DOCUMENTATION_AND_DAILY_FORMAT_README_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "PUBLIC_INFORMATION_NOTICE_WITH_PRODUCT_PROVENANCE_CAVEATS",
+        "evidence": "ms of copyright infringement. Information presented on these pages is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credits is requested. For site security purposes and to ensure that this service remains available to all users, this government computer system employs software programs to monitor network traffic to identify unauthorized attempts to upload or change inform",
+        "requirements": [
+          "Preserve requested byline/image/data credits.",
+          "Do not infer all underlying third-party information is US-federal public domain.",
+          "GLERL derived ice series inherits source provenance and applicable source terms."
+        ]
+      },
+      "formats": [
+        "ASCII gridded concentration",
+        "ASCII daily average tables",
+        "JPEG",
+        "ArcGIS shapefiles documented on GLERL page; not all downloaded"
+      ],
+      "limits": [
+        "Ice year is named by its January calendar year; e.g.1975 column covers Nov1974 onward.",
+        "Daily basin/lake-average percentages are derived summaries, not point measurements or raw SAR.",
+        "README explicitly says NA means not recorded and differs from zero."
+      ],
+      "upstreamRisks": [
+        "1973–1988 source:CIS;1989 onward:USNIC combining Canadian and US inputs. GLERL+CIS/USNIC is not automatically multiple independent evidence.",
+        "Product-specific charts, forecast models and derived observations must be distinguished."
+      ],
+      "references": [
+        {
+          "url": "https://www.glerl.noaa.gov/data/ice/",
+          "finalUrl": "https://www.glerl.noaa.gov/data/ice/",
+          "httpStatus": 200,
+          "sha256": "e3c5a7f74a47e006065d8d07d276ebb7813ede97fc5818b7b59120c9c6bc208f",
+          "checkedAt": "2026-10-28T14:04:47.334673-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+          "finalUrl": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+          "httpStatus": 200,
+          "sha256": "b3c1920b69299d8aea268dc7c556fabc816488c51c0a876b55b53fa5372df60a",
+          "checkedAt": "2026-10-28T14:05:53.315454-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.glerl.noaa.gov/home/notice.html",
+          "finalUrl": "https://www.glerl.noaa.gov/home/notice.html",
+          "httpStatus": 200,
+          "sha256": "8cb00508fa38790f6543b540aa8a07b180bf2bc7cd90e7bded826c5a82b97348",
+          "checkedAt": "2026-10-28T14:05:53.314906-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "eccc-weather-radar",
+      "title": "Environment and Climate Change Canada / Meteorological Service of Canada",
+      "areas": [
+        "weather-radar"
+      ],
+      "access": "PUBLIC_DATAMART_DIRECTORY_AND_OFFICIAL_PRODUCT_DOCUMENTATION_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "OFFICIAL_PRODUCT_DOCUMENTATION_BINDS_CONDITIONAL_COMMERCIAL_PERMISSION",
+        "evidence": "cence to use the Information, including for commercial purposes, subject to the terms below. 2. You are free to: Copy, modify (see note), publish, translate, adapt (see note), distribute or otherwise use (see note) the Information in any medium, mode or format for any lawful purpose. Note: In the case of weather alerts (i.e. watches/warnings), any information shall be reproduced in such a way that there is no alteration of the",
+        "licenceUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+        "versionHeading": "2.1.1 – August2026",
+        "versionCaveat": "The same fetched page retains a Versioning paragraph saying version2.1; retain exact bytes/date rather than silently resolve that discrepancy.",
+        "requirements": [
+          "Attribute ECCC and identified original/third-party contributors; link licence where possible.",
+          "Weather watches/warnings must preserve content and intent; analytical annotations must remain distinguishable.",
+          "No personal-information/logo/unlicensed-third-party rights or endorsement granted."
+        ],
+        "ecccGenericAttribution": "Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada."
+      },
+      "formats": [
+        "Observed directory categories:24_HR_ACCUM,CAPPI,DPQPE,visibility; exact binary/raster schema remains per-product."
+      ],
+      "limits": [
+        "Weather radar measures weather-related returns; it is not satellite vessel/ice SAR.",
+        "Retain radar-site/product/grid/valid/issue times, coverage, quality flags and measurement units.",
+        "A mosaic and its contributing station inputs count as one upstream lineage where overlapping. Do not assume ECCC and NEXRAD are independent without chosen-product lineage."
+      ],
+      "upstreamRisks": [],
+      "references": [
+        {
+          "url": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+          "httpStatus": 200,
+          "sha256": "4979f3ffb8ca17d00f96eefe8b0d37998d0fdedf8e6030f6395323dc6b21987d",
+          "checkedAt": "2026-10-28T14:07:14.054590-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://dd.weather.gc.ca/today/radar/",
+          "finalUrl": "https://dd.weather.gc.ca/today/radar/",
+          "httpStatus": 200,
+          "sha256": "63e3a5f7e02bc896eff2fedbe7108dfad8e7dd89e152a04f49f46b6520c7d2bb",
+          "checkedAt": "2026-10-28T14:04:47.104624-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "httpStatus": 200,
+          "sha256": "b0e93b66089e7a19d3b85cecbb5287531ee22c884626b993e65d775ffda48e0e",
+          "checkedAt": "2026-10-28T14:05:53.314317-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "httpStatus": 200,
+          "sha256": "b77b61cda7d2b995f39c6b00467cda27d399a7abd83eea100081e37d8b1abbc9",
+          "checkedAt": "2026-10-28T14:04:46.874429-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "httpStatus": 200,
+          "sha256": "b22440e4902522ab678024f780597cc8aee01973f8f56f67f8ba91fb3fa9915e",
+          "checkedAt": "2026-10-28T14:07:14.054937-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "eccc-weather-data",
+      "title": "ECCC / MSC",
+      "areas": [
+        "weather"
+      ],
+      "access": "PUBLIC_SERVICE_DOCUMENTATION_AND_END_USE_TERMS_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "OFFICIAL_SERVICE_CONDITIONAL_PERMISSION_PRODUCT_SELECTION_STILL_REQUIRED",
+        "userAssertion": "Commercial use confirmed by user.",
+        "evidence": "cence to use the Information, including for commercial purposes, subject to the terms below. 2. You are free to: Copy, modify (see note), publish, translate, adapt (see note), distribute or otherwise use (see note) the Information in any medium, mode or format for any lawful purpose. Note: In the case of weather alerts (i.e. watches/warnings), any information shall be reproduced in such a way that there is no alteration of the",
+        "requirements": [
+          "Bind exact selected product/format to the licence and contributor attribution.",
+          "Keep watches/warnings content and intent unchanged.",
+          "Retain quality, validity, forecast-versus-observation distinction and missing fields."
+        ]
+      },
+      "formats": [],
+      "limits": [],
+      "upstreamRisks": [],
+      "references": [
+        {
+          "url": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+          "httpStatus": 200,
+          "sha256": "110d5cf42a7787058f6dc8e2f150dac595d6cf75a909369873573e43ec301358",
+          "checkedAt": "2026-10-28T14:05:53.313711-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "httpStatus": 200,
+          "sha256": "b0e93b66089e7a19d3b85cecbb5287531ee22c884626b993e65d775ffda48e0e",
+          "checkedAt": "2026-10-28T14:05:53.314317-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "httpStatus": 200,
+          "sha256": "b77b61cda7d2b995f39c6b00467cda27d399a7abd83eea100081e37d8b1abbc9",
+          "checkedAt": "2026-10-28T14:04:46.874429-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "httpStatus": 200,
+          "sha256": "b22440e4902522ab678024f780597cc8aee01973f8f56f67f8ba91fb3fa9915e",
+          "checkedAt": "2026-10-28T14:07:14.054937-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "noaa-nexrad-aws",
+      "title": "NOAA / NCEI; current AWS registry lists Unidata dissemination",
+      "areas": [
+        "weather-radar"
+      ],
+      "access": "ANONYMOUS_S3_LISTING_AND_OFFICIAL_REGISTRY_TERMS_VERIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "NODD_REGISTRY_OPEN_USE_WITH_ATTRIBUTION_AND_NO_ENDORSEMENT",
+        "evidence": "n as it is available. License NOAA data disseminated through NODD are open to the public and can be used as desired. NOAA makes data openly available to ensure maximum use of our data, and to spur and encourage exploration and innovation throughout the industry. NOAA requests attribution for the use or dissemination of unaltered NOAA data. However, it is not permissible to state or imply endorsement by or affiliation with NOAA",
+        "requirements": [
+          "Attribute unaltered NOAA data as requested.",
+          "Do not imply NOAA affiliation or endorsement.",
+          "Modified data must not be presented as original unaltered NOAA data."
+        ]
+      },
+      "formats": [],
+      "limits": [
+        "Registry says distribution migrated starting1September2025; do not hardcode old noaa-nexrad-level2 without verification.",
+        "Registry advertises aws s3 ls --no-sign-request and no AWS account required. Actual bounded unsigned listing returned HTTP200.",
+        "Listing starts with1970/TADW keys: a successful listing does not qualify station/date/product identity or real observations. Select and validate actual corridor site/date prefixes."
+      ],
+      "upstreamRisks": [],
+      "references": [
+        {
+          "url": "https://registry.opendata.aws/noaa-nexrad/",
+          "finalUrl": "https://registry.opendata.aws/noaa-nexrad/",
+          "httpStatus": 200,
+          "sha256": "1a1430c2c397cc7cd86e17fcc4bd5e27551d24515da4ccc9ee0e1f39894fe623",
+          "checkedAt": "2026-10-28T14:04:47.401743-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar",
+          "finalUrl": "https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar",
+          "httpStatus": 200,
+          "sha256": "bc8d23041c1dbfe5ede69568748c440423d2f7672cfc89e6d5acb05633227d93",
+          "checkedAt": "2026-10-28T14:04:47.666187-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+          "finalUrl": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+          "httpStatus": 200,
+          "sha256": "7362f623ca9a17fa8348bd194e2372962a92c50562a23daae544b81e8080fa33",
+          "checkedAt": "2026-10-28T14:08:10.633278-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "sentinel-1-sar",
+      "title": "Copernicus / mirrors including ASF/AWS",
+      "areas": [
+        "sar"
+      ],
+      "access": "Documentation only; no account or imagery access tested. Public-mirror alternatives do not override the user gate.",
+      "captureStatus": "HELD_USER_ACCOUNT_APPROVAL",
+      "accountApprovalRequired": true,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "UNVERIFIED_NO_RIGHTS_ADMISSION"
+      },
+      "formats": [],
+      "limits": [],
+      "upstreamRisks": [],
+      "references": [
+        {
+          "url": "https://docs.asf.alaska.edu/",
+          "finalUrl": "https://docs.asf.alaska.edu/",
+          "httpStatus": 200,
+          "sha256": "4801e8c2e95ab14b991d3b392e75905746dc1ec093915a7dda672daa4f487daa",
+          "checkedAt": "2026-10-28T14:07:14.419393-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "nisar-sar",
+      "title": "NASA–ISRO / ASF",
+      "areas": [
+        "sar"
+      ],
+      "access": "NASA mission page redirected to science.nasa.gov. Documentation only; no account or imagery access tested.",
+      "captureStatus": "HELD_USER_ACCOUNT_APPROVAL",
+      "accountApprovalRequired": true,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "UNVERIFIED_NO_RIGHTS_ADMISSION"
+      },
+      "formats": [],
+      "limits": [],
+      "upstreamRisks": [],
+      "references": [
+        {
+          "url": "https://nisar.jpl.nasa.gov/data/",
+          "finalUrl": "https://science.nasa.gov/mission/nisar/",
+          "httpStatus": 200,
+          "sha256": "063517f41eb683626e3634336a97937dd4d4c6abbf8140b5847b48e9c8604569",
+          "checkedAt": "2026-10-28T14:05:53.928124-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        },
+        {
+          "url": "https://docs.asf.alaska.edu/",
+          "finalUrl": "https://docs.asf.alaska.edu/",
+          "httpStatus": 200,
+          "sha256": "4801e8c2e95ab14b991d3b392e75905746dc1ec093915a7dda672daa4f487daa",
+          "checkedAt": "2026-10-28T14:07:14.419393-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "radarsat-constellation-eodms",
+      "title": "NRCan EODMS",
+      "areas": [
+        "sar"
+      ],
+      "access": "EODMS landing page only; no account creation, authenticated search or imagery access. Product eligibility/licensing remains separate from generic portal access.",
+      "captureStatus": "HELD_USER_ACCOUNT_APPROVAL",
+      "accountApprovalRequired": true,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "UNVERIFIED_NO_RIGHTS_ADMISSION"
+      },
+      "formats": [],
+      "limits": [],
+      "upstreamRisks": [],
+      "references": [
+        {
+          "url": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+          "finalUrl": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+          "httpStatus": 200,
+          "sha256": "0a05f62ed6c48bb6b5d318f262e5289fdd641f84a6137236e573b88506abca50",
+          "checkedAt": "2026-10-28T14:05:53.965462-04:00",
+          "truncated": false,
+          "scope": "DOCUMENTATION_OR_SMALL_METADATA_NOT_PRODUCT_QUALIFICATION"
+        }
+      ]
+    },
+    {
+      "id": "usgs-3dep-raw-laz",
+      "title": "USGS 3DEP raw LAZ requester-pays branch",
+      "areas": [
+        "elevation-3d"
+      ],
+      "access": "AWS_REQUESTER_PAYS_REQUIRES_ACCOUNT_AND_BILLING",
+      "captureStatus": "HELD_USER_ACCOUNT_APPROVAL",
+      "accountApprovalRequired": true,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "PRODUCT_TERMS_REQUIRED_ACCESS_IS_SEPARATE"
+      },
+      "formats": [
+        "LAZ"
+      ],
+      "limits": [
+        "Anonymous EPT access does not authorize requester-pays raw LAZ downloads."
+      ],
+      "upstreamRisks": [
+        "usgs-3dep EPT and raw LAZ may derive from the same survey."
+      ],
+      "references": []
+    },
+    {
+      "id": "bts-border-counts",
+      "title": "BTS border crossing statistics",
+      "areas": [
+        "context"
+      ],
+      "access": "SPECIFIC_PRODUCT_NOT_QUALIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "UNVERIFIED_NO_RIGHTS_ADMISSION"
+      },
+      "formats": [],
+      "limits": [
+        "Source/provider rights, product definition, temporal/spatial support and parser remain to be selected; no generic connector is enabled."
+      ],
+      "upstreamRisks": [
+        "Provider identity alone does not establish independent upstream measurements."
+      ],
+      "references": []
+    },
+    {
+      "id": "ontario-traffic-counts",
+      "title": "Ontario traffic counts",
+      "areas": [
+        "context"
+      ],
+      "access": "SPECIFIC_PRODUCT_NOT_QUALIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "UNVERIFIED_NO_RIGHTS_ADMISSION"
+      },
+      "formats": [],
+      "limits": [
+        "Source/provider rights, product definition, temporal/spatial support and parser remain to be selected; no generic connector is enabled."
+      ],
+      "upstreamRisks": [
+        "Provider identity alone does not establish independent upstream measurements."
+      ],
+      "references": []
+    },
+    {
+      "id": "public-ais",
+      "title": "Provider-specific AIS vessel broadcasts",
+      "areas": [
+        "context"
+      ],
+      "access": "SPECIFIC_PRODUCT_NOT_QUALIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "UNVERIFIED_NO_RIGHTS_ADMISSION"
+      },
+      "formats": [],
+      "limits": [
+        "Source/provider rights, product definition, temporal/spatial support and parser remain to be selected; no generic connector is enabled."
+      ],
+      "upstreamRisks": [
+        "Provider identity alone does not establish independent upstream measurements."
+      ],
+      "references": []
+    },
+    {
+      "id": "satellite-truck-detections",
+      "title": "Source-specific satellite truck candidate detections",
+      "areas": [
+        "context"
+      ],
+      "access": "SPECIFIC_PRODUCT_NOT_QUALIFIED",
+      "captureStatus": "SOURCE_IDENTIFIED_NO_INSTALLED_ADAPTER",
+      "accountApprovalRequired": false,
+      "scheduledAcquisitionEnabled": false,
+      "commercialTerms": {
+        "standing": "UNVERIFIED_NO_RIGHTS_ADMISSION"
+      },
+      "formats": [],
+      "limits": [
+        "Source/provider rights, product definition, temporal/spatial support and parser remain to be selected; no generic connector is enabled."
+      ],
+      "upstreamRisks": [
+        "Provider identity alone does not establish independent upstream measurements."
+      ],
+      "references": []
+    }
+  ]
+}
