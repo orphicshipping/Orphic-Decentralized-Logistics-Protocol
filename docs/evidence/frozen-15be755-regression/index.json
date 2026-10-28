@@ -1,0 +1,23 @@
+{
+  "contract": "orphic.retained-frozen-source-regression.v1",
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-15be755-full-source-regression-start.json",
+      "retained": "orphic-15be755-full-source-regression-start.json",
+      "sha256": "c3b3891e1122759ac9d9ef935247b7bbe3fa81d6b8fb54a255c630528dd8c605",
+      "bytes": 327
+    },
+    {
+      "original": "/tmp/orphic-15be755-full-backend-proof.json",
+      "retained": "orphic-15be755-full-backend-proof.json",
+      "sha256": "42315ae8236f42102041bcef798443339cac7e783f8dbe2f56c7ec4adcfd68a5",
+      "bytes": 1407
+    },
+    {
+      "original": "/tmp/orphic-15be755-full-backend.log",
+      "retained": "orphic-15be755-full-backend.log",
+      "sha256": "494e535f81ce3761a8ae53fdf01d1b3f3c1afebc3c74357bd47e876534c3aade",
+      "bytes": 149971
+    }
+  ]
+}

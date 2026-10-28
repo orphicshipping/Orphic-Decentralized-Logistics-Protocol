@@ -1,0 +1,6 @@
+{
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "sourceClean": true,
+  "startedAt": "2026-10-28T16:09:33.853Z",
+  "scope": "Full backend TypeScript suite with actual guarded CPU native runtimes, synthetic PostgreSQL/S3 and real workflow/attempt timers; the two complete-image Docker gates remain separate."
+}

@@ -1,0 +1,29 @@
+{
+  "contract": "orphic.frozen-source-regression.v1",
+  "generatedAt": "2026-10-28T16:27:32.019419+00:00",
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "tests": 1351,
+  "passed": 1349,
+  "failed": 0,
+  "skipped": 2,
+  "durationMs": 973033.164408,
+  "hostNode": "v24.19.0",
+  "hostJulia": "julia version 1.13.2",
+  "hostRust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "fixtureSecretsAbsentFromRawLog": true,
+  "logSha256": "494e535f81ce3761a8ae53fdf01d1b3f3c1afebc3c74357bd47e876534c3aade",
+  "logBytes": 149971,
+  "unexecuted": [
+    "catalog-public-e2e complete-image Docker qualification",
+    "encrypted-restore complete-image Docker qualification"
+  ],
+  "limits": [
+    "Full source TypeScript suite includes actual guarded CPU Rust/Python/Julia execution, synthetic PostgreSQL/S3, actual lease expiry/corridor deadlines, ACL refusal and immutable attempt/workflow checks.",
+    "Source predates later guardian build-context packaging and producer/restore lifecycle fixes; those require focused and current-image/composed/recovery qualification.",
+    "Host Node source execution is v24; pinned Node22 worker-image qualification remains separate.",
+    "Counts overlap other suites and must not be added. No GPU execution or scientific/physical/production qualification."
+  ],
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false,
+  "sourceCleanAtCompletion": true
+}
