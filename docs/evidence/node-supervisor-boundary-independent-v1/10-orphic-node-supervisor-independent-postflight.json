@@ -1,0 +1,8 @@
+{
+  "contract": "orphic.node-supervisor-independent-postflight.v1",
+  "commit": "2aed33d4a95fd13ad940edccad530a512198faa0",
+  "workingTreeClean": true,
+  "nodeVersion": "v24.19.0",
+  "timestamp": "2026-10-28T17:09:22.031577+00:00",
+  "executionScope": "Pure/static review. No Docker, containers, native providers, external services, network/GPU or physical actions."
+}

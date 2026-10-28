@@ -1,0 +1,62 @@
+{
+  "contract": "orphic.node-supervisor-independent-artifacts.v1",
+  "sourceCommit": "2aed33d4a95fd13ad940edccad530a512198faa0",
+  "includesMainReview": true,
+  "files": [
+    {
+      "path": "/tmp/orphic-node-supervisor-boundary-independent-review.json",
+      "bytes": 5372,
+      "sha256": "a718ebfea8699d69e3df7c2e943d028c1d921987e25b133fb81dcb9afdfbbff6"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-tests.log",
+      "bytes": 4428,
+      "sha256": "5eb1b8b4eb731a446531c8c49bc07753f399f97e3a63e8abd5ad3192dd38fe57"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-bash.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-diff.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-source-check.py",
+      "bytes": 5862,
+      "sha256": "3fd41c277686272264986ca929573d6bc5db431a1aa65b4b8141e93de4f547d6"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-source-check.json",
+      "bytes": 69397,
+      "sha256": "3b3a49f313c95453a3882e0b1239c368d0cb22547551e27e839b11b4a0ae79f1"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-source-check.log",
+      "bytes": 353,
+      "sha256": "31fbd0ab7183e8ceb53e1997f888d000fe93d4fb9cf0ca8d13445f07f875f788"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-comment-equivalence.json",
+      "bytes": 713,
+      "sha256": "206855d062171de758da9bd6458b8d25e2ff965e27f5a63d136c61f73cd35207"
+    },
+    {
+      "path": "/tmp/orphic-node-supervisor-independent-postflight.json",
+      "bytes": 369,
+      "sha256": "31ee8fd733fa0a20e38e7b8545520339e98e8230bd867b53632d8ce63a95d35b"
+    }
+  ]
+}

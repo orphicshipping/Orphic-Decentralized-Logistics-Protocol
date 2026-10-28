@@ -1,0 +1,79 @@
+{
+  "contract": "orphic.retained-node-supervisor-independent-evidence.v1",
+  "authorCommit": "2aed33d4a95fd13ad940edccad530a512198faa0",
+  "mergedCommit": "878091f620c36f7bc946bce6d486fa588b050b4f",
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-node-supervisor-boundary-independent-review.json",
+      "retained": "00-orphic-node-supervisor-boundary-independent-review.json",
+      "sha256": "a718ebfea8699d69e3df7c2e943d028c1d921987e25b133fb81dcb9afdfbbff6",
+      "bytes": 5372
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-tests.log",
+      "retained": "01-orphic-node-supervisor-independent-tests.log",
+      "sha256": "5eb1b8b4eb731a446531c8c49bc07753f399f97e3a63e8abd5ad3192dd38fe57",
+      "bytes": 4428
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-tsc.log",
+      "retained": "02-orphic-node-supervisor-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-eslint.log",
+      "retained": "03-orphic-node-supervisor-independent-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-bash.log",
+      "retained": "04-orphic-node-supervisor-independent-bash.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-diff.log",
+      "retained": "05-orphic-node-supervisor-independent-diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-source-check.py",
+      "retained": "06-orphic-node-supervisor-independent-source-check.py",
+      "sha256": "3fd41c277686272264986ca929573d6bc5db431a1aa65b4b8141e93de4f547d6",
+      "bytes": 5862
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-source-check.json",
+      "retained": "07-orphic-node-supervisor-independent-source-check.json",
+      "sha256": "3b3a49f313c95453a3882e0b1239c368d0cb22547551e27e839b11b4a0ae79f1",
+      "bytes": 69397
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-source-check.log",
+      "retained": "08-orphic-node-supervisor-independent-source-check.log",
+      "sha256": "31fbd0ab7183e8ceb53e1997f888d000fe93d4fb9cf0ca8d13445f07f875f788",
+      "bytes": 353
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-comment-equivalence.json",
+      "retained": "09-orphic-node-supervisor-independent-comment-equivalence.json",
+      "sha256": "206855d062171de758da9bd6458b8d25e2ff965e27f5a63d136c61f73cd35207",
+      "bytes": 713
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-independent-postflight.json",
+      "retained": "10-orphic-node-supervisor-independent-postflight.json",
+      "sha256": "31ee8fd733fa0a20e38e7b8545520339e98e8230bd867b53632d8ce63a95d35b",
+      "bytes": 369
+    },
+    {
+      "original": "/tmp/orphic-node-supervisor-boundary-independent-artifact-list.json",
+      "retained": "11-orphic-node-supervisor-boundary-independent-artifact-list.json",
+      "sha256": "211e60dfa941b39f6f8158f231b5d3ae0649b1368fc6252be0c0fbf101de343c",
+      "bytes": 2237
+    }
+  ]
+}

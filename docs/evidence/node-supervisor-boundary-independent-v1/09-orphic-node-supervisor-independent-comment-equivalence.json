@@ -1,0 +1,20 @@
+{
+  "contract": "orphic.node-supervisor-independent-comment-equivalence.v1",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/scripts/run-pilot-worker.ts",
+      "javascriptEqual": true,
+      "sha256": "0a41c66a007cdf3faf2c92390c7791de156c7bc3ec14b6e80a884ea729c15aca"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/contracts.ts",
+      "javascriptEqual": true,
+      "sha256": "518c6fbb94c1627f05fac688bb5891dc873d62f851cde45291bec369e166b1c2"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/attempt-history.ts",
+      "javascriptEqual": true,
+      "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+    }
+  ]
+}

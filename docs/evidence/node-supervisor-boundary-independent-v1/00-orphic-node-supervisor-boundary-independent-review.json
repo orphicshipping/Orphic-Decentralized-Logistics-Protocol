@@ -1,0 +1,78 @@
+{
+  "contract": "orphic.node-supervisor-independent-review.v1",
+  "result": "PASS_SOURCE_AND_PURE_SCOPE_ONLY",
+  "sourceCommit": "2aed33d4a95fd13ad940edccad530a512198faa0",
+  "base": "e118d596bc12a074d626d50b715049f9b39bf835",
+  "sourceFreezeSha256": "a272f83dfbcc8ac3a7a557a93094f3c622a6da97b2631cc8d919da1eb5a5fd7d",
+  "findings": [],
+  "review": [
+    "Native build blocks move byte-for-byte from worker-python/rust/julia to corresponding kernel services; build target inventory and Julia guardian order follow kernel-julia. Exactly ten internal build targets and eleven artifact roles remain.",
+    "The physical credentialed supervisors use images.node; native kernel images remain images.python/rust/julia. Existing release services, generated sealed overlays, imagesByService and inspected serviceIdentities independently bind the physical Node supervisors.",
+    "All100 full catalog specifications including source hashes, schemas, versions, resources and selected execution-kernel image meaning remain identical. Selected native imageDigest remains in registered transformations, retained results and attempt history. Supervisor implementation comments emit byte-identical JavaScript.",
+    "Own parsed-YAML comparison proves all worker/kernel credentials, runtime selections, sockets, dependencies, security/capability/UID/network settings and resource limits equal the original. Whole parsed Compose is identical after reversing only six intended service image/build moves.",
+    "Own Git-object comparison found379 unchanged native/runtime payload sources. Node Dockerfile already copies all source trees and both pinned Julia environments required for pure native output/source-metadata validation. Native result validation remains Node-side; no local native fallback is introduced.",
+    "Supervisor execution uses only existing dedicated Unix RPC, rejects missing socket, lease token and network-enabled specs, and revalidates returned request/result identities before durable retention. Native executable loading exists only as unchanged imported executor implementation; it is never selected as a supervisor fallback.",
+    "Independent review confirms all23 author artifact inventory entries match committed Git blob hashes and lengths, and all11 declared source-freeze entries match both Git and worktree. Author evidence is retained as history, not substitute for independent run."
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test tests/supervisor-kernel-boundary.test.ts tests/release-inventory.test.ts tests/release-launch.test.ts tests/build-image-inputs.test.ts tests/julia-guardian-build.test.ts tests/api-runtime-boundary.test.ts tests/local-release-attestation.test.ts tests/runtime-image-lock-boundary.test.ts",
+      "exitCode": 0,
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-node-supervisor-independent-tests.log"
+    },
+    {
+      "command": "node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "log": "/tmp/orphic-node-supervisor-independent-tsc.log"
+    },
+    {
+      "command": "node_modules/.bin/eslint . --max-warnings 0",
+      "exitCode": 0,
+      "log": "/tmp/orphic-node-supervisor-independent-eslint.log"
+    },
+    {
+      "command": "bash -n scripts/build-pilot-images.sh",
+      "exitCode": 0,
+      "log": "/tmp/orphic-node-supervisor-independent-bash.log"
+    },
+    {
+      "command": "git diff --check e118d59..HEAD",
+      "exitCode": 0,
+      "log": "/tmp/orphic-node-supervisor-independent-diff.log"
+    },
+    {
+      "command": "python3 /tmp/orphic-node-supervisor-independent-source-check.py",
+      "exitCode": 0,
+      "report": "/tmp/orphic-node-supervisor-independent-source-check.json",
+      "log": "/tmp/orphic-node-supervisor-independent-source-check.log"
+    },
+    {
+      "command": "Independent TypeScript transpile comparison with removeComments true for worker/contract/attempt comment-only changes",
+      "exitCode": 0,
+      "report": "/tmp/orphic-node-supervisor-independent-comment-equivalence.json"
+    }
+  ],
+  "catalog": {
+    "count": 100,
+    "fullSpecFieldsEqual": true,
+    "serializedSha256": "8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415",
+    "runtimeCounts": {
+      "node": 96,
+      "python": 1,
+      "rust": 1,
+      "julia": 2
+    },
+    "allGpuCountZero": true
+  },
+  "limits": [
+    "No Docker command, image/container build, actual native worker, live PG/S3, local/external service, GPU, network or physical execution was performed by this reviewer. Existing pure tests use injected Docker adapters/Node CLI shims.",
+    "These37 cases overlap author and prior suite coverage; do not add counts to create a larger unique total. Host Node is v24.19.0, not newly built pinned Node22 image.",
+    "Physical image contents, native runtime compatibility, supervisor/kernel role isolation in live containers, VFS capacity/copy savings, measured performance, composed end-to-end workflow, recovery and fresh release attestation remain root-owned qualification gates.",
+    "Source/catalog preservation and CPU pure checks do not establish scientific/domain accuracy, source rights, production readiness or physical dispatch authority. GPU/thermal gate is unchanged and untested."
+  ],
+  "postflight": "/tmp/orphic-node-supervisor-independent-postflight.json"
+}
