@@ -1,0 +1,40 @@
+{
+  "contract": "orphic.original-response-browser-probe.v1",
+  "generatedAt": "2026-10-28T05:31:39.422Z",
+  "browserVersion": "154.0.8037.57",
+  "sourceHashes": {
+    "browser-response-capture.ts": "565654bf8636db030f6480989dffe9a6ad10a68cdf87491f34e464ebf25d0577",
+    "browser-fetch-observer.js": "278c2046b67d2399cee7cfe79483214486e020eb392fe5c15f62c765c1cc3ec1"
+  },
+  "checks": [
+    {
+      "case": "12 actual iframe fetch/downloads retain exact original bytes/custody without CDP body access or extra HTTP requests",
+      "result": "passed",
+      "requests": 12
+    },
+    {
+      "case": "Native fetch arguments, response JSON, app DOM and downloaded bytes agree including null and zero",
+      "result": "passed"
+    },
+    {
+      "case": "Bounded capture accounts for every original response and removes consumed bytes",
+      "result": "passed",
+      "metadata": {
+        "contract": "orphic.original-browser-fetch-capture.v1",
+        "capturedCount": 12,
+        "consumedCount": 12,
+        "maximumResponseBytes": 8388608,
+        "maximumRetainedBytes": 67108864,
+        "maximumResponses": 512,
+        "method": "Native fetch passthrough; bounded original Response.clone copied before delivery; paired to exact network event; no refetch or response replacement",
+        "timingLimit": "Test-only capture delays response delivery. This is not latency/performance qualification."
+      }
+    }
+  ],
+  "result": "passed",
+  "limits": [
+    "Synthetic loopback HTTP observer qualification only; no full application, TLS/OIDC, database, model, production or performance claim.",
+    "Observer deliberately delays delivery of an unmodified original Response until its clone is copied."
+  ],
+  "cleanup": true
+}

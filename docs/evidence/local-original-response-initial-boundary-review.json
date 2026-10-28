@@ -1,0 +1,46 @@
+{
+  "contract": "orphic.browser-capture-boundary-source-probe.v1",
+  "source": "/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/browser-response-capture.ts",
+  "sourceSha256": "565654bf8636db030f6480989dffe9a6ad10a68cdf87491f34e464ebf25d0577",
+  "sourceUnchangedDuringProbe": true,
+  "results": [
+    {
+      "case": "oneMiB metadata URL with two-dozen-byte body",
+      "accepted": true,
+      "error": null,
+      "declared": {
+        "contract": "orphic.original-browser-fetch-capture.v1",
+        "capturedCount": 1,
+        "consumedCount": 0,
+        "maximumResponseBytes": 8388608,
+        "maximumRetainedBytes": 67108864,
+        "maximumResponses": 512,
+        "method": "Native fetch passthrough; bounded original Response.clone copied before delivery; paired to exact network event; no refetch or response replacement",
+        "timingLimit": "Test-only capture delays response delivery. This is not latency/performance qualification."
+      }
+    },
+    {
+      "case": "513 simultaneous unmatched metadata waiters",
+      "rejectedBeforeClose": 0,
+      "allReleasedByClose": true
+    },
+    {
+      "case": "late binding after close",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "case": "same-origin different frame with identical network metadata",
+      "pairedOtherFrame": true,
+      "value": {
+        "from": "frame-one"
+      },
+      "error": null
+    }
+  ],
+  "limits": [
+    "In-memory browser-context/binding fixtures only, not actual Chromium.",
+    "No Docker, database, network, real browser or repository mutation.",
+    "These fixtures identify missing bounds/closed/frame gates; parent actual passthrough probe remains separate."
+  ]
+}

@@ -10,6 +10,7 @@ import { importApplicationInput, type RehearsalSourceCustody } from './source-cu
 type Options = {
   sourceCustody: RehearsalSourceCustody;
   page: any;
+  originalResponseJson: (response: any) => Promise<any>;
   images: Record<string, string>;
   registered: { id: string; version: string; runtime: string; imageDigest: string }[];
   stage: (target: string, body: unknown, status?: number) => Promise<any>;
@@ -31,7 +32,7 @@ export async function rehearseAdvancedMethods(options: Options): Promise<Record<
   const responseJson = (predicate: (response: any) => boolean, status: number) => {
     const pending = page.waitForResponse(predicate).then(async (response: any) => {
       assert.equal(response.status(), status);
-      const value = await response.json();
+      const value = await options.originalResponseJson(response);
       return { value, headers: response.headers(), requestBody: response.request().postDataJSON() };
     });
     // Observe early failures while click() is pending, then await the original

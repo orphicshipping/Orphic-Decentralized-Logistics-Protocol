@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.original-response-boundary-probe.v1",
+  "generatedAt": "2026-10-28T05:36:17.734Z",
+  "sourceSha256": "ae6d7a79904740d359dc7bd3b568db82c6092a712b951a80083e4b58a3c08239",
+  "checks": [
+    {
+      "case": "Foreign reporting frame refused",
+      "result": "passed"
+    },
+    {
+      "case": "Foreign response origin refused",
+      "result": "passed"
+    },
+    {
+      "case": "Non-API response refused",
+      "result": "passed"
+    },
+    {
+      "case": "Credential header capture refused",
+      "result": "passed"
+    },
+    {
+      "case": "Oversized response refused before retention",
+      "result": "passed"
+    },
+    {
+      "case": "Oversized request refused",
+      "result": "passed"
+    },
+    {
+      "case": "Ambiguous duplicate response identity refused",
+      "result": "passed"
+    },
+    {
+      "case": "Exact original network metadata consumes the retained body",
+      "result": "passed"
+    },
+    {
+      "case": "Different request bytes cannot consume an original response; close rejects rather than fabricates data",
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "limits": [
+    "Binding callback boundary with synthetic context/network metadata; no browser, database, identity or complete application qualification."
+  ],
+  "cleanup": true
+}

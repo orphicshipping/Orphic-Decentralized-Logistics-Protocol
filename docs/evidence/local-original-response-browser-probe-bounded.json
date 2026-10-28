@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.original-response-browser-probe.v1",
+  "generatedAt": "2026-10-28T05:36:17.332Z",
+  "browserVersion": "154.0.8037.57",
+  "sourceHashes": {
+    "browser-response-capture.ts": "ae6d7a79904740d359dc7bd3b568db82c6092a712b951a80083e4b58a3c08239",
+    "browser-fetch-observer.js": "400b49dd77c2405a40d117ab0029f6e27a00ca0f8352e12c9dbe2fb4f88fa0ba"
+  },
+  "checks": [
+    {
+      "case": "12 actual iframe fetch/downloads retain exact original bytes/custody without CDP body access or extra HTTP requests",
+      "result": "passed",
+      "requests": 12
+    },
+    {
+      "case": "Native fetch arguments, response JSON, app DOM and downloaded bytes agree including null and zero",
+      "result": "passed"
+    },
+    {
+      "case": "Bounded capture accounts for every original response and removes consumed bytes",
+      "result": "passed",
+      "metadata": {
+        "contract": "orphic.original-browser-fetch-capture.v1",
+        "capturedCount": 12,
+        "consumedCount": 12,
+        "maximumResponseBytes": 8388608,
+        "maximumRetainedBytes": 67108864,
+        "maximumResponses": 512,
+        "maximumUrlBytes": 8192,
+        "maximumRequestBytes": 131072,
+        "maximumSnapshotBytes": 17825792,
+        "maximumKeyBytes": 1048576,
+        "evidenceBytes": 3387,
+        "peakEvidenceBytes": 69698,
+        "closed": false,
+        "byteAccounting": "UTF-8 serialized snapshots plus complete seen/pending identity keys; excludes JavaScript/runtime object overhead",
+        "method": "Native fetch passthrough; bounded original Response.clone copied before delivery; paired to exact network event and frame; no refetch or response replacement",
+        "timingLimit": "Test-only capture delays response delivery. This is not latency/performance qualification."
+      }
+    }
+  ],
+  "result": "passed",
+  "limits": [
+    "Synthetic loopback HTTP observer qualification only; no full application, TLS/OIDC, database, model, production or performance claim.",
+    "Observer deliberately delays delivery of an unmodified original Response until its clone is copied."
+  ],
+  "cleanup": true
+}

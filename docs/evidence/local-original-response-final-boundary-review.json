@@ -1,0 +1,52 @@
+{
+  "contract": "orphic.browser-capture-boundary-source-probe.v1",
+  "source": "/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/browser-response-capture.ts",
+  "sourceSha256": "ae6d7a79904740d359dc7bd3b568db82c6092a712b951a80083e4b58a3c08239",
+  "sourceUnchangedDuringProbe": true,
+  "results": [
+    {
+      "case": "oneMiB metadata URL with two-dozen-byte body",
+      "accepted": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(typeof snapshot.url === 'string' && Buffer.byteLength(snapshot.url) <= maximumUrlBytes)\n",
+      "declared": {
+        "contract": "orphic.original-browser-fetch-capture.v1",
+        "capturedCount": 0,
+        "consumedCount": 0,
+        "maximumResponseBytes": 8388608,
+        "maximumRetainedBytes": 67108864,
+        "maximumResponses": 512,
+        "maximumUrlBytes": 8192,
+        "maximumRequestBytes": 131072,
+        "maximumSnapshotBytes": 17825792,
+        "maximumKeyBytes": 1048576,
+        "evidenceBytes": 0,
+        "peakEvidenceBytes": 0,
+        "closed": false,
+        "byteAccounting": "UTF-8 serialized snapshots plus complete seen/pending identity keys; excludes JavaScript/runtime object overhead",
+        "method": "Native fetch passthrough; bounded original Response.clone copied before delivery; paired to exact network event and frame; no refetch or response replacement",
+        "timingLimit": "Test-only capture delays response delivery. This is not latency/performance qualification."
+      }
+    },
+    {
+      "case": "513 simultaneous unmatched metadata waiters",
+      "rejectedBeforeClose": 1,
+      "allReleasedByClose": true
+    },
+    {
+      "case": "late binding after close",
+      "accepted": false,
+      "error": "Original response capture is closed.\n\ntrue !== false\n"
+    },
+    {
+      "case": "same-origin different frame with identical network metadata",
+      "pairedOtherFrame": false,
+      "value": null,
+      "error": "Original response capture closed."
+    }
+  ],
+  "limits": [
+    "In-memory browser-context/binding fixtures only, not actual Chromium.",
+    "No Docker, database, network, real browser or repository mutation.",
+    "These fixtures identify missing bounds/closed/frame gates; parent actual passthrough probe remains separate."
+  ]
+}
