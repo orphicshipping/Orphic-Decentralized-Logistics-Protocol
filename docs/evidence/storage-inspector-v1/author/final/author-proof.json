@@ -1,0 +1,96 @@
+{
+  "contract": "pilot.storage-inspector-author-verification.v1",
+  "recordedAt": "2026-10-28T13:44:19.534787+00:00",
+  "authorRole": "implementation author; independent root review pending",
+  "worktree": "/workspace/orphic-storage-inspector",
+  "branch": "codex/storage-inspector-refs",
+  "baseCommit": "59ec5f7ef0b779774b8c61469f14ecfac55e59b1",
+  "sourceSha256": {
+    "scripts/local-stack-rehearsal/inspect-storage.mjs": "c15accbf8e740427ef547646070294d331933078bd8ea7179ccd370cbb1515e5",
+    "platform/industrial-data-platform/tests/storage-inspector.test.ts": "8e23503008dd08f61cf1fd6fdbce904c90253b78e59f178920bb0f6f5a472adf"
+  },
+  "freezeFile": "/tmp/orphic-storage-inspector-source-freeze.json",
+  "freezeSha256": "33b0d6e19f5f1ab2a453e6177dd932b26855d83a4260850252872ffbb49907ab",
+  "changedFilesOnly": [
+    "scripts/local-stack-rehearsal/inspect-storage.mjs",
+    "platform/industrial-data-platform/tests/storage-inspector.test.ts"
+  ],
+  "sourceUnchangedThroughFinalChecks": true,
+  "implementation": {
+    "optionalArgv3": "strict bounded JSON of0..16exact observationId/observationDigest/logical-objectKey selectors",
+    "legacy": "job-only plain Node calls retain old proof contract/required fields; optional fields are additive",
+    "storage": "Actual AES256GCM physical-key AAD, header/magic/tag/metadata/plaintext-hash checks; observations additionally use real production strictJSON/canonical/retained-envelope validator, exact canonical envelope plus LF",
+    "proof": "Actual outbox and journal event IDs, encrypted observation commitments only; no plaintext/secret output; final proof emitted after client cleanup",
+    "limits": {
+      "encryptedObjectBytes": 8388676,
+      "journalBytes": 16777216,
+      "selectorJsonBytes": 16384,
+      "selectors": 16,
+      "journalRecords": 100000,
+      "plaintextBytes": 8388608,
+      "envelopeFramingBytes": 68
+    },
+    "reads": "Fixed tenant/job parameterized SELECTs, fixed S3 endpoint/bucket and digest-key allowlist; no job/control mutation",
+    "cleanup": "S3 destroy and DB end in finally; all local file descriptors closed"
+  },
+  "freshChecks": {
+    "pureTests": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1399.317904,
+      "command": "node --import tsx --test --test-concurrency=1 tests/storage-inspector.test.ts"
+    },
+    "backendCompiler": {
+      "exitCode": 0,
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false"
+    },
+    "lint": {
+      "exitCode": 0,
+      "warnings": 0,
+      "command": "platform/industrial-data-platform/node_modules/.bin/eslint --config platform/industrial-data-platform/eslint.config.mjs scripts/local-stack-rehearsal/inspect-storage.mjs platform/industrial-data-platform/tests/storage-inspector.test.ts"
+    },
+    "syntax": "node --check scripts/local-stack-rehearsal/inspect-storage.mjs passed",
+    "whitespace": "git diff --check passed"
+  },
+  "testsScope": [
+    "Plain Node import without /app, TSX, local fixture flag or main side effects",
+    "Real synthetic AES-GCM ciphertext/tag/header/AAD/key tampering including matching forged tag/header metadata",
+    "Production retained observation tenant/id/digest/key/authority validation and exact canonical LF bytes",
+    "Bounded selectors including16positive/17negative, duplicate-key strictJSON, foreign/path selectors",
+    "Bounded object stream with false/missing ContentLength and early generator close",
+    "Exact unique journal/outbox event identity, fixed tenant and standing",
+    "Bounded ordinary journal file and symlink refusal",
+    "Generic CLI refusal never echoes private selectors or environment values",
+    "Exact maximum8MiB plaintext authenticates and streams with68-byte envelope; one extra byte refuses."
+  ],
+  "notExecuted": {
+    "PostgreSQL": true,
+    "S3": true,
+    "Docker": true,
+    "GPU": true,
+    "providerNetwork": true
+  },
+  "limitations": [
+    "Author pure/crypto/type/lint evidence only; no independent review claim.",
+    "No actual container /app optional-TSX invocation or legacy live storage reads exercised; root must integrate and freshly qualify those paths.",
+    "No actual PG/S3/journal publication, deployed-image, scientific, source-rights, physical or production qualification."
+  ],
+  "independentReview": "ROOT_PROTOCOL_REVIEW_FEEDBACK_APPLIED; AUTHOR_FINAL_CHECKS_ONLY",
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false,
+  "admission": "UNADMITTED",
+  "artifactSha256": {
+    "/tmp/orphic-storage-inspector-source-freeze.json": "33b0d6e19f5f1ab2a453e6177dd932b26855d83a4260850252872ffbb49907ab",
+    "/tmp/orphic-storage-inspector-boundary-final-tests.log": "7823946856d053df181ecc00303c61cc2419509d230c29d796b2cb77d00688b5",
+    "/tmp/orphic-storage-inspector-boundary-final-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-storage-inspector-boundary-final-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rootRequestedCorrection": {
+    "issue": "Original inspector counted the production68-byte frame inside the8MiB plaintext allowance and rejected a valid boundary object.",
+    "resolution": "Ciphertext read cap is8MiB+68; plaintext remains<=8MiB; negatives use+69; exact maximum realAES-GCM stream/decryption passes.",
+    "originalProofSha256": "eaa476940ea8499af8197c1646559d91701786914c0b93c8fa56e4105f950252",
+    "originalSourceFreezeSha256": "a5601a889e2c51d5c73a5f64174ff6196fb8f9495c962466997a7cbe460550e9",
+    "reviewScope": "Root reviewed protocol logic and requested this bounded correction; final author checks are not an independent review or live qualification."
+  }
+}

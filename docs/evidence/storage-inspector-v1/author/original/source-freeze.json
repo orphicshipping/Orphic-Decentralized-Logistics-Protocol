@@ -1,0 +1,4 @@
+{
+  "scripts/local-stack-rehearsal/inspect-storage.mjs": "6a5895b294440753b2ed25de555a623afb2d4dc07f8f5350c45d1a962e6472b8",
+  "platform/industrial-data-platform/tests/storage-inspector.test.ts": "5acb7aff1e32cfec23916e71350296695ee150f56098d810a1178bb1b65ff208"
+}

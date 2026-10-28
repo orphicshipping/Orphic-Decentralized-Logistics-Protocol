@@ -1,0 +1,41 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Transform failed with 7 errors:
+/workspace/orphic-storage-inspector/scripts/local-stack-rehearsal/inspect-storage.js:12:0: ERROR: Top-level await is currently not supported with the "cjs" output format
+/workspace/orphic-storage-inspector/scripts/local-stack-rehearsal/inspect-storage.js:14:15: ERROR: Top-level await is currently not supported with the "cjs" output format
+/workspace/orphic-storage-inspector/scripts/local-stack-rehearsal/inspect-storage.js:18:17: ERROR: Top-level await is currently not supported with the "cjs" output format
+/workspace/orphic-storage-inspector/scripts/local-stack-rehearsal/inspect-storage.js:19:32: ERROR: Top-level await is currently not supported with the "cjs" output format
+/workspace/orphic-storage-inspector/scripts/local-stack-rehearsal/inspect-storage.js:25:18: ERROR: Top-level await is currently not supported with the "cjs" output format
+...
+    at failureErrorWithLog (/tmp/orphic-backend-cache-20261028/node_modules/esbuild/lib/main.js:1752:15)
+    at /tmp/orphic-backend-cache-20261028/node_modules/esbuild/lib/main.js:1019:50
+    at responseCallbacks.<computed> (/tmp/orphic-backend-cache-20261028/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/tmp/orphic-backend-cache-20261028/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/tmp/orphic-backend-cache-20261028/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+  name: 'TransformError',
+  code: 'ERR_REQUIRE_ASYNC_MODULE'
+}
+
+Node.js v24.19.0
+✖ tests/storage-inspector.test.ts (811.780723ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 820.590508
+
+✖ failing tests:
+
+test at tests/storage-inspector.test.ts:1:1
+✖ tests/storage-inspector.test.ts (811.780723ms)
+  'test failed'

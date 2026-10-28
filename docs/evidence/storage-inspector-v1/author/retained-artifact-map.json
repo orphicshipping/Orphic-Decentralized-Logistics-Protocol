@@ -1,0 +1,73 @@
+{
+  "contract": "pilot.storage-inspector-author-retention.v1",
+  "baseCommit": "59ec5f7ef0b779774b8c61469f14ecfac55e59b1",
+  "originalHistory": "Verbatim first frozen source/proof/test/compiler/lint bytes; boundary limitation preserved.",
+  "finalHistory": "Verbatim corrected source/proof/test/compiler/lint bytes; actual services remain unverified.",
+  "files": {
+    "docs/evidence/storage-inspector-v1/author/original/author-proof.json": {
+      "source": "/tmp/orphic-storage-inspector-author-proof.json",
+      "sha256": "eaa476940ea8499af8197c1646559d91701786914c0b93c8fa56e4105f950252",
+      "bytes": 4867
+    },
+    "docs/evidence/storage-inspector-v1/author/original/source-freeze.json": {
+      "source": "/tmp/orphic-storage-inspector-source-freeze.json",
+      "sha256": "a5601a889e2c51d5c73a5f64174ff6196fb8f9495c962466997a7cbe460550e9",
+      "bytes": 265
+    },
+    "docs/evidence/storage-inspector-v1/author/original/tests.log": {
+      "source": "/tmp/orphic-storage-inspector-final-tests.log",
+      "sha256": "ed6c14a626d27cc601c10aa4b368b5757b618082180e73eefef6c32515299279",
+      "bytes": 1223
+    },
+    "docs/evidence/storage-inspector-v1/author/original/tsc.log": {
+      "source": "/tmp/orphic-storage-inspector-final-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/evidence/storage-inspector-v1/author/original/eslint.log": {
+      "source": "/tmp/orphic-storage-inspector-final-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/evidence/storage-inspector-v1/author/original/red.log": {
+      "source": "/tmp/orphic-storage-inspector-red.log",
+      "sha256": "f1ac7b948ae2290759934498df22cec9edecc4eccb81461debc881bb790c546d",
+      "bytes": 2159
+    },
+    "docs/evidence/storage-inspector-v1/author/original/inspect-storage.mjs.txt": {
+      "source": "scripts/local-stack-rehearsal/inspect-storage.mjs",
+      "sha256": "6a5895b294440753b2ed25de555a623afb2d4dc07f8f5350c45d1a962e6472b8",
+      "bytes": 13288
+    },
+    "docs/evidence/storage-inspector-v1/author/original/storage-inspector.test.ts.txt": {
+      "source": "platform/industrial-data-platform/tests/storage-inspector.test.ts",
+      "sha256": "5acb7aff1e32cfec23916e71350296695ee150f56098d810a1178bb1b65ff208",
+      "bytes": 11072
+    },
+    "docs/evidence/storage-inspector-v1/author/final/author-proof.json": {
+      "source": "/tmp/orphic-storage-inspector-boundary-author-proof.json",
+      "sha256": "a0ecb5163a6a9d1f3763baf033ab1fd314eb517576ebff445207bac358c380bb",
+      "bytes": 5693
+    },
+    "docs/evidence/storage-inspector-v1/author/final/source-freeze.json": {
+      "source": "/tmp/orphic-storage-inspector-source-freeze.json",
+      "sha256": "33b0d6e19f5f1ab2a453e6177dd932b26855d83a4260850252872ffbb49907ab",
+      "bytes": 265
+    },
+    "docs/evidence/storage-inspector-v1/author/final/tests.log": {
+      "source": "/tmp/orphic-storage-inspector-boundary-final-tests.log",
+      "sha256": "7823946856d053df181ecc00303c61cc2419509d230c29d796b2cb77d00688b5",
+      "bytes": 1227
+    },
+    "docs/evidence/storage-inspector-v1/author/final/tsc.log": {
+      "source": "/tmp/orphic-storage-inspector-boundary-final-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/evidence/storage-inspector-v1/author/final/eslint.log": {
+      "source": "/tmp/orphic-storage-inspector-boundary-final-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

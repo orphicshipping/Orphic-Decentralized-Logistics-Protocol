@@ -1,0 +1,17 @@
+✔ inspector imports in plain Node without /app dependencies, fixture env, TypeScript hooks or side effects (53.897879ms)
+✔ bounded selectors bind the exact logical observation key and reject ambiguous or expanding requests (9.372536ms)
+✔ CLI refusal emits only its generic failure, without echoing selectors, credentials or /app errors (53.001499ms)
+✔ real AES-GCM plus production canonical/envelope checks prove both distinct digest commitments without plaintext output (1.911559ms)
+✔ ciphertext, tag, IV, magic, embedded digest, wrong key, AAD replay and contradictory metadata all refuse (1.431872ms)
+✔ authenticated JSON still needs exact canonical bytes and the actual tenant/id/digest/authority envelope validator (4.554921ms)
+✔ object streaming stops at its byte limit and checks declared size, without transformToByteArray (9.686733ms)
+✔ journal publication proves actual outbox/event identity and fixed tenant; duplicates or contradictory records cannot pass (1.050077ms)
+✔ journal file reads enforce ordinary nonlinked files and16MiB before allocating their contents (1.386859ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 714.166452

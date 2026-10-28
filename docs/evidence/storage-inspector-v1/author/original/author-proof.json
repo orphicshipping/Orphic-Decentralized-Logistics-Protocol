@@ -1,0 +1,87 @@
+{
+  "contract": "pilot.storage-inspector-author-verification.v1",
+  "recordedAt": "2026-10-28T13:38:51.867903+00:00",
+  "authorRole": "implementation author; independent root review pending",
+  "worktree": "/workspace/orphic-storage-inspector",
+  "branch": "codex/storage-inspector-refs",
+  "baseCommit": "59ec5f7ef0b779774b8c61469f14ecfac55e59b1",
+  "sourceSha256": {
+    "scripts/local-stack-rehearsal/inspect-storage.mjs": "6a5895b294440753b2ed25de555a623afb2d4dc07f8f5350c45d1a962e6472b8",
+    "platform/industrial-data-platform/tests/storage-inspector.test.ts": "5acb7aff1e32cfec23916e71350296695ee150f56098d810a1178bb1b65ff208"
+  },
+  "freezeFile": "/tmp/orphic-storage-inspector-source-freeze.json",
+  "freezeSha256": "a5601a889e2c51d5c73a5f64174ff6196fb8f9495c962466997a7cbe460550e9",
+  "changedFilesOnly": [
+    "scripts/local-stack-rehearsal/inspect-storage.mjs",
+    "platform/industrial-data-platform/tests/storage-inspector.test.ts"
+  ],
+  "sourceUnchangedThroughFinalChecks": true,
+  "implementation": {
+    "optionalArgv3": "strict bounded JSON of0..16exact observationId/observationDigest/logical-objectKey selectors",
+    "legacy": "job-only plain Node calls retain old proof contract/required fields; optional fields are additive",
+    "storage": "Actual AES256GCM physical-key AAD, header/magic/tag/metadata/plaintext-hash checks; observations additionally use real production strictJSON/canonical/retained-envelope validator, exact canonical envelope plus LF",
+    "proof": "Actual outbox and journal event IDs, encrypted observation commitments only; no plaintext/secret output; final proof emitted after client cleanup",
+    "limits": {
+      "encryptedObjectBytes": 8388608,
+      "journalBytes": 16777216,
+      "selectorJsonBytes": 16384,
+      "selectors": 16,
+      "journalRecords": 100000
+    },
+    "reads": "Fixed tenant/job parameterized SELECTs, fixed S3 endpoint/bucket and digest-key allowlist; no job/control mutation",
+    "cleanup": "S3 destroy and DB end in finally; all local file descriptors closed"
+  },
+  "freshChecks": {
+    "pureTests": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 714.166452,
+      "command": "node --import tsx --test --test-concurrency=1 tests/storage-inspector.test.ts"
+    },
+    "backendCompiler": {
+      "exitCode": 0,
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false"
+    },
+    "lint": {
+      "exitCode": 0,
+      "warnings": 0,
+      "command": "platform/industrial-data-platform/node_modules/.bin/eslint --config platform/industrial-data-platform/eslint.config.mjs scripts/local-stack-rehearsal/inspect-storage.mjs platform/industrial-data-platform/tests/storage-inspector.test.ts"
+    },
+    "syntax": "node --check scripts/local-stack-rehearsal/inspect-storage.mjs passed",
+    "whitespace": "git diff --check passed"
+  },
+  "testsScope": [
+    "Plain Node import without /app, TSX, local fixture flag or main side effects",
+    "Real synthetic AES-GCM ciphertext/tag/header/AAD/key tampering including matching forged tag/header metadata",
+    "Production retained observation tenant/id/digest/key/authority validation and exact canonical LF bytes",
+    "Bounded selectors including16positive/17negative, duplicate-key strictJSON, foreign/path selectors",
+    "Bounded object stream with false/missing ContentLength and early generator close",
+    "Exact unique journal/outbox event identity, fixed tenant and standing",
+    "Bounded ordinary journal file and symlink refusal",
+    "Generic CLI refusal never echoes private selectors or environment values"
+  ],
+  "notExecuted": {
+    "PostgreSQL": true,
+    "S3": true,
+    "Docker": true,
+    "GPU": true,
+    "providerNetwork": true
+  },
+  "limitations": [
+    "Author pure/crypto/type/lint evidence only; no independent review claim.",
+    "No actual container /app optional-TSX invocation or legacy live storage reads exercised; root must integrate and freshly qualify those paths.",
+    "No actual PG/S3/journal publication, deployed-image, scientific, source-rights, physical or production qualification."
+  ],
+  "independentReview": "PENDING_ROOT",
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false,
+  "admission": "UNADMITTED",
+  "artifactSha256": {
+    "/tmp/orphic-storage-inspector-source-freeze.json": "a5601a889e2c51d5c73a5f64174ff6196fb8f9495c962466997a7cbe460550e9",
+    "/tmp/orphic-storage-inspector-red.log": "f1ac7b948ae2290759934498df22cec9edecc4eccb81461debc881bb790c546d",
+    "/tmp/orphic-storage-inspector-final-tests.log": "ed6c14a626d27cc601c10aa4b368b5757b618082180e73eefef6c32515299279",
+    "/tmp/orphic-storage-inspector-final-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-storage-inspector-final-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
