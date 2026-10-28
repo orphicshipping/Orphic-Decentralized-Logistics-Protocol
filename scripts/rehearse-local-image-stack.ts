@@ -152,7 +152,10 @@ try {
   for (const [name, body] of Object.entries(serviceOverrides)) { lines.push(`  ${name}:`); for (const [key, value] of Object.entries(body)) lines.push(`    ${key}: ${JSON.stringify(value)}`); if (['app', 'reviewer', 'twin'].includes(name)) lines.push('    ports: !override []'); }
   lines.push('  minio:', '    ports: !override []', 'secrets:'); for (const name of secretNames) lines.push(`  ${name}:`, `    file: ${JSON.stringify(path.join(secrets, name))}`);
   override = path.join(directory, 'local.override.yml'); await writeFile(override, lines.join('\n') + '\n', { mode: 0o600 });
-  const resolved = await compose(['config', '--format', 'json']); configurationDigest = sha(resolved); const configuration = JSON.parse(resolved);
+  // Inspect every declared binding, including inactive backup/restore profiles.
+  // Execution continues to use only the two explicit rehearsal profiles.
+  const resolved = await command(docker, [...composeArgs([]), '--profile', '*', 'config', '--format', 'json']); configurationDigest = sha(resolved); const configuration = JSON.parse(resolved);
+  evidence.configurationScope = { inspectedProfiles: 'all', executionProfiles: ['local-object-storage', 'local-inspection'], sourceBuiltBindings: Object.keys(RELEASE_SERVICES).length };
   evidence.configuredServiceImages = Object.fromEntries(Object.entries(configuration.services).map(([name, service]: [string, any]) => [name, service.image]));
   for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) assert.equal(configuration.services[name].image, lock.images[image], `Every source-built service must use its locked image: ${name}`);
   for (const runtime of ['node', 'python', 'rust', 'julia']) { const kernel = configuration.services[`kernel-${runtime}`]; assert.equal(kernel.network_mode, 'none'); assert.equal(kernel.secrets, undefined); assert.equal(kernel.read_only, true); assert.equal(kernel.image, lock.images[runtime]); }

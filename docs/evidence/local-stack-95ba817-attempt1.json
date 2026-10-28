@@ -1,0 +1,138 @@
+{
+  "contract": "orphic.local-immutable-image-stack-rehearsal.v2",
+  "generatedAt": "2026-10-28T04:43:13.001Z",
+  "completedAt": "2026-10-28T04:43:16.213Z",
+  "project": "orphic-local-mvrmpjve-6a1c45",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "sourceCustody": {
+    "contract": "orphic.rehearsal-source-custody.v2",
+    "harness": {
+      "root": "/workspace/orphic-release-95ba817",
+      "commit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+      "commonDirectory": "/workspace/orphic-real-time-system/.git"
+    },
+    "application": {
+      "root": "/workspace/orphic-release-95ba817",
+      "commit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+      "commonDirectory": "/workspace/orphic-real-time-system/.git"
+    },
+    "dependencyManifests": {
+      "platform/industrial-data-platform/package.json": "3f3dd6c8ed232d2e16b7b9ec711a267a1dac0babc409a08e5111ba4669b3b309",
+      "platform/industrial-data-platform/package-lock.json": "031b264bfc03446823a791bd0611cad054014f07076488b98f03c0123b831f20"
+    },
+    "applicationInputs": {
+      "operations": {
+        "file": "/workspace/orphic-release-95ba817/platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+        "sha256": "343b71e6cecc7099efb2b900fa3bd124c89ec16777c0e326f42e44a20a36f6bb"
+      },
+      "custody": {
+        "file": "/workspace/orphic-release-95ba817/platform/industrial-data-platform/src/pilot/governed-compute.ts",
+        "sha256": "c07b6f15f92bc198ec9a87fb1c5dfdc4409322a9e48ca70757047ed2715f1cb1"
+      },
+      "approvals": {
+        "file": "/workspace/orphic-release-95ba817/platform/industrial-data-platform/src/pilot/approval.ts",
+        "sha256": "bae1fb15c3c4eb27420c16d3848a95fde4bfd7fce31b322cde101c1532605ad4"
+      },
+      "rehearsal": {
+        "file": "/workspace/orphic-release-95ba817/platform/industrial-data-platform/src/pilot/rehearsal.ts",
+        "sha256": "1d9a7ef29982069f79d039a9f1e5e1c223925619eafc85ea1a44953fc75af116"
+      },
+      "fixtures": {
+        "file": "/workspace/orphic-release-95ba817/platform/industrial-data-platform/tests/catalog-public-fixture.ts",
+        "sha256": "faf195a0f2eca66254c0e6c448a6efcb89b0192560d4ff1a58b6ac85a73bec3d"
+      },
+      "releaseImages": {
+        "file": "/workspace/orphic-release-95ba817/platform/industrial-data-platform/src/pilot/release-readiness.ts",
+        "sha256": "fb111cf9f5b1ce8d589465559b37e9e6e1ab5fdc1bb0a33c37d7ce8d43953d30"
+      }
+    }
+  },
+  "imageLock": {
+    "contract": "pilot.image-lock.v2",
+    "release": "local-95ba817",
+    "generatedAt": "2026-10-28T04:33:36.978Z",
+    "source": {
+      "commit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+      "dirty": false
+    },
+    "images": {
+      "app": "sha256:ff197742a1af272993e0e7794a6a602fa2fa41f84f6f0e59c22156220bbf32dc",
+      "node": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+      "python": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+      "rust": "sha256:58066574355db2abfcf6c7f660c05812dab4308bcf4d39d85a77e0783c6acbd0",
+      "julia": "sha256:1abdfdb7518892028bfd2974b9377aa61d0d37af69911803b7587b98cf096101",
+      "twin": "sha256:7711465d275e68135e3fbf9d0ba33084211890800d56dfbfa8f2d5bfac079aad",
+      "gateway": "sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60"
+    }
+  },
+  "resolvedComposeSha256": "7915dba6211fe2614f331167783dbb7c9e2cccc472621b83bd1f00eace302432",
+  "sourceHashes": {
+    "scripts/rehearse-local-image-stack.ts": "a1e7e423ad6547bcdb32a1e7a2dcef964ee642ee99abec2891a05bba9278b3c1",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs": "4f2fefd7a940696aa97d8d3de2bfb13f80a67ac820139d14e9185d5b43f734d3",
+    "scripts/local-stack-rehearsal/inspect-storage.mjs": "a3925f5252f8a520a4374b907860a3d21bd65f998533c1410044d5d5d80e275e",
+    "scripts/local-stack-rehearsal/tsconfig.json": "24a7c429a455a22ac2eb7fcc0a5e5180dbe190429d7fea30e19a0f45555b9362",
+    "scripts/local-stack-rehearsal/advanced-methods.ts": "6e40258324c0aff87cb7642d57ceab349f59e71a695256b477b13a6c059eecee",
+    "scripts/local-stack-rehearsal/source-custody.ts": "5c40822c4addf2dc212da1285ca429e27e102f95af685a59066d48692297cca4",
+    "platform/industrial-data-platform/src/pilot/release-source.ts": "0734939c6d4ba59780647ac8d7503394e6030a335cbbd1c6ecb99b7533a2a3d0",
+    "platform/industrial-data-platform/src/pilot/release-artifacts.ts": "1d84edab15dc8b526ddd077aae968752f195f6723d689b70cfba262e49e59916",
+    "platform/industrial-data-platform/src/pilot/local-docker.ts": "5d9f7b47b86667c3e270745f5f162e04fe06106c4c9d2679f84a208557af6b85"
+  },
+  "checks": [
+    {
+      "case": "7 physical immutable images match a clean source-bound lock",
+      "result": "passed"
+    }
+  ],
+  "checkCount": 1,
+  "requests": [],
+  "browserVersion": null,
+  "pageErrors": [],
+  "cleanup": {
+    "composeRemoved": true,
+    "privateDirectoryRemoved": true
+  },
+  "composeSourceFile": "/workspace/orphic-release-95ba817/platform/industrial-data-platform/deploy/pilot/compose.yml",
+  "composeSourceSha256": "ca8468db3b377b8529c3e7a9f688781793d9bd571749de260d274cd0b6bf8808",
+  "composeSnapshotSha256": "ca8468db3b377b8529c3e7a9f688781793d9bd571749de260d274cd0b6bf8808",
+  "postgresBindSourceHashes": {
+    "010-runtime-roles.sh": "114839d83b3a5458054b61c48039669aa72f515c1aaefebe11e55294d9174c1c",
+    "healthcheck.sh": "ab48385290d3efef8516c0b2b51f9070b077a472b29819182b976d58859c8591"
+  },
+  "resolvedBaseComposeSha256": "cc8cfd766b6809ff229c7a0b017c4a3c0641e267275e8d67be069108d5b7c59b",
+  "configuredServiceImages": {
+    "app": "sha256:ff197742a1af272993e0e7794a6a602fa2fa41f84f6f0e59c22156220bbf32dc",
+    "journal-init": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "kernel-julia": "sha256:1abdfdb7518892028bfd2974b9377aa61d0d37af69911803b7587b98cf096101",
+    "kernel-node": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "kernel-python": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+    "kernel-rust": "sha256:58066574355db2abfcf6c7f660c05812dab4308bcf4d39d85a77e0783c6acbd0",
+    "kernel-socket-init": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "local-fixture": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "local-inspect": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "minio": "chrislusf/seaweedfs:3.97@sha256:bb05d66d2963b1cc48073190781c3dd29e2c4c88a2ae2986bf58e38c86d89c6e",
+    "minio-init": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "outbox": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "postgres": "postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74",
+    "postgres-role-reconcile": "postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74",
+    "prometheus": "prom/prometheus:v3.7.3@sha256:49214755b6153f90a597adcbff0252cc61069f8ab69ce8411285cd4a560e8038",
+    "reviewer": "sha256:ff197742a1af272993e0e7794a6a602fa2fa41f84f6f0e59c22156220bbf32dc",
+    "twin": "sha256:7711465d275e68135e3fbf9d0ba33084211890800d56dfbfa8f2d5bfac079aad",
+    "twin-auth": "sha256:e0e4e74d31bbb7e8b730c75f0084178a0174ea91bca929799f21400da7cb5e60",
+    "twin-auth-session": "redis:7.4.6-alpine@sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98",
+    "worker-julia": "sha256:1abdfdb7518892028bfd2974b9377aa61d0d37af69911803b7587b98cf096101",
+    "worker-node": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+    "worker-python": "sha256:a70a331a47aa5ef1f194dc52534b16e6e7ba5b399c90efa0d1373c822bc0395b",
+    "worker-rust": "sha256:58066574355db2abfcf6c7f660c05812dab4308bcf4d39d85a77e0783c6acbd0"
+  },
+  "failureServices": {},
+  "sourceUnchangedAtCompletion": true,
+  "result": "failed",
+  "failure": "TypeError: Cannot read properties of undefined (reading 'image')\n    at <anonymous> (/workspace/orphic-release-95ba817/scripts/rehearse-local-image-stack.ts:157:129)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "limits": [
+    "Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification",
+    "Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.",
+    "One operational Node method and six catalog-input methods use actual supervised services; workbench DOM and control-panel export coverage are labelled separately; wider model/hardware qualification is separate",
+    "Synthetic exact-action reviews do not grant production or hardware operating authority",
+    "No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee"
+  ]
+}
