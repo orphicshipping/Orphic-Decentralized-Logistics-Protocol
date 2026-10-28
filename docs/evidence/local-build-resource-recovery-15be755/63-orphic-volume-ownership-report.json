@@ -1,0 +1,941 @@
+{
+  "contract": "orphic.local-volume-read-only-ownership-audit.v1",
+  "result": "OWNERSHIP_UNRESOLVED_PRESERVE_ALL_INACTIVE_VOLUMES",
+  "generatedAt": "2026-10-28T15:51:33.738377+00:00",
+  "positiveRetirementCandidates": [],
+  "counts": {
+    "volumes": 73,
+    "allContainers": 4,
+    "referencedVolumes": 4,
+    "unreferencedVolumes": 69,
+    "inactiveAnonymous": 64,
+    "inactiveGenericCompose": 3,
+    "inactiveUnlabeledExactHistoricalNameMatches": 2
+  },
+  "checks": {
+    "allContainerReferencesInspectedIncludingStopped": true,
+    "containerIdAndVolumeNameSetsStableAtPostflight": true,
+    "inactiveExactDisposableProjectUuidLabels": 0,
+    "volumeContentsRead": false,
+    "dockerMutations": false,
+    "sourceMutations": false,
+    "servicesOrFixturesRun": false
+  },
+  "inactive": [
+    {
+      "name": "0bc2cb0e914c80b6372e84aca13b74811711542a7e32e02ce44dde723389b734",
+      "createdAt": "2026-10-27T22:17:28Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "0e566d0188b0e652f26131d6e18a23b3085557f57aaffc6fa0ab978cc55fd868",
+      "createdAt": "2026-10-27T23:41:07Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "002e128fff040c42a5fcc6c0330b9c96cff0fbd5897f2147c05992a306dcbf24",
+      "createdAt": "2026-10-27T22:28:25Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "3c648cc79862affa46b87e7337643e8138b6c682795cb867fa0925c2b4482d37",
+      "createdAt": "2026-10-27T22:38:57Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "4a62266ef7f1fd1398c1cfd7c4c35b76807948bf778d7cb28c33058fda6721b9",
+      "createdAt": "2026-10-27T22:38:31Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "4b09b62815188c403062d4e9b20ddca2025e2406833a7b6e31c3f54b7534bd70",
+      "createdAt": "2026-10-27T11:25:00Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "4b7649fcd2bee14e7c03ca424d19a2c696be517903eea6bcc729e6e43ccbdf2b",
+      "createdAt": "2026-10-27T22:35:42Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "4cdd954d88b9e4001384e292646ccbf6a1ada3d64d3c5f7da4f96d2c9183b9a2",
+      "createdAt": "2026-10-27T22:37:35Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "4ee5351f4f7b44f7a7c091dd220a0f01f1ce8b04f8819c9b8c2eb03eef5cee15",
+      "createdAt": "2026-10-28T09:10:33Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "4f70e39c6514ef63926c8e01c130c920c02de9d4c643b24181a58cd2a529e5de",
+      "createdAt": "2026-10-28T09:07:33Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "5c4f3ee6394c929433f2eed99c4676f82053d9828d8fce2a0d22fa3f8eebf175",
+      "createdAt": "2026-10-28T06:47:33Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "6c7c2bf9397ba93cd63a54692f2fddd92c42baf7c0e4625a3958e40d26cc7297",
+      "createdAt": "2026-10-27T07:49:20Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "7d91b930227f2546adb6a33f81d1875459d532727c738f7a4c69e864b7e692e4",
+      "createdAt": "2026-10-27T05:20:24Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "7f09bab08ab3b300134d10a75ae4b726a2e6f08477bb693f5fdb41c98477428f",
+      "createdAt": "2026-10-28T09:59:04Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "8b1ac97acbb9a3d6bc7f4e2fb1fd074c44dd86983555ee8e1a376444b432200b",
+      "createdAt": "2026-10-27T22:26:45Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "8b020b0d6f5175faca8ddc71b41d3fbc4430044acd91a8aae5523bc49f0313e8",
+      "createdAt": "2026-10-27T22:26:12Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "9a8f0b7101f19a585bbb8e60f0c8aadfdd47b698a838727f15f4aada522e8abc",
+      "createdAt": "2026-10-28T06:42:08Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "9fb3465d0074775cb53f9213f6367177159cddfbe85c7913897a25c9b97d3890",
+      "createdAt": "2026-10-28T06:59:02Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "10b0b89e881bf70192d476832df7389dca3c2e09636c9fc83c86014ef2948d24",
+      "createdAt": "2026-10-28T09:09:39Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "29f35de0f316581263dcc6e3996a01ac151caf139cf781a564880e46a671fc42",
+      "createdAt": "2026-10-27T22:27:08Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "49c383b6f95daf92533450ad23b8374fd639add8d5ba73f43a45c98c4520a860",
+      "createdAt": "2026-10-27T22:36:17Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "50f5c025f8441f4df5a92d92f7bdc8a2269d992abdcebcf96cc9e15db58eae89",
+      "createdAt": "2026-10-27T22:32:30Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "082d4c35a5f6934e8d9f3f8e272d837ad33b7136909b45627919d636806babe3",
+      "createdAt": "2026-10-28T06:18:04Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "90a41cc70324f5592b03e33e1a5861c6ca935253384374778eeccee3aa6c65b6",
+      "createdAt": "2026-10-27T23:41:44Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "113ea53cb9e82ac24ae8c33111b9c797cd4654feca3e2b4ca607728644f08e68",
+      "createdAt": "2026-10-28T08:45:48Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "532d783576b7fb7c10bb586f44cf2424eb585c49d6347948b32748a0785301ea",
+      "createdAt": "2026-10-27T22:33:44Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "964a9f51bb4f9451a5c542b805227e43c700163ccdcf099ca98284ea7a99b851",
+      "createdAt": "2026-10-27T23:42:35Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "6084c5c302b77ead3376c3af5e3f212c8e7db2d30f7528a63fad8851cdbe36e1",
+      "createdAt": "2026-10-27T07:49:08Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "6187c336fdb4824f1ee69b087599c63b533279e1d7e8aad614d2d6ad87132c2f",
+      "createdAt": "2026-10-27T23:42:00Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "006411d7ce8c2bad96e4cb569eb6062132af299b5d2c6788c26c94618650e3a4",
+      "createdAt": "2026-10-27T23:42:13Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "8363e9f56c66fa07364c95ca2c32763a96b805692f7b6a5106cd9ad8a7400a89",
+      "createdAt": "2026-10-27T22:20:27Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "21929dee0030d20053b0221cba6676ac520d5adb71649b3d3f62cadd4d6480bc",
+      "createdAt": "2026-10-27T22:15:30Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "33764bc075a94f2c9e39a658f6e5cc383f14451f1bacd6713b113fdb87ba8aa0",
+      "createdAt": "2026-10-28T09:06:52Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "38290b0b1f4f5bc34853a7fe43231950ce573ac96d64170306a1fc8f0c19e5c8",
+      "createdAt": "2026-10-28T06:18:07Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "45059f2a1eb9274fa28ed7b42b4a50e4ccf8fa10fb1f36aec6904cb15d290ded",
+      "createdAt": "2026-10-27T22:38:20Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "71760c8dfd978afc77b75ca9f59a3fa6dd7be48b147938f79404a39555b02134",
+      "createdAt": "2026-10-27T22:38:44Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "82393ae1f403ade7832ce3ac2a23820d03dae6af26ff0c0b3349028051863de2",
+      "createdAt": "2026-10-27T22:36:28Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "358991d90ed28bb42c855957804a301545dc527f9e728e7c1617534fd6e82b72",
+      "createdAt": "2026-10-28T10:00:56Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "811468a091f30eabf676a2a12ef7f89648a4c71a901546ce19f557ff440207ce",
+      "createdAt": "2026-10-27T22:19:02Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "1759431e73454306349f659589abf328d7229497f86c75a0d3f62ab4f841556d",
+      "createdAt": "2026-10-27T22:26:55Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "5985124db6689a1e16031d7024c6bd0fa7236cfff1e52eb31e8147ce26abbd35",
+      "createdAt": "2026-10-27T06:10:18Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "74991900e4001a879c1c3a8562a2bd424ee963eada7edb8560a1908b76307299",
+      "createdAt": "2026-10-27T22:30:21Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "86484121faf4d9109378ef79fc6e4b974e964754f271a2c158e1cd87d2d190eb",
+      "createdAt": "2026-10-27T22:16:40Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "a0b6871968da7ffc102396c8ce84565e77374c9faa2ea642b699512abb6fb12e",
+      "createdAt": "2026-10-27T23:42:24Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "a392ecf599cab65c9bbf6b4018e27f3c27da070bc1d08b98fd2aac986567855f",
+      "createdAt": "2026-10-27T07:52:06Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "a3835405c6a76304d7ef93b52f1537c9d2e5f57aa3bfa39bb54d7593cfb7495c",
+      "createdAt": "2026-10-28T07:02:05Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "ab487779c81a853bb55c51bcc598502dabacff737099bbe89d0f45b02b559cc6",
+      "createdAt": "2026-10-27T05:11:05Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "adb7661c8371584a959de044b350a4295e669aa30df3815ed4a2e33e033cd7af",
+      "createdAt": "2026-10-27T22:14:29Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "b1f9d80e1ac75585e3de13e6c831ea102749f0633cf55520842cc484a6a5f14a",
+      "createdAt": "2026-10-27T22:29:02Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "b05c81353b3e74d8e72b322719a5b3c8d3ce2331175e6768e3e2dba7a4a70589",
+      "createdAt": "2026-10-27T06:10:38Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "b9e1defc90dd528278e528ba65ed0e944642f7224a915c16b2cac4379224c702",
+      "createdAt": "2026-10-28T08:46:18Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "bcbdced8b99df39d841b4e573e2fcecd27ad540e322cfc43c4bdf927929e18b3",
+      "createdAt": "2026-10-27T22:13:58Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "c288bf947b83e6af220e2860a432a55af8cb7e7c505d3727cc4c22f0213a3158",
+      "createdAt": "2026-10-27T22:29:14Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "d07a61b1feb50d8b171ac985e818ac20d4399b726936473f53474a6456afcf69",
+      "createdAt": "2026-10-27T06:11:01Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "d24a43ba5d000f33a3167960b0543eb4fa40f7210032a1fc6fce9a61fee4c680",
+      "createdAt": "2026-10-28T06:18:02Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "d4956291d29b44b00d9333bfd2f76a2ce015ba6fad2d9c08f60502b2026d3746",
+      "createdAt": "2026-10-28T06:15:09Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "da614a910dca3cbdef17040e0089e5da1dfdfbf6a0eba390a4c94a77d1740585",
+      "createdAt": "2026-10-27T22:34:53Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "de1f3cf5c9eeb970da9b269bc6cce2efedee7c4ab6e3c924bd9808c9c1a0a465",
+      "createdAt": "2026-10-28T09:08:39Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "e755e504d87ec213f315fe9d8c61f064a7023f8e25ee40fc84bbb924a86fedb0",
+      "createdAt": "2026-10-27T22:36:02Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "ed07334f05d17542ae240d44933d3c76ff3aadf13d97fe6bf3176028093732de",
+      "createdAt": "2026-10-28T09:05:01Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "f3dfdb6d41fd6467ed1188f1c7dcd0e3f8ace5db778d16842cd643b5d5345cb8",
+      "createdAt": "2026-10-27T22:38:06Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "f5e3a558bf16077311422fac88fc1f70b1cc3a9c284652f27d669119de9eabf2",
+      "createdAt": "2026-10-28T08:46:33Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "f9a978dc85b2ef29f4d0742c5fef6c5ad90f53e040849288e489972c7a0f733f",
+      "createdAt": "2026-10-28T06:15:06Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "f63e6691d8b25e0310647b480aa1834ad61834164d99bc73197220748cfc4a1a",
+      "createdAt": "2026-10-28T10:00:34Z",
+      "labels": {
+        "com.docker.volume.anonymous": ""
+      },
+      "containerReferences": [],
+      "classification": "ANONYMOUS_PREEXISTING_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "industrial-data-platform-pilot_minio-data",
+      "createdAt": "2026-10-26T17:08:10Z",
+      "labels": {
+        "com.docker.compose.config-hash": "95149beeb32eb230ce95e23888f46dc7c2c749b4a19854894330cd3bfa590e0e",
+        "com.docker.compose.project": "industrial-data-platform-pilot",
+        "com.docker.compose.version": "2.40.3",
+        "com.docker.compose.volume": "minio-data"
+      },
+      "containerReferences": [],
+      "classification": "GENERIC_PERSISTENT_COMPOSE_PROJECT_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "industrial-data-platform-pilot_pilot-journal",
+      "createdAt": "2026-10-26T17:15:31Z",
+      "labels": {
+        "com.docker.compose.config-hash": "7278f5f9a3f7a4fe34da48a665846ffe3c4356185cf8501b7673e38f019dfa92",
+        "com.docker.compose.project": "industrial-data-platform-pilot",
+        "com.docker.compose.version": "2.40.3",
+        "com.docker.compose.volume": "pilot-journal"
+      },
+      "containerReferences": [],
+      "classification": "GENERIC_PERSISTENT_COMPOSE_PROJECT_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "industrial-data-platform-pilot_postgres-data",
+      "createdAt": "2026-10-26T17:07:57Z",
+      "labels": {
+        "com.docker.compose.config-hash": "7e9ce749505ed1d018450be416f7a6e291dbc18573c89a43d50d5ee34a2fca3d",
+        "com.docker.compose.project": "industrial-data-platform-pilot",
+        "com.docker.compose.version": "2.40.3",
+        "com.docker.compose.volume": "postgres-data"
+      },
+      "containerReferences": [],
+      "classification": "GENERIC_PERSISTENT_COMPOSE_PROJECT_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "orphic-local-mvraut5a-19f442_minio-data",
+      "createdAt": "2026-10-27T23:11:26Z",
+      "labels": null,
+      "containerReferences": [],
+      "classification": "UNLABELED_HISTORICAL_NAME_MATCH_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    },
+    {
+      "name": "orphic-local-mvraut5a-19f442_postgres-data",
+      "createdAt": "2026-10-27T23:11:34Z",
+      "labels": null,
+      "containerReferences": [],
+      "classification": "UNLABELED_HISTORICAL_NAME_MATCH_UNRESOLVED",
+      "preserve": true,
+      "qualifiesForRetirement": false
+    }
+  ],
+  "activeProtected": [
+    {
+      "name": "orphic-read-s3-4bfc45dac9-data",
+      "containerId": "535950797f9ff7245861a1afe5d5fef8f067bbadea6f76fa195522f1bd329c87",
+      "preserve": true
+    },
+    {
+      "name": "orphic-read-pg-4bfc45dac9-data",
+      "containerId": "a9a312f480b94a525195bb3671653d08c8e8d0fec23fa63ec960d8f204e8f9e5",
+      "preserve": true
+    },
+    {
+      "name": "b96de58f4a3377c288aa73f23ca59248ea86e7c03d0d72277eef519fb1eb2dbc",
+      "containerId": "9e3a25c9d6a389e59cdb5072e5f615d416ef06c0a584b42be8a1f1dc6503a1b8",
+      "preserve": true
+    },
+    {
+      "name": "7899b9069870cb9cfad1814fcb96e372af145df694d399aee425170e8715727c",
+      "containerId": "4c7ed491921e85f1e3c62e663bff7ca979ba0ea0f04c5515e0cf29bb9f88451f",
+      "preserve": true
+    }
+  ],
+  "historicalNameMatchesInsufficient": [
+    {
+      "name": "orphic-local-mvraut5a-19f442_minio-data",
+      "createdAt": "2026-10-27T23:11:26Z",
+      "labels": null,
+      "currentContainerReferences": [],
+      "historicalProject": "orphic-local-mvraut5a-19f442",
+      "historicalSourceCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+      "historicalReportCompletedAt": "2026-10-27T23:11:25.073Z",
+      "historicalCleanup": {
+        "composeRemoved": true,
+        "privateDirectoryRemoved": true
+      },
+      "exactNameInHistoricalCreationOutput": true,
+      "qualifyingOwnershipProof": false,
+      "reason": "No actual project UUID label/current creation receipt; current CreatedAt follows report completion and claimed cleanup. Same-name/current incarnation or late creation ownership is unresolved; timestamps/prefix/name alone cannot prove it."
+    },
+    {
+      "name": "orphic-local-mvraut5a-19f442_postgres-data",
+      "createdAt": "2026-10-27T23:11:34Z",
+      "labels": null,
+      "currentContainerReferences": [],
+      "historicalProject": "orphic-local-mvraut5a-19f442",
+      "historicalSourceCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+      "historicalReportCompletedAt": "2026-10-27T23:11:25.073Z",
+      "historicalCleanup": {
+        "composeRemoved": true,
+        "privateDirectoryRemoved": true
+      },
+      "exactNameInHistoricalCreationOutput": true,
+      "qualifyingOwnershipProof": false,
+      "reason": "No actual project UUID label/current creation receipt; current CreatedAt follows report completion and claimed cleanup. Same-name/current incarnation or late creation ownership is unresolved; timestamps/prefix/name alone cannot prove it."
+    }
+  ],
+  "retainedBaselineCorroboration": {
+    "path": "/workspace/orphic-real-time-system/platform/industrial-data-platform/deploy/pilot/services/evidence/auth-followup/auth-volume-lifecycle.json",
+    "sha256": "6304ef84701e6caa79d329144d6c5ae536e6db7326be6f0995d97983a07f553a",
+    "committedBlobMatches": true,
+    "contract": "orphic.owned-service-verifier-volume-lifecycle.v1",
+    "scope": "Only owned ephemeral verifier containers; no historical/shared volume removal or prune.",
+    "beforeCount": 73,
+    "afterCount": 73,
+    "added": [],
+    "removed": [],
+    "all73CurrentVolumesExactlyMatchBeforeAndAfterSets": true,
+    "meaning": "Auxiliary service verifier explicitly treated these73as pre-existing preserved baseline, not owned disposable volumes. Exact names in before/after lists establish prior preservation, not deletion authority."
+  },
+  "searchScope": {
+    "boundedPrimaryEvidenceAndTmpFiles": 1661,
+    "additionalCommittedAuxiliaryServiceAndGatewayJsonFiles": 58,
+    "additionalVolumeMentions": "276 matches across mirrored baseline records, exclusively before/after fields; no owned-volume creation/retirement linkage found.",
+    "all69InactiveNamesSearchedInPrimaryEvidenceAndTmp": true,
+    "primaryEvidenceAndTmpNameHits": "Only exact2historical name-matched orphan candidates plus3generic configured persistent volume names; no anonymous inactive ID ownership linkage found."
+  },
+  "decision": "No inactive volume satisfies both positive current ownership/project binding and no-container-reference criteria. All69inactive volumes and all4active volumes remain untouched. Generated/hash names, historical name matches, inactivity, age and Docker reclaimable size are insufficient.",
+  "limitations": [
+    "Read-only metadata snapshots are temporal; any later action would need separate exact ownership evidence and authorization.",
+    "Two historical name matches may be late leftover creations from failed cleanup, but no such provenance is inferred. Their current labels and incarnation cannot be bound conclusively to the retired run.",
+    "No volume/data inspection, filesystem traversal beneath volume mountpoints, deletion, prune, container/service mutation or new fixture run occurred."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-volume-ownership-list.jsonl",
+      "sha256": "908375fd9be2ec9fb7c78f000974d8abd562ee18263bc84e8d664af9815260a2",
+      "bytes": 24776
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-inspect.json",
+      "sha256": "e5abd7e96e72f44d12f84b6336f077f980e9e85a4f501b0a873383778bc2c449",
+      "bytes": 27655
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-container-references.json",
+      "sha256": "807ff0bd688a6e3c28289c9b0e80e9b5d5629e16363f824f6924f410c92c74e7",
+      "bytes": 3648
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-name-search.json",
+      "sha256": "0c3026fda716eb98ff639542e0b4868ac2d684ec23d1f00b5e77d31056f9d8d8",
+      "bytes": 2609
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-additional-source-search.json",
+      "sha256": "fed8a3c429a247d317587baff95c365bcb2138fa8318f857ee7d852b3e8fcd08",
+      "bytes": 109936
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.json",
+      "sha256": "98e377de77d65a63ddfb02789c8373869b57a6810f0a084d34c41532735e29f5",
+      "bytes": 4576
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.log",
+      "sha256": "4ba2e780b57735be00c4cfa3db93737e96ed780aad0aedd356a104422c80eda0",
+      "bytes": 1705
+    },
+    {
+      "path": "/workspace/orphic-real-time-system/platform/industrial-data-platform/deploy/pilot/services/evidence/auth-followup/auth-volume-lifecycle.json",
+      "sha256": "6304ef84701e6caa79d329144d6c5ae536e6db7326be6f0995d97983a07f553a",
+      "bytes": 13385
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-all-inactive-name-search.json",
+      "sha256": "476db1add26bade18302b2766f04b750b916713d686e2e063e1c2550d55bcd60",
+      "bytes": 769
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-generic-project-config-witness.json",
+      "sha256": "8f2be2dfdc51de5ac3d9da8bd55b5f9fc3f4317064406f4d4a55ccf4848288c0",
+      "bytes": 674
+    }
+  ],
+  "genericPersistentProjectWitness": {
+    "sourcePath": "/tmp/orphic-release-95ba817-all-profile-config.json",
+    "sourceSha256": "47e2ed510285df98925c4180e80ec2246b8c386d47782e9e32323d8bafa22bde",
+    "projectName": "industrial-data-platform-pilot",
+    "configuredNamedVolumes": {
+      "minio-data": {
+        "name": "industrial-data-platform-pilot_minio-data"
+      },
+      "pilot-journal": {
+        "name": "industrial-data-platform-pilot_pilot-journal"
+      },
+      "postgres-data": {
+        "name": "industrial-data-platform-pilot_postgres-data"
+      }
+    },
+    "meaning": "Default configured project/persistent-volume names, without an exact disposable rehearsal UUID or cleanup ownership link; not deletion authority."
+  }
+}
