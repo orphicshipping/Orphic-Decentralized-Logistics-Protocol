@@ -1,0 +1,38 @@
+✖ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (923.175385ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1624.525086
+
+✖ failing tests:
+
+test at tests/scaling.test.ts:2:35828
+✖ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (923.175385ms)
+  error: update or delete on table "compute_job" violates foreign key constraint "compute_attempt_event_job_id_fkey" on table "compute_attempt_event"
+      at /tmp/orphic-backend-cache-20261028/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/workspace/orphic-compute-attempts/platform/industrial-data-platform/tests/scaling.test.ts:1013:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 367,
+    severity: 'ERROR',
+    code: '23503',
+    detail: 'Key (id)=(pg-catalog-scope) is still referenced from table "compute_attempt_event".',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'scale_runtime',
+    table: 'compute_attempt_event',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'compute_attempt_event_job_id_fkey',
+    file: 'ri_triggers.c',
+    line: '2621',
+    routine: 'ri_ReportViolation'
+  }

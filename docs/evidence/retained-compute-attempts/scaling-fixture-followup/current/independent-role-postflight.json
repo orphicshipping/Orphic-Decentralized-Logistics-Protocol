@@ -1,0 +1,8 @@
+{
+  "contract": "pilot.scaling-fixture-independent-role-postflight.v1",
+  "runtimeRoles": 9,
+  "privilegedFlagsAbsent": true,
+  "runtimeMemberships": 0,
+  "passwordPreservation": "asserted by the executed test against its pre-run digests; no password values emitted",
+  "result": "passed"
+}

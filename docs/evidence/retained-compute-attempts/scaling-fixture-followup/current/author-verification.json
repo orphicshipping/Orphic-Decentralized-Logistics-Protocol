@@ -1,0 +1,96 @@
+{
+  "contract": "pilot.scaling-attempt-fixture-author-verification.v1",
+  "recordedAt": "2026-10-28T09:55:44.893058+00:00",
+  "baseCommit": "74101386b8530ebd550a381dc3be50d74dd5d039",
+  "sourceFreezeSha256": "1d021996b356ce9839087f9647a9c49332f106649747bad1857120f5a676859a",
+  "changedTestSha256": "b78755769fc164be2c694b9ae904655ba9e55491aa922ec37127ca0b048d8321",
+  "priorReviewedFilesUnchanged": 14,
+  "productionSourceChanged": false,
+  "problem": "Broad native scaling regression tried to delete a leased fixture job after schema0012 retained its immutable attempt. The FK correctly refused deletion; this was a test lifecycle defect.",
+  "reproduction": {
+    "isolatedPostgresCase": "failed as expected with SQLSTATE23503 compute_attempt_event_job_id_fkey on pg-catalog-scope",
+    "rootMergedRun": {
+      "passed": 21,
+      "failed": 1,
+      "skipped": 0,
+      "durationMs": 172475.284049,
+      "classification": "historical failed merged test run; passing acquisition/workflow slices do not make the whole run pass"
+    }
+  },
+  "changes": [
+    "Run the broad PostgreSQL case inside its own generated disposable database, including all runtime login connections.",
+    "Retire seven fixture jobs through actual installer cancellation; assert previously retained attempt rows and cost rows are preserved, and live leases gain a cancelled terminal event.",
+    "Use the configured runtime credential without rotating shared passwords.",
+    "Generate the migration delegate role and restore bounded shared role flag changes even if a later assertion fails; verify password digests remain unchanged without printing them.",
+    "Keep intentional missing-cost reservation negative mutation and unleased frozen-legacy deletion distinct from fixture retirement."
+  ],
+  "verification": {
+    "fullAffectedScalingSuite": {
+      "command": "node --import tsx --test --test-concurrency=1 tests/scaling.test.ts",
+      "nativeFixtureVariablesLoadedSilently": true,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3939.929306,
+      "postgresCaseDurationMs": 2723.427532,
+      "retiredFixtureJobs": 7
+    },
+    "typeScript": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    "eslint": {
+      "command": "npx eslint tests/scaling.test.ts --max-warnings=0",
+      "exitCode": 0
+    },
+    "diffWhitespace": {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  },
+  "resourceCleanup": {
+    "ownedDatabaseRemovedAndAbsenceChecked": true,
+    "sharedRuntimeCredentialsChanged": false,
+    "sharedDatabaseSlotReleased": true
+  },
+  "scopeLimits": [
+    "Test-only follow-up; no production FK, trigger, custody table or write privileges changed.",
+    "This passing focused suite does not replace a fresh complete merged release verification.",
+    "Original independent attempt feature proof remains retained unchanged as historical source basis; its old scaling-test hash is superseded only by this reviewed test-only increment.",
+    "No Docker, GPU, external provider, physical action or production qualification."
+  ],
+  "artifacts": [
+    {
+      "originalArtifact": "/tmp/orphic-attempt-merged-native-verification.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/historical/merged-native-suite-fk-failure.log",
+      "sha256": "9671ff72c5f397a82cebfe29ac5e4af0f4374eedc17cd1b5f4c340794793bbfd",
+      "classification": "historical"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-reproduction.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/historical/isolated-scaling-fk-reproduction.log",
+      "sha256": "c596a7ce834d1c49e2756806079ae4b94e85179206cee773b47fe91daf741b58",
+      "classification": "historical"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-native.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/author-native-scaling.log",
+      "sha256": "d46ed0084e2d2702e370a2fa3d2fc3ef2c9214b220440afc707cdb707c7bbe00",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-tsc.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/author-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    },
+    {
+      "originalArtifact": "/tmp/orphic-scaling-attempt-cleanup-eslint.log",
+      "retainedArtifact": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/current/author-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "current"
+    }
+  ],
+  "production": "NO-GO",
+  "admission": "UNADMITTED"
+}

@@ -1,0 +1,7 @@
+# Scaling fixture lifecycle follow-up
+
+This test-only increment repairs the broad PostgreSQL scaling fixture after immutable attempt custody correctly refused deleting a leased fixture job. `current/` contains the new source freeze and passing author checks. `historical/` preserves the root merged failure and the isolated reproduction; neither is passing overall evidence. The original feature review and its source hashes remain unchanged in the parent evidence directory. Only `tests/scaling.test.ts` changes; the other 14 previously reviewed files retain their exact bytes.
+
+The repaired test uses owned disposable databases and actual installer cancellation. It preserves retained jobs, attempt history and reservations, uses configured service credentials without rotating them, and restores its bounded global role hardening probes. Full affected scaling verification passed 15/15 with actual PostgreSQL variables and zero skips. Fresh complete merged release verification remains separate. Production remains **NO-GO**.
+
+Independent review also passed the same frozen test: 15/15 native scaling tests, zero skips; TypeScript and focused lint passed. A separate role postflight confirmed all nine runtime roles retained canonical flags and zero memberships. The exact final independent review is retained at `current/independent-review.json` (SHA-256 `18923cb42104125b004c04af4ac27dc19526b918f6b7524173d5c7c6d57248e3`). `inventory.json` maps all retained original logs and source-proof records to their hashes.
