@@ -1,0 +1,464 @@
+{
+  "contract": "orphic.optimized-gateway-independent-reproduction.v1",
+  "sourceCommit": "0c1898060ce6b151a267c029a1c243d17e5c5c2d",
+  "sourceFile": "scripts/verify-instrument-gateway.py",
+  "sourceSha256": "61ecdf294190bff926783634c29687b9b3c5285ab26a236d179808db464491b8",
+  "hostPython": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "assertStatementsInScript": 39,
+  "fragmentLines": [
+    56,
+    69
+  ],
+  "cases": [
+    {
+      "case": "valid-control",
+      "mode": "normal",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": false,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "valid-control",
+      "mode": "cli-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": false,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "valid-control",
+      "mode": "environment-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": false,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "exposed-api",
+      "mode": "normal",
+      "exitCode": 1,
+      "sourceCasesMarkedPassed": 0,
+      "incorrectPass": false,
+      "receipt": null,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError: ('app', [{'host_ip': '0.0.0.0', 'target': 4317, 'published': '4317'}])\n"
+    },
+    {
+      "case": "exposed-api",
+      "mode": "cli-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "exposed-api",
+      "mode": "environment-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "fixture-api-enabled",
+      "mode": "normal",
+      "exitCode": 1,
+      "sourceCasesMarkedPassed": 0,
+      "incorrectPass": false,
+      "receipt": null,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError: app\n"
+    },
+    {
+      "case": "fixture-api-enabled",
+      "mode": "cli-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "fixture-api-enabled",
+      "mode": "environment-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "reviewer-app-secret",
+      "mode": "normal",
+      "exitCode": 1,
+      "sourceCasesMarkedPassed": 0,
+      "incorrectPass": false,
+      "receipt": null,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: ['postgres_url']\n"
+    },
+    {
+      "case": "reviewer-app-secret",
+      "mode": "cli-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "reviewer-app-secret",
+      "mode": "environment-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "reviewer-object-credentials",
+      "mode": "normal",
+      "exitCode": 1,
+      "sourceCasesMarkedPassed": 0,
+      "incorrectPass": false,
+      "receipt": null,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 15, in <module>\nAssertionError\n"
+    },
+    {
+      "case": "reviewer-object-credentials",
+      "mode": "cli-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "case": "reviewer-object-credentials",
+      "mode": "environment-optimized",
+      "exitCode": 0,
+      "sourceCasesMarkedPassed": 3,
+      "incorrectPass": true,
+      "receipt": {
+        "cases": [
+          {
+            "case": "app normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "reviewer normalized Compose binds loopback with fixture fence",
+            "result": "passed"
+          },
+          {
+            "case": "normalized reviewer has no app or object credentials",
+            "result": "passed"
+          }
+        ],
+        "deploymentBoundary": {
+          "app": {
+            "hostIp": "127.0.0.1",
+            "port": 4317,
+            "fixtureApisDisabled": true
+          },
+          "reviewer": {
+            "hostIp": "127.0.0.1",
+            "port": 4318,
+            "fixtureApisDisabled": true,
+            "soleSecret": "postgres_reviewer_url"
+          }
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "result": "REPRODUCED_OPTIMIZED_ACCEPTANCE_GATE_BYPASS",
+  "limits": [
+    "Exact source normalized-Compose acceptance fragment executed on private dictionaries; whole Docker/Nginx harness not executed.",
+    "No Docker, network, services, native scientific provider, GPU or physical action occurred.",
+    "This is an engineering qualification-harness false-pass risk, not an implemented gateway authorization bypass.",
+    "Current canonical SDK/runtime/build-source validators examined use explicit exceptions; this finding is not generalized to them."
+  ]
+}

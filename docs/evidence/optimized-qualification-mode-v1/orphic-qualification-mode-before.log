@@ -1,0 +1,45 @@
+test_cli_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_cli_optimization_refuses_before_side_effects) ... 
+  test_cli_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_cli_optimization_refuses_before_side_effects) (option='-O') ... FAIL
+  test_cli_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_cli_optimization_refuses_before_side_effects) (option='-OO') ... FAIL
+test_environment_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_environment_optimization_refuses_before_side_effects) ... 
+  test_environment_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_environment_optimization_refuses_before_side_effects) (value='1') ... FAIL
+  test_environment_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_environment_optimization_refuses_before_side_effects) (value='2') ... FAIL
+test_ordinary_cli_help_is_preserved_without_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_ordinary_cli_help_is_preserved_without_side_effects) ... ok
+test_ordinary_execution_still_reaches_existing_preflight (test_qualification_execution_mode.QualificationExecutionModeTests.test_ordinary_execution_still_reaches_existing_preflight) ... ok
+
+======================================================================
+FAIL: test_cli_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_cli_optimization_refuses_before_side_effects) (option='-O')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/orphic-qualification-before-r5is_95a/scripts/tests/test_qualification_execution_mode.py", line 36, in test_cli_optimization_refuses_before_side_effects
+    self.assertIn("requires assertions", result.stderr)
+AssertionError: 'requires assertions' not found in 'Traceback (most recent call last):\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 385, in <module>\n    main()\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 40, in main\n    run("info", "--format", "{{.ServerVersion}}")\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 38, in run\n    return subprocess.run(docker + list(parts), env=env, text=True, capture_output=True, check=check).stdout.strip()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command \'[\'docker\', \'--host=unix:///var/run/docker.sock\', \'info\', \'--format\', \'{{.ServerVersion}}\']\' returned non-zero exit status 91.\n'
+
+======================================================================
+FAIL: test_cli_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_cli_optimization_refuses_before_side_effects) (option='-OO')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/orphic-qualification-before-r5is_95a/scripts/tests/test_qualification_execution_mode.py", line 36, in test_cli_optimization_refuses_before_side_effects
+    self.assertIn("requires assertions", result.stderr)
+AssertionError: 'requires assertions' not found in 'Traceback (most recent call last):\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 385, in <module>\n    main()\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 40, in main\n    run("info", "--format", "{{.ServerVersion}}")\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 38, in run\n    return subprocess.run(docker + list(parts), env=env, text=True, capture_output=True, check=check).stdout.strip()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command \'[\'docker\', \'--host=unix:///var/run/docker.sock\', \'info\', \'--format\', \'{{.ServerVersion}}\']\' returned non-zero exit status 91.\n'
+
+======================================================================
+FAIL: test_environment_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_environment_optimization_refuses_before_side_effects) (value='1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/orphic-qualification-before-r5is_95a/scripts/tests/test_qualification_execution_mode.py", line 46, in test_environment_optimization_refuses_before_side_effects
+    self.assertIn("requires assertions", result.stderr)
+AssertionError: 'requires assertions' not found in 'Traceback (most recent call last):\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 385, in <module>\n    main()\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 40, in main\n    run("info", "--format", "{{.ServerVersion}}")\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 38, in run\n    return subprocess.run(docker + list(parts), env=env, text=True, capture_output=True, check=check).stdout.strip()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command \'[\'docker\', \'--host=unix:///var/run/docker.sock\', \'info\', \'--format\', \'{{.ServerVersion}}\']\' returned non-zero exit status 91.\n'
+
+======================================================================
+FAIL: test_environment_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_environment_optimization_refuses_before_side_effects) (value='2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/orphic-qualification-before-r5is_95a/scripts/tests/test_qualification_execution_mode.py", line 46, in test_environment_optimization_refuses_before_side_effects
+    self.assertIn("requires assertions", result.stderr)
+AssertionError: 'requires assertions' not found in 'Traceback (most recent call last):\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 385, in <module>\n    main()\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 40, in main\n    run("info", "--format", "{{.ServerVersion}}")\n  File "/tmp/orphic-qualification-before-r5is_95a/scripts/verify-instrument-gateway.py", line 38, in run\n    return subprocess.run(docker + list(parts), env=env, text=True, capture_output=True, check=check).stdout.strip()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command \'[\'docker\', \'--host=unix:///var/run/docker.sock\', \'info\', \'--format\', \'{{.ServerVersion}}\']\' returned non-zero exit status 91.\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.812s
+
+FAILED (failures=4)

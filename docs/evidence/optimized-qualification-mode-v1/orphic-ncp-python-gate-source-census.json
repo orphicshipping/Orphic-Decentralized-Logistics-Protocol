@@ -1,0 +1,218 @@
+{
+  "contract": "orphic.shipped-python-qualification-assert-census.v1",
+  "sourceCommit": "0c1898060ce6b151a267c029a1c243d17e5c5c2d",
+  "scope": "Tracked Python entrypoints excluding test modules, retained evidence, vendor and historical scientific donor assets. This census does not establish reachability/execution for every helper.",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/ensure-gateway-build.py",
+      "sha256": "139ed4df657cd0097d8f458ecdde3e6c969491a14104a766e4d92f00b881b68a",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/bounded-image-copy.py",
+      "sha256": "d65c36b2e8618fbf0193979760eb2b4e21d81418fdd323b9c2e79d0a997d8f32",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/collect-go-licenses.py",
+      "sha256": "5a08ea99a3d7c4ccb1b8542c56ab54375129f58de8a2f865f32f0f129d6ad7ea",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/ensure-go-sdk.py",
+      "sha256": "98cc716f900ac4bcb38829f50cc8afcf5e72328992ea80c7d2ed08351e45e2ba",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/ensure-health-compiler.py",
+      "sha256": "3f879ec8880a4cf04aa4cdccaf4291be3bb5f2f3a3217f3dec604dcb9fdf2ddf",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/ensure-http-probe.py",
+      "sha256": "51b153662edc23ce6d387a3a79b6b73ff6bb795ac0904ef3088d1aa458baee58",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/ensure-seaweed-build.py",
+      "sha256": "ad996ef92ef6b0d0d688b5bff91c38780d0c60d7cc04bd6d17dd2f033fb61288",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/ensure-seaweed-source.py",
+      "sha256": "b786bd5b6f4e7bc5059c93bcfa6ca98437e8c770e8fa7d26553d5b67bd18a517",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/python/__init__.py",
+      "sha256": "ec9725539bb49bb1736c59c7e89016fd98ca3b16d5bd31c49d12e4a3647eea3b",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/python/stac_observation.py",
+      "sha256": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/python/terminal_event_simulation.py",
+      "sha256": "6be8fc742e93fa25aeec2c23b06fd2ff54966d68382383362b34ee9dab0c664d",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/restore_e27.py",
+      "sha256": "7dd742fae4e52f02556b4f88b336b4bee2e182ca5a13964ee72122aa97a74924",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/restore_wls_assets.py",
+      "sha256": "ee17007c6449076cae6d8d88708fef63ae3f9c6a96bb0a7e56850994547a9eb2",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/fetch-spatial-artifacts.py",
+      "sha256": "5035a355e275842d6662741ce4a2cff5ba326b62963312ce1dcf3c617ba6726f",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/prepare-pilot-python-runtime.py",
+      "sha256": "0ff663067248590d560aad37f2a7f204a001339467bb24ac9fd0c718dfc720ae",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/tools/build_spatial_dependencies.py",
+      "sha256": "a00c60e9238ed0cf3cb491e8ce4fb555db502b1895cc7953610fe88e056634d2",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "platform/industrial-data-platform/tools/fetch_spatial_dependencies.py",
+      "sha256": "f125386c45d08048f4ac74d0fd2fc705bc04f9d01e4d103d1b5c24fda9a2acf9",
+      "assertCount": 0,
+      "assertLines": []
+    },
+    {
+      "path": "scripts/verify-instrument-gateway.py",
+      "sha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1",
+      "assertCount": 39,
+      "assertLines": [
+        70,
+        71,
+        64,
+        65,
+        66,
+        200,
+        269,
+        278,
+        309,
+        347,
+        203,
+        215,
+        221,
+        222,
+        223,
+        224,
+        225,
+        233,
+        234,
+        235,
+        239,
+        248,
+        262,
+        267,
+        272,
+        284,
+        303,
+        325,
+        354,
+        355,
+        356,
+        357,
+        359,
+        363,
+        364,
+        229,
+        238,
+        241,
+        247
+      ]
+    }
+  ],
+  "excluded": [
+    "docs/evidence/bounded-build-post-success-reclaim-v1/03-orphic-15be755-r2-controller-author-tests.py",
+    "docs/evidence/bounded-build-post-success-reclaim-v1/08-orphic-budget-build-max-template-independent-probe.py",
+    "docs/evidence/bounded-build-post-success-reclaim-v1/12-orphic-budget-build-max-template-tests.py",
+    "docs/evidence/controller-port-integration-v1/artifacts/10-orphic-controller-port-coupling-probe.py",
+    "docs/evidence/julia-build-transient-trust-independent-v1/10-orphic-julia-build-trust-write-independent-review.py",
+    "docs/evidence/julia-guardian-reuse-independent-v1/05-orphic-julia-guardian-independent-source-compare.py",
+    "docs/evidence/local-build-resource-recovery-15be755/00-orphic-15be755-apply-prototype-cache-retirement.py",
+    "docs/evidence/local-build-resource-recovery-15be755/07-orphic-15be755-cache-transition-apply-pure-test.py",
+    "docs/evidence/local-build-resource-recovery-15be755/13-orphic-15be755-cache-transition-independent-probe.py",
+    "docs/evidence/local-build-resource-recovery-15be755/23-orphic-15be755-r2-controller-author-tests.py",
+    "docs/evidence/local-build-resource-recovery-15be755/25-orphic-15be755-r2-controller-independent-tests.py",
+    "docs/evidence/local-build-resource-recovery-15be755/27-orphic-15be755-r2-controller-state-coupling-test.py",
+    "docs/evidence/local-build-resource-recovery-15be755/41-orphic-offload-inactive-sources.py",
+    "docs/evidence/local-release-v3-review/release/artifacts/01-orphic-release-current-builder-probe.py",
+    "docs/evidence/local-release-v3-review/release/artifacts/12-orphic-release-secret-fixed-probe.py",
+    "docs/evidence/local-vfs-build-controller-15be755/01-orphic-15be755-controller-independent-source-probe.py",
+    "docs/evidence/local-vfs-build-controller-15be755/04-orphic-15be755-controller-independent-tests.py",
+    "docs/evidence/local-vfs-build-controller-15be755/08-orphic-15be755-build-controller-tests.py",
+    "docs/evidence/local-vfs-build-controller-15be755/11-orphic-budget-build-controller-test.py",
+    "docs/evidence/local-vfs-build-controller-v1/review/orphic-budget-build-controller-initial.py",
+    "docs/evidence/local-vfs-build-controller-v1/review/orphic-budget-build-controller-test.py",
+    "docs/evidence/local-vfs-build-controller-v1/review/orphic-budget-build-independent-lifecycle-probe.py",
+    "docs/evidence/local-vfs-build-controller-v1/review/orphic-budget-build-independent-tests.py",
+    "docs/evidence/node-supervisor-boundary-independent-v1/06-orphic-node-supervisor-independent-source-check.py",
+    "docs/evidence/producer-command-lifecycle-independent-v1/12-orphic-write-owned-lifecycle-review.py",
+    "docs/evidence/source-7b9a836-build-epoch-selection/01-orphic-select-fresh-build-epoch.py",
+    "docs/evidence/source-7b9a836-build-epoch-selection/09-controller-tests.py",
+    "docs/evidence/source-7b9a836-build-epoch-selection/11-orphic-7b9a836-selected-epoch-independent-check.py",
+    "docs/evidence/source-7b9a836-build-epoch-selection/14-orphic-7b9a836-selected-controller-refusals.py",
+    "docs/evidence/source-7b9a836-build-failure/04-orphic-7b9a836-retire-incomplete-build.py",
+    "docs/evidence/source-fbd99ec-build-epoch-selection/01-selector.py",
+    "docs/evidence/source-fbd99ec-build-epoch-selection/03-reviewed-template.py",
+    "docs/evidence/source-fbd99ec-build-epoch-selection/06-selected-controller.py",
+    "docs/evidence/source-fbd99ec-build-epoch-selection/09-generated-controller-tests.py",
+    "docs/evidence/source-fbd99ec-build-epoch-selection/11-independent-check.py",
+    "docs/evidence/source-fbd99ec-build-epoch-selection/14-independent-refusals.py",
+    "platform/industrial-data-platform/assets-08-parts/restore_wls_md_parts.py",
+    "platform/industrial-data-platform/deploy/pilot/gateway/evidence/author/qualify.py",
+    "platform/industrial-data-platform/deploy/pilot/gateway/evidence/author/scan.py",
+    "platform/industrial-data-platform/deploy/pilot/gateway/test_gateway_build.py",
+    "platform/industrial-data-platform/deploy/pilot/services/evidence/auth-followup/auth-lifecycle-profiles.py",
+    "platform/industrial-data-platform/deploy/pilot/services/evidence/auth-followup/orphic-auth-independent-probe.py",
+    "platform/industrial-data-platform/deploy/pilot/services/test_health.py",
+    "platform/industrial-data-platform/deploy/pilot/services/test_health_compiler.py",
+    "platform/industrial-data-platform/deploy/pilot/services/test_image_copy.py",
+    "platform/industrial-data-platform/deploy/pilot/services/test_licenses.py",
+    "platform/industrial-data-platform/deploy/pilot/services/test_sdk.py",
+    "platform/industrial-data-platform/deploy/pilot/services/test_seaweed_build.py",
+    "platform/industrial-data-platform/deploy/pilot/services/test_seaweed_source.py",
+    "platform/industrial-data-platform/docs/evidence/julia-vfs-packaging-v1/review/orphic-julia-vfs-independent-source-probe.py",
+    "platform/industrial-data-platform/docs/evidence/node-supervisor-boundary-v1/author/orphic-node-supervisor-source-comparison.py",
+    "platform/industrial-data-platform/python/tests/test_runtime_bundle.py",
+    "platform/industrial-data-platform/python/tests/test_stac_observation.py",
+    "platform/industrial-data-platform/wls-scientific-assets-08/eop/eop_extract.py",
+    "platform/industrial-data-platform/wls-scientific-assets-08/eop/test_eop_extract.py",
+    "platform/industrial-data-platform/wls-scientific-assets-08/fetch_spatial_dependencies.py",
+    "platform/industrial-data-platform/wls-scientific-assets-08/sofa/build_and_check.py",
+    "platform/industrial-data-platform/wls-scientific-assets-08/sofa/test_guardrails.py"
+  ],
+  "assertBearingEntrypoints": [
+    "scripts/verify-instrument-gateway.py"
+  ]
+}

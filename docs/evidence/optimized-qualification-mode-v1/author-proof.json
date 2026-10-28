@@ -1,0 +1,103 @@
+{
+  "contract": "orphic.optimized-qualification-author-proof.v1",
+  "generatedAt": "2026-10-28T17:39:13.920214+00:00",
+  "baseCommit": "0c1898060ce6b151a267c029a1c243d17e5c5c2d",
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 4092,
+      "sha256": "769bbcfc6fd7d449ffbb88210ffb06cc1b2e493e4c51bf9f1869b703af98d7e6"
+    },
+    {
+      "path": "scripts/verify-instrument-gateway.py",
+      "bytes": 29049,
+      "sha256": "57cbf6cfe0f487bf5a7ac0c661b628fba64300f5a018c24abbe5ba8bac4a67e1"
+    },
+    {
+      "path": "scripts/tests/test_qualification_execution_mode.py",
+      "bytes": 4036,
+      "sha256": "385c543ee6d4bc151c47a7b8772c2c47d3b7c9e2a79948a835251d247891b122"
+    }
+  ],
+  "finding": "The normalized-Compose acceptance fragment appended passing cases for four unsafe configurations under Python optimization; the actual whole Docker harness was not run.",
+  "reproduction": {
+    "sourceAssertions": 39,
+    "privateVectors": 15,
+    "incorrectOptimizedGatePasses": 8
+  },
+  "fix": "Explicit first-main guard rejects interpreter or compiled-code optimization before Docker/HTTP/resource or receipt side effects.",
+  "validation": {
+    "baselineRegression": "Four optimization subcases failed against the baseline source.",
+    "initialFixRegression": "A sys.flags-only guard failed the independently optimized-code case; retained failure demonstrates why __debug__ is also required.",
+    "newTests": 5,
+    "newInvocationVectors": 7,
+    "normalRunner": "5 passed/0 failed/0 skipped",
+    "optimizedRunner": "5 passed/0 failed/0 skipped",
+    "ci": "Existing pinned Python CI step runs the same dependency-free unittest suite; hosted CI was not executed here.",
+    "sourceCensus": "18 shipped non-test/non-vendor/non-evidence Python entrypoints examined; only this harness contains assert acceptance.",
+    "embeddedChildren": "No embedded Python subprocess assertion program exists in this harness. Its subprocesses are Docker commands/wget; runtime/build validators examined use explicit raises."
+  },
+  "limits": [
+    "No Docker, HTTP/network/provider, database/object service, native scientific worker, GPU or physical action executed.",
+    "Private fake-Docker executable is a tripwire only; no daemon command executed.",
+    "This fixes a qualification-harness false-pass risk, not a gateway authorization bypass or a claim that the whole application is qualified.",
+    "No numerical/model algorithms, user-facing gateway configuration, evidence/approval authority or physical-action permissions changed."
+  ],
+  "productionAuthorized": false,
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-ncp-optimized-gateway-probe.py",
+      "retained": "orphic-ncp-optimized-gateway-probe.py",
+      "bytes": 4080,
+      "sha256": "26dc24ae2a0c933219f648f4f6a1d873183251a88c3ddbeb9f6ac2a47cc72a55"
+    },
+    {
+      "original": "/tmp/orphic-ncp-optimized-gateway-probe.log",
+      "retained": "orphic-ncp-optimized-gateway-probe.log",
+      "bytes": 216,
+      "sha256": "14aa4b574d7345bcff088a7e50e5a353a3b01ff6d2d76b89a2cbb52d7fed3e87"
+    },
+    {
+      "original": "/tmp/orphic-ncp-optimized-gateway-reproduction.json",
+      "retained": "orphic-ncp-optimized-gateway-reproduction.json",
+      "bytes": 13474,
+      "sha256": "74be3b831da0669bdf4a3e9f14d13e5106efb28fe399554f6f821bce881bad7c"
+    },
+    {
+      "original": "/tmp/orphic-ncp-python-gate-source-census.json",
+      "retained": "orphic-ncp-python-gate-source-census.json",
+      "bytes": 10810,
+      "sha256": "98bdb6376a85e776a87a95991bbacd6744ef309c834063c2c34d4a3cf132a83e"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-source-freeze.json",
+      "retained": "orphic-qualification-mode-source-freeze.json",
+      "bytes": 724,
+      "sha256": "3ade85bff0e35cdb42d5019f3871b2ed0e0c480081dc5959b9e9fa3536b52185"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-before.log",
+      "retained": "orphic-qualification-mode-before.log",
+      "bytes": 8249,
+      "sha256": "cd2a11dcca49e2451cbf8e32991b75740e04df09ff9dd904938a90f78025e415"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-compiled-before.log",
+      "retained": "orphic-qualification-mode-compiled-before.log",
+      "bytes": 2780,
+      "sha256": "aebf80efb82ac2278e6a231a26d2a54794ed2a1e98141b8f451f8e3a79685b3d"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-focused.log",
+      "retained": "orphic-qualification-mode-focused.log",
+      "bytes": 1043,
+      "sha256": "dcd77e12d8d7d6e54e3565180337df44448eec5319256802828a67f483e45608"
+    },
+    {
+      "original": "/tmp/orphic-qualification-mode-optimized-runner.log",
+      "retained": "orphic-qualification-mode-optimized-runner.log",
+      "bytes": 1043,
+      "sha256": "5ca0f0e13b5e9ac4b2cfc4913e2b765b1e31efe35795f5a47a70e9c576b49bc9"
+    }
+  ]
+}

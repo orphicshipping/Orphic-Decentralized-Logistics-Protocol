@@ -24,6 +24,10 @@ import uuid
 
 
 def main():
+    # This harness uses assertions as acceptance gates. Refuse optimized Python
+    # before contacting Docker, creating resources, or publishing any receipt.
+    if sys.flags.optimize or not __debug__:
+        raise SystemExit("Gateway qualification requires assertions: run without -O, -OO or PYTHONOPTIMIZE.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", default="nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6")
     parser.add_argument("--output", type=Path)

@@ -1,0 +1,20 @@
+from pathlib import Path
+import ast,copy,hashlib,json,os,subprocess,sys,textwrap
+root=Path('/workspace/orphic-real-time-system');file=root/'scripts/verify-instrument-gateway.py';source=file.read_text();tree=ast.parse(source);fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
+def assignment(n,name):return isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets)
+start=next(i for i,n in enumerate(fn.body) if assignment(n,'boundary'));end=next(i for i,n in enumerate(fn.body) if assignment(n,'digests'));nodes=fn.body[start:end];fragment='\n'.join(textwrap.dedent(ast.get_source_segment(source,n)) for n in nodes)
+valid={'services':{'app':{'ports':[{'host_ip':'127.0.0.1','target':4317,'published':'4317'}],'environment':{'PILOT_DEPLOYMENT':'true'}},'reviewer':{'ports':[{'host_ip':'127.0.0.1','target':4318,'published':'4318'}],'environment':{'PILOT_DEPLOYMENT':'true'},'secrets':[{'source':'postgres_reviewer_url'}]}}}
+def check(value,message):
+ if not value:raise RuntimeError(message)
+variants={name:copy.deepcopy(valid) for name in ['valid-control','exposed-api','fixture-api-enabled','reviewer-app-secret','reviewer-object-credentials']};variants['exposed-api']['services']['app']['ports'][0]['host_ip']='0.0.0.0';variants['fixture-api-enabled']['services']['app']['environment']['PILOT_DEPLOYMENT']='false';variants['reviewer-app-secret']['services']['reviewer']['secrets']=[{'source':'postgres_url'}];variants['reviewer-object-credentials']['services']['reviewer']['environment']['PILOT_OBJECT_SECRET']='synthetic-not-a-real-key'
+rows=[]
+for name,deployment in variants.items():
+ program='import json\ncases=[]\ndeployment='+repr(deployment)+'\n'+fragment+'\nprint(json.dumps({"cases":cases,"deploymentBoundary":boundary}))\n'
+ for mode,options,extra in [('normal',[],{}),('cli-optimized',['-O'],{}),('environment-optimized',[],{'PYTHONOPTIMIZE':'1'})]:
+  env=dict(os.environ);env.pop('PYTHONOPTIMIZE',None);env.update(extra);run=subprocess.run([sys.executable,*options,'-c',program],capture_output=True,text=True,timeout=5,env=env)
+  expected=name=='valid-control' or mode!='normal';check((run.returncode==0)==expected,name+' '+mode+' unexpected status');value=json.loads(run.stdout) if run.returncode==0 else None
+  if expected:check(len(value['cases'])==3 and all(row['result']=='passed' for row in value['cases']),'passed-case receipt mismatch')
+  else:check('AssertionError' in run.stderr,'normal rejection was not source assertion')
+  rows.append({'case':name,'mode':mode,'exitCode':run.returncode,'sourceCasesMarkedPassed':len(value['cases']) if value else 0,'incorrectPass':name!='valid-control' and expected,'receipt':value,'stderr':run.stderr})
+report={'contract':'orphic.optimized-gateway-independent-reproduction.v1','sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'sourceFile':str(file.relative_to(root)),'sourceSha256':hashlib.sha256(file.read_bytes()).hexdigest(),'hostPython':sys.version,'assertStatementsInScript':sum(isinstance(n,ast.Assert) for n in ast.walk(tree)),'fragmentLines':[nodes[0].lineno,nodes[-1].end_lineno],'cases':rows,'result':'REPRODUCED_OPTIMIZED_ACCEPTANCE_GATE_BYPASS','limits':['Exact source normalized-Compose acceptance fragment executed on private dictionaries; whole Docker/Nginx harness not executed.','No Docker, network, services, native scientific provider, GPU or physical action occurred.','This is an engineering qualification-harness false-pass risk, not an implemented gateway authorization bypass.','Current canonical SDK/runtime/build-source validators examined use explicit exceptions; this finding is not generalized to them.']}
+out=Path('/tmp/orphic-ncp-optimized-gateway-reproduction.json');out.write_text(json.dumps(report,indent=2)+'\n');out.chmod(0o600);print(json.dumps({'result':report['result'],'assertStatements':report['assertStatementsInScript'],'cases':len(rows),'optimizedIncorrectPasses':sum(r['incorrectPass'] for r in rows),'report':str(out),'sourceUnchanged':file.read_text()==source}))

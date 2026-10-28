@@ -1,0 +1,1 @@
+{"result": "REPRODUCED_OPTIMIZED_ACCEPTANCE_GATE_BYPASS", "assertStatements": 39, "cases": 15, "optimizedIncorrectPasses": 8, "report": "/tmp/orphic-ncp-optimized-gateway-reproduction.json", "sourceUnchanged": true}

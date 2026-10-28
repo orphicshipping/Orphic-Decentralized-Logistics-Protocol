@@ -1,0 +1,18 @@
+test_cli_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_cli_optimization_refuses_before_side_effects) ... ok
+test_environment_optimization_refuses_before_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_environment_optimization_refuses_before_side_effects) ... ok
+test_optimized_code_refuses_even_in_an_unoptimized_interpreter (test_qualification_execution_mode.QualificationExecutionModeTests.test_optimized_code_refuses_even_in_an_unoptimized_interpreter) ... FAIL
+test_ordinary_cli_help_is_preserved_without_side_effects (test_qualification_execution_mode.QualificationExecutionModeTests.test_ordinary_cli_help_is_preserved_without_side_effects) ... ok
+test_ordinary_execution_still_reaches_existing_preflight (test_qualification_execution_mode.QualificationExecutionModeTests.test_ordinary_execution_still_reaches_existing_preflight) ... ok
+
+======================================================================
+FAIL: test_optimized_code_refuses_even_in_an_unoptimized_interpreter (test_qualification_execution_mode.QualificationExecutionModeTests.test_optimized_code_refuses_even_in_an_unoptimized_interpreter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/orphic-qualification-optimize-gate/scripts/tests/test_qualification_execution_mode.py", line 67, in test_optimized_code_refuses_even_in_an_unoptimized_interpreter
+    self.assertIn("requires assertions", result.stderr)
+AssertionError: 'requires assertions' not found in 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "/workspace/orphic-qualification-optimize-gate/scripts/verify-instrument-gateway.py", line 389, in <module>\n    main()\n  File "/workspace/orphic-qualification-optimize-gate/scripts/verify-instrument-gateway.py", line 44, in main\n    run("info", "--format", "{{.ServerVersion}}")\n  File "/workspace/orphic-qualification-optimize-gate/scripts/verify-instrument-gateway.py", line 42, in run\n    return subprocess.run(docker + list(parts), env=env, text=True, capture_output=True, check=check).stdout.strip()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command \'[\'docker\', \'--host=unix:///var/run/docker.sock\', \'info\', \'--format\', \'{{.ServerVersion}}\']\' returned non-zero exit status 91.\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.763s
+
+FAILED (failures=1)
