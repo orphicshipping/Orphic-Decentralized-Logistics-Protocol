@@ -1,0 +1,125 @@
+{
+  "contract": "orphic.julia-guardian-reuse-independent-review.v1",
+  "result": "PASS_WITH_EXPLICIT_SOURCE_PURE_SCOPE",
+  "root": "/workspace/orphic-julia-guardian-reuse",
+  "base": "35f5963593115483a86f0c64d3e0dd0cc0b724da",
+  "coreCommit": "fc348204c1734f54eb26e01b866db17e65b93c3c",
+  "compatibilityCommit": "329ca43a292af2de67bdf97257de9afb4c0e63b5",
+  "sourceFreeze": {
+    "path": "platform/industrial-data-platform/docs/evidence/julia-guardian-compatibility-v1/source-freeze.json",
+    "sha256": "ccac8140dd3be3d35fdc88b7745fa5430783192e7096150dfdfe7a0704bdf89e",
+    "combinedSourceInventorySha256": "2ca4b27dfb05b0e4f4fa621174e067e44a5c444b727625362dfe4a9714e6461e",
+    "files": 11,
+    "allWorkingBytesAndCommittedGitBlobsVerified": true,
+    "clean": true
+  },
+  "checks": {
+    "finalPureTests": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    "additionalIndependentPureRefusals": 11,
+    "boundedArchiveTests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "fullTypeScript": "PASS",
+    "focusedEslintMaxWarnings0": "PASS",
+    "bashSyntax": "PASS",
+    "diffCheck": "PASS",
+    "all100CatalogSpecsResourcesSourcesEqualBaseline": true,
+    "catalogRawJsonSha256": "8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415",
+    "juliaFinalRuntimeStageByteIdentical": true,
+    "bothPkgCommandsByteIdentical": true,
+    "unchangedGuardianModelRuntimeCatalogFiles": 15
+  },
+  "resolvedFinding": {
+    "discoveredBy": "root; independently confirmed from committed source",
+    "issue": "Corefc34820 made guardian context required during inactive Compose interpolation, breaking existing raw rehearsal/restore configuration callers before build:null overlays.",
+    "resolution": "329ca43 provides existing ./workers inert fallback; strict two-file verifier rejects it with unprepared or valid-looking digest. Canonical builder still overwrites inherited context/digest before build. Sealed launcher additionally resets hostile digest to unprepared alongside its context. Final tests cover source fallback/refusal and sealed selector overrides. Actual Compose rendering is not claimed by reviewer."
+  },
+  "reviewedBoundaries": [
+    "Canonical service order enforces exactly one Node build before Julia. Builder captures a clean source epoch, labels its Node build, resolves the successful same-release Node tag once to immutable ID and passes the actual successful attempt/reference into fixed extraction. No image relabelling or vendor/kernel selection is introduced.",
+    "Producer checks exact ID/Linux/AMD64/Node user+runtime/source label/no image volumes together with copied current C/compiler-script bytes and exact source/binary manifest. Label alone is not compiler provenance; source-only assurance relies on canonical successful build control flow and later physical qualification.",
+    "Fixed source paths pass the existing bounded Docker-copy tar verifier. Only two newly written ordinary bounded files enter the private qualified context; receipt is outside. Extraction container is only created and never started; successful removal precedes receipt. Injected create/copy/transient/persistent-cleanup/source-change failures never publish a qualified context or new receipt.",
+    "Build-side verifier checks exact two-file census, ordinary single-link non-writable files, manifest bytes, selected binary hash and structural AMD64 glibc ELF interpreter before Julia package preparation or copying. Structural ELF checks do not prove native behavior.",
+    "Julia retains read-only vendor Julia mount, Node payload/base, same final runtime stage/user/env/CMD, two pinned projects/manifests and unchanged Pkg commands. Guardian runtime C/launcher/build script, API/runtime handlers, mathematical sources and all100catalog specs/resources remain exact baseline bytes/values; no GPU/thermal gate change.",
+    "New producer CLI/module/verifier/bounded-copy dependencies are explicit critical v3 configuration files. Whole clean source commit and final write-image-lock source recheck continue to bind remaining sources; old locks/images are not promoted to this new source epoch.",
+    "Docker context source includes the new verifier through existing backend context rules. Inactive raw callers can use the existing inert fallback; sealed runtime build:null profiles cannot consume caller-selected guardian payloads."
+  ],
+  "openMaterialFindings": [],
+  "limits": [
+    "No actual Docker daemon, native guardian/Julia/model execution, image build/extraction, service/database/S3/provider/network/GPU, scan, composed run, restore or peak disk qualification by reviewer.",
+    "Tests use injected adapters, fake local Docker command fixtures, nonexecuted structural ELF buffers and local tar data only.",
+    "All fresh-source physical build/runtime/content/security/composed/restore gates remain root-owned and required; successful source review grants no production, scientific or physical authority."
+  ],
+  "sourceEditsByReviewer": false,
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-tests.log",
+      "sha256": "14284bf67ad8106dc5e32e202eeb089ef9d381ecd705ef493edcaf1e948fb1fa",
+      "bytes": 3054
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-final-tests.log",
+      "sha256": "713d7216b96eb83165d69bbc2d8af5f644798ffbb8e4e2e2b34106911858cb22",
+      "bytes": 3177
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-probe.mts",
+      "sha256": "8e038f5bbdad1ae9210a76478f2965517285c237fa6ce3fc58429cf66d5a9de6",
+      "bytes": 5573
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-probe.json",
+      "sha256": "6ec4f7b192d09bd5732f3f32d920a18fa33572055ed6fbfab4eb33be25be5cec",
+      "bytes": 524
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-probe.log",
+      "sha256": "8d375dae6ee20b135df46f6b8c438d564f867ab9c988347c702751c5cace1436",
+      "bytes": 449
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-source-compare.py",
+      "sha256": "949d4081a840db889533c4d30426f48b7a8c2fadfab54533416057a4214e0e99",
+      "bytes": 3288
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-source-compare.json",
+      "sha256": "9921e16dc770914d32554a48634a20a0572adf6d876b15fd4750e40414f25c2b",
+      "bytes": 1151
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-source-compare.log",
+      "sha256": "9921e16dc770914d32554a48634a20a0572adf6d876b15fd4750e40414f25c2b",
+      "bytes": 1151
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-bounded-copy.log",
+      "sha256": "ad61be9b74efb8a4b8ae7d0427622d79c722d44dc55c2f4aeb51140568dfc278",
+      "bytes": 100
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-postflight.json",
+      "sha256": "7212889a0361f9eaf670fb8560a5d2db983dd55ba8b913965d2001c52cf79247",
+      "bytes": 2851
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-final-checks.json",
+      "sha256": "343e6aeafc4619a6e9a8e778d3478fc8f05e6bc33019ddade67724aff3ed65f1",
+      "bytes": 156
+    }
+  ]
+}

@@ -93,5 +93,11 @@
     "retained": "orphic-guardian-merged-main-tests.log",
     "sha256": "36dc526bc8e79ba3ad54401ae3ca96d65db7b87abfb001b0aa2e5dcb6894a523",
     "bytes": 3183
+  },
+  "review": {
+    "original": "/tmp/orphic-julia-guardian-independent-review.json",
+    "retained": "orphic-julia-guardian-independent-review.json",
+    "bytes": 7448,
+    "sha256": "e0b13fd8c23eb864dc26161ccd2792f2980a9a96e28d557da6ae6c7da80a9a97"
   }
 }
