@@ -1,0 +1,108 @@
+{
+  "contract": "orphic.retained-private-build-epoch-selection.v1",
+  "sourceCommit": "fbd99ec4d2663c7e87e28a7fff8966a28a05e85f",
+  "artifacts": [
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/review.json",
+      "retained": "00-review.json",
+      "bytes": 3241,
+      "sha256": "705752034bc581979dea87d765dd83a4ed039c70ec573b8e7a402d43d8547ea2"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/selector.py",
+      "retained": "01-selector.py",
+      "bytes": 6246,
+      "sha256": "8abaecd8f2221cbfa0c14e32af4834fd4f6ed86b7918eabf4b1845dd9fb1e3cd"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/selector-source-review.json",
+      "retained": "02-selector-source-review.json",
+      "bytes": 2297,
+      "sha256": "367e54c294e565a3cc7cbf2239957c689a12fe0c93b6d57b4683ede65e67e323"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/reviewed-template.py",
+      "retained": "03-reviewed-template.py",
+      "bytes": 9891,
+      "sha256": "c7ac86c25fe2888a97f95b18a41ac123f6ed99c9e5c89a0530563ac8abb647e3"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/protected-cache-baseline.jsonl",
+      "retained": "04-protected-cache-baseline.jsonl",
+      "bytes": 29972,
+      "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/selection.json",
+      "retained": "05-selection.json",
+      "bytes": 3231,
+      "sha256": "2a6842811286d91d5f3786df22c49f9f633934235dd1472020431117e54d89e2"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/selected-controller.py",
+      "retained": "06-selected-controller.py",
+      "bytes": 9973,
+      "sha256": "df781e9a752a4cb803b50f87e5a4f12ec304e7b3c9a903364d076ecbe5f723c7"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/initial-state.json",
+      "retained": "07-initial-state.json",
+      "bytes": 1768,
+      "sha256": "8d6c1502afa76cf7c890905674d1cc1ac5b6f198b64a8b5bfa45a9e956aa8924"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/fresh-zero-role-seed.log",
+      "retained": "08-fresh-zero-role-seed.log",
+      "bytes": 258,
+      "sha256": "e6a97a2d5725e5d5be30aeaacf5f53ff53258eb499548fed3e8cfb2b1eca0252"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/generated-controller-tests.py",
+      "retained": "09-generated-controller-tests.py",
+      "bytes": 10814,
+      "sha256": "770fa4fedd5327d1bcdf047ecdd4615717942871f1b919c6c3ea8a99628f0a1d"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/generated-controller-tests.log",
+      "retained": "10-generated-controller-tests.log",
+      "bytes": 164,
+      "sha256": "9390ac1b3ccbb31c500634bf972b93d55f4569ce29497766403003e7798ca771"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/independent-check.py",
+      "retained": "11-independent-check.py",
+      "bytes": 6727,
+      "sha256": "8a198faca322cc44c85ed11f9dfb86eb9b4848116d8a9699823e7e2686f2285f"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/independent-check.json",
+      "retained": "12-independent-check.json",
+      "bytes": 2603,
+      "sha256": "464d168e8aa85d64b724f3e6cb7d739bf13654a99d77e70ff7b913201ea53d3d"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/independent-check.log",
+      "retained": "13-independent-check.log",
+      "bytes": 178,
+      "sha256": "2f9753b3bea33d3f4e19cc8b4a5b8cadc8fa90d6ebe9caff6da8b34a6fd38bbd"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/independent-refusals.py",
+      "retained": "14-independent-refusals.py",
+      "bytes": 4496,
+      "sha256": "34acf90d558f0f4af19e446cfd4977c50c8328c9d810b38dfb8460ee692dd11c"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifacts/independent-refusals.log",
+      "retained": "15-independent-refusals.log",
+      "bytes": 1242,
+      "sha256": "eb93c537269b444f7e176ff0b1eabe58f5255c4082ca1a117e1a510006f347c9"
+    },
+    {
+      "original": "/tmp/orphic-fbd99ec-selected-epoch-independent-artifact-list.json",
+      "retained": "16-orphic-fbd99ec-selected-epoch-independent-artifact-list.json",
+      "bytes": 5590,
+      "sha256": "f04b6d75e132112fbf75a392bf013b827dea101a4773bf55e2e4046b40948ba9"
+    }
+  ]
+}

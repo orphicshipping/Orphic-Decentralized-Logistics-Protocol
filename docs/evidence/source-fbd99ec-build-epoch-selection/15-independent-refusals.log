@@ -1,0 +1,13 @@
+test_changed_pinned_input_refuses (__main__.RefusalTests.test_changed_pinned_input_refuses) ... ok
+test_changed_protected_baseline_refuses (__main__.RefusalTests.test_changed_protected_baseline_refuses) ... ok
+test_changed_seed_refuses (__main__.RefusalTests.test_changed_seed_refuses) ... ok
+test_changed_source_identity_refuses (__main__.RefusalTests.test_changed_source_identity_refuses) ... ok
+test_low_capacity_withholds_before_any_actual_build_and_state_write (__main__.RefusalTests.test_low_capacity_withholds_before_any_actual_build_and_state_write) ... ok
+test_wrong_cwd_refuses_before_source_or_docker_calls (__main__.RefusalTests.test_wrong_cwd_refuses_before_source_or_docker_calls) ... ok
+test_wrong_release_refuses_before_source_or_docker_calls (__main__.RefusalTests.test_wrong_release_refuses_before_source_or_docker_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK
+{"contract": "orphic.selected-controller-independent-refusals.v1", "tests": 7, "pass": 7, "fail": 0, "skipped": 0, "actualProcessTripwires": [], "originalSelectedStateSha256": "8d6c1502afa76cf7c890905674d1cc1ac5b6f198b64a8b5bfa45a9e956aa8924", "selectedStateUnchanged": true, "completedRoles": 0}
