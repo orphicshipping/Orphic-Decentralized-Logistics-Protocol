@@ -1,0 +1,99 @@
+{
+  "contract": "orphic.supervisor-crash-harness-source-review.v1",
+  "generatedAt": "2026-10-28T05:12:04.445Z",
+  "sourceCommit": "a84af23c80c3fa1aedf6fbd841c370a0f2738e09",
+  "file": "/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts",
+  "sourceSha256": "a676cb3638c203d87617f30d89652f19ef7066db17e56a2c5b6d199e9dfbd1d8",
+  "embeddedProgramSha256": "19ead2c53cca916000ef207739f00c5a51b95307ef67e66a31614f4cdc22d550",
+  "checks": [
+    {
+      "name": "relative exact supervisor",
+      "passed": true,
+      "refused": false,
+      "reads": [
+        7
+      ],
+      "events": [
+        "write-proof",
+        "signal"
+      ]
+    },
+    {
+      "name": "absolute exact supervisor",
+      "passed": true,
+      "refused": false,
+      "reads": [
+        7
+      ],
+      "events": [
+        "write-proof",
+        "signal"
+      ]
+    },
+    {
+      "name": "init and helper are excluded",
+      "passed": true,
+      "refused": true,
+      "reads": [],
+      "events": []
+    },
+    {
+      "name": "two matching supervisors refuse before proof or signal",
+      "passed": true,
+      "refused": true,
+      "reads": [
+        7,
+        8
+      ],
+      "events": []
+    },
+    {
+      "name": "non-Node argv cannot impersonate supervisor",
+      "passed": true,
+      "refused": true,
+      "reads": [
+        7
+      ],
+      "events": []
+    },
+    {
+      "name": "substring script paths are not exact matches",
+      "passed": true,
+      "refused": true,
+      "reads": [
+        7
+      ],
+      "events": []
+    },
+    {
+      "name": "vanished proc is skipped without signalling it",
+      "passed": true,
+      "refused": false,
+      "reads": [
+        7,
+        8
+      ],
+      "events": [
+        "write-proof",
+        "signal"
+      ]
+    }
+  ],
+  "staticBoundaryChecks": [
+    "Docker exec targets inspected worker-node container with locked image equality and explicit UID10001",
+    "Only numeric helper exit137 is accepted and only with parsed contract/signal/target PID proof",
+    "Automatic RestartCount increase, real leased-job retry attempt>=2, successful result and one fenced outbox/journal publication remain required"
+  ],
+  "findings": [],
+  "parentProvidedProbe": {
+    "path": "/tmp/orphic-supervisor-crash-probe.json",
+    "sha256": "3a9096128526ffa836135b72a10c44968d11f9ccd3473c3d3b9511afe777ff81",
+    "reviewedNotReexecuted": true
+  },
+  "limits": [
+    "Only this harness delta and its embedded program were reviewed.",
+    "Sandbox supplies synthetic proc data, fake fs and a process.kill stub; no real signal, Docker, database, service or source write occurred.",
+    "The parent-provided same-image restart probe does not prove actual queued-job recovery/full-stack success; that runtime step remains pending."
+  ],
+  "result": "NO_MATERIAL_SOURCE_FINDINGS_WITHIN_SCOPE"
+}

@@ -1,0 +1,19 @@
+{
+  "contract": "orphic.supervisor-process-crash-probe.v1",
+  "generatedAt": "2026-10-28T05:05:31.959700+00:00",
+  "sourceCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
+  "image": "sha256:38fcab9ffcaaebe87d3382893f79347f617ede964ea7d2492f90b646e5f988bc",
+  "restartPolicy": "unless-stopped",
+  "startupMonitorSeconds": 11,
+  "fault": {
+    "targetPid": 7,
+    "signal": "SIGKILL"
+  },
+  "helperExitCode": 137,
+  "beforeRestartCount": 0,
+  "afterRestartCount": 1,
+  "runningAfterCrash": true,
+  "result": "passed",
+  "limits": "Owned network-none synthetic process inside nonroot init-enabled container only; no queue lease/recovery or full-stack result inferred.",
+  "cleanup": true
+}

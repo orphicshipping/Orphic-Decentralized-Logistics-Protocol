@@ -289,7 +289,30 @@ try {
   await command(docker, ['pause', await container('kernel-node')]);
   const retrySubmission = { ...submission, idempotencyKey: `local-stack-fault-${project}` }; const queued = await browserFetch('/api/pilot/compute', '', 'POST', retrySubmission); assert.equal(queued.status, 202); const retryId = queued.value.job.id; assert.match(retryId, /^[a-zA-Z0-9_-]{1,256}$/);
   await waitFor('leased attempt while executor paused', async () => (await sql(`SELECT row_to_json(v) FROM (SELECT state,attempt FROM scale_runtime.compute_job WHERE id='${retryId}') v`)).state === 'leased');
-  const workerBefore = await inspect('worker-node'); await command(docker, ['kill', '--signal', 'KILL', workerBefore.Id]); await command(docker, ['unpause', await container('kernel-node')]); await compose(['restart', '-t', '1', 'kernel-node']);
+  const workerBefore = await inspect('worker-node'); assert.equal(workerBefore.Image, lock.images.node);
+  await waitFor('supervisor startup monitoring active', async () => Date.now() - Date.parse(workerBefore.State.StartedAt) >= 11_000, 30_000);
+  // Docker kill is an operator stop and suppresses restart policies. Crash the
+  // one matching Node supervisor inside this project's own container instead.
+  const crashProgram = String.raw`const fs=require('node:fs');
+const matches=fs.readdirSync('/proc').filter(value=>/^[0-9]+$/.test(value)&&Number(value)>1&&Number(value)!==process.pid).map(Number).filter(pid=>{
+  try { const argv=fs.readFileSync('/proc/'+pid+'/cmdline','utf8').split(String.fromCharCode(0)); return (argv[0]==='node'||argv[0].endsWith('/node'))&&(argv.includes('scripts/run-pilot-worker.ts')||argv.includes('/app/scripts/run-pilot-worker.ts')); } catch { return false; }
+});
+if(matches.length!==1)throw Error('Expected exactly one owned Node supervisor');
+fs.writeSync(1,JSON.stringify({contract:'orphic.owned-supervisor-crash.v1',targetPid:matches[0],signal:'SIGKILL'})+'\n');
+process.kill(matches[0],'SIGKILL');`;
+  let crashStdout = '', crashExitCode = 0;
+  try {
+    crashStdout = (await exec(docker, ['--host=unix:///var/run/docker.sock', 'exec', '--user', '10001:10001', workerBefore.Id, 'node', '-e', crashProgram], { timeout: 15_000, maxBuffer: 64 * 1024, env: localDockerEnvironment({ ...process.env, ...interpolationEnvironment }), signal: cancellation.signal })).stdout;
+  } catch (error: any) {
+    // The container's init exits with its crashed child and may terminate this
+    // temporary exec helper too. Accept that code only with its prior proof;
+    // an observed automatic restart is still mandatory below.
+    if (error.code !== 137 || typeof error.stdout !== 'string') throw error;
+    crashExitCode = 137; crashStdout = error.stdout;
+  }
+  const crashProof = JSON.parse(crashStdout.trim()); assert.equal(crashProof.contract, 'orphic.owned-supervisor-crash.v1'); assert.equal(crashProof.signal, 'SIGKILL'); assert.ok(Number.isInteger(crashProof.targetPid) && crashProof.targetPid > 1);
+  evidence.supervisorCrash = { ...crashProof, helperExitCode: crashExitCode, image: workerBefore.Image, restartCountBefore: workerBefore.RestartCount };
+  await command(docker, ['unpause', await container('kernel-node')]); await compose(['restart', '-t', '1', 'kernel-node']);
   await healthy('kernel-node'); await waitFor('supervisor restarted', async () => (await inspect('worker-node')).RestartCount > workerBefore.RestartCount);
   let recovered: any; await waitFor('expired lease recovered after supervisor/executor fault', async () => { const response = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(retryId)}`, 'compute-status'); assert.equal(response.status, 200); recovered = response.value; if (recovered.job.state === 'dead-letter') throw new Error('Fault rehearsal dead-lettered'); return recovered.job.state === 'succeeded'; }, 120_000);
   assert.ok(recovered.job.attempt >= 2); const recoveredResult = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(retryId)}&include=result`, 'compute-result-inspection'); assert.equal(recoveredResult.status, 200); await waitFor('recovered outbox publication', async () => (await sql(`SELECT json_build_object('n',count(*)) FROM scale_runtime.compute_outbox WHERE job_id='${retryId}' AND published_at IS NOT NULL`)).n === 1); evidence.recoveredJob = JSON.parse(await compose(['run', '--rm', '--no-deps', 'local-inspect', 'node', '/local/inspect-storage.mjs', retryId])); check('Real supervisor/executor interruption recovers through lease expiry and publishes one fenced successful result');
