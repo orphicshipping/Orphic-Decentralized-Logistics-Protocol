@@ -1,0 +1,19 @@
+{
+  "contract": "orphic.native-bridge-fixture-repair.v1",
+  "scope": "Host CPU test fixture only; no runtime registry or implementation change.",
+  "configuredBinaryPositive": {
+    "result": "passed",
+    "tests": 1,
+    "skipped": 0,
+    "logSha256": "2d1fc7ed344aa174d364d23c870bda08cab0163862e5f357208401b2665e86ae"
+  },
+  "configuredMissingBinary": {
+    "result": "refused-as-required",
+    "exitCode": 1,
+    "skipped": 0,
+    "logSha256": "ecfe7884c2e5890b789b6380b413839a809002c80e5c68c39d894afbbe9c2cb4"
+  },
+  "sourceSha256": "a6d6b8c69a32729ac84108d3c2f13a13dee142479775a7bc411972583bd3fe04",
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false
+}

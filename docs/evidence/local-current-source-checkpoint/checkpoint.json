@@ -1,0 +1,119 @@
+{
+  "contract": "orphic.current-source-checkpoint.v1",
+  "baselineCommit": "38cb856e4dda566a34a6cdf445f1ee68ec1e0ace",
+  "broadBackend": {
+    "result": "failed",
+    "tests": 1323,
+    "passed": 1297,
+    "failed": 23,
+    "skipped": 3,
+    "durationMs": 748010.435217,
+    "failureFiles": [
+      "tests/isolation-script-current.test.ts",
+      "tests/julia-runtime-isolation.test.ts"
+    ],
+    "unexecuted": [
+      "two Docker qualification gates",
+      "joint STAC/Rust fixture ignored configured Rust binary"
+    ]
+  },
+  "corrections": {
+    "archiveLintScope": "Exclude immutable audit probes; active src/scripts/tests remain linted; full lint exit0.",
+    "configuredNativeBridge": "Real Python/Pydantic -> Rust bridge now honors configured providers, passes1/1 with zero skips; missing explicitly configured binary refuses.",
+    "otherTwoTestFixtures": "Separate author correction77b5756 has24 focused passes; parent review/integration still pending at this checkpoint."
+  },
+  "separateChecks": {
+    "frontend": {
+      "passed": 375,
+      "skipped": 0
+    },
+    "python": {
+      "passed": 15
+    },
+    "rustSpatial": {
+      "passed": 2
+    },
+    "juliaCorridor": {
+      "passed": 24
+    },
+    "reports": {
+      "passed": 7
+    },
+    "gatewaySource": {
+      "passed": 7
+    }
+  },
+  "limits": [
+    "Overlapping checks are not summed.",
+    "No current image/composed/backup qualification or production/scientific/physical authorization is inferred."
+  ],
+  "files": [
+    {
+      "file": "orphic-release-38cb856-full-backend.log",
+      "sha256": "6714f07ba4f77fffcd17386c80487e6429d31f08146436aaa2cfa6f4c5ce0a16",
+      "bytes": 174308
+    },
+    {
+      "file": "orphic-release-38cb856-full-eslint.log",
+      "sha256": "cd2543438e54858c065b0f92bd6468c762af142b229c6b9a7329374e65645d60",
+      "bytes": 2747
+    },
+    {
+      "file": "orphic-release-v3-archival-scope-eslint.log",
+      "sha256": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576",
+      "bytes": 37
+    },
+    {
+      "file": "orphic-release-38cb856-frontend-tests.log",
+      "sha256": "32301f2607570dc3ba8f51de197b18572764627573c079e70372ad3c3b19c6b7",
+      "bytes": 29274
+    },
+    {
+      "file": "orphic-current-python-native-tests.log",
+      "sha256": "7368135e4b6e9e98f1a5d28a62a537f971f3c1da24a6ec05a12b19f556cabc60",
+      "bytes": 114
+    },
+    {
+      "file": "orphic-current-rust-native-tests.log",
+      "sha256": "a8959ff0efcdf6ef7d19a02640e69aa2697f8ef4c512236ff3197e5395871121",
+      "bytes": 573
+    },
+    {
+      "file": "orphic-current-julia-native-tests.log",
+      "sha256": "00923ad690f16331583e10414e9911d80956fb2ab9de8d9918902a565e439b4a",
+      "bytes": 346
+    },
+    {
+      "file": "orphic-current-report-tests.log",
+      "sha256": "3b1d65325e0e020d5fde3286746bf1c5922cc9d78db63e13a9276009f830c07a",
+      "bytes": 1011
+    },
+    {
+      "file": "orphic-current-gateway-tests.log",
+      "sha256": "d7bf1ddfd35c41e4d89992ef3a5e5cd0fa2f2d28dcac0ae163cc5296eb8f1a97",
+      "bytes": 968
+    },
+    {
+      "file": "orphic-native-bridge-configured-repair.log",
+      "sha256": "2d1fc7ed344aa174d364d23c870bda08cab0163862e5f357208401b2665e86ae",
+      "bytes": 212
+    },
+    {
+      "file": "orphic-native-bridge-configured-refusal.log",
+      "sha256": "ecfe7884c2e5890b789b6380b413839a809002c80e5c68c39d894afbbe9c2cb4",
+      "bytes": 1076
+    },
+    {
+      "file": "orphic-native-bridge-fixture-repair.json",
+      "sha256": "5b459e2ee3deb4c040be2fb462306ff207df1359df48315e0d502f6df45e8712",
+      "bytes": 676
+    },
+    {
+      "file": "orphic-native-bridge-fixture-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "productionAuthorized": false,
+  "physicalActionAuthorized": false
+}

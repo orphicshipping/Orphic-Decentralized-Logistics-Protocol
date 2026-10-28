@@ -35,10 +35,11 @@ test("a partial STAC item flows through Pydantic and the rstar bounded-view cont
       links: [],
     },
   }
-  const adaptedProcess = spawnSync("python3", [path.join(repoRoot, "python/stac_observation.py")], {
+  const adaptedProcess = spawnSync(process.env.PILOT_PYTHON_BIN || "python3", [path.join(repoRoot, "python/stac_observation.py")], {
     cwd: repoRoot,
     encoding: "utf8",
     input: JSON.stringify(stacPayload),
+    timeout: 15_000,
   })
   assert.equal(adaptedProcess.status, 0, adaptedProcess.stderr)
   const stacSpec = registered("adapter.stac.pydantic")
@@ -55,14 +56,18 @@ test("a partial STAC item flows through Pydantic and the rstar bounded-view cont
     /not bound to its STAC request/,
   )
 
-  const binary = path.join(repoRoot, "rust/spatial-index/target/debug/evidence-spatial-index")
+  const configuredBinary = process.env.PILOT_RUST_BIN?.trim()
+  const binary = configuredBinary || path.join(repoRoot, "rust/spatial-index/target/debug/evidence-spatial-index")
   if (!fs.existsSync(binary)) {
-    context.skip("The Rust bridge is verified by the dedicated Cargo test and runtime image when the binary is unavailable on this host.")
+    assert.equal(Boolean(configuredBinary), false, "The explicitly configured Rust bridge is absent; this is a failed configuration, not a native skip.")
+    context.skip("The local Rust bridge binary is absent; this joint Python/Rust check was not executed.")
     return
   }
+  fs.accessSync(binary, fs.constants.X_OK)
   const indexedProcess = spawnSync(binary, [], {
     cwd: repoRoot,
     encoding: "utf8",
+    timeout: 15_000,
     input: JSON.stringify({
       frame: "OGC:CRS84",
       items: [adapted.spatialIndexItem],
