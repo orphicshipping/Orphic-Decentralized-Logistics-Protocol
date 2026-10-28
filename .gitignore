@@ -19,3 +19,6 @@ dist-pages/
 
 # Workspace-local native toolchains and compiler caches.
 /.tools/
+
+# The backend engineering policy is intentional tracked project metadata.
+!/platform/industrial-data-platform/AGENTS.md
