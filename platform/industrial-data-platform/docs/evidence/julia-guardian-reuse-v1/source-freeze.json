@@ -1,0 +1,143 @@
+{
+  "contract": "pilot.julia-guardian-reuse-source-freeze.v1",
+  "baseCommit": "35f5963593115483a86f0c64d3e0dd0cc0b724da",
+  "fileCount": 10,
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "sha256": "b1cdf7703ee1e2bd424728041e144f7d250b2f6448c727908b01e348111646c0",
+      "bytes": 32754,
+      "beforeSha256": "66d0ecbf1965be2e796272295ae94311555583fd6bdfafa335403dac5a2a579f"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+      "sha256": "cdf9ea4e4a08c0f1f00298724c8eb87519faa05b516288d2004aa667e9f46f3c",
+      "bytes": 3702,
+      "beforeSha256": "646032ada2fa46419bc3d8133ce5943db84a33a9d200fb6779cc56b94d930413"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/build-pilot-images.sh",
+      "sha256": "556c98d290334d226e197b0bf0642123f8d0659bd4e15770c08a8f213f8a2ccb",
+      "bytes": 9457,
+      "beforeSha256": "132db8c714a6a5832586e85e63ee79fc92203790369b15b5df6309abe5764645"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/julia-guardian-context.mjs",
+      "sha256": "56bb832893b052a8538e31f6bbf9f2d8f9f24d0188ea8a898d180213f32a7b88",
+      "bytes": 4240,
+      "beforeSha256": null
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/prepare-julia-guardian-context.ts",
+      "sha256": "eb2cbdc5c86dc7898a8a8840f2410036d4f108f009e96bab7a58666093bebf55",
+      "bytes": 468,
+      "beforeSha256": null
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/release-build-plan.ts",
+      "sha256": "2f90896f95a835164c53c29cc8a0bf517025f547c65353aff20c36a5a4dc4354",
+      "bytes": 1740,
+      "beforeSha256": "14dad5f6f39c80ae1d251803566a845f87d9a74e29caf08ef341d9095a6933a0"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/julia-guardian-build.ts",
+      "sha256": "4f164e411bf93b5c1bbfa90b5810a4740c6c81226a1d5cbcf4a074d0b5761dfb",
+      "bytes": 7893,
+      "beforeSha256": null
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-inventory.ts",
+      "sha256": "7e389e7b10a8ee5c2eb9827fadd862bbdcbbb9e41392e0dc41853ba650638264",
+      "bytes": 9230,
+      "beforeSha256": "74e0e1fdef96ff98bc113229daff16a2f2c966f8a6ce9db80d614679c7df2597"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-launch.ts",
+      "sha256": "23b9ceff648aef96c95565e4cc4bd93f522769cc849967c9cd54a12aa28fc8de",
+      "bytes": 7888,
+      "beforeSha256": "7c0ada765b90ee72b998f66a0ce7aecddd20f0e5616c3f4b61a77f76240cc1fb"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/julia-guardian-build.test.ts",
+      "sha256": "92a74f9bde7723174ad532ab06b2cbbb62b1a66440c00eeb0a74510509e79a9a",
+      "bytes": 13356,
+      "beforeSha256": null
+    }
+  ],
+  "inventorySha256": "448aefd9af87406282814dc05b556499418fa00a5476e7ee9514d43c8d6a4713",
+  "unchangedInputs": [
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node",
+      "bytes": 2473,
+      "sha256": "d32b8acfd96733dc13eae82dd6cb1210a3e676fd34e86f283c6dbc5c82fe4197"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/Manifest.toml",
+      "bytes": 7878,
+      "sha256": "d37d78aa4c0c2b6f702cfb2fdb2542172dba65624181d09b9d6981fc401c66d8"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/Project.toml",
+      "bytes": 209,
+      "sha256": "f8c5947b48f53f25592b5867177ad247c0945ba0a428905db6043f84b8f4ec15"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/corridor_delay.jl",
+      "bytes": 12292,
+      "sha256": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/covariance/Manifest.toml",
+      "bytes": 3575,
+      "sha256": "2d4815ac3a0b1c47a12a56647a992a3b104245611f1be4d4bd1966665266c0bb"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/covariance/Project.toml",
+      "bytes": 198,
+      "sha256": "d3c3287a1f4166ea68c8f6ee764ff49cd760be18f528e8e7aa30e0443d7fc88a"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/covariance/pushforward.jl",
+      "bytes": 2686,
+      "sha256": "96f3483c55140716ad64a2f0396342b52d928e25597bd04c04bf3a14e8b97cf9"
+    },
+    {
+      "path": "platform/industrial-data-platform/julia/test/runtests.jl",
+      "bytes": 3742,
+      "sha256": "988efe464a1de72c286e2dc5b11cfe241e3ce0a4692c270a3e771735c03c3a0d"
+    },
+    {
+      "path": "platform/industrial-data-platform/native/build-process-guardian.sh",
+      "bytes": 786,
+      "sha256": "59736c1737a18f442c7812f711297ed6400b80d50b914125367e6a054988df27"
+    },
+    {
+      "path": "platform/industrial-data-platform/native/process-guardian.c",
+      "bytes": 10170,
+      "sha256": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "bytes": 17635,
+      "sha256": "a7b00fc5d3850042aa3433aef0b4ce07e4eeb5e81c674d328d9819c41dc48fa1"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/process-guardian.ts",
+      "bytes": 5122,
+      "sha256": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/catalog.ts",
+      "bytes": 11755,
+      "sha256": "9e0944827f7cc44b74ab96e2bb19ad55c4181fd6d4a96eafd0b61f638568bbd3"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/contracts.ts",
+      "bytes": 5018,
+      "sha256": "8c7cc93eee9635ef37844c5a7b84e9b30da4c0c2a285cb425e5f64d043616599"
+    }
+  ],
+  "runtimeJuliaFinalStageByteIdentical": true,
+  "bothJuliaPreparationCommandsByteIdentical": true,
+  "evidenceExcludedFromSourceInventory": true
+}

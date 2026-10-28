@@ -25,6 +25,10 @@ export const RELEASE_CONFIGURATION_FILES = [
   "platform/industrial-data-platform/deploy/pilot/prometheus/prometheus.yml",
   "platform/industrial-data-platform/deploy/pilot/prometheus/alerts.yml",
   "deploy/twin/nginx.conf",
+  "platform/industrial-data-platform/scripts/prepare-julia-guardian-context.ts",
+  "platform/industrial-data-platform/src/pilot/julia-guardian-build.ts",
+  "platform/industrial-data-platform/scripts/julia-guardian-context.mjs",
+  "platform/industrial-data-platform/deploy/pilot/services/bounded-image-copy.py",
 ] as const
 export type ReleaseArtifact = {
   id: string; kind: "internal-container-build" | "vendor-container"; osFamily: "debian" | "alpine"; osVersion: string

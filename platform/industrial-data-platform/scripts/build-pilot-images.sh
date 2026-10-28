@@ -38,6 +38,14 @@ if [[ -n "${HTTP_PROXY:-}" ]]; then HTTP_PROXY="$(normalize_build_proxy "${HTTP_
 if [[ -n "${HTTPS_PROXY:-}" ]]; then HTTPS_PROXY="$(normalize_build_proxy "${HTTPS_PROXY}")"; export HTTPS_PROXY; fi
 PILOT_BUILD_SOURCE_COMMIT="$(node --import tsx -e 'import { captureCleanReleaseSource } from "./src/pilot/release-source.ts"; process.stdout.write(captureCleanReleaseSource(process.cwd()).commit)')"
 export PILOT_BUILD_SOURCE_COMMIT
+# Compose interpolates inactive Julia builds before the Node artifact exists.
+# Only this fresh private bootstrap is accepted here; it cannot pass the Julia
+# content check. Replace it after the canonical Node build, never from a caller.
+julia_guardian_work="$(mktemp -d "${TMPDIR:-/tmp}/orphic-julia-guardian.XXXXXXXX")"
+trap 'rm -rf -- "${julia_guardian_work}"' EXIT
+mkdir "${julia_guardian_work}/unprepared"
+export PILOT_JULIA_GUARDIAN_CONTEXT="${julia_guardian_work}/unprepared"
+export PILOT_JULIA_GUARDIAN_SHA256=unprepared
 build_image_environment="$(node --import tsx scripts/release-build-plan.ts image-environment)"
 mapfile -t build_image_bindings <<< "${build_image_environment}"
 if (( ${#build_image_bindings[@]} != 8 )); then
@@ -108,6 +116,10 @@ if (( ${#build_services[@]} != 10 )); then
   exit 2
 fi
 for service in "${build_services[@]}"; do
+  if [[ "${service}" == "worker-julia" && "${PILOT_JULIA_GUARDIAN_SHA256}" == "unprepared" ]]; then
+    printf 'Julia requires the successful same-source Node guardian build first.\n' >&2
+    exit 2
+  fi
   built=false
   for (( attempt=1; attempt<=build_attempts; attempt+=1 )); do
     if docker compose -f "${compose_file}" build "${service}"; then
@@ -122,6 +134,16 @@ for service in "${build_services[@]}"; do
   if [[ "${built}" != "true" ]]; then
     printf 'Build %s failed after %d attempts.\n' "${service}" "${build_attempts}" >&2
     exit 1
+  fi
+  if [[ "${service}" == "worker-node" ]]; then
+    # Resolve once after the successful build, then use only its immutable ID.
+    node_guardian_image="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-node:${release}")"
+    guardian_receipt="$(node --import tsx scripts/prepare-julia-guardian-context.ts "${PILOT_BUILD_SOURCE_COMMIT}" "${node_guardian_image}" "${julia_guardian_work}" "idp-pilot-worker-node:${release}" "${attempt}")"
+    PILOT_JULIA_GUARDIAN_CONTEXT="$(node -e 'const r=JSON.parse(process.argv[1]);if(!require("node:path").isAbsolute(r.contextPath))process.exit(2);process.stdout.write(r.contextPath)' "${guardian_receipt}")"
+    PILOT_JULIA_GUARDIAN_SHA256="$(node -e 'const r=JSON.parse(process.argv[1]);if(!/^[a-f0-9]{64}$/.test(r.binarySha256))process.exit(2);process.stdout.write(r.binarySha256)' "${guardian_receipt}")"
+    export PILOT_JULIA_GUARDIAN_CONTEXT PILOT_JULIA_GUARDIAN_SHA256
+    # Retain actual ID/source/extraction custody in the canonical build log.
+    printf '%s\n' "${guardian_receipt}"
   fi
 done
 

@@ -1,0 +1,73 @@
+{
+  "contract": "pilot.julia-guardian-reuse-proof.v1",
+  "baseCommit": "35f5963593115483a86f0c64d3e0dd0cc0b724da",
+  "sourceInventorySha256": "448aefd9af87406282814dc05b556499418fa00a5476e7ee9514d43c8d6a4713",
+  "scope": "Build-only reuse of the successful same-source Node worker guardian for Julia; no mathematical/model/runtime protocol changes.",
+  "custody": [
+    "Canonical builder creates its own fresh private workspace and an empty bootstrap context before inactive Compose interpolation; caller context and digest selectors are overwritten.",
+    "Build plan requires exactly one worker-node before worker-julia. Only after successful labelled Node build, canonical orchestration resolves the tag once to immutable ID and passes the completed reference/attempt/source epoch.",
+    "Producer compares clean source commit, inspected immutable ID/platform/Node identity/source label/no declared volumes, then copies only exact native C/build script/binary/manifest through the existing bounded tar copier.",
+    "Copied C and compiler-script bytes must equal the current clean Git source. Original manifest bytes must exactly bind that source and selected binary. Static AMD64 glibc ELF structure is inspected without execution.",
+    "Only two newly written ordinary bounded files reach the qualified private context; custody receipt remains outside. Owned copy container is never started and is removed with --volumes before successful receipt publication.",
+    "Julia mounts the small context read-only and independently checks its exact census/source/manifest/binary digest before copying the unchanged guardian payload. Its redundant Rust builder stage is removed.",
+    "The actual successful canonical Node build reference/attempt, selected physical ID, source checks and artifact hashes are emitted in the future canonical build log. Pure fixtures are not physical build receipts.",
+    "Producer CLI/module, build-side verifier and bounded-copy dependency are all explicit critical v3 configuration inputs; complete source commit additionally binds all tracked files."
+  ],
+  "tests": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/julia-guardian-build.test.ts tests/build-image-inputs.test.ts tests/release-inventory.test.ts tests/release-launch.test.ts tests/standalone-bundle.test.ts tests/api-runtime-boundary.test.ts",
+      "passed": 25,
+      "skipped": 0,
+      "log": "final-pure-tests.log"
+    },
+    {
+      "command": "node --import tsx --test --test-name-pattern='pilot deployment metadata blocks external fonts and defines hardened services' tests/pilot.test.ts",
+      "passed": 1,
+      "skipped": 0,
+      "log": "pilot-metadata-tests.log"
+    },
+    {
+      "command": "python3 -m unittest discover -s deploy/pilot/services -p test_image_copy.py",
+      "passed": 2,
+      "log": "bounded-copy-tests.log"
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "log": "typecheck.log"
+    },
+    {
+      "command": "./node_modules/.bin/eslint scripts/julia-guardian-context.mjs scripts/prepare-julia-guardian-context.ts scripts/release-build-plan.ts src/pilot/julia-guardian-build.ts src/pilot/release-launch.ts src/pilot/release-inventory.ts tests/julia-guardian-build.test.ts",
+      "exitCode": 0,
+      "log": "lint.log"
+    },
+    {
+      "command": "bash -n scripts/build-pilot-images.sh",
+      "exitCode": 0
+    }
+  ],
+  "catalog": {
+    "contract": "pilot.julia-guardian-catalog-identity.v1",
+    "baseCommit": "35f5963593115483a86f0c64d3e0dd0cc0b724da",
+    "count": 100,
+    "allSpecIdentitiesAndResourcesEqual": true,
+    "catalogSha256": "8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415",
+    "method": "Pure unchanged catalog materialization against baseline and candidate source trees; no kernel execution",
+    "hostNode": "v24.19.0"
+  },
+  "execution": {
+    "dockerInvoked": false,
+    "nativeBinaryExecuted": false,
+    "juliaExecuted": false,
+    "serviceOrDatabaseAccessed": false,
+    "externalNetworkInvoked": false,
+    "gpuInvoked": false,
+    "fixtures": "Injected pure Docker/copy adapters, structural nonexecuted ELF fixture, local tar fixtures and fake-Docker release-launch fixtures only."
+  },
+  "limits": [
+    "No actual guardian extraction from Docker, new image ID, build compatibility, physical runtime/content qualification, scanner result or peak-disk measurement is claimed.",
+    "Source label alone is not provenance; successful canonical Node build control flow and clean-source/artifact checks are necessary parts of the custody boundary.",
+    "Parent owns independent review, fresh-source physical builds, thermal/resource guard and release qualification. Existing failed-build images are historical and are never relabelled."
+  ],
+  "productionAuthorized": false
+}

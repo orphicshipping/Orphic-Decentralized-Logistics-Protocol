@@ -2,10 +2,15 @@ import { BUILT_IMAGE_NAMES, BUILT_IMAGE_TARGETS } from "../src/pilot/release-ima
 import { REDIS_SOURCE } from "../src/pilot/release-inventory"
 import { validateBuildImageInputs } from "../src/pilot/build-image-inputs"
 import { runLocalDocker } from "../src/pilot/local-docker"
+import { assertGuardianBuildOrder } from "../src/pilot/julia-guardian-build"
 
 const [command] = process.argv.slice(2)
 if (process.argv.length !== 3) throw new Error("Supply one bounded release build-plan operation.")
-if (command === "services") process.stdout.write(BUILT_IMAGE_NAMES.map(role => BUILT_IMAGE_TARGETS[role].service).join("\n"))
+if (command === "services") {
+  const services = BUILT_IMAGE_NAMES.map(role => BUILT_IMAGE_TARGETS[role].service)
+  assertGuardianBuildOrder(services)
+  process.stdout.write(services.join("\n"))
+}
 else if (command === "vendor-reference") process.stdout.write(REDIS_SOURCE.reference)
 else if (command === "validate-inputs" || command === "image-environment") {
   const result = validateBuildImageInputs(process.cwd(), process.env, image => {

@@ -1,0 +1,9 @@
+{
+  "contract": "pilot.julia-guardian-catalog-identity.v1",
+  "baseCommit": "35f5963593115483a86f0c64d3e0dd0cc0b724da",
+  "count": 100,
+  "allSpecIdentitiesAndResourcesEqual": true,
+  "catalogSha256": "8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415",
+  "method": "Pure unchanged catalog materialization against baseline and candidate source trees; no kernel execution",
+  "hostNode": "v24.19.0"
+}

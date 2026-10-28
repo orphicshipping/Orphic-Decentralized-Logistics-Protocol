@@ -504,7 +504,12 @@ services:
 
   worker-node:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.node, args: *build-proxy, secrets: *build-secrets }
+    build:
+      context: ../..
+      dockerfile: deploy/pilot/workers/Dockerfile.node
+      args: *build-proxy
+      secrets: *build-secrets
+      labels: { org.orphic.build.source-commit: "${PILOT_BUILD_SOURCE_COMMIT:-unbound}" }
     image: idp-pilot-worker-node:${PILOT_RELEASE:-local}
     environment:
       <<: *worker-environment
@@ -570,7 +575,14 @@ services:
 
   worker-julia:
     <<: *worker
-    build: { context: ../.., dockerfile: deploy/pilot/workers/Dockerfile.julia, args: *build-proxy, secrets: *build-secrets }
+    build:
+      context: ../..
+      dockerfile: deploy/pilot/workers/Dockerfile.julia
+      args:
+        <<: *build-proxy
+        GUARDIAN_BINARY_SHA256: ${PILOT_JULIA_GUARDIAN_SHA256:-unprepared}
+      secrets: *build-secrets
+      additional_contexts: { guardian_payload: "${PILOT_JULIA_GUARDIAN_CONTEXT:?prepare the source-bound Node guardian context}" }
     image: idp-pilot-worker-julia:${PILOT_RELEASE:-local}
     environment:
       <<: *worker-environment

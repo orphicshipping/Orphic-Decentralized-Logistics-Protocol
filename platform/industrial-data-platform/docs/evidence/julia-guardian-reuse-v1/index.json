@@ -1,0 +1,62 @@
+{
+  "contract": "pilot.julia-guardian-reuse-evidence-index.v1",
+  "baseCommit": "35f5963593115483a86f0c64d3e0dd0cc0b724da",
+  "sourceInventorySha256": "448aefd9af87406282814dc05b556499418fa00a5476e7ee9514d43c8d6a4713",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 1398,
+      "sha256": "b37200ad2e9840d34678a90f28c3eb2ed46cd942bfb35c75b6bc3e3bce9a4913"
+    },
+    {
+      "path": "bounded-copy-tests.log",
+      "bytes": 100,
+      "sha256": "d1276a2d9d79b9ed0a61446aa751886a8b573a45c52c4fe838159bc8be061837"
+    },
+    {
+      "path": "catalog-identity.json",
+      "bytes": 415,
+      "sha256": "26d4ae0de21e564fcac4bccbd73c96f3b8ef29200b5e7c8943b585ff38cfd019"
+    },
+    {
+      "path": "compare-catalog.mts",
+      "bytes": 1109,
+      "sha256": "40cebfabce64b6d89242fe536cca02e68244bf05d37b67a73cf647bb647d8f64"
+    },
+    {
+      "path": "final-pure-tests.log",
+      "bytes": 3056,
+      "sha256": "c89379257a5c5e14540603f7f2423af3c2dd1bb6ade4e95fb1ecba78341ab2ca"
+    },
+    {
+      "path": "lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pilot-metadata-tests.log",
+      "bytes": 210,
+      "sha256": "e65d999963aab4ed811d8b19e859a35e2d98b268c5674af0526e2e0b91197cb6"
+    },
+    {
+      "path": "proof.json",
+      "bytes": 4851,
+      "sha256": "0bb66f89bcdc2c1ef15e1e983a40f45e8ef47c7cb9ea2a9db74bd0baf203fbb6"
+    },
+    {
+      "path": "source-diff.json",
+      "bytes": 39528,
+      "sha256": "e7489caed37b93f96e31833fb00ca42598f021d3f73f43e6f9003e95bb218828"
+    },
+    {
+      "path": "source-freeze.json",
+      "bytes": 5828,
+      "sha256": "6784ce8100cb0a2faaa38a23afa09e7c2c8516587f19e40ca9cca82e5802e707"
+    },
+    {
+      "path": "typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
