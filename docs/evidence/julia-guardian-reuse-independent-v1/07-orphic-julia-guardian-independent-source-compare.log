@@ -1,0 +1,31 @@
+{
+  "baseline": "35f5963593115483a86f0c64d3e0dd0cc0b724da",
+  "current": "329ca43a292af2de67bdf97257de9afb4c0e63b5",
+  "juliaFinalRuntimeStageByteIdentical": true,
+  "bothPkgPreparationLinesByteIdentical": true,
+  "unchangedGuardianRuntimeAndMethodFiles": [
+    "native/process-guardian.c",
+    "native/build-process-guardian.sh",
+    "src/pilot/process-guardian.ts",
+    "deploy/pilot/workers/Dockerfile.node",
+    "julia/Project.toml",
+    "julia/Manifest.toml",
+    "julia/corridor_delay.jl",
+    "julia/covariance/Project.toml",
+    "julia/covariance/Manifest.toml",
+    "julia/covariance/pushforward.jl",
+    "src/scaling/catalog.ts",
+    "src/scaling/contracts.ts",
+    "src/pilot/runtime-output.ts",
+    "src/pilot/runtime-handlers.ts",
+    "src/capabilities/catalog.ts"
+  ],
+  "all100CatalogSpecs": {
+    "count": 100,
+    "allSpecsResourcesAndSourceIdentitiesEqual": true,
+    "catalogCanonicalSha256": "4df75620e01381bc84ed7c596f8795cbda52e3b3b8004e368429e01965b64eed",
+    "catalogJsonSha256": "8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415"
+  },
+  "temporaryBaselineRemoved": true,
+  "noNativeExecutionOrDocker": true
+}

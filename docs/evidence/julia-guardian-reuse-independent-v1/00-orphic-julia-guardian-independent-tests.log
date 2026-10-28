@@ -1,0 +1,33 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (6009.776927ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (485.229215ms)
+✔ all eight canonical source-controlled build inputs require no local alias trust (2.347261ms)
+✔ same-content registry mirrors preserve the pin; mutable, option and different-content overrides refuse (7.762464ms)
+✔ local immutable IDs need an independently inspected matching repository digest, not just a familiar tag (0.812677ms)
+✔ same-source immutable Node selection produces only two byte-identical files and removes its unstarted copy container (11.05965ms)
+✔ mutable, option, zero and malformed selections refuse before any Docker call (6.785543ms)
+✔ source label alone cannot replace exact ID, platform, Node identity and volume checks (1.344644ms)
+✔ copied source/script/binary/manifest drift and unsafe copied links fail with owned cleanup (14.686905ms)
+✔ dirty/changed source, nonprivate workspaces and copy interruption refuse without publishing a context (10.804087ms)
+✔ the build-side verifier refuses foreign/malformed ELF, digest/manifest changes, extra/link/large/writable context files (5.794767ms)
+✔ canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit (171.866282ms)
+✔ the complete v3 lock retains actual guardian custody source digests and refuses each missing dependency (6.481675ms)
+✔ complete inventory accounts for all28 services/11 artifact roles, including inactive profiles and vendor bindings (5.24307ms)
+✔ missing/extra roles, mutable IDs and forged vendor/platform/source provenance cannot form a complete release (1.683736ms)
+✔ every exact service/configuration binding is required; unsupported directives and missing inactive aliases refuse (9.284738ms)
+✔ resolved configuration evidence hashes secret-bearing input without returning raw environment or credentials (0.835643ms)
+✔ sealed launch checks every inactive service and overrides inherited image/context selectors without exposing operator values (268.077997ms)
+✔ all service images and build:null overlays are required in effective configuration (2746.361407ms)
+✔ historical default projects, profile/configuration/build overrides and unsafe generated files refuse before Docker (59.0276ms)
+✔ maintenance verifies the existing project's physical container images rather than trusting Compose text (366.115235ms)
+✔ runtime payload excludes development and unknown corpus while preserving exact catalog source bytes (4.099818ms)
+✔ a changed or missing catalog kernel blocks packaging before any development corpus is removed (2.274061ms)
+✔ generated-root and runtime-source symlinks cannot redirect packaging into another directory (1.575331ms)
+✔ unsafe source selectors and an unbound catalog are refused (1.141556ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12240.48902

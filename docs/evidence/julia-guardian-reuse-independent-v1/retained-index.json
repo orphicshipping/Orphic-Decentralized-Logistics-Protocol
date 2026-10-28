@@ -1,0 +1,97 @@
+{
+  "contract": "orphic.retained-guardian-build-source-review.v1",
+  "reviewedCommits": [
+    "fc348204c1734f54eb26e01b866db17e65b93c3c",
+    "329ca43a292af2de67bdf97257de9afb4c0e63b5"
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-tests.log",
+      "sha256": "14284bf67ad8106dc5e32e202eeb089ef9d381ecd705ef493edcaf1e948fb1fa",
+      "bytes": 3054,
+      "retained": "00-orphic-julia-guardian-independent-tests.log"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-final-tests.log",
+      "sha256": "713d7216b96eb83165d69bbc2d8af5f644798ffbb8e4e2e2b34106911858cb22",
+      "bytes": 3177,
+      "retained": "01-orphic-julia-guardian-independent-final-tests.log"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-probe.mts",
+      "sha256": "8e038f5bbdad1ae9210a76478f2965517285c237fa6ce3fc58429cf66d5a9de6",
+      "bytes": 5573,
+      "retained": "02-orphic-julia-guardian-independent-probe.mts"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-probe.json",
+      "sha256": "6ec4f7b192d09bd5732f3f32d920a18fa33572055ed6fbfab4eb33be25be5cec",
+      "bytes": 524,
+      "retained": "03-orphic-julia-guardian-independent-probe.json"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-probe.log",
+      "sha256": "8d375dae6ee20b135df46f6b8c438d564f867ab9c988347c702751c5cace1436",
+      "bytes": 449,
+      "retained": "04-orphic-julia-guardian-independent-probe.log"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-source-compare.py",
+      "sha256": "949d4081a840db889533c4d30426f48b7a8c2fadfab54533416057a4214e0e99",
+      "bytes": 3288,
+      "retained": "05-orphic-julia-guardian-independent-source-compare.py"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-source-compare.json",
+      "sha256": "9921e16dc770914d32554a48634a20a0572adf6d876b15fd4750e40414f25c2b",
+      "bytes": 1151,
+      "retained": "06-orphic-julia-guardian-independent-source-compare.json"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-source-compare.log",
+      "sha256": "9921e16dc770914d32554a48634a20a0572adf6d876b15fd4750e40414f25c2b",
+      "bytes": 1151,
+      "retained": "07-orphic-julia-guardian-independent-source-compare.log"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "08-orphic-julia-guardian-independent-tsc.log"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "09-orphic-julia-guardian-independent-eslint.log"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-bounded-copy.log",
+      "sha256": "ad61be9b74efb8a4b8ae7d0427622d79c722d44dc55c2f4aeb51140568dfc278",
+      "bytes": 100,
+      "retained": "10-orphic-julia-guardian-independent-bounded-copy.log"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-postflight.json",
+      "sha256": "7212889a0361f9eaf670fb8560a5d2db983dd55ba8b913965d2001c52cf79247",
+      "bytes": 2851,
+      "retained": "11-orphic-julia-guardian-independent-postflight.json"
+    },
+    {
+      "path": "/tmp/orphic-julia-guardian-independent-final-checks.json",
+      "sha256": "343e6aeafc4619a6e9a8e778d3478fc8f05e6bc33019ddade67724aff3ed65f1",
+      "bytes": 156,
+      "retained": "12-orphic-julia-guardian-independent-final-checks.json"
+    }
+  ],
+  "mergedIntegration": {
+    "sourceCommit": "2d1b9468d5800e056768624b98a98ed1d0de01b5",
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "retained": "orphic-guardian-merged-main-tests.log",
+    "sha256": "36dc526bc8e79ba3ad54401ae3ca96d65db7b87abfb001b0aa2e5dcb6894a523",
+    "bytes": 3183
+  }
+}

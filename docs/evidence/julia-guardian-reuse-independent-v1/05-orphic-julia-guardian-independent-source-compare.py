@@ -1,0 +1,16 @@
+from pathlib import Path
+import subprocess,json,hashlib,tarfile,io,tempfile,os
+r=Path('/workspace/orphic-julia-guardian-reuse');backend=r/'platform/industrial-data-platform';baseline='35f5963593115483a86f0c64d3e0dd0cc0b724da';docker='platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia';old=subprocess.check_output(['git','show',baseline+':'+docker],cwd=r,text=True);new=(r/docker).read_text();assert old[old.index('FROM ${RUNTIME_IMAGE}\n'):]==new[new.index('FROM ${RUNTIME_IMAGE}\n'):]
+commands=lambda s:[line for line in s.splitlines()if'Pkg.instantiate(); Pkg.precompile()'in line];assert commands(old)==commands(new)and len(commands(new))==2
+unchanged=['native/process-guardian.c','native/build-process-guardian.sh','src/pilot/process-guardian.ts','deploy/pilot/workers/Dockerfile.node','julia/Project.toml','julia/Manifest.toml','julia/corridor_delay.jl','julia/covariance/Project.toml','julia/covariance/Manifest.toml','julia/covariance/pushforward.jl','src/scaling/catalog.ts','src/scaling/contracts.ts','src/pilot/runtime-output.ts','src/pilot/runtime-handlers.ts','src/capabilities/catalog.ts']
+for f in unchanged:assert subprocess.check_output(['git','show',baseline+':platform/industrial-data-platform/'+f],cwd=r)==(backend/f).read_bytes(),f
+with tempfile.TemporaryDirectory(prefix='guardian-catalog-source-')as tmp:
+ archive=subprocess.check_output(['git','archive',baseline,'platform/industrial-data-platform/src','platform/industrial-data-platform/python','platform/industrial-data-platform/rust','platform/industrial-data-platform/julia','platform/industrial-data-platform/package.json','platform/industrial-data-platform/tsconfig.json'],cwd=r)
+ with tarfile.open(fileobj=io.BytesIO(archive))as t:t.extractall(tmp,filter='data')
+ previous=Path(tmp)/'platform/industrial-data-platform';(previous/'node_modules').symlink_to((backend/'node_modules').resolve(),target_is_directory=True)
+ code='''const assert=require('node:assert/strict'),fs=require('node:fs');const a=require(process.argv[1]+'/src/scaling/catalog.ts').scalingTransformationCatalog(process.argv[1]),b=require('./src/scaling/catalog.ts').scalingTransformationCatalog(process.cwd());assert.deepEqual(a,b);assert.equal(a.length,100);const{hashCanonical,sha256}=require('./src/foundation/canonical.ts');console.log(JSON.stringify({count:a.length,allSpecsResourcesAndSourceIdentitiesEqual:true,catalogCanonicalSha256:hashCanonical(b),catalogJsonSha256:sha256(JSON.stringify(b))}));'''
+ result=json.loads(subprocess.check_output(['node','--import','tsx','-e',code,str(previous)],cwd=backend,text=True))
+assert result['count']==100 and result['allSpecsResourcesAndSourceIdentitiesEqual'] is True
+assert result['catalogJsonSha256']=='8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415'
+report={'baseline':baseline,'current':subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip(),'juliaFinalRuntimeStageByteIdentical':True,'bothPkgPreparationLinesByteIdentical':True,'unchangedGuardianRuntimeAndMethodFiles':unchanged,'all100CatalogSpecs':result,'temporaryBaselineRemoved':True,'noNativeExecutionOrDocker':True}
+p=Path('/tmp/orphic-julia-guardian-independent-source-compare.json');p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

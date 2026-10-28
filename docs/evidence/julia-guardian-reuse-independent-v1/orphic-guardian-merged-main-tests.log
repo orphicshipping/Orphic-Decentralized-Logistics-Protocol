@@ -1,0 +1,34 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (5320.943286ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (438.199721ms)
+✔ all eight canonical source-controlled build inputs require no local alias trust (2.102726ms)
+✔ same-content registry mirrors preserve the pin; mutable, option and different-content overrides refuse (8.028808ms)
+✔ local immutable IDs need an independently inspected matching repository digest, not just a familiar tag (0.724135ms)
+✔ same-source immutable Node selection produces only two byte-identical files and removes its unstarted copy container (7.078769ms)
+✔ mutable, option, zero and malformed selections refuse before any Docker call (6.169213ms)
+✔ source label alone cannot replace exact ID, platform, Node identity and volume checks (1.020665ms)
+✔ copied source/script/binary/manifest drift and unsafe copied links fail with owned cleanup (8.041353ms)
+✔ dirty/changed source, nonprivate workspaces and copy interruption refuse without publishing a context (6.818398ms)
+✔ the build-side verifier refuses foreign/malformed ELF, digest/manifest changes, extra/link/large/writable context files (3.130114ms)
+✔ canonical service ordering, bootstrap replacement and complete-lock critical custody sources stay explicit (309.939878ms)
+✔ the complete v3 lock retains actual guardian custody source digests and refuses each missing dependency (4.833525ms)
+✔ inactive raw Compose callers need no guardian selector and its existing fallback cannot qualify a Julia build (0.780504ms)
+✔ complete inventory accounts for all28 services/11 artifact roles, including inactive profiles and vendor bindings (4.622032ms)
+✔ missing/extra roles, mutable IDs and forged vendor/platform/source provenance cannot form a complete release (3.100937ms)
+✔ every exact service/configuration binding is required; unsupported directives and missing inactive aliases refuse (9.958375ms)
+✔ resolved configuration evidence hashes secret-bearing input without returning raw environment or credentials (0.955912ms)
+✔ sealed launch checks every inactive service and overrides inherited image/context selectors without exposing operator values (199.132885ms)
+✔ all service images and build:null overlays are required in effective configuration (1968.573795ms)
+✔ historical default projects, profile/configuration/build overrides and unsafe generated files refuse before Docker (51.062003ms)
+✔ maintenance verifies the existing project's physical container images rather than trusting Compose text (291.543309ms)
+✔ runtime payload excludes development and unknown corpus while preserving exact catalog source bytes (5.355745ms)
+✔ a changed or missing catalog kernel blocks packaging before any development corpus is removed (1.614103ms)
+✔ generated-root and runtime-source symlinks cannot redirect packaging into another directory (1.316134ms)
+✔ unsafe source selectors and an unbound catalog are refused (1.194689ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11516.908202
