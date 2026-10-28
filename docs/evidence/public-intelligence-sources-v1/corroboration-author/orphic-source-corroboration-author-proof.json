@@ -1,0 +1,13 @@
+{
+  "contract": "orphic.source-corroboration-author-proof.v1",
+  "sourceFreezeSha256": "e124fcdaa43fda66970ca17d4bb52b42629876e52db1489ff8466c5c3e4000a3",
+  "testCommand": "node --import tsx --test tests/source-corroboration.test.ts",
+  "tests": 18,
+  "pass": 18,
+  "fail": 0,
+  "skip": 0,
+  "typecheck": "tsc --noEmit --incremental false passed",
+  "lint": "focused3-file ESLint passed",
+  "independentFindingFixedBeforeFreeze": "Renamed lineage IDs sharing retainedsource refs conservatively merge; declared conflict refs do not substitute upstream edges.",
+  "scope": "Pure supplied-claim computation and syntheticfixture only; no registry activation, externaldata, provideridentity, calibratedconfidence, numerical/domain/safetyqualification orGPU/physicalexecution."
+}

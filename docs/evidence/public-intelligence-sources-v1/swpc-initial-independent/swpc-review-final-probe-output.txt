@@ -1,0 +1,19 @@
+Verbatim JSON output transcribed from frozen-candidate tool results. Production SHA256 f8992fc8d59c6c41a7bd46eaab0d4bd18abe64b86c22177414637b64f30989a5; this exact candidate was subsequently committed as 2c4c7860727670c0c7b99318d24df9e1365cac2d.
+
+python /tmp/swpc_output_fixed_review_probe.py
+{"probe": "parent_intermediate_symlink_race", "race_injected": true, "refused": "NotADirectoryError", "alternate_output": false, "original_output": false}
+{"probe": "temp_substitution_race", "refused": "Temporary draft custody changed during publication.", "failed_output_remains": false, "attacker_target_untouched": true}
+{"probe": "world_writable_parent", "refused": "Output parent must be owned by the caller and not writable by group or others.", "failed_output_remains": false}
+
+python -O /tmp/swpc_output_fixed_review_probe.py
+{"probe": "parent_intermediate_symlink_race", "race_injected": true, "refused": "NotADirectoryError", "alternate_output": false, "original_output": false}
+{"probe": "temp_substitution_race", "refused": "Temporary draft custody changed during publication.", "failed_output_remains": false, "attacker_target_untouched": true}
+{"probe": "world_writable_parent", "refused": "Output parent must be owned by the caller and not writable by group or others.", "failed_output_remains": false}
+
+python /tmp/swpc_header_fixed_review_probe.py
+{"probe": "duplicate_content_encoding", "headers": ["identity", "gzip"], "body_accepted": false, "refused": "Compressed source responses are outside this bounded capture."}
+{"probe": "dribble_deadline", "refused": "Source capture exceeded its hard network deadline.", "elapsed_seconds": 0.0704, "handler_restored": true, "timer_restored": true}
+
+python -O /tmp/swpc_header_fixed_review_probe.py
+{"probe": "duplicate_content_encoding", "headers": ["identity", "gzip"], "body_accepted": false, "refused": "Compressed source responses are outside this bounded capture."}
+{"probe": "dribble_deadline", "refused": "Source capture exceeded its hard network deadline.", "elapsed_seconds": 0.0703, "handler_restored": true, "timer_restored": true}

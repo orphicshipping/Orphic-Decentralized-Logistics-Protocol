@@ -1,0 +1,64 @@
+{
+  "contract": "swpc-object-row-independent-review.v1",
+  "source_commit": "555498e44e3b149e753f60c28e98676ba1543b83",
+  "base_commit": "2c4c7860727670c0c7b99318d24df9e1365cac2d",
+  "production_sha256": "16cdb635f4f6b6ed4f400444693ffcd07115fa9ad9e89959f7ab8d7c8bdc0350",
+  "tests_sha256": "86918b4e7e782064414f3f4eb73235842b86517b123de3bcb23ce8072e9135fc",
+  "live_http_requests": 0,
+  "source_edits": false,
+  "test_edits": false,
+  "unresolved_material_findings": [],
+  "independent_new_repository_tests": {
+    "normal": 3,
+    "optimized": 3,
+    "passed": true
+  },
+  "private_vectors_per_mode": {
+    "accept": 5,
+    "refuse": 18,
+    "modes": [
+      "python",
+      "python -O"
+    ],
+    "passed": true
+  },
+  "result_file_provenance": "Direct captured stdout JSON from private probe execution",
+  "before_and_after_production_bytes_retained": true,
+  "artifacts": [
+    {
+      "path": "/tmp/swpc-object-review-baseline.py",
+      "bytes": 17503,
+      "sha256": "f8992fc8d59c6c41a7bd46eaab0d4bd18abe64b86c22177414637b64f30989a5"
+    },
+    {
+      "path": "/tmp/swpc-object-review-frozen.py",
+      "bytes": 18168,
+      "sha256": "16cdb635f4f6b6ed4f400444693ffcd07115fa9ad9e89959f7ab8d7c8bdc0350"
+    },
+    {
+      "path": "/tmp/swpc-object-review-frozen-tests.py",
+      "bytes": 19829,
+      "sha256": "86918b4e7e782064414f3f4eb73235842b86517b123de3bcb23ce8072e9135fc"
+    },
+    {
+      "path": "/tmp/swpc-object-review-probe.py",
+      "bytes": 3583,
+      "sha256": "26d03b36a8b5f3a1c7c1e061abeae47eff23623b880da045f94e16d4380b1ea9"
+    },
+    {
+      "path": "/tmp/swpc-object-review-normal.json",
+      "bytes": 1498,
+      "sha256": "b26bf7cfc5746a6c5b22b71913e1d306a78c81ae5a8be7c8ae2db09f301b09b6"
+    },
+    {
+      "path": "/tmp/swpc-object-review-optimized.json",
+      "bytes": 1498,
+      "sha256": "b26bf7cfc5746a6c5b22b71913e1d306a78c81ae5a8be7c8ae2db09f301b09b6"
+    },
+    {
+      "path": "/tmp/swpc-object-review-addendum.md",
+      "bytes": 2898,
+      "sha256": "c40808abd10e83e09a287aa57456a49a0ca1c913a4d463fec02f4158729d5a20"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "contract": "orphic.source-corroboration-additive-catalog-comparison.v1",
+  "baselineDefinitionsCompared": 100,
+  "integratedImplementations": 101,
+  "unchangedExistingSpecs": 100,
+  "addedIds": [
+    "evidence.source-corroboration"
+  ],
+  "nativeSpecsUnchanged": true,
+  "gpuCountOfAdded": 0,
+  "baselineJsonSha256": "8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415",
+  "integratedJsonSha256": "5c232c1fefa3735998878a996d447b3f5218b4a992ca143da16bed274bcaec39",
+  "qualification": "Source declarations only; image/native/domain qualification remains separate."
+}

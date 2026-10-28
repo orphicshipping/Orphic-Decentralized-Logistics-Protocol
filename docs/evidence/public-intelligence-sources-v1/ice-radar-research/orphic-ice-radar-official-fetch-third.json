@@ -1,0 +1,117 @@
+[
+  {
+    "id": "eccc_radar_actual_docs",
+    "url": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+    "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:07:14.054590-04:00",
+    "bytesFetched": 16504,
+    "sha256": "4979f3ffb8ca17d00f96eefe8b0d37998d0fdedf8e6030f6395323dc6b21987d",
+    "truncated": false,
+    "contentType": "text/html; charset=utf-8",
+    "snippets": [
+      "isplay weather radar composite and extrapolation Web Map Service (WMS) layers served by MSC GeoMet: Licence The end-user licence for Environment and Climate Change Canada's data servers specifies the conditions of use for this data. MSC Open Data Service Usage Policy The MSC Open Data Service Usage Policy determines what constitutes an acceptable use of MSC Open ",
+      "composite and extrapolation Web Map Service (WMS) layers served by MSC GeoMet: Licence The end-user licence for Environment and Climate Change Canada's data servers specifies the conditions of use for this data. MSC Open Data Service Usage Policy The MSC Open Data Service Usage Policy determines what constitutes an acceptable use of MSC Open Data services and pro"
+    ]
+  },
+  {
+    "id": "eccc_usage_policy",
+    "url": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+    "finalUrl": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:07:14.054937-04:00",
+    "bytesFetched": 14846,
+    "sha256": "b22440e4902522ab678024f780597cc8aee01973f8f56f67f8ba91fb3fa9915e",
+    "truncated": false,
+    "contentType": "text/html; charset=utf-8",
+    "snippets": [
+      "nd provides users best practices for optimal use. This Service Usage Policy complements the End-use licence . Acceptable Use of MSC Open Data The objective of the Service Usage Policy is to ensure all users benefit from efficient and uninterrupted access to MSC free and open data services. MSC Open Data users should: Clearly display the data source attribution as",
+      " MSC Open Data users should: Clearly display the data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the GeoMet-Info and/or dd_info announcement lists to be notified of changes to MSC data services and be able to adapt accordingly Ple",
+      "e data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the GeoMet-Info and/or dd_info announcement lists to be notified of changes to MSC data services and be able to adapt accordingly Please refer to the following usage rules and best pra",
+      " Service Usage Policy is to ensure all users benefit from efficient and uninterrupted access to MSC free and open data services. MSC Open Data users should: Clearly display the data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the ",
+      "ess to MSC free and open data services. MSC Open Data users should: Clearly display the data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the GeoMet-Info and/or dd_info announcement lists to be notified of changes to MSC data services and"
+    ]
+  },
+  {
+    "id": "cis_catalog_search",
+    "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+    "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:07:14.055291-04:00",
+    "bytesFetched": 24335,
+    "sha256": "56e2de5de176bace60dd18e7a27f8892604d48d8734d1b865eb226a251750ffe",
+    "truncated": false,
+    "contentType": "application/json;charset=utf-8",
+    "snippets": [
+      "vice canadien des glaces\"], \"en\": [\"ice\", \"chart\", \"iceberg\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:",
+      "\"en\": [\"ice\", \"chart\", \"iceberg\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_mod",
+      " \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_modified\": \"2022-02-02T17:21:25.3915",
+      "n Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_modified\": \"2022-02-02T17:21:25.391525\", \"name\": \"2dbe89",
+      "tle\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_modified\": \"2022-02-02T17:21:25.391525\", \"name\": \"2dbe89e4-2b1a-4253-a552-86a26296900e\", \"notes\": \"The Canadian I",
+      "nt_digital\", \"private\": false, \"program_page_url\": {}, \"ready_to_publish\": \"true\", \"restrictions\": \"unrestricted\", \"spatial\": \"{\\\"type\\\": \\\"Polygon\\\", \\\"coordinates\\\": [[[-141.003, 83.1139], [-52.6174, 83.1139], [-52.6174, 41.6755], [-141.003, 41.6755], [-141.003, 83.1139]]]}\", \"spatial_representation_type\": [\"vector\"], \"state\": \"active\", \"subject\": [\"nature_and_environ",
+      "erg\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice\", \"chart\", \"iceberg\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_create",
+      "ified\": \"2022-02-02T17:21:25.391525\", \"name\": \"2dbe89e4-2b1a-4253-a552-86a26296900e\", \"notes\": \"The Canadian Ice Service maintains a collection of Daily ice charts, Regional ice charts and Iceberg charts. These charts are available in GIF format and E00 Regional Charts only . \", \"notes_translated\": {\"fr\": \"Le Service canadien des glaces maintient une collection de carte",
+      " Ces cartes sont disponibles en format GIF et E00 cartes r\\u00e9gionales uniquement . \", \"en\": \"The Canadian Ice Service maintains a collection of Daily ice charts, Regional ice charts and Iceberg charts. These charts are available in GIF format and E00 Regional Charts only . \"}, \"num_resources\": 4, \"num_tags\": 0, \"org_section\": {}, \"org_title_at_publication\": {\"fr\": \"E",
+      "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_create",
+      " standard international code, known as the Egg Code.\\n\\nThe following charts are available from the Canadian Ice Service:\\n\\n-Daily Ice Charts\\n-Image Analysis Ice Charts\\n-Regional Ice Charts\", \"notes_translated\": {\"fr\": \"Ces cartes de glaces permettent d'illustrer les conditions des glaces ou des icebergs \\u00e0 un moment pr\\u00e9cis. L'information des glaces est pr\\u"
+    ]
+  },
+  {
+    "id": "cis_catalog_icecharts",
+    "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+    "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:07:14.055578-04:00",
+    "bytesFetched": 22206,
+    "sha256": "5ca0638cefa84b8749a6ce080f94c7d3e943e43eeec36ae8c197ce315e570e76",
+    "truncated": false,
+    "contentType": "application/json;charset=utf-8",
+    "snippets": [
+      ", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:",
+      "es\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_mod",
+      " \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_modified\": \"2022-02-21T14:59:52.1308",
+      "n Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_modified\": \"2022-02-21T14:59:52.130866\", \"name\": \"c80b95",
+      "tle\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_modified\": \"2022-02-21T14:59:52.130866\", \"name\": \"c80b950d-0a0a-44ed-87cc-53f69354750b\", \"notes\": \"These ice char",
+      "nt_digital\", \"private\": false, \"program_page_url\": {}, \"ready_to_publish\": \"true\", \"restrictions\": \"unrestricted\", \"spatial\": \"{\\\"type\\\": \\\"Polygon\\\", \\\"coordinates\\\": [[[-141.003, 83.1139], [-52.6174, 83.1139], [-52.6174, 41.6755], [-141.003, 41.6755], [-141.003, 83.1139]]]}\", \"spatial_representation_type\": [\"vector\"], \"state\": \"active\", \"subject\": [\"nature_and_environ",
+      "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_create",
+      " standard international code, known as the Egg Code.\\n\\nThe following charts are available from the Canadian Ice Service:\\n\\n-Daily Ice Charts\\n-Image Analysis Ice Charts\\n-Regional Ice Charts\", \"notes_translated\": {\"fr\": \"Ces cartes de glaces permettent d'illustrer les conditions des glaces ou des icebergs \\u00e0 un moment pr\\u00e9cis. L'information des glaces est pr\\u",
+      " standard international code, known as the Egg Code.\\n\\nThe following charts are available from the Canadian Ice Service:\\n\\n-Daily Ice Charts\\n-Image Analysis Ice Charts\\n-Regional Ice Charts\"}, \"num_resources\": 6, \"num_tags\": 0, \"org_section\": {}, \"org_title_at_publication\": {\"fr\": \"Environnement et Changement climatique Canada\", \"en\": \"Environment and Climate Change ",
+      "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T02:54:39.495465",
+      "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-26T14:37:55.759933"
+    ]
+  },
+  {
+    "id": "cis_latest_product",
+    "url": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+    "finalUrl": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:07:14.327983-04:00",
+    "bytesFetched": 12338,
+    "sha256": "c92d4718d5887677a5cdadf22b5cb846363fbff0d4983b533a976e152bc8921d",
+    "truncated": false,
+    "contentType": "text/html; charset=UTF-8",
+    "snippets": []
+  },
+  {
+    "id": "asf_docs_home",
+    "url": "https://docs.asf.alaska.edu/",
+    "finalUrl": "https://docs.asf.alaska.edu/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:07:14.419393-04:00",
+    "bytesFetched": 36521,
+    "sha256": "4801e8c2e95ab14b991d3b392e75905746dc1ec093915a7dda672daa4f487daa",
+    "truncated": false,
+    "contentType": "text/html; charset=utf-8",
+    "snippets": [
+      "ction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the ",
+      " persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITN",
+      "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Data Search Manual Home English",
+      "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Data Search Manual Home Home Ta",
+      "ASF SAR Data Search Manual Skip to content Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+      " IN THE SOFTWARE. --> ASF SAR Data Search Manual Home English Espa\u00f1ol Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+      "ch # About ASF Data Search # ASF Data Search is an easy to use search tool for finding SAR data and freely processing higher level SAR products such as InSAR and AutoRIFT products with ASF's HyP3 service . See our user guide on getting started . For an overview of all of ASF services visit asf.alaska.edu . Search Tool Documentation Vertex A graphical search inte",
+      "line interface for finding SAR data. Basics Keywords Tools What's New Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+      "stitution and prohibits illegal discrimination against any individual Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, "
+    ]
+  }
+]

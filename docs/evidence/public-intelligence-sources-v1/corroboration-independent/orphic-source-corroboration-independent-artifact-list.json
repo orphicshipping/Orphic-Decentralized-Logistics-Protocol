@@ -1,0 +1,67 @@
+{
+  "contract": "orphic.source-corroboration-independent-artifacts.v1",
+  "sourceCommit": "323ac0ebae9a188935485aced0e08f9f124d3740",
+  "includesMainReport": true,
+  "files": [
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-review.json",
+      "bytes": 4761,
+      "sha256": "8261cf4d309fc3579e0ee3452f386f9736d41a4746c32fcf06876b536e7ba9ab"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-initial-freeze.json",
+      "bytes": 643,
+      "sha256": "a4c7c5d4888e37afb9fd1c25a34621cd96e3a540ec1859b4c03eeba009cc264d"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-final-source-freeze.json",
+      "bytes": 710,
+      "sha256": "7cbd8347af61f5ad39d87e5108514c1edd092f8f075abe343cb912e790f7f44b"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-probe.mjs",
+      "bytes": 5554,
+      "sha256": "66c4462443acf1a545e75cfca253ad7a1cb7bf8582b280ca3820d5edc640bf49"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-initial-probe.json",
+      "bytes": 1693,
+      "sha256": "f78a6b1c8637dcc93d62b1d614b440647149b58818c208f1b8fbe1fe524adeda"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-initial-probe.log",
+      "bytes": 39,
+      "sha256": "d8a8ad28a25a3be878ce1b440206130bdfa47fe24e7c90078b3fec507d6d2e75"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-final-probe.json",
+      "bytes": 1693,
+      "sha256": "f78a6b1c8637dcc93d62b1d614b440647149b58818c208f1b8fbe1fe524adeda"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-final-probe.log",
+      "bytes": 39,
+      "sha256": "d8a8ad28a25a3be878ce1b440206130bdfa47fe24e7c90078b3fec507d6d2e75"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-tests.log",
+      "bytes": 2089,
+      "sha256": "3e0c545c5eeeff1904092f805f86c561754437d72e827470da9b1935b70e7887"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-independent-eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-source-corroboration-author-freeze.json",
+      "bytes": 815,
+      "sha256": "e124fcdaa43fda66970ca17d4bb52b42629876e52db1489ff8466c5c3e4000a3"
+    }
+  ]
+}

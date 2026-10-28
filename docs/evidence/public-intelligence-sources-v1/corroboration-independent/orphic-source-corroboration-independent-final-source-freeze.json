@@ -1,0 +1,20 @@
+{
+  "contract": "orphic.source-corroboration-independent-freeze.v1",
+  "files": [
+    {
+      "file": "platform/industrial-data-platform/src/logistics/source-corroboration.ts",
+      "bytes": 17908,
+      "sha256": "f1afa6902aa5e52f6f41c5c4bf64dcb242c384216cd18788b44383e9b051e560"
+    },
+    {
+      "file": "platform/industrial-data-platform/src/pilot/source-corroboration-rehearsal.ts",
+      "bytes": 2392,
+      "sha256": "8e6ae0d1fc024f791cd3fe7382f8b1dd76ece54128f8274879cc3353002bc45b"
+    },
+    {
+      "file": "platform/industrial-data-platform/tests/source-corroboration.test.ts",
+      "bytes": 17400,
+      "sha256": "6f421810132ad2d88d0d7e0ff118b24e572f76f53e3ebaf5511c4c5c0a54e200"
+    }
+  ]
+}

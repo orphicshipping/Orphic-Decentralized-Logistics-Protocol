@@ -1,0 +1,66 @@
+{
+  "contract": "orphic.source-corroboration-integration-author-verification.v1",
+  "result": "PASS_SOURCE_AND_GUARDED_NODE_SCOPE",
+  "sourceCommit": "eaedd97aba9b67f81a89cf223bf29dc072aff0ad",
+  "sourceFreezeSha256": "c4b3e70572cfb26e968900b746726697e1f3f49a603b7a70a3c5ab32e4ea2200",
+  "baseCommit": "2e6c7edac0e64b6b06158a8e888be605799e6c04",
+  "kernelOriginalCommit": "323ac0ebae9a188935485aced0e08f9f124d3740",
+  "generatedAt": "2026-10-28T14:23:49.398712-04:00",
+  "hostNode": "v24.19.0",
+  "checks": [
+    {
+      "suite": "focused",
+      "log": "/tmp/orphic-corroboration-integration-focused.log",
+      "pass": 55,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "suite": "governed-operations",
+      "log": "/tmp/orphic-corroboration-integration-governed.log",
+      "pass": 96,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "suite": "scaling-census-selected-only",
+      "log": "/tmp/orphic-corroboration-integration-scaling-census.log",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "suite": "covariance-census-selected-only",
+      "log": "/tmp/orphic-corroboration-integration-covariance-census.log",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0
+    }
+  ],
+  "otherChecks": {
+    "fullBackendTypeScript": "passed",
+    "changedFileESLint": "passed",
+    "gitDiffCheck": "passed",
+    "sourceAndIndexAndCommittedBlobBytes": "passed"
+  },
+  "catalog": {
+    "implementations": 101,
+    "definitions": 100,
+    "node": 97,
+    "operationalMethods": 89,
+    "bundles": 7,
+    "unresolvedCapabilitySemanticAdapters": 96,
+    "existingCompleteSpecsUnchanged": 100,
+    "nativeSpecsUnchanged": true
+  },
+  "integration": "Existing OPERATIONAL prepare/immutable source+request verification, queue/idempotency, actual isolated Node through existing C guardian, deterministic supervisor validation, retained artifact/outbox and governed reread. No new service, schema, scheduler or authority.",
+  "limits": [
+    "Focused55 includes18 kernel tests and overlaps separate selected1+1 census tests; never add counts into a new unique total.",
+    "Selected scaling/covariance commands execute one named test each; the rest of those files were not run.",
+    "All96 governed-operation tests passed without skipped tests; storage there is explicit in-memory retained bytes and ReferenceComputeQueue, not PostgreSQL/S3.",
+    "No Docker, image build, network acquisition, service/database/object-server test, Rust/Julia/Python scientific worker or GPU operation. Real Node subprocesses use the existing required C process guardian.",
+    "HostNode24 source checks are not pinned Node22 image qualification or field/scientific/domain/physical validation.",
+    "New method remains bounded legacy OPERATIONAL submission; it does not invent a capability.job semantic adapter or independent validator.",
+    "Existing per-role/image declarations remain unqualified until root performs actual current-source image, scanner, composed and recovery gates."
+  ]
+}

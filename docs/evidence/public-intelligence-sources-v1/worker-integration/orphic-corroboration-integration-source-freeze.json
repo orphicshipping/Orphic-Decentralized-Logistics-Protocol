@@ -1,0 +1,70 @@
+{
+  "contract": "orphic.source-corroboration-integration-source-freeze.v1",
+  "baseCommit": "2e6c7edac0e64b6b06158a8e888be605799e6c04",
+  "kernelOriginalCommit": "323ac0ebae9a188935485aced0e08f9f124d3740",
+  "kernelLocalCherryPick": "cd511d21bca3109cc27c6a411cf23339e26fad5b",
+  "worktree": "/workspace/orphic-corroboration-integration",
+  "generatedAt": "2026-10-28T14:23:07.077718-04:00",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/src/capabilities/catalog.ts",
+      "bytes": 12202,
+      "sha256": "27d98a40079cb5eabe04c30b93ab5d7d3e33992aaff152f8be5c624486bc86ed"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
+      "bytes": 22661,
+      "sha256": "8f2c7068fe683e66a720a6c1badf18eae302f3739bc32810c60722472239f9df"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+      "bytes": 11067,
+      "sha256": "a8af1cb6f0afc071a9eec0a301e931b1556c404ca9bc9b8b8ed7bd005db42bcc"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/api-runtime-boundary.test.ts",
+      "bytes": 5318,
+      "sha256": "df2f9da703978644e1c9b6e3be2303f5ea2009dd7decaf3f74b421d9cc997046"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/capability-platform.test.ts",
+      "bytes": 21886,
+      "sha256": "0e0b4b0007722f35297daa2214168e4bfe610ac1319f84cb8686bbd9841ad53a"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts",
+      "bytes": 15466,
+      "sha256": "b224a628b83d79b45f6399f9747c768d4c01b966ae119fa95721581261cc027d"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-request.test.ts",
+      "bytes": 5778,
+      "sha256": "766f926331480e5bb779f03170ad4ecff0d4e8d9c86afb93d5d77ebf1149916b"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/covariance-interchange.test.ts",
+      "bytes": 8799,
+      "sha256": "e99e691907eea0112028ae8924c27c65ba2b5d4ac21c9a3cfdec974255a71041"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/governed-compute-e2e.test.ts",
+      "bytes": 34160,
+      "sha256": "340486a6f65b029755b52738326371a98b9183eb2a1bc74d33e54cad5f79f349"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/operations-compute-integration.test.ts",
+      "bytes": 22641,
+      "sha256": "81ebf0f5e27bbb34daa4a6cbed3221c94dde554ca0fbfe158c45920f5c6be157"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/scaling.test.ts",
+      "bytes": 139527,
+      "sha256": "64063c81f0ed8d81e6e54d250c82809b7a08a8a045a6fdc756717bcedf3a5214"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/workbench-coverage.test.ts",
+      "bytes": 8705,
+      "sha256": "34e4d8486e02496223a036d29d94729e2cc682bc6c062f8a4f1e36cd505d03ef"
+    }
+  ]
+}

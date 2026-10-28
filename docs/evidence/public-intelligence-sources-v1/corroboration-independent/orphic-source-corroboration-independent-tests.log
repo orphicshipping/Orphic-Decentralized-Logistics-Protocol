@@ -1,0 +1,26 @@
+✔ known synthetic references preserve original evidence, hashes and unadmitted/no-action authority (18.328067ms)
+✔ origin and mirror count as one declared group; direct conflicts stay separate without averaging (1.405908ms)
+✔ transitive ancestry and an overlapping-product bridge form one dependent component (3.115941ms)
+✔ missing upstream nodes or a missing reading node retain partial evidence and withhold independent counts (3.966291ms)
+✔ an incomplete bridge or source never inflates the known group count (3.370147ms)
+✔ renamed lineage nodes cannot count one retained upstream artifact as several independent sources (1.108342ms)
+✔ a declared conflict reference does not itself turn independent sources into a common upstream (1.192861ms)
+✔ declared maximum graph and64-reading bounds retain every comparison without truncation (56.997502ms)
+✔ lineage cycles, self loops, duplicate rows and duplicate references refuse structurally (2.784842ms)
+✔ context proxies, different units/quantities and incompatible spatial or time support never create numeric conflicts (7.096868ms)
+✔ two null supports never accidentally become an exact spatial/frame/asset match (4.78208ms)
+✔ stale, future availability and clock-inconsistent readings remain visible but ineligible (3.481111ms)
+✔ freshness cutoff is inclusive and interval endpoints touching are not a conflict (1.061388ms)
+✔ absent value, explicit null and observed zero remain distinct; declared conflicts are never overwritten (0.947697ms)
+✔ empty collections remain no evidence and do not manufacture independence (0.430041ms)
+✔ a lone direct reading with a declared unresolved conflict cannot produce an unqualified complete receipt (0.569847ms)
+✔ input source union, exact schema, malformed intervals and per-person fields cannot be forged (2.762503ms)
+✔ strict bounded JSON rejects accessors, symbols, prototypes, sparse/decorated arrays and oversized collections (3.395945ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 315.952418

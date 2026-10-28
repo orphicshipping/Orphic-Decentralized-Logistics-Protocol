@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!-->  <!--<![endif]-->
+<html lang="en">    
+    <head>
+
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Ice Cover: NOAA Great Lakes Environmental Research Laboratory
+            - Ann Arbor, MI, USA</title>
+        <meta name="description" content="Information from NOAA-GLERL">
+        <meta name="viewport" content="width=device-width, user-scalable=1">
+        
+        <!-- REQUIRED METADATA -->
+        
+        <!-- NOAA Great Lakes Environmental Research Laboratory   -->
+        <!-- 4840 S. State Rd.                             -->
+        <!-- Ann Arbor, MI 48108-9719                             -->
+        <!-- 734-741-2235                                         -->
+        <!-- contact: www.glerl@noaa.gov                          -->
+        <!-- ==================================================== -->
+        <!--GLERL scientists approach research from a multidisciplinary, 
+        collaborative perspective. Our vision is to build on our knowledge 
+        and expertise to establish an ecological forecasting capability for the 
+        Great Lakes. This effort involves predicting the effects of biological, 
+        chemical, physical, and human-induced changes on ecosystems and their 
+        components. GLERL research is organized into four integrated research 
+        programs: Ecological Prediction, Aquatic Invasive Species, Physical 
+        Environment Prediction, and Environmental Observing Systems. -->
+	
+        <meta name="dc.title" content="Ice Cover" >
+        <meta name="dc.description" content="NOAA-GLERL's role in monitoring and researching Great Lakes Ice Cover" > 
+        <meta name="dc.date.created" content="" >
+        <meta name="dc.date.reviewed" content="02-25-2022" >
+        <meta name="dc.creator" content="US Department of Commerce, NOAA, 
+              Great Lakes Environmental Research Laboratory, Cooperative 
+              Institute for Great Lakes Research" >
+        <meta name="dc.language" scheme="DCTERMS.RFC1766" content="EN-US" />
+
+        <!-- END REQUIRED METADATA -->
+        
+        <!-- BEGIN BASE LIBRARIES --> 
+
+		<link rel="shortcut icon" href="/images/favicon.ico" />
+		<link rel="stylesheet" href="/css/normalize.css" />
+		<link rel="stylesheet" href="/css/main.css" />
+		<script src="/js/jquery/jquery.min.js"></script>
+		<!--<script src="/js/jquery-mobile/jquery.mobile.min.js"></script>
+		<script src="/js/jquery-mobile-datebox/jqm-datebox.core.min.js">            
+		</script>-->
+		<link rel="stylesheet" href="/js/jqueryui/jquery-ui.css" />
+		<link rel="stylesheet" href="/js/jqueryui/jquery-ui.structure.css" />
+		<link rel="stylesheet" href="/js/jqueryui/jquery-ui.theme.css" />
+		<script src="/js/jqueryui/jquery-ui.js"></script>
+
+		<script type="text/javascript" src="/js/dygraph210.min.js"></script>	
+		<link rel="stylesheet" href="/css/dygraph.css" />
+		<script src="/js/plugins.js"></script>
+		<script src="/js/main.js"></script>
+        <!-- END BASE LIBRARIES -->
+        
+        <!-- BEGIN ADDITIONAL PAGE SPECIFIC LIBRARIES -->
+        
+        <script type="text/javascript">
+			$.urlParam = function(name){
+				var results = new RegExp('[\\?&]' + name + '=([^&#]*)').exec(window.location.href);
+				if (results==null){
+						return null;
+				}
+				else{
+						return results[1] || 0;
+				}
+			}
+			
+			function UrlExists(url){
+				var http = new XMLHttpRequest();
+				http.open('HEAD', url, false);
+				http.send();
+				return http.status != 404;
+			}
+			
+			var currSeasURLBase = 'https://coastwatch.glerl.noaa.gov/statistic/ice/gif/';
+
+			var currIceYear0;
+			var currIceYear1;
+			
+			var tYear = new Date().getFullYear();
+			var tMonth = new Date().getMonth();
+			
+			if(tMonth >= 10){
+				//if(UrlExists(currSeasURLBase + 's'+(tYear).toString()+'_'+(tYear+1).toString()+'_ice.gif')){
+					currIceYear0 = tYear;
+					currIceYear1 = tYear+1;
+				//}
+				//else{
+					//currIceYear0 = tYear-1;
+					//currIceYear1 = tYear;
+				//}
+			}
+			else{
+				currIceYear0 = tYear-1;
+				currIceYear1 = tYear;
+			}
+			
+			
+			
+			function initialize(){
+			
+				wlTabRef = $("#wlTabs").tabs({
+					activate: function(event, ui){
+						window.location.hash = ui.newPanel.attr('id');        
+						window.scrollTo(0,0);
+					}
+				});
+
+				pubsAccord = $( "#pubsAccordion" ).accordion({
+					collapsible: true,
+					heightStyle: "content",
+					active: false
+				});
+
+				window.scrollTo(0,0);
+			};
+
+        </script>
+        
+        
+							<style>
+							#yrCell a:link 
+							{
+							color: black;
+							}
+							#yrCell a:visited 
+							{
+							color: black;
+							}
+							#yrCell a:hover 
+							{
+							color: blue;
+							}
+							
+							#yrCell 
+							{
+							text-align: center;
+							}
+							#yrCell table
+							{
+							width: 800px;
+							text-align: center;
+							}
+							#yrCell td
+							{
+							border: 1px solid #CCCCCC;
+							text-align: left;
+							padding: 5px;
+							font-size: 0.8em;
+							}
+							#yrCell li
+							{
+							font-size: 0.9em;
+							text-align: left;
+							padding: 10px;
+							}
+							</style>
+        
+        <!-- END ADDITIONAL PAGE SPECIFIC LIBRARIES -->
+        
+        <!-- BEGIN ANALYTICS --> 
+        <!-- Global site tag (gtag.js) - Google Analytics --> 
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-169914293-2"></script> 
+	<script> 
+    	window.dataLayer = window.dataLayer || []; 
+    	function gtag(){dataLayer.push(arguments);} 
+    	gtag('js', new Date()); 
+    	gtag('config', 'UA-169914293-2'); 
+	</script> 
+	<!-- Global site tag (gtag.js) - Google Analytics --> 
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-QNL1TR272Q"></script> 
+	<script> 
+    	window.dataLayer = window.dataLayer || []; 
+    	function gtag(){dataLayer.push(arguments);} 
+    	gtag('js', new Date()); 
+    	gtag('config', 'G-QNL1TR272Q'); 
+	</script>
+        
+        <!-- FOR NOAA -->
+        <script language="javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=NOAA&subagency=GLERL"></script>
+        
+        <!-- END ANALYTICS -->
+
+<style type="text/css">
+
+table.additional {
+	width: 100%;
+	border-collapse: collapse;
+	border: 0px;
+}
+
+table.additional th {
+    text-align: left;
+    vertical-align: top;
+    border-width: 0px;
+}
+
+table.additional td {
+    text-align: left;
+    vertical-align: top;
+    border-width: 0px;
+}
+
+table.additional tr {
+    text-align: left;
+    vertical-align: top;
+    border-width: 0px;
+}
+</style>
+    </head>
+    
+    <body onload="init(null); initialize(null);">
+        <a href='#main-content' name='skipnav' class='visuallyhidden'>Skip to main content</a>
+        
+        <!--[if lt IE 7]>
+            <p class="browsehappy">You are using an <strong>outdated</strong> 
+            browser. Please <a href="http://browsehappy.com/">upgrade your 
+            browser</a> to improve your experience.</p>
+        <![endif]-->
+        
+        <!-- BEGIN INTERFACE CONTENT -->
+
+        <!-- BEGIN HEADER -->
+
+        <div class="primaryWrapper" id="mainHeader" role='banner'>
+            <div id="glerlBannerNav">
+                <div id="glerlBannerInnerNav">
+                    <div id="glerlLogoContainer">
+                        <a class="logoLink" href="/">
+                            <!--<img id="glerlLogo" alt="Go to GLERL Home Page" height="75" src="/images/glerlLogoInvertNoDefSmall.png" />-->
+                            <img id="glerlLogo" alt="Go to GLERL Home Page" height="75" src="/images/GLERLLogo_white.png" />
+                        </a>
+                    </div>
+                    <div id="glerlDef">
+                        NOAA - Great Lakes Environmental Research Laboratory
+                    </div>
+                    <div id="noaaLogoOnlyContainer">
+                        <a class="logoLink" id="noaaLogoHead" href="https://www.noaa.gov/" target="_blank">
+                            <img alt="Link to NOAA Page" width="60" height="60" src="/images/noaa_white_rim_web.png" />                            
+                        </a>
+                    </div>
+                    <div id="headerNavBar" role='menubar'>
+                        <nav>                            
+							<a class="headerNavButton headerNavBarLink" href="/">Home</a>
+                            <a class="headerNavButton headerNavBarLink" href="/quickLinks.html">Quick Links</a>                            
+                            <a class="headerNavButton headerNavBarLink" href="/about/">About Us</a>
+                            <a class="headerNavButton headerNavBarLink" href="/res/">Research</a>
+                            <a class="headerNavButton headerNavBarLink" href="/data/">Data &amp; Products</a>
+                            <a class="headerNavButton headerNavBarLink" href="/pubs/">Publications</a>
+                            <a class="headerNavButton headerNavBarLink" href="/education/">Education</a>
+                        </nav>
+                    </div>
+                    <div id="socialMediaBar">						
+                        <a class="socialMediaButton" href="https://www.facebook.com/noaa.glerl" target='_blank'>
+                            <img width="30" height="30" alt="Go to GLERL's Facebook Page" src="/images/fbIcon.png"/></a>
+                        <a class="socialMediaButton" href="https://twitter.com/NOAA_GLERL" target='_blank'>
+                            <img width="30" height="30" alt="Go to GLERL's Twitter Page" src="/images/twIcon.png"/></a>
+                        <a class="socialMediaButton" href="https://www.flickr.com/photos/noaa_glerl/" target='_blank'>
+                            <img width="30" height="30" alt="Go to GLERL's Flickr Photo Album" src="/images/flickrIcon.png"/></a>
+                        <a class="socialMediaButton" href="https://www.youtube.com/channel/UCkfyVwJfamXDTM1hWEwzrHw" target='_blank'>
+                            <img width="30" height="30" alt="Go to GLERL's YouTube Channel" src="/images/ytIcon.png"/></a>
+						<a class="socialMediaButton" href="https://noaaglerl.wordpress.com/" target='_blank'>
+                            <img width="30" height="30" alt="Go to GLERL's Blog" src="/images/WPiconRC.png"/></a>
+                    </div>
+                    
+                    <form id="glerlSearchBar" method="get" action="https://search.usa.gov/search" role='form'>
+						<input type="hidden"  name="v:project" value="firstgov" />
+						<input type="text" id="glerlSearchField" name="query" placeholder='Enter query here...' role='textbox' title="Enter a search query here and then click 'Search'"/><br />
+						<!--<fieldset>
+						<legend>Scope: </legend>
+						<input type="radio" name="affiliate" id="affiliate1" checked="checked" value="NOAA-GLERL" role='radio' aria-checked="true"/>
+						<label for="affiliate1">GLERL</label>
+						<input type="radio" name="affiliate" id="affiliate2" value="noaa.gov" role='radio' aria-checked="false"/>
+						<label for="affiliate2">NOAA</label>
+						</fieldset>-->	
+						<label for="affiliate">Scope: </label>
+						<select name="affiliate" id="affiliate">
+							<option value="NOAA-GLERL">GLERL</option>
+							<option value="noaa.gov">NOAA</option>
+						</select>
+						<input type="submit" value="Search" class="glerlSearchButton" role='button'/>
+					</form>
+
+                </div>
+            </div>
+        </div>
+																        <!-- END HEADER -->
+        
+        <div class="primaryWrapper" id="mainContent" role='main'>	
+            <div id="mainContentInner">
+                <a id='main-content'></a>
+                <!-- BEGIN MAIN CONTENT -->
+                
+                <div id="wlTabs">
+                    <ul>
+                            <li><a href="#overview">Overview</a></li>
+                            <li><a href="#currentConditions">Current Conditions</a></li>
+                            <li><a href="#historical">Historical Ice Cover</a></li>
+                            <li><a href="#forecast">Ice Cover Forecasting</a></li>
+                            <li><a href="#FAQs">FAQs</a></li>
+                    </ul>
+                    
+                    
+<!--START OVERVIEW TAB-->
+                    <div id="overview">
+
+                            <h1>Great Lakes Ice Cover</h1>                           
+                            <div class='centeredContent'>
+                                <img alt="Collage of Great Lakes Ice related images. Top row, left to right: An ice breaking ship, a scientist getting a sample 
+								beneath the ice, a satellite image of a wintry Great Lakes Region; Bottom row, left to right: an ice covered Lake Erie from satellite
+								imagery, Ice Caves at Glen Haven Beach, an ice breaking ship, and pancake ice." src="imgs/ice_collage.jpg" width="620" height="330" /><br />
+                            </div>
+                            <p>Understanding the major effect of ice on the Great Lakes is crucial because it impacts a range of societal benefits provided by the lakes,
+                               from hydropower generation to commercial shipping to the fishing industry. The amount of ice cover varies from year to year, as well as how
+                               long it remains on the lakes. Studying, monitoring, and predicting ice coverage on the Great Lakes plays an important role in determining regional weather patterns, lake water levels, water movement patterns, water temperature structure, and spring plankton blooms.</p>
+                            
+							<p>NOAA-GLERL has been exploring the relationships between ice cover, lake thermal structure,
+                            and regional weather for over 30 years through development, maintenance, and analysis of 
+                            historical model simulations and observations of ice cover, surface water temperature, and 
+                            other variables. Weekly ice cover imaging products produced by the <a class="panelLink" href="http://www.ec.gc.ca/glaces-ice/" target="_blank">Canadian Ice Service</a>
+                            started in 1973. Beginning in 1989, the U.S. <a class="panelLink" href="https://usicecenter.gov/Products/GreatLakesHome" target="_blank">National Ice Center</a>
+							produced Great Lakes ice cover charts that combined both Canadian and U.S. agency satellite imagery. These products 
+                            are downloaded at GLERL by our <a class="panelLink" href="https://coastwatch.glerl.noaa.gov" target="_blank">Coastwatch</a> 
+							program, a nationwide NOAA program within which the GLERL functions as the Great Lakes regional node. In this capacity, GLERL obtains, 
+                            produces, and delivers environmental data and products for near real-time observation of the 
+                            Great Lakes to support environmental science, decision making, and supporting research. This 
+                            is achieved by providing access to near real-time and retrospective satellite observations and in-situ Great Lakes data.</p>
+							
+							<div class="centeredContent">
+								<a class="panelLink" href="max_anim/amic_anim.gif" target="_blank" >
+									<img alt="Animated GIF of Great Lakes Historical Ice Cover" src="max_anim/amic_anim.gif" width="500" /><br />
+								</a>
+							</div>
+
+                    </div>
+<!--END OVERVIEW TAB-->          
+   
+   
+                    
+<!--START CURRENT CONDITIONS TAB--> 
+                    <div id="currentConditions">
+                            <h1>Current Ice Cover Conditions</h1>	
+
+                            <h2>Coastwatch and GLSEA</h2>
+
+                            <p><a class="panelLink" href="https://coastwatch.glerl.noaa.gov" target="_blank">CoastWatch</a> is a nationwide National Oceanic and Atmospheric Administration 
+							(NOAA) program within which the Great Lakes Environmental Research Laboratory (GLERL) functions as the Great Lakes regional node. In this capacity, 
+							GLERL obtains, produces, and delivers environmental data and products for near real-time observation of the Great Lakes to support environmental science, 
+							decision making, and supporting research. This is achieved by providing access to near real-time and retrospective satellite observations and in-situ Great Lakes data.<br /><br />
+
+                            GLSEA (The Great Lakes Surface Environmental Analysis) is a digital map of the Great Lakes surface water temperature and ice cover which is produced daily at GLERL. 
+							The lake surface temperatures are derived from <a class="panelLink" href="http://www.ospo.noaa.gov/Operations/POES/index.html" target="_blank">NOAA polar-orbiting satellite imagery</a>. 
+							The addition of ice cover information was implemented in early 1999, using data provided by the <a class="panelLink" href="https://usicecenter.gov/Products/GreatLakesHome" target="_blank"> US National Ice Center (USNIC)</a>. Lake surface temperatures are updated daily with information from the cloud-free portions of the previous day's satellite imagery. If no imagery is available,
+							a smoothing algorithm is applied to the previous day's map.</p>
+
+                            <h3>Graphs of Daily Ice Cover for the Current Season:</h3>
+
+		       <table style='margin: 0px auto;'>
+		       <tr>
+			    <td>
+				    <strong><a class="panelLink" href="/data/ice/spaghetti/sup_ice_compare.png" target="_blank">Superior &#37;</a></strong><br>
+			    </td>
+			    <td>
+				    <strong><a class="panelLink" href="/data/ice/spaghetti/mic_ice_compare.png" target="_blank">Michigan &#37;</a></strong><br>
+			    </td>
+			    <td>
+				    <strong><a class="panelLink" href="/data/ice/spaghetti/hur_ice_compare.png" target="_blank">Huron &#37;</a></strong><br>
+			    </td>
+			    <td>
+				    <strong><a class="panelLink" href="/data/ice/spaghetti/eri_ice_compare.png" target="_blank">Erie &#37;</a></strong><br>
+			    </td>
+			    <td>
+				    <strong><a class="panelLink" href="/data/ice/spaghetti/ont_ice_compare.png" target="_blank">Lake America &#37;</a></strong><br>
+			    </td>
+			    <td>
+				    <strong><a class="panelLink" href="/data/ice/spaghetti/bas_ice_compare.png" target="_blank">Great Lakes &#37;</a></strong><br>
+			    </td>
+		     </tr>
+		     <tr>
+			    <td>
+				    <a class="panelLink" href="/data/ice/spaghetti/sup_ice_compare.png"><img src="imgs/polySup.png" width="75"></a><br>
+			    </td>
+			    <td>
+				    <a class="panelLink" href="/data/ice/spaghetti/mic_ice_compare.png"><img src="imgs/polyMic.png" width="75"></a><br>
+			    </td>
+			    <td>
+				    <a class="panelLink" href="/data/ice/spaghetti/hur_ice_compare.png"><img src="imgs/polyHur.png" width="75"></a><br>
+			    </td>
+			    <td>
+				    <a class="panelLink" href="/data/ice/spaghetti/eri_ice_compare.png"><img src="imgs/polyEri.png" width="75"></a><br>
+			    </td>
+			    <td>
+				    <a class="panelLink" href="/data/ice/spaghetti/ont_ice_compare.png"><img src="imgs/polyOnt2.png" width="75"></a><br>
+			    </td>
+			    <td>
+				    <a class="panelLink" href="/data/ice/spaghetti/bas_ice_compare.png"><img src="imgs/polyBas.png" width="75"></a><br>
+			    </td>
+		    </tr>
+</table><br>
+<!--<center><a class="panelLink" href='https://coastwatch.glerl.noaa.gov/statistic/ice/dat/g2022_2023_ice.dat'>view this data as a table</a><br></center>
+                            <h3>See also:</h3>   
+TODO: turn this back on
+			<table style="margin: 0px auto;">
+				<tr>
+					<td><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/glsea.html"	target="_blank"><img alt="Click for a Great Lakes basin-wide map 
+					summary of current conditions" width="200" height="156" src="https://coastwatch.glerl.noaa.gov/glsea/cur/glsea_cur.png" </a></td>
+                                                  <td></td>
+					<td><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice/gl_nic_thk.png" target="_blank"><img alt="Click for the latest
+					ice thickness map from the National Ice Center" width="200" height="156" src="https://www.glerl.noaa.gov/res/glcfs/ice/gl_nic_thk.png" 
+					alt="NIC Thickness image" width="350"</a></td>
+				</tr>
+			</table> -->
+
+			<ul>
+                                    <li><a class="panelLink" href="https://apps.glerl.noaa.gov/coastwatch/webdata/statistic/ice/dat/g2025_2026_ice.dat"�target="_blank">Lake-wide ice cover data for 2026</a></li>
+                                    <li><a class="panelLink" href="glicd.php"�target="_blank">Ice cover page for 2026: daily charts and data</a></li>
+                                    <li><a class="panelLink" href="https://apps.glerl.noaa.gov/coastwatch/webdata/glsea/cur/glsea_cur_3.png"	target="_blank">Latest GLSEA map: water temperature and ice cover (CoastWatch)</a></li>
+                                    <li><a class="panelLink" href="https://coastwatch.glerl.noaa.gov/statistics/great-lakes-ice-concentration/"	target="_blank">Great Lakes Ice Concentration stats & graphs (CoastWatch)</a></li>
+                                    <li><a class="panelLink" href="https://coastwatch.glerl.noaa.gov/satellite-data-products/modis/"	target="_blank">Recent Great Lakes satellite images (CoastWatch)</a></li>
+                            </ul>
+
+                            
+                    </div>
+<!--END CURRENT CONDITIONS TAB-->   
+
+
+
+<!--START HISTORICAL ICE COVER TAB-->     
+                    <div id="historical">					
+                            <h1>Historical Ice Cover</h1>
+
+                            <p>NOAA/GLERL has been monitoring and documenting Great Lakes ice cover since the early 1970's using the ice products developed by the
+							U.S. National Ice Center and the Canadian Ice Service. Research conducted on hydrometeorological processes and regional weather trends 
+							has led to models of lake thermal structure that play an integral role in ecosystem forecasting.</p>
+
+                            <h2>Annual Maximum Ice Cover Plots</h2>
+                            <p>Click image to enlarge:</p>
+
+                            <table class="centeredTable">
+                               <tr>
+                                 <td><a href="glicd/AMIC/Great_Lakes.png" target="_blank">
+								     <img alt="Time-series plot of basin-wide historical seasonal maximum ice cover from 1973 to present" height="133" src="glicd/AMIC/Great_Lakes.png" width=
+                                     "400"></a><br></td>
+
+                                 <td><a href="glicd/AMIC/Superior.png" target="_blank"><img alt="Time-series plot of historical seasonal maximum ice cover from 1973 to present for Lake 
+								      Superior" height="133" src="glicd/AMIC/Superior.png" width="400"></a><br></td>
+                               </tr>
+
+                               <tr>
+                                <td><a href="glicd/AMIC/Michigan.png" https://www.glerl.noaa.gov/res/glcfs/glsea.html><img alt="Time-series plot of historical seasonal maximum ice cover from 1973 to present for Lake
+								Michigan" height="133" src="glicd/AMIC/Michigan.png" width="400"></a><br></td>
+
+                                <td><a href="glicd/AMIC/Huron.png" target="_blank"><img alt="Time-series plot of historical seasonal maximum ice cover from 1973 to present for Lake 
+								Huron" height="133" src="glicd/AMIC/Huron.png" width="400"></a><br></td>
+                               </tr>
+
+                               <tr>
+                                 <td><a href="glicd/AMIC/Erie.png" target="_blank"><img alt="Time-series plot of historical seasonal maximum ice cover from 1973 to present for Lake 
+								 Erie" height="133" src="glicd/AMIC/Erie.png" width="400"></a><br></td>
+
+                                 <td><a href="glicd/AMIC/America.png" target="_blank"><img alt="Time-series plot of historical seasonal maximum ice cover from 1973 to present for Lake 
+								 America" height="133" src="glicd/AMIC/America.png" width="400"></a><br></td>
+                               </tr>
+                            </table>
+		       <p>Data files:</p>
+		        <li><a href="glicd/AMIC.txt" target="_blank">Annual Maximum Ice Cover by Lake</a></li>
+		        <li><a href="glicd/dates_AMIC.txt" target="_blank">Annual Maximum Ice Cover by Lake with Dates</a></li></ul>
+
+<h2>Great Lakes Ice Cover Database</h2>
+                            
+                         <p>This database simplifies access to Great Lakes ice cover data by bringing the basic units of data together for the entire time period, 
+						   1973-present. The (now retired) Great Lakes Ice Atlas summarized ice cover for the period 1973-2002, 
+						   with addendums in a separate report for 2003-2005, in addition to providing a number of statistical products.  Using the same methods, the 
+						   original ice charts for 2006 through present were processed and added to this database.  In 2020, the entire dataset (1973 - present) was standardized to 
+						   the newer, high resolution grid and is described in <a href="https://doi.org/10.1038/s41597-020-00603-1"> Yang et al. 2020.</a>
+</p>
+                 
+                         <p><strong>About the raw data:</strong><br> 
+                           Original ice charts are provided in three forms: asci grid files, jpeg image files, and ArcGIS shapefiles. From 1973 through 1988, the source was
+						   the <a href="https://www.ec.gc.ca/glaces-ice/" target="_blank">Canadian Ice Service</a>. Beginning with 1989, the source was the
+						   <a href="https://usicecenter.gov/Products/GreatLakesHome" target="_blank">U.S. National Ice Center</a>, (NIC).  Data from both Canadian and U.S. 
+						   sources is combined in NIC's daily products.
+						   Files that align ascii grid data with location 
+						   and lake are here: <a href="glicd/grids/coords.zip" target="_blank">geographic metadata</a>
+                 
+
+					                
+
+<!--BEGIN ACCORDION FOR DECADES-->
+							<div id="pubsAccordion">
+<h3>Data files by decade</h3>
+
+<div id="yrCell">
+<br>										
+<table>
+			<tr><td><strong> 1973 - 1979 </strong></td><td><strong> 1980 - 1989 </strong></td><td><strong> 1990 - 1999 </strong></td><td><strong> 2000 - 2009 </strong></td><td><strong> 2010 - 2019 </strong></td> <td><strong> 2020 - 2025 </strong></td> 
+				</tr>
+			<tr><td>
+			<a href="/data/ice/glicd/grids/grid1973_1979.zip">grid files</a> <br>
+			<a href="/data/ice/glicd/shps/gis1973_1979.zip">shapefiles</a> <br>
+			<a href="/data/ice/glicd/jpgs/zipfiles/jpg1973_1979.zip">jpg files</a> <br>
+			</td>
+			
+			<td>			
+			<a href="/data/ice/glicd/grids/grid1980_1989.zip">grid files</a> <br>
+			<a href="/data/ice/glicd/shps/gis1980_1989.zip">shapefiles</a> <br>
+			<a href="/data/ice/glicd/jpgs/zipfiles/jpg1980_1989.zip">jpg files</a> <br>
+			</td>
+			
+			<td>			
+			<a href="/data/ice/glicd/grids/grid1990_1999.zip">grid files</a> <br>
+			<a href="/data/ice/glicd/shps/gis1990_1999.zip">shapefiles</a> <br>
+			<a href="/data/ice/glicd/jpgs/zipfiles/jpg1990_1999.zip">jpg files</a> <br>
+			</td>
+			
+			<td>			
+			<a href="/data/ice/glicd/grids/grid2000_2009.zip">grid files</a> <br>
+			<a href="/data/ice/glicd/shps/gis2000_2009.zip">shapefiles</a> <br>
+			<a href="/data/ice/glicd/jpgs/zipfiles/jpg2000_2009.zip">jpg files</a> <br>
+			</td>
+			
+			<td>			
+			<a href="/data/ice/glicd/grids/grid2010_2019.zip">grid files</a> <br>
+			<a href="/data/ice/glicd/shps/gis2010_2019.zip">shapefiles</a> <br>
+			<a href="/data/ice/glicd/jpgs/zipfiles/jpg2010_2019.zip">jpg files</a> <br>
+			</td>
+
+			<td>		    
+			<a href="/data/ice/glicd/grids/grid2020_2025.zip">grid files</a> <br>
+			<a href="/data/ice/glicd/shps/gis2020_2025.zip">shapefiles</a><br>
+			<a href="/data/ice/glicd/jpgs/zipfiles/jpg2020_2025.zip">jpg files</a><br>
+			</td>
+		
+								</tr>             
+								
+</table>
+</div>
+<!--END ACCORDION FOR DECADES-->
+<!--BEGIN ACCORDION FOR YEARS-->
+<h3>Data files by year</h3>
+
+<div id="yrCell">
+Max ice cover image shown for each year. (Click on thumbnail for larger view.) Year summary link leads to ice cover images for entire season.<br>
+<br>
+
+											
+<table>
+								<tr>
+			<td><strong> 1973 </strong><br>Max ice cover: <br> 2/27/1973
+			<a href="glicd/jpgs/1973/amic.jpg"><img src="glicd/jpgs/1973/amic.jpg" alt= "GLERL digital ice chart for Feb 27 1973" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1973">1973 summary</a>
+			</td>
+			<td><strong> 1974 </strong><br>Max ice cover: <br> 2/21/1974
+			<a href="glicd/jpgs/1974/amic.jpg"><img src="glicd/jpgs/1974/amic.jpg" alt= "GLERL digital ice chart for Feb 21 1974" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1974">1974 summary</a>
+			</td>
+			<td><strong> 1975 </strong><br>Max ice cover: <br> 2/13/1975
+			<a href="glicd/jpgs/1975/amic.jpg"><img src="glicd/jpgs/1975/amic.jpg" alt= "GLERL digital ice chart for Feb 13 1975" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1975">1975 summary</a>
+			</td>
+			<td><strong> 1976 </strong><br>Max ice cover: <br> 2/3/1976
+			<a href="glicd/jpgs/1976/amic.jpg"><img src="glicd/jpgs/1976/amic.jpg" alt= "GLERL digital ice chart for Feb 3 1976" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1976">1976 summary</a>
+			</td>
+			<td><strong> 1977 </strong><br>Max ice cover: <br> 2/9/1977
+			<a href="glicd/jpgs/1977/amic.jpg"><img src="glicd/jpgs/1977/amic.jpg" alt= "GLERL digital ice chart for Feb 9 1977" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1977">1977 summary</a>
+			</td>
+			</tr>
+			<tr>
+			<td><strong> 1978 </strong><br>Max ice cover: <br> 3/1/1978
+			<a href="glicd/jpgs/1978/amic.jpg"><img src="glicd/jpgs/1978/amic.jpg" alt= "GLERL digital ice chart for Mar 1 1978" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1978">1978 summary</a>
+			</td>
+			<td><strong> 1979 </strong><br>Max ice cover: <br> 2/19/1979
+			<a href="glicd/jpgs/1979/amic.jpg"><img src="glicd/jpgs/1979/amic.jpg" alt= "GLERL digital ice chart for Feb 19 1979" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1979">1979 summary</a>
+			</td>
+			<td><strong> 1980 </strong><br>Max ice cover: <br> 3/5/1980
+			<a href="glicd/jpgs/1980/amic.jpg"><img src="glicd/jpgs/1980/amic.jpg" alt= "GLERL digital ice chart for Mar 5 1980" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1980">1980 summary</a>
+			</td>
+			<td><strong> 1981 </strong><br>Max ice cover: <br> 2/11/1981
+			<a href="glicd/jpgs/1981/amic.jpg"><img src="glicd/jpgs/1981/amic.jpg" alt= "GLERL digital ice chart for Feb 11 1981" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1981">1981 summary</a>
+			</td>
+			<td><strong> 1982 </strong><br>Max ice cover: <br> 3/9/1982
+			<a href="glicd/jpgs/1982/amic.jpg"><img src="glicd/jpgs/1982/amic.jpg" alt= "GLERL digital ice chart for Mar 9 1982" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1982">1982 summary</a>
+			</td>
+			</tr>
+			<tr>
+			<td><strong> 1983 </strong><br>Max ice cover: <br> 2/14/1983
+			<a href="glicd/jpgs/1983/amic.jpg"><img src="glicd/jpgs/1983/amic.jpg" alt= "GLERL digital ice chart for Feb 14 1983" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1983">1983 summary</a>
+			</td>
+			<td><strong> 1984 </strong><br>Max ice cover: <br> 3/15/1984
+			<a href="glicd/jpgs/1984/amic.jpg"><img src="glicd/jpgs/1984/amic.jpg" alt= "GLERL digital ice chart for Mar 15 1984" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1984">1984 summary</a>
+			</td>
+			<td><strong> 1985 </strong><br>Max ice cover: <br> 2/23/1985
+			<a href="glicd/jpgs/1985/amic.jpg"><img src="glicd/jpgs/1985/amic.jpg" alt= "GLERL digital ice chart for Feb 23 1985" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1985">1985 summary</a>
+			</td>
+			<td><strong> 1986 </strong><br>Max ice cover: <br> 2/22/1986
+			<a href="glicd/jpgs/1986/amic.jpg"><img src="glicd/jpgs/1986/amic.jpg" alt= "GLERL digital ice chart for Feb 22 1986" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1986">1986 summary</a>
+			</td>
+			<td><strong> 1987 </strong><br>Max ice cover: <br> 2/14/1987
+			<a href="glicd/jpgs/1987/amic.jpg"><img src="glicd/jpgs/1987/amic.jpg" alt= "GLERL digital ice chart for Feb 14 1987" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1987">1987 summary</a>
+			</td>
+			</tr>
+			<tr>
+			<td><strong> 1988 </strong><br>Max ice cover: <br> 2/21/1988
+			<a href="glicd/jpgs/1988/amic.jpg"><img src="glicd/jpgs/1988/amic.jpg" alt= "GLERL digital ice chart for Feb 21 1988" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1988">1988 summary</a>
+
+			</td>
+			<td><strong> 1989 </strong><br>Max ice cover: <br> 3/8/1989
+			<a href="glicd/jpgs/1989/amic.jpg"><img src="glicd/jpgs/1989/amic.jpg" alt= "GLERL digital ice chart for Mar 8 1989" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1989">1989 summary</a>
+
+			</td>
+			<td><strong> 1990 </strong><br>Max ice cover: <br> 3/7/1990
+			<a href="glicd/jpgs/1990/amic.jpg"><img src="glicd/jpgs/1990/amic.jpg" alt= "GLERL digital ice chart for Mar 7 1990" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1990">1990 summary</a>
+
+			</td>
+			<td><strong> 1991 </strong><br>Max ice cover: <br> 2/27/1991
+			<a href="glicd/jpgs/1991/amic.jpg"><img src="glicd/jpgs/1991/amic.jpg" alt= "GLERL digital ice chart for Feb 27 1991" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1991">1991 summary</a>
+
+			</td>
+			<td><strong> 1992 </strong><br>Max ice cover: <br> 2/23/1992
+			<a href="glicd/jpgs/1992/amic.jpg"><img src="glicd/jpgs/1992/amic.jpg" alt= "GLERL digital ice chart for Feb 23 1992" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1992">1992 summary</a>
+
+			</td>
+			</tr>
+			<tr>
+			<td><strong> 1993 </strong><br>Max ice cover:<br> 3/1/1993<br>
+			<a href="glicd/jpgs/1993/amic.jpg"><img src="glicd/jpgs/1993/amic.jpg" alt= "GLERL digital ice chart for Mar 1 1993" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1993">1993 summary</a>
+			</td>
+			<td><strong> 1994 </strong><br>Max ice cover:<br> 2/14/1994<br>
+			<a href="glicd/jpgs/1994/amic.jpg"><img src="glicd/jpgs/1994/amic.jpg" alt= "GLERL digital ice chart for Feb 14 1994" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1994">1994 summary</a>
+			</td>
+			<td><strong> 1995 </strong><br>Max ice cover:<br> 3/10/1995<br>
+			<a href="glicd/jpgs/1995/amic.jpg"><img src="glicd/jpgs/1995/amic.jpg" alt= "GLERL digital ice chart for Mar 10 1995" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1995">1995 summary</a>
+			</td>
+			<td><strong> 1996 </strong><br>Max ice cover:<br> 3/8/1996<br>
+			<a href="glicd/jpgs/1996/amic.jpg"><img src="glicd/jpgs/1996/amic.jpg" alt= "GLERL digital ice chart for Mar 8 1996" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1996">1996 summary</a>
+			</td>
+			<td><strong> 1997 </strong><br>Max ice cover:<br> 2/18/1997<br>
+			<a href="glicd/jpgs/1997/amic.jpg"><img src="glicd/jpgs/1997/amic.jpg" alt= "GLERL digital ice chart for Feb 18 1997" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1997">1997 summary</a>
+			</td>
+			</tr>
+			<tr>
+			<td><strong> 1998 </strong><br>Max ice cover:<br>2/6/1998
+			<a href="glicd/jpgs/1998/pages/gl98feb06_jpg.html"><img src="glicd/jpgs/1998/amic.jpg" alt= "GLERL digital ice chart for Feb 6 1998" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1998">1998 summary</a>
+			</td>
+			<td><strong> 1999 </strong><br>Max ice cover:<br>1/15/1999
+			<a href="glicd/jpgs/1999/amic.jpg"><img src="glicd/jpgs/1999/amic.jpg" alt= "GLERL digital ice chart for Jan 15 1999" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=1999">1999 summary</a>
+			</td>
+			<td><strong> 2000 </strong><br>Max ice cover:<br>2/18/2000
+			<a href="glicd/jpgs/2000/amic.jpg"><img src="glicd/jpgs/2000/amic.jpg" alt= "GLERL digital ice chart for Feb 18 2000" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=2000">2000 summary</a>
+			</td>
+			<td><strong> 2001 </strong><br>Max ice cover:<br>3/8/2001
+			<a href="glicd/jpgs/2001/amic.jpg"><img src="glicd/jpgs/2001/amic.jpg" alt= "GLERL digital ice chart for Mar 8 2001" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=2001">2001 summary</a>
+			</td>
+			<td><strong> 2002 </strong><br>Max ice cover:<br>3/7/2002
+			<a href="glicd/jpgs/2002/amic.jpg"><img src="glicd/jpgs/2002/amic.jpg" alt= "GLERL digital ice chart for Mar 7 2002" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=2002">2002 summary</a>
+			</td>
+			</tr>
+			<tr>
+			<td><strong> 2003 </strong><br> Max ice cover:<br> 3/3/2003
+                        	<a href="glicd/jpgs/2003/amic.jpg"><img src="glicd/jpgs/2003/amic.jpg" alt= "GLERL digital ice chart for Mar 3 2003" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2003">2003 summary</a>
+                        	</td>
+			<td><strong> 2004 </strong><br>Max ice cover:<br> 2/19/2004
+			<a href="glicd/jpgs/2004/amic.jpg"><img src="glicd/jpgs/2004/amic.jpg" alt= "GLERL digital ice chart for Feb 19 2004" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2004">2004 summary</a>
+				 </td>
+			<td><strong> 2005 </strong><br>Max ice cover:<br> 3/17/2005
+			<a href="glicd/jpgs/2005/amic.jpg "><img src="glicd/jpgs/2005/amic.jpg" alt= "GLERL digital ice chart for Mar 17 2005" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=2005">2005 summary</a>
+				 </td>
+			<td><strong> 2006 </strong><br>Max ice cover:<br> 3/2/2006
+			<a href="glicd/jpgs/2006/amic.jpg"><img src="glicd/jpgs/2006/amic.jpg" alt= "GLERL digital ice chart for Mar2 2006" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=2006">2006 summary</a>
+                        	</td>
+			<td><strong> 2007 </strong><br>Max ice cover:<br> 3/8/2007
+			<a href="glicd/jpgs/2007/amic.jpg"><img src="glicd/jpgs/2007/amic.jpg" alt= "GLERL digital ice chart for Mar8 2007" width="120" height="93" border="0"</a><br>
+			<a href="glicd.php?year=2007">2007 summary</a>
+                        	</td>
+				</tr>
+			<tr>
+			<td><strong> 2008 </strong><br>Max ice cover:<br> 3/10/2008
+			<a href="glicd/jpgs/2008/amic.jpg"><img src="glicd/jpgs/2008/amic.jpg" alt= "GLERL digital ice chart for Mar 10 2008" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2008">2008 summary</a><br>
+				</td>
+			<td><strong> 2009 </strong><br>Max ice cover:<br> 3/2/2009
+			<a href="glicd/jpgs/2009/amic.jpg"><img src="glicd/jpgs/2009/amic.jpg" alt= "GLERL digital ice chart for Mar 2 2009" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2009">2009 summary</a><br>
+				</td>
+			<td><strong> 2010 </strong><br>Max ice cover:<br> 2/8/2010
+			<a href="glicd/jpgs/2010/amic.jpg"><img src="glicd/jpgs/2010/amic.jpg" alt= "GLERL digital ice chart for Feb 8 2010" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2010">2010 summary</a><br>
+				</td>
+			<td><strong> 2011 </strong><br>Max ice cover:<br> 2/12/2011
+			<a href="glicd/jpgs/2011/amic.jpg"><img src="glicd/jpgs/2011/amic.jpg" alt= "GLERL digital ice chart for Feb 12 2011" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2011">2011 summary</a><br>
+				</td>
+			<td><strong> 2012</strong><br>Max ice cover:<br> 1/22/2012
+			<a href="glicd/jpgs/2012/amic.jpg"><img src="glicd/jpgs/2012/amic.jpg" alt= "GLERL digital ice chart for Jan 22 2012" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2012">2012 summary</a><br>
+				</td>
+				</tr>
+			<tr>
+			<td><strong> 2013 </strong><br>Max ice cover:<br> 2/18/2013
+			<a href="glicd/jpgs/2013/amic.jpg"><img src="glicd/jpgs/2013/amic.jpg" alt= "GLERL digital ice chart for Feb 18 2013" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2013">2013 summary</a><br>
+				</td>
+			<td><strong> 2014 </strong><br>Max ice cover:<br> 3/6/2014
+			<a href="glicd/jpgs/2014/amic.jpg"><img src="glicd/jpgs/2014/amic.jpg" alt= "GLERL digital ice chart for Mar 6 2014" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2014">2014 summary</a><br>
+				</td>
+			<td><strong> 2015 </strong><br>Max ice cover:<br> 2/28/2015
+			<a href="glicd/jpgs/2015/amic.jpg"><img src="glicd/jpgs/2015/amic.jpg" alt= "GLERL digital ice chart for Feb 28 2015" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2015">2015 summary</a><br>
+				</td>
+			<td><strong> 2016 </strong><br>Max ice cover:<br> 2/14/2016
+			<a href="glicd/jpgs/2016/amic.jpg"><img src="glicd/jpgs/2016/amic.jpg" alt= "GLERL digital ice chart for Feb 14 2016" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2016">2016 summary</a><br>
+				</td>
+			<td><strong> 2017 </strong><br>Max ice cover:<br> 3/14/2017
+			<a href="glicd/jpgs/2017/amic.jpg"><img src="glicd/jpgs/2017/amic.jpg" alt= "GLERL digital ice chart for Mar 14 2017" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2017">2017 summary</a><br>
+				</td>
+			<tr>
+			<td><strong> 2018</strong><br>Max ice cover:<br> 2/11/2018
+			<a href="glicd/jpgs/2018/amic.jpg"><img src="glicd/jpgs/2018/amic.jpg" alt= "GLERL digital ice chart for Feb 11 2018" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2018">2018 summary</a><br>
+				</td>
+			<td><strong>2019</strong><br> Max ice cover: <br> 03/09/2019
+			<a href="glicd/jpgs/2019/amic.jpg"><img src="glicd/jpgs/2019/amic.jpg" alt= "GLERL digital ice chart for Mar 09 2019" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2019">2019 summary</a><br>
+			</td>
+			<td><strong>2020</strong><br> Max ice cover: <br> 02/21/2020
+			<a href="glicd/jpgs/2020/amic.jpg"><img src="glicd/jpgs/2020/amic.jpg" alt= "GLERL digital ice chart for Feb 21" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2020">2020 summary</a><br>
+				</td>
+			<td><strong>2021</strong><br> Max ice cover: <br> 02/19/2021
+			<a href="glicd/jpgs/2021/amic.jpg"><img src="glicd/jpgs/2021/amic.jpg" alt= "GLERL digital ice chart for Feb 19" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2021">2021 summary</a><br>
+			</td>
+			<td>
+			<strong>2022</strong><br> Max ice cover: <br> 02/26/2022
+			<a href="glicd/jpgs/2022/amic.jpg"><img src="glicd/jpgs/2022/amic.jpg" alt= "GLERL digital ice chart" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2022">2022 summary</a><br>
+			</td>
+				</tr>
+			<tr>
+			<td>
+			<strong>2023</strong><br> Max ice cover: <br> 02/24/2023
+			<a href="glicd/jpgs/2023/amic.jpg"><img src="glicd/jpgs/2023/amic.jpg" alt= "GLERL digital ice chart" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2023">2023 summary</a><br>
+			</td>
+			<td>
+			<strong>2024</strong><br> Max ice cover: <br> 01/22/2024
+			<a href="glicd/jpgs/2024/amic.jpg"><img src="glicd/jpgs/2024/amic.jpg" alt= "GLERL digital ice chart" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2024">2024 summary</a><br>
+			</td>
+			<td>
+			<strong>2025</strong><br> Max ice cover: <br> 02/21/2025 <br> 
+			<a href="glicd/jpgs/2025/amic.jpg"><img src="glicd/jpgs/2025/amic.jpg" alt= "GLERL digital ice chart" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2025">2025 summary</a><br>
+			</td>
+			<td>
+			<strong>2025</strong><br> Latest Image: <br> (valid yesterday) <br>
+			<a href="glicd/jpgs/2026/latest.jpg"><img src="glicd/jpgs/2026/latest.jpg" alt=GLERL digital ice chart" width="120" height="93" border="0" </a><br>
+			<a href="glicd.php?year=2026">2026 to date</a><br>
+			</td>
+				</tr>
+			<tr>
+
+		
+								</tr>             
+								
+</table>
+</div>
+<!--END ACCORDION FOR YEARS-->
+<!--BEGIN ACCORDION FOR DAILIES-->
+
+<h3>Daily averages by lake</h3>
+
+<div id="yrCell">
+Daily average ice cover percentages for each lake for period of record (right-click to download) <br> <a href="/data/ice/glicd/daily/README.txt">README</a><br>
+<br>											
+<table>
+			<tr>
+			<td><strong><a href="/data/ice/glicd/daily/bas.txt">Basinwide</a></strong><br>
+			</td>			
+			<td><strong><a href="/data/ice/glicd/daily/sup.txt">Lake Superior</a></strong><br>
+			</td>			
+			<td><strong><a href="/data/ice/glicd/daily/mic.txt">Lake Michigan</a></strong><br>
+			</td>			
+			<td><strong><a href="/data/ice/glicd/daily/hur.txt">Lake Huron</a></strong><br>
+			</td>
+			<td><strong><a href="/data/ice/glicd/daily/eri.txt">Lake Erie</a></strong><br>
+			</td>
+			<td><strong><a href="/data/ice/glicd/daily/ont.txt">Lake America</a></strong><br>
+			</td>
+			</tr>             
+								
+</table>
+</div>
+<!--END ACCORDION FOR DAILIES-->
+<!--BEGIN ACCORDION FOR DAILY GRIDS-->
+
+<!--<h3>Links to daily interpolated grid files</h3>
+
+<div id="yrCell">
+Links to daily interpolated grids are listed with their main reference as best source of metadata.<br>
+<br>  
+<table>
+			<tr><td><strong>Daily (interpolated) grids - year range </strong</td><td><strong>Primary reference</strong></td></strong></tr>
+			<tr>
+			<td><strong><a href="https://www.glerl.noaa.gov/data/ice/atlas/daily_ice_cover/daily_grids/dailygrids.html" target="_blank">1973-2002</a></strong><br></td>
+			<td><a href="https://www.glerl.noaa.gov/pubs/tech_reports/glerl-121/tm-121.pdf" target="_blank">A Great Lakes Ice Cover Digital Data Set for Winters 1973-2000</a>  (Assel et al., 2002)</td>
+			</tr>
+			<tr>
+			<td><strong><a href="https://www.glerl.noaa.gov/ftp/publications/tech_reports/glerl-135/Appendix2/DailyGrids/" target="_blank">2003-2005</a></strong><br></td>
+			<td><a href="https://www.glerl.noaa.gov/pubs/tech_reports/glerl-135/tm-135.pdf" target="_blank">Great Lakes Ice Cover Climatology Update: Winters 2003, 2004, and 2005</a>  (Assel, 2005)</td>
+			</tr>
+			<tr>
+			<td><strong><a href="https://www.glerl.noaa.gov/data/ice/daily/daily_ice_grids_2006_2014.zip">2006-2014</a></strong><br></td>
+			<td><a href="https://www.glerl.noaa.gov/pubs/fulltext/2016/20160018.pdf" target="_blank">Fine-scale spatial variation in ice cover and surface
+				temperature trends across the surface of the Laurentian Great Lakes<a/>  (Mason et al., 2016)</td>
+			</tr>
+			<tr>
+			<td><strong><a href="/data/ice/atlas/glicd/grids/grid2015.zip">2015</a>&nbsp;</strong>  <strong><a href="/data/ice/atlas/glicd/grids/grid2016.zip">2016</a>&nbsp;</strong>  <strong> <a href="/data/ice/atlas/glicd/grids/grid2017.zip">2017</a>&nbsp;</strong> <strong> <a href="/data/ice/atlas/glicd/grids/grid2018.zip">2018</a>&nbsp;</strong>    <br></td>
+			<td><a href="https://www.glerl.noaa.gov/pubs/tech_reports/glerl-170/tm-170.pdf">Great Lakes Ice Climatology Update of Winters 2012-2017: Seasonal Cycle, Interannual Variability, DecadalVariability, and Trend for the period 1973-2017</a>  (Wang et al., 2017)</td>
+			</tr>
+</table>
+</div> 
+
+-->
+<!--END ACCORDION FOR DAILY GRIDS-->
+<!--BEGIN ACCORDION FOR REFERENCES-->
+<h3>References</h3>
+
+<div id="yrCell">
+
+<table>
+			<tr><td><strong>Data </strong</td><td><strong>Reference</strong></td></strong></tr>
+			<tr>
+			<td><strong>1973-2002</strong><br></td>
+			<td><a href="/pubs/tech_reports/glerl-121/tm-121.pdf" target="_blank">A Great Lakes Ice Cover Digital Data Set for Winters 1973-2000</a>  (Assel et al., 2002)</td>
+			</tr>
+			<tr>
+			<td><strong>2003-2005</strong><br></td>
+			<td><a href="/pubs/tech_reports/glerl-135/tm-135.pdf" target="_blank">Great Lakes Ice Cover Climatology Update: Winters 2003, 2004, and 2005</a>  (Assel, 2005)</td>
+			</tr>
+			<tr>
+			<td><strong>2006-2017</strong><br></td>
+			<td><a href="https://journals.ametsoc.org/doi/pdf/10.1175/2011JCLI4066.1" target="_blank"> Temporal and Spatial Variability of Great Lakes Ice Cover, 1973-2010</a> (Wang et al., 2012)<br> <br>
+			   <a href="/pubs/tech_reports/glerl-155/tm-155.pdf" target="_blank"> Great Lakes ice climatology update: Winter 2006-2011. Description of the digital ice cover dataset </a>  (Wang et al., 2012)<br><br>
+			   <a href="/pubs/tech_reports/glerl-157/tm-157.pdf" target="_blank">Analysis of Great Lakes ice cover climatology: Winters 2006-2011</a> (Assel et al., 2013)<br><br>
+			   <a href="/pubs/tech_reports/glerl-170/tm-170.pdf" target="_blank">Great Lakes Ice Climatology Update of Winters 2012-2017: Seasonal Cycle, Interannual Variability, Decadal Variability, and Trend for the Period 1973-2017 </a>  (Wang et al., 2017)<br><br>
+ 			   <a href="/pubs/tech_reports/glerl-171/tm-171.pdf" target="_blank">Analysis of Great Lakes Ice Cover Climatology: Winters 2012-2017</a> (Wang et al., 2017)</td>
+			</tr>			
+			<tr>
+				<td><strong>2020-present</strong></td>
+				<td> <a href="https://doi.org/10.1038/s41597-020-00603-1">A consistent Great Lakes ice cover digital data set for winters 1973-2019</a> (Yang et al. 2020)</td>
+			
+			</tr>
+			</table>
+
+</div>
+<!--END ACCORDION FOR REFERENCES-->
+<!--BEGIN ACCORDION FOR ADDITIONAL DATA-->		
+<h3>Additional historical ice data sets and resources</h3>
+<div id="yrCell">
+
+<li> <strong>NOAA-GLERL submitted majority of ice data to the </strong> <a class="panelLink" href="https://www.nsidc.org/">National Snow and Ice Data Center</a> (NSIDC) </li>
+
+
+
+	<li><strong>GitHub: </strong><a class="panelLink" href="https://github.com/NOAA-GLERL/icegridresampling">Ice resampling and example scripts for processing gridded data </a></li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00494" target="_blank">Aerial Photos of Great Lakes Ice Conditions</a> (1963-1973)</li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00801" target="_blank">Air Temperature - Degree Day Climatology</a> (1897-1983)</li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00804" target="_blank">NOAA-GLERL Great Lakes Ice Concentration Database</a> (1960-1979)</li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00802" target="_blank">Data on Radiation Transfer Through Freshwater Ice</a></li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00803" target="_blank">Ice Thickness Database</a> (1966-1979)</li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00945" target="_blank">Daily Ice Observations at Water Level Gauge Sites</a> (1955-1997)</li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00486" target="_blank">NOAA / NWS / NIC Weekly Ice Charts</a> (1973-2002)</li>
+
+<li><a class="panelLink" href="https://www.nsidc.org/data/g00805" target="_blank">U.S. Coast Guard Surface Ice Reports</a> (1961-2004)</li>
+
+</ul>
+</div>
+<!--END ACCORDION FOR ADDITIONAL DATA-->	
+                                  
+</div>
+
+<!--END HISTORICAL ICE COVER TAB-->
+</div>
+
+
+<!--START ICE COVER FORECASTING TAB-->
+                    <div id="forecast">
+                            <h1>Ice Cover Forecasting</h1>
+
+			    <p>GLERL conducts research on ice cover forecasting on two different time scales: short-term (1-3 days) and seasonal. GLERL's short-term ice forecasting 
+				is part of the Great Lakes Coastal Forecasting System, a model used by the National Ocean Service to predict wind, waves, currents, and more.  These ice 
+				nowcast and forecast products (concentration, thickness, velocity, and vessel icing) are still experimental but being transitioned to operations.   GLERL's
+				seasonal ice cover forecast is based on statistical and physical analysis and is also experimental.								
+                </p>
+
+                <h2>Short-term Ice Forecasting (1 to 3 days)</h2>
+
+                 <p><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/" target="_blank">Great Lakes Coastal Forecasting System</a> (GLCFS) is a short-term physical modeling framework for predicting waves, currents, water temperature, and ice. GLCFS uses observed and forecasted atmospheric conditions to predict ice conditions up to 3 days in the future. Ice forecast products under development include ice thickness, vessel icing, and ice velocity. The ice concentration output has been validated extensively against avaiable observations
+				 (<a href='https://www.glerl.noaa.gov/pubs/fulltext/2019/20190003.pdf'>Anderson et al. 2019.</a>)<br /><br />
+
+                 The following links to the  
+	             pages which contain visual summaries of current Great Lakes ice conditions. </p>
+                                    <table style='margin: 0px auto;'>
+                                            <tr>
+                                                    <!--<td style="text-align:center;"><strong><a class="panelLink" href="" target=
+                                                    "_blank">All</a></strong><br></td>-->
+
+                                                    <td style="text-align:center;"><strong><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=sup" target=
+                                                    "_blank">Superior</a></strong><br></td>
+
+                                                    <td style="text-align:center;"><strong><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=mih" target=
+                                                    "_blank">Michigan</a></strong><br></td>
+
+                                                    <td style="text-align:center;"><strong><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=mih" target=
+                                                    "_blank">Huron</a></strong><br></td>
+
+                                                    <td style="text-align:center;"><strong><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=eri" target=
+                                                    "_blank">Erie</a></strong><br></td>
+
+                                                    <td style="text-align:center;"><strong><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=ont" target=
+                                                    "_blank">America</a></strong><br></td>
+                                            </tr>
+
+                                            <tr>
+                                                    <!--<td><a class="panelLink" href="" target="_blank"><img height=
+                                                    "75" src="imgs/polyBas.png" width="75"></a><br></td>-->
+
+                                                    <td><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=sup"  target="_blank"><img alt="Click for the short-term ice forecast for Lake Superior from the Great Lakes Coastal Forecasting System" height=
+                                                    "75" src="imgs/polySup.png" alt="GLCFS Nowcast/Forecast for Lake Superior" width="75"></a><br></td>
+
+                                                    <td><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=mih"   target="_blank"><img alt="Click for the short-term ice forecast for Lake Michigan from the Great Lakes Coastal Forecasting System" height=
+                                                    "75" src="imgs/polyMic.png" alt="GLCFS Nowcast/Forecast for Lake Michigan" width="75"></a><br></td>
+
+                                                    <td><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=mih"   target="_blank"><img alt="Click for the short-term ice forecast for Lake Huron from the Great Lakes Coastal Forecasting System" height=
+                                                    "75" src="imgs/polyHur.png" alt="GLCFS Nowcast/Forecast for Lake Huron" width="75"></a><br></td>
+
+                                                    <td><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=eri"   target="_blank"><img alt="Click for the short-term ice forecast for Lake Erie from the Great Lakes Coastal Forecasting System" height=
+                                                    "75" src="imgs/polyEri.png" alt="GLCFS Nowcast/Forecast for Lake Erie" width="75"></a><br></td>
+
+                                                    <td><a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/ice.php?lake=ont"   target="_blank"><img alt="Click for the short-term ice forecast for Lake America from the Great Lakes Coastal Forecasting System" height=
+                                                    "75" src="imgs/polyOnt2.png" alt="GLCFS Nowcast/Forecast for Lake America" width="75"></a><br></td>
+                                            </tr>
+                                    </table><br>
+
+                            <h2>Seasonal Ice Cover Forecasting</h2>
+
+
+                            <p>Research at NOAA’s Great Lakes Environmental Research Laboratory (GLERL) has shown that the interannual variability of Great Lakes ice cover is heavily 
+							influenced by four global weather patterns referred to as <a href="https://www.ncdc.noaa.gov/teleconnections/" target="_blank">teleconnections</a>: the North Atlantic Oscillation (NAO),
+							the Atlantic Multidecadal Oscillation (AMO), the El Nino/Southern Oscillation (ENSO) and the Pacific Decadal Oscillation (PDO). These teleconnection patterns impact Great Lakes 
+							regional weather and ice cover by influencing the location of the westerly jet stream over North America
+							(<a href="https://www.glerl.noaa.gov/pubs/fulltext/2018/20180013.pdf" target="_blank">Wang et. al, 2018</a>; Bai and Wang 2012). 
+							The position of the jet stream largely dictates the origin of the air masses (e.g. North Pacific or the arctic) that will reach the Great Lakes region as weather systems move 
+							across the continent. The temperature and moisture content of these air masses play a key role in determining ice cover.</p>
+							 
+<!--                             <strong>2022 Experimental Seasonal Ice Cover Projection for the Great Lakes</strong>
+                            <p>GLERL produces an experimental projection for maximum seasonal Great Lakes ice cover using a statistical regression model based on <a href="https://www.ncdc.noaa.gov/teleconnections/">global
+							teleconnection</a> (air circulation pattern) indices.<p>
+							
+							
+							<p>The most recent ice cover forecast, <strong>updated on February  18th, 2022, predicted a maximum Great Lakes ice cover of 38.5%</strong>. The long-term average annual maximum ice cover
+							(AMIC) is 55%. The predicted maximum seasonal ice cover for each lake is as follows:</p>
+								<ul><li><strong>Lake Superior =  41.2% </strong>(long-term average AMIC is 63.9%)</li>
+								<li><strong>Lake Michigan = 30.5% </strong>(long-term average AMIC is 40.2%)</li>
+								<li><strong>Lake Huron =  48.7% </strong>(long-term average AMIC is 63.5%)</li>
+								<li><strong>Lake Erie =  56.2% </strong>(long-term average AMIC is 83.4%)</li>
+								<li><strong>Lake Ontario = 14.2.4% </strong>(long-term average AMIC is 28.9.8%)</li></ul>
+
+																 
+								<p><strong><em>Ice cover is low right now, what could happen that would increase ice coverage?</strong></em><br /><br />
+								A lot can still happen as there are many weeks of winter left.  Historically, much of the major freezing happens in February.</p>  
+
+								<p><strong><em>Why is it important to continue this research?</strong></em><br /><br />
+								NOAA GLERL continues to refine the ice forecast model, active research to improve the Great Lakes ice forecast is underway.</p>-->
+							
+
+Note: For <b>official NOAA ice cover forecasts</b> on seasonal to sub-seasonal scales, see the <a href=https://usicecenter.gov/Products/GreatLakesOutlook target="_blank">US National Ice Center</a>
+
+                         
+
+							 
+                            
+                                                            
+</div>
+<!--END ICE COVER FORECASTING TAB-->
+ 
+ 
+<!--START FAQS TAB-->         
+                    <div id="FAQs">
+                            <h1>Great Lakes Water Temperatures and Ice Cover - Frequently Asked Questions</h1>
+
+                            <h2><em>What are the current Great Lakes surface water temperatures and what is the current extent of Great Lakes ice cover?</em></h2>
+							<a class="panelLink" href="https://apps.glerl.noaa.gov/coastwatch/webdata/glsea/cur/glsea_cur_3.png" target="_blank">
+							<img src="https://apps.glerl.noaa.gov/coastwatch/webdata/glsea/cur/glsea_cur_3.png" alt="GLSEA current conditions" border="0" width="400"/></a>
+							<br /><br />
+							<a href="https://apps.glerl.noaa.gov/coastwatch/webdata/glsea/cur/glsea_cur_3.png" target="_blank">Current Conditions</a> 
+
+                            <p>Graphic displaying the current Great Lakes surface water temperatures and extent of ice cover as observed by NOAA Coastwatch's
+							<strong>Great Lakes Surface Environmental Analysis (GLSEA)</strong>. 
+							
+							<a href="https://coastwatch.glerl.noaa.gov/satellite-data-products/great-lakes-surface-environmental-analysis-glsea/" target="_blank">GLSEA </a> is a digital map of the Great Lakes surface water temperature and 
+							ice cover which is produced daily. </p>
+							
+							</br>							
+							
+							<h2><em>How does today's Great Lakes surface water temperatures and ice cover extent compare with the previous years?</em></h2>
+
+							<ul>
+								<li> <a href="https://coastwatch.glerl.noaa.gov/statistics/average-surface-water-temperature-glsea/" target="blank">Water Temperature</a>
+								<li> <a href="https://coastwatch.glerl.noaa.gov/statistics/great-lakes-ice-concentration/" target="blank">Ice Cover</a>
+							</ul>
+
+							<!-- <h2><em>How does today's Great Lakes surface water temperatures and ice cover extent compare with the previous years?</em></h2>
+							
+							   						
+							<a class="panelLink" href="https://www.glerl.noaa.gov/res/glcfs/lakes/compare_years_glsea/" target="_blank">
+							<img src="/data/ice/imgs/glsea_cur-compare.png" alt="GLSEA six year comparison" border="0" width="200"/></a>
+							<br />
+							</br>
+							<a href="https://www.glerl.noaa.gov/res/glcfs/lakes/compare_years_glsea/" target="_blank">Six year comparison of today's date</a> 
+						
+							<p>Comparison the today's Great Lakes surface water temperatures and extent of ice cover with previous years on the same date as observed by NOAA Coastwatch's 
+							Great Lakes Surface Environmental Analysis <a href="https://coastwatch.glerl.noaa.gov/glsea/doc/" target="_blank">(GLSEA)</a>.</p>
+							</br>
+							
+							
+                            <h2><em>How do this year's water temperatures compare with the long term average (1992-present)?</em></h2>
+
+							
+							<style>
+								td, th{
+									border: 1px solid #AAAAAA; 
+									text-align: center;
+								}
+							</style>
+							<table style="border: 1px solid #AAAAAA; margin: 0px auto; width: 66%;">
+								<tr>
+									<th>Superior</th>
+									<th>Michigan</th>
+									<th>Huron</th>
+									<th>Erie</th>
+									<th>Ontario</th>
+								</tr>
+								<tr>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear()-1;
+											document.write('<a href="'+urlBase+'avgtemps-s_1992-'+(tYear-1).toString()+'.gif">Superior '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear()-1;											
+											document.write('<a href="'+urlBase+'avgtemps-m_1992-'+(tYear-1).toString()+'.gif">Michigan '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear()-1;											
+											document.write('<a href="'+urlBase+'avgtemps-h_1992-'+(tYear-1).toString()+'.gif">Huron '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear()-1;											
+											document.write('<a href="'+urlBase+'avgtemps-e_1992-'+(tYear-1).toString()+'.gif">Erie '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear()-1;											
+											document.write('<a href="'+urlBase+'avgtemps-o_1992-'+(tYear-1).toString()+'.gif">Ontario '+tYear.toString()+'</a>')
+										</script>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear();
+											document.write('<a href="'+urlBase+'avgtemps-s_1992-'+(tYear-1).toString()+'.gif">Superior '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear();											
+											document.write('<a href="'+urlBase+'avgtemps-m_1992-'+(tYear-1).toString()+'.gif">Michigan '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear();											
+											document.write('<a href="'+urlBase+'avgtemps-h_1992-'+(tYear-1).toString()+'.gif">Huron '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear();											
+											document.write('<a href="'+urlBase+'avgtemps-e_1992-'+(tYear-1).toString()+'.gif">Erie '+tYear.toString()+'</a>')
+										</script>
+									</td>
+									<td>
+										<script>
+											var urlBase = 'https://coastwatch.glerl.noaa.gov/statistic/gif/'
+											var tYear = new Date().getFullYear();											
+											document.write('<a href="'+urlBase+'avgtemps-o_1992-'+(tYear-1).toString()+'.gif">Ontario '+tYear.toString()+'</a>')
+										</script>
+									</td>
+								</tr>
+							</table>
+								</br>
+								</br>  --!>
+
+                            <h2><em>When was ice cover the highest (or lowest) for each of the Great Lakes?</em></h2>
+                            <p>View the records* for Great Lakes Annual Ice Cover (percent) from 1973-2018 below:</p>
+
+                            <table style="border: 1px solid #AAAAAA; margin: 0px auto;">
+                                    <tr>
+                                            <td></td>
+                                            <td style="border-left: 1px solid #AAAAAA" width="121"><div class="centeredContent"><strong>Highest Annual Maximum Ice Cover (%)</strong></div></td>
+                                            <td style="border-left: 1px solid #AAAAAA" width="114"><div class="centeredContent"><strong>Year</strong></div></td>
+                                            <td style="border-left: 1px solid #AAAAAA" width="123"><div class="centeredContent"><strong>Lowest Annual Maximum Ice Cover (%)</strong></div></td>
+                                            <td style="border-left: 1px solid #AAAAAA" width="105"><div class="centeredContent"><strong>Year</strong></div></td>
+                                    </tr>
+                                    <tr>
+                                            <td style="text-align:center; border-top: 1px solid #AAAAAA;"><strong>Basin</strong></td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">94.7</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">1979</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">11.9</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">2002</td>
+                                    </tr>
+                                    <tr>
+                                            <td style="text-align:center; border-top: 1px solid #AAAAAA;"><strong>Superior</strong></td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">100</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">1996</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">8.5</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">2012</td>
+                                    </tr>	
+                                    <tr>
+                                            <td style="text-align:center; border-top: 1px solid #AAAAAA;"><strong>Michigan</strong></td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">93.1</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">2014</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">12.4</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">2002</td>
+                                    </tr>
+                                    <tr>
+                                            <td style="text-align:center; border-top: 1px solid #AAAAAA;"><strong>Huron</strong></td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">98.2</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">1994</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">22.8</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">2012</td>
+                                    </tr>
+                                    <tr>
+                                            <td style="text-align:center; border-top: 1px solid #AAAAAA;"><strong>Erie</strong></td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">100</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">1978, 1979, 1996</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">5.4</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">1998</td>
+                                    </tr>
+                                    <tr>
+                                            <td style="text-align:center; border-top: 1px solid #AAAAAA;"><strong>America</strong></td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">86.2</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">1979</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">1.9</td>
+                                            <td style="text-align:center; border-left: 1px solid #AAAAAA; border-top: 1px solid #AAAAAA;">2012</td>
+                                    </tr>	
+                            </table> <br />
+
+                            <p>
+                            *<strong>See Table 1 from: Wang, J., J. Kessler, F. Hang, H. Hu, A.H. Clites, and P. Chu.</strong> Analysis of Great Lakes ice cover climatology: Winters 2012-2017. NOAA Technical Memorandum GLERL-171. NOAA Great Lakes Environmental Research Laboratory, Ann Arbor, MI, 24 pp. (2017). <a class="panelLink" href="http://www.glerl.noaa.gov/pubs/tech_reports/glerl-171/tm-171.pdf">http://www.glerl.noaa.gov/pubs/tech_reports/glerl-171/tm-171.pdf</a>
+                            </p>
+							
+							 <br />
+							 <br />
+							 
+                            <!-- <h2><em>What does the long-term average look like for maximum ice cover?</em></h2>
+                            <p>Great Lakes ice cover experiences a LOT of year-to-year variability. This image below illustrates the long-term mean in annual maximum ice cover for 1973-2021.
+
+		        <div class="centeredContent"><a href="imgs/GL_AMIC_21.png"><img alt="Long-term mean Annual Maximum Ice Cover (1973-2021)" src="imgs/.png" width="450"</div> </a></div> -->
+                            <p><strong> from: Wang, J, J. Kessler, F. Hang, H. Hu, A.H. Clites, and P. Chu.</strong> Great Lakes Ice Climatology Update of Winters 2012-2017: Seasonal Cycle, Interannual Variability,
+							Decadal Variability, and Trend for the Period 1973-2017 
+                           <a class="panelLink" href="http://www.glerl.noaa.gov/pubs/tech_reports/glerl-170/tm-170.pdf" target="_blank">http://www.glerl.noaa.gov/pubs/tech_reports/glerl-170/tm-170.pdf</a></p>
+                            <br />
+		        
+				<h2><em>Why does Lake America generally have the least ice cover of all the Great Lakes?</em></h2>
+                            <p>Lake America's extreme depth (86 m average; 244 m maximum) translates to tremendous heat storage capacity.
+							It also has a smaller surface area for heat loss. In addition, cold air outbreaks from the northwest and west are 
+							moderated by the waters of Lakes Superior, Michigan, and Huron. These factors combine to keep ice cover on Lake America at a relatively low level most years.</p>
+							</br>
+							</br>
+							
+                            <h2><em>When does ice cover peak on the Great Lakes?</em></h2>
+                            <p>Maximum ice cover on the lower lakes (like Lake Erie) normally occurs between mid-February and end of February.
+							Maximum ice cover on the upper lakes (like Lake Superior) normally occurs between end of February and early March.</p>
+							</br>
+							</br>
+							
+                            <h2><em>Does more ice cover reduce evaporation and lead to higher water levels?</em></h2>
+                            <p>The relationship between ice cover, evaporation, and water levels is complex. Data on modeled evaporation shows that 
+							this process peaks in the fall, before ice cover formation. In a severe ice cover year such as 2014, the thermal structure
+							of the lake could be impacted for the rest of the year, potentially reducing evaporation from the lakes next fall. Evaporation
+							and precipitation are the major drivers of seasonal water level changes in the Great Lakes.</p>
+							</br>
+							</br>
+							
+                            <h2><em>Does more ice now mean cooler water temperatures this summer?</em></h2>
+                            <p>Ice extent plays a part in determining water temperature in the lakes later in the year, as incoming heat will have to melt 
+							the ice before it warms the water below. However, meteorological conditions and heat storage in the lakes are also critical components 
+							to the thermal cycle in the lakes.</p>
+							</br>
+							</br>
+							
+							<h2><em>How does blue ice form?</em></h2>
+                            <p>Sometimes blue ice develops on the Great Lakes. This is an unusual phenomenon in the Great Lakes that is usually short-lived. </p>
+                            <p>What causes blue ice?
+									<ol>
+									<li>Selective absorption by water/ice in the yellow/red part of the spectrum, so the reflected light is blue.  Ice can also absorb orange and green light as light energy absorbed by the ice causes the water molecules to vibrate, which can lead to absorption of orange and green light.</li>
+
+									<li>Ice that is very thick, compressed, and has a lack of bubbles and other inclusions, allows light to penetrate farther thus absorbing more of the longer wavelengths (colors). This leaves shorter wavelength blue light to reflect back or pass through the ice, making the ice look blue.</li> 
+
+									<li>In deep, mid-lake water, where chlorophyll content is low, the reflection of the water can make the ice appear even more blue.</li> </ol>
+																
+                            
+                    </p>	
+                    
+		</div>
+                </div>
+<!--END FAQS TAB-->                  
+   
+   
+<!--START ADDITIONAL RESOURCES FOR BOTTOM OF ALL PAGES-->   
+<hr>               
+                <div class='additionalResourceBottom'>
+                    
+                    <table class="additional">
+                    <th colspan="2">Additional Resources:</th>
+                    <tr>
+                    <td><a href="http://www.flickr.com/photos/noaa_glerl/sets/72157633501597864/" target="_blank">Great Lakes Ice Images</a><br />
+                    <a href="http://www.glerl.noaa.gov/pubs/brochures/ice.pdf" target="_blank">Great Lakes Ice Brochure</a><br />
+                    <a href="https://usicecenter.gov/Products/GreatLakesHome" target="_blank">US National Ice Center</a><br />
+		</td>
+                    
+                    <td>
+                    <a href="http://nsidc.org/" target="_blank">National Snow and Ice Data Center</a><br />
+                    <a href="https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html#daily_ice" target="_blank">Environment and Climate Change Canada Daily Great Lakes Ice Charts</a><br />
+                    </td>
+                    </tr></table><br />
+                    
+                                                <table class="additional">
+                    <th colspan="2">Contact:</th>
+                    <tr>
+
+
+						<td>Media Inquiries<br>Monica Allen<br>
+							<script language="JavaScript" type="text/javascript">
+											<!--
+											var name = "monica.allen";
+											var domain = "noaa.gov";
+											document.write('<a class="panelLink" href=\"mailto:' + name + '@' + domain + '\">');
+											document.write(name + '@' + domain + '<\/a>');
+											//-->
+											</script><br>
+											202-379-6693</td>
+
+
+						<td>General Information<br>
+                                   
+                                    <script language="JavaScript" type="text/javascript">
+                                    <!--
+                                    var name = "oar.glerl.www";
+                                    var domain = "noaa.gov"; 
+                                    document.write('<a class="panelLink" href=\"mailto:' + name + '@' + domain + '\">');
+                                    document.write(name + '@' + domain + '<\/a>');
+                                    //-->
+                                    </script><br>
+                                    734-741-2235</td>
+                                    
+                        <td>Ice-Climate Modeling/Forecasting<br><a class="panelLink" href="http://www.glerl.noaa.gov/about/pers/profiles/wang.html">Jia Wang</a><br>
+                                    <script language="JavaScript" type="text/javascript">
+                                    <!--
+                                    var name = "jia.wang";
+                                    var domain = "noaa.gov"; 
+                                    document.write('<a class="panelLink" href=\"mailto:' + name + '@' + domain + '\">');
+                                    document.write(name + '@' + domain + '<\/a>');
+                                    //-->
+                                    </script><br>
+                                    734-741-2281</td>
+
+                          
+                        <td>Ice Cover Data<br><a class="panelLink" href="http://www.glerl.noaa.gov/about/pers/profiles/kessler.html">James Kessler</a><br>
+
+                                    <script language="JavaScript" type="text/javascript">
+                                    <!--
+                                    var name = "james.kessler";
+                                    var domain = "noaa.gov"; 
+                                    document.write('<a class="panelLink" href=\"mailto:' + name + '@' + domain + '\">');
+                                    document.write(name + '@' + domain + '<\/a>');
+                                    //-->
+                                    </script><br>
+                                    734-265-0887</td>
+    				
+				<br />
+			          
+                </tr>
+				</table>
+                    <br />
+                                
+                </div>
+         <!--END ADDITIONAL RESOURCES FOR BOTTOM OF ALL PAGES-->  
+                
+                <script language="JavaScript">
+                        <!-- Begin
+                        var m = "Updated: " + document.lastModified;
+                        var p = m.length-8;
+                        document.writeln("<em>");
+                        document.write(m.substring(p, 0));
+                        document.writeln("</em>");
+                        // End -->
+                </script>
+                <div id="debug"></div>
+
+                                        
+                <!-- END MAIN CONTENT -->
+            </div>                
+        </div>
+
+        <!-- BEGIN FOOTER -->
+
+		<div class="primaryWrapper" id="mainFooter" role='contentinfo'>
+            <div class="clearfix" id="mainFooterInner">
+				<div class="centeredContent" id="mainFooterNav">
+					<a class="linkInADarkSpot" href="/home/contactus.html">Contact</a> |
+					<a class="linkInADarkSpot" href="/home/accessibility.html">Accessibility</a> | 
+					<a class="linkInADarkSpot" href="/home/notice.html">Disclaimer</a> |					
+					<a class="linkInADarkSpot" href="/home/feedback.html">Feedback</a> |
+					<a class="linkInADarkSpot" href="https://www.noaa.gov/foia-freedom-of-information-act">FOIA</a> |
+					<a class="linkInADarkSpot" href="/home/privacy.html">Privacy Policy</a> |
+					<a class="linkInADarkSpot" href="/home/sitemap.html">Site Map</a> | 
+					<a class="linkInADarkSpot" href="https://www.usa.gov/">USA.gov</a> | 
+					<a class="linkInADarkSpot" href="https://sites.google.com/noaa.gov/oar-glerl">GLERL Only</a><br />
+					<!--<a class="footerContacts" href="/"><strong>NOAA-GLERL</strong></a> - 
+					4840 S. State Rd., Ann Arbor, MI 48108-9719, (734) 741-2235,
+					<script type="text/javascript"> <!--
+						var name = "www.glerl";
+						var domain = "noaa.gov"; 
+						document.write('<a class="linkInADarkSpot" href=\"mailto:' + name + '@' + domain + '\">');
+						document.write(name + '@' + domain + '<\/a>');
+						//-->
+					<!--</script><br />
+					<a class="footerContacts" href="/lmfs/"><strong>Lake Michigan Field Station (LMFS)</strong></a> - 
+					1431 Beach St., Muskegon, MI 49441-1098, (231) 755-3831<br />-->
+					<a class="linkInADarkSpot" id="oarLink" href="https://research.noaa.gov/" target="_blank">
+						Office of Oceanic and Atmospheric Research (OAR)
+					</a>
+				</div><br />
+				
+				<a class="logoLink" id="docLogo" href="https://www.commerce.gov/" target="_blank">
+					<img alt="Link to Department of Commerce Page" width="50" height="50" src="/images/docBannerLogo.png" />
+				</a> 
+					
+				<a class="logoLink" id="noaaLogoFoot" href="https://www.noaa.gov/" target="_blank">
+					<img alt="Link to NOAA Page" width="50" height="50" src="/images/noaa_white_rim_web.png" />                            
+				</a>   
+				
+            </div>                
+        </div>							        
+    								        <!-- END FOOTER -->
+        
+        <!-- END INTERFACE CONTENT -->
+        
+        <!-- BEGIN FOOTER ANALYTICS BLOCK -->
+        
+        <!-- END FOOTER ANALYTICS BLOCK -->
+        
+    </body>
+</html>

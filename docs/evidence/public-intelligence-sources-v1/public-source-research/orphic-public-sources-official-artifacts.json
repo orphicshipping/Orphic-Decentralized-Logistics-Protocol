@@ -1,0 +1,78 @@
+{
+  "contract": "orphic.official-public-source-research-artifacts.v1",
+  "includesMainReports": true,
+  "files": [
+    {
+      "path": "/tmp/orphic-public-sources-official-research.json",
+      "bytes": 65824,
+      "sha256": "54c04a4fa16b90a502d72ab4511d1505201c4c16ab693b6f5c3a7ba4f3672d81"
+    },
+    {
+      "path": "/tmp/orphic-public-sources-official-research.md",
+      "bytes": 8874,
+      "sha256": "ea9ce51593081cadfee09bdc3ff708d9afe13c75d8df3f2fdb5174370e718342"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-fetch.py",
+      "bytes": 2932,
+      "sha256": "dc155986746f473ce1e51250ca7befeb773f037001f9f652a876d08a89b7b035"
+    },
+    {
+      "path": "/tmp/orphic-write-public-source-research.py",
+      "bytes": 21184,
+      "sha256": "124795f6be4453553f9db2cdd5cb221c73955d470814933e6a18fe301d899dd7"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-first-urls.json",
+      "bytes": 1218,
+      "sha256": "18af6cfa6f5155704eb9b373594de560cac66ded4664a4f08f94c11cccc76cf8"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-first.log",
+      "bytes": 2495,
+      "sha256": "02c2250bd9cf721152b8462832b9c6ba9d0154258094d4b88e9c9651da699b55"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-second-urls.json",
+      "bytes": 1046,
+      "sha256": "fa69b56a8b8fea346bb78a31d4db1d61f7f1a61d62d2758b452a6f69f6e8abf0"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-second.log",
+      "bytes": 2163,
+      "sha256": "0d6ef50175ddfb9de288613e5679f4b46a5cd19e7747ed628daaac83c50588fd"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-third-urls.json",
+      "bytes": 1375,
+      "sha256": "28c5f9bfe4f812f96749139b056dcd21114f4915411cca40aec2bc2be4808861"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-third.log",
+      "bytes": 2800,
+      "sha256": "1bc056fd09d84e69869f018d5e80293452d844e91fe961ad45eaa59f2d9a148c"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-fourth-urls.json",
+      "bytes": 906,
+      "sha256": "2da5aab5dac1263d7a0d3f15896a7f10a9730c23d37e286392c527acfd576370"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-fourth.log",
+      "bytes": 1726,
+      "sha256": "76740a9fe2e2b31f85424bcbda9867cd23dd6b0f5badf3c3e465064fd561aecb"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-last-urls.json",
+      "bytes": 180,
+      "sha256": "898d5e5fc8b4f6dc04746c132aa7b05994907183fb8d3f2db8cd871626987f0c"
+    },
+    {
+      "path": "/tmp/orphic-public-source-research-last.log",
+      "bytes": 276,
+      "sha256": "7df3188fd264196678fe0aab16f6adc79bf0bbca1a4a6b0434b3ac422412e967"
+    }
+  ],
+  "rawEvidenceRetention": "Original response bodies remain private under /tmp/orphic-public-sources-http; report records exactURL/status/bodySHA/length/date. FullFMCSA metadata contains incidental staff-admin ownership names; minimize published personaldata rather than copy fullcatalogue into operational records.",
+  "sourceCodeModified": false
+}

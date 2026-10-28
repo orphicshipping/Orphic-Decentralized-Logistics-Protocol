@@ -1,0 +1,1 @@
+{"id": "fmcsa-census-empty-query", "httpStatus": 503, "finalUrl": "https://data.transportation.gov/resource/az4n-8mr2.json?$select=dot_number,legal_name,dba_name,status_code,carrier_operation&$limit=0", "bytes": 91, "truncated": false, "elapsedSeconds": 5.241, "error": null}

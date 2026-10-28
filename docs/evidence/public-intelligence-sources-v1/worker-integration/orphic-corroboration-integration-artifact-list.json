@@ -1,0 +1,62 @@
+{
+  "contract": "orphic.source-corroboration-integration-artifacts.v1",
+  "sourceCommit": "eaedd97aba9b67f81a89cf223bf29dc072aff0ad",
+  "includesMainProof": true,
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-corroboration-integration-author-proof.json",
+      "bytes": 2992,
+      "sha256": "3e3099245b948891a3bd9f38c79aa4a0da56cf230560f46f5553aa7c0eae415a"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integration-source-freeze.json",
+      "bytes": 2839,
+      "sha256": "c4b3e70572cfb26e968900b746726697e1f3f49a603b7a70a3c5ab32e4ea2200"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integration-focused.log",
+      "bytes": 6406,
+      "sha256": "e2b290fd92125d48208447ff161bc8f880602c36c23839771fc17bb130577e71"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integration-governed.log",
+      "bytes": 14250,
+      "sha256": "a2f21281086b3219975c288818894be9cd97697cd5b477234961b019e4a575c7"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integration-scaling-census.log",
+      "bytes": 210,
+      "sha256": "804f6b6a606888ed150990b4173191a3856b1a893825dddac5eb6768bbbb5c6c"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integration-covariance-census.log",
+      "bytes": 236,
+      "sha256": "de9f813c33d1806dfab7671fbeebb4b8660a67b9f4a2908193572fe87335d194"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integration-tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integration-eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-additive-catalog-comparison.json",
+      "bytes": 585,
+      "sha256": "0971887565ab01feb797b2415f896bda58deb5452cc59480745c4aa984a15ec8"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-baseline-catalog.json",
+      "bytes": 95726,
+      "sha256": "8fe9877358115965efa8139a75514de8c301ae23de6e6226ae3d708bc5e82415"
+    },
+    {
+      "path": "/tmp/orphic-corroboration-integrated-catalog.json",
+      "bytes": 96695,
+      "sha256": "5c232c1fefa3735998878a996d447b3f5218b4a992ca143da16bed274bcaec39"
+    }
+  ]
+}

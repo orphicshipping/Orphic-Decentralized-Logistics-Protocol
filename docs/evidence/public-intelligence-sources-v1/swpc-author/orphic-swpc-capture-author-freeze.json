@@ -1,0 +1,17 @@
+{
+  "contract": "orphic.public-swpc-capture-author-freeze.v1",
+  "baseCommit": "2e6c7edac0e64b6b06158a8e888be605799e6c04",
+  "root": "/workspace/orphic-public-swpc-capture/platform/industrial-data-platform",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/python/public_source_capture.py",
+      "bytes": 17503,
+      "sha256": "f8992fc8d59c6c41a7bd46eaab0d4bd18abe64b86c22177414637b64f30989a5"
+    },
+    {
+      "path": "platform/industrial-data-platform/python/tests/test_public_source_capture.py",
+      "bytes": 17571,
+      "sha256": "73631eba6ae8a1f665027c14606c6aadef488914ccfb7f23299c92c090127b99"
+    }
+  ]
+}

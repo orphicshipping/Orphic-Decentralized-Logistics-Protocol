@@ -1,0 +1,216 @@
+{
+  "contract": "orphic.public-source-final-independent-review.v1",
+  "reviewedAt": "2026-10-28T18:36:00.251750+00:00",
+  "baseline": "2e6c7edac0e64b6b06158a8e888be605799e6c04",
+  "targetCommit": "6ec087fc11cad1e5d391b279e21f2503c516a261",
+  "scope": "Read-only final review of all five source increment commits, from source portfolio through object-record CLI correction, plus root untracked public-source intake test. Includes source, caller, schema, worker registry, catalogue, API custody and negative-test inspection. No implementation or documentation edits.",
+  "skill": "codex-engineering-guardrails:code-verification",
+  "verdict": {
+    "sourceIncrement": "PASS_WITH_STATED_SCOPE",
+    "overallPlatform": "PARTIAL_NOT_QUALIFIED",
+    "findings": []
+  },
+  "requirements": [
+    {
+      "requirement": "Account-held SAR and requester-pays raw LAZ stay disabled, and discovery does not imply installed adapters or rights admission.",
+      "evidence": "Fixed 26-source manifest, cloned descriptive catalogue, four explicit holds and catalogue tests. No acquisition wiring except one-shot fixed SWPC CLI.",
+      "result": "PASS"
+    },
+    {
+      "requirement": "Shared upstream data is not counted as independent; conflicts stay explicit.",
+      "evidence": "Transitive ancestor/reference component merge, unknown-lineage contribution withheld, exact support matching, separate interval-conflict links, no average/confidence and 18 kernel tests.",
+      "result": "PASS"
+    },
+    {
+      "requirement": "No GNSS-cause, vessel wrongdoing, crew/person scoring or physical authority.",
+      "evidence": "Closed asset enums, exact request schema, unadmitted/no authority receipts, descriptive catalogue policy and no action path.",
+      "result": "PASS_WITH_CALLER_DECLARED_SUPPORT"
+    },
+    {
+      "requirement": "Capture is bounded, fixed-endpoint, TLS-verifying, redirect-refusing, optimized-Python-safe, byte-preserving and exclusive-output.",
+      "evidence": "CLI source inspection and 24 tests each normal/-O; object/table variants, ambiguous framing, filesystem publication and raw null/zero preservation.",
+      "result": "PASS"
+    },
+    {
+      "requirement": "New manifest retains existing authenticated read and audit custody.",
+      "evidence": "API inspection: existing authentication, read policy, full result digest before read receipt/audit, no-store, tenant result binding. Intake test inspected; actual PG/S3 test not independently rerun in this review.",
+      "result": "PASS_SOURCE_REVIEW_PLUS_TEST_INSPECTION"
+    }
+  ],
+  "commands": [
+    {
+      "command": "node --import tsx --test tests/source-corroboration.test.ts tests/public-intelligence-sources.test.ts",
+      "exitCode": 0,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-public-source-final-review-node.log"
+    },
+    {
+      "command": "python3 -m unittest python.tests.test_public_source_capture",
+      "exitCode": 0,
+      "passed": 24,
+      "failed": 0,
+      "log": "/tmp/orphic-public-source-final-review-python.log"
+    },
+    {
+      "command": "python3 -O -m unittest python.tests.test_public_source_capture",
+      "exitCode": 0,
+      "passed": 24,
+      "failed": 0,
+      "log": "/tmp/orphic-public-source-final-review-python-optimized.log"
+    },
+    {
+      "command": "node --import tsx --test --test-name-pattern='source corroboration remains' tests/operations-compute-integration.test.ts",
+      "exitCode": 0,
+      "note": "Name-filtered direct registration/custody/tenant/forged-result test only; do not claim full isolated worker or all operations integration execution.",
+      "log": "/tmp/orphic-public-source-final-review-integration.log"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "platform/industrial-data-platform/python/public_source_capture.py",
+      "bytes": 18168,
+      "sha256": "16cdb635f4f6b6ed4f400444693ffcd07115fa9ad9e89959f7ab8d7c8bdc0350",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/python/tests/test_public_source_capture.py",
+      "bytes": 19829,
+      "sha256": "86918b4e7e782064414f3f4eb73235842b86517b123de3bcb23ce8072e9135fc",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts",
+      "bytes": 4518,
+      "sha256": "659baecc91d29f6cc02c4400b9d3435fee047dd4502ae73acb00b8320907752a",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/capabilities/catalog.ts",
+      "bytes": 12202,
+      "sha256": "27d98a40079cb5eabe04c30b93ab5d7d3e33992aaff152f8be5c624486bc86ed",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/logistics/source-corroboration.ts",
+      "bytes": 17908,
+      "sha256": "f1afa6902aa5e52f6f41c5c4bf64dcb242c384216cd18788b44383e9b051e560",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
+      "bytes": 22661,
+      "sha256": "8f2c7068fe683e66a720a6c1badf18eae302f3739bc32810c60722472239f9df",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+      "bytes": 11067,
+      "sha256": "a8af1cb6f0afc071a9eec0a301e931b1556c404ca9bc9b8b8ed7bd005db42bcc",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/source-corroboration-rehearsal.ts",
+      "bytes": 2392,
+      "sha256": "8e6ae0d1fc024f791cd3fe7382f8b1dd76ece54128f8274879cc3353002bc45b",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/platform/public-intelligence-sources.json",
+      "bytes": 67746,
+      "sha256": "18a2999bb57e51b69b045fd5e9a3dcf0e924184909de36025a9c10aed1b60ad4",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/platform/public-intelligence-sources.ts",
+      "bytes": 4099,
+      "sha256": "433c1240fbb7b2f5560a76a61e58607b19c33bf7314332842cf1463d3af6c93d",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/api-runtime-boundary.test.ts",
+      "bytes": 5318,
+      "sha256": "df2f9da703978644e1c9b6e3be2303f5ea2009dd7decaf3f74b421d9cc997046",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/capability-platform.test.ts",
+      "bytes": 21886,
+      "sha256": "0e0b4b0007722f35297daa2214168e4bfe610ac1319f84cb8686bbd9841ad53a",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts",
+      "bytes": 15466,
+      "sha256": "b224a628b83d79b45f6399f9747c768d4c01b966ae119fa95721581261cc027d",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-request.test.ts",
+      "bytes": 5778,
+      "sha256": "766f926331480e5bb779f03170ad4ecff0d4e8d9c86afb93d5d77ebf1149916b",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/covariance-interchange.test.ts",
+      "bytes": 8799,
+      "sha256": "e99e691907eea0112028ae8924c27c65ba2b5d4ac21c9a3cfdec974255a71041",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/governed-compute-e2e.test.ts",
+      "bytes": 34160,
+      "sha256": "340486a6f65b029755b52738326371a98b9183eb2a1bc74d33e54cad5f79f349",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/operations-compute-integration.test.ts",
+      "bytes": 22641,
+      "sha256": "81ebf0f5e27bbb34daa4a6cbed3221c94dde554ca0fbfe158c45920f5c6be157",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/public-intelligence-sources.test.ts",
+      "bytes": 3390,
+      "sha256": "c075c8abeb01843fe20b46a65cb54ac16370db1c6f4f937aabfbd310e752bd64",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/scaling.test.ts",
+      "bytes": 139527,
+      "sha256": "64063c81f0ed8d81e6e54d250c82809b7a08a8a045a6fdc756717bcedf3a5214",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/source-corroboration.test.ts",
+      "bytes": 17400,
+      "sha256": "6f421810132ad2d88d0d7e0ff118b24e572f76f53e3ebaf5511c4c5c0a54e200",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/workbench-coverage.test.ts",
+      "bytes": 8705,
+      "sha256": "34e4d8486e02496223a036d29d94729e2cc682bc6c062f8a4f1e36cd505d03ef",
+      "target": "6ec087fc11cad1e5d391b279e21f2503c516a261"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/public-intelligence-intake.test.ts",
+      "bytes": 4586,
+      "sha256": "0ba9abe2fff558b0b39f8042ac1b07871c6ff39e25b9023bbd01c0190ade860b",
+      "target": "WORKTREE_UNTRACKED"
+    }
+  ],
+  "accuracyNotes": [
+    "CLI parent requirement is caller ownership and no group/other write bits; 0700 mktemp is recommended, but 0700 is not the sole accepted directory mode. Output itself is 0600.",
+    "Source hashes refer to final sources reviewed, not previously published implementation snapshots. This review did not fetch official URLs or verify public licence facts independently; those have separately retained research evidence.",
+    "The new operation is wired to existing bounded OPERATIONAL compute; its newer capability.job semantic adapter is explicitly unresolved.",
+    "Partial source and declared conflict rows are retained; caller-declared complete lineage groups are an upper bound only, never calibrated independent-source confidence."
+  ],
+  "limitations": [
+    "No independent full PostgreSQL/S3, browser/compiled HTTP, isolated full worker suite, deployment/image, provider-network, bulk-data, account, GPU, native scientific or field qualification run.",
+    "Name-filtered integration run exercises only matching targeted test; other test cases do not establish execution coverage here.",
+    "Most sources remain catalogue/research entries; this increment does not install LiDAR, chart, radar or road-network decoders or replace existing maps.",
+    "Entire platform remains partial; passing source increment checks does not close pending image assembly, semantic adapters or scientific/field validation."
+  ]
+}

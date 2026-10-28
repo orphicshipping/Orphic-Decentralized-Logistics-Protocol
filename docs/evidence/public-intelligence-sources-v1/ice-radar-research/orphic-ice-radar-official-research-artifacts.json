@@ -1,0 +1,326 @@
+{
+  "contract": "orphic.ice-radar-official-research-artifacts.v1",
+  "includesMainReports": true,
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-ice-radar-official-research.json",
+      "bytes": 101357,
+      "sha256": "8a5ad3a52041f1aff9ad4fa254fe12ff142e0f60e362efaab803f86087a2dce9"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-official-research.md",
+      "bytes": 6233,
+      "sha256": "317e06344072a856f57b81b30ec2c00c09def12d371625c5aa176ceb2b11b26d"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/asf_access_docs.html",
+      "bytes": 16384,
+      "sha256": "f0a21b69ca3ad0781eb999c53dc1adf0be7d9daa3010e55c076b20deb4d0e329"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/asf_access_docs.txt",
+      "bytes": 2583,
+      "sha256": "6975b5309107d8173dccc384c803a4292644ef9df5596b24d70f6d0c28126ecf"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/asf_docs_home.html",
+      "bytes": 36521,
+      "sha256": "4801e8c2e95ab14b991d3b392e75905746dc1ec093915a7dda672daa4f487daa"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/asf_docs_home.txt",
+      "bytes": 6606,
+      "sha256": "e8f2a9a83acd9bfdad6eda01eb43d174b21f93491fb42f86331fccec9d0b09b5"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/canada_terms.html",
+      "bytes": 35411,
+      "sha256": "13aebc1ba42a96b489bb54d0d1745ccd6d12d9bce46ed5ccc0c106615496352e"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/canada_terms.txt",
+      "bytes": 14083,
+      "sha256": "28bada093d5a6cbd880a77db340b1c0ae7b4297eeaaa420fd959f160e88bf944"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_catalog_icecharts.html",
+      "bytes": 22206,
+      "sha256": "5ca0638cefa84b8749a6ce080f94c7d3e943e43eeec36ae8c197ce315e570e76"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_catalog_icecharts.txt",
+      "bytes": 22201,
+      "sha256": "43c5f0a50affa848bff7d7368f34c03556cf1bbe33881144a631140ad02529b4"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_catalog_search.html",
+      "bytes": 24335,
+      "sha256": "56e2de5de176bace60dd18e7a27f8892604d48d8734d1b865eb226a251750ffe"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_catalog_search.txt",
+      "bytes": 24324,
+      "sha256": "ca14c810c4bae83764d59938516ca03ea4758c02d00586b92842fab962c3f7cc"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_chart_descriptions.html",
+      "bytes": 52886,
+      "sha256": "9bfab7f0035a45570f35a4406496e8ac881102bdd99b6470067943d0e149e649"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_chart_descriptions.txt",
+      "bytes": 11947,
+      "sha256": "011defd8dfb66cdbb42fccc8527762641967f173df204a69a615b4059227e419"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_daily_directory.html",
+      "bytes": 2200,
+      "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_daily_directory.txt",
+      "bytes": 160,
+      "sha256": "2cf0240258c3293c675c4a8a014466efcf339e3a2a21fa2a8da0bfebcd439026"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_data_directory.html",
+      "bytes": 2200,
+      "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_data_directory.txt",
+      "bytes": 160,
+      "sha256": "2cf0240258c3293c675c4a8a014466efcf339e3a2a21fa2a8da0bfebcd439026"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_latest.html",
+      "bytes": 26337,
+      "sha256": "204a5b2f3a7a765dd7d95d8235f152e173d948c19092f6261e2b747ec19bafb8"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_latest.txt",
+      "bytes": 2622,
+      "sha256": "2a82b88197cc053482467a969478a53ac7cdb82821ba73d55de112fb30c2c488"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_latest_product.html",
+      "bytes": 12338,
+      "sha256": "c92d4718d5887677a5cdadf22b5cb846363fbff0d4983b533a976e152bc8921d"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_latest_product.txt",
+      "bytes": 877,
+      "sha256": "cbfe04aa9a417625bd0b2ca80f16c6eb5b853ff8904ff2dfa071e03e40737a0a"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_maps.html",
+      "bytes": 43561,
+      "sha256": "872c610153a6b4655697c51d88ffcecd972dccefbf3f47c53dc29dedae036cfc"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/cis_maps.txt",
+      "bytes": 3496,
+      "sha256": "3e1c76d413b4b2030d2ef4d2aae9b365a3d4fd555bc93f14191ca0e52ecd604a"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_data_list.html",
+      "bytes": 22562,
+      "sha256": "110d5cf42a7787058f6dc8e2f150dac595d6cf75a909369873573e43ec301358"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_data_list.txt",
+      "bytes": 6258,
+      "sha256": "c938f358d0967e55604f32c37ce7bb776b8f01f0737b805fea0cec8ca477e209"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_datamart_docs.html",
+      "bytes": 17579,
+      "sha256": "b0e93b66089e7a19d3b85cecbb5287531ee22c884626b993e65d775ffda48e0e"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_datamart_docs.txt",
+      "bytes": 5483,
+      "sha256": "870b544f512c47f14db918d6e12f8c37869cd78829f729bcd16a8bc8f5428709"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_datamart_radar.html",
+      "bytes": 963,
+      "sha256": "63e3a5f7e02bc896eff2fedbe7108dfad8e7dd89e152a04f49f46b6520c7d2bb"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_datamart_radar.txt",
+      "bytes": 213,
+      "sha256": "ac806e2a1756ec52ddce5d69d92004c18b2809a6276bab7887b4a2e2d19a5208"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_license.html",
+      "bytes": 17355,
+      "sha256": "b77b61cda7d2b995f39c6b00467cda27d399a7abd83eea100081e37d8b1abbc9"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_license.txt",
+      "bytes": 6293,
+      "sha256": "96afe5ae15f28bac7fad9c59e94cefd664a6190da71bd23cd69d5f0a67ce5b46"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_radar_actual_docs.html",
+      "bytes": 16504,
+      "sha256": "4979f3ffb8ca17d00f96eefe8b0d37998d0fdedf8e6030f6395323dc6b21987d"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_radar_actual_docs.txt",
+      "bytes": 3351,
+      "sha256": "96bab91abbf6c4573487697a21afb28fb2c17d2268f2ec0603ac75d93715f3f2"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_radar_docs.html",
+      "bytes": 8888,
+      "sha256": "386357b2a4ee23f3f722498390831361b0d15e649b8d7ab0b7a156a473ed5261"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_radar_docs.txt",
+      "bytes": 1023,
+      "sha256": "f7f61e636e11bbd44bb4aebac37016b20eb1a23564322a5c5e09ee8b25d9ed70"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_usage_policy.html",
+      "bytes": 14846,
+      "sha256": "b22440e4902522ab678024f780597cc8aee01973f8f56f67f8ba91fb3fa9915e"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eccc_usage_policy.txt",
+      "bytes": 4374,
+      "sha256": "d0d374eb7929d96e94a3ddb9b3c7ca6c5f3eb75c5762989eb2b8303f06b15a67"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eodms_login_docs.html",
+      "bytes": 10775,
+      "sha256": "0a05f62ed6c48bb6b5d318f262e5289fdd641f84a6137236e573b88506abca50"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/eodms_login_docs.txt",
+      "bytes": 929,
+      "sha256": "d80bafd30a55ae85bc2e6421d7aa33ca4af713890ddfaf7bb7d589198d7faed0"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_daily_readme.html",
+      "bytes": 553,
+      "sha256": "b3c1920b69299d8aea268dc7c556fabc816488c51c0a876b55b53fa5372df60a"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_daily_readme.txt",
+      "bytes": 546,
+      "sha256": "1e04113e46e6513d84a92b61d15459b89d09c06e49e723ea5b5c1cd984cb8a34"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_ice.html",
+      "bytes": 85332,
+      "sha256": "e3c5a7f74a47e006065d8d07d276ebb7813ede97fc5818b7b59120c9c6bc208f"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_ice.txt",
+      "bytes": 19454,
+      "sha256": "d5a3c3b03ab66276134bd2625db178ec8b991c476fbbe6a6363db0bc8bf8348a"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_notice.html",
+      "bytes": 16965,
+      "sha256": "8cb00508fa38790f6543b540aa8a07b180bf2bc7cd90e7bded826c5a82b97348"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_notice.txt",
+      "bytes": 3318,
+      "sha256": "671455da4de3a506c4698a6af6f03ce0b5a93bcdb625a1443dbaff19e7a23d69"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_program.html",
+      "bytes": 305,
+      "sha256": "82d6033ba5d02978396ef05c1282b324db5ba7293beafd689e1b322d4ca237eb"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/glerl_program.txt",
+      "bytes": 116,
+      "sha256": "909abd66a174ca7a6c93a95b3ee1f92a3c72b03c5d4be5b9bd9d4fcaa70c353d"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/ncei_nexrad.html",
+      "bytes": 66688,
+      "sha256": "bc8d23041c1dbfe5ede69568748c440423d2f7672cfc89e6d5acb05633227d93"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/ncei_nexrad.txt",
+      "bytes": 24660,
+      "sha256": "b282e79c69086daf837d7e0ddadeef9da29935b4ef6770d3bc4ff479212562fd"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/nexrad_public_listing.html",
+      "bytes": 1033,
+      "sha256": "7362f623ca9a17fa8348bd194e2372962a92c50562a23daae544b81e8080fa33"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/nexrad_public_listing.txt",
+      "bytes": 395,
+      "sha256": "90075fc16e4c5056a469629cbc8b9618724a27ad482cc839f95ed03fb381a003"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/nexrad_registry.html",
+      "bytes": 18309,
+      "sha256": "1a1430c2c397cc7cd86e17fcc4bd5e27551d24515da4ccc9ee0e1f39894fe623"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/nexrad_registry.txt",
+      "bytes": 4872,
+      "sha256": "e149cee01a07a6003b315884ced079b160d40bd907266d6589913892a9044d40"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/nisar_data.html",
+      "bytes": 297257,
+      "sha256": "063517f41eb683626e3634336a97937dd4d4c6abbf8140b5847b48e9c8604569"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/nisar_data.txt",
+      "bytes": 9187,
+      "sha256": "762f96c99ffcd53a2cc99b4d693c19a47a1c66b89700ab8777c83649f22a1f42"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/noaa_disclaimer.html",
+      "bytes": 49564,
+      "sha256": "04dab1dfb049a5fe4a5f8087d7d9fe974a35b1269b0721550032c5cf0eef1189"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/noaa_disclaimer.txt",
+      "bytes": 2592,
+      "sha256": "5bd6409b6ee104679c0713e628971bbc55944cf13b9bc5683ac3ff5aa502c8b5"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/ogl_canada.html",
+      "bytes": 23444,
+      "sha256": "2f602fe14b73e6c9dd5449104f1640a894677fa2df9fbfea0e2e544f3d09974f"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-research-pages/ogl_canada.txt",
+      "bytes": 4737,
+      "sha256": "a4692fa20d788ba7bc84343f17e989c4db2b354d6f2a159cc3b8461394721f5d"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-official-fetch.json",
+      "bytes": 33463,
+      "sha256": "f454e9212aa58d8aa40b1f61e95f785f11693329664260da337f65c1f9b59ed3"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-official-fetch-second.json",
+      "bytes": 9365,
+      "sha256": "3325756c987839fbdc25293314de69d280de2978f29eb12ac214e512d8097d42"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-official-fetch-third.json",
+      "bytes": 17951,
+      "sha256": "24834d506c4a36af18f21e7c74d7e2cd4640e92c04c1fc65d89f3902bb2e6e96"
+    },
+    {
+      "path": "/tmp/orphic-ice-radar-official-fetch-fourth.json",
+      "bytes": 1422,
+      "sha256": "fcb9a48ea61a33a0c63f966a727ae8ffc5e051130793648d484d2c8bd29032b0"
+    }
+  ]
+}

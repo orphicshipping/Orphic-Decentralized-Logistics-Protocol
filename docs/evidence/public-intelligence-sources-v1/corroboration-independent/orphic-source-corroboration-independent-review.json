@@ -1,0 +1,73 @@
+{
+  "contract": "orphic.source-corroboration-independent-review.v1",
+  "result": "PASS_SOURCE_AND_PURE_SCOPE_ONLY",
+  "reviewedAt": "2026-10-28T14:17:13.849723-04:00",
+  "sourceCommit": "323ac0ebae9a188935485aced0e08f9f124d3740",
+  "sourceWorktree": "/workspace/orphic-source-corroboration",
+  "sourceFiles": [
+    {
+      "file": "platform/industrial-data-platform/src/logistics/source-corroboration.ts",
+      "bytes": 17908,
+      "sha256": "f1afa6902aa5e52f6f41c5c4bf64dcb242c384216cd18788b44383e9b051e560"
+    },
+    {
+      "file": "platform/industrial-data-platform/src/pilot/source-corroboration-rehearsal.ts",
+      "bytes": 2392,
+      "sha256": "8e6ae0d1fc024f791cd3fe7382f8b1dd76ece54128f8274879cc3353002bc45b"
+    },
+    {
+      "file": "platform/industrial-data-platform/tests/source-corroboration.test.ts",
+      "bytes": 17400,
+      "sha256": "6f421810132ad2d88d0d7e0ff118b24e572f76f53e3ebaf5511c4c5c0a54e200"
+    }
+  ],
+  "checks": {
+    "authorSuiteIndependentlyRerun": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0
+    },
+    "additionalIndependentProbes": {
+      "pass": 10,
+      "fail": 0,
+      "cases": [
+        "renamed disconnected products sharing one retained source do not count twice",
+        "nonoverlapping direct intervals retain two contradictory observations without a mean",
+        "monthly volume and immediate wait metrics are context without invented conflict",
+        "overlapping but nonidentical intervals are not exact comparison support",
+        "unknown ancestry preserves contradiction but globally withholds independence",
+        "asof exclusion does not replace observation time with receipt time",
+        "closed interval endpoint contact is overlap without claiming calibrated agreement",
+        "unbound tenant fields and crew fields are refused rather than forwarded",
+        "source keys declared as cause labels cannot yield causal attribution or action",
+        "explicit pre-existing source conflicts remain partial without numeric overwrite"
+      ]
+    },
+    "fullBackendTypeScriptExit": 0,
+    "focusedEslintExit": 0,
+    "allThreeCommittedGitBlobsExact": true,
+    "workingTreeClean": true
+  },
+  "resolvedReviewFinding": {
+    "id": "CORR-DEPENDENCY-ALIAS",
+    "initialObservation": "Disconnected declared origin IDs with one identical retained sourceObservationId yielded2 groups/eligible upperbound2 in the initial candidate. Verified-independent-source count correctly remainednull.",
+    "resolution": "Final source unions reachable retained source references as well as ancestor IDs, so renamed products sharing retained upstream evidence formone family. Declaredconflict references are not converted into dependency ancestry.",
+    "currentIndependentProbe": "renamed disconnected products sharing one retained source do not count twice:PASS; eligibleDeclaredGroupUpperBound1",
+    "initialSourceHashes": "Retained independent-initial-freeze.json. Initial source query response is in review tool output; no full old executable artifact qualification is claimed."
+  },
+  "assessment": {
+    "unknownLineage": "Missing referenced nodes and declared-incomplete ancestry remain visible, permit structural direct comparisons where support exists and globally withhold independent contribution.",
+    "comparisonBoundary": "Exact nonnull declared quantity/unit/asset/frame/spatial/time support and freshness required. Context/different units/periods/missing or future support are not direct conflicts.",
+    "preservation": "Absent/null/zero/partial and declaredconflict references retained; reportedinterval conflicts explicit; no averaging.",
+    "authority": "Source identity/asset/independence/causation and calibratedconfidence remain unestablished; no crew/personfields or physical permission.",
+    "bounds": "60KiB input,64readings,128lineagenodes,256edges, finite strictclosedJSON and bounded output; no silent conflict truncation."
+  },
+  "limitations": [
+    "Pure kernel checks on host Node24, not pinned worker-image or deployed runtime qualification.",
+    "No network, provider/source ingestion, Docker, database, object store, native scientific worker, GPU, or field-data execution occurred.",
+    "Lineage/source references and support tokens remain caller declarations; this review establishes no real-source independence, sensor/model accuracy, commercial rights, jamming attribution, vessel wrongdoing or physical authority.",
+    "Parent still owns operation registration, retained source/request custody integration, actual isolated worker execution, independent domain validation and release gates.",
+    "18test rerun overlaps author tests;10independent probes remain separate and are not combined into a new release test count."
+  ]
+}

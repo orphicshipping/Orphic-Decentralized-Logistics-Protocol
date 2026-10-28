@@ -1,0 +1,14 @@
+{"id": "noaa-cors-data", "httpStatus": 200, "finalUrl": "https://geodesy.noaa.gov/CORS/data.shtml", "bytes": 55923, "truncated": false, "elapsedSeconds": 0.671, "error": null}
+{"id": "noaa-cors-archive", "httpStatus": 200, "finalUrl": "https://geodesy.noaa.gov/corsdata/rinex/", "bytes": 6963, "truncated": false, "elapsedSeconds": 0.536, "error": null}
+{"id": "noaa-swpc-doc", "httpStatus": 200, "finalUrl": "https://www.spaceweather.gov/products/planetary-k-index", "bytes": 72226, "truncated": false, "elapsedSeconds": 1.088, "error": null}
+{"id": "noaa-disclaimer", "httpStatus": 200, "finalUrl": "https://www.noaa.gov/disclaimer", "bytes": 49564, "truncated": false, "elapsedSeconds": 0.483, "error": null}
+{"id": "ngs-disclaimer", "httpStatus": 200, "finalUrl": "https://geodesy.noaa.gov/disclaimer.html", "bytes": 14247, "truncated": false, "elapsedSeconds": 0.332, "error": null}
+{"id": "ised-legacy-tafl", "httpStatus": 200, "finalUrl": "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data", "bytes": 23570, "truncated": false, "elapsedSeconds": 0.713, "error": null}
+{"id": "ised-tafl", "httpStatus": 404, "finalUrl": "https://ised-isde.canada.ca/site/spectrum-management-system/en/technical-and-administrative-frequency-list-tafl", "bytes": 20956, "truncated": false, "elapsedSeconds": 0.85, "error": null}
+{"id": "fmcsa-records", "httpStatus": 200, "finalUrl": "https://www.fmcsa.dot.gov/safety/company-safety-records", "bytes": 94872, "truncated": false, "elapsedSeconds": 0.537, "error": null}
+{"id": "fmcsa-snapshot", "httpStatus": 200, "finalUrl": "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx", "bytes": 5525, "truncated": false, "elapsedSeconds": 0.29, "error": null}
+{"id": "statcan-licence", "httpStatus": 200, "finalUrl": "https://www.statcan.gc.ca/en/terms-conditions/open-licence", "bytes": 27005, "truncated": false, "elapsedSeconds": 0.52, "error": null}
+{"id": "ontario-licence", "httpStatus": 403, "finalUrl": "https://www.ontario.ca/page/open-government-licence-ontario", "bytes": 2023, "truncated": false, "elapsedSeconds": 0.358, "error": null}
+{"id": "usgs-licence", "httpStatus": 200, "finalUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map", "bytes": 241971, "truncated": false, "elapsedSeconds": 2.751, "error": null}
+{"id": "noaa-lidar", "httpStatus": 200, "finalUrl": "https://coast.noaa.gov/digitalcoast/data/coastallidar.html", "bytes": 388142, "truncated": false, "elapsedSeconds": 0.563, "error": null}
+{"id": "nrn-ontario-resource", "httpStatus": 200, "finalUrl": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f/resource/d07a84dd-863c-4d60-9c08-0b33b6120427", "bytes": 295249, "truncated": false, "elapsedSeconds": 0.646, "error": null}

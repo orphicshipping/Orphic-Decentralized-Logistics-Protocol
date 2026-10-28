@@ -1,0 +1,15 @@
+{
+  "contract": "orphic.live-public-swpc-capture-check.v1",
+  "result": "passed",
+  "file": "/tmp/orphic-public-swpc-live-fixed-i9c5zuz4/swpc.json",
+  "draftSha256": "c191b7fc605b0a2f4196ce5b49fa381da109cd5fbc4908c808420fd00493f9cc",
+  "mode": "0o600",
+  "singleLink": true,
+  "sourceId": "noaa.swpc.planetary-kp",
+  "rawBytes": 4791,
+  "rawSha256": "0db090c9b0d67383168c9dd2cdde9c17bf1dda589e4cd19cf18c744690acd2a9",
+  "sourceKeyRequired": false,
+  "accountCreated": false,
+  "apiRetentionPerformed": false,
+  "scope": "Actual anonymous bounded capture draft only; no GNSS/jamming/scientific inference."
+}

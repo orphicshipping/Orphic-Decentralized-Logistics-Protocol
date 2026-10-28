@@ -1,0 +1,126 @@
+[
+  {
+    "id": "eccc_data_list",
+    "url": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+    "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:05:53.313711-04:00",
+    "bytesFetched": 22562,
+    "sha256": "110d5cf42a7787058f6dc8e2f150dac595d6cf75a909369873573e43ec301358",
+    "truncated": false,
+    "contentType": "text/html; charset=utf-8",
+    "snippets": []
+  },
+  {
+    "id": "eccc_datamart_docs",
+    "url": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+    "finalUrl": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:05:53.314317-04:00",
+    "bytesFetched": 17579,
+    "sha256": "b0e93b66089e7a19d3b85cecbb5287531ee22c884626b993e65d775ffda48e0e",
+    "truncated": false,
+    "contentType": "text/html; charset=utf-8",
+    "snippets": [
+      "atamart data: Usage overview Tutorials: Use data in the QGIS desktop software: Add raw data End-use licence Service usage policy Data formats Data on the MSC Datamart is available in open formats. It includes: GRIB2 NetCDF GeoJSON shapefile CSV XML Change management The MSC needs to be flexible in the manner in which it offers specialized data to interested users"
+    ]
+  },
+  {
+    "id": "glerl_notice",
+    "url": "https://www.glerl.noaa.gov/home/notice.html",
+    "finalUrl": "https://www.glerl.noaa.gov/home/notice.html",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:05:53.314906-04:00",
+    "bytesFetched": 16965,
+    "sha256": "8cb00508fa38790f6543b540aa8a07b180bf2bc7cd90e7bded826c5a82b97348",
+    "truncated": false,
+    "contentType": "text/html",
+    "snippets": [
+      "he information . Nor does the U.S Government warrant that use of the works is free of any claims of copyright infringement. Information presented on these pages is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credits is requested. For site security purposes and to ensure that this service remains available to a",
+      "y, or suitability of the information . Nor does the U.S Government warrant that use of the works is free of any claims of copyright infringement. Information presented on these pages is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credits is requested. For site security purposes and to ensure that this ser"
+    ]
+  },
+  {
+    "id": "glerl_daily_readme",
+    "url": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+    "finalUrl": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:05:53.315454-04:00",
+    "bytesFetched": 553,
+    "sha256": "b3c1920b69299d8aea268dc7c556fabc816488c51c0a876b55b53fa5372df60a",
+    "truncated": false,
+    "contentType": "text/plain",
+    "snippets": []
+  },
+  {
+    "id": "cis_chart_descriptions",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+    "finalUrl": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:05:53.841076-04:00",
+    "bytesFetched": 52886,
+    "sha256": "9bfab7f0035a45570f35a4406496e8ac881102bdd99b6470067943d0e149e649",
+    "truncated": false,
+    "contentType": "text/html;charset=utf-8",
+    "snippets": [
+      " a standard international code, known as the Egg Code . The following charts are available from the Canadian Ice Service: Daily ice charts Regional ice charts Departure from normal concentration charts Image analysis charts Aircraft ice charts Iceberg charts St. Lawrence River observed ice charts To view the latest charts, click on the \u201cLatest\u201d links in the tables below",
+      " to November. Monthly from December to April. Twice a month in May Latest Image analysis charts The Canadian Ice Service acquires Synthetic Aperture Radar Satellite imagery in order to have data available for the provision of ice information. Upon request of specific clients, Synthetic Aperture Radar imagery will be analysed in more detail than for the daily ice charts ",
+      "he usual width of the satellite data collection for ice information is about 500 kilometres. At the Canadian Ice Service, we use 100 metre resolution. When analysing the satellite imagery, the analyst takes into consideration other data such as optical satellite imagery and visual observations from ship and aircraft. The analysis of these images is particularly challeng"
+    ]
+  },
+  {
+    "id": "cis_archive",
+    "url": "https://ice-archive.science.gc.ca/",
+    "checkedAt": "2026-10-28T14:05:53.846596-04:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "bytesFetched": 0
+  },
+  {
+    "id": "asf_access_docs",
+    "url": "https://docs.asf.alaska.edu/start/overview/",
+    "finalUrl": "https://docs.asf.alaska.edu/start/overview/",
+    "status": 404,
+    "checkedAt": "2026-10-28T14:05:53.907278-04:00",
+    "bytesFetched": 16384,
+    "sha256": "f0a21b69ca3ad0781eb999c53dc1adf0be7d9daa3010e55c076b20deb4d0e329",
+    "truncated": true,
+    "contentType": "text/html; charset=utf-8",
+    "snippets": [
+      "ction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the ",
+      " persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITN",
+      "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Manual de B\u00fasqueda de Datos Eng",
+      "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Manual de B\u00fasqueda de Datos Ini",
+      "ASF SAR Manual de B\u00fasqueda de Datos Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+      "THE SOFTWARE. --> ASF SAR Manual de B\u00fasqueda de Datos English Espa\u00f1ol Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, "
+    ],
+    "errorBodyReadLimitBytes": 16384,
+    "responseBodyCompleteness": "NOT_ESTABLISHED_FOR_ERROR_RESPONSE"
+  },
+  {
+    "id": "nisar_data",
+    "url": "https://nisar.jpl.nasa.gov/data/",
+    "finalUrl": "https://science.nasa.gov/mission/nisar/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:05:53.928124-04:00",
+    "bytesFetched": 297257,
+    "sha256": "063517f41eb683626e3634336a97937dd4d4c6abbf8140b5847b48e9c8604569",
+    "truncated": false,
+    "contentType": "text/html; charset=UTF-8",
+    "snippets": [
+      "e Space Telescope International Space Station OSIRIS-REx Humans in Space Why Go to Space Astronauts Commercial Space Destinations Spaceships and Rockets Living in Space Earth Explore Earth Science Climate Change Earth, Our Planet Earth Science in Action Earth Multimedia Earth Data Earth Science Researchers The Solar System The Sun Mercury Venus Earth The Moon Mars Jup",
+      "e Aeronautics Technology Learning Resources About NASA NASA en Espa\u00f1ol Follow NASA More NASA Social Accounts NASA Newsletters Sitemap For Media Privacy Policy FOIA No FEAR Act Office of the IG Budget & Annual Reports Agency Financial Reports Contact NASA Accessibility Page Last Updated: Sep 29, 2026 Page Editor: Amanda Barnett Responsible NASA Official for Science:"
+    ]
+  },
+  {
+    "id": "eodms_login_docs",
+    "url": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+    "finalUrl": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:05:53.965462-04:00",
+    "bytesFetched": 10775,
+    "sha256": "0a05f62ed6c48bb6b5d318f262e5289fdd641f84a6137236e573b88506abca50",
+    "truncated": false,
+    "contentType": "text/html",
+    "snippets": []
+  }
+]

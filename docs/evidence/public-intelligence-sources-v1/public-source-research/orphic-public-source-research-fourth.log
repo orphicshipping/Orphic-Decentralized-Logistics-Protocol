@@ -1,0 +1,8 @@
+{"id": "ised-download", "httpStatus": 200, "finalUrl": "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/download-sms-data", "bytes": 37767, "truncated": false, "elapsedSeconds": 0.719, "error": null}
+{"id": "ontario-lidar-catalogue", "httpStatus": 200, "finalUrl": "https://data.ontario.ca/api/3/action/package_search?q=lidar&rows=3", "bytes": 37276, "truncated": false, "elapsedSeconds": 0.413, "error": null}
+{"id": "ontario-program", "httpStatus": 403, "finalUrl": "https://www.ontario.ca/page/ontario-elevation-mapping-program", "bytes": 2023, "truncated": false, "elapsedSeconds": 0.402, "error": null}
+{"id": "fmcsa-census-metadata", "httpStatus": 200, "finalUrl": "https://data.transportation.gov/api/views/az4n-8mr2.json", "bytes": 197097, "truncated": false, "elapsedSeconds": 0.813, "error": null}
+{"id": "fmcsa-api-catalogue", "httpStatus": 200, "finalUrl": "https://api.us.socrata.com/api/catalog/v1?search_context=data.transportation.gov&q=Company%20Census%20File&limit=3", "bytes": 39888, "truncated": false, "elapsedSeconds": 0.687, "error": null}
+{"id": "soo-navigation", "httpStatus": 400, "finalUrl": "https://www.lre.usace.army.mil/Missions/Great-Lakes-Navigation/Soo-Locks/", "bytes": 308, "truncated": false, "elapsedSeconds": 2.651, "error": null}
+{"id": "uscg-active-notices", "httpStatus": 403, "finalUrl": "https://www.navcen.uscg.gov/gps-active-nanus", "bytes": 118, "truncated": false, "elapsedSeconds": 0.503, "error": null}
+{"id": "noaa-policy-notice", "httpStatus": 404, "finalUrl": "https://www.noaa.gov/organization/information-technology/policy-oversight/data-quality", "bytes": 42278, "truncated": false, "elapsedSeconds": 2.181, "error": null}

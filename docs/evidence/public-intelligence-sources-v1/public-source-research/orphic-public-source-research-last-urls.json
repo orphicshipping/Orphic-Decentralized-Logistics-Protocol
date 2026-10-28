@@ -1,0 +1,1 @@
+[{"id": "fmcsa-census-empty-query", "url": "https://data.transportation.gov/resource/az4n-8mr2.json?$select=dot_number,legal_name,dba_name,status_code,carrier_operation&$limit=0"}]

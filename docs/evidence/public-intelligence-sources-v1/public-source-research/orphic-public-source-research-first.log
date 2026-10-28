@@ -1,0 +1,13 @@
+{"id": "noaa-cors", "httpStatus": 200, "finalUrl": "https://geodesy.noaa.gov/CORS/", "bytes": 18786, "truncated": false, "elapsedSeconds": 0.574, "error": null}
+{"id": "nrcan-cacs", "httpStatus": 200, "finalUrl": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/data-donnees/cacs-scca.php?locale=en", "bytes": 101928, "truncated": false, "elapsedSeconds": 0.481, "error": null}
+{"id": "noaa-swpc-index", "httpStatus": 403, "finalUrl": "https://services.swpc.noaa.gov/", "bytes": 919, "truncated": false, "elapsedSeconds": 0.443, "error": null}
+{"id": "noaa-swpc-kp", "httpStatus": 200, "finalUrl": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", "bytes": 4714, "truncated": false, "elapsedSeconds": 0.402, "error": null}
+{"id": "uscg-gps", "httpStatus": 403, "finalUrl": "https://www.navcen.uscg.gov/gps-notices", "bytes": 118, "truncated": false, "elapsedSeconds": 0.481, "error": null}
+{"id": "ised-spectrum", "httpStatus": 404, "finalUrl": "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/spectrum-management-system/spectrum-management-system-data", "bytes": 22447, "truncated": false, "elapsedSeconds": 0.844, "error": null}
+{"id": "soo-usace", "httpStatus": 400, "finalUrl": "https://www.lre.usace.army.mil/Missions/Great-Lakes-Information/Soo-Locks/", "bytes": 308, "truncated": false, "elapsedSeconds": 3.027, "error": null}
+{"id": "fmcsa-open", "httpStatus": 504, "finalUrl": "https://mobile.fmcsa.dot.gov/QCDevsite/", "bytes": 132, "truncated": false, "elapsedSeconds": 10.372, "error": null}
+{"id": "nrcan-nrn", "httpStatus": 403, "finalUrl": "https://natural-resources.canada.ca/maps-tools-publications/maps/national-road-network", "bytes": 919, "truncated": false, "elapsedSeconds": 0.336, "error": null}
+{"id": "nrcan-elevation", "httpStatus": 403, "finalUrl": "https://natural-resources.canada.ca/maps-tools-publications/elevation/10785", "bytes": 919, "truncated": false, "elapsedSeconds": 0.357, "error": null}
+{"id": "ontario-lidar", "httpStatus": 200, "finalUrl": "https://geohub.lio.gov.on.ca/", "bytes": 93461, "truncated": false, "elapsedSeconds": 0.511, "error": null}
+{"id": "usgs-3dep", "httpStatus": 200, "finalUrl": "https://www.usgs.gov/3d-elevation-program", "bytes": 140877, "truncated": false, "elapsedSeconds": 3.094, "error": null}
+{"id": "noaa-digital-coast", "httpStatus": 200, "finalUrl": "https://coast.noaa.gov/digitalcoast/data/", "bytes": 98175, "truncated": false, "elapsedSeconds": 0.467, "error": null}

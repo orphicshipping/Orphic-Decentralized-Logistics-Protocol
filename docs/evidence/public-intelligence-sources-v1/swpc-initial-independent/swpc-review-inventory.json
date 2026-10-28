@@ -1,0 +1,87 @@
+{
+  "contract": "swpc-independent-review-inventory.v1",
+  "frozen_production_sha256": "f8992fc8d59c6c41a7bd46eaab0d4bd18abe64b86c22177414637b64f30989a5",
+  "frozen_tests_sha256": "73631eba6ae8a1f665027c14606c6aadef488914ccfb7f23299c92c090127b99",
+  "initial_production_sha256": "e49c041b205c22cb5407457d6f816b80da237e550079852413574a5381642126",
+  "live_http_requests": 0,
+  "production_edits": false,
+  "test_edits": false,
+  "findings_initial": [
+    "intermediate_parent_symlink_race",
+    "temporary_name_substitution_leaves_output",
+    "duplicate_content_encoding_accepted"
+  ],
+  "findings_unresolved": [],
+  "final_probe_modes": [
+    "python",
+    "python -O"
+  ],
+  "final_outcomes": {
+    "parent_race": {
+      "refused": "NotADirectoryError",
+      "output_original": false,
+      "output_alternate": false
+    },
+    "temporary_substitution": {
+      "refused": "CaptureError",
+      "output_remains": false,
+      "attacker_target_untouched": true
+    },
+    "world_writable_parent": {
+      "refused": "CaptureError",
+      "output_remains": false
+    },
+    "duplicate_coding": {
+      "refused": "CaptureError",
+      "body_accepted": false
+    },
+    "dribble_deadline": {
+      "elapsed_seconds_normal": 0.0704,
+      "elapsed_seconds_optimized": 0.0703,
+      "prior_handler_restored": true,
+      "inactive_timer_restored": true
+    }
+  },
+  "private_artifacts": [
+    {
+      "path": "/tmp/swpc_output_review_probe.py",
+      "bytes": 2327,
+      "sha256": "63cb91c3c28750a4cd93721b207804d2e1ec4bbbcc56d0b565cc6acfeddd3871"
+    },
+    {
+      "path": "/tmp/swpc_header_deadline_review_probe.py",
+      "bytes": 1739,
+      "sha256": "d12e761320a623891487ebfd111bcaf321aef8e2d960c367ce6271628de08d46"
+    },
+    {
+      "path": "/tmp/swpc_output_fixed_review_probe.py",
+      "bytes": 2965,
+      "sha256": "50196079adf283692a50b6b15481e46de47623d5547cb858e915fa5a895ae831"
+    },
+    {
+      "path": "/tmp/swpc_header_fixed_review_probe.py",
+      "bytes": 1863,
+      "sha256": "d10e3a324faae75b7d9fa1563c3418dfbe716b7e1e06e92816e0dca2ef2d8711"
+    },
+    {
+      "path": "/tmp/swpc-review-report.md",
+      "bytes": 5092,
+      "sha256": "dba4a01368aacb5669dda1c18fef21e402a074829c0c17ce1cd6638d52e0b1f8"
+    },
+    {
+      "path": "/tmp/swpc-review-initial-probe-output.txt",
+      "bytes": 1729,
+      "sha256": "ae9c27387d55d6e2fc1a1fc340d37ba82f7edb12a142fa2c5023dc98caf61b02"
+    },
+    {
+      "path": "/tmp/swpc-review-final-probe-output.txt",
+      "bytes": 2098,
+      "sha256": "0cc25292ceb4bc0dd876838a2b228381d1f58e79433caadfd82ad9ecc1599fe8"
+    }
+  ],
+  "source_commit": "2c4c7860727670c0c7b99318d24df9e1365cac2d",
+  "base_commit": "2e6c7edac0e64b6b06158a8e888be605799e6c04",
+  "initial_candidate_source_bytes_retained": false,
+  "initial_findings_scope": "Uncommitted candidate, not an existing shipped vulnerability",
+  "output_log_provenance": "Verbatim transcriptions of session tool results; not independently captured raw stdout"
+}

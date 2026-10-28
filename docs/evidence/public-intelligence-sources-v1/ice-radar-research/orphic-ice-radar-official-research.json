@@ -1,0 +1,1195 @@
+{
+  "contract": "orphic.official-ice-radar-source-research.v1",
+  "reviewedAt": "2026-10-28T14:11:59.187442-04:00",
+  "scope": "Bounded anonymous HTTPS documentation/catalogue/small metadata fetches only. TLS verification enabled; no accounts, credentials, large imagery, native models, Docker, GPU, physical or operational actions.",
+  "limits": {
+    "maxBytesPerResponse": 524288,
+    "timeoutSeconds": 20,
+    "maxConcurrentRequests": 4,
+    "totalFetches": 30,
+    "noProductAdmission": true,
+    "noSourceRightsAuthorityCreated": true
+  },
+  "sources": [
+    {
+      "sourceId": "canadian-ice-service-charts",
+      "provider": "Environment and Climate Change Canada / Canadian Ice Service",
+      "userAccountGate": false,
+      "access": "PUBLIC_PRODUCT_LISTING_VERIFIED",
+      "anonymousObserved": true,
+      "actualChartBinaryFetched": false,
+      "references": [
+        {
+          "id": "cis_latest",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions.html",
+          "finalUrl": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions.html",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:46.873989-04:00",
+          "bytesFetched": 26337,
+          "sha256": "204a5b2f3a7a765dd7d95d8235f152e173d948c19092f6261e2b747ec19bafb8",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "cis_maps",
+          "url": "https://iceweb1.cis.ec.gc.ca/Prod/page2.xhtml?CanID=11080&lang=en",
+          "finalUrl": "https://iceweb1.cis.ec.gc.ca/Prod/page2.xhtml?CanID=11080&lang=en",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:46.874733-04:00",
+          "bytesFetched": 43561,
+          "sha256": "872c610153a6b4655697c51d88ffcecd972dccefbf3f47c53dc29dedae036cfc",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "cis_chart_descriptions",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+          "finalUrl": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.841076-04:00",
+          "bytesFetched": 52886,
+          "sha256": "9bfab7f0035a45570f35a4406496e8ac881102bdd99b6470067943d0e149e649",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "cis_catalog_search",
+          "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+          "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.055291-04:00",
+          "bytesFetched": 24335,
+          "sha256": "56e2de5de176bace60dd18e7a27f8892604d48d8734d1b865eb226a251750ffe",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "cis_catalog_icecharts",
+          "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+          "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.055578-04:00",
+          "bytesFetched": 22206,
+          "sha256": "5ca0638cefa84b8749a6ce080f94c7d3e943e43eeec36ae8c197ce315e570e76",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "ogl_canada",
+          "url": "https://open.canada.ca/en/open-government-licence-canada",
+          "finalUrl": "https://open.canada.ca/en/open-government-licence-canada",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:47.826290-04:00",
+          "bytesFetched": 23444,
+          "sha256": "2f602fe14b73e6c9dd5449104f1640a894677fa2df9fbfea0e2e544f3d09974f",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "cis_data_directory",
+          "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/",
+          "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:08:10.632035-04:00",
+          "bytesFetched": 2200,
+          "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "cis_daily_directory",
+          "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+          "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:08:10.633691-04:00",
+          "bytesFetched": 2200,
+          "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "cis_latest_product",
+          "url": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+          "finalUrl": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.327983-04:00",
+          "bytesFetched": 12338,
+          "sha256": "c92d4718d5887677a5cdadf22b5cb846363fbff0d4983b533a976e152bc8921d",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "commercialUse": {
+        "standing": "PRODUCT_SPECIFIC_OFFICIAL_CONDITIONAL_PERMISSION",
+        "userAssertion": "Commercial use confirmed by user.",
+        "evidence": "Five named CIS catalogue products are explicitly offered under Open Government Licence\u2013Canada; licence expressly permits commercial use.",
+        "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+        "requirements": [
+          "Keep product-specific attribution and licence link.",
+          "No endorsement, logos, personal-information rights or unlicensed third-party rights granted.",
+          "Rights for derived ice charts do not grant access or rights to underlying raw satellite imagery."
+        ]
+      },
+      "products": [
+        {
+          "id": "2dbe89e4-2b1a-4253-a552-86a26296900e",
+          "title": "Archived Ice and iceberg charts",
+          "license_id": "ca-ogl-lgo",
+          "license_title": "Open Government Licence - Canada",
+          "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+          "metadata_modified": "2022-02-02T17:21:25.391525",
+          "catalogUrl": "https://open.canada.ca/data/en/dataset/2dbe89e4-2b1a-4253-a552-86a26296900e",
+          "resources": [
+            {
+              "name": "Archive Search",
+              "url": "http://iceweb1.cis.ec.gc.ca/Archive20/page1.xhtml?lang=en",
+              "format": "other"
+            },
+            {
+              "name": "Archive Search",
+              "url": "http://iceweb1.cis.ec.gc.ca/Archive20/page1.xhtml?lang=fr",
+              "format": "other"
+            },
+            {
+              "name": "Chart legend",
+              "url": "https://www.ec.gc.ca/glaces-ice/default.asp?lang=En&n=D5F7EA14-1",
+              "format": "HTML"
+            },
+            {
+              "name": "Chart legend",
+              "url": "https://www.ec.gc.ca/glaces-ice/default.asp?lang=Fr&n=D5F7EA14-1",
+              "format": "HTML"
+            }
+          ],
+          "notes": "The Canadian Ice Service maintains a collection of Daily ice charts, Regional ice charts and Iceberg charts.  These charts are available in GIF format and E00  Regional Charts only .  "
+        },
+        {
+          "id": "c80b950d-0a0a-44ed-87cc-53f69354750b",
+          "title": "Ice Charts",
+          "license_id": "ca-ogl-lgo",
+          "license_title": "Open Government Licence - Canada",
+          "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+          "metadata_modified": "2022-02-21T14:59:52.130866",
+          "catalogUrl": "https://open.canada.ca/data/en/dataset/c80b950d-0a0a-44ed-87cc-53f69354750b",
+          "resources": [
+            {
+              "name": "Chart description",
+              "url": "https://www.ec.gc.ca/glaces-ice/default.asp?lang=En&n=B6C654BB-1",
+              "format": "other"
+            },
+            {
+              "name": "Description des cartes",
+              "url": "https://www.ec.gc.ca/glaces-ice/default.asp?lang=Fr&n=B6C654BB-1",
+              "format": "other"
+            },
+            {
+              "name": "Supplemental Information",
+              "url": "https://ec.gc.ca/data_donnees/data/ice/conditions/charts/Documentation/",
+              "format": "other"
+            },
+            {
+              "name": "Informations suppl\u00e9mentaires",
+              "url": "https://ec.gc.ca/data_donnees/data/ice/conditions/charts/Documentation/",
+              "format": "other"
+            },
+            {
+              "name": "View EC Data Mart",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/",
+              "format": "other"
+            },
+            {
+              "name": "Voir le D\u00e9p\u00f4t de donn\u00e9es d'EC",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/?lang=fr",
+              "format": "other"
+            }
+          ],
+          "notes": "These ice charts illustrate ice conditions at a particular moment in time. The ice information is presented using a standard international code, known as the Egg Code.\n\nThe following charts are available from the Canadian Ice Service:\n\n-Daily Ice Charts\n-Image Analysis Ice Charts\n-Regional Ice Charts"
+        },
+        {
+          "id": "dddd7529-ca5f-440f-91ae-2092df86b361",
+          "title": "Image Analysis Ice Charts",
+          "license_id": "ca-ogl-lgo",
+          "license_title": "Open Government Licence - Canada",
+          "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+          "metadata_modified": "2021-07-30T17:44:39.847983",
+          "catalogUrl": "https://open.canada.ca/data/en/dataset/dddd7529-ca5f-440f-91ae-2092df86b361",
+          "resources": [
+            {
+              "name": "View EC Data Mart",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/image-analysis-ice-charts/",
+              "format": "other"
+            },
+            {
+              "name": "Voir le D\u00e9p\u00f4t de donn\u00e9es d'EC",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/image-analysis-ice-charts/?lang=fr",
+              "format": "other"
+            }
+          ],
+          "notes": "The Canadian Ice Service acquires Synthetic Aperture Radar Satellite imagery in order to have data available for the provision of ice information. Upon request of specific clients, Synthetic Aperture Radar imagery will be analysed in more detail than for the daily ice charts and these image analysis usually available to the public.  The area covered by the image analysis coincides with an area related to the satellite path. The path of the satellite changes each day so the chart area shifts from one day to the next. The usual width of the satellite data collection for ice information is about 500 kilometres. At the Canadian Ice Service, we use 100 metre resolution.\n\nWhen analysing the satellite imagery, the analyst takes into consideration other data such as optical satellite imagery and visual observations from ship and aircraft. The analysis of these images is particularly challenging in conditions such as when seas are rough or if water is on the ice either from melt or rainfall.\n\nIce conditions are described using the International Standard Ice Code. The code describes the ice in terms of total and partial concentrations, the stages of development and form of the four main ice types present."
+        },
+        {
+          "id": "9f5016c2-bb88-41ec-b2c5-66aa421540b9",
+          "title": "Daily Ice Charts",
+          "license_id": "ca-ogl-lgo",
+          "license_title": "Open Government Licence - Canada",
+          "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+          "metadata_modified": "2021-07-30T17:44:41.891628",
+          "catalogUrl": "https://open.canada.ca/data/en/dataset/9f5016c2-bb88-41ec-b2c5-66aa421540b9",
+          "resources": [
+            {
+              "name": "View EC Data Mart",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+              "format": "other"
+            },
+            {
+              "name": "Voir le D\u00e9p\u00f4t de donn\u00e9es d'EC",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/?lang=fr",
+              "format": "other"
+            }
+          ],
+          "notes": "Daily Ice charts represent the best estimate of ice conditions at the valid time of the chart, based on an integration of data from a variety of sources, such as satellite,  and ship and aircraft-based visual observations.\n\nThe charts describe ice concentration in tenths, ice types or stage of development and the form of ice. The boundary lines for different ice conditions, of particular importance to navigation, are determined by standards.\n\nIce information is presented in the Egg Code format and colour-coded using the World Meteorological Organization Standard."
+        },
+        {
+          "id": "e0f0a0af-5763-4251-810f-58d43536312d",
+          "title": "Regional Ice Charts",
+          "license_id": "ca-ogl-lgo",
+          "license_title": "Open Government Licence - Canada",
+          "license_url": "https://open.canada.ca/en/open-government-licence-canada",
+          "metadata_modified": "2021-07-30T17:44:34.455866",
+          "catalogUrl": "https://open.canada.ca/data/en/dataset/e0f0a0af-5763-4251-810f-58d43536312d",
+          "resources": [
+            {
+              "name": "View EC Data Mart",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/regional-ice-charts/",
+              "format": "other"
+            },
+            {
+              "name": "Voir le D\u00e9p\u00f4t de donn\u00e9es d'EC",
+              "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/regional-ice-charts/?lang=fr",
+              "format": "other"
+            }
+          ],
+          "notes": "Regional ice charts show the analysis of ice conditions for a given region valid on Mondays. They are based on an analysis and integration of data from: satellite imagery, weather and oceanographic information, visual observations from ship and aircraft. Satellite imagery is collected over a few days in order to have complete coverage of the area.\n\nThe charts indicate the concentration in tenths, stage of development and form of ice. They also list the mean and normal temperatures of some of the region's stations, which give an indication of one of the factors contributing to current ice conditions. Ice information is presented in the Egg Code format and colour-coded using the World Meteorological Organization Standard."
+        }
+      ],
+      "formatsObserved": [
+        "PDF",
+        "GIF",
+        "text",
+        "catalogue lists historical GIF/E00; do not infer every product has every format"
+      ],
+      "timeAndSupport": [
+        "Charts describe valid time and area, not continuous instantaneous truth.",
+        "Fetched Great Lakes listing on28October2026 showed May/June2026 products; retain issue/valid/acquisition times and freshness separately. Off-season absence is not zero ice.",
+        "Regional charts integrate satellite observations collected over several days; daily/image-analysis products have distinct support."
+      ],
+      "lineageFamilies": [
+        "CIS",
+        "USNIC/NAIS where product-specific lineage establishes the relationship"
+      ],
+      "commonUpstreamRisk": [
+        "Daily charts integrate satellite, ship and aircraft observations. Image-analysis charts explicitly use SAR plus optical/visual context.",
+        "Raw SAR and a chart based on that same scene are dependent; provenance unknown must not be upgraded to independent."
+      ],
+      "adapterStatus": "SOURCE_AND_RIGHTS_RESEARCH_ONLY_NO_INGESTION_ADAPTER_QUALIFIED",
+      "observedEndpointCaveat": "Data Mart resource URLs redirected to data-donnees.az.ec.gc.ca and returned an HTML JavaScript application shell despite HTTP200. Those responses are not ice data and must fail a binary/schema intake check."
+    },
+    {
+      "sourceId": "noaa-glerl-great-lakes-ice",
+      "provider": "NOAA Great Lakes Environmental Research Laboratory",
+      "userAccountGate": false,
+      "access": "PUBLIC_DOCUMENTATION_AND_DAILY_FORMAT_README_VERIFIED",
+      "anonymousObserved": true,
+      "actualGridOrTimeseriesFetched": false,
+      "references": [
+        {
+          "id": "glerl_ice",
+          "url": "https://www.glerl.noaa.gov/data/ice/",
+          "finalUrl": "https://www.glerl.noaa.gov/data/ice/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:47.334673-04:00",
+          "bytesFetched": 85332,
+          "sha256": "e3c5a7f74a47e006065d8d07d276ebb7813ede97fc5818b7b59120c9c6bc208f",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "glerl_daily_readme",
+          "url": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+          "finalUrl": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.315454-04:00",
+          "bytesFetched": 553,
+          "sha256": "b3c1920b69299d8aea268dc7c556fabc816488c51c0a876b55b53fa5372df60a",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "glerl_notice",
+          "url": "https://www.glerl.noaa.gov/home/notice.html",
+          "finalUrl": "https://www.glerl.noaa.gov/home/notice.html",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.314906-04:00",
+          "bytesFetched": 16965,
+          "sha256": "8cb00508fa38790f6543b540aa8a07b180bf2bc7cd90e7bded826c5a82b97348",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "commercialUse": {
+        "standing": "PUBLIC_INFORMATION_NOTICE_WITH_PRODUCT_PROVENANCE_CAVEATS",
+        "evidence": "ms of copyright infringement. Information presented on these pages is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credits is requested. For site security purposes and to ensure that this service remains available to all users, this government computer system employs software programs to monitor network traffic to identify unauthorized attempts to upload or change inform",
+        "requirements": [
+          "Preserve requested byline/image/data credits.",
+          "Do not infer all underlying third-party information is US-federal public domain.",
+          "GLERL derived ice series inherits source provenance and applicable source terms."
+        ]
+      },
+      "formatsObserved": [
+        "ASCII gridded concentration",
+        "ASCII daily average tables",
+        "JPEG",
+        "ArcGIS shapefiles documented on GLERL page; not all downloaded"
+      ],
+      "timeAndSupport": [
+        "Ice year is named by its January calendar year; e.g.1975 column covers Nov1974 onward.",
+        "Daily basin/lake-average percentages are derived summaries, not point measurements or raw SAR.",
+        "README explicitly says NA means not recorded and differs from zero."
+      ],
+      "lineageFamilies": [
+        "CIS",
+        "USNIC/NAIS"
+      ],
+      "commonUpstreamRisk": [
+        "1973\u20131988 source:CIS;1989 onward:USNIC combining Canadian and US inputs. GLERL+CIS/USNIC is not automatically multiple independent evidence.",
+        "Product-specific charts, forecast models and derived observations must be distinguished."
+      ],
+      "evidenceQuotes": [
+        "files, and ArcGIS shapefiles. From 1973 through 1988, the source was the Canadian Ice Service . Beginning with 1989, the source was the U.S. National Ice Center , (NIC). Data from both Canadian and U.S. sources is combined in NIC's daily products. Files that align ascii grid data with location and lake are here: geographic metadata Data files by decade 1973 - 1979 1980 - 1989 1990 - 1999 2000 - 2009 2010 - 2019 2020 - 2025 gri",
+        "Dec '74, Jan '75, and so on.) NA's indicate that ice cover was NOT recorded on a given day and are therefore distinct from values of zero."
+      ],
+      "adapterStatus": "SOURCE_RESEARCH_ONLY_NO_GEOPHYSICAL_QUALIFICATION"
+    },
+    {
+      "sourceId": "eccc-weather-radar",
+      "provider": "Environment and Climate Change Canada / Meteorological Service of Canada",
+      "userAccountGate": false,
+      "access": "PUBLIC_DATAMART_DIRECTORY_AND_OFFICIAL_PRODUCT_DOCUMENTATION_VERIFIED",
+      "anonymousObserved": true,
+      "actualRadarBinaryFetched": false,
+      "references": [
+        {
+          "id": "eccc_radar_actual_docs",
+          "url": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.054590-04:00",
+          "bytesFetched": 16504,
+          "sha256": "4979f3ffb8ca17d00f96eefe8b0d37998d0fdedf8e6030f6395323dc6b21987d",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "eccc_datamart_radar",
+          "url": "https://dd.weather.gc.ca/today/radar/",
+          "finalUrl": "https://dd.weather.gc.ca/today/radar/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:47.104624-04:00",
+          "bytesFetched": 963,
+          "sha256": "63e3a5f7e02bc896eff2fedbe7108dfad8e7dd89e152a04f49f46b6520c7d2bb",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "eccc_datamart_docs",
+          "url": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.314317-04:00",
+          "bytesFetched": 17579,
+          "sha256": "b0e93b66089e7a19d3b85cecbb5287531ee22c884626b993e65d775ffda48e0e",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "eccc_license",
+          "url": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:46.874429-04:00",
+          "bytesFetched": 17355,
+          "sha256": "b77b61cda7d2b995f39c6b00467cda27d399a7abd83eea100081e37d8b1abbc9",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "eccc_usage_policy",
+          "url": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.054937-04:00",
+          "bytesFetched": 14846,
+          "sha256": "b22440e4902522ab678024f780597cc8aee01973f8f56f67f8ba91fb3fa9915e",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "commercialUse": {
+        "standing": "OFFICIAL_PRODUCT_DOCUMENTATION_BINDS_CONDITIONAL_COMMERCIAL_PERMISSION",
+        "evidence": "cence to use the Information, including for commercial purposes, subject to the terms below. 2. You are free to: Copy, modify (see note), publish, translate, adapt (see note), distribute or otherwise use (see note) the Information in any medium, mode or format for any lawful purpose. Note: In the case of weather alerts (i.e. watches/warnings), any information shall be reproduced in such a way that there is no alteration of the",
+        "licenceUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+        "versionHeading": "2.1.1 \u2013 August2026",
+        "versionCaveat": "The same fetched page retains a Versioning paragraph saying version2.1; retain exact bytes/date rather than silently resolve that discrepancy.",
+        "requirements": [
+          "Attribute ECCC and identified original/third-party contributors; link licence where possible.",
+          "Weather watches/warnings must preserve content and intent; analytical annotations must remain distinguishable.",
+          "No personal-information/logo/unlicensed-third-party rights or endorsement granted."
+        ],
+        "ecccGenericAttribution": "Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada."
+      },
+      "formatsObserved": [
+        "Observed directory categories:24_HR_ACCUM,CAPPI,DPQPE,visibility; exact binary/raster schema remains per-product."
+      ],
+      "timeAndSupport": [
+        "Weather radar measures weather-related returns; it is not satellite vessel/ice SAR.",
+        "Retain radar-site/product/grid/valid/issue times, coverage, quality flags and measurement units.",
+        "A mosaic and its contributing station inputs count as one upstream lineage where overlapping. Do not assume ECCC and NEXRAD are independent without chosen-product lineage."
+      ],
+      "serviceUsage": "application's usage, involves 86,400 requests per day or higher (about 1 request per second), contact us to assist you in the optimal use of our data services Any consistent usage over this limit may be subject to having access limited or otherwise revoked for you and/or your application Best practices: Review and assess your application workflow and determine which MSC data access mechanism best suits your needs. For example,",
+      "adapterStatus": "SOURCE_AND_RIGHTS_RESEARCH_ONLY_NO_WEATHER_DELAY_MODEL_QUALIFIED"
+    },
+    {
+      "sourceId": "eccc-weather-data",
+      "provider": "ECCC / MSC",
+      "userAccountGate": false,
+      "access": "PUBLIC_SERVICE_DOCUMENTATION_AND_END_USE_TERMS_VERIFIED",
+      "anonymousObserved": true,
+      "references": [
+        {
+          "id": "eccc_data_list",
+          "url": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.313711-04:00",
+          "bytesFetched": 22562,
+          "sha256": "110d5cf42a7787058f6dc8e2f150dac595d6cf75a909369873573e43ec301358",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "eccc_datamart_docs",
+          "url": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.314317-04:00",
+          "bytesFetched": 17579,
+          "sha256": "b0e93b66089e7a19d3b85cecbb5287531ee22c884626b993e65d775ffda48e0e",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "eccc_license",
+          "url": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:46.874429-04:00",
+          "bytesFetched": 17355,
+          "sha256": "b77b61cda7d2b995f39c6b00467cda27d399a7abd83eea100081e37d8b1abbc9",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "eccc_usage_policy",
+          "url": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "finalUrl": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.054937-04:00",
+          "bytesFetched": 14846,
+          "sha256": "b22440e4902522ab678024f780597cc8aee01973f8f56f67f8ba91fb3fa9915e",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "commercialUse": {
+        "standing": "OFFICIAL_SERVICE_CONDITIONAL_PERMISSION_PRODUCT_SELECTION_STILL_REQUIRED",
+        "userAssertion": "Commercial use confirmed by user.",
+        "evidence": "cence to use the Information, including for commercial purposes, subject to the terms below. 2. You are free to: Copy, modify (see note), publish, translate, adapt (see note), distribute or otherwise use (see note) the Information in any medium, mode or format for any lawful purpose. Note: In the case of weather alerts (i.e. watches/warnings), any information shall be reproduced in such a way that there is no alteration of the",
+        "requirements": [
+          "Bind exact selected product/format to the licence and contributor attribution.",
+          "Keep watches/warnings content and intent unchanged.",
+          "Retain quality, validity, forecast-versus-observation distinction and missing fields."
+        ]
+      },
+      "adapterStatus": "PORTFOLIO_FAMILY_ONLY_NO_SPECIFIC_WEATHER_FEED_QUALIFIED"
+    },
+    {
+      "sourceId": "noaa-nexrad-aws",
+      "provider": "NOAA / NCEI; current AWS registry lists Unidata dissemination",
+      "userAccountGate": false,
+      "access": "ANONYMOUS_S3_LISTING_AND_OFFICIAL_REGISTRY_TERMS_VERIFIED",
+      "anonymousObserved": true,
+      "actualRadarObjectFetched": false,
+      "references": [
+        {
+          "id": "nexrad_registry",
+          "url": "https://registry.opendata.aws/noaa-nexrad/",
+          "finalUrl": "https://registry.opendata.aws/noaa-nexrad/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:47.401743-04:00",
+          "bytesFetched": 18309,
+          "sha256": "1a1430c2c397cc7cd86e17fcc4bd5e27551d24515da4ccc9ee0e1f39894fe623",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "ncei_nexrad",
+          "url": "https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar",
+          "finalUrl": "https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:04:47.666187-04:00",
+          "bytesFetched": 66688,
+          "sha256": "bc8d23041c1dbfe5ede69568748c440423d2f7672cfc89e6d5acb05633227d93",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "nexrad_public_listing",
+          "url": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+          "finalUrl": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:08:10.633278-04:00",
+          "bytesFetched": 1033,
+          "sha256": "7362f623ca9a17fa8348bd194e2372962a92c50562a23daae544b81e8080fa33",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "commercialUse": {
+        "standing": "NODD_REGISTRY_OPEN_USE_WITH_ATTRIBUTION_AND_NO_ENDORSEMENT",
+        "evidence": "n as it is available. License NOAA data disseminated through NODD are open to the public and can be used as desired. NOAA makes data openly available to ensure maximum use of our data, and to spur and encourage exploration and innovation throughout the industry. NOAA requests attribution for the use or dissemination of unaltered NOAA data. However, it is not permissible to state or imply endorsement by or affiliation with NOAA",
+        "requirements": [
+          "Attribute unaltered NOAA data as requested.",
+          "Do not imply NOAA affiliation or endorsement.",
+          "Modified data must not be presented as original unaltered NOAA data."
+        ]
+      },
+      "endpoints": {
+        "level2": "s3://unidata-nexrad-level2/",
+        "level2Chunks": "s3://unidata-nexrad-level2-chunks/",
+        "level3": "s3://unidata-nexrad-level3/",
+        "boundedListingVerified": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2"
+      },
+      "versionAndAccessNotes": [
+        "Registry says distribution migrated starting1September2025; do not hardcode old noaa-nexrad-level2 without verification.",
+        "Registry advertises aws s3 ls --no-sign-request and no AWS account required. Actual bounded unsigned listing returned HTTP200.",
+        "Listing starts with1970/TADW keys: a successful listing does not qualify station/date/product identity or real observations. Select and validate actual corridor site/date prefixes."
+      ],
+      "lineageFamilies": [
+        "NEXRAD observation site/product/version"
+      ],
+      "adapterStatus": "ACCESS_AND_TERMS_RESEARCH_ONLY_NO_RADAR_DECODER_OR_DELAY_MODEL_QUALIFIED"
+    },
+    {
+      "sourceId": "sentinel-1-sar",
+      "provider": "Copernicus / mirrors including ASF/AWS",
+      "userAccountGate": true,
+      "activation": "HELD_USER_ACCOUNT_APPROVAL_REQUIRED",
+      "references": [
+        {
+          "id": "asf_docs_home",
+          "url": "https://docs.asf.alaska.edu/",
+          "finalUrl": "https://docs.asf.alaska.edu/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.419393-04:00",
+          "bytesFetched": 36521,
+          "sha256": "4801e8c2e95ab14b991d3b392e75905746dc1ec093915a7dda672daa4f487daa",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "accessResearch": "Documentation only; no account or imagery access tested. Public-mirror alternatives do not override the user gate.",
+      "adapterStatus": "DISABLED"
+    },
+    {
+      "sourceId": "nisar-sar",
+      "provider": "NASA\u2013ISRO / ASF",
+      "userAccountGate": true,
+      "activation": "HELD_USER_ACCOUNT_APPROVAL_REQUIRED",
+      "references": [
+        {
+          "id": "nisar_data",
+          "url": "https://nisar.jpl.nasa.gov/data/",
+          "finalUrl": "https://science.nasa.gov/mission/nisar/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.928124-04:00",
+          "bytesFetched": 297257,
+          "sha256": "063517f41eb683626e3634336a97937dd4d4c6abbf8140b5847b48e9c8604569",
+          "truncated": false,
+          "error": null
+        },
+        {
+          "id": "asf_docs_home",
+          "url": "https://docs.asf.alaska.edu/",
+          "finalUrl": "https://docs.asf.alaska.edu/",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:07:14.419393-04:00",
+          "bytesFetched": 36521,
+          "sha256": "4801e8c2e95ab14b991d3b392e75905746dc1ec093915a7dda672daa4f487daa",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "accessResearch": "NASA mission page redirected to science.nasa.gov. Documentation only; no account or imagery access tested.",
+      "adapterStatus": "DISABLED"
+    },
+    {
+      "sourceId": "radarsat-constellation-eodms",
+      "provider": "NRCan EODMS",
+      "userAccountGate": true,
+      "activation": "HELD_USER_ACCOUNT_APPROVAL_REQUIRED",
+      "references": [
+        {
+          "id": "eodms_login_docs",
+          "url": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+          "finalUrl": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+          "status": 200,
+          "checkedAt": "2026-10-28T14:05:53.965462-04:00",
+          "bytesFetched": 10775,
+          "sha256": "0a05f62ed6c48bb6b5d318f262e5289fdd641f84a6137236e573b88506abca50",
+          "truncated": false,
+          "error": null
+        }
+      ],
+      "accessResearch": "EODMS landing page only; no account creation, authenticated search or imagery access. Product eligibility/licensing remains separate from generic portal access.",
+      "adapterStatus": "DISABLED"
+    }
+  ],
+  "crossSourceRules": [
+    "Same upstream dataset/scene/site/analysis product and its mirrors or derived summaries form one evidence family; transitive ancestry matters.",
+    "Unknown ancestry never establishes independence.",
+    "Compare direct values only on matching entity/quantity/units/spatial-temporal support with declared uncertainty. Retain incompatibility/insufficient support separately from contradiction.",
+    "Direct incompatible readings remain linked conflict records; do not average them to hide disagreement.",
+    "Provider licence/access/documentation is not calibration, field/domain validity, completeness or dispatch authority."
+  ],
+  "sarAisMismatchRules": [
+    "Keep SAR and AIS observation timestamps/intervals, registration/datum/geometry uncertainty, detection/classification confidence, AIS position age/accuracy flags and association evidence.",
+    "Unassociated detection is not proof of a particular vessel or a deliberate false broadcast. A mismatch requires a defensible asset association and compatible support; ambiguous cases remain unknown.",
+    "Report a position/broadcast mismatch or inconsistency, never an accusation or crew score. Environmental/receiver/classification/association failures remain competing explanations.",
+    "Public AIS broadcasts do not establish unrestricted access, aggregation, commercial reuse or redistribution rights for a chosen AIS feed. No AIS provider was accessed or licensed in this research."
+  ],
+  "fetches": [
+    {
+      "id": "cis_latest",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions.html",
+      "finalUrl": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions.html",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:46.873989-04:00",
+      "bytesFetched": 26337,
+      "sha256": "204a5b2f3a7a765dd7d95d8235f152e173d948c19092f6261e2b747ec19bafb8",
+      "truncated": false,
+      "contentType": "text/html;charset=utf-8",
+      "snippets": [
+        "and hazards Aviation, marine, ice and other weather services Weather: Ice Latest ice conditions The Canadian Ice Service's mission is to provide the most timely and accurate information about ice in Canada's navigable waters. We work to promote safe and efficient maritime operations and to help protect Canada's environment. For the latest ice conditions, click the appro",
+        "ution map | Animated map (last 10 days) This map combines the latest ice information available from Canadian Ice Service charts. This ice information is updated daily in areas of known marine activity. In remaining Canadian waters, ice information is updated weekly from the regional charts which are issued at the end of the day every Wednesday. Take a look at our Ice Pr",
+        " learn more about our products and how to interpret them. For more information, follow these links: Canadian Ice Service archive: overview Ice climatology Ice glossary Educational ice resources Contact Canadian Ice Service Featured How to read an ice chart This helpful guide explains the proper way to interpret ice conditions on our charts Climate normal ice charts 30-y",
+        "nadian Ice Service archive: overview Ice climatology Ice glossary Educational ice resources Contact Canadian Ice Service Featured How to read an ice chart This helpful guide explains the proper way to interpret ice conditions on our charts Climate normal ice charts 30-year average ice condition graphics for the Arctic, Hudson Bay, East Coast, Great Lakes Page details 20"
+      ]
+    },
+    {
+      "id": "cis_maps",
+      "url": "https://iceweb1.cis.ec.gc.ca/Prod/page2.xhtml?CanID=11080&lang=en",
+      "finalUrl": "https://iceweb1.cis.ec.gc.ca/Prod/page2.xhtml?CanID=11080&lang=en",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:46.874733-04:00",
+      "bytesFetched": 43561,
+      "sha256": "872c610153a6b4655697c51d88ffcecd972dccefbf3f47c53dc29dedae036cfc",
+      "truncated": false,
+      "contentType": "text/html;charset=UTF-8",
+      "snippets": [
+        "--> Ice Products - Result - Product Search - Canadian Ice Service Skip to main content Skip to \"About government\" / Gouvernement du Canada Search Search Canada.ca Search Menu Main Menu Jobs and the workplace Immigration and citizenship Travel and tourism Business and industry Benefits Health Taxes Environment and na"
+      ]
+    },
+    {
+      "id": "eccc_license",
+      "url": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+      "finalUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:46.874429-04:00",
+      "bytesFetched": 17355,
+      "sha256": "b77b61cda7d2b995f39c6b00467cda27d399a7abd83eea100081e37d8b1abbc9",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [
+        "u a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below. 2. You are free to: Copy, modify (see note), publish, translate, adapt (see note), distribute or otherwise use (see note) the Information in any medium, mode or format for any lawful purpose. Note: In the case of weather ",
+        "us / Contactez-nous Search / Rechercher Environment and Climate Change Canada Data Services End-use Licence 1. Using Information under this licence 2. You are free to: 3. You must, where you do any of the above 4. Exemptions 5. Non-endorsement 6. No Warranty 7. Governing Law 8. Definitions 9. Versioning En fran\u00e7ais TOC > Licence Environment and Climate Change Can",
+        "Environment and Climate Change Canada Data Services End-use Licence 1. Using Information under this licence 2. You are free to: 3. You must, where you do any of the above 4. Exemptions 5. Non-endorsement 6. No Warranty 7. Governing Law 8. Definitions 9. Versioning En fran\u00e7ais TOC > Licence Environment and Climate Change Canada Data Services End-use Licence Versio",
+        "s 5. Non-endorsement 6. No Warranty 7. Governing Law 8. Definitions 9. Versioning En fran\u00e7ais TOC > Licence Environment and Climate Change Canada Data Services End-use Licence Version 2.1.1 - August 2026 You are encouraged to use the Information that is available under this licence with only a few conditions. 1. Using Information under this licence Use of any Inf",
+        "9. Versioning En fran\u00e7ais TOC > Licence Environment and Climate Change Canada Data Services End-use Licence Version 2.1.1 - August 2026 You are encouraged to use the Information that is available under this licence with only a few conditions. 1. Using Information under this licence Use of any Information indicates your acceptance of the terms below. The Informati",
+        " Version 2.1.1 - August 2026 You are encouraged to use the Information that is available under this licence with only a few conditions. 1. Using Information under this licence Use of any Information indicates your acceptance of the terms below. The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, ",
+        "the terms below have the following meanings: \"Information\" means information resources protected by copyright or other information that is offered for use under the terms of this licence. \"Information Provider\" means His Majesty the King in right of Canada, as represented by the Minister of the Environment. \u201cPersonal Information\u201d means \u201cpersonal information\u201d as defin",
+        "mate Change Canada Data Services End-use Licence 1. Using Information under this licence 2. You are free to: 3. You must, where you do any of the above 4. Exemptions 5. Non-endorsement 6. No Warranty 7. Governing Law 8. Definitions 9. Versioning En fran\u00e7ais TOC > Licence Environment and Climate Change Canada Data Services End-use Licence Version 2.1.1 - August 2",
+        "icates your acceptance of the terms below. The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below. 2. You are free to: Copy, modify (see note), publish, translate, adapt (see note), distribute or otherwise use (see note) the Information ",
+        "e to use the Information, including for commercial purposes, subject to the terms below. 2. You are free to: Copy, modify (see note), publish, translate, adapt (see note), distribute or otherwise use (see note) the Information in any medium, mode or format for any lawful purpose. Note: In the case of weather alerts (i.e. watches/warnings), any information shall ",
+        " You must, where you do any of the above Acknowledge the source of the Information by including any attribution statement specified by the Information Provider and/or Third Party Information Contributor and as indicated when you access the Information from Environment and Climate Change Canada (ECCC) data servers and, where possible, provide a link to this licence. Att",
+        " If the Information Provider or the Third Party Information Contributor does not provide a specific attribution statement, or if you are using Information from several information providers and multiple attributions are not practical for your product or application, you must use the following attribution statement: Contains information licenced under the Data Server En",
+        "ribution statement, or if you are using Information from several information providers and multiple attributions are not practical for your product or application, you must use the following attribution statement: Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada. The terms of this licence are important, and if",
+        "multiple attributions are not practical for your product or application, you must use the following attribution statement: Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada. The terms of this licence are important, and if you fail to comply with any of them, the rights granted to you under this licence, or any ",
+        "or private organisation, agency, individual or corporation which agreed to grant end-use as well as redistribution rights to its Information to ECCC. \"You\" means the natural or legal person, or body of persons corporate or incorporate, acquiring rights under this licence. 9. Versioning This is version 2.1 of Environment and Climate Change Canada data servers End-use Li",
+        "the Information by including any attribution statement specified by the Information Provider and/or Third Party Information Contributor and as indicated when you access the Information from Environment and Climate Change Canada (ECCC) data servers and, where possible, provide a link to this licence. Attribute data to the originator, including sources outside Environmen",
+        "le originators: \u201cData Source: Environment and Climate Change Canada and (''if possible indicate the Third Party Information Contributor'')\u201d If the Information Provider or the Third Party Information Contributor does not provide a specific attribution statement, or if you are using Information from several information providers and multiple attributions are not practica",
+        "if possible indicate the Third Party Information Contributor'')\u201d If the Information Provider or the Third Party Information Contributor does not provide a specific attribution statement, or if you are using Information from several information providers and multiple attributions are not practical for your product or application, you must use the following attribution s",
+        "utomatically. 4. Exemptions This licence does not grant you any right to use: Personal Information; Third party rights that the Information Provider or the Third Party Information Contributor is not authorized to licence; The names, crests, logos, or other official symbols of the Information Provider or Third Party Information Contributor; and Information subject to ot",
+        "you any right to use: Personal Information; Third party rights that the Information Provider or the Third Party Information Contributor is not authorized to licence; The names, crests, logos, or other official symbols of the Information Provider or Third Party Information Contributor; and Information subject to other intellectual property rights, including patents, tra"
+      ]
+    },
+    {
+      "id": "eccc_radar_docs",
+      "url": "https://eccc-msc.github.io/open-data/msc-data/radar/readme_radar_en/",
+      "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/radar/readme_radar_en/",
+      "status": 404,
+      "checkedAt": "2026-10-28T14:04:46.875053-04:00",
+      "bytesFetched": 8888,
+      "sha256": "386357b2a4ee23f3f722498390831361b0d15e649b8d7ab0b7a156a473ed5261",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [],
+      "errorBodyReadLimitBytes": 16384,
+      "responseBodyCompleteness": "NOT_ESTABLISHED_FOR_ERROR_RESPONSE"
+    },
+    {
+      "id": "eccc_datamart_radar",
+      "url": "https://dd.weather.gc.ca/today/radar/",
+      "finalUrl": "https://dd.weather.gc.ca/today/radar/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:47.104624-04:00",
+      "bytesFetched": 963,
+      "sha256": "63e3a5f7e02bc896eff2fedbe7108dfad8e7dd89e152a04f49f46b6520c7d2bb",
+      "truncated": false,
+      "contentType": "text/html;charset=UTF-8",
+      "snippets": []
+    },
+    {
+      "id": "glerl_ice",
+      "url": "https://www.glerl.noaa.gov/data/ice/",
+      "finalUrl": "https://www.glerl.noaa.gov/data/ice/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:47.334673-04:00",
+      "bytesFetched": 85332,
+      "sha256": "e3c5a7f74a47e006065d8d07d276ebb7813ede97fc5818b7b59120c9c6bc208f",
+      "truncated": false,
+      "contentType": "text/html",
+      "snippets": [
+        "ecause it impacts a range of societal benefits provided by the lakes, from hydropower generation to commercial shipping to the fishing industry. The amount of ice cover varies from year to year, as well as how long it remains on the lakes. Studying, monitoring, and predicting ice coverage on the Great Lakes plays an important role in determining regional weather patte",
+        "al Ice Center (USNIC) . Lake surface temperatures are updated daily with information from the cloud-free portions of the previous day's satellite imagery. If no imagery is available, a smoothing algorithm is applied to the previous day's map. Graphs of Daily Ice Cover for the Current Season: Superior % Michigan % Huron % Erie % Lake America % Great Lakes % view ",
+        "age? A lot can still happen as there are many weeks of winter left. Historically, much of the major freezing happens in February. Why is it important to continue this research? NOAA GLERL continues to refine the ice forecast model, active research to improve the Great Lakes ice forecast is underway. --> Note: For official NOAA ice cover forecasts on seasonal to ",
+        ", surface water temperature, and other variables. Weekly ice cover imaging products produced by the Canadian Ice Service started in 1973. Beginning in 1989, the U.S. National Ice Center produced Great Lakes ice cover charts that combined both Canadian and U.S. agency satellite imagery. These products are downloaded at GLERL by our Coastwatch program, a nationwide NOAA p",
+        "ver since the early 1970's using the ice products developed by the U.S. National Ice Center and the Canadian Ice Service. Research conducted on hydrometeorological processes and regional weather trends has led to models of lake thermal structure that play an integral role in ecosystem forecasting. Annual Maximum Ice Cover Plots Click image to enlarge: Data files: Annual",
+        "sci grid files, jpeg image files, and ArcGIS shapefiles. From 1973 through 1988, the source was the Canadian Ice Service . Beginning with 1989, the source was the U.S. National Ice Center , (NIC). Data from both Canadian and U.S. sources is combined in NIC's daily products. Files that align ascii grid data with location and lake are here: geographic metadata Data files "
+      ]
+    },
+    {
+      "id": "glerl_program",
+      "url": "https://www.glerl.noaa.gov/res/Programs/ice/",
+      "finalUrl": "https://www.glerl.noaa.gov/res/Programs/ice/",
+      "status": 404,
+      "checkedAt": "2026-10-28T14:04:47.352363-04:00",
+      "bytesFetched": 305,
+      "sha256": "82d6033ba5d02978396ef05c1282b324db5ba7293beafd689e1b322d4ca237eb",
+      "truncated": false,
+      "contentType": "text/html; charset=iso-8859-1",
+      "snippets": [],
+      "errorBodyReadLimitBytes": 16384,
+      "responseBodyCompleteness": "NOT_ESTABLISHED_FOR_ERROR_RESPONSE"
+    },
+    {
+      "id": "nexrad_registry",
+      "url": "https://registry.opendata.aws/noaa-nexrad/",
+      "finalUrl": "https://registry.opendata.aws/noaa-nexrad/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:47.401743-04:00",
+      "bytesFetched": 18309,
+      "sha256": "1a1430c2c397cc7cd86e17fcc4bd5e27551d24515da4ccc9ee0e1f39894fe623",
+      "truncated": false,
+      "contentType": "text/html",
+      "snippets": [
+        "starting September 1, 2025. Update Frequency New Level II data is added as soon as it is available. License NOAA data disseminated through NODD are open to the public and can be used as desired. NOAA makes data openly available to ensure maximum use of our data, and to spur and encourage exploration and innovation throughout the industry. NOAA requests attributio",
+        "r data, and to spur and encourage exploration and innovation throughout the industry. NOAA requests attribution for the use or dissemination of unaltered NOAA data. However, it is not permissible to state or imply endorsement by or affiliation with NOAA. If you modify NOAA data, you may not state or imply that it is original, unaltered NOAA data. Documentation https://",
+        " Resource Name (ARN) arn:aws:s3:::unidata-nexrad-level2 AWS Region us-east-1 AWS CLI Access (No AWS account required) aws s3 ls --no-sign-request s3://unidata-nexrad-level2/ Explore Browse Bucket Description NEXRAD Level II real-time data Resource type S3 Bucket Amazon Resource Name (ARN) arn:aws:s3:::unidata-nexrad-level2-chunks AWS Region us-east-1 AWS CLI Access",
+        "ce Name (ARN) arn:aws:s3:::unidata-nexrad-level2-chunks AWS Region us-east-1 AWS CLI Access (No AWS account required) aws s3 ls --no-sign-request s3://unidata-nexrad-level2-chunks/ Description NEXRAD Level III real-time select data Resource type S3 Bucket Amazon Resource Name (ARN) arn:aws:s3:::unidata-nexrad-level3 AWS Region us-east-1 AWS CLI Access (No AWS accou",
+        " Resource Name (ARN) arn:aws:s3:::unidata-nexrad-level3 AWS Region us-east-1 AWS CLI Access (No AWS account required) aws s3 ls --no-sign-request s3://unidata-nexrad-level3/ Explore Browse Bucket Description Rich notifications for real-time data with filterable fields Resource type SNS Topic Amazon Resource Name (ARN) arn:aws:sns:us-east-1:684042711724:NewNEXRADLev"
+      ]
+    },
+    {
+      "id": "ncei_nexrad",
+      "url": "https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar",
+      "finalUrl": "https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:47.666187-04:00",
+      "bytesFetched": 66688,
+      "sha256": "bc8d23041c1dbfe5ede69568748c440423d2f7672cfc89e6d5acb05633227d93",
+      "truncated": false,
+      "contentType": "text/html; charset=UTF-8",
+      "snippets": [
+        "tional Severe Storms Laboratory Data Access About Help Access Methods Digital data is available for free, and paper copies can be purchased and certified. See Data Certification for more information on hard copy radar products, pricing, and certification information. NEXRAD data can be accessed through the following data access services: NEXRAD Inventory A searc",
+        "acking icing conditions above the surface. It may have problems when surface temperatures are below freezing, in mountainous locations, or when data needed for the algorithm is limited. When radar echoes are insufficient for the algorithm to work properly, it will default to the manually entered or model generated freezing level data. Hybrid Hydrometeor Classifi",
+        "ient for the algorithm to work properly, it will default to the manually entered or model generated freezing level data. Hybrid Hydrometeor Classification (HHC/177) (Dual-Pol. only) The Hybrid Hydrometeor Classification is obtained from the best/lowest available scan at each location. This product serves as input to the dual-polarization precipitation estimation",
+        "NOAAData @NOAANCEI News Feed Contact Us Email by topic Phone: (828) 271-4800 Sitemap Privacy Policy Freedom of Information Act Information Quality Accessibility Disclaimer Department of Commerce NOAA NESDIS",
+        " Many of these VCPs may also include scanning features such as AVSET, Base Tilt, and SAILS or MRLE. Automated Volume Scan Evaluation and Termination (AVSET) concludes a VCP at angles 6.2 degrees or above based on weather coverage at high elevations. Base Tilt adds an additional elevation scan lower than 0.5 degrees at select radar sites. Supplemental Adaptive Intra-V"
+      ]
+    },
+    {
+      "id": "noaa_disclaimer",
+      "url": "https://www.noaa.gov/disclaimer",
+      "finalUrl": "https://www.noaa.gov/disclaimer",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:47.783475-04:00",
+      "bytesFetched": 49564,
+      "sha256": "04dab1dfb049a5fe4a5f8087d7d9fe974a35b1269b0721550032c5cf0eef1189",
+      "truncated": false,
+      "contentType": "text/html; charset=UTF-8",
+      "snippets": []
+    },
+    {
+      "id": "ogl_canada",
+      "url": "https://open.canada.ca/en/open-government-licence-canada",
+      "finalUrl": "https://open.canada.ca/en/open-government-licence-canada",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:47.826290-04:00",
+      "bytesFetched": 23444,
+      "sha256": "2f602fe14b73e6c9dd5449104f1640a894677fa2df9fbfea0e2e544f3d09974f",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [
+        "u a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below. You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for any lawful purpose. You must, where you do any of the above: Acknowledge the source o",
+        "Open Government Licence - Canada | Open Government - Government of Canada Language selection Fran\u00e7ais Skip to main content Skip to \"About government\" Switch to basic HTML version Government of Canada / Gouvernement du Canada Search Search Canada.ca Search Menu Menu principal You a",
+        "h Menu Menu principal You are here: Canada.ca Open Government About Open Government Open Government Licence - Canada Maintenance We are performing scheduled maintenance from 7:00 a.m. to 12:00 p.m. Eastern Time on Saturday, October 31, 2026. You are encouraged to use the Information that is available under this licence with only a few conditions. Using Informatio",
+        " Saturday, October 31, 2026. You are encouraged to use the Information that is available under this licence with only a few conditions. Using Information under this licence Use of any Information indicates your acceptance of the terms below. The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, inc",
+        "ation that is available under this licence with only a few conditions. Using Information under this licence Use of any Information indicates your acceptance of the terms below. The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below. You a",
+        "erms below. The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below. You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for any lawful purpose. You must, wher",
+        "the terms below have the following meanings: \"Information\" means information resources protected by copyright or other information that is offered for use under the terms of this licence. \"Information Provider\" means His Majesty the King in right of Canada. \u201cPersonal Information\u201d means \u201cpersonal information\u201d as defined in section 3 of the Privacy Act , R.S.C. 1985, c",
+        "icates your acceptance of the terms below. The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below. You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for an",
+        "ence to use the Information, including for commercial purposes, subject to the terms below. You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for any lawful purpose. You must, where you do any of the above: Acknowledge the source of the Information by including any attribution stat",
+        "You must, where you do any of the above: Acknowledge the source of the Information by including any attribution statement specified by the Information Provider(s) and, where possible, provide a link to this licence. If the Information Provider does not provide a specific attribution statement, or if you are using Information from several information providers and multi",
+        "e possible, provide a link to this licence. If the Information Provider does not provide a specific attribution statement, or if you are using Information from several information providers and multiple attributions are not practical for your product or application, you must use the following attribution statement: Contains information licensed under the Open Governmen",
+        "ribution statement, or if you are using Information from several information providers and multiple attributions are not practical for your product or application, you must use the following attribution statement: Contains information licensed under the Open Government Licence \u2013 Canada. The terms of this licence are important, and if you fail to comply with any of them",
+        "multiple attributions are not practical for your product or application, you must use the following attribution statement: Contains information licensed under the Open Government Licence \u2013 Canada. The terms of this licence are important, and if you fail to comply with any of them, the rights granted to you under this licence, or any similar licence granted by the Infor",
+        "d automatically. Exemptions This licence does not grant you any right to use: Personal Information; third party rights the Information Provider is not authorized to license; the names, crests, logos, or other official symbols of the Information Provider; and Information subject to other intellectual property rights, including patents, trade-marks and official marks. No"
+      ]
+    },
+    {
+      "id": "canada_terms",
+      "url": "https://www.canada.ca/en/transparency/terms.html",
+      "finalUrl": "https://www.canada.ca/en/transparency/terms.html",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:04:47.894016-04:00",
+      "bytesFetched": 35411,
+      "sha256": "13aebc1ba42a96b489bb54d0d1745ccd6d12d9bce46ed5ccc0c106615496352e",
+      "truncated": false,
+      "contentType": "text/html;charset=utf-8",
+      "snippets": [
+        "rvices offered by the Government of Canada. You may use and reproduce the materials as follows: Non-commercial reproduction Unless otherwise specified you may reproduce the materials in whole or in part for non-commercial purposes, and in any format, without charge or further permission, provided you do the following: exercise due diligence in ensuring the accuracy of",
+        "reproduction Unless otherwise specified you may reproduce the materials in whole or in part for non-commercial purposes, and in any format, without charge or further permission, provided you do the following: exercise due diligence in ensuring the accuracy of the materials reproduced indicate both the complete title of the materials reproduced, as well as the author (",
+        " the reproduction is a copy of the version available at [ URL where original document is available] Commercial reproduction Unless otherwise specified, you may not reproduce materials on this site, in whole or in part, for the purposes of commercial redistribution without prior written permission from the copyright administrator. To obtain permission to reproduce any ",
+        "e specified, you may not reproduce materials on this site, in whole or in part, for the purposes of commercial redistribution without prior written permission from the copyright administrator. To obtain permission to reproduce any content owned by the Government of Canada available on this site for commercial purposes, please contact the institution responsible for th",
+        "in permission to reproduce any content owned by the Government of Canada available on this site for commercial purposes, please contact the institution responsible for that content by referring to the institutions list available on the Government of Canada contacts page. Some of the content on this site may be subject to the copyright of another party. Where informati",
+        "or in part, for the purposes of commercial redistribution without prior written permission from the copyright administrator. To obtain permission to reproduce any content owned by the Government of Canada available on this site for commercial purposes, please contact the institution responsible for that content by referring to the institutions list available on the G",
+        "e on the Government of Canada contacts page. Some of the content on this site may be subject to the copyright of another party. Where information has been produced or copyright is not held by the Government of Canada, the materials are protected under the Copyright Act , and international agreements. Details concerning copyright ownership are indicated on the relevan",
+        " this site may be subject to the copyright of another party. Where information has been produced or copyright is not held by the Government of Canada, the materials are protected under the Copyright Act , and international agreements. Details concerning copyright ownership are indicated on the relevant page(s). Trademark notice The official symbols of the Government ",
+        "roduced or copyright is not held by the Government of Canada, the materials are protected under the Copyright Act , and international agreements. Details concerning copyright ownership are indicated on the relevant page(s). Trademark notice The official symbols of the Government of Canada, including the Canada wordmark, the Arms of Canada, and the flag symbol may not",
+        " materials are protected under the Copyright Act , and international agreements. Details concerning copyright ownership are indicated on the relevant page(s). Trademark notice The official symbols of the Government of Canada, including the Canada wordmark, the Arms of Canada, and the flag symbol may not be reproduced, whether for commercial or non-commercial purposes",
+        "property or proprietary rights are contrary to the principles of the Canadian Charter of Rights and Freedoms, Constitution Act, 1982 are racist, hateful, sexist, homophobic or defamatory, or contain or refer to any obscenity or pornography are threatening, violent, intimidating or harassing are contrary to any federal, provincial or territorial laws of Canada co",
+        ", you may not reproduce materials on this site, in whole or in part, for the purposes of commercial redistribution without prior written permission from the copyright administrator. To obtain permission to reproduce any content owned by the Government of Canada available on this site for commercial purposes, please contact the institution responsible for that content b",
+        " respectful environment. Because social media platforms and their computer servers are managed by a third party, social media accounts are subject to downtime that may be out of the Government of Canada\u2019s control. The government accepts no responsibility for platforms becoming unresponsive or unavailable. Links to other websites and ads Social media accounts may post o",
+        "inappropriate comments or contributions, we may remove them. We may also block you or report you to third party social media service providers if your comments or contributions violate the terms and conditions for interacting on social media . When doing so and to the extent necessary, we may use and disclose your personal information. We can make the content of social",
+        " to websites not under the control of the Government of Canada, including those to our social media accounts, are provided solely for the convenience of our website visitors. We are not responsible for the accuracy, currency or reliability of the content of such websites. The Government of Canada does not offer any guarantee in that regard and is not responsible fo",
+        " in addition to those that follow. Content and frequency The Government of Canada uses social media accounts as an alternative method of interacting with Canadians and of sharing the content posted on its website, facilitating access to Government of Canada information and services, and providing stakeholders with an opportunity to interact in an informative and re",
+        "ecause social media platforms and their computer servers are managed by a third party, social media accounts are subject to downtime that may be out of the Government of Canada\u2019s control. The government accepts no responsibility for platforms becoming unresponsive or unavailable. Links to other websites and ads Social media accounts may post or display links or ads",
+        "ty for platforms becoming unresponsive or unavailable. Links to other websites and ads Social media accounts may post or display links or ads for websites that are not under the control of the government of Canada. These links are provided solely for the convenience of users. The government is not responsible for the information found through these links or ads; ne",
+        "scribing The Government of Canada\u2019s decision to follow, \"like\" or subscribe to another social media account does not imply an endorsement of that account, channel, page or site, and neither does sharing (re-tweeting, reposting or linking to) content from another user. Comments and interaction The Government of Canada will read comments and participate in discussion"
+      ]
+    },
+    {
+      "id": "eccc_data_list",
+      "url": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+      "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/readme_en/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:05:53.313711-04:00",
+      "bytesFetched": 22562,
+      "sha256": "110d5cf42a7787058f6dc8e2f150dac595d6cf75a909369873573e43ec301358",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": []
+    },
+    {
+      "id": "eccc_datamart_docs",
+      "url": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+      "finalUrl": "https://eccc-msc.github.io/open-data/msc-datamart/readme_en/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:05:53.314317-04:00",
+      "bytesFetched": 17579,
+      "sha256": "b0e93b66089e7a19d3b85cecbb5287531ee22c884626b993e65d775ffda48e0e",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [
+        "atamart data: Usage overview Tutorials: Use data in the QGIS desktop software: Add raw data End-use licence Service usage policy Data formats Data on the MSC Datamart is available in open formats. It includes: GRIB2 NetCDF GeoJSON shapefile CSV XML Change management The MSC needs to be flexible in the manner in which it offers specialized data to interested users"
+      ]
+    },
+    {
+      "id": "glerl_notice",
+      "url": "https://www.glerl.noaa.gov/home/notice.html",
+      "finalUrl": "https://www.glerl.noaa.gov/home/notice.html",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:05:53.314906-04:00",
+      "bytesFetched": 16965,
+      "sha256": "8cb00508fa38790f6543b540aa8a07b180bf2bc7cd90e7bded826c5a82b97348",
+      "truncated": false,
+      "contentType": "text/html",
+      "snippets": [
+        "he information . Nor does the U.S Government warrant that use of the works is free of any claims of copyright infringement. Information presented on these pages is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credits is requested. For site security purposes and to ensure that this service remains available to a",
+        "y, or suitability of the information . Nor does the U.S Government warrant that use of the works is free of any claims of copyright infringement. Information presented on these pages is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credits is requested. For site security purposes and to ensure that this ser"
+      ]
+    },
+    {
+      "id": "glerl_daily_readme",
+      "url": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+      "finalUrl": "https://www.glerl.noaa.gov/data/ice/glicd/daily/README.txt",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:05:53.315454-04:00",
+      "bytesFetched": 553,
+      "sha256": "b3c1920b69299d8aea268dc7c556fabc816488c51c0a876b55b53fa5372df60a",
+      "truncated": false,
+      "contentType": "text/plain",
+      "snippets": []
+    },
+    {
+      "id": "cis_chart_descriptions",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+      "finalUrl": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/products-guides/chart-descriptions.html",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:05:53.841076-04:00",
+      "bytesFetched": 52886,
+      "sha256": "9bfab7f0035a45570f35a4406496e8ac881102bdd99b6470067943d0e149e649",
+      "truncated": false,
+      "contentType": "text/html;charset=utf-8",
+      "snippets": [
+        " a standard international code, known as the Egg Code . The following charts are available from the Canadian Ice Service: Daily ice charts Regional ice charts Departure from normal concentration charts Image analysis charts Aircraft ice charts Iceberg charts St. Lawrence River observed ice charts To view the latest charts, click on the \u201cLatest\u201d links in the tables below",
+        " to November. Monthly from December to April. Twice a month in May Latest Image analysis charts The Canadian Ice Service acquires Synthetic Aperture Radar Satellite imagery in order to have data available for the provision of ice information. Upon request of specific clients, Synthetic Aperture Radar imagery will be analysed in more detail than for the daily ice charts ",
+        "he usual width of the satellite data collection for ice information is about 500 kilometres. At the Canadian Ice Service, we use 100 metre resolution. When analysing the satellite imagery, the analyst takes into consideration other data such as optical satellite imagery and visual observations from ship and aircraft. The analysis of these images is particularly challeng"
+      ]
+    },
+    {
+      "id": "cis_archive",
+      "url": "https://ice-archive.science.gc.ca/",
+      "checkedAt": "2026-10-28T14:05:53.846596-04:00",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "bytesFetched": 0
+    },
+    {
+      "id": "asf_access_docs",
+      "url": "https://docs.asf.alaska.edu/start/overview/",
+      "finalUrl": "https://docs.asf.alaska.edu/start/overview/",
+      "status": 404,
+      "checkedAt": "2026-10-28T14:05:53.907278-04:00",
+      "bytesFetched": 16384,
+      "sha256": "f0a21b69ca3ad0781eb999c53dc1adf0be7d9daa3010e55c076b20deb4d0e329",
+      "truncated": true,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [
+        "ction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the ",
+        " persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITN",
+        "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Manual de B\u00fasqueda de Datos Eng",
+        "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Manual de B\u00fasqueda de Datos Ini",
+        "ASF SAR Manual de B\u00fasqueda de Datos Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+        "THE SOFTWARE. --> ASF SAR Manual de B\u00fasqueda de Datos English Espa\u00f1ol Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, "
+      ],
+      "errorBodyReadLimitBytes": 16384,
+      "responseBodyCompleteness": "NOT_ESTABLISHED_FOR_ERROR_RESPONSE"
+    },
+    {
+      "id": "nisar_data",
+      "url": "https://nisar.jpl.nasa.gov/data/",
+      "finalUrl": "https://science.nasa.gov/mission/nisar/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:05:53.928124-04:00",
+      "bytesFetched": 297257,
+      "sha256": "063517f41eb683626e3634336a97937dd4d4c6abbf8140b5847b48e9c8604569",
+      "truncated": false,
+      "contentType": "text/html; charset=UTF-8",
+      "snippets": [
+        "e Space Telescope International Space Station OSIRIS-REx Humans in Space Why Go to Space Astronauts Commercial Space Destinations Spaceships and Rockets Living in Space Earth Explore Earth Science Climate Change Earth, Our Planet Earth Science in Action Earth Multimedia Earth Data Earth Science Researchers The Solar System The Sun Mercury Venus Earth The Moon Mars Jup",
+        "e Aeronautics Technology Learning Resources About NASA NASA en Espa\u00f1ol Follow NASA More NASA Social Accounts NASA Newsletters Sitemap For Media Privacy Policy FOIA No FEAR Act Office of the IG Budget & Annual Reports Agency Financial Reports Contact NASA Accessibility Page Last Updated: Sep 29, 2026 Page Editor: Amanda Barnett Responsible NASA Official for Science:"
+      ]
+    },
+    {
+      "id": "eodms_login_docs",
+      "url": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+      "finalUrl": "https://www.eodms-sgdot.nrcan-rncan.gc.ca/index-en.html",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:05:53.965462-04:00",
+      "bytesFetched": 10775,
+      "sha256": "0a05f62ed6c48bb6b5d318f262e5289fdd641f84a6137236e573b88506abca50",
+      "truncated": false,
+      "contentType": "text/html",
+      "snippets": []
+    },
+    {
+      "id": "eccc_radar_actual_docs",
+      "url": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+      "finalUrl": "https://eccc-msc.github.io/open-data/msc-data/obs_radar/readme_radar_en/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:07:14.054590-04:00",
+      "bytesFetched": 16504,
+      "sha256": "4979f3ffb8ca17d00f96eefe8b0d37998d0fdedf8e6030f6395323dc6b21987d",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [
+        "isplay weather radar composite and extrapolation Web Map Service (WMS) layers served by MSC GeoMet: Licence The end-user licence for Environment and Climate Change Canada's data servers specifies the conditions of use for this data. MSC Open Data Service Usage Policy The MSC Open Data Service Usage Policy determines what constitutes an acceptable use of MSC Open ",
+        "composite and extrapolation Web Map Service (WMS) layers served by MSC GeoMet: Licence The end-user licence for Environment and Climate Change Canada's data servers specifies the conditions of use for this data. MSC Open Data Service Usage Policy The MSC Open Data Service Usage Policy determines what constitutes an acceptable use of MSC Open Data services and pro"
+      ]
+    },
+    {
+      "id": "eccc_usage_policy",
+      "url": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+      "finalUrl": "https://eccc-msc.github.io/open-data/usage-policy/readme_en/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:07:14.054937-04:00",
+      "bytesFetched": 14846,
+      "sha256": "b22440e4902522ab678024f780597cc8aee01973f8f56f67f8ba91fb3fa9915e",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [
+        "nd provides users best practices for optimal use. This Service Usage Policy complements the End-use licence . Acceptable Use of MSC Open Data The objective of the Service Usage Policy is to ensure all users benefit from efficient and uninterrupted access to MSC free and open data services. MSC Open Data users should: Clearly display the data source attribution as",
+        " MSC Open Data users should: Clearly display the data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the GeoMet-Info and/or dd_info announcement lists to be notified of changes to MSC data services and be able to adapt accordingly Ple",
+        "e data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the GeoMet-Info and/or dd_info announcement lists to be notified of changes to MSC data services and be able to adapt accordingly Please refer to the following usage rules and best pra",
+        " Service Usage Policy is to ensure all users benefit from efficient and uninterrupted access to MSC free and open data services. MSC Open Data users should: Clearly display the data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the ",
+        "ess to MSC free and open data services. MSC Open Data users should: Clearly display the data source attribution as required by the End-use licence Do not actively or passively encourage copyright infringement Request and retrieve only data you intend to use Subscribe to the GeoMet-Info and/or dd_info announcement lists to be notified of changes to MSC data services and"
+      ]
+    },
+    {
+      "id": "cis_catalog_search",
+      "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+      "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22Canadian%20Ice%20Service%22&rows=3",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:07:14.055291-04:00",
+      "bytesFetched": 24335,
+      "sha256": "56e2de5de176bace60dd18e7a27f8892604d48d8734d1b865eb226a251750ffe",
+      "truncated": false,
+      "contentType": "application/json;charset=utf-8",
+      "snippets": [
+        "vice canadien des glaces\"], \"en\": [\"ice\", \"chart\", \"iceberg\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:",
+        "\"en\": [\"ice\", \"chart\", \"iceberg\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_mod",
+        " \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_modified\": \"2022-02-02T17:21:25.3915",
+        "n Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_modified\": \"2022-02-02T17:21:25.391525\", \"name\": \"2dbe89",
+        "tle\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-24T07:16:51.807388\", \"metadata_modified\": \"2022-02-02T17:21:25.391525\", \"name\": \"2dbe89e4-2b1a-4253-a552-86a26296900e\", \"notes\": \"The Canadian I",
+        "nt_digital\", \"private\": false, \"program_page_url\": {}, \"ready_to_publish\": \"true\", \"restrictions\": \"unrestricted\", \"spatial\": \"{\\\"type\\\": \\\"Polygon\\\", \\\"coordinates\\\": [[[-141.003, 83.1139], [-52.6174, 83.1139], [-52.6174, 41.6755], [-141.003, 41.6755], [-141.003, 83.1139]]]}\", \"spatial_representation_type\": [\"vector\"], \"state\": \"active\", \"subject\": [\"nature_and_environ",
+        "erg\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice\", \"chart\", \"iceberg\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_create",
+        "ified\": \"2022-02-02T17:21:25.391525\", \"name\": \"2dbe89e4-2b1a-4253-a552-86a26296900e\", \"notes\": \"The Canadian Ice Service maintains a collection of Daily ice charts, Regional ice charts and Iceberg charts. These charts are available in GIF format and E00 Regional Charts only . \", \"notes_translated\": {\"fr\": \"Le Service canadien des glaces maintient une collection de carte",
+        " Ces cartes sont disponibles en format GIF et E00 cartes r\\u00e9gionales uniquement . \", \"en\": \"The Canadian Ice Service maintains a collection of Daily ice charts, Regional ice charts and Iceberg charts. These charts are available in GIF format and E00 Regional Charts only . \"}, \"num_resources\": 4, \"num_tags\": 0, \"org_section\": {}, \"org_title_at_publication\": {\"fr\": \"E",
+        "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_create",
+        " standard international code, known as the Egg Code.\\n\\nThe following charts are available from the Canadian Ice Service:\\n\\n-Daily Ice Charts\\n-Image Analysis Ice Charts\\n-Regional Ice Charts\", \"notes_translated\": {\"fr\": \"Ces cartes de glaces permettent d'illustrer les conditions des glaces ou des icebergs \\u00e0 un moment pr\\u00e9cis. L'information des glaces est pr\\u"
+      ]
+    },
+    {
+      "id": "cis_catalog_icecharts",
+      "url": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+      "finalUrl": "https://open.canada.ca/data/en/api/3/action/package_search?q=%22ice%20charts%22&rows=3",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:07:14.055578-04:00",
+      "bytesFetched": 22206,
+      "sha256": "5ca0638cefa84b8749a6ce080f94c7d3e943e43eeec36ae8c197ce315e570e76",
+      "truncated": false,
+      "contentType": "application/json;charset=utf-8",
+      "snippets": [
+        ", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:",
+        "es\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_mod",
+        " \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_modified\": \"2022-02-21T14:59:52.1308",
+        "n Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_modified\": \"2022-02-21T14:59:52.130866\", \"name\": \"c80b95",
+        "tle\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T10:43:56.812686\", \"metadata_modified\": \"2022-02-21T14:59:52.130866\", \"name\": \"c80b950d-0a0a-44ed-87cc-53f69354750b\", \"notes\": \"These ice char",
+        "nt_digital\", \"private\": false, \"program_page_url\": {}, \"ready_to_publish\": \"true\", \"restrictions\": \"unrestricted\", \"spatial\": \"{\\\"type\\\": \\\"Polygon\\\", \\\"coordinates\\\": [[[-141.003, 83.1139], [-52.6174, 83.1139], [-52.6174, 41.6755], [-141.003, 41.6755], [-141.003, 83.1139]]]}\", \"spatial_representation_type\": [\"vector\"], \"state\": \"active\", \"subject\": [\"nature_and_environ",
+        "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"maintainer_contact_form\": {}, \"metadata_contact\": {}, \"metadata_create",
+        " standard international code, known as the Egg Code.\\n\\nThe following charts are available from the Canadian Ice Service:\\n\\n-Daily Ice Charts\\n-Image Analysis Ice Charts\\n-Regional Ice Charts\", \"notes_translated\": {\"fr\": \"Ces cartes de glaces permettent d'illustrer les conditions des glaces ou des icebergs \\u00e0 un moment pr\\u00e9cis. L'information des glaces est pr\\u",
+        " standard international code, known as the Egg Code.\\n\\nThe following charts are available from the Canadian Ice Service:\\n\\n-Daily Ice Charts\\n-Image Analysis Ice Charts\\n-Regional Ice Charts\"}, \"num_resources\": 6, \"num_tags\": 0, \"org_section\": {}, \"org_title_at_publication\": {\"fr\": \"Environnement et Changement climatique Canada\", \"en\": \"Environment and Climate Change ",
+        "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-25T02:54:39.495465",
+        "\", \"glace\", \"glace de mer\", \"Service canadien des glaces\"], \"en\": [\"ice charts\", \"ice\", \"sea ice\", \"Canadian Ice Service\"]}, \"license_id\": \"ca-ogl-lgo\", \"license_title\": \"Open Government Licence - Canada\", \"license_url\": \"https://open.canada.ca/en/open-government-licence-canada\", \"maintainer\": null, \"metadata_contact\": {}, \"metadata_created\": \"2016-09-26T14:37:55.759933"
+      ]
+    },
+    {
+      "id": "cis_latest_product",
+      "url": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+      "finalUrl": "https://ice-glaces.ec.gc.ca/cgi-bin/getprod.pl?prodid=WIS58CT&wrap=1&lang=en",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:07:14.327983-04:00",
+      "bytesFetched": 12338,
+      "sha256": "c92d4718d5887677a5cdadf22b5cb846363fbff0d4983b533a976e152bc8921d",
+      "truncated": false,
+      "contentType": "text/html; charset=UTF-8",
+      "snippets": []
+    },
+    {
+      "id": "asf_docs_home",
+      "url": "https://docs.asf.alaska.edu/",
+      "finalUrl": "https://docs.asf.alaska.edu/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:07:14.419393-04:00",
+      "bytesFetched": 36521,
+      "sha256": "4801e8c2e95ab14b991d3b392e75905746dc1ec093915a7dda672daa4f487daa",
+      "truncated": false,
+      "contentType": "text/html; charset=utf-8",
+      "snippets": [
+        "ction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the ",
+        " persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITN",
+        "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Data Search Manual Home English",
+        "ANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. --> ASF SAR Data Search Manual Home Home Ta",
+        "ASF SAR Data Search Manual Skip to content Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+        " IN THE SOFTWARE. --> ASF SAR Data Search Manual Home English Espa\u00f1ol Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+        "ch # About ASF Data Search # ASF Data Search is an easy to use search tool for finding SAR data and freely processing higher level SAR products such as InSAR and AutoRIFT products with ASF's HyP3 service . See our user guide on getting started . For an overview of all of ASF services visit asf.alaska.edu . Search Tool Documentation Vertex A graphical search inte",
+        "line interface for finding SAR data. Basics Keywords Tools What's New Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, ",
+        "stitution and prohibits illegal discrimination against any individual Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, "
+      ]
+    },
+    {
+      "id": "cis_data_directory",
+      "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/",
+      "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:08:10.632035-04:00",
+      "bytesFetched": 2200,
+      "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+      "truncated": false,
+      "contentType": "text/html",
+      "snippets": []
+    },
+    {
+      "id": "cis_daily_directory",
+      "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+      "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:08:10.633691-04:00",
+      "bytesFetched": 2200,
+      "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+      "truncated": false,
+      "contentType": "text/html",
+      "snippets": []
+    },
+    {
+      "id": "nexrad_public_listing",
+      "url": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+      "finalUrl": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+      "status": 200,
+      "checkedAt": "2026-10-28T14:08:10.633278-04:00",
+      "bytesFetched": 1033,
+      "sha256": "7362f623ca9a17fa8348bd194e2372962a92c50562a23daae544b81e8080fa33",
+      "truncated": false,
+      "contentType": "application/xml",
+      "snippets": []
+    }
+  ],
+  "failuresAndLimitations": [
+    "The initially guessed ECCC /msc-data/radar URL returned404; actual linked /msc-data/obs_radar/readme_radar_en/ returned200.",
+    "Guessed GLERL /res/Programs/ice returned404; /data/ice is the verified entrypoint.",
+    "ice-archive.science.gc.ca encountered proxy403; no bypass attempted.",
+    "Guessed ASF /start/overview returned404; documentation homepage returned200.",
+    "CIS resource URLs redirected to an HTML JavaScript catalogue shell, not raw chart data.",
+    "Official web/catalogue bytes can be stale/inconsistent: retain timestamp and source digest. No legal guarantee or full acquired-data validation is asserted."
+  ]
+}

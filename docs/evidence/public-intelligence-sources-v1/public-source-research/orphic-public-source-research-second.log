@@ -1,0 +1,11 @@
+{"id": "statcan-search", "httpStatus": 200, "finalUrl": "https://www150.statcan.gc.ca/n1/en/type/data", "bytes": 282347, "truncated": false, "elapsedSeconds": 3.978, "error": null}
+{"id": "statcan-0041", "httpStatus": 200, "finalUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2410004101", "bytes": 76705, "truncated": false, "elapsedSeconds": 3.199, "error": null}
+{"id": "statcan-0052", "httpStatus": 200, "finalUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2410005201", "bytes": 73104, "truncated": false, "elapsedSeconds": 3.924, "error": null}
+{"id": "nrn-catalogue", "httpStatus": 200, "finalUrl": "https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f", "bytes": 107336, "truncated": false, "elapsedSeconds": 1.074, "error": null}
+{"id": "hrdem-catalogue", "httpStatus": 200, "finalUrl": "https://open.canada.ca/data/en/dataset/957782bf-847c-4644-a757-e383c0057995", "bytes": 96091, "truncated": false, "elapsedSeconds": 0.843, "error": null}
+{"id": "canada-open-licence", "httpStatus": 200, "finalUrl": "https://open.canada.ca/en/open-government-licence-canada", "bytes": 23444, "truncated": false, "elapsedSeconds": 0.301, "error": null}
+{"id": "noaa-policy", "httpStatus": 200, "finalUrl": "https://www.noaa.gov/information-technology/open-data-dissemination", "bytes": 80978, "truncated": false, "elapsedSeconds": 0.538, "error": null}
+{"id": "fmcsa-data", "httpStatus": 404, "finalUrl": "https://www.fmcsa.dot.gov/registration/carrier-search", "bytes": 85177, "truncated": false, "elapsedSeconds": 0.771, "error": null}
+{"id": "3dep-aws", "httpStatus": 200, "finalUrl": "https://registry.opendata.aws/usgs-lidar/", "bytes": 12665, "truncated": false, "elapsedSeconds": 0.443, "error": null}
+{"id": "ontario-elevation", "httpStatus": 200, "finalUrl": "https://geohub.lio.gov.on.ca/pages/elevation", "bytes": 93476, "truncated": false, "elapsedSeconds": 0.698, "error": null}
+{"id": "usace-locks", "httpStatus": null, "finalUrl": "https://corpslocks.usace.army.mil/", "bytes": 0, "truncated": false, "elapsedSeconds": 0.282, "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>"}

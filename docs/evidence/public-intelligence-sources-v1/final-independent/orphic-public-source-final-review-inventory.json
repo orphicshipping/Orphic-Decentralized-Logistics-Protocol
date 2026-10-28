@@ -1,0 +1,30 @@
+{
+  "contract": "orphic.review-artifact-inventory.v1",
+  "files": [
+    {
+      "path": "/tmp/orphic-public-source-final-review.json",
+      "bytes": 11006,
+      "sha256": "df021b24f78b06825490ce49e6613e4603da673e15a09a3d7403e6da04ae1134"
+    },
+    {
+      "path": "/tmp/orphic-public-source-final-review-node.log",
+      "bytes": 2504,
+      "sha256": "248553360ce5fb5a91ac95c6003de9d88f6483b3d1c3499e51c41c8fe23be1a0"
+    },
+    {
+      "path": "/tmp/orphic-public-source-final-review-python.log",
+      "bytes": 123,
+      "sha256": "d9a3836851f7be0d718e660ede5edca5d58f4ab567f34bf0272eebfac7380182"
+    },
+    {
+      "path": "/tmp/orphic-public-source-final-review-python-optimized.log",
+      "bytes": 123,
+      "sha256": "478ac3ebda8d080b587f8bcf537f6fac32cebe2079705d8c45b188c0c04753f4"
+    },
+    {
+      "path": "/tmp/orphic-public-source-final-review-integration.log",
+      "bytes": 232,
+      "sha256": "4bbe3f1d17283adda9694f071331dbcc1609b4a0a3f93d70bfcdb4ceaebcf420"
+    }
+  ]
+}

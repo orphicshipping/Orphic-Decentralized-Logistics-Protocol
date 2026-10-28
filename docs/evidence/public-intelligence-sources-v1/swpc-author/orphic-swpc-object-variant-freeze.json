@@ -1,0 +1,17 @@
+{
+  "contract": "orphic.public-swpc-object-variant-freeze.v1",
+  "baseCommit": "2c4c7860727670c0c7b99318d24df9e1365cac2d",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/python/public_source_capture.py",
+      "bytes": 18168,
+      "sha256": "16cdb635f4f6b6ed4f400444693ffcd07115fa9ad9e89959f7ab8d7c8bdc0350"
+    },
+    {
+      "path": "platform/industrial-data-platform/python/tests/test_public_source_capture.py",
+      "bytes": 19829,
+      "sha256": "86918b4e7e782064414f3f4eb73235842b86517b123de3bcb23ce8072e9135fc"
+    }
+  ],
+  "scope": "Explicit known list-of-objects SWPC variant plus legacy header table; raw bytes and absent/null/zero remain unchanged. No author live fetch."
+}

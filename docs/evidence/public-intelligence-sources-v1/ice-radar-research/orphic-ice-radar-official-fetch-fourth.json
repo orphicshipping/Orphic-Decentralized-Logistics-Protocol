@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cis_data_directory",
+    "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/",
+    "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:08:10.632035-04:00",
+    "bytesFetched": 2200,
+    "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+    "truncated": false,
+    "contentType": "text/html",
+    "snippets": []
+  },
+  {
+    "id": "cis_daily_directory",
+    "url": "https://data-donnees.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+    "finalUrl": "https://data-donnees.az.ec.gc.ca/data/ice/products/ice-charts/daily-ice-charts/",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:08:10.633691-04:00",
+    "bytesFetched": 2200,
+    "sha256": "5a8dfcc6a192f72eac4ee63e474a92efd0e8fe0cc48ac79f114a915640ef36bd",
+    "truncated": false,
+    "contentType": "text/html",
+    "snippets": []
+  },
+  {
+    "id": "nexrad_public_listing",
+    "url": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+    "finalUrl": "https://unidata-nexrad-level2.s3.amazonaws.com/?list-type=2&max-keys=2",
+    "status": 200,
+    "checkedAt": "2026-10-28T14:08:10.633278-04:00",
+    "bytesFetched": 1033,
+    "sha256": "7362f623ca9a17fa8348bd194e2372962a92c50562a23daae544b81e8080fa33",
+    "truncated": false,
+    "contentType": "application/xml",
+    "snippets": []
+  }
+]

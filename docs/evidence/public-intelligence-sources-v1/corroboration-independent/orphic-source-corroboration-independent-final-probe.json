@@ -1,0 +1,51 @@
+{
+  "contract": "orphic.source-corroboration-independent-probes.v1",
+  "hostNode": "v24.19.0",
+  "result": "passed",
+  "cases": [
+    {
+      "name": "renamed disconnected products sharing one retained source do not count twice",
+      "passed": true
+    },
+    {
+      "name": "nonoverlapping direct intervals retain two contradictory observations without a mean",
+      "passed": true
+    },
+    {
+      "name": "monthly volume and immediate wait metrics are context without invented conflict",
+      "passed": true
+    },
+    {
+      "name": "overlapping but nonidentical intervals are not exact comparison support",
+      "passed": true
+    },
+    {
+      "name": "unknown ancestry preserves contradiction but globally withholds independence",
+      "passed": true
+    },
+    {
+      "name": "asof exclusion does not replace observation time with receipt time",
+      "passed": true
+    },
+    {
+      "name": "closed interval endpoint contact is overlap without claiming calibrated agreement",
+      "passed": true
+    },
+    {
+      "name": "unbound tenant fields and crew fields are refused rather than forwarded",
+      "passed": true
+    },
+    {
+      "name": "source keys declared as cause labels cannot yield causal attribution or action",
+      "passed": true
+    },
+    {
+      "name": "explicit pre-existing source conflicts remain partial without numeric overwrite",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Pure declared-support kernel only; no network, Docker, database, scientific native worker, GPU or field data.",
+    "Bounded structural support/conflict checks do not establish real independence, source authenticity, cause or physical permission."
+  ]
+}

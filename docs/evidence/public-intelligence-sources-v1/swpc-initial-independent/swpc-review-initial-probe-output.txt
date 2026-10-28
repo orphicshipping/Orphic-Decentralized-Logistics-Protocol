@@ -1,0 +1,17 @@
+Verbatim JSON output transcribed from this review's initial tool results. Initial uncommitted candidate production SHA256 e49c041b205c22cb5407457d6f816b80da237e550079852413574a5381642126; no original production source byte snapshot was retained. These are historical candidate results, not a rerun against the committed source or a claim about an existing shipped vulnerability.
+
+python /tmp/swpc_output_review_probe.py
+{"probe": "parent_intermediate_symlink_race", "publish_returned_success": true, "output_in_alternate": true, "parent_now_has_symlink": true}
+{"probe": "temp_substitution_race", "error": "Published draft did not preserve exclusive ordinary-file custody.", "failed_output_remains": true, "output_is_symlink": true}
+
+python -O /tmp/swpc_output_review_probe.py
+{"probe": "parent_intermediate_symlink_race", "publish_returned_success": true, "output_in_alternate": true, "parent_now_has_symlink": true}
+{"probe": "temp_substitution_race", "error": "Published draft did not preserve exclusive ordinary-file custody.", "failed_output_remains": true, "output_is_symlink": true}
+
+python /tmp/swpc_header_deadline_review_probe.py
+{"probe": "duplicate_content_encoding", "headers": ["identity", "gzip"], "body_accepted": true}
+{"probe": "dribble_deadline", "refused": "Source capture exceeded its hard network deadline.", "elapsed_seconds": 0.0702, "handler_restored": true, "timer_restored": true}
+
+python -O /tmp/swpc_header_deadline_review_probe.py
+{"probe": "duplicate_content_encoding", "headers": ["identity", "gzip"], "body_accepted": true}
+{"probe": "dribble_deadline", "refused": "Source capture exceeded its hard network deadline.", "elapsed_seconds": 0.0702, "handler_restored": true, "timer_restored": true}

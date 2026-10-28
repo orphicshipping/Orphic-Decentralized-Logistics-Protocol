@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "file": "platform/industrial-data-platform/src/logistics/source-corroboration.ts",
+      "sha256": "66810128db74a48300f6bacb8339e04092e70f132c762657d5fd6bb429f7b67e",
+      "bytes": 17299
+    },
+    {
+      "file": "platform/industrial-data-platform/src/pilot/source-corroboration-rehearsal.ts",
+      "sha256": "8e6ae0d1fc024f791cd3fe7382f8b1dd76ece54128f8274879cc3353002bc45b",
+      "bytes": 2392
+    },
+    {
+      "file": "platform/industrial-data-platform/tests/source-corroboration.test.ts",
+      "sha256": "30818a7c1a94dbd1990596172a7e522f82e97490f0c998dc4e1bb53f208e1750",
+      "bytes": 15036
+    }
+  ]
+}

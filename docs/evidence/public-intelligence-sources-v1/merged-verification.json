@@ -1,0 +1,211 @@
+{
+  "contract": "orphic.public-intelligence-source-merged-verification.v1",
+  "generatedAt": "2026-10-28T18:37:04.194437+00:00",
+  "baselineCommit": "2e6c7edac0e64b6b06158a8e888be605799e6c04",
+  "sourceAndDocumentationCommit": "c32340114e92ce05804095c776969f51b66b8efb",
+  "result": "PASS_WITH_STATED_LOCAL_SCOPE",
+  "overallPlatform": "PARTIAL_CURRENT_IMAGES_NOT_QUALIFIED",
+  "sourceFiles": [
+    {
+      "path": "docs/GOVERNED-COMPUTATIONAL-PLATFORM.md",
+      "bytes": 10914,
+      "sha256": "c7da35d18f3da72b471216d42fa29ea5c25117c8d77e0f550d7c8be6bb4e506c"
+    },
+    {
+      "path": "docs/PUBLIC-INTELLIGENCE-SOURCES.md",
+      "bytes": 10933,
+      "sha256": "fb17c222bb8f058910a36a83c7b3d8a1d3491e691dd8e7111809780724c38095"
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/capability-architecture.md",
+      "bytes": 24605,
+      "sha256": "e6dea303fae6b8d5db0edbf53c20734b2585c281fbbecb118699719d5f8e9f1a"
+    },
+    {
+      "path": "platform/industrial-data-platform/python/public_source_capture.py",
+      "bytes": 18168,
+      "sha256": "16cdb635f4f6b6ed4f400444693ffcd07115fa9ad9e89959f7ab8d7c8bdc0350"
+    },
+    {
+      "path": "platform/industrial-data-platform/python/tests/test_public_source_capture.py",
+      "bytes": 19829,
+      "sha256": "86918b4e7e782064414f3f4eb73235842b86517b123de3bcb23ce8072e9135fc"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/pilot/instruments/route.ts",
+      "bytes": 4518,
+      "sha256": "659baecc91d29f6cc02c4400b9d3435fee047dd4502ae73acb00b8320907752a"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/capabilities/catalog.ts",
+      "bytes": 12202,
+      "sha256": "27d98a40079cb5eabe04c30b93ab5d7d3e33992aaff152f8be5c624486bc86ed"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/logistics/source-corroboration.ts",
+      "bytes": 17908,
+      "sha256": "f1afa6902aa5e52f6f41c5c4bf64dcb242c384216cd18788b44383e9b051e560"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
+      "bytes": 22661,
+      "sha256": "8f2c7068fe683e66a720a6c1badf18eae302f3739bc32810c60722472239f9df"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+      "bytes": 11067,
+      "sha256": "a8af1cb6f0afc071a9eec0a301e931b1556c404ca9bc9b8b8ed7bd005db42bcc"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/source-corroboration-rehearsal.ts",
+      "bytes": 2392,
+      "sha256": "8e6ae0d1fc024f791cd3fe7382f8b1dd76ece54128f8274879cc3353002bc45b"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/platform/public-intelligence-sources.json",
+      "bytes": 67746,
+      "sha256": "18a2999bb57e51b69b045fd5e9a3dcf0e924184909de36025a9c10aed1b60ad4"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/platform/public-intelligence-sources.ts",
+      "bytes": 4099,
+      "sha256": "433c1240fbb7b2f5560a76a61e58607b19c33bf7314332842cf1463d3af6c93d"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/api-runtime-boundary.test.ts",
+      "bytes": 5318,
+      "sha256": "df2f9da703978644e1c9b6e3be2303f5ea2009dd7decaf3f74b421d9cc997046"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/capability-platform.test.ts",
+      "bytes": 21886,
+      "sha256": "0e0b4b0007722f35297daa2214168e4bfe610ac1319f84cb8686bbd9841ad53a"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts",
+      "bytes": 15466,
+      "sha256": "b224a628b83d79b45f6399f9747c768d4c01b966ae119fa95721581261cc027d"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-request.test.ts",
+      "bytes": 5778,
+      "sha256": "766f926331480e5bb779f03170ad4ecff0d4e8d9c86afb93d5d77ebf1149916b"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/covariance-interchange.test.ts",
+      "bytes": 8799,
+      "sha256": "e99e691907eea0112028ae8924c27c65ba2b5d4ac21c9a3cfdec974255a71041"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/governed-compute-e2e.test.ts",
+      "bytes": 34160,
+      "sha256": "340486a6f65b029755b52738326371a98b9183eb2a1bc74d33e54cad5f79f349"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/operations-compute-integration.test.ts",
+      "bytes": 22641,
+      "sha256": "81ebf0f5e27bbb34daa4a6cbed3221c94dde554ca0fbfe158c45920f5c6be157"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/public-intelligence-intake.test.ts",
+      "bytes": 4586,
+      "sha256": "0ba9abe2fff558b0b39f8042ac1b07871c6ff39e25b9023bbd01c0190ade860b"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/public-intelligence-sources.test.ts",
+      "bytes": 3390,
+      "sha256": "c075c8abeb01843fe20b46a65cb54ac16370db1c6f4f937aabfbd310e752bd64"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/scaling.test.ts",
+      "bytes": 139527,
+      "sha256": "64063c81f0ed8d81e6e54d250c82809b7a08a8a045a6fdc756717bcedf3a5214"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/source-corroboration.test.ts",
+      "bytes": 17400,
+      "sha256": "6f421810132ad2d88d0d7e0ff118b24e572f76f53e3ebaf5511c4c5c0a54e200"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/workbench-coverage.test.ts",
+      "bytes": 8705,
+      "sha256": "34e4d8486e02496223a036d29d94729e2cc682bc6c062f8a4f1e36cd505d03ef"
+    }
+  ],
+  "checks": [
+    {
+      "name": "merged-node",
+      "command": "node --import tsx --test tests/source-corroboration.test.ts tests/public-intelligence-sources.test.ts tests/catalog-public-request.test.ts tests/capability-platform.test.ts tests/workbench-coverage.test.ts tests/api-runtime-boundary.test.ts",
+      "pass": 53,
+      "fail": 0,
+      "skip": 0,
+      "log": "root-merged/orphic-public-sources-merged-node-tests.log"
+    },
+    {
+      "name": "python-normal-and-optimized",
+      "command": "python3 [-O] -m unittest python.tests.test_public_source_capture",
+      "passPerMode": 24,
+      "fail": 0,
+      "skip": 0,
+      "logs": [
+        "root-merged/orphic-swpc-final-merged-tests.log",
+        "root-merged/orphic-swpc-final-merged-optimized-tests.log"
+      ]
+    },
+    {
+      "name": "live-SWPC-capture",
+      "command": "python3 python/public_source_capture.py --tenant tenant-a --output PRIVATE_OWNED_DIRECTORY/swpc.json",
+      "result": "PASS_ACTUAL_ANONYMOUS_FIXED_ENDPOINT",
+      "rawBytes": 4791,
+      "rawSha256": "0db090c9b0d67383168c9dd2cdde9c17bf1dda589e4cd19cf18c744690acd2a9",
+      "proof": "root-merged/orphic-swpc-live-fetch-proof.json",
+      "firstLiveAttempt": "Refused unexpected object-record response; original failure retained. Parser corrected, independently reviewed, retested and actual capture then succeeded."
+    },
+    {
+      "name": "live-capture-authenticated-PG-S3-intake",
+      "command": "ORPHIC_PUBLIC_SOURCE_INTEGRATION_TEST=true ORPHIC_PUBLIC_SOURCE_DRAFT=PRIVATE_CAPTURE_PATH CLOSURE_PRODUCT_HTTP=false node --import tsx --test --test-concurrency=1 tests/public-intelligence-intake.test.ts (existing private fixture environment)",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "log": "root-merged/orphic-public-source-live-intake-pg.log",
+      "scope": "Actual signed JWT route handlers, encrypted PostgreSQL/S3 retention, idempotency, exact reread/audit/read receipt, tenant and role denial in fresh disposable fixture; no compiled current-image HTTP/browser."
+    },
+    {
+      "name": "frontend-regression",
+      "command": "npm test",
+      "pass": 375,
+      "fail": 0,
+      "skip": 0,
+      "log": "root-merged/orphic-public-sources-frontend-regression.log"
+    },
+    {
+      "name": "backend-TypeScript-and-changed-file-ESLint",
+      "result": "PASS",
+      "logs": [
+        "root-merged/orphic-public-sources-merged-tsc.log",
+        "root-merged/orphic-public-sources-final-eslint.log"
+      ]
+    }
+  ],
+  "separateAgentEvidence": "Retained author and independent reports bind their own source hashes and actual commands. Worker integration ran96 tests,0fail0skip with existing isolated Node/C guardian and in-memory custody, not PostgreSQL/S3. Root live-intake test is separately scoped.",
+  "catalog": {
+    "sourceEntries": 26,
+    "definitions": 100,
+    "bindings": 101,
+    "nodeMethods": 97,
+    "operationalMethods": 89,
+    "enabledCapabilitySemanticProfiles": 4,
+    "unresolvedSemanticAdapters": 96,
+    "priorCompleteSpecsUnchanged": 100
+  },
+  "evidenceLimits": [
+    "Counts overlap across suites and are not summed into a system qualification total.",
+    "Original research/review inventories and main reports are retained, with their listed support. Original /tmp paths remain provenance; this archive manifest maps retained paths.",
+    "Public-source research inventory does not list all raw response bodies; separate unlisted public-source HTTP bodies remain local and are not represented as published evidence. Ice/radar listed bounded page extracts are retained.",
+    "Initial SWPC review uses tool-output transcripts rather than raw stdout for some probes and did not archive its initial production source. Later object-row review archives exact before/after sources and direct captured probe JSON. These scopes remain distinct.",
+    "Actual captured SWPC draft remains private locally; its digest and capture/intake evidence are retained here. No credentials, JWTs, secret environment or live customer journal is retained.",
+    "Host Node24 checks do not attest pinned Node22 images. No Docker build, current image lock, compiled HTTP/browser, native scientific, GPU, bulk imagery, account creation or physical action was performed in this source increment.",
+    "Source catalogue discovery and official reuse references do not supply installed decoders, independent scientific validation, admission or operational authority.",
+    "Existing incomplete image build/recovery scope remains open; current source has101bindings and historical100binding images are not relabelled."
+  ]
+}

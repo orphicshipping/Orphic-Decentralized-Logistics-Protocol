@@ -1,0 +1,20 @@
+{
+  "contract": "orphic.public-intelligence-archive-controls.v1",
+  "files": [
+    {
+      "path": "archive-manifest.json",
+      "bytes": 41947,
+      "sha256": "3ca4eac525e0ec7b2a51c7cfccf3748053c54951b16f6fb1f8e9e5b636140cc7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3883,
+      "sha256": "436830d58d917283e6366eea9aa3f5c47152d01abaa8f56067399c4c006c87a2"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 20,
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae"
+    }
+  ]
+}
