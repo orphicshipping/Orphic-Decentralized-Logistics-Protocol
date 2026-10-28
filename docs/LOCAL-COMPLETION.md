@@ -83,7 +83,7 @@ The [physical `670662f` checkpoint](evidence/local-images-670662f-qualification.
 
 The [physical `144739f` checkpoint](evidence/local-images-144739f-qualification.json) includes the raw cookie-key fix and explicit OIDC nonce enforcement. It passed the same six-image content/runtime/process/startup gates and scans with zero HIGH/CRITICAL findings. Its real gateway refused missing-CSRF and signed wrong-nonce callbacks as required; ordinary browser login then hit a redirect loop. Source custody and cleanup passed. The valid session handoff is the current local repair gate before operational browser coverage can advance.
 
-## Next local queue
+## Historical local queue at the image checkpoint above
 
 Advance this list sequentially. Keep completed primitives distinct from a working durable integration; retain failures and explicit limitations instead of converting them into green status.
 
@@ -95,3 +95,21 @@ Advance this list sequentially. Keep completed primitives distinct from a workin
 6. Reconcile the full [audit task register](SYSTEM-AUDIT-TASKS-2026-10-27.md) against fresh evidence. No overall 100% completion or zero-failure guarantee is asserted by this checkpoint.
 
 Hosted identity, live Cloudflare storage, real source rights, named acceptance and hardware field qualification remain outside this local sequence. Do not request them as prerequisites for the work above.
+
+## Current capability-platform overlay — 28 October 2026
+
+The [governed platform map](GOVERNED-COMPUTATIONAL-PLATFORM.md) now organizes 99 definitions and 100 implementation bindings into seven capability bundles. The existing queue, ledger, encrypted object store and control panel remain the authorities. Four semantic profiles are enabled; 95 legacy definitions retain their bounded existing paths while their new semantic adapters remain unresolved. Covariance has actual guarded Node and separately pinned Julia implementations.
+
+Schema `0013` retains immutable execution-attempt history and a bounded abstract corridor parent with Rust, Julia, route-search and route-verification children. Missing mapping holds before scheduling, partiality survives handoffs, and the original deadline survives recovery. Bounded acquisition has durable claims, checkpoints and explicit extraction custody; the synthetic acquisition component does not supply invented physical corridor measurements. These source/store integrations have execution evidence, while their current composed-image qualification is pending.
+
+The [frozen `15be755` regression](evidence/frozen-15be755-regression/README.md) passed 1,349 of 1,351 tests with zero failures. Two complete-image Docker gates were explicitly skipped. The separately [reviewed packaging change](evidence/julia-guardian-reuse-independent-v1/README.md) passed its focused checks; its physical build remains pending. Rehearsal CLI descendant cleanup and nested restore ownership have reproduced gaps and are being corrected before the next source freeze. This overlay does not revise the historical task totals or turn source checks into release qualification.
+
+The immediate local sequence is:
+
+1. Finish and independently verify owned-command and nested restore lifecycle corrections; freeze the application source that contains them.
+2. Build one complete source-bound image set; qualify final contents, all declared runtime fixtures, process/startup isolation and current scanner/SBOM evidence.
+3. Run the actual authenticated browser, supervisor fault/retry, six advanced profiles, acquisition controller, corridor parent and encrypted storage checks.
+4. Restore the actual retained job identities and outputs through the production restore path; verify schema, catalog, ACLs, object/journal custody and owned-resource cleanup.
+5. Seal and verify the resulting local engineering evidence, then reconcile the task register. Continue local telemetry and remaining semantic-profile work against that explicit scope.
+
+GPU testing remains unauthorized. Arrow byte consumers, jlrs/warm-worker qualification, independent domain validation and general physical support are not established by this source checkpoint. No universal completion, scientific accuracy, production approval or physical-action authority is claimed.

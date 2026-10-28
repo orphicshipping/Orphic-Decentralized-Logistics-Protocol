@@ -53,3 +53,13 @@ Source eligibility, support validity, runtime qualification, execution outcome, 
 Control messages stay bounded. Larger data belongs behind immutable artifact references. Current numerical workers use bounded JSON; typed-array and Arrow descriptors do not yet supply an Arrow byte consumer or a universal zero-copy path. Arrow C Data shares compatible in-process buffers, not network or GPU memory automatically.
 
 See [capability contracts and implementation details](../platform/industrial-data-platform/docs/capability-architecture.md), [immutable attempt custody](../platform/industrial-data-platform/docs/compute-attempt-custody.md), [release operations](../platform/industrial-data-platform/deploy/pilot/README.md), and [the historical audit and current follow-up log](LOCAL-COMPLETION.md). Historical receipts retain their original source and scope; later source fixes do not relabel older images as qualified.
+
+## Local qualification checkpoint — 28 October 2026
+
+The [full frozen-source regression](evidence/frozen-15be755-regression/README.md) at `15be755` ran 1,351 tests: 1,349 passed, zero failed, and two complete-image Docker gates were skipped. Actual CPU native processes, synthetic PostgreSQL/S3, lease expiry, the original corridor deadline, attempt history and ACL refusal checks were enabled. The host Node provider was v24; this run does not qualify the pinned Node22 images.
+
+The [independently reviewed guardian packaging change](evidence/julia-guardian-reuse-independent-v1/README.md) reuses the successful same-source Node build's C guardian through a bounded, verified two-file context. All 100 specifications and both Julia model environments remain unchanged. The merged source passed 26 focused checks; actual artifact extraction, Julia preparation, runtime compatibility and peak disk use still require a fresh build.
+
+The rehearsal's CLI cancellation and nested restore cleanup have separately reproduced process-lifecycle gaps. Their correction is in progress. A fresh application source will be frozen only after the relevant restore-script changes are reviewed, so the recovery clone executes that source without modification.
+
+No complete image lock was published for `15be755`; its four partial images were retired. The [resource recovery record](evidence/local-build-resource-recovery-15be755/README.md) retains the failed attempts, exact cache retirement and preservation of all existing data volumes. Current complete-image content, runtime, scanner/SBOM, browser/controller/storage and correlated restore gates remain open. These are local engineering tasks, not prerequisites for requesting external credentials.
