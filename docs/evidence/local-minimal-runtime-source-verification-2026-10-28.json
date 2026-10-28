@@ -1,0 +1,115 @@
+{
+  "contract": "orphic.minimal-runtime-source-verification.v1",
+  "generatedAt": "2026-10-28T01:31:37.245315+00:00",
+  "baselineCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+  "sourceState": "reviewed uncommitted minimal-glibc candidate; exact source hashes below",
+  "implementationHashes": {
+    "platform/industrial-data-platform/Dockerfile": "2ac1b24ff912ee0e20489ce5836521828197b37aa0c2bc87edfa3f53b1fd027e",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "b0296fb1edcdb19ff10a108749c844d1afe494004d3ae0e91907016fa44c0f33",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia": "f5c94b1f6ae63857e1b7a93ec2aac26da68fbe099f62805bd8e88b634c5d9a14",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "9e2360be700a068990f9c5a8cd40a8ec70ab07ad036e3119881e6a301a1b56b7",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.python": "e236f41d654ac2378630f5aa64dfec65222069901c52c7726e25a259377990c1",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.rust": "bcc4b14e59860b96a00af5c7b877856b6d258e76ec00a622895281bafe709091",
+    "platform/industrial-data-platform/python/requirements.txt": "a30d22016e93af97a31e73dbd0c1f06c2e2751feee78324c2fc9c2589f86a352",
+    "platform/industrial-data-platform/python/tests/test_runtime_bundle.py": "01e3f7d9f9f8827d61ed195332ddda49bcc5f4270d667341697085ec45a9a650",
+    "platform/industrial-data-platform/scripts/initialize-pilot-volumes.mjs": "f0974e0e0d024ef5e5c07a9a18e1a2c335750b1e6d3ab42108e9bbffc203ca3e",
+    "platform/industrial-data-platform/scripts/prepare-pilot-python-runtime.py": "0ff663067248590d560aad37f2a7f204a001339467bb24ac9fd0c718dfc720ae",
+    "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts": "c99dea33d6fe56008a93f4789eb89b960c2e5472c94276e00e1ddc608f0d4929",
+    "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": "d06972f8db920c0a3bdf6add5dee5dda402147dbffe45c1c28f0d3c19c41281a",
+    "platform/industrial-data-platform/tests/node-runtime-cache-isolation.test.ts": "5e1dfb0550997971a8f9370e52573cf3d5a90c507bd62d32c027741ecc8154cb",
+    "platform/industrial-data-platform/tests/pilot-volume-init.test.ts": "376734154e5dec44e63d06fc7dad8cdeda938ed968cf2281ff02857f442eeb14",
+    "platform/industrial-data-platform/tests/pilot.test.ts": "c61f46758a8cd741459b4103b48cf27d8e010c2cbaa59137ff5b7ea2d8ebb7da",
+    "platform/industrial-data-platform/tests/python-runtime-isolation.test.ts": "78e082644cf16c67c6c0e1ed3fddbda1cb5d0272cdd1e5abf43e26f100d728e1",
+    "platform/industrial-data-platform/tests/worker-supervision.test.ts": "1e354d5f7c4d5dfc1c9eac2b79bacf39a2881577f674b810aa25d6ce958a3c97"
+  },
+  "verification": [
+    {
+      "name": "native/guarded process/RPC/supervisor/PostgreSQL regression",
+      "tests": 42,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 33797.143785
+    },
+    {
+      "name": "Python STAC and runtime assembler",
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "deployment/volume checks",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "actual guarded startup/cache regressions",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "backend TypeScript and full ESLint",
+      "result": "passed"
+    },
+    {
+      "name": "actual readonly minimal-base merged-filesystem ABI/STAC/content/inventory prototype",
+      "checks": 5,
+      "passed": 5,
+      "uid": 10002,
+      "result": "passed",
+      "evidence": "local-python-cc-manifest-probe-2026-10-28.json"
+    },
+    {
+      "name": "independent final scoped source review",
+      "result": "passed-bounded",
+      "evidence": "local-minimal-glibc-source-review-2026-10-28.json"
+    }
+  ],
+  "baseOnlyScan": {
+    "image": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+    "packages": 14,
+    "high": 0,
+    "critical": 0,
+    "reportSha256": "688eeb9cb3bdd6603ffd8a0ea5d02d0dd787a71fe7cdcb0804568c1459b9cb53"
+  },
+  "preparedPython": {
+    "retainedFiles": 836,
+    "extraSharedLibraries": 7,
+    "copyrightNotices": 7,
+    "dependencies": "five exact official wheel hashes; CPython3.12 LinuxAMD64",
+    "actualInterpreter": "3.12.16",
+    "actualPydantic": "2.13.4"
+  },
+  "nodeLicenseSha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+  "logSha256": {
+    "orphic-minimal-runtime-native-regression-final.log": "c73311e83c8b1b07781e9d6a2673412244ce45924142a1d192353207a8149864",
+    "orphic-minimal-runtime-python-frozen.log": "93f22309dd00f6f4cc46b37b1cfa561171226ef25cfe64917627641ae07b9dac",
+    "orphic-minimal-runtime-full-eslint.log": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576",
+    "orphic-minimal-runtime-tsc-frozen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "orphic-minimal-runtime-focused-tests-final.log": "1eba25c6bd8615623f7e62afc336225d52e6f935b57ae34caa88bec886631427",
+    "orphic-native-startup-cache-fixes.log": "302e922453dba7498c0c24d54a5133b867b0e25d331a82700af10867a5b97d5d"
+  },
+  "supportingEvidence": {
+    "local-python-startup-after-2026-10-28.json": "da5d4646a18d1b7a594eb855dc7dc81793c3291e78cb3de1ac8c84fd4ad52220",
+    "local-python-wheel-lock-2026-10-28.json": "51f8983f17efb8383f4eff2dd9948a9f87bc7bbc8c01355f2b157c481043a047",
+    "local-node-cache-before-2026-10-28.json": "d26430d44bd658e7dcee55e2769a2a73821911d45dd39287d1e34f6254c9792c",
+    "local-python-runtime-bundle-2026-10-28.json": "8da0606cf49a430942f8184d940bba662f2714c5f4e408141183a68f4dee7f3b",
+    "local-python-cc-manifest-probe-2026-10-28.json": "cad92fb184c3d54c78734653e0c3231fc11fb9b543f9bd25afe137df7cf0448e",
+    "local-node-cache-after-2026-10-28.json": "c1f56bde17763facdc1b010797e5089a82f044d1436a4a5ceb69e8bca1cb3100",
+    "local-minimal-glibc-source-review-2026-10-28.json": "86f90f2d5a32a12697b591e51d42ca2e0ac087dc2b9bd3fa86a402eeb53187ea",
+    "local-python-startup-before-2026-10-28.json": "b1b79ab8810bcb64886dde31131a4f7030bafae118a1da93cee0140fc8577401"
+  },
+  "limits": [
+    "Suites overlap; counts are not summed.",
+    "Final application/worker images are not yet built or qualified at this source checkpoint; the clean candidate-base scan cannot qualify assembled images.",
+    "The readonly prototype is not supervised queue/storage/browser qualification. Initial stdin and symlink-transport fixture corrections remain recorded.",
+    "Previous ecdb2cc physical fixture/content/guardian passes remain tied to that source; its221HIGH findings remain blocked.",
+    "Manual scoped verification is not security certification, source/model-rights clearance, field accuracy or production authorization.",
+    "Julia package SBOM inventory does not establish Julia-package vulnerability coverage. Auxiliary services and operating/load/restore acceptance remain distinct gates."
+  ]
+}

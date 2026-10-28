@@ -325,12 +325,23 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(compose, /stop_grace_period: 30s/, "The application needs a bounded window to publish drain state before termination.")
   assert.match(compose, /PILOT_APP_DRAIN_MS: "20000"/, "The application drain interval must remain shorter than its container stop grace period.")
   assert.match(compose, /api\/pilot\/health/, "The application container must use dependency-aware readiness.")
-  assert.match(dockerfile, /USER app/)
+  assert.match(dockerfile, /USER 10001:10001/)
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
   assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
   for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.doesNotMatch(source, /^# syntax=/m, "Pilot builds must use the bundled BuildKit frontend instead of pulling one at build time.")
   }
+  const runtimePin = /^ARG RUNTIME_IMAGE=(gcr\.io\/distroless\/cc-debian13:nonroot@sha256:[a-f0-9]{64})$/m.exec(dockerfile)
+  assert.ok(runtimePin, "The minimal runtime must have a complete immutable reference.")
+  assert.ok(compose.includes(`RUNTIME_IMAGE: \${PILOT_RUNTIME_BASE_IMAGE:-${runtimePin[1]}}`), "Compose must preserve the exact shared runtime base pin.")
+  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+    assert.ok(source.includes(`ARG RUNTIME_IMAGE=${runtimePin[1]}`), "All application and worker images must share the same minimal glibc base.")
+    const finalStage = source.split(/^FROM /m).at(-1)!
+    assert.ok(finalStage.startsWith("${RUNTIME_IMAGE}"), "Build toolchains must stay outside the final runtime stage.")
+    assert.doesNotMatch(finalStage, /^RUN /m, "Final stages must copy prepared runtime bytes without reintroducing OS acquisition tools.")
+    assert.match(finalStage, /USER 10001:10001/, "Every application/worker final image must use its explicit non-root identity.")
+  }
+  assert.match(compose, /entrypoint: \[node, scripts\/initialize-pilot-volumes\.mjs\]/, "Volume initialization must work without a deployed shell.")
   assert.match(imageBuilder, /PILOT_BUILD_ATTEMPTS:-3/, "The release build must retry transient registry failures with a bounded default.")
   assert.match(imageBuilder, /attempts > 10/, "The release build retry count must remain bounded.")
   assert.match(imageBuilder, /PILOT_TWIN_OIDC_CLIENT_ID:-pilot-build/, "Image construction must not require a live IdP client registration just to interpolate Compose.")
@@ -375,7 +386,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   for (const source of [nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
     assert.doesNotMatch(source, /COPY --chown=10001:10001 \. \./, "Worker images must use an explicit runtime allowlist.")
   }
-  assert.match(nodeDockerfile, /COPY --chown=10001:10001 deploy\/pilot\/workers\/package\.json/, "The non-root Node worker must be able to read package metadata.")
+  assert.match(nodeDockerfile, /cp \/context\/deploy\/pilot\/workers\/package\.json/, "The Node payload must select its locked package metadata explicitly.")
+  assert.match(nodeDockerfile, /chown -R 10001:10001 \/app; chmod -R a=rX \/app/, "Both supervisor and executor identities must be able to read the prepared Node payload.")
   assert.match(pythonDockerfile, /cp \/context\/deploy\/pilot\/workers\/package\.json/, "The non-root Python worker must be able to read package metadata.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot:\/tmp\/julia-depot/, "Julia must load immutable precompiled packages before using writable scratch space.")
   assert.match(juliaDockerfile, /JULIA_DEPOT_PATH=\/opt\/julia-depot julia --project=\/app\/julia/, "Julia dependencies must be installed in the persistent image depot.")

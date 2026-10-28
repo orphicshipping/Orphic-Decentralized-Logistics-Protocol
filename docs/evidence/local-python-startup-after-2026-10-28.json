@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.python-usersite-forced-environment-review.v1",
+  "sourceFile": "src/pilot/node-kernel-process.ts",
+  "sourceSha256": "d06972f8db920c0a3bdf6add5dee5dda402147dbffe45c1c28f0d3c19c41281a",
+  "explicitUnprotectedControl": {
+    "version": "3.12.14",
+    "flag": null,
+    "noUserSite": 0
+  },
+  "explicitUnprotectedControlLoadedPrivateStartup": true,
+  "actualEnvironmentCases": [
+    {
+      "inherited": "",
+      "output": {
+        "version": "3.12.14",
+        "flag": "1",
+        "noUserSite": 1
+      },
+      "privateUserCustomizeLoaded": false,
+      "tsxCacheDisabled": "1"
+    },
+    {
+      "inherited": "0",
+      "output": {
+        "version": "3.12.14",
+        "flag": "1",
+        "noUserSite": 1
+      },
+      "privateUserCustomizeLoaded": false,
+      "tsxCacheDisabled": "1"
+    },
+    {
+      "inherited": "1",
+      "output": {
+        "version": "3.12.14",
+        "flag": "1",
+        "noUserSite": 1
+      },
+      "privateUserCustomizeLoaded": false,
+      "tsxCacheDisabled": "1"
+    }
+  ],
+  "result": "passed",
+  "limits": [
+    "Exact transpiled production environment helper with isolated hostPython startup; not final container/guardian execution.",
+    "Only private temporary HOME and harmless startup marker were used; no realuser HOME,source changes,shared services or network."
+  ]
+}

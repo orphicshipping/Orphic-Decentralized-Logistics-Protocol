@@ -172,7 +172,7 @@ export async function runTerminableJsonProcess(input: {
 }
 
 function isolatedKernelEnvironment(): NodeJS.ProcessEnv {
-  const environment: NodeJS.ProcessEnv = { NODE_ENV: "production" }
+  const environment: NodeJS.ProcessEnv = { NODE_ENV: "production", PYTHONNOUSERSITE: "1", TSX_DISABLE_CACHE: "1" }
   for (const name of ["PATH", "HOME", "LANG", "LC_ALL", "TZ", "TMPDIR", "JULIA_DEPOT_PATH", "PYTHONDONTWRITEBYTECODE"] as const) {
     const value = process.env[name]
     if (value != null) environment[name] = value

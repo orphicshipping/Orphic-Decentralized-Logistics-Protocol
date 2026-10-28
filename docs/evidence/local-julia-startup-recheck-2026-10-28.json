@@ -1,0 +1,21 @@
+{
+  "contract": "orphic.julia-startup-flag-review.v1",
+  "sourceFile": "src/pilot/runtime-handlers.ts",
+  "sourceSha256": "87149879fd3b6dc0fa9c041fc58971b3a64c7a1fe0833ad8be709d8f1d294798",
+  "fixedCommandAlreadyUsesStartupFileNo": true,
+  "currentFlagProtectedControl": {
+    "version": "1.13.2",
+    "benignUserStartupLoaded": false,
+    "exitCode": 0
+  },
+  "explicitStartupEnabledControl": {
+    "version": "1.13.2",
+    "benignUserStartupLoaded": true,
+    "exitCode": 0
+  },
+  "finding": "No new Julia startup-file defect: the existing fixed native command already suppresses startup loading.",
+  "limits": [
+    "Isolated installed hostJulia1.13.2 startup-flag check,not final image/native method qualification.",
+    "Private temporary HOME,depot,project and benign marker only; no actualuser HOME,source files,services or network accessed."
+  ]
+}

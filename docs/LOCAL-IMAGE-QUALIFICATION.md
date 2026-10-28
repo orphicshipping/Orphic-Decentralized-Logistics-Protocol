@@ -8,6 +8,20 @@ The six images built from clean commit `6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50
 
 Only these six generated rejected images and unused regenerable build cache were retired to recover local disk space. Service volumes, the source repository and retained host fixtures were preserved. The original image lock now correctly cannot pass availability checks.
 
+## Executed `ecdb2cc` checkpoint
+
+All six images built from clean commit `ecdb2cc122effc482d92085b9c84f9d7865f9aa2`. Their exact source/image/service gate and content checks passed. All **99 method fixtures ran successfully at UID 10002** (96 Node and one each Python/Rust/Julia), and all four packaged guardians passed success, cancellation and deadline descendant cleanup: 12 cases. These are physical image checks, distinct from the complete supervised browser/storage path.
+
+The pinned scanner still blocks release: **221 HIGH, zero CRITICAL** findings, distributed app 43 / Node 43 / Python 44 / Rust 43 / Julia 48 / twin 0. Remaining findings are in Debian OS packages; the runtime npm findings were removed. Julia has one fixable system Brotli finding, while the repeated utility-package findings have no fixed version recorded by that scan. The complete [physical checkpoint](evidence/local-images-ecdb2cc-qualification.json) retains the exact identities, original reports' hashes and bounded passes. No full-stack browser pass is recorded for this image set.
+
+The next source candidate keeps the existing glibc Node/Python/Julia versions and uses one pinned, non-debug distroless Debian CC base. Its **actual base-only scan** found zero HIGH/CRITICAL findings across 14 declared Debian packages. This does not qualify an assembled application image. An Alpine investigation found no official musl release for Julia 1.13.2, so the project does not invent an Alpine Julia pin or mix the two ABIs.
+
+The minimal candidate uses direct Node volume initialization and final-image probes instead of shipping a shell. Python's builder selects the fixed noninteractive provider, preserves its exact dependency bytes, copies genuinely needed missing shared libraries with their Debian package inventory and leaves base libraries intact. Its five transitive dependencies are locked to official wheel SHA-256 values for CPython 3.12 on Linux AMD64. This is the local qualification target; other Python versions/architectures require separate wheel and native qualification. The current scanner inventories Julia packages but cannot scan their vulnerabilities; native library and model qualification remain explicit limits.
+
+Independent preparation checks passed: 42 native/supervision/PostgreSQL checks with zero skips, 15 Python checks, backend TypeScript and full ESLint. The actual Python assembly retained 836 files, seven missing shared libraries with their package inventory, and seven original copyright notices. A controlled read-only merged-filesystem prototype executed Node 22.23.4, Python 3.12.16/Pydantic 2.13.4 and the original STAC provider as UID 10002; its file/link/notice and package-inventory probes also passed. [Source qualification](evidence/local-minimal-runtime-source-verification-2026-10-28.json) records these layers separately. Final assembled images still need rebuilding and qualification.
+
+The same review closed two persistent-scratch execution paths. Guarded processes force `PYTHONNOUSERSITE=1` and `TSX_DISABLE_CACHE=1`, and worker images disable the compiler cache before their own loader startup. Actual harmless Python startup and poisoned-tsx-cache controls reproduce the previous behavior and demonstrate the fixes. Julia's existing `--startup-file=no` was independently rechecked and retained.
+
 ## Source corrections
 
 | Area | Correction | Executed source check / remaining gate |

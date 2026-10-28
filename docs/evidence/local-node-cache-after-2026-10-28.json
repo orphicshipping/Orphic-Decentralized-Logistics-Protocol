@@ -1,0 +1,34 @@
+{
+  "contract": "orphic.tsx-residual-cache-regression-review.v1",
+  "sourceFile": "src/pilot/node-kernel-process.ts",
+  "sourceSha256": "d06972f8db920c0a3bdf6add5dee5dda402147dbffe45c1c28f0d3c19c41281a",
+  "nodeVersion": "24.19.0",
+  "tsxVersion": "4.23.15",
+  "configuredCacheDisabled": "1",
+  "filteredCacheDisabled": "1",
+  "explicitUnsafeControlStartup": {
+    "value": "ORPHIC_SOURCE_BYTES_PROBE_20261028",
+    "disabled": null
+  },
+  "modifiedPrivateCacheEntries": 1,
+  "cacheFileName": "17931-ede2446feed61e5ed1b58807a29ed3872cf003a8",
+  "explicitUnsafeControlWithUnchangedSource": {
+    "value": "ORPHIC_RESIDUAL_CACHE_PROBE_20261028",
+    "disabled": null
+  },
+  "actualKernelEnvironmentStartup": {
+    "value": "ORPHIC_SOURCE_BYTES_PROBE_20261028",
+    "disabled": "1"
+  },
+  "forcedDisabledControl": {
+    "value": "ORPHIC_SOURCE_BYTES_PROBE_20261028",
+    "disabled": "1"
+  },
+  "isolatedEnvRejectsResidualCache": true,
+  "sourceUnchanged": true,
+  "sourceDigest": "482fbb118f8dc84f1c755661151e131fbf6c4349c6f95c1728ef20605dce1875",
+  "limits": [
+    "Host Node with installed tsx and exact transpiled isolated environment helper; not a final container or guardian execution.",
+    "The negative control deliberately enables disk caching. Only one private temporary probe/cache changes; source repository/shared caches/services/secrets remain untouched."
+  ]
+}

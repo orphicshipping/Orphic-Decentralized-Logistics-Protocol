@@ -1,0 +1,256 @@
+{
+  "contract": "orphic.minimal-glibc-packaging-independent-review.v2",
+  "generatedAt": "2026-10-28T01:24:24.424215+00:00",
+  "reviewer": "/root/release_checkpoint_review",
+  "baselineCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+  "sourceState": "Current C packaging/runtime-isolation source; hashes bind the reviewed bytes. Actual final images remain unqualified by this independent review.",
+  "scope": "Shared shell-free minimal GNU runtime packaging,Node/Python/Rust/Julia launch paths,UID10001supervisor/UID10002kernel readability,typed content/package inventory gates,Node volume initialization and selected Python prefix/ELF library closure. Adjacent kernel environment startup/cache findings were reviewed and repaired by root.",
+  "actions": "Read-only repository review plus isolated existing tests and private harmless startup/cache probes. No source edits,Docker operations,shared database,external deployment or native compilation by reviewer. Existing exact-source/binary host guardian reused for two guarded regressions.",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/Dockerfile",
+      "sha256": "2ac1b24ff912ee0e20489ce5836521828197b37aa0c2bc87edfa3f53b1fd027e"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node",
+      "sha256": "9e2360be700a068990f9c5a8cd40a8ec70ab07ad036e3119881e6a301a1b56b7"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.python",
+      "sha256": "e236f41d654ac2378630f5aa64dfec65222069901c52c7726e25a259377990c1"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.rust",
+      "sha256": "bcc4b14e59860b96a00af5c7b877856b6d258e76ec00a622895281bafe709091"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.julia",
+      "sha256": "f5c94b1f6ae63857e1b7a93ec2aac26da68fbe099f62805bd8e88b634c5d9a14"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "sha256": "b0296fb1edcdb19ff10a108749c844d1afe494004d3ae0e91907016fa44c0f33"
+    },
+    {
+      "path": "platform/industrial-data-platform/python/requirements.txt",
+      "sha256": "a30d22016e93af97a31e73dbd0c1f06c2e2751feee78324c2fc9c2589f86a352"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "sha256": "c99dea33d6fe56008a93f4789eb89b960c2e5472c94276e00e1ddc608f0d4929"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/initialize-pilot-volumes.mjs",
+      "sha256": "f0974e0e0d024ef5e5c07a9a18e1a2c335750b1e6d3ab42108e9bbffc203ca3e"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/pilot-volume-init.test.ts",
+      "sha256": "376734154e5dec44e63d06fc7dad8cdeda938ed968cf2281ff02857f442eeb14"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/prepare-pilot-python-runtime.py",
+      "sha256": "0ff663067248590d560aad37f2a7f204a001339467bb24ac9fd0c718dfc720ae"
+    },
+    {
+      "path": "platform/industrial-data-platform/python/tests/test_runtime_bundle.py",
+      "sha256": "01e3f7d9f9f8827d61ed195332ddda49bcc5f4270d667341697085ec45a9a650"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/node-kernel-process.ts",
+      "sha256": "d06972f8db920c0a3bdf6add5dee5dda402147dbffe45c1c28f0d3c19c41281a"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/runtime-handlers.ts",
+      "sha256": "87149879fd3b6dc0fa9c041fc58971b3a64c7a1fe0833ad8be709d8f1d294798"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/python-runtime-isolation.test.ts",
+      "sha256": "78e082644cf16c67c6c0e1ed3fddbda1cb5d0272cdd1e5abf43e26f100d728e1"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/node-runtime-cache-isolation.test.ts",
+      "sha256": "5e1dfb0550997971a8f9370e52573cf3d5a90c507bd62d32c027741ecc8154cb"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/pilot.test.ts",
+      "sha256": "c61f46758a8cd741459b4103b48cf27d8e010c2cbaa59137ff5b7ea2d8ebb7da"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/worker-supervision.test.ts",
+      "sha256": "1e354d5f7c4d5dfc1c9eac2b79bacf39a2881577f674b810aa25d6ce958a3c97"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RGC01",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "fixed-and-independently-rechecked",
+      "location": "src/pilot/node-kernel-process.ts:175",
+      "issue": "Image PYTHONNOUSERSITE=1 was dropped by the isolated environment whitelist,allowing usercustomize imports from persistent writable HOME between Python jobs.",
+      "reproduction": "Private HOME/user-site harmless startup marker loaded with pre-fix filtered environment (noUserSite0); intended configuredflag1 control suppressed it.",
+      "repair": "Fixed isolated environment forcesPYTHONNOUSERSITE1 independently of caller environment.",
+      "verification": "Actual guarded Python regression passes; independent exact-helper hostPython3.12.14 probes cover inherited empty,0,1 and refuse startup code each time."
+    },
+    {
+      "id": "RGC02",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "fixed-and-independently-rechecked",
+      "location": "src/pilot/node-kernel-process.ts:175 and final imageENV",
+      "issue": "Mutable tsx disk cache could supply changed compiled code for unchanged source on a subsequent process; isolated environment discarded intended cache-disable flag. Threat assumes a child can write its own private/shared-byUID cache; no remote input code-execution claim.",
+      "reproduction": "tsx4.23.15 private TMPDIR negative control reused a modified cached.code field,emitting a poisoned marker while original TypeScript SHA stayed identical.",
+      "repair": "Fixed isolated environment forcesTSX_DISABLE_CACHE1; all five application/worker imageENV declarations set it before loader startup.",
+      "verification": "Actual guarded Node regression passes; independent persistent driver proves unsafe-cache control executes changed code while current forced environment ignores that same poisoned cache."
+    }
+  ],
+  "additionalQualification": [
+    {
+      "name": "Julia startup control",
+      "result": "Existing runtime command already uses --startup-file=no; hostJulia1.13.2 private depot marker is suppressed. Explicit enabled control loads it. No new Julia startup defect asserted."
+    },
+    {
+      "name": "Python assembler known actual-source failures",
+      "result": "Author corrected legitimate $ORIGIN/../lib resolution while preserving rooted symlink qualification,and omitted unused native/pure GUI modules rather than accepting unresolved libraries. Independently read fixes and reran11assembler+2STAC tests. Author actual assembly evidence identifies829retained files and7copiedlibraries/packages; final image execution still open."
+    },
+    {
+      "name": "Base-only candidate scan",
+      "result": "Read root-generated pinned Trivy report for exact cc-debian13 index3ee00291...,imageID75139c0d...;14OSpackages,0HIGH,0CRITICAL. This is not a scan of assembled C application or worker images.",
+      "reportSha256": "688eeb9cb3bdd6603ffd8a0ea5d02d0dd787a71fe7cdcb0804568c1459b9cb53"
+    },
+    {
+      "name": "Final source notices and all-prefix content guard",
+      "result": "All5application/worker Dockerfiles retain original Node LICENSE; selectedPython helper copies exact7DebianDSO copyright documents with source/runtime paths+SHA and refuses missing/escaping notices. Image content verifier requires NodeLICENSE/Pythonmanifest and verifies every retained prefix file/link+notice at UID10002. Independent15Python tests and11embedded-production-validator mutation/inventory checks pass. Actual notice-added final images were not executed in this review."
+    },
+    {
+      "name": "Reported preliminary CC prototype execution",
+      "source": "/tmp/orphic-python-runtime-probe/cc-execution-proof.json",
+      "result": "Root proof records3real readonly file-mountedCC Node22/Python3.12/STAC cases atUID10002 for the pre-notice72c07fbc payload. This is retained as limited prequalification,not evidence that notice-added final assembledimages or queued/browser service path passed."
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --import tsx --test tests/pilot-volume-init.test.ts tests/pilot.test.ts tests/python-runtime-isolation.test.ts tests/node-runtime-cache-isolation.test.ts",
+      "environment": "PILOT_PROCESS_GUARDIAN_BIN points to preexisting exact-source/hash-verified host artifact; no compiler invoked; TSX_DISABLE_CACHE1",
+      "exitCode": 0,
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-minimal-glibc-independent-node-tests.log"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s python/tests -p test_*.py",
+      "exitCode": 0,
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Fresh final helper/tests0ff663.../01e3f7... suite; includes2STAC and13assembler cases."
+    },
+    {
+      "command": "node --check scripts/initialize-pilot-volumes.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "node /tmp/orphic-tsx-residual-cache-repro.mjs /tmp/orphic-tsx-residual-cache-regression-review.json",
+      "exitCode": 0,
+      "result": "Private cache negative and forced-isolation positive controls pass; source unchanged"
+    },
+    {
+      "command": "Exact-helper isolated Python startup and existing Julia startup-file controls",
+      "exitCode": 0,
+      "result": "Unprotected controls load marker; final Python/Julia protected controls do not"
+    },
+    {
+      "command": "Isolated actual embedded verifyPythonRuntimeBundle/verifyPackageInventory production programs with file/link/copyright/path/package mutations",
+      "exitCode": 0,
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "output": "/tmp/orphic-minimal-glibc-content-validator-review.json",
+      "limits": "No Docker;UID10002argument checked at invocation seam. Actual previously extracted publicCC status data used only for readonly package-parser positive fixture."
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "scope": "Fresh final notice/content delta."
+    },
+    {
+      "command": "Review worker-supervision journal-init assertions",
+      "result": "Source-only: fixedNodeinitializer command plus ownership/mode semantics retained. Root reports42test PG-enabled regression pass; no PGtest rerun by independentreviewer."
+    }
+  ],
+  "verdict": {
+    "scopedSourceReview": "No unresolved material finding in the final reviewed packaging/runtime-isolation source. Both confirmed findings are fixed and independently rechecked.",
+    "wholeRelease": "partial",
+    "reason": "The exact assembled C images have not yet been built/run/scanned by this review. Source checks and base-only scan cannot establish finalABI/native/UID10002/runtime behavior or full-stackTLS/OIDCcookie/worker/outbox/recovery performance."
+  },
+  "limits": [
+    "Not a certified,exhaustive or blanket security assessment.",
+    "Source paths,providerversions,CA/PATH configuration,usrmerge resolution and truthful statusd additions were inspected; actual finalELF dependency closure and Julia depot behavior require final image execution.",
+    "No current B evidence was relabelled as C; B remains blocked by its retained221HIGH findings.",
+    "No final image sizing/0vulnerability/zero-failure/commercial/field-model/physical authority claim follows from this scoped review.",
+    "Previous19Node startup/init/deployment checks remain separately recorded and their unchanged runtime/init code hashes are preserved;11new content-guard checks and15fresh Python checks are overlapping suites,not a claimed full-system test count."
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/orphic-python-usersite-environment-reproduction.json",
+      "sha256": "b1b79ab8810bcb64886dde31131a4f7030bafae118a1da93cee0140fc8577401"
+    },
+    {
+      "path": "/tmp/orphic-python-usersite-fixed-review.json",
+      "sha256": "da5d4646a18d1b7a594eb855dc7dc81793c3291e78cb3de1ac8c84fd4ad52220"
+    },
+    {
+      "path": "/tmp/orphic-tsx-residual-cache-review.json",
+      "sha256": "d26430d44bd658e7dcee55e2769a2a73821911d45dd39287d1e34f6254c9792c"
+    },
+    {
+      "path": "/tmp/orphic-tsx-residual-cache-regression-review.json",
+      "sha256": "c1f56bde17763facdc1b010797e5089a82f044d1436a4a5ceb69e8bca1cb3100"
+    },
+    {
+      "path": "/tmp/orphic-tsx-residual-cache-repro.mjs",
+      "sha256": "c2110742d269a3467b92cd5942cbdb58ec01acfae43776e9dca8c3aeba69d9a0"
+    },
+    {
+      "path": "/tmp/orphic-julia-startup-flag-review.json",
+      "sha256": "8a6984caaa1ea90abdbd7a5ac51fd2e4fbf776c31a525ec4b263f4cf0795451e"
+    },
+    {
+      "path": "/tmp/orphic-minimal-glibc-independent-node-tests.log",
+      "sha256": "636091a26762fb1693082b0835641735c859399ea7bf6d1f3d2a0cb910c9d9fb"
+    },
+    {
+      "path": "/tmp/orphic-minimal-glibc-independent-guardian-binding.json",
+      "sha256": "0d9968e2ab8c297a677959549acf1d711ddad255dfdf198f0250f11148bef2b2"
+    },
+    {
+      "path": "/tmp/orphic-distroless-candidate/vulnerabilities.json",
+      "sha256": "688eeb9cb3bdd6603ffd8a0ea5d02d0dd787a71fe7cdcb0804568c1459b9cb53"
+    },
+    {
+      "path": "/tmp/orphic-python-runtime-copyright-verification.json",
+      "sha256": "8da0606cf49a430942f8184d940bba662f2714c5f4e408141183a68f4dee7f3b"
+    },
+    {
+      "path": "/tmp/orphic-minimal-glibc-content-validator-review.json",
+      "sha256": "afb9f103848b9e6a8767872933cc26f7ba813c329f89d3c17a33147b08c9c347"
+    },
+    {
+      "path": "/tmp/orphic-python-runtime-probe/cc-execution-proof.json",
+      "sha256": "361817547eaeea7bb37971b21422bb8e42d80a3aae1c8ad26a014eebc6400680"
+    }
+  ],
+  "supersedes": {
+    "path": "/tmp/orphic-minimal-glibc-packaging-independent-review.json",
+    "sha256": "6aa02922a509d36bd7bcb10ec7a46fa325fccd06d612eb2df067056b1900af41",
+    "reason": "Final original notice retention and whole-prefix content validation delta."
+  }
+}

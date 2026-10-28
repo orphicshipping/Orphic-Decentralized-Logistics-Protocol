@@ -1,0 +1,181 @@
+{
+  "contract": "orphic.physical-image-checkpoint.v1",
+  "generatedAt": "2026-10-28T00:54:34.838763+00:00",
+  "sourceCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+  "imageLock": {
+    "contract": "pilot.image-lock.v1",
+    "release": "local-ecdb2cc",
+    "generatedAt": "2026-10-28T00:16:46.744Z",
+    "source": {
+      "commit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+      "dirty": false
+    },
+    "images": {
+      "app": "sha256:5be9a0915c1c4dd8aa125f22219c38dbb8100cde583c57aa26aee7b4628f382a",
+      "node": "sha256:738b216845838479810c122c2b70104559107db39510c1fadd7d8a72a90bfb0b",
+      "python": "sha256:843f61f7f4c04d08a8a4d4b63359a3894ebd5dc55cf585d03c38b9ef294218db",
+      "rust": "sha256:91f486161622eff23828dd22736ec991b909e030d2bd59b343abdcd2f2814f43",
+      "julia": "sha256:dafc9ac4a5a1f9f9b505c9959a7f4096b9f412b55b12a2722998be532d0655e5",
+      "twin": "sha256:68da2b60ccbba6b1666704b002316075719545b9badc090a688926fa6da60e84"
+    }
+  },
+  "result": "blocked-security",
+  "imageContent": "passed-all-six",
+  "runtimeUid": 10002,
+  "runtimeMethods": 99,
+  "packagedGuardianCases": 12,
+  "scan": {
+    "high": 221,
+    "critical": 0,
+    "images": [
+      {
+        "name": "app",
+        "image": "sha256:5be9a0915c1c4dd8aa125f22219c38dbb8100cde583c57aa26aee7b4628f382a",
+        "high": 43,
+        "critical": 0,
+        "vulnerabilityIds": [
+          "CVE-2025-69720",
+          "CVE-2026-16742",
+          "CVE-2026-54369",
+          "CVE-2026-76642",
+          "CVE-2026-78408",
+          "CVE-2026-78409",
+          "CVE-2026-78410",
+          "CVE-2026-9538"
+        ],
+        "vulnerabilityReportSha256": "f1a9d15a019d3e302fd719ca341270e02888dd9bcc0621106d3b3f1eec90acb5",
+        "sbomSha256": "d90d94be9dd2b4fbf66968ad20a24d3bd22ab6cc58c3135643b34c200343ced4"
+      },
+      {
+        "name": "node",
+        "image": "sha256:738b216845838479810c122c2b70104559107db39510c1fadd7d8a72a90bfb0b",
+        "high": 43,
+        "critical": 0,
+        "vulnerabilityIds": [
+          "CVE-2025-69720",
+          "CVE-2026-16742",
+          "CVE-2026-54369",
+          "CVE-2026-76642",
+          "CVE-2026-78408",
+          "CVE-2026-78409",
+          "CVE-2026-78410",
+          "CVE-2026-9538"
+        ],
+        "vulnerabilityReportSha256": "0765dab27c79ede09b683623fec79d0cd78edb091908b6770ab4c5c846f4d5d1",
+        "sbomSha256": "cf5ba3ad36e2cf9afcbeff3d81a4d32df6883111f9082337ca32d9bfb44287e8"
+      },
+      {
+        "name": "python",
+        "image": "sha256:843f61f7f4c04d08a8a4d4b63359a3894ebd5dc55cf585d03c38b9ef294218db",
+        "high": 44,
+        "critical": 0,
+        "vulnerabilityIds": [
+          "CVE-2025-69720",
+          "CVE-2026-16742",
+          "CVE-2026-54369",
+          "CVE-2026-76642",
+          "CVE-2026-78408",
+          "CVE-2026-78409",
+          "CVE-2026-78410",
+          "CVE-2026-9538"
+        ],
+        "vulnerabilityReportSha256": "308116dabe0173aaa722d60ab4c4e7509af19a1566ff5662e6e204b2b7dabd87",
+        "sbomSha256": "a8858a9ed0ef85bd60b0fb06f5856b4ea4778be513650355820841ccb18e5393"
+      },
+      {
+        "name": "rust",
+        "image": "sha256:91f486161622eff23828dd22736ec991b909e030d2bd59b343abdcd2f2814f43",
+        "high": 43,
+        "critical": 0,
+        "vulnerabilityIds": [
+          "CVE-2025-69720",
+          "CVE-2026-16742",
+          "CVE-2026-54369",
+          "CVE-2026-76642",
+          "CVE-2026-78408",
+          "CVE-2026-78409",
+          "CVE-2026-78410",
+          "CVE-2026-9538"
+        ],
+        "vulnerabilityReportSha256": "a7d7cf21e98fc6cfba047b5cdd3048b9224747e20a69b84a8aee689ecb0bed62",
+        "sbomSha256": "38aa5dc30beeef82a3ecf8d6e05dea5092c33972d78d4ccc6549022aa9174930"
+      },
+      {
+        "name": "julia",
+        "image": "sha256:dafc9ac4a5a1f9f9b505c9959a7f4096b9f412b55b12a2722998be532d0655e5",
+        "high": 48,
+        "critical": 0,
+        "vulnerabilityIds": [
+          "CVE-2025-69720",
+          "CVE-2026-111497",
+          "CVE-2026-12064",
+          "CVE-2026-16742",
+          "CVE-2026-54369",
+          "CVE-2026-76642",
+          "CVE-2026-78408",
+          "CVE-2026-78409",
+          "CVE-2026-78410",
+          "CVE-2026-8458",
+          "CVE-2026-9538"
+        ],
+        "vulnerabilityReportSha256": "ead39df16adf2ee182dde3c2641a77218603c1b714895d162754ac8bbd054bee",
+        "sbomSha256": "4b344a4211f00f7f9cbba19011c1b179f87648e61969b159f7c07b02f635765e"
+      },
+      {
+        "name": "twin",
+        "image": "sha256:68da2b60ccbba6b1666704b002316075719545b9badc090a688926fa6da60e84",
+        "high": 0,
+        "critical": 0,
+        "vulnerabilityIds": [],
+        "vulnerabilityReportSha256": "f77793366f78516db8bd15f189c465c3afe78bb6d974d64d684cb7cb3be14c75",
+        "sbomSha256": "bcbc7e5dd4b27323355f6d5cd08d5669f90c223e4e768495a100164927899501"
+      }
+    ]
+  },
+  "fullStackBrowser": "not executed for this image set; capacity and security gates unresolved",
+  "sourceIntactAfterChecks": true,
+  "evidenceSha256": {
+    "local-images-ecdb2cc-content.json": "a04d1fda88e0b44c5748c95afa8c185443343fd3c3e63f183f891767166989d5",
+    "local-images-ecdb2cc-runtime.json": "3dc7dc466dc9452a2bdfa3587f1306322c1fe99d59915dd0ece821518276daeb",
+    "local-images-ecdb2cc-guardians.json": "d54ffaade01960ccab6cbcc6e1a5318defa01d893bb620814512d52ad25f0593",
+    "local-images-ecdb2cc-scan.json": "529ce03fa3ed962542a91c50b65bdba0b29bb767f4835985b72ce9c08f8f2c6e",
+    "local-distroless-base-research-2026-10-28.json": "d4cf26584389e48beb67e1a65d947a7139e7623ab4cf6332e721a45e7f2f487d",
+    "local-python-wheel-lock-2026-10-28.json": "51f8983f17efb8383f4eff2dd9948a9f87bc7bbc8c01355f2b157c481043a047"
+  },
+  "rawReportSha256": {
+    "app.cdx.json": "d90d94be9dd2b4fbf66968ad20a24d3bd22ab6cc58c3135643b34c200343ced4",
+    "app.vulnerabilities.json": "f1a9d15a019d3e302fd719ca341270e02888dd9bcc0621106d3b3f1eec90acb5",
+    "julia.cdx.json": "4b344a4211f00f7f9cbba19011c1b179f87648e61969b159f7c07b02f635765e",
+    "julia.vulnerabilities.json": "ead39df16adf2ee182dde3c2641a77218603c1b714895d162754ac8bbd054bee",
+    "node.cdx.json": "cf5ba3ad36e2cf9afcbeff3d81a4d32df6883111f9082337ca32d9bfb44287e8",
+    "node.vulnerabilities.json": "0765dab27c79ede09b683623fec79d0cd78edb091908b6770ab4c5c846f4d5d1",
+    "python.cdx.json": "a8858a9ed0ef85bd60b0fb06f5856b4ea4778be513650355820841ccb18e5393",
+    "python.vulnerabilities.json": "308116dabe0173aaa722d60ab4c4e7509af19a1566ff5662e6e204b2b7dabd87",
+    "rust.cdx.json": "38aa5dc30beeef82a3ecf8d6e05dea5092c33972d78d4ccc6549022aa9174930",
+    "rust.vulnerabilities.json": "a7d7cf21e98fc6cfba047b5cdd3048b9224747e20a69b84a8aee689ecb0bed62",
+    "twin.cdx.json": "bcbc7e5dd4b27323355f6d5cd08d5669f90c223e4e768495a100164927899501",
+    "twin.vulnerabilities.json": "f77793366f78516db8bd15f189c465c3afe78bb6d974d64d684cb7cb3be14c75"
+  },
+  "logSha256": {
+    "orphic-release-ecdb2cc-build.log": "52efe9741e685688a12b348c3ccddd0cca2d51affadfd1c1733cfc21b8f40bf7",
+    "orphic-release-ecdb2cc-preflight.json": "f3b41e6a7944cb0b27101247b92b1c22472f66ebd2e80a7191f5f7018f985707",
+    "orphic-release-ecdb2cc-content.log": "392daf8a02e2ac57e77644a0600fbb595fb1eb689b515ad0f1f81ddd206b142c",
+    "orphic-release-ecdb2cc-runtime.log": "949c004ba0b9bcd063ad5cc0676b0fc319d5f55051774b902b74352d6b6de074",
+    "orphic-release-ecdb2cc-scan.log": "22fe0f933db376440cfa48f615557fa6dc4f595a3a464dcbeb93eecc2e28964c"
+  },
+  "nextSourceCandidate": {
+    "base": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+    "actualBaseHigh": 0,
+    "actualBaseCritical": 0,
+    "actualBasePackages": 14,
+    "baseReportSha256": "688eeb9cb3bdd6603ffd8a0ea5d02d0dd787a71fe7cdcb0804568c1459b9cb53",
+    "finalImages": "source preparation/review only; not yet built or executed"
+  },
+  "limits": [
+    "Full CLI fixture execution is distinct from real composed supervisor/storage/browser execution.",
+    "No final-image scan pass is inferred from the clean minimal base.",
+    "Pinned Trivy records Julia package SBOMs but does not scan Julia packages for vulnerabilities; bundled scientific library coverage and model fitness remain separate.",
+    "The original 221 HIGH findings are retained without severity suppression, unpatched waivers or package-metadata removal.",
+    "Only generated image/build caches and host tool/dependency caches were retired or relocated. No running service or data volume was removed."
+  ]
+}

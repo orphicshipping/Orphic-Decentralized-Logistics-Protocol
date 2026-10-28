@@ -1,6 +1,8 @@
 ARG NODE_IMAGE=node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
 ARG PYTHON_IMAGE=python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e
 ARG RUST_IMAGE=rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
+FROM ${RUNTIME_IMAGE} AS runtime-base
 FROM ${NODE_IMAGE} AS node
 FROM ${RUST_IMAGE} AS guardian
 RUN --mount=type=bind,source=native,target=/guardian-src,ro \
@@ -18,6 +20,7 @@ ARG NO_PROXY
 RUN --mount=type=bind,source=.,target=/context,ro \
     --mount=from=node,source=/usr/local,target=/node-local,ro \
     --mount=from=guardian,source=/guardian,target=/guardian,ro \
+    --mount=from=runtime-base,source=/,target=/runtime-base,ro \
     --mount=type=cache,target=/root/.cache/pip \
     --mount=type=cache,target=/root/.npm,sharing=locked \
     --mount=type=secret,id=proxy_ca,required=false \
@@ -26,21 +29,25 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     cp -a /node-local/. /usr/local/; \
     mkdir -p /app/scripts /app/rust /app/bin; \
     cp /context/deploy/pilot/workers/package.json /context/deploy/pilot/workers/package-lock.json /context/python/requirements.txt /app/; \
-    pip install --no-cache-dir -r /app/requirements.txt; \
+    pip install --no-cache-dir --only-binary=:all: --require-hashes -r /app/requirements.txt; \
     npm ci --prefix /app --omit=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000 --maxsockets=4; \
     cp -R /context/src /context/python /context/julia /context/native /app/; \
     cp /guardian/* /app/bin/; \
     cp -R /context/rust/spatial-index /app/rust/; \
     cp /context/tsconfig.json /app/; \
     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /app/scripts/; \
-    groupadd --system --gid 10001 app; useradd --system --uid 10001 --gid app app; \
     chown -R 10001:10001 /app; \
     chmod -R a=rX /app; \
-    rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-*; \
-    rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg; \
-    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
+    if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi; \
+    python3 /context/scripts/prepare-pilot-python-runtime.py --runtime-base /runtime-base --output /runtime-rootfs; \
+    mkdir -p /runtime-rootfs/app /runtime-rootfs/usr/local/share/licenses/node; \
+    cp -a /app/. /runtime-rootfs/app/; \
+    cp /node-local/LICENSE /runtime-rootfs/usr/local/share/licenses/node/LICENSE; \
+    chmod 644 /runtime-rootfs/usr/local/share/licenses/node/LICENSE
 
+FROM ${RUNTIME_IMAGE}
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=python PYTHONDONTWRITEBYTECODE=1
-USER app
+COPY --from=payload /runtime-rootfs/ /
+ENV TSX_DISABLE_CACHE=1 HOME=/tmp PYTHONNOUSERSITE=1 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=python PYTHONDONTWRITEBYTECODE=1
+USER 10001:10001
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

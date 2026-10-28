@@ -1,0 +1,33 @@
+{
+  "contract": "orphic.python-runtime-cc-prototype.v1",
+  "generatedAt": "2026-10-28T01:09:53.295827+00:00",
+  "base": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+  "helperSha256": "72c07fbcfffc4e9a4fe094269974785d83d2282bb6365b485cd2a1feeb70ef7b",
+  "probeSha256": "6f1bd29c67e6ca8043978f206b35270312541697fc1556eaa9f4a7132436ced6",
+  "payloadManifestSha256": "c0e2e1bd24de3200eac2de97330ba948a42fa379b529cd2195c07baa3f0eb0a2",
+  "uid": 10002,
+  "checks": [
+    {
+      "case": "Node vendor binary ABI",
+      "result": "passed",
+      "outputSha256": "da73e8e13907848202e17ef9c541e62ee24cff4907a2f4668a13dd84974f0815"
+    },
+    {
+      "case": "Python vendor binary and fixed distributions",
+      "result": "passed",
+      "outputSha256": "516468c66b782d713e085598f3fa00c4655e3629746763dceae2c9ca71e4f172"
+    },
+    {
+      "case": "Original STAC provider on actual CC base",
+      "result": "passed",
+      "outputSha256": "4f9364938d7cc45fff3d0ae232677cc57669b8b2ca618594a2062780a90295a8"
+    }
+  ],
+  "result": "passed",
+  "harnessCorrections": [
+    "First STAC attempt omitted Docker stdin attachment; adding -i restores the original exact provider input. No provider code changed."
+  ],
+  "limits": [
+    "Controlled readonly file-mount ABI/provider prequalification, not final assembled-image or queued supervisor/storage/browser qualification."
+  ]
+}

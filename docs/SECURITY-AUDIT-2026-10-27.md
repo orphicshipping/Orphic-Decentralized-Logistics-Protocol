@@ -160,3 +160,14 @@ The only repository documents authored by this audit are its Markdown and JSON r
 The [machine-readable audit](SECURITY-AUDIT-2026-10-27.json) records baseline and follow-up file identities, exact commands, observed before/after facts, prerequisites and limits. Temporary reproduction scripts are session artifacts; the linked repository regressions provide durable rerun paths. Root owns fresh combined verification, runtime-image qualification and release evidence.
 
 No universal zero-vulnerability, complete mathematical correctness, field validity or production-release guarantee follows from these targeted checks.
+
+## Follow-up: runtime preparation, 28 October 2026
+
+Two additional scoped findings were reproduced while preparing minimal glibc images. Both require a child able to write its own persistent scratch space; neither demonstrates an anonymous API, tenant or network bypass.
+
+| Finding | Before | Correction and retained check |
+| --- | --- | --- |
+| Python user-site startup | The isolated environment omitted the configured user-site guard. A private `usercustomize.py` ran in a later Python process. | The isolated environment forces `PYTHONNOUSERSITE=1`, independent of inherited values. [Before](evidence/local-python-startup-before-2026-10-28.json), [after](evidence/local-python-startup-after-2026-10-28.json). |
+| Node compiler-cache custody | A later tsx process could execute modified private cached code while the retained `.ts` source bytes stayed unchanged. | Force `TSX_DISABLE_CACHE=1` in isolated children and at worker image startup. The guarded process ignores the same poisoned cache. [Before](evidence/local-node-cache-before-2026-10-28.json), [after](evidence/local-node-cache-after-2026-10-28.json). |
+
+The [existing Julia startup guard](evidence/local-julia-startup-recheck-2026-10-28.json) passed an independent positive/negative control. [Current source verification](evidence/local-minimal-runtime-source-verification-2026-10-28.json) links the scoped review and regressions. These manual reviews and local controls are not a security certification. New final images, complete supervision and browser/storage execution remain distinct qualification gates.

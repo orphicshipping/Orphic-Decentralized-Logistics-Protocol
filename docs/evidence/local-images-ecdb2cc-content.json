@@ -1,0 +1,311 @@
+{
+  "contract": "pilot.image-content.v1",
+  "generatedAt": "2026-10-28T00:21:00.137Z",
+  "release": "local-ecdb2cc",
+  "sourceCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+  "referencePattern": {
+    "repository": "orphicsystems/Notations-State-Ledger",
+    "commit": "4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec",
+    "script": "scripts/check-state-kernel-traces.mjs",
+    "adaptation": "forbidden-path and reverse-required-file checks over final container filesystems"
+  },
+  "images": [
+    {
+      "name": "app",
+      "image": "sha256:5be9a0915c1c4dd8aa125f22219c38dbb8100cde583c57aa26aee7b4628f382a",
+      "user": "app",
+      "topLevelEntries": [
+        ".next",
+        "julia",
+        "node_modules",
+        "package.json",
+        "public",
+        "python",
+        "runtime-bundle.json",
+        "rust",
+        "server.js",
+        "src"
+      ],
+      "topLevelDigest": "c9ef7f70077858cf3d21176d5e9910a9aabcd7f79d20bca8711c4a801c110449",
+      "requiredFiles": [
+        "/app/server.js",
+        "/app/package.json",
+        "/app/runtime-bundle.json",
+        "/app/.next/static",
+        "/app/public",
+        "/app/src/pilot/operations-compute.ts",
+        "/app/src/platform/control-protocol-systems.ts",
+        "/app/src/app/api/pilot/replay/route.ts",
+        "/app/src/app/api/pilot/acquire/route.ts",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/julia/corridor_delay.jl"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "kernelUidReadable": null,
+      "processGuardian": null,
+      "sourceBindings": {
+        "catalogMethods": 99,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "node",
+      "image": "sha256:738b216845838479810c122c2b70104559107db39510c1fadd7d8a72a90bfb0b",
+      "user": "app",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "6cc8ebe4831af9f17e4497e1d2276c7555b3fc123c282ef4f4d203b570e61408",
+      "requiredFiles": [
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/install-pilot.ts",
+        "/app/scripts/pilot-journal-snapshot.ts",
+        "/app/scripts/pilot-object-snapshot.ts",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-outbox-publisher.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/scripts/verify-r2-storage.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 96,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "python",
+      "image": "sha256:843f61f7f4c04d08a8a4d4b63359a3894ebd5dc55cf585d03c38b9ef294218db",
+      "user": "app",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "requirements.txt",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "b077c1233381acd8e0f0a258e52fe7f1bb9709d960e63303d4c32c8f5f89cd13",
+      "requiredFiles": [
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 1,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "rust",
+      "image": "sha256:91f486161622eff23828dd22736ec991b909e030d2bd59b343abdcd2f2814f43",
+      "user": "10001:10001",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "6cc8ebe4831af9f17e4497e1d2276c7555b3fc123c282ef4f4d203b570e61408",
+      "requiredFiles": [
+        "/app/bin/evidence-spatial-index",
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 1,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "julia",
+      "image": "sha256:dafc9ac4a5a1f9f9b505c9959a7f4096b9f412b55b12a2722998be532d0655e5",
+      "user": "10001:10001",
+      "topLevelEntries": [
+        "bin",
+        "julia",
+        "native",
+        "node_modules",
+        "package-lock.json",
+        "package.json",
+        "python",
+        "rust",
+        "scripts",
+        "src",
+        "tsconfig.json"
+      ],
+      "topLevelDigest": "6cc8ebe4831af9f17e4497e1d2276c7555b3fc123c282ef4f4d203b570e61408",
+      "requiredFiles": [
+        "/app/bin/orphic-process-guardian",
+        "/app/bin/orphic-process-guardian.manifest.json",
+        "/app/julia/corridor_delay.jl",
+        "/app/native/process-guardian.c",
+        "/app/package-lock.json",
+        "/app/package.json",
+        "/app/python/stac_observation.py",
+        "/app/rust/spatial-index/src/main.rs",
+        "/app/scripts/rehearse-pilot-runtime.ts",
+        "/app/scripts/run-kernel-executor.ts",
+        "/app/scripts/run-node-kernel.ts",
+        "/app/scripts/run-pilot-worker.ts",
+        "/app/src/decision/settlement.ts",
+        "/app/src/pilot/kernel-executor.ts",
+        "/app/src/pilot/process-guardian.ts",
+        "/app/src/pilot/runtime-handlers.ts",
+        "/app/src/scaling/catalog.ts",
+        "/app/src/scientific/affine-reconciliation.ts",
+        "/app/src/scientific/covariance-propagation.ts",
+        "/app/src/scientific/system-graph.ts",
+        "/app/tsconfig.json"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": true,
+      "kernelUidReadable": 10002,
+      "processGuardian": {
+        "sourceBound": true,
+        "nativeProbe": "passed",
+        "file": "/app/bin/orphic-process-guardian"
+      },
+      "sourceBindings": {
+        "catalogMethods": 1,
+        "exactSourceBytes": true,
+        "result": "passed"
+      }
+    },
+    {
+      "name": "twin",
+      "image": "sha256:68da2b60ccbba6b1666704b002316075719545b9badc090a688926fa6da60e84",
+      "user": "101",
+      "topLevelEntries": [
+        "50x.html",
+        "assets",
+        "data",
+        "index.html",
+        "industrial.html",
+        "instrument-workbench.html",
+        "models",
+        "scene.html",
+        "twin.html"
+      ],
+      "topLevelDigest": "9d0ee1b3daf163d252cb1ddf34e596fca424c03513a2cd7125f46cc7f6307e99",
+      "requiredFiles": [
+        "/etc/nginx/conf.d/default.conf",
+        "/etc/nginx/instrument-api.inc",
+        "/usr/share/nginx/html/index.html",
+        "/usr/share/nginx/html/instrument-workbench.html"
+      ],
+      "forbiddenPathsAbsent": true,
+      "runtimePackageManagersAbsent": null,
+      "kernelUidReadable": null,
+      "processGuardian": null,
+      "sourceBindings": null
+    }
+  ],
+  "result": "passed"
+}

@@ -170,8 +170,10 @@ test("pilot Compose separates credential supervisors from no-network bounded exe
   assert.match(executorPolicy, /stop_grace_period: 75s/)
   assert.doesNotMatch(executorPolicy, /\n\s+secrets:/)
   const initializer = serviceBlock(compose, "kernel-socket-init")
-  assert.match(initializer, /chown 0:0/)
-  assert.match(initializer, /chmod 0755/)
+  assert.match(initializer, /entrypoint: \[node, scripts\/initialize-pilot-volumes\.mjs\]/)
+  assert.match(initializer, /command: \[kernel-sockets\]/)
+  const initialization = fs.readFileSync(path.join(repoRoot, "scripts/initialize-pilot-volumes.mjs"), "utf8")
+  assert.match(initialization, /own\(directory, 0, 0\); fs\.chmodSync\(directory, 0o755\)/)
   for (const runtime of ["node", "python", "rust", "julia"]) {
     const executor = serviceBlock(compose, `kernel-${runtime}`)
     assert.doesNotMatch(executor, /\n\s+secrets:/)

@@ -77,6 +77,8 @@ The [public request profiles](PUBLIC-COMPUTE-PROFILES.md) close the catalog/publ
 
 The earlier six-image set from `6ccd94b` was rejected for development-corpus inclusion, UID 10002 read permissions and HIGH/CRITICAL scanner findings. Its four stack startup attempts did not qualify a browser-to-worker path. The corrected source curates the standalone API bundle before its final image layer, verifies all 99 exact kernel entrypoint bytes, removes runtime package managers, repairs worker readability and pins newer base images. The isolation CLI also now checks current schema/role capabilities; 22 actual PostgreSQL checks passed, including deliberate privilege damage. See [image qualification](LOCAL-IMAGE-QUALIFICATION.md) for the remaining physical checks. Source corrections do not establish an image pass.
 
+The subsequent [physical `ecdb2cc` checkpoint](evidence/local-images-ecdb2cc-qualification.json) built and inspected all six images, ran all 99 fixtures at actual executor UID 10002 and passed 12 packaged descendant-cleanup cases. It remains blocked by 221 HIGH OS-package scanner findings, with zero CRITICAL findings. The minimal glibc runtime candidate is therefore a further source correction, not a completed release. Its base-only clean scan does not replace final assembled-image scans or the actual browser/session/supervisor/storage rehearsal.
+
 ## Next local queue
 
 Advance this list sequentially. Keep completed primitives distinct from a working durable integration; retain failures and explicit limitations instead of converting them into green status.

@@ -1,0 +1,117 @@
+{
+  "contract": "orphic.python-runtime-copyright-retention.v1",
+  "generatedAt": "2026-10-28T01:18:30.421210+00:00",
+  "previousHelperSha256": "72c07fbcfffc4e9a4fe094269974785d83d2282bb6365b485cd2a1feeb70ef7b",
+  "implementationHashes": {
+    "scripts/prepare-pilot-python-runtime.py": "0ff663067248590d560aad37f2a7f204a001339467bb24ac9fd0c718dfc720ae",
+    "python/tests/test_runtime_bundle.py": "01e3f7d9f9f8827d61ed195332ddda49bcc5f4270d667341697085ec45a9a650"
+  },
+  "checks": [
+    {
+      "name": "full Python suite",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "assemblerTests": 13,
+      "existingStacTests": 2
+    },
+    {
+      "name": "actual readonly pinned B builder assembler",
+      "image": "sha256:843f61f7f4c04d08a8a4d4b63359a3894ebd5dc55cf585d03c38b9ef294218db",
+      "runtimeBase": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+      "controls": {
+        "uid": 1000,
+        "network": "none",
+        "readOnly": true,
+        "capabilitiesDropped": "ALL",
+        "noNewPrivileges": true,
+        "onlyPrivateOutputWritable": true
+      },
+      "result": "passed",
+      "retainedFiles": 836,
+      "extraLibraries": 7,
+      "supplementedPackages": [
+        {
+          "architecture": "amd64",
+          "copyrightRuntimePath": "/usr/local/share/licenses/python-system/libbz2-1.0/copyright",
+          "copyrightSha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2",
+          "copyrightSourcePath": "/usr/share/doc/libbz2-1.0/copyright",
+          "metadataSha256": "aecd5d790a2076040a95d80fc04fe9762c56ec6518d3638ca1452daba4e7504d",
+          "package": "libbz2-1.0",
+          "version": "1.0.8-6"
+        },
+        {
+          "architecture": "amd64",
+          "copyrightRuntimePath": "/usr/local/share/licenses/python-system/libcrypt1/copyright",
+          "copyrightSha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16",
+          "copyrightSourcePath": "/usr/share/doc/libcrypt1/copyright",
+          "metadataSha256": "a5ad7be17ce7f762a936d8751f22ffe9d035b36d6f41c9b5e7cea3c7c0ea6058",
+          "package": "libcrypt1",
+          "version": "1:4.4.38-1"
+        },
+        {
+          "architecture": "amd64",
+          "copyrightRuntimePath": "/usr/local/share/licenses/python-system/libdb5.3t64/copyright",
+          "copyrightSha256": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26",
+          "copyrightSourcePath": "/usr/share/doc/libdb5.3t64/copyright",
+          "metadataSha256": "c360f2bc352d516146f2c83cea383df55adfb7209f4e17be7d6302f9d26a8ff8",
+          "package": "libdb5.3t64",
+          "version": "5.3.28+dfsg2-9"
+        },
+        {
+          "architecture": "amd64",
+          "copyrightRuntimePath": "/usr/local/share/licenses/python-system/libffi8/copyright",
+          "copyrightSha256": "25ee86cfccc2b7eb9a156a127f1e1b38c46c231f516ff201912223eaf62ee186",
+          "copyrightSourcePath": "/usr/share/doc/libffi8/copyright",
+          "metadataSha256": "19577579eaf150f4c7390b4d51f6143421fd5441cf9f9caf2953ff976c388245",
+          "package": "libffi8",
+          "version": "3.4.8-2"
+        },
+        {
+          "architecture": "amd64",
+          "copyrightRuntimePath": "/usr/local/share/licenses/python-system/libgdbm6t64/copyright",
+          "copyrightSha256": "c68f7e6c9b84dd360916a21c951a11829cc55b8793d66094dbfc39eba1618696",
+          "copyrightSourcePath": "/usr/share/doc/libgdbm6t64/copyright",
+          "metadataSha256": "76970775eb3535e502593cf1a5c07cec7475649529d8c5e05369ff64576767ae",
+          "package": "libgdbm6t64",
+          "version": "1.24-2"
+        },
+        {
+          "architecture": "amd64",
+          "copyrightRuntimePath": "/usr/local/share/licenses/python-system/liblzma5/copyright",
+          "copyrightSha256": "d755588e2d89d7845d0d4e718ac45d49ae9fc53cec4540af105963c20598f9d7",
+          "copyrightSourcePath": "/usr/share/doc/liblzma5/copyright",
+          "metadataSha256": "1afc3e7954088f87f736f34855633441ac3d72513db34c610b3e457c873d7780",
+          "package": "liblzma5",
+          "version": "5.8.1-1+deb13u2"
+        },
+        {
+          "architecture": "amd64",
+          "copyrightRuntimePath": "/usr/local/share/licenses/python-system/libsqlite3-0/copyright",
+          "copyrightSha256": "7b1679aaa97e6e49ec12460eefa85a82b432053bc468dd89dbdb50f2326589f3",
+          "copyrightSourcePath": "/usr/share/doc/libsqlite3-0/copyright",
+          "metadataSha256": "b3242538b7603b175d0db32adfc8b6bed7ea5f92a2b14581bfbee3adbbb1e23f",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2"
+        }
+      ],
+      "manifestSha256": "3d947e812ce8a6a91d081b7d7c70ade26b3fd89405bc52526715406abd4e8f3c"
+    }
+  ],
+  "logSha256": {
+    "/tmp/orphic-python-runtime-probe/copyright-before.log": "3a9d340c8d153b41c07439a3eddf64107df7a90266097ae48896efd82077b36f",
+    "/tmp/orphic-python-runtime-probe/assembly-copyright.log": "068c224d4a54bb44835f34fc97f34928a6f9076ef05b545fc4ab85ce01e99090",
+    "/tmp/orphic-python-runtime-bundle-full-tests.log": "56cc6dec6e94304a8eb374e3498a90fa5cb08cd306c9821aa31bb7d074226311"
+  },
+  "referencedCommonLicenseAvailabilityInBase": {
+    "Artistic": true,
+    "GPL": true,
+    "GPL-2": true,
+    "GPL-3": true,
+    "LGPL-2.1": true
+  },
+  "limits": [
+    "Exact original notices and source paths/hashes are preserved; no source-usage rights or legal clearance is inferred.",
+    "Only assigned helper/tests changed; root owns final C image/source locks, runtime/kernel/browser/storage and image-scanner qualification."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "contract": "orphic.python-usersite-environment-reproduction.v1",
+  "sourceFile": "src/pilot/node-kernel-process.ts",
+  "sourceSha256": "22783259ca69a9a843e9048285dd0526123a907476ffaf48f3f7d467f349cfac",
+  "sourceEnvironmentHasNoUserSite": "1",
+  "filteredEnvironmentHasNoUserSite": null,
+  "filteredStartup": {
+    "noUserSite": 0
+  },
+  "benignUserCustomizeLoaded": true,
+  "directConfiguredControl": {
+    "noUserSite": 1
+  },
+  "controlUserCustomizeLoaded": false,
+  "limits": [
+    "Isolated host Python startup using the exact transpiled environment helper; not an execution in a final container.",
+    "Only a benign marker in a private temporary HOME was used; no secrets or external system accessed."
+  ]
+}

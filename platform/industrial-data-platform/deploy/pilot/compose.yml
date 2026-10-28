@@ -10,6 +10,7 @@ x-build-proxy: &build-proxy
   PYTHON_IMAGE: ${PILOT_PYTHON_BASE_IMAGE:-python:3.12.16-slim-trixie@sha256:962f801b08c870ac2a51b72bf02dae38c9a4162319e5e882ec244e198188d54e}
   RUST_IMAGE: ${PILOT_RUST_BASE_IMAGE:-rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be}
   JULIA_IMAGE: ${PILOT_JULIA_BASE_IMAGE:-julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e}
+  RUNTIME_IMAGE: ${PILOT_RUNTIME_BASE_IMAGE:-gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e}
 
 x-build-secrets: &build-secrets
   - proxy_ca
@@ -397,8 +398,8 @@ services:
   kernel-socket-init:
     image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
     user: "0:0"
-    entrypoint: [/bin/sh, -c]
-    command: ["for d in /sockets/node /sockets/python /sockets/rust /sockets/julia; do chown 0:0 \"$$d\" && chmod 0755 \"$$d\"; done"]
+    entrypoint: [node, scripts/initialize-pilot-volumes.mjs]
+    command: [kernel-sockets]
     volumes:
       - kernel-node:/sockets/node
       - kernel-python:/sockets/python
@@ -557,8 +558,8 @@ services:
   journal-init:
     image: ${PILOT_NODE_IMAGE_DIGEST:?build and set PILOT_NODE_IMAGE_DIGEST}
     user: "0:0"
-    entrypoint: [/bin/sh, -c]
-    command: ["mkdir -p /ledger/blobs && touch /ledger/journal.jsonl && chown -R 10001:10001 /ledger"]
+    entrypoint: [node, scripts/initialize-pilot-volumes.mjs]
+    command: [journal]
     volumes: [pilot-journal:/ledger]
     networks: [backend]
     read_only: true

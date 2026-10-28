@@ -1,0 +1,33 @@
+{
+  "contract": "orphic.tsx-residual-cache-review.v1",
+  "sourceFile": "src/pilot/node-kernel-process.ts",
+  "sourceSha256": "c39ada910ffc4f830cee87dbf822db8a6065ac8670947b604c3828836a9c8dde",
+  "tsxVersion": "4.23.15",
+  "tsxFiles": {
+    "node_modules/tsx/dist/index-DE3OBZuV.mjs": "2e0d42c5a8b65e752ce2fc27d95d382f463e419e12a5ad397b481c705c65fbf2",
+    "node_modules/tsx/dist/register-B1c7OH6V.cjs": "dcda008e1b6774abe04d6e7f0c783804e88046691c44615510b628167e5e5179",
+    "node_modules/tsx/dist/temporary-directory-Du7LpLp9.mjs": "cb94c0a5d95542df12c0393e2bb5221ab0977bb80df2d031498cda3dbfdfcef7"
+  },
+  "configuredCacheDisabled": "1",
+  "filteredCacheDisabled": null,
+  "initialStartup": {
+    "value": "ORPHIC_SOURCE_BYTES_PROBE_20261028",
+    "disabled": null
+  },
+  "modifiedPrivateCacheEntries": 1,
+  "cacheFileName": "17931-9f52cd7b7278fb985b3bd61a48828019cde4d151",
+  "secondStartupWithUnchangedSource": {
+    "value": "ORPHIC_RESIDUAL_CACHE_PROBE_20261028",
+    "disabled": null
+  },
+  "forcedDisabledControl": {
+    "value": "ORPHIC_SOURCE_BYTES_PROBE_20261028",
+    "disabled": "1"
+  },
+  "sourceUnchanged": true,
+  "sourceDigest": "482fbb118f8dc84f1c755661151e131fbf6c4349c6f95c1728ef20605dce1875",
+  "limits": [
+    "HostNode24.19.0 with installedtsx4.23.15 and exact transpiled isolated environment helper; not finalNode22image execution.",
+    "Only one private temporary TypeScript probe and its own private cache were changed; no shared cache,source file,service or secret was accessed."
+  ]
+}

@@ -1,22 +1,23 @@
 ARG NODE_IMAGE=node:22.23.4-trixie-slim@sha256:8eb619e402eaede1748a3c8173bffab391592812e85136452f781741c7242ddf
 ARG JULIA_IMAGE=julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e
 ARG RUST_IMAGE=rust:1.99.1-slim-bookworm@sha256:86234e857a413004348b471d11a4ebe1aa92d2eae2b6b143cac68fd1ac3c48be
+ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e
 FROM ${NODE_IMAGE} AS node
 FROM ${RUST_IMAGE} AS guardian
 RUN --mount=type=bind,source=native,target=/guardian-src,ro \
     sh /guardian-src/build-process-guardian.sh /guardian-src/process-guardian.c /guardian
 
-# Build the complete runtime image in one layer. Keeping this as the final
-# stage avoids copying the large Julia filesystem a second time on VFS-backed
-# builders while cache mounts keep package-manager caches out of the image.
-FROM ${JULIA_IMAGE}
+# Build with the official glibc Julia distribution, then retain its runtime
+# tree and exact depot on the minimal glibc base. Debian acquisition utilities
+# and package managers stay in this builder.
+FROM ${JULIA_IMAGE} AS payload
 ARG NPM_CONFIG_REGISTRY
 ARG NPM_CONFIG_REPLACE_REGISTRY_HOST
 ARG HTTP_PROXY
 ARG HTTPS_PROXY
 ARG NO_PROXY
 WORKDIR /app
-ENV HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot
+ENV TSX_DISABLE_CACHE=1 HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot
 RUN --mount=type=bind,source=.,target=/context,ro \
     --mount=from=node,source=/usr/local,target=/node-local,ro \
     --mount=from=guardian,source=/guardian,target=/guardian,ro \
@@ -39,5 +40,14 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     chmod -R a=rX /app /opt/julia-depot; \
     if [ "$added" = 1 ]; then rm -f /usr/local/share/ca-certificates/pilot-build-proxy.crt; update-ca-certificates --fresh >/dev/null; fi
 
+FROM ${RUNTIME_IMAGE}
+WORKDIR /app
+ENV TSX_DISABLE_CACHE=1 HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=julia JULIA_DEPOT_PATH=/opt/julia-depot:/tmp/julia-depot PATH=/usr/local/julia/bin:/usr/local/bin:/usr/bin:/bin
+COPY --from=node /usr/local/LICENSE /usr/local/share/licenses/node/LICENSE
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=payload /app /app
+COPY --from=payload /opt/julia-depot /opt/julia-depot
+# Keep the largest tree last to limit VFS snapshot duplication.
+COPY --from=payload /usr/local/julia /usr/local/julia
 USER 10001:10001
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

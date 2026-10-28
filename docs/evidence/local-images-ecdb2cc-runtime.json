@@ -1,0 +1,1559 @@
+{
+  "contract": "pilot.multi-runtime-image-rehearsal.v1",
+  "generatedAt": "2026-10-28T00:22:00.049Z",
+  "release": "local-ecdb2cc",
+  "sourceCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+  "controls": {
+    "network": "none",
+    "readOnly": true,
+    "noNewPrivileges": true,
+    "capabilitiesDropped": "ALL",
+    "uid": 10002,
+    "supervisorUid": 10001
+  },
+  "runtimes": [
+    {
+      "image": "sha256:738b216845838479810c122c2b70104559107db39510c1fadd7d8a72a90bfb0b",
+      "contract": "pilot.runtime-image-rehearsal.v2",
+      "runtime": "node",
+      "transformationCount": 96,
+      "transformations": [
+        {
+          "transformation": {
+            "id": "cost.volume-breakpoint",
+            "version": "cost.volume-breakpoint.v1",
+            "sourceDigest": "dca02acc2e25b0a28d469c1f7504e3ce346ccb9cafcb336e50931841ecf80be9"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "bc6d55561cdbb0a76c5fec0d435a45f2590c75a0bde0961afcb9c54ccc8131a1",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "pilot-volume-cost-rehearsal"
+          ],
+          "durationMs": 1.5286120000000665,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "registration.rigid-correlated",
+            "version": "registration.rigid-correlated.v1",
+            "sourceDigest": "f775b08c4e9c1a19d5799494a5a80032ecf7cb10cccc78a1b464e4e162c0a7a8"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b4f8e575de38f9eebc917a445c3cd18e05b9c235cf3a35ffd3c4bacb4a4df4b4",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "pilot-registration-rehearsal"
+          ],
+          "durationMs": 4.575297000000091,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "replay.recorded-multimodal",
+            "version": "replay.recorded-multimodal.v1",
+            "sourceDigest": "b3e54d44ad6157f069fa077caa225ac8c0cd8f4a7ca853a4eb68c278c860bdcb"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "36e1fac862227af0811c888d9bfd41252d3932863b88dba2741cb3ea7cadbb8b",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "pilot-recorded-replay-rehearsal"
+          ],
+          "durationMs": 2.55949899999996,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "uncertainty.covariance-propagate",
+            "version": "uncertainty.covariance-propagate.v1",
+            "sourceDigest": "9f9465521fec7254fe213730152bbb73cf46d3c91904b876f2c9dd4dd5c605fe"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "8e0b257b2aaeab56c1116eabc6e66fcfeb9a7a4dbb8454ae9b01cfdd8d33c3cc",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "cov-pilot-total-hours"
+          ],
+          "durationMs": 3.180369000000155,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "reconciliation.affine-exact",
+            "version": "reconciliation.affine-exact.v1",
+            "sourceDigest": "73ef5a42a42709536a18198f23962607ceb414a6a5877ca58b91e02972bf96bc"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "64d6c1cbc8971c1096909193bda17186632a56f03f193ec82a2900bd92020220",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:reconciliation.affine-exact:64d6c1cbc8971c1096909193bda17186632a56f03f193ec82a2900bd92020220"
+          ],
+          "durationMs": 2.4914920000001075,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "graph.retrieve-bounded",
+            "version": "graph.retrieve-bounded.v1",
+            "sourceDigest": "819c0c8f4e19cdba5603d43d31b065010cd31de3cba0765f4a9a38a92cb55bd6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "ccef6e28664e088d2d2d430a18669670bdf4adc2c54339aca19cebf3e2ab540f",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:graph.retrieve-bounded:ccef6e28664e088d2d2d430a18669670bdf4adc2c54339aca19cebf3e2ab540f"
+          ],
+          "durationMs": 1.3270689999999377,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "graph.kernel-eligibility",
+            "version": "graph.kernel-eligibility.v1",
+            "sourceDigest": "819c0c8f4e19cdba5603d43d31b065010cd31de3cba0765f4a9a38a92cb55bd6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "3e0393f0b91ef7b323bc6d66e8d93f6b7b3c73c19f12e33dd72c251ec37c2ff1",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:graph.kernel-eligibility:3e0393f0b91ef7b323bc6d66e8d93f6b7b3c73c19f12e33dd72c251ec37c2ff1"
+          ],
+          "durationMs": 0.7999879999999848,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "decision.settlement-capture",
+            "version": "decision.settlement-capture.v1",
+            "sourceDigest": "6189b6c877f69253f960cd7fdc490574ab3077937162fcacd1425125eb569193"
+          },
+          "outputKind": "observation",
+          "outputDigest": "c6dbb765ba382de5f9e1e70c99e9367ae1458281efd6f79432a71d8683658174",
+          "outputObservationIds": [
+            "pilot-settlement-rehearsal:actual-transit-hours",
+            "pilot-settlement-rehearsal:actual-dwell-minutes",
+            "pilot-settlement-rehearsal:realized-margin",
+            "pilot-settlement-rehearsal:rejection-indicator"
+          ],
+          "outputArtifactIds": [],
+          "durationMs": 5.135086999999885,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.supply-chain-risk",
+            "version": "logistics.supply-chain-risk.v1",
+            "sourceDigest": "b6a0c0b688d02909748b7a3a0ebf00616794341441df3f2995a1711504fe7bdc"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "8c4f088230a4fbf841adb145164b2be9e87667bfca9be62e226bf87d008b61a3",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.supply-chain-risk:8c4f088230a4fbf841adb145164b2be9e87667bfca9be62e226bf87d008b61a3"
+          ],
+          "durationMs": 1.4058340000001408,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "fleet.dispatch-feasibility",
+            "version": "fleet.dispatch-feasibility.v1",
+            "sourceDigest": "99589aaaee5331a80164f02af20cf5c3b6bdf508cca88c867efb34cd5b748cc3"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "a01a5d60c9f3314c64ca45f46f117d83e1416b724225f734ece95926c057a38f",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:fleet.dispatch-feasibility:a01a5d60c9f3314c64ca45f46f117d83e1416b724225f734ece95926c057a38f"
+          ],
+          "durationMs": 1.0607469999999921,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "booking.intent-check",
+            "version": "booking.intent-check.v1",
+            "sourceDigest": "f833d99f41a5e74af225e6a8fd12b3ec5fd2ba84569a49c1602979d70cc167f4"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "1ae712c2efbe2d4df07ae36db9af6140213721a19e12de1751c9f5fb2a8ab4f1",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:booking.intent-check:1ae712c2efbe2d4df07ae36db9af6140213721a19e12de1751c9f5fb2a8ab4f1"
+          ],
+          "durationMs": 0.8221059999998488,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "decision.explain-additive",
+            "version": "decision.explain-additive.v1",
+            "sourceDigest": "b86012860d37a3d7e23cbe1e66d6d9f63ca4830b3dab78c4305d0c493fe9addf"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "5668a0bb24b5e2c9a857418b5db78c14539693bb4b65b49285f7dc1cf685deec",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:decision.explain-additive:5668a0bb24b5e2c9a857418b5db78c14539693bb4b65b49285f7dc1cf685deec"
+          ],
+          "durationMs": 1.1311580000001413,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "sensing.camera-ground",
+            "version": "sensing.camera-ground.v1",
+            "sourceDigest": "6bf468d70e4e66f974d4e361b5a7ddcf327603562f7c3569629e38c23c6a9e2c"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "d35c7656fbcb23523cf268ba165b10a923fbdda19086dd0a57a2fc6e95101dc9",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:sensing.camera-ground:d35c7656fbcb23523cf268ba165b10a923fbdda19086dd0a57a2fc6e95101dc9"
+          ],
+          "durationMs": 1.1018240000000787,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "simulation.truck-replay",
+            "version": "simulation.truck-replay.v1",
+            "sourceDigest": "c791faac2024499b92f1ee747889e78ae55b1f15150a7f0793425a38a5b9409d"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "d15434f6d979d593fe40802a13600694afc6cb76956429638e0023aff3994804",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:simulation.truck-replay:d15434f6d979d593fe40802a13600694afc6cb76956429638e0023aff3994804"
+          ],
+          "durationMs": 1.0463560000000598,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "graph.import-graphify",
+            "version": "graph.import-graphify.v1",
+            "sourceDigest": "2ecf588b90686da0939713aab7abec81ccd16d27b6633181d11adf4bd16b9698"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "c9d4e1dc2859ba3af381f305d6905e7ef51b34e9259c3af37aae3dcdd68a7fe1",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:graph.import-graphify:c9d4e1dc2859ba3af381f305d6905e7ef51b34e9259c3af37aae3dcdd68a7fe1"
+          ],
+          "durationMs": 2.2183829999999034,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "spatial.frame-transform",
+            "version": "spatial.frame-transform.v1",
+            "sourceDigest": "da5aab07edbcdca09414e0ef895e48c7acfa297342f6b713e78058554a9d7e14"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "7231129eb91b22de043be76b840aa7c45181710abea254a0249cffd15bb1e4e8",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:spatial.frame-transform:7231129eb91b22de043be76b840aa7c45181710abea254a0249cffd15bb1e4e8"
+          ],
+          "durationMs": 1.685559000000012,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "transformation.evidence-table-join",
+            "version": "transformation.evidence-table-join.v1",
+            "sourceDigest": "77ab44aba4d2056bfae0151e919dac0afac776bcf3ef1277fdb3eebc7ad4d7d0"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "648ba7256337112b3067ac957264ed4e9ece75ab31f998c108bd8f8493b344c0",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:transformation.evidence-table-join:648ba7256337112b3067ac957264ed4e9ece75ab31f998c108bd8f8493b344c0"
+          ],
+          "durationMs": 1.6253849999998238,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "environmental.corridor-exposure",
+            "version": "environmental.corridor-exposure.v1",
+            "sourceDigest": "ad9c77773605e4ec4000356a5ad031eea28eaadedb33a42cf67eec2dff9ed519"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "1c443161f06247d6bad3616454adb03e393209f14ae4c81396f8cc7f36d9c6be",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:environmental.corridor-exposure:1c443161f06247d6bad3616454adb03e393209f14ae4c81396f8cc7f36d9c6be"
+          ],
+          "durationMs": 1.5840590000000248,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "sensing.spectral-indices",
+            "version": "sensing.spectral-indices.v1",
+            "sourceDigest": "d4332bcecd11c0517228aa4e3c85fcb13a0b96712912d2a9e3fbae77991a0e58"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "94c2895f6bd7ac578a02c9538b1a1446b69cc0e1ed8ee0125c63328cc668911a",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:sensing.spectral-indices:94c2895f6bd7ac578a02c9538b1a1446b69cc0e1ed8ee0125c63328cc668911a"
+          ],
+          "durationMs": 2.0480280000001585,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "spatial.geodetic-coordinates",
+            "version": "spatial.geodetic-coordinates.v1",
+            "sourceDigest": "638f5f90a3f69ac085cb7e315b0d7c832752e40c5c206da603ca347214b5da4d"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "05ca7220da14434ddb6c0631af5fce80f606a9e84c0f0647836bf6134275cddd",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:spatial.geodetic-coordinates:05ca7220da14434ddb6c0631af5fce80f606a9e84c0f0647836bf6134275cddd"
+          ],
+          "durationMs": 3.533185000000003,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "spatial.kriging-ordinary",
+            "version": "spatial.kriging-ordinary.v1",
+            "sourceDigest": "02a2a16f928accf231707c8526b04a6d413f658ab1dacce7ad6e8e768feeeca5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "dc9a687a05d79424e736adf06125cc4bd17daf02208b68bd11589dadad549a53",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:spatial.kriging-ordinary:dc9a687a05d79424e736adf06125cc4bd17daf02208b68bd11589dadad549a53"
+          ],
+          "durationMs": 2.162514000000101,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.movement-evidence",
+            "version": "logistics.movement-evidence.v1",
+            "sourceDigest": "a6f4d4888caf7ae34bead70ca8a2881165bacdbc51b015c01d95105d2319d1b6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "7a0a1757441637bf0fbbe8305f6be0afbcfb66ae1eae7a58c3ab84abc9fcba4e",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.movement-evidence:7a0a1757441637bf0fbbe8305f6be0afbcfb66ae1eae7a58c3ab84abc9fcba4e"
+          ],
+          "durationMs": 1.6014290000000528,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "routing.route-search",
+            "version": "routing.route-search.v1",
+            "sourceDigest": "5b1ca0a9e68bed0e20968d46943c37c06f5bf1a00030f7d83849473e791b68a8"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "6e77e8dc383d7c8d4d04737c1ede540875653b9946ed9e9cf6bba2806f7825be",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:routing.route-search:6e77e8dc383d7c8d4d04737c1ede540875653b9946ed9e9cf6bba2806f7825be"
+          ],
+          "durationMs": 3.108153999999786,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "imagery.qualify-candidates",
+            "version": "imagery.qualify-candidates.v1",
+            "sourceDigest": "4ad97422fed5c25b7340af7c10e2a749927c8bd1d25a7005945c3b0861956aa1"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "0657bb544c946233d5295d44d9a57cba073b4c8da0919b672fb0b508cb4b68fc",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:imagery.qualify-candidates:0657bb544c946233d5295d44d9a57cba073b4c8da0919b672fb0b508cb4b68fc"
+          ],
+          "durationMs": 1.3847800000000916,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "sensing.gnss-solution",
+            "version": "sensing.gnss-solution.v1",
+            "sourceDigest": "53498f8fa09da28a7459bb511c011ea332b4157134aed68018d7e97dee4fe420"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b0783624f65844480c66006df841b0f3f0f78e8ef5f020d9413b8f1fcd1eaa75",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:sensing.gnss-solution:b0783624f65844480c66006df841b0f3f0f78e8ef5f020d9413b8f1fcd1eaa75"
+          ],
+          "durationMs": 2.2866030000000137,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "spatial.geofence-evidence",
+            "version": "spatial.geofence-evidence.v1",
+            "sourceDigest": "87f6d0ab9e77f05b401323ef8abf2a564e5cd93890bfe421f1dd464d8ce3bc82"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "cf430161baef1001cf26bd591cf1e240449cab0ab0c5eb8d8b63d5aee41c3fe9",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:spatial.geofence-evidence:cf430161baef1001cf26bd591cf1e240449cab0ab0c5eb8d8b63d5aee41c3fe9"
+          ],
+          "durationMs": 1.6633679999999913,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "spatial.crs-project",
+            "version": "spatial.crs-project.v1",
+            "sourceDigest": "eb2f1afb49a9319a866be80246c0512d1dd357bd84285d6dd61f92d9419361cd"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "bd7e4fd2a356d0b75736605ebcafb14427e29b0b933531760a370a4cad59d994",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:spatial.crs-project:bd7e4fd2a356d0b75736605ebcafb14427e29b0b933531760a370a4cad59d994"
+          ],
+          "durationMs": 1.7815420000001723,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "measurement.clock-affine",
+            "version": "measurement.clock-affine.v1",
+            "sourceDigest": "8f395bd3dbc5c1ea42c43abb6b8b8fc576b60f01dacf59ff2cd9230239193be6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "17f8010b7675dbf8b3ad62abedcd91bcc6ddf0f84d6fda605be8c345c6bb0839",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:measurement.clock-affine:17f8010b7675dbf8b3ad62abedcd91bcc6ddf0f84d6fda605be8c345c6bb0839"
+          ],
+          "durationMs": 1.4359440000000632,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "measurement.calibration-affine",
+            "version": "measurement.calibration-affine.v1",
+            "sourceDigest": "8f395bd3dbc5c1ea42c43abb6b8b8fc576b60f01dacf59ff2cd9230239193be6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "821349cc93cdf12a419ecd0ebbe8e9b0662f7a27c5c7ce04b5f415443c52e2ea",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:measurement.calibration-affine:821349cc93cdf12a419ecd0ebbe8e9b0662f7a27c5c7ce04b5f415443c52e2ea"
+          ],
+          "durationMs": 1.1020240000000285,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "measurement.streaming-linear",
+            "version": "measurement.streaming-linear.v1",
+            "sourceDigest": "8f395bd3dbc5c1ea42c43abb6b8b8fc576b60f01dacf59ff2cd9230239193be6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "4286914c1fea7e2e024a4c69237610f7e60e70b5c17ecff5b2b9ca7dc9ad9ad2",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:measurement.streaming-linear:4286914c1fea7e2e024a4c69237610f7e60e70b5c17ecff5b2b9ca7dc9ad9ad2"
+          ],
+          "durationMs": 2.5487359999999626,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "measurement.reservoir-linear",
+            "version": "measurement.reservoir-linear.v1",
+            "sourceDigest": "8f395bd3dbc5c1ea42c43abb6b8b8fc576b60f01dacf59ff2cd9230239193be6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "2580bdcab1bf81205b8295d5e70ae8acc7c5e915d740c4d2dfad55aca1dbe5f0",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:measurement.reservoir-linear:2580bdcab1bf81205b8295d5e70ae8acc7c5e915d740c4d2dfad55aca1dbe5f0"
+          ],
+          "durationMs": 2.760626999999886,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "estimation.linear-gaussian",
+            "version": "estimation.linear-gaussian.v1",
+            "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "57f8b3bc78310a9d9f93ce6aa0b2f9ee69ec5439394fb0755a6f2b21752fd63a",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:estimation.linear-gaussian:57f8b3bc78310a9d9f93ce6aa0b2f9ee69ec5439394fb0755a6f2b21752fd63a"
+          ],
+          "durationMs": 6.0102170000000115,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "estimation.residual-replay",
+            "version": "estimation.residual-replay.v1",
+            "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "389141443811afcf4cdd91a4fc8431641d9321a543a242a870a3a597bd4f1192",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:estimation.residual-replay:389141443811afcf4cdd91a4fc8431641d9321a543a242a870a3a597bd4f1192"
+          ],
+          "durationMs": 4.46015199999988,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "estimation.observability",
+            "version": "estimation.observability.v1",
+            "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "779bc8f7672dfb7fc5cea3e98449a6138abc5fb55389341b3b570a9fb7d35430",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:estimation.observability:779bc8f7672dfb7fc5cea3e98449a6138abc5fb55389341b3b570a9fb7d35430"
+          ],
+          "durationMs": 3.550700000000006,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "estimation.linear-fit",
+            "version": "estimation.linear-fit.v1",
+            "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "ab8896c47b7d0d4cacc7e80f75cf5cf517d1cd58c8581951aab858b934a8ceeb",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:estimation.linear-fit:ab8896c47b7d0d4cacc7e80f75cf5cf517d1cd58c8581951aab858b934a8ceeb"
+          ],
+          "durationMs": 7.402031000000079,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "instrumentation.innovation-monitor",
+            "version": "instrumentation.innovation-monitor.v1",
+            "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b59c7a1fac91a30a1a9d544d3fa7eeb80cc6c7e52bc8d8a9d14c26d672a5b6b9",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:instrumentation.innovation-monitor:b59c7a1fac91a30a1a9d544d3fa7eeb80cc6c7e52bc8d8a9d14c26d672a5b6b9"
+          ],
+          "durationMs": 4.082343000000037,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "instrumentation.sensor-information",
+            "version": "instrumentation.sensor-information.v1",
+            "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "d893a1e3409ce915c7a7a80348c75a3929f27092bf64995988a8748b3f69c632",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:instrumentation.sensor-information:d893a1e3409ce915c7a7a80348c75a3929f27092bf64995988a8748b3f69c632"
+          ],
+          "durationMs": 4.782302999999956,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.circle-tangent",
+            "version": "geometry.circle-tangent.v1",
+            "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "6608905145e1a437be79a71a081c80ace47aebba257741fa4563a34c6c8c21b9",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.circle-tangent:6608905145e1a437be79a71a081c80ace47aebba257741fa4563a34c6c8c21b9"
+          ],
+          "durationMs": 1.6786930000000666,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.flat-torus",
+            "version": "geometry.flat-torus.v1",
+            "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "2dfacf6b7521f135d5c9af9093e1d4d15873f39854ecd4d3da41882daefe38a5",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.flat-torus:2dfacf6b7521f135d5c9af9093e1d4d15873f39854ecd4d3da41882daefe38a5"
+          ],
+          "durationMs": 3.5188499999999294,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.sphere-geodesic",
+            "version": "geometry.sphere-geodesic.v1",
+            "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "89888e64dad28d69ea49c58edeb37420abe2c5f53df7b6664f0f01e9ca05b35f",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.sphere-geodesic:89888e64dad28d69ea49c58edeb37420abe2c5f53df7b6664f0f01e9ca05b35f"
+          ],
+          "durationMs": 0.8476499999999305,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.spd-affine-invariant",
+            "version": "geometry.spd-affine-invariant.v1",
+            "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "f6458f09a25d667c19b6b936073dc8cff35c80e178b12a01cb5f3c75eea7e385",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.spd-affine-invariant:f6458f09a25d667c19b6b936073dc8cff35c80e178b12a01cb5f3c75eea7e385"
+          ],
+          "durationMs": 0.9518619999998919,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.mesh-edge-path",
+            "version": "geometry.mesh-edge-path.v1",
+            "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "2e67f912918c1807acaf5e24aa2160da6a7112a0c5f44b05520d39419acaf280",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.mesh-edge-path:2e67f912918c1807acaf5e24aa2160da6a7112a0c5f44b05520d39419acaf280"
+          ],
+          "durationMs": 1.4189880000001267,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.square-tile-flow",
+            "version": "geometry.square-tile-flow.v1",
+            "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "263f123002216f9e203db9b4029e18807bcd2db4158d8ba35d45de5f0d95873b",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.square-tile-flow:263f123002216f9e203db9b4029e18807bcd2db4158d8ba35d45de5f0d95873b"
+          ],
+          "durationMs": 1.3839490000000296,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "control.lyapunov-verdict",
+            "version": "1.0.0",
+            "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b444df38cff8fcb03e9fe797984bad6fb8a8b231e2e44a18dc047a919d077aa9",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:control.lyapunov-verdict:b444df38cff8fcb03e9fe797984bad6fb8a8b231e2e44a18dc047a919d077aa9"
+          ],
+          "durationMs": 0.8051560000001245,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "facility.bim-disposition",
+            "version": "1.0.0",
+            "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "c6c625097bbbdd486eace1874bd3d90e71b321266d8917107f4caba51153552a",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:facility.bim-disposition:c6c625097bbbdd486eace1874bd3d90e71b321266d8917107f4caba51153552a"
+          ],
+          "durationMs": 0.8412759999998798,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "retrieval.retained-candidate-rank",
+            "version": "1.0.0",
+            "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "4b52b720ffb71bb31929d103af87e2e02399e65f0e48bcb7b040e9f8815b1a05",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:retrieval.retained-candidate-rank:4b52b720ffb71bb31929d103af87e2e02399e65f0e48bcb7b040e9f8815b1a05"
+          ],
+          "durationMs": 0.9961850000001959,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "workload.yield-budget",
+            "version": "1.0.0",
+            "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "d8072de4338f6a81cc7417256e96507336a7b9541a4c2739e90bc2f6aff29bf6",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:workload.yield-budget:d8072de4338f6a81cc7417256e96507336a7b9541a4c2739e90bc2f6aff29bf6"
+          ],
+          "durationMs": 0.6033879999999954,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "instrumentation.investigate",
+            "version": "instrumentation.investigate.v1",
+            "sourceDigest": "7def63102c87d6e022be8989d7b7221a9d47b1038cab76522cefe4dbe30367da"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "9af70b1bd77a34a8ced3d3534d9ace82ba706217d3cbba12992f3004519926b8",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:instrumentation.investigate:9af70b1bd77a34a8ced3d3534d9ace82ba706217d3cbba12992f3004519926b8"
+          ],
+          "durationMs": 4.102666999999883,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "reconciliation.rational-constraints",
+            "version": "reconciliation.rational-constraints.v1",
+            "sourceDigest": "cabd7a7347d79bd4c5e6de67f00db12e08a4e34dfecdf3375c197657759f63ab"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "e752e64ef16014ad58bcaa7512cca461c009576b924a2d40acc07ca868de6c5c",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:reconciliation.rational-constraints:e752e64ef16014ad58bcaa7512cca461c009576b924a2d40acc07ca868de6c5c"
+          ],
+          "durationMs": 4.308407999999872,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "simulation.oscillator",
+            "version": "simulation.oscillator.v1",
+            "sourceDigest": "bc8a4f307663c3712ec586e310e2419daba3f872831d1844721498d5d388c69b"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b311b610f14743ff7cd7150f3310ee6b52d4551d0df527a7a958175b6f0d4056",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:simulation.oscillator:b311b610f14743ff7cd7150f3310ee6b52d4551d0df527a7a958175b6f0d4056"
+          ],
+          "durationMs": 7.052193999999872,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.curvature-transfer",
+            "version": "geometry.curvature-transfer.v1",
+            "sourceDigest": "bc8a4f307663c3712ec586e310e2419daba3f872831d1844721498d5d388c69b"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "5b43f048b1a50fabdea5900113ce177b8b66834ecc97b7d9316450230ca9cc59",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.curvature-transfer:5b43f048b1a50fabdea5900113ce177b8b66834ecc97b7d9316450230ca9cc59"
+          ],
+          "durationMs": 3.968020999999908,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "exchange.inspect-artifact",
+            "version": "exchange.inspect-artifact.v1",
+            "sourceDigest": "895c86b7be3949aabde8636a8fd8d3860e642d84b5db96e05454f2804f59e9d1"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b9075f1dcf02983724c607610e1232a071a62cdebab8319b3db49350a6548740",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:exchange.inspect-artifact:b9075f1dcf02983724c607610e1232a071a62cdebab8319b3db49350a6548740"
+          ],
+          "durationMs": 2.235640999999987,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "exchange.map-measurement",
+            "version": "exchange.map-measurement.v1",
+            "sourceDigest": "895c86b7be3949aabde8636a8fd8d3860e642d84b5db96e05454f2804f59e9d1"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "8295318693c2f78733ab5bb1173d7233b82f3e56cb9f11f3707cacf0f15e37ff",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:exchange.map-measurement:8295318693c2f78733ab5bb1173d7233b82f3e56cb9f11f3707cacf0f15e37ff"
+          ],
+          "durationMs": 3.929349000000002,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "instrumentation.calibrated-process",
+            "version": "instrumentation.calibrated-process.v1",
+            "sourceDigest": "c6aa0f9bbe89224db32fe09d2da1e994a2812b28775c7b6e4d38b3fcf437b750"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "274068e000d5eb4a4df8654906afdb39da76aea9e4401fd8dce9839984f49363",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:instrumentation.calibrated-process:274068e000d5eb4a4df8654906afdb39da76aea9e4401fd8dce9839984f49363"
+          ],
+          "durationMs": 18.05927299999985,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "instrumentation.identified-design",
+            "version": "instrumentation.identified-design.v1",
+            "sourceDigest": "c6aa0f9bbe89224db32fe09d2da1e994a2812b28775c7b6e4d38b3fcf437b750"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "332f67a485c52021ad6f0f72828a074446e5051650e127e7765351a32e3f0e1b",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:instrumentation.identified-design:332f67a485c52021ad6f0f72828a074446e5051650e127e7765351a32e3f0e1b"
+          ],
+          "durationMs": 35.07314100000008,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "instrumentation.replay-check",
+            "version": "instrumentation.replay-check.v1",
+            "sourceDigest": "009cfcb9a88bd8c591ae37700693eec90fc9f575e07a3936ac5c1adb7cbc5d9a"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "c7ba7185aeeca40755fa79313fc036bb5b990d4ad6bc41f857ae314fb8343da1",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:instrumentation.replay-check:c7ba7185aeeca40755fa79313fc036bb5b990d4ad6bc41f857ae314fb8343da1"
+          ],
+          "durationMs": 3.279262000000017,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "acquisition.extract-usgs",
+            "version": "acquisition.extract-usgs.v1",
+            "sourceDigest": "203031e21a8a564df8299902d62584ffa5356026ce8e789cbbea316ccb93fcc8"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "e4440e0db0dabc14ae3d36f5e256b568b8c73f95fc1851a8e7b32fbf073c922c",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:acquisition.extract-usgs:e4440e0db0dabc14ae3d36f5e256b568b8c73f95fc1851a8e7b32fbf073c922c"
+          ],
+          "durationMs": 2.1339990000001308,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "acquisition.extract-noaa",
+            "version": "acquisition.extract-noaa.v1",
+            "sourceDigest": "203031e21a8a564df8299902d62584ffa5356026ce8e789cbbea316ccb93fcc8"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "74c761397b1c465ef1ba9d931d3765815246a773e90868550280c438087bd4b3",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:acquisition.extract-noaa:74c761397b1c465ef1ba9d931d3765815246a773e90868550280c438087bd4b3"
+          ],
+          "durationMs": 3.4001210000001265,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "acquisition.plan-assess",
+            "version": "acquisition.plan-assess.v1",
+            "sourceDigest": "74837bb5d5dcadc0e9fbad5e19cb4df9b4bb4559ad88dc571888fab27649197f"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b8cc7d697ac603b1474cb43dd37988876fd4d3ff943339f4fd8f178aebad0fca",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:acquisition.plan-assess:b8cc7d697ac603b1474cb43dd37988876fd4d3ff943339f4fd8f178aebad0fca"
+          ],
+          "durationMs": 1.518786000000091,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "acquisition.checkpoint-transition",
+            "version": "acquisition.checkpoint-transition.v1",
+            "sourceDigest": "74837bb5d5dcadc0e9fbad5e19cb4df9b4bb4559ad88dc571888fab27649197f"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "de1d448836ec7426394ae4b5862807c1354235dc9ab1945df40e2b07247f0b37",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:acquisition.checkpoint-transition:de1d448836ec7426394ae4b5862807c1354235dc9ab1945df40e2b07247f0b37"
+          ],
+          "durationMs": 2.191156000000092,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "science.align-observations",
+            "version": "science.align-observations.v1",
+            "sourceDigest": "023c35db96b968495310c1bccbd9bbbeaba9c3d8e5a3ffea3a614cc6d51ff1cd"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "5217ca1df762f4b93a88a4407cc8531982b6a01be918cbf13fc4275201c0a1af",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:science.align-observations:5217ca1df762f4b93a88a4407cc8531982b6a01be918cbf13fc4275201c0a1af"
+          ],
+          "durationMs": 3.8746869999999944,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "science.replicate-covariance",
+            "version": "science.replicate-covariance.v1",
+            "sourceDigest": "023c35db96b968495310c1bccbd9bbbeaba9c3d8e5a3ffea3a614cc6d51ff1cd"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "1b88c941c9e90b15a2db25025261c516131a616441158a43cffec622288ba9c6",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:science.replicate-covariance:1b88c941c9e90b15a2db25025261c516131a616441158a43cffec622288ba9c6"
+          ],
+          "durationMs": 6.137428,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "acquisition.intent-match",
+            "version": "acquisition.intent-match.v1",
+            "sourceDigest": "53596ba0aa33d4201519a790936af13504f1eeaf3fd3e3c498f70fc469ec4ac5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "f758b4898782a7ed352ddad003966c0bcf81457cc79d6d36089110d18379a75e",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:acquisition.intent-match:f758b4898782a7ed352ddad003966c0bcf81457cc79d6d36089110d18379a75e"
+          ],
+          "durationMs": 1.2074720000000525,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "acquisition.instrument-batch",
+            "version": "acquisition.instrument-batch.v1",
+            "sourceDigest": "53596ba0aa33d4201519a790936af13504f1eeaf3fd3e3c498f70fc469ec4ac5"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "8a212bec6f814b6819a851e4d8061ecbf56a9ec1122d67633590359d3b45a696",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:acquisition.instrument-batch:8a212bec6f814b6819a851e4d8061ecbf56a9ec1122d67633590359d3b45a696"
+          ],
+          "durationMs": 4.998972999999978,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "evidence.correction-impact",
+            "version": "evidence.correction-impact.v1",
+            "sourceDigest": "5e2491dd10a42d86c893149362971553620151d6b5d4f131453fc15c42bcb2d7"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "a1214c62e84e9776b5c20bb6b25324dbf7b436a4d7aa5e9fdf59678d98778f05",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:evidence.correction-impact:a1214c62e84e9776b5c20bb6b25324dbf7b436a4d7aa5e9fdf59678d98778f05"
+          ],
+          "durationMs": 3.4469010000000253,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "topology.graph-persistence",
+            "version": "topology.graph-persistence.v1",
+            "sourceDigest": "fce6bf1cd134eec241dc84132c8d3db3e4d0f02a050a70d5a381896677903504"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "e20396b37ff041ef200a7c3472b95521571780018fe575ebd20eb4dbd63d9833",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:topology.graph-persistence:e20396b37ff041ef200a7c3472b95521571780018fe575ebd20eb4dbd63d9833"
+          ],
+          "durationMs": 4.394876999999951,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "topology.descent-basins",
+            "version": "topology.descent-basins.v1",
+            "sourceDigest": "fce6bf1cd134eec241dc84132c8d3db3e4d0f02a050a70d5a381896677903504"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "a642c89bb609e1e7b8a5e7545a3a1b7a1116ed6fa1a1c7fbab410ecdbe4c596d",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:topology.descent-basins:a642c89bb609e1e7b8a5e7545a3a1b7a1116ed6fa1a1c7fbab410ecdbe4c596d"
+          ],
+          "durationMs": 2.8484889999999723,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "science.manifold-graph-features",
+            "version": "science.manifold-graph-features.v1",
+            "sourceDigest": "2471ae88a9ab57739da40126f7de0664cf69307e81e28d5a390cf295f5720f77"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "0833c9f19b2e770af8a7441ee126cf2df6b2a7e49659c0a037a8e8a501553617",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:science.manifold-graph-features:0833c9f19b2e770af8a7441ee126cf2df6b2a7e49659c0a037a8e8a501553617"
+          ],
+          "durationMs": 2.802654999999959,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "science.graph-attention-project",
+            "version": "science.graph-attention-project.v1",
+            "sourceDigest": "2471ae88a9ab57739da40126f7de0664cf69307e81e28d5a390cf295f5720f77"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "da1cde828dcbe16a1b455f9e47c6378a707340545947eb73e5789c374c535bab",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:science.graph-attention-project:da1cde828dcbe16a1b455f9e47c6378a707340545947eb73e5789c374c535bab"
+          ],
+          "durationMs": 3.54410699999994,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.wind-route",
+            "version": "logistics.wind-route.v1",
+            "sourceDigest": "1c64987e9427e549d3c8458ebe2a039162020d569033ae7dcb4d04c9da40498b"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "9c217587edf2d069ca94246b54d0c953faaa657eab7df9f00852111fadd7d570",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.wind-route:9c217587edf2d069ca94246b54d0c953faaa657eab7df9f00852111fadd7d570"
+          ],
+          "durationMs": 3.836330999999973,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "fleet.cooperative-allocation",
+            "version": "fleet.cooperative-allocation.v1",
+            "sourceDigest": "892ad72055ae211d24fa4ee4c4674217eb9ea9582db278af424c1fde8844b632"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "2318b4c167f8f9fdaa331aba71ae0d22849578ea75818d2031d3e35a65213101",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:fleet.cooperative-allocation:2318b4c167f8f9fdaa331aba71ae0d22849578ea75818d2031d3e35a65213101"
+          ],
+          "durationMs": 1.8913970000000973,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "fleet.separation-assessment",
+            "version": "fleet.separation-assessment.v1",
+            "sourceDigest": "892ad72055ae211d24fa4ee4c4674217eb9ea9582db278af424c1fde8844b632"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "92607845e72956e2e39400aadb666378e0d6bee3f8e076d582feb832cd491cf1",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:fleet.separation-assessment:92607845e72956e2e39400aadb666378e0d6bee3f8e076d582feb832cd491cf1"
+          ],
+          "durationMs": 1.506418000000167,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "telemetry.normalize-events",
+            "version": "telemetry.normalize-events.v1",
+            "sourceDigest": "abb70c2bf6d317c4b0cc31a6493e0441e19d7ab487b51067165b46ff7a2e5ebe"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "16258be948a3525d001cd3314c65e1c3162003b9ff682163144f753fbd7768ef",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:telemetry.normalize-events:16258be948a3525d001cd3314c65e1c3162003b9ff682163144f753fbd7768ef"
+          ],
+          "durationMs": 2.001785999999811,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "telemetry.window-assess",
+            "version": "telemetry.window-assess.v1",
+            "sourceDigest": "abb70c2bf6d317c4b0cc31a6493e0441e19d7ab487b51067165b46ff7a2e5ebe"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "a567a6aba072342ecebb15c210b343e44c01a10fd4775b79ca58cb68329a60ce",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:telemetry.window-assess:a567a6aba072342ecebb15c210b343e44c01a10fd4775b79ca58cb68329a60ce"
+          ],
+          "durationMs": 2.628026000000091,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "geometry.mesh-differential",
+            "version": "geometry.mesh-differential.v1",
+            "sourceDigest": "55e3bbbaf765a07c0291e1588729644b9d1bdae0fd744500b2ef3803371499cb"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "50bb5fedf406088eb770fe4807d9cfe8fa7c571a43c42d3628d070f24499e60f",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:geometry.mesh-differential:50bb5fedf406088eb770fe4807d9cfe8fa7c571a43c42d3628d070f24499e60f"
+          ],
+          "durationMs": 2.6057220000000143,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.eta-window",
+            "version": "logistics.eta-window.v1",
+            "sourceDigest": "ea85a0d46c1328842ca2e8c8d00de8e406adb64df44157427b936d17284f3528"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "15db2a49baf5e13a2de2e8ddd6b1f1d2c0682eefab7bf4023e990fc28e92ec82",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.eta-window:15db2a49baf5e13a2de2e8ddd6b1f1d2c0682eefab7bf4023e990fc28e92ec82"
+          ],
+          "durationMs": 1.054454000000078,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.geofence-transitions",
+            "version": "logistics.geofence-transitions.v1",
+            "sourceDigest": "ea85a0d46c1328842ca2e8c8d00de8e406adb64df44157427b936d17284f3528"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "9a21c183fd93f4148eead8a68b550759ddf63c79fa6bdb76f68a284e3d17c8af",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.geofence-transitions:9a21c183fd93f4148eead8a68b550759ddf63c79fa6bdb76f68a284e3d17c8af"
+          ],
+          "durationMs": 2.5910030000000006,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "facility.obj-profile",
+            "version": "facility.obj-profile.v1",
+            "sourceDigest": "5d90cdd7beda1cef47e381ef7f0421bc69f24dea426f24ff21911c9742c51dc6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "d4cc56f8b7c35575cb5932e5ac4aa6871ff88d82f2af11bcea99eb62e395073c",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:facility.obj-profile:d4cc56f8b7c35575cb5932e5ac4aa6871ff88d82f2af11bcea99eb62e395073c"
+          ],
+          "durationMs": 2.340565000000197,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "facility.render-brief",
+            "version": "facility.render-brief.v1",
+            "sourceDigest": "5d90cdd7beda1cef47e381ef7f0421bc69f24dea426f24ff21911c9742c51dc6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "d77112f2f5dc182479d4192a3b8f90f839441b0db432e2d2705e39f8512bcb00",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:facility.render-brief:d77112f2f5dc182479d4192a3b8f90f839441b0db432e2d2705e39f8512bcb00"
+          ],
+          "durationMs": 2.676002000000153,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "maritime.ship-domain",
+            "version": "maritime.ship-domain.v1",
+            "sourceDigest": "e27740b8bb374846ff6dfb71c16e80688b23552ce061bc334b00182443913fd9"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "a7e248cbaac12cee0cf4f53c2015d00e1703bf7da31b2cf630a5acfc95518655",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:maritime.ship-domain:a7e248cbaac12cee0cf4f53c2015d00e1703bf7da31b2cf630a5acfc95518655"
+          ],
+          "durationMs": 1.6606190000002243,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "maritime.domain-encounters",
+            "version": "maritime.domain-encounters.v1",
+            "sourceDigest": "e27740b8bb374846ff6dfb71c16e80688b23552ce061bc334b00182443913fd9"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "5dd421331c7e9bb6512d2213d6acaadaf2b5fbd5528ba589b313deb8d078b588",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:maritime.domain-encounters:5dd421331c7e9bb6512d2213d6acaadaf2b5fbd5528ba589b313deb8d078b588"
+          ],
+          "durationMs": 3.118437999999969,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "carrier.safer-extract",
+            "version": "carrier.safer-extract.v1",
+            "sourceDigest": "40c6ebc5e61ac90d2c101d46f901b6417123fb3b85686d0f297e7e8842184596"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "baf263179d51477a542aa744409699e742ff91dfec5a02d92bf49e9cb17b1ff1",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:carrier.safer-extract:baf263179d51477a542aa744409699e742ff91dfec5a02d92bf49e9cb17b1ff1"
+          ],
+          "durationMs": 4.328763999999865,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "maritime.replay-window",
+            "version": "maritime.replay-window.v1",
+            "sourceDigest": "fed649aa07fc744da958c6b7502b717c308e71c22e5def033f089bb8e4332e58"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "6f848efbc4a3aefd7dcc72801eab3dbd4d449c276da0be037c2da4ce955c52fd",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:maritime.replay-window:6f848efbc4a3aefd7dcc72801eab3dbd4d449c276da0be037c2da4ce955c52fd"
+          ],
+          "durationMs": 2.6642709999998715,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "simulation.ship-step",
+            "version": "simulation.ship-step.v1",
+            "sourceDigest": "fed649aa07fc744da958c6b7502b717c308e71c22e5def033f089bb8e4332e58"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "92e7abfc163ec09b81171baefcf378f0af5c078d1f4bafabfde7eafcffd763de",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:simulation.ship-step:92e7abfc163ec09b81171baefcf378f0af5c078d1f4bafabfde7eafcffd763de"
+          ],
+          "durationMs": 4.00681899999995,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "routing.vehicle-routing",
+            "version": "routing.vehicle-routing.v1",
+            "sourceDigest": "b194acacf668c46ad35812bf4f1426955be93cd2de5c115dca3ba0d08551ffe6"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "2b17b6499cbd467e4b0f5a1706db856057220f4d43ba056b9b675ef05a5daa2f",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:routing.vehicle-routing:2b17b6499cbd467e4b0f5a1706db856057220f4d43ba056b9b675ef05a5daa2f"
+          ],
+          "durationMs": 3.6163590000001022,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.terminal-events",
+            "version": "logistics.terminal-events.v1",
+            "sourceDigest": "ab7bcbd5aa7f75712c3f242ed7158ac8191446d4ba61bb0e571889ad7cf9d0fb"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "324ea6a2fbec3e8c2041c4d34a8ab76a1d0cfac45bafd88a32175cde4155b1c5",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.terminal-events:324ea6a2fbec3e8c2041c4d34a8ab76a1d0cfac45bafd88a32175cde4155b1c5"
+          ],
+          "durationMs": 1.8977870000001076,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.satellite-activity",
+            "version": "logistics.satellite-activity.v1",
+            "sourceDigest": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b00ac4e89103290d3b5f98a1fef74864d81da3ee892b20ad3fc3fce570308387",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.satellite-activity:b00ac4e89103290d3b5f98a1fef74864d81da3ee892b20ad3fc3fce570308387"
+          ],
+          "durationMs": 0.9336920000000646,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.terminal-readiness",
+            "version": "logistics.terminal-readiness.v1",
+            "sourceDigest": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "7d329cdaa35f613f48e19c08de3d5a4c98e2f1809926f8391ecd9d9d2458d945",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.terminal-readiness:7d329cdaa35f613f48e19c08de3d5a4c98e2f1809926f8391ecd9d9d2458d945"
+          ],
+          "durationMs": 0.456766000000016,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "logistics.terminal-allocation",
+            "version": "logistics.terminal-allocation.v1",
+            "sourceDigest": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "7eb49d3f99f19482c101da9c616e1f436c81167c0cc2e7341e20af154083f79c",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:logistics.terminal-allocation:7eb49d3f99f19482c101da9c616e1f436c81167c0cc2e7341e20af154083f79c"
+          ],
+          "durationMs": 1.0340419999999995,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "inference.clock-heading",
+            "version": "inference.clock-heading.v1",
+            "sourceDigest": "1a2133dd45ff55514e8404e682aee620e18120ac2a725d80b6033089e27a0a18"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "759245ad0a0ac1bf9537e0f2d95c201f11511891bf3327a7e862ffdf2c17e670",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:inference.clock-heading:759245ad0a0ac1bf9537e0f2d95c201f11511891bf3327a7e862ffdf2c17e670"
+          ],
+          "durationMs": 3.420302999999876,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "inference.trajectory-prefix",
+            "version": "inference.trajectory-prefix.v1",
+            "sourceDigest": "1a2133dd45ff55514e8404e682aee620e18120ac2a725d80b6033089e27a0a18"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "d27d1faf5d6d2f4aa930b7e405d27e005477b4053fd5ec3485470f35487c7009",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:inference.trajectory-prefix:d27d1faf5d6d2f4aa930b7e405d27e005477b4053fd5ec3485470f35487c7009"
+          ],
+          "durationMs": 1.5263459999998759,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "industrial.recorded-machine",
+            "version": "industrial.recorded-machine.v1",
+            "sourceDigest": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "832ac50795e11d7fff18ac4916245b604b6feaf172c10468f25f9a6c34975ea4",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:industrial.recorded-machine:832ac50795e11d7fff18ac4916245b604b6feaf172c10468f25f9a6c34975ea4"
+          ],
+          "durationMs": 1.0285780000001523,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "industrial.thermal-support",
+            "version": "industrial.thermal-support.v1",
+            "sourceDigest": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "b3d7ce86b6ad84a4cc792dd440ca955f87fc1e550fce422a3605961f90eac86e",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:industrial.thermal-support:b3d7ce86b6ad84a4cc792dd440ca955f87fc1e550fce422a3605961f90eac86e"
+          ],
+          "durationMs": 1.1639529999999922,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "industrial.segmented-ewma",
+            "version": "industrial.segmented-ewma.v1",
+            "sourceDigest": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "4d7b6a86cad9af7f4a502b61bace045986fd21eca0ed185835f245876b3240dc",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:industrial.segmented-ewma:4d7b6a86cad9af7f4a502b61bace045986fd21eca0ed185835f245876b3240dc"
+          ],
+          "durationMs": 1.9137879999998404,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "twin.spatial-neighborhood",
+            "version": "twin.spatial-neighborhood.v1",
+            "sourceDigest": "28a31912cf3c494d80582cf781f4bdc2860a66f692be86bef9837fdd93a7adaf"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "c9a4eea82471e78aae1c9de1cd95865c4db2b89aaa776a01c18e8488fb18915c",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:twin.spatial-neighborhood:c9a4eea82471e78aae1c9de1cd95865c4db2b89aaa776a01c18e8488fb18915c"
+          ],
+          "durationMs": 0.9179169999999885,
+          "result": "passed"
+        },
+        {
+          "transformation": {
+            "id": "physical-ai.clip-custody",
+            "version": "physical-ai.clip-custody.v1",
+            "sourceDigest": "825e9e85837ccc8db464ae2a690a1d70dbfe1db748b2b405b43e6909d6fb06ac"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "3066d0f44bd841cc7cf61497cf81994ae6f66ee576944011fe5767e210960ce2",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:physical-ai.clip-custody:3066d0f44bd841cc7cf61497cf81994ae6f66ee576944011fe5767e210960ce2"
+          ],
+          "durationMs": 1.4056510000000344,
+          "result": "passed"
+        }
+      ],
+      "durationMs": 529.525551,
+      "network": "none",
+      "admission": "UNADMITTED",
+      "authoritative": false,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:843f61f7f4c04d08a8a4d4b63359a3894ebd5dc55cf585d03c38b9ef294218db",
+      "contract": "pilot.runtime-image-rehearsal.v2",
+      "runtime": "python",
+      "transformationCount": 1,
+      "transformations": [
+        {
+          "transformation": {
+            "id": "adapter.stac.pydantic",
+            "version": "1.0.0",
+            "sourceDigest": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361"
+          },
+          "outputKind": "observation",
+          "outputDigest": "b7779cb45c56f7b0031044fce646e3ce51848c8bb6f9c6479b920db1efdb52cc",
+          "outputObservationIds": [
+            "obs-stac-huron-south-thermal"
+          ],
+          "outputArtifactIds": [],
+          "durationMs": 219.37947600000007,
+          "result": "passed"
+        }
+      ],
+      "durationMs": 220.445475,
+      "network": "none",
+      "admission": "UNADMITTED",
+      "authoritative": false,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:91f486161622eff23828dd22736ec991b909e030d2bd59b343abdcd2f2814f43",
+      "contract": "pilot.runtime-image-rehearsal.v2",
+      "runtime": "rust",
+      "transformationCount": 1,
+      "transformations": [
+        {
+          "transformation": {
+            "id": "spatial.rtree",
+            "version": "spatial.rtree.v1",
+            "sourceDigest": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275"
+          },
+          "outputKind": "artifact",
+          "outputDigest": "4b29033a2d515016da6ac3c63513bf6939cb0fa9dbbd64c268e6b177bc56be9b",
+          "outputObservationIds": [],
+          "outputArtifactIds": [
+            "artifact:spatial.rtree:4b29033a2d515016da6ac3c63513bf6939cb0fa9dbbd64c268e6b177bc56be9b"
+          ],
+          "durationMs": 33.15603999999985,
+          "result": "passed"
+        }
+      ],
+      "durationMs": 34.02796599999988,
+      "network": "none",
+      "admission": "UNADMITTED",
+      "authoritative": false,
+      "result": "passed"
+    },
+    {
+      "image": "sha256:dafc9ac4a5a1f9f9b505c9959a7f4096b9f412b55b12a2722998be532d0655e5",
+      "contract": "pilot.runtime-image-rehearsal.v2",
+      "runtime": "julia",
+      "transformationCount": 1,
+      "transformations": [
+        {
+          "transformation": {
+            "id": "projection.corridor-delay.julia",
+            "version": "projection.corridor-delay.julia.v1",
+            "sourceDigest": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+          },
+          "outputKind": "observation",
+          "outputDigest": "94f8ce19885cb61c6c52f4e6749d32d0b0dd46e9f451b0a1a1232503c12122c9",
+          "outputObservationIds": [
+            "obs-pilot-corridor-delay-rehearsal"
+          ],
+          "outputArtifactIds": [],
+          "durationMs": 10187.824557,
+          "result": "passed"
+        }
+      ],
+      "durationMs": 10188.909979,
+      "network": "none",
+      "admission": "UNADMITTED",
+      "authoritative": false,
+      "result": "passed"
+    }
+  ],
+  "admission": "UNADMITTED",
+  "authority": "synthetic-rehearsal-only",
+  "result": "passed"
+}

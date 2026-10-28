@@ -1,0 +1,333 @@
+{
+  "contract": "orphic.minimal-glibc-runtime-candidate-research.v1",
+  "generatedAt": "2026-10-28T00:44:16.435776+00:00",
+  "scope": "Read-only registry/index/config/attached SPDX and pinned original distroless source/package metadata research, plus official PyPI metadata for the five current B runtime dependencies. No Docker pull/build/run/scan, native execution, package installation, image filesystem/layer downloads, repository edits or shared database operations by this researcher. The attached DSSE/SPDX is metadata, not an image filesystem layer.",
+  "candidate": {
+    "pin": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+    "indexDigest": "sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+    "amd64ManifestDigest": "sha256:732d2fe38bb1996cb47f8218b48dc840967684d73c5483894ff2ed638068c1b6",
+    "amd64ConfigDigest": "sha256:75139c0dc00520faef2586e858b3fd6389ee5f2f5b2456f1f10350b01d8dbf6e",
+    "registryIndexManifestAndConfigByteDigestsVerified": true,
+    "platform": {
+      "os": "linux",
+      "architecture": "amd64"
+    },
+    "configuration": {
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+      ],
+      "User": "65532",
+      "WorkingDir": "/home/nonroot"
+    },
+    "entrypointPresent": false,
+    "cmdPresent": false,
+    "shellAvailability": "Official README says nondebug distroless lacks shells/package managers; pinned source adds busybox only to debug variants. No filesystem execution was performed here.",
+    "compressedLayerBytesFromManifest": 10681356,
+    "uncompressedSizeObserved": false
+  },
+  "debugMetadataOnly": {
+    "indexDigest": "sha256:1b89bf5fd2bce2d4bd25bcf083c6da90178d2cd06bfb75dc3a66bc5c3eb6c3e7",
+    "amd64ManifestDigest": "sha256:a93a4ffdf8a5a1690457569dad35a54ab3caca8f1013a4fe2fa13709103e6685",
+    "configuration": {
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/busybox",
+        "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+      ],
+      "User": "65532",
+      "WorkingDir": "/home/nonroot",
+      "Entrypoint": [
+        "/busybox/sh"
+      ]
+    },
+    "useForFinalRuntime": false
+  },
+  "originalSource": {
+    "repository": "https://github.com/GoogleContainerTools/distroless",
+    "inspectedCommit": "c8da768f9bb3dd4e01aa6f6746450ef9588e30a6",
+    "sourceFiles": [
+      "cc/config.bzl",
+      "cc/cc.bzl",
+      "base/config.bzl",
+      "base/base.bzl",
+      "static/config.bzl",
+      "static/static.bzl",
+      "common/BUILD.bazel",
+      "private/repos/deb/package.BUILD.tmpl",
+      "private/repos/deb/trixie.yaml",
+      "private/repos/deb/trixie.lock.json"
+    ],
+    "packageConstruction": "Explicit deb package data_statusd archives plus generated passwd/group/home/tmp,nsswitch,os-release and derived CA bundle. Package statusd metadata and Debian SPDX are intentionally retained.",
+    "sourceToAttachedPackageMatch": {
+      "packages": 14,
+      "exactNameVersionDebSha256Matches": 14,
+      "snapshotUrlTimestampsDiffer": true
+    },
+    "limitation": "The image config has epoch timestamps and no source-revision label. The source commit is pinned for inspection and its14package content hashes match attached SPDX; this is not cryptographic proof that this exact source commit built the registry image."
+  },
+  "packageInventory": {
+    "subject": [
+      {
+        "name": "gcr.io/distroless/cc-debian13",
+        "digest": {
+          "sha256": "3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e"
+        }
+      }
+    ],
+    "predicateType": "https://spdx.dev/Document",
+    "signatureVerified": false,
+    "rootPackage": "SPDXRef--slash--slash-cc-colon-cc-underscore-nonroot-underscore-amd64-underscore-debian13",
+    "traversedRelationships": [
+      "CONTAINS",
+      "DEPENDS_ON",
+      "GENERATED_FROM"
+    ],
+    "packages": [
+      {
+        "name": "base-files",
+        "version": "13.8+deb13u7",
+        "sha256": "fcd42bb5cb63f7bfc4326a92541247872206d60a192fdff65ca14eb83ed408b9",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/b/base-files/base-files_13.8+deb13u7_amd64.deb",
+        "purl": "pkg:deb/debian/base-files@13.8+deb13u7?arch=amd64"
+      },
+      {
+        "name": "ca-certificates",
+        "version": "20250419+deb13u1",
+        "sha256": "c10585ac22c7f617a73d394eea29ba71d0356f350ae973b19043d1b017f80f54",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian-security/20261022T230306Z/pool/updates/main/c/ca-certificates/ca-certificates_20250419+deb13u1_all.deb",
+        "purl": "pkg:deb/debian/ca-certificates@20250419+deb13u1?arch=all"
+      },
+      {
+        "name": "gcc-14-base",
+        "version": "14.2.0-19",
+        "sha256": "5b6825de4263824b78c4c51f6476414f3b4e89c2ab63e81dc8b9b5501e867cf6",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/g/gcc-14/gcc-14-base_14.2.0-19_amd64.deb",
+        "purl": "pkg:deb/debian/gcc-14-base@14.2.0-19?arch=amd64"
+      },
+      {
+        "name": "libc6",
+        "version": "2.41-12+deb13u4",
+        "sha256": "967aa62605721081c3eb2a17650611a792aa802d76a6511d1840242623d204c9",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/g/glibc/libc6_2.41-12+deb13u4_amd64.deb",
+        "purl": "pkg:deb/debian/libc6@2.41-12+deb13u4?arch=amd64"
+      },
+      {
+        "name": "libgcc-s1",
+        "version": "14.2.0-19",
+        "sha256": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb",
+        "purl": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64"
+      },
+      {
+        "name": "libgomp1",
+        "version": "14.2.0-19",
+        "sha256": "72b7a1a33c48f3195efeb044111b34ae684b1e640bb6495c832443b798601cd5",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/g/gcc-14/libgomp1_14.2.0-19_amd64.deb",
+        "purl": "pkg:deb/debian/libgomp1@14.2.0-19?arch=amd64"
+      },
+      {
+        "name": "libssl3t64",
+        "version": "3.5.7-1~deb13u3",
+        "sha256": "ff16bc048bcd7d1b256094450b79c77947d8e76fe2a24bd99b91021d591fa074",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian-security/20261022T230306Z/pool/updates/main/o/openssl/libssl3t64_3.5.7-1~deb13u3_amd64.deb",
+        "purl": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64"
+      },
+      {
+        "name": "libstdc++6",
+        "version": "14.2.0-19",
+        "sha256": "ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/g/gcc-14/libstdc++6_14.2.0-19_amd64.deb",
+        "purl": "pkg:deb/debian/libstdc++6@14.2.0-19?arch=amd64"
+      },
+      {
+        "name": "libzstd1",
+        "version": "1.5.7+dfsg-1",
+        "sha256": "2f6a2aeacfc925eba8b00ac9139bc4bfccf8cacb09eb93de067074b26948eef9",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-1_amd64.deb",
+        "purl": "pkg:deb/debian/libzstd1@1.5.7+dfsg-1?arch=amd64"
+      },
+      {
+        "name": "media-types",
+        "version": "13.0.0",
+        "sha256": "0788e4b0b72db1bcf74a19cb24c3511e7770ad0b341f0f30e361701c3072f53e",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/m/media-types/media-types_13.0.0_all.deb",
+        "purl": "pkg:deb/debian/media-types@13.0.0?arch=all"
+      },
+      {
+        "name": "netbase",
+        "version": "6.5",
+        "sha256": "76bafa92947ebd37b0a6f9ec6570412041f56edebc1c66d323731216d318471e",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/n/netbase/netbase_6.5_all.deb",
+        "purl": "pkg:deb/debian/netbase@6.5?arch=all"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026e-0+deb13u1",
+        "sha256": "165fbf909c02150f62091c64f751ae84c66ff86da124a46a58614d8e174a6acd",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/t/tzdata/tzdata_2026e-0+deb13u1_all.deb",
+        "purl": "pkg:deb/debian/tzdata@2026e-0+deb13u1?arch=all"
+      },
+      {
+        "name": "tzdata-legacy",
+        "version": "2026e-0+deb13u1",
+        "sha256": "bc1912d3e805b6071bcc3fbe55c171e0d9c8cf44eeebafcaa825a724577cf8de",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/t/tzdata/tzdata-legacy_2026e-0+deb13u1_all.deb",
+        "purl": "pkg:deb/debian/tzdata-legacy@2026e-0+deb13u1?arch=all"
+      },
+      {
+        "name": "zlib1g",
+        "version": "1:1.3.dfsg+really1.3.1-1+b1",
+        "sha256": "015be740d6236ad114582dea500c1d907f29e16d6db00566ca32fb68d71ac90d",
+        "downloadLocation": "https://snapshot.debian.org/archive/debian/20261022T203737Z/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+b1_amd64.deb",
+        "purl": "pkg:deb/debian/zlib1g@1:1.3.dfsg+really1.3.1-1+b1?arch=amd64"
+      }
+    ]
+  },
+  "presentRuntimeLibraries": {
+    "libc6": "2.41-12+deb13u4",
+    "libstdc++6": "14.2.0-19",
+    "libgcc-s1": "14.2.0-19",
+    "libgomp1": "14.2.0-19",
+    "libssl3t64": "3.5.7-1~deb13u3",
+    "zlib1g": "1:1.3.dfsg+really1.3.1-1+b1",
+    "libzstd1": "1.5.7+dfsg-1",
+    "ca-certificates": "20250419+deb13u1",
+    "caBundlePath": "/etc/ssl/certs/ca-certificates.crt",
+    "claimsBasedOn": "Exact image config history,attached AMD64 package dependency graph and matching pinned source package definition; actual ELF/library availability still requires final runtime checks."
+  },
+  "excludedBySourceAndAttachedInventory": [
+    "util-linux",
+    "systemd",
+    "ncurses",
+    "perl",
+    "apt",
+    "dpkg executable",
+    "shells in nondebug variant"
+  ],
+  "pythonRuntimeWheelLock": {
+    "sourceBImageCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+    "sourceSbom": "/workspace/orphic-release-ecdb2cc/platform/industrial-data-platform/deploy/pilot/reports/local-ecdb2cc/python.cdx.json",
+    "sourceSbomSha256": "a8858a9ed0ef85bd60b0fb06f5856b4ea4778be513650355820841ccb18e5393",
+    "packages": [
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "filename": "annotated_types-0.8.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "size": 13427,
+        "requiresDist": null
+      },
+      {
+        "name": "pydantic",
+        "version": "2.13.4",
+        "filename": "pydantic-2.13.4-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/fd/7b/122376b1fd3c62c1ed9dc80c931ace4844b3c55407b6fb2d199377c9736f/pydantic-2.13.4-py3-none-any.whl",
+        "sha256": "45a282cde31d808236fd7ea9d919b128653c8b38b393d1c4ab335c62924d9aba",
+        "size": 472262,
+        "requiresDist": [
+          "annotated-types>=0.6.0",
+          "pydantic-core==2.46.4",
+          "typing-extensions>=4.14.1",
+          "typing-inspection>=0.4.2",
+          "email-validator>=2.0.0; extra == \"email\"",
+          "tzdata; (python_version >= \"3.9\" and platform_system == \"Windows\") and extra == \"timezone\""
+        ]
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.46.4",
+        "filename": "pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/5f/97/2aab507d3d00ca626e8e57c1eac6a79e4e5fbcc63eb99733ff55d1717f65/pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "926c9541b14b12b1681dca8a0b75feb510b06c6341b70a8e500c2fdcff837cce",
+        "size": 2094516,
+        "requiresDist": [
+          "typing-extensions>=4.14.1"
+        ]
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0",
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "size": 45571,
+        "requiresDist": null
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.4",
+        "filename": "typing_inspection-0.4.4-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/67/81/4add07e5172b7ac40d8ed5ff580409a7801a4fe26d529bdd915401dabfbe/typing_inspection-0.4.4-py3-none-any.whl",
+        "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+        "size": 14750,
+        "requiresDist": [
+          "typing-extensions>=4.15.0"
+        ]
+      }
+    ],
+    "requirementsFile": "python-runtime-requirements-cp312-linux-amd64.txt",
+    "suggestedBuilderUse": "Install all5runtime requirements with --require-hashes --only-binary=:all: on CPython3.12Linuxamd64; preserve exact downloaded wheel/package metadata and verify hashes during build. Pip itself is a builder tool and need not be copied into the final selected runtime prefix.",
+    "limit": "Official metadata establishes wheel names/hashes/declared dependencies, not downloaded bytes, pip selection or actual import behavior."
+  },
+  "implementationObstacles": [
+    "Use numeric COPY --chown and USER10001:10001 because ccbase passwd names differ from the prior app user. UID10001/10002 need not have passwd entries; set HOME=/tmp where libraries need a writable/home location and qualify actual behavior.",
+    "No shell,find,ls,chmod,chown,groupadd,useradd,env or package-manager program is guaranteed in final nondebug runtime. Use explicit JSON-form Node commands for init,health,content probes and orchestration; perform payload permissions/assembly in the builder.",
+    "Keep inherited base PATH and SSL_CERT_FILE or explicitly preserve both. Set exec entrypoints to the copied actual Node/Python/Julia binary paths; inherit no debug entrypoint.",
+    "Copy vendor Nodebinary and known payload only; copying entire /usr/local can reintroduce global npm/tools or unrelated payload. Resolve actual Node ELF closure rather than assuming all GNU runtimes have every Soname.",
+    "Python interpreter/stdlib plus all native extension modules can require additional DSOs absent from ccbase,including optional readline,curses,_uuid and other modules. The selective helper must prove actual needed closure and retain truthful package ownership/version metadata for copied DSOs; never substitute deleting dpkg metadata for removing a vulnerable library.",
+    "Prefer final-base versions for already supplied libc/OpenSSL/libstdc++ DSOs; a naive ldd closure copy can overwrite newer base libraries with older builder versions and invalidate package inventory.",
+    "Julia vendor tree includes its own bundled native libraries and may need external GNU DSOs or package-depot writes. Copy only /usr/local/julia and qualified depot plus actual required closure; preserve unchanged vendor ABI/version and run exact Julia fixture underUID10002.",
+    "Distroless Debian13 uses UsrMerge. Preserve actual Soname links and /usr/lib\u2194/lib target consistency when copying selected DSOs.",
+    "The remaining final image must preserve all99exact catalog source bytes,packaged guardian binary/source manifest,networkless executor separation and read-onlyUID10002execution. Packaging metadata alone establishes none of these final behaviors."
+  ],
+  "qualificationLimits": [
+    "No CVE0 or final size result predicted; root must pull and scan the exact candidate and every final immutable image.",
+    "Attached SPDX subject digest and envelope content hashes verified, but Sigstore/cosign signature,certificate chain and transparency-log trust were not cryptographically verified by this research.",
+    "No nativePython/Julia/Node/Rust runtime,guardian,full-stackTLS/OIDCcookie/browser,restore or throughput pass was executed here.",
+    "B release qualification evidence remains valid only for its previous image identities and remains blocked by its observed findings; candidate metadata cannot relabel B as passed."
+  ],
+  "artifactHashes": {
+    "attestation-metadata-fetch.json": "3e4aefdce31b91f2df4fb939b219a51665e14225ef250bae837fc1cda737f9f4",
+    "cc-debian13-debug-nonroot-amd64-config.json": "6d84ca45e7db0147c71f8503bd001736343f229f3d897adc76e6f229083224c8",
+    "cc-debian13-debug-nonroot-amd64-manifest.json": "a93a4ffdf8a5a1690457569dad35a54ab3caca8f1013a4fe2fa13709103e6685",
+    "cc-debian13-debug-nonroot-index.json": "1b89bf5fd2bce2d4bd25bcf083c6da90178d2cd06bfb75dc3a66bc5c3eb6c3e7",
+    "cc-debian13-nonroot-amd64-attested-package-summary.json": "3c6281446daf27aceed0d59e31bbd585b73bd4d7960f49aec0f1666b9daf6e12",
+    "cc-debian13-nonroot-amd64-config.json": "75139c0dc00520faef2586e858b3fd6389ee5f2f5b2456f1f10350b01d8dbf6e",
+    "cc-debian13-nonroot-amd64-manifest.json": "732d2fe38bb1996cb47f8218b48dc840967684d73c5483894ff2ed638068c1b6",
+    "cc-debian13-nonroot-attestation-envelope.json": "8770998562df68f21f0ce96697047b72e3504b907129592b6f0935c40d69ef99",
+    "cc-debian13-nonroot-attestation-manifest.json": "e4fa56725bd6cd744ea1561468be674958c30a234e76b901c8bae5c72ddd3d80",
+    "cc-debian13-nonroot-attestation-payload.json": "956636f35c9fcd2decc30bc76c81a85fabe2bb8fc53ce8fbf94f662394ab1697",
+    "cc-debian13-nonroot-index.json": "3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+    "distroless-main-commit.json": "1f5eb3cb303ce8e1fb4f74b13239e738c8b636eb9714108c1591ed597c32df08",
+    "distroless-pinned-README.md": "9a9e542288f3258b52efe46851e4239b9a629c3480ddedc445747f9f9ff986f4",
+    "distroless-pinned-tree.json": "a6f63d57eb44176157fce4767c8a2f4798d63eac29cad6ed83e9362575b2bf1d",
+    "distroless-readme-main.md": "9a9e542288f3258b52efe46851e4239b9a629c3480ddedc445747f9f9ff986f4",
+    "initial-fetch.json": "780d867440ded3c0c313ba477c1da9819d4c4fd10688fe48a806058731e04a16",
+    "pinned-source-package-fetch.json": "868a2cbe0eaa8d818cf9cbb91f6d04ba787bb48c67362da7816656f5d50f2af9",
+    "pypi-annotated-types-0.8.0.json": "a6e8e5b10c8fd2f596bba53e015cd37f6279fb5cec26ce0c5e9968625be4fefa",
+    "pypi-pydantic-2.13.4.json": "3fd33147b782c8c2d9152af69b77d41d39cdaab4d2b4dc05ee0b8f3d86322e1c",
+    "pypi-pydantic_core-2.46.4.json": "0d2f2a438b6c4a89233ced786b23c77043f6666f80b67904e3079afc7851741f",
+    "pypi-typing-inspection-0.4.4.json": "0605416f2f37f2df04e45360cf5ce4ca5eeca6d414bb6ddb1ec5a9893c62ac30",
+    "pypi-typing_extensions-4.16.0.json": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+    "python-runtime-requirements-cp312-linux-amd64.txt": "f97e8d2f851f773a0633eba3a472fc6f64cc43c408c7f0793bd4b93d1f730338",
+    "python-runtime-wheel-lock-metadata.json": "51f8983f17efb8383f4eff2dd9948a9f87bc7bbc8c01355f2b157c481043a047",
+    "source-MODULE.bazel": "7bc2402513cd0d8d39cb79deff88b36aad33295a946acb631a9061b900ade51f",
+    "source-base_BUILD": "14d1b72793459c10ae373a7d5699e8ecfd43c0f2f6f546471c85dfcca0fbf4cb",
+    "source-base_base.bzl": "da9a88dc339c43d4d10740dc0aa02bb9e957077776a9f4c128fe3baf35ead510",
+    "source-base_config.bzl": "c2ef12d9cafbbea892a41d6b59220e17e88c1818a67254f632e81f417b607c40",
+    "source-cc_BUILD": "c2d62976d9674d622149b9a1b92f6171ddfd6a4fec6875f6a41de7225fe925d6",
+    "source-cc_README.md": "3abbc1020ec504408558e9fadd575fba2cff086aae4b1206f1b5fac349cb49d0",
+    "source-cc_cc.bzl": "316f4dc22ed6f49e6d46ecee8920fa20d185ae7a7161881c93d2302eae2fd79b",
+    "source-cc_config.bzl": "41eb73af48d234de46569792910104c78a4e6397e7cb44e07f47881d89c9b743",
+    "source-common_BUILD.bazel": "550a6ff0e3ae61ae02a0889e32fbbfb4bc9b596dff71523de4dd7ea60cd9940a",
+    "source-common_variables.bzl": "ce66317fea05e9c2170526b5ddbb1b400f60d37e71b43a9da438f99b5cacf182",
+    "source-config-fetch.json": "c2b30c058b9e3807dfb74e24b73fae20e4645ad1665a2215eda235ab728717a5",
+    "source-private_repos_deb_package.BUILD.tmpl": "b72c18a0de44f704d8c0055efd2d2f3cde3de5969c9375077eb837002a36ca4e",
+    "source-private_repos_deb_trixie.lock.json": "66508d9322ff789e3459dc29dc827255b12d199ce5b4acaf4c0ec4f2cb18385e",
+    "source-private_repos_deb_trixie.yaml": "9cccd86cfa1ee84879b13501422f32e1e5b65a36da38649ef96d01c41b5737b2",
+    "source-static_BUILD": "c8e8e75544b6dcd01ac2cd18c0698d8eded0656924950e6ab6e21146947c85b3",
+    "source-static_config.bzl": "6d573f2eda1a234cc8b94d2830eab276d2271e2bdc4dbdb79190fe2ca5a518b6",
+    "source-static_static.bzl": "98e4f84481c2aef9d71e889ef42efe4c8726aa6c518527d4eea96137750cab9f"
+  }
+}

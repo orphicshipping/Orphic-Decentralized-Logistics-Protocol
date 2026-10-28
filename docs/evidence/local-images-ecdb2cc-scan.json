@@ -1,0 +1,121 @@
+{
+  "contract": "pilot.image-security-scan.v1",
+  "generatedAt": "2026-10-28T00:28:54.859Z",
+  "release": "local-ecdb2cc",
+  "sourceCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+  "scanner": {
+    "image": "aquasec/trivy:0.67.2@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08",
+    "id": "sha256:02e41b284e4683df8bd9a24064278037008e6a9348b4f41c58a4633516a22b34",
+    "severities": [
+      "HIGH",
+      "CRITICAL"
+    ]
+  },
+  "images": [
+    {
+      "name": "app",
+      "image": "sha256:5be9a0915c1c4dd8aa125f22219c38dbb8100cde583c57aa26aee7b4628f382a",
+      "high": 43,
+      "critical": 0,
+      "vulnerabilityIds": [
+        "CVE-2025-69720",
+        "CVE-2026-16742",
+        "CVE-2026-54369",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410",
+        "CVE-2026-9538"
+      ],
+      "vulnerabilityReportSha256": "f1a9d15a019d3e302fd719ca341270e02888dd9bcc0621106d3b3f1eec90acb5",
+      "sbomSha256": "d90d94be9dd2b4fbf66968ad20a24d3bd22ab6cc58c3135643b34c200343ced4"
+    },
+    {
+      "name": "node",
+      "image": "sha256:738b216845838479810c122c2b70104559107db39510c1fadd7d8a72a90bfb0b",
+      "high": 43,
+      "critical": 0,
+      "vulnerabilityIds": [
+        "CVE-2025-69720",
+        "CVE-2026-16742",
+        "CVE-2026-54369",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410",
+        "CVE-2026-9538"
+      ],
+      "vulnerabilityReportSha256": "0765dab27c79ede09b683623fec79d0cd78edb091908b6770ab4c5c846f4d5d1",
+      "sbomSha256": "cf5ba3ad36e2cf9afcbeff3d81a4d32df6883111f9082337ca32d9bfb44287e8"
+    },
+    {
+      "name": "python",
+      "image": "sha256:843f61f7f4c04d08a8a4d4b63359a3894ebd5dc55cf585d03c38b9ef294218db",
+      "high": 44,
+      "critical": 0,
+      "vulnerabilityIds": [
+        "CVE-2025-69720",
+        "CVE-2026-16742",
+        "CVE-2026-54369",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410",
+        "CVE-2026-9538"
+      ],
+      "vulnerabilityReportSha256": "308116dabe0173aaa722d60ab4c4e7509af19a1566ff5662e6e204b2b7dabd87",
+      "sbomSha256": "a8858a9ed0ef85bd60b0fb06f5856b4ea4778be513650355820841ccb18e5393"
+    },
+    {
+      "name": "rust",
+      "image": "sha256:91f486161622eff23828dd22736ec991b909e030d2bd59b343abdcd2f2814f43",
+      "high": 43,
+      "critical": 0,
+      "vulnerabilityIds": [
+        "CVE-2025-69720",
+        "CVE-2026-16742",
+        "CVE-2026-54369",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410",
+        "CVE-2026-9538"
+      ],
+      "vulnerabilityReportSha256": "a7d7cf21e98fc6cfba047b5cdd3048b9224747e20a69b84a8aee689ecb0bed62",
+      "sbomSha256": "38aa5dc30beeef82a3ecf8d6e05dea5092c33972d78d4ccc6549022aa9174930"
+    },
+    {
+      "name": "julia",
+      "image": "sha256:dafc9ac4a5a1f9f9b505c9959a7f4096b9f412b55b12a2722998be532d0655e5",
+      "high": 48,
+      "critical": 0,
+      "vulnerabilityIds": [
+        "CVE-2025-69720",
+        "CVE-2026-111497",
+        "CVE-2026-12064",
+        "CVE-2026-16742",
+        "CVE-2026-54369",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410",
+        "CVE-2026-8458",
+        "CVE-2026-9538"
+      ],
+      "vulnerabilityReportSha256": "ead39df16adf2ee182dde3c2641a77218603c1b714895d162754ac8bbd054bee",
+      "sbomSha256": "4b344a4211f00f7f9cbba19011c1b179f87648e61969b159f7c07b02f635765e"
+    },
+    {
+      "name": "twin",
+      "image": "sha256:68da2b60ccbba6b1666704b002316075719545b9badc090a688926fa6da60e84",
+      "high": 0,
+      "critical": 0,
+      "vulnerabilityIds": [],
+      "vulnerabilityReportSha256": "f77793366f78516db8bd15f189c465c3afe78bb6d974d64d684cb7cb3be14c75",
+      "sbomSha256": "bcbc7e5dd4b27323355f6d5cd08d5669f90c223e4e768495a100164927899501"
+    }
+  ],
+  "blockerCount": 221,
+  "reportDirectory": "deploy/pilot/reports/local-ecdb2cc",
+  "result": "blocked"
+}

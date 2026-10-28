@@ -1,0 +1,106 @@
+{
+  "contract": "orphic.python-minimal-runtime-origin-fix-verification.v1",
+  "generatedAt": "2026-10-28T01:05:19.955042+00:00",
+  "previousHelperSha256": "5a9eb9130d7643d61147c1726272d2702e8bd38e50e01cead98ec7ecb06143f3",
+  "implementationHashes": {
+    "scripts/prepare-pilot-python-runtime.py": "72c07fbcfffc4e9a4fe094269974785d83d2282bb6365b485cd2a1feeb70ef7b",
+    "python/tests/test_runtime_bundle.py": "6e22422c712212492ab9e34e22a9fdc6d98c20c9bc7c39d42aeda0c1c03bd089"
+  },
+  "diagnosis": [
+    {
+      "case": "Actual CPython GNU loader expands $ORIGIN",
+      "path": "/usr/local/bin/../lib/libpython3.12.so.1.0",
+      "before": "rejected before source-root resolution",
+      "fix": "Lexical library-root validation retains original path for actual symlink/root qualification; retained-prefix matching uses resolved source path."
+    },
+    {
+      "case": "Unused native Tkinter module in official slim prefix",
+      "before": "ldd reports libtk8.6.so and libtcl8.6.so missing",
+      "fix": "Omit the native GUI extension as well as the already excluded Tkinter pure package; omit unused curses pure package too. Missing retained dependencies still refuse assembly."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Full Python suite after both fixes",
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "existingStac": 2,
+      "assemblerTests": 11
+    },
+    {
+      "name": "Actual pinned Python builder prefix assembly",
+      "sourceImage": "sha256:843f61f7f4c04d08a8a4d4b63359a3894ebd5dc55cf585d03c38b9ef294218db",
+      "runtimeBase": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+      "result": "passed",
+      "retainedFiles": 829,
+      "extraLibraries": 7,
+      "supplementedPackages": 7,
+      "controls": {
+        "uid": 1000,
+        "network": "none",
+        "readOnly": true,
+        "capabilitiesDropped": "ALL",
+        "noNewPrivileges": true,
+        "onlyPrivateOutputWritable": true
+      },
+      "manifestSha256": "c0e2e1bd24de3200eac2de97330ba948a42fa379b529cd2195c07baa3f0eb0a2",
+      "packages": [
+        {
+          "architecture": "amd64",
+          "metadataSha256": "aecd5d790a2076040a95d80fc04fe9762c56ec6518d3638ca1452daba4e7504d",
+          "package": "libbz2-1.0",
+          "version": "1.0.8-6"
+        },
+        {
+          "architecture": "amd64",
+          "metadataSha256": "a5ad7be17ce7f762a936d8751f22ffe9d035b36d6f41c9b5e7cea3c7c0ea6058",
+          "package": "libcrypt1",
+          "version": "1:4.4.38-1"
+        },
+        {
+          "architecture": "amd64",
+          "metadataSha256": "c360f2bc352d516146f2c83cea383df55adfb7209f4e17be7d6302f9d26a8ff8",
+          "package": "libdb5.3t64",
+          "version": "5.3.28+dfsg2-9"
+        },
+        {
+          "architecture": "amd64",
+          "metadataSha256": "19577579eaf150f4c7390b4d51f6143421fd5441cf9f9caf2953ff976c388245",
+          "package": "libffi8",
+          "version": "3.4.8-2"
+        },
+        {
+          "architecture": "amd64",
+          "metadataSha256": "76970775eb3535e502593cf1a5c07cec7475649529d8c5e05369ff64576767ae",
+          "package": "libgdbm6t64",
+          "version": "1.24-2"
+        },
+        {
+          "architecture": "amd64",
+          "metadataSha256": "1afc3e7954088f87f736f34855633441ac3d72513db34c610b3e457c873d7780",
+          "package": "liblzma5",
+          "version": "5.8.1-1+deb13u2"
+        },
+        {
+          "architecture": "amd64",
+          "metadataSha256": "b3242538b7603b175d0db32adfc8b6bed7ea5f92a2b14581bfbee3adbbb1e23f",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2"
+        }
+      ]
+    }
+  ],
+  "logSha256": {
+    "/tmp/orphic-python-runtime-probe/diagnose.log": "4305a5552f8155936676d34a05bac0cbba7c5b4fd85a02671b362e7ed028fe9d",
+    "/tmp/orphic-python-runtime-probe/assembly-origin.log": "e33468f2a4fdb16965656f25b70d219cdf322b1cb44b771a196bd4c176cee781",
+    "/tmp/orphic-python-runtime-probe/tk-before.log": "f82d78efcf0ba899550f80f2b7b1c4cbe06c47f5a66ed64638b2b83006416e7b",
+    "/tmp/orphic-python-runtime-probe/assembly-closed.log": "5c2f822386f11a4ed848a6567f05138a9ac5b8278ec99e683f7bd5da5203f831",
+    "/tmp/orphic-python-runtime-bundle-full-tests.log": "fb518f5bdd98829796de94fd56d2e77ed1b7130a897a3454deeabe95c94587fb"
+  },
+  "limits": [
+    "The actual assembler ran over the real pinned B Python prefix and copied official CC-base snapshot; this does not run the assembled interpreter on the final CC image.",
+    "Root owns final Docker builds, immutable image/source guards, native method execution, scanner/SBOM, browser/Compose and tenant/storage qualification.",
+    "Only the two assigned repository files were changed; private diagnostic files retain initial failures and successive helper copies."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "contract": "orphic.python-runtime-cc-prototype.v1",
+  "generatedAt": "2026-10-28T01:26:57.755649+00:00",
+  "base": "gcr.io/distroless/cc-debian13:nonroot@sha256:3ee00291cf386ec52a552e6a858d555debd74776eb4bfa53fa3df2cd6677515e",
+  "helperSha256": "0ff663067248590d560aad37f2a7f204a001339467bb24ac9fd0c718dfc720ae",
+  "probeSha256": "d7d5bec3eaa2a33e829bca6af3cdd922277e12bba1c27a93c0fe67db364c0003",
+  "payloadManifestSha256": "3d947e812ce8a6a91d081b7d7c70ade26b3fd89405bc52526715406abd4e8f3c",
+  "uid": 10002,
+  "checks": [
+    {
+      "case": "Node vendor binary ABI",
+      "result": "passed",
+      "outputSha256": "da73e8e13907848202e17ef9c541e62ee24cff4907a2f4668a13dd84974f0815"
+    },
+    {
+      "case": "Python vendor binary and fixed distributions",
+      "result": "passed",
+      "outputSha256": "516468c66b782d713e085598f3fa00c4655e3629746763dceae2c9ca71e4f172"
+    },
+    {
+      "case": "Runtime prefix file and copyright custody",
+      "result": "passed",
+      "outputSha256": "2df7f63f58d88f5e1600577660cbd35aad915292139f50da04441233c04bb6da"
+    },
+    {
+      "case": "Actual Debian package inventory",
+      "result": "passed",
+      "outputSha256": "bb75bfcda749d9fd26b6c96f0aa24bfd279f173b315dc72c6baa84961f689104"
+    },
+    {
+      "case": "Original STAC provider on actual CC base",
+      "result": "passed",
+      "outputSha256": "4f9364938d7cc45fff3d0ae232677cc57669b8b2ca618594a2062780a90295a8"
+    }
+  ],
+  "result": "passed",
+  "harnessCorrections": [
+    "Individual Docker file mounts dereference symbolic links; merging the actual CC and prepared prefix trees preserves exact runtime links for the custody check.",
+    "First STAC attempt omitted Docker stdin attachment; adding -i restores the original exact provider input. No provider code changed."
+  ],
+  "limits": [
+    "Controlled readonly file-mount ABI/provider prequalification, not final assembled-image or queued supervisor/storage/browser qualification."
+  ]
+}

@@ -6454,11 +6454,19 @@
       "scope": "Source review only; no Bevy renderer, donor queue, external tool runner or generic MCP execution transplanted."
     },
     "physicalImageQualification": {
-      "status": "pending_corrected_clean_source_build",
-      "rejectedSource": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
-      "evidence": "docs/evidence/local-rejected-images-6ccd94b.json",
+      "status": "blocked_os_package_scan_minimal_runtime_source_pending",
+      "executedSource": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2",
+      "executedImages": 6,
+      "kernelUid": 10002,
+      "runtimeFixturesPassed": 99,
+      "packagedGuardianCasesPassed": 12,
+      "high": 221,
+      "critical": 0,
+      "fullStackBrowser": "not executed",
+      "evidence": "docs/evidence/local-images-ecdb2cc-qualification.json",
+      "nextSource": "Minimal glibc CC base, shell-free initialization/probes and exact Python runtime/library custody; assembled images not yet built/qualified.",
       "corrections": "docs/LOCAL-IMAGE-QUALIFICATION.md",
-      "limits": "No physical image pass is inferred from host/API tests; original rejected image findings and startup failures retained."
+      "limits": "No final application/image pass is inferred from the clean candidate base or earlier source/API checks."
     }
   },
   "localDependencyQueue": [
