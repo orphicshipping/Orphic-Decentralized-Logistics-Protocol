@@ -46,7 +46,7 @@ export async function readAcquisitionToken(file: string): Promise<string> {
     return token
   } finally { await handle.close() }
 }
-export async function callAcquisitionApi(config: AcquisitionControllerConfig, value: Record<string, unknown>, signal: AbortSignal): Promise<Record<string, unknown>> {
+export async function callAcquisitionApi(config: Pick<AcquisitionControllerConfig,"api"|"tokenFile"|"tenantId">, value: Record<string, unknown>, signal: AbortSignal): Promise<Record<string, unknown>> {
   const token = await readAcquisitionToken(config.tokenFile)
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(20_000)])
   const response = await fetch(config.api, { method: "POST", redirect: "error", signal: deadline,
@@ -168,3 +168,7 @@ function returnedRunState(value:Record<string,unknown>,runId:string,allowed:read
   if(!run||typeof run!=="object"||Array.isArray(run)||!("runId"in run)||run.runId!==runId||!("state"in run)||typeof run.state!=="string"||!allowed.includes(run.state)) throw new FoundationError("acquisition-run-contract","The broker reply does not establish the exact durable run outcome.",409)
   return run.state
 }
+
+// Reuse this bounded token-only transport; endpoint/scope policy remains with
+// each fixed service loader and authenticated broker.
+export { callAcquisitionApi as callPilotService, AcquisitionHttpError as PilotServiceHttpError, readAcquisitionToken as readPilotServiceToken }

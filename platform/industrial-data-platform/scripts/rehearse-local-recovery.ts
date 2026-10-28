@@ -307,7 +307,7 @@ async function main() {
     const restoredBoundary = await validateRestoreBoundary(target, boundarySql)
     assert.deepEqual(restoredBoundary, sourceBoundary)
     assert.deepEqual((await target.pool.query("SELECT contract_id,contract_version,spec_digest FROM scale_runtime.transformation_contract ORDER BY contract_id,contract_version")).rows, sourceCatalog)
-    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 30); assert.ok(after.auditRecords >= 1)
+    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 34); assert.ok(after.auditRecords >= 1)
     const restoreConfig = { ...config, bucket: targetBucket }
     const imported = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
     const repeated = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))

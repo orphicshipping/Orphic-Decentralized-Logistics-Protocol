@@ -9,6 +9,8 @@ import { retainReadDenial, withDeniedRead, type DeniedReadContext } from "@/pilo
 export const dynamic = "force-dynamic"
 const sourceSchema = {
   oneOf: [
+    { type:"object",properties:{kind:{const:"workflow"},mode:{const:"plan"},planId:{type:"string"}},required:["kind","mode","planId"],additionalProperties:false },
+    { type:"object",properties:{kind:{const:"workflow"},mode:{const:"run"},planId:{type:"string"},runId:{type:"string"}},required:["kind","mode","planId","runId"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"acquisition"},planId:{type:"string"}},required:["kind","planId"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"compute"},jobId:{type:"string"},include:{enum:["status","result"]}},required:["kind","jobId","include"],additionalProperties:false },
     { type:"object",properties:{kind:{const:"observation"},observationId:{type:"string"},observationDigest:{type:"string"}},required:["kind","observationId","observationDigest"],additionalProperties:false },

@@ -1,0 +1,141 @@
+{
+  "contract": "pilot.local-durable-workflows-host-evidence.v1",
+  "recordedAt": "2026-10-28T07:07:36.689943+00:00",
+  "baseCommit": "f2d7d9e4d39fe102af0e1329a53cc47f6e3f5103",
+  "workflow": "calibrated-mass.v1",
+  "schemaVersion": "0011",
+  "numericalMethodCatalogCount": 99,
+  "scope": "One fixed operating-layer two-child workflow. Host synthetic local qualification only.",
+  "methods": [
+    "measurement.calibration-affine@measurement.calibration-affine.v1",
+    "estimation.linear-gaussian@estimation.linear-gaussian.v1"
+  ],
+  "checks": [
+    {
+      "check": "Fixed semantic handoff and driver/read/startup + affected recovery/release/acquisition pure regression",
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "check": "Frontend seam/provenance/typecheck + all frontend tests",
+      "passed": 375,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "check": "Real PostgreSQL capability/atomic-audit/quiescence inventory",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "check": "Actual signed queue/isolated-kernel/encrypted-object workflow including real60s recovery",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 74500.976166
+    },
+    {
+      "check": "Affected scaling pure regression",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "Broad legacy shared-database integration was deliberately not enabled; separate owned workflow PostgreSQL integrations ran."
+    },
+    {
+      "check": "Backend TypeScript, changed-source ESLint, changed shell bash-n, gateway Python syntax, git diff --check",
+      "result": "passed"
+    }
+  ],
+  "actualIntegration": {
+    "correctedValue": 7,
+    "correctedVariance": "431/20",
+    "posteriorMean": "3146/511",
+    "posteriorVariance": "1724/511",
+    "realLeaseExpiry": true,
+    "resumedSameRunAttempt": 2,
+    "committedCalibrationExecutions": 1,
+    "realFailedEstimationAttemptsBeforeDeadLetter": 3,
+    "outerHistory": [
+      "STARTED",
+      "FAILED",
+      "RESUMED",
+      "COMPLETED"
+    ],
+    "missingUnitPreservedAndHeld": true,
+    "heldEstimatorJobs": 0,
+    "completedChildReusedOnExplicitResume": true,
+    "signedMalformedScopesRejected": true,
+    "scopedControllerRotationReadRevoked": true,
+    "uiExportMcpFreshSourceReceipts": true,
+    "activeWriterDetectedInExactBackupSql": true,
+    "auditFailureRollsBackDefinitionFenceAndOccurrence": true,
+    "sharedRolePasswordsRotated": false,
+    "sqlChildSuccessOrLeaseExpiryForged": false,
+    "ownedDatabasesAndBucketsRemovedAndAbsenceVerified": true,
+    "standing": "UNADMITTED"
+  },
+  "sourceHashes": {
+    "platform/industrial-data-platform/src/pilot/durable-workflow.ts": "04e102488b209a8c09c4e2a20182f86eec32519125330737e5ae4e68569a1efa",
+    "platform/industrial-data-platform/src/pilot/workflow-schema.ts": "718795d792eb099ff883c7a3683817dfdf517ced16d111baba02cd1643974935",
+    "platform/industrial-data-platform/src/pilot/workflow-broker.ts": "ed0c631818c4014e4b0f7b4c0b139d9a46b9be355655b573e6e8a7ba7365c4f9",
+    "platform/industrial-data-platform/src/pilot/workflow-controller.ts": "eb1ab3f4d2762ffc5b8ffd44ab3d1f775e95b5ccd0d5c6507d63cc6af8175e5e",
+    "platform/industrial-data-platform/src/app/api/pilot/workflows/route.ts": "ae80f1b4077cf86452ae9c33467b43f10b9a494f515b36713df5d5b4b660f01b",
+    "platform/industrial-data-platform/scripts/run-workflow-controller.ts": "fa89955f323ac0fd30268f827444d59204a8b1a84fa100eaed47bd656a6a272a",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "a8376cf7af0d4fe67445bc7ebf03550f809ad6baa9b78b238255d8b690bbfdde",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "5a4d2f95118adb9680390513b9e70761c00556a8d9b943500adac2cb6445b971",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "6530335151fc4248024a22ae64866e81d5788c9883697972d92e4f368d921e96",
+    "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "0ae14c66c53b1e2ee9b60a797ed51bd91fba630f31bff334fc08f4b979cf4b43",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "ef3a08437c94a9aa964a540ce83d41c713256cb9e20c363be2e3d0dd056bd5be",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "d32b8acfd96733dc13eae82dd6cb1210a3e676fd34e86f283c6dbc5c82fe4197",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "9c22c390bb1e4cf911728ffdf7d14244b678dcbda48fef57b77ff19e90f8b179",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "cd6f38cf6499dafcc0ca43b4651ca85adc8be32cac607ec9af02c4b13c00d928",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "d8a72d08a6d4caf962eb0ac6e892d85e340d06b577f27dcd015fd50f91ef4163",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "c83bdf477542cbcaa0bdff6900cd982f085e48c4e7bd02a39749a9cd4b646176",
+    "platform/industrial-data-platform/tests/durable-workflow.test.ts": "f3be5adfe8d0ab567cace83f96e8ff7738f77474b4ab507babb591c28e0b69f2",
+    "platform/industrial-data-platform/tests/workflow-controller.test.ts": "053d1c3b251141b8a967be73e8eb535fb9903772c1bb62439f77c2d8b6535e61",
+    "platform/industrial-data-platform/tests/workflow-surfaces.test.ts": "553b77a1826020035999838cec8921d535913eeefb283ae345b1342d0ab6c200",
+    "platform/industrial-data-platform/tests/workflow-store.test.ts": "2480ef559a295631102bdcfdaef579a7ed011f277aa55ac739a885a650066bfa",
+    "platform/industrial-data-platform/tests/workflow-control-e2e.test.ts": "78ed0ef34362cb48ffc861d08d29460241958dafea2a8ff864daefd216fafd1f",
+    "tests/control-panel.test.mjs": "e55e1cabdca531f15da36617e4287788dac5ee3ecb1d33f841c79cad74c7fbee"
+  },
+  "logs": {
+    "backendTypeScript": {
+      "workspacePath": "/tmp/orphic-workflow-all-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "changedSourceEslint": {
+      "workspacePath": "/tmp/orphic-workflow-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focusedBackend35": {
+      "workspacePath": "/tmp/orphic-workflow-all-pure.log",
+      "sha256": "043cf3f2dfab405409cf3a9f5c3dcdac587aa6760d5f5e46c671f762723929ee"
+    },
+    "frontend375": {
+      "workspacePath": "/tmp/orphic-workflow-frontend-check.log",
+      "sha256": "050344637e2e6589ab41cf5a93e903e4a2b1fe78a499f1fc496e3aa0080b6a47"
+    },
+    "actualCapabilities": {
+      "workspacePath": "/tmp/orphic-workflow-store.log",
+      "sha256": "a2283fea8d220c5dd704c406f271f7a192a3959628b66f12de515dbaf51c82d1"
+    },
+    "actualFullRecovery": {
+      "workspacePath": "/tmp/orphic-workflow-e2e-full.log",
+      "sha256": "d9e453377d3eb4032d4a6b71203cbb3e8568fc6a53fc920e5ba3e7d54c304ce6"
+    },
+    "scaling14PlusExistingDatabaseSkip": {
+      "workspacePath": "/tmp/orphic-workflow-scaling-pure.log",
+      "sha256": "7032e05eacddbdbd1d799da86faba62f7e26df04cdc25147b9774ebb7197e0c8"
+    }
+  },
+  "notEstablished": [
+    "Current immutable workflow-controller image/private Compose runtime and full-stack browser/gateway execution",
+    "Populated schema0011 encrypted backup/restore with exact capability inventory",
+    "Sustained scale/volume or workload benchmark",
+    "Real sensor calibration, model validity, time uncertainty qualification, source rights, production identity/TLS or equipment execution authority"
+  ],
+  "result": "passed-in-declared-host-scope",
+  "productionAuthorityGranted": false
+}

@@ -11,7 +11,7 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog 
    AND b.receipt_hash=NULLIF(current_setting('app.surface_read_witness',true),'')
    AND b.resource=r AND b.result_digest=d AND b.result_count=n
    AND (session_user::text<>'pilot_reviewer' OR b.purpose='review-action-status')
-   AND (b.purpose IN ('compute-status','compute-result-inspection','temporal-state-inspection','instrumentation-catalog-inspection','twin-inspection','review-action-status','acquisition-status-inspection')
+   AND (b.purpose IN ('compute-status','compute-result-inspection','temporal-state-inspection','instrumentation-catalog-inspection','twin-inspection','review-action-status','acquisition-status-inspection','workflow-inspection')
      OR (b.purpose='observation-inspection' AND n=1 AND ${s}.valid_observation_read_v1(t,r,d))
      OR ${s}.valid_product_read_v1(t,u,b.purpose,r,d))
    AND b.occurred_at<=clock_timestamp() AND b.occurred_at>=clock_timestamp()-interval '10 seconds'

@@ -29,6 +29,7 @@ CREATE TEMP TABLE restore_expected_contract(contract_id text, contract_version t
 INSERT INTO restore_expected_contract VALUES ${catalog_binding[2]};
 CREATE TEMP TABLE restore_expected_capability(role_name text, signature text, PRIMARY KEY(role_name,signature)) ON COMMIT DROP;
 INSERT INTO restore_expected_capability VALUES
+ ('pilot_api','scale_runtime.api_workflow_control_v1(text,text,text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_acquisition_control_v1(text,text,text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_append_temporal_claim_v1(text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_product_create_package_v1(text,text,jsonb)'),
@@ -67,10 +68,19 @@ DECLARE
   checked_roles text[] := ARRAY['pilot_api','pilot_reviewer','pilot_metrics'];
 BEGIN
  IF (SELECT max(version) FROM scale_runtime.schema_version) IS DISTINCT FROM '${catalog_binding[0]}'
-   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') < 30
+   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') < 34
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.tenant_quota)
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.audit_log)
  THEN RAISE EXCEPTION 'Restore schema, tables, tenant or audit seed validation failed.'; END IF;
+ IF EXISTS(SELECT 1 FROM unnest(ARRAY['workflow_definition_revision','workflow_run','workflow_step','workflow_occurrence']) expected(table_name)
+   LEFT JOIN pg_class c ON c.oid=to_regclass('scale_runtime.'||expected.table_name)
+   WHERE c.oid IS NULL OR c.relkind<>'r' OR NOT c.relrowsecurity
+     OR (SELECT count(*) FROM pg_policy p WHERE p.polrelid=c.oid)<>1
+     OR NOT EXISTS(SELECT 1 FROM pg_policy p WHERE p.polrelid=c.oid AND p.polname=expected.table_name||'_tenant'
+       AND p.polcmd='*' AND p.polpermissive AND p.polroles=ARRAY[0::oid]
+       AND pg_get_expr(p.polqual,p.polrelid)='(tenant_id = NULLIF(current_setting(''app.tenant_id''::text, true), ''''::text))'
+       AND p.polwithcheck IS NULL))
+ THEN RAISE EXCEPTION 'Restore workflow table identities or tenant RLS differ from the coordination contract.'; END IF;
  IF EXISTS(SELECT 1 FROM restore_expected_contract e LEFT JOIN scale_runtime.transformation_contract c USING(contract_id,contract_version) WHERE c.contract_id IS NULL)
  THEN RAISE EXCEPTION 'Restore does not contain every exact current catalog id/version.'; END IF;
  IF (SELECT count(*) FROM pg_roles WHERE rolname=ANY(checked_roles) AND rolcanlogin AND NOT rolsuper AND NOT rolbypassrls AND NOT rolcreatedb AND NOT rolcreaterole AND NOT rolreplication AND NOT rolinherit) <> cardinality(checked_roles)

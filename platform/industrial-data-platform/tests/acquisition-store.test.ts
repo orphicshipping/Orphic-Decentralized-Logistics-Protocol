@@ -25,6 +25,11 @@ test("real acquisition capabilities reject malformed control/forged fences, seri
     await api.acquisitionControl(tenantId,subject,null,"configure",draft(control,0));control.plan.enabled=true
     await api.acquisitionControl(tenantId,subject,null,"configure",draft(control,1))
     assert.equal((await api.acquisitionControl(tenantId,subject,null,"configure",draft(control,1))).duplicate,true,"A lost current revision reply can be recovered idempotently.")
+    const nullOperation={operation:null,revision:2,runId:null,status:"configured"}
+    assert.equal((await owner.pool.query("SELECT scale_runtime.valid_acquisition_audit_v1($1,$2,'acquisition.unknown',$3,'succeeded',$4::jsonb) allowed",[tenantId,subject,`acquisition/plans/${planId}`,JSON.stringify(nullOperation)])).rows[0].allowed,false)
+    const permission=(e:unknown)=>Boolean(e&&typeof e==="object"&&"code"in e&&e.code==="42501")
+    await assert.rejects(api.recordAudit({tenantId,actorId:subject,serviceId:"pilot-api",action:"acquisition.unknown",resource:`acquisition/plans/${planId}`,outcome:"succeeded",detail:nullOperation}),permission)
+
     const attempts=await Promise.allSettled(["left","right"].map(side=>api!.acquisitionControl(tenantId,"test-controller",service,"claim",{planId,runId:`acq-run-${side}`,leaseToken:(side==="left"?"a":"b").repeat(64)})))
     for(const attempt of attempts)if(attempt.status==="rejected")throw attempt.reason
     const claims=attempts.filter((attempt):attempt is PromiseFulfilledResult<Record<string,unknown>>=>attempt.status==="fulfilled").map(attempt=>attempt.value)

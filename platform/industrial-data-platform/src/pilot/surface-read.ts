@@ -11,6 +11,7 @@ import { GET as state } from "../app/api/pilot/state/route"
 import { GET as twin } from "../app/api/pilot/twin/route"
 import { GET as packages } from "../app/api/pilot/packages/route"
 import { GET as review } from "../app/api/pilot/review/route"
+import { GET as workflows } from "../app/api/pilot/workflows/route"
 import { GET as acquisition } from "../app/api/pilot/acquisition/route"
 import { GET as observation } from "../app/api/pilot/observations/route"
 import { retainedObservationReferences } from "./governed-compute"
@@ -48,6 +49,11 @@ export function prepareSurfaceRead(value: unknown, reviewerOnly = false): Surfac
     path=query("/api/pilot/observations",{observationId:reference.observationId,observationDigest:reference.observationDigest});purpose="observation-inspection";read=observation
   } else if (source.kind === "catalog") {
     keys(source,["kind"]); path = "/api/pilot/instruments"; purpose = "instrumentation-catalog-inspection"; read = instruments
+  } else if (source.kind === "workflow") {
+    if(source.mode==="plan"){keys(source,["kind","mode","planId"]);path=query("/api/pilot/workflows",{planId:id(source.planId)})}
+    else if(source.mode==="run"){keys(source,["kind","mode","planId","runId"]);path=query("/api/pilot/workflows",{planId:id(source.planId),runId:id(source.runId)})}
+    else throw new FoundationError("read-surface-input","Choose the exact workflow plan or run scope.")
+    purpose="workflow-inspection";read=workflows
   } else if (source.kind === "acquisition") {
     keys(source,["kind","planId"]); path=query("/api/pilot/acquisition",{planId:id(source.planId)}); purpose="acquisition-status-inspection"; read=acquisition
   } else if (source.kind === "state") {

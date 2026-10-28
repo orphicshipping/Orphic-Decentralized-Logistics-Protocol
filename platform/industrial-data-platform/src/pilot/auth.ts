@@ -16,6 +16,7 @@ export type PilotPrincipal = {
   roles: string[]
   serviceId: string | null
   assurance: "oidc-verified"
+  workflowPlanId?: string
   acquisitionPlanId?: string
 }
 
@@ -60,6 +61,9 @@ export async function authenticatePilotRequest(
   if (Object.hasOwn(payload, "acquisition_plan") && (typeof payload.acquisition_plan !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(payload.acquisition_plan))) {
     throw new FoundationError("identity-scope", "The verified acquisition plan scope is malformed.", 403)
   }
+  if (Object.hasOwn(payload, "workflow_plan") && (typeof payload.workflow_plan !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(payload.workflow_plan))) {
+    throw new FoundationError("identity-scope", "The verified workflow plan scope is malformed.", 403)
+  }
   const subject = typeof payload.sub === "string" ? payload.sub : ""
   const tenantId = claimString(payload[config.tenantClaim])
   const roles = claimStrings(payload[config.rolesClaim])
@@ -73,6 +77,7 @@ export async function authenticatePilotRequest(
     roles,
     serviceId: claimString(payload.client_id) || claimString(payload.azp) || null,
     assurance: "oidc-verified",
+    ...(typeof payload.workflow_plan === "string" ? { workflowPlanId: payload.workflow_plan } : {}),
     ...(typeof payload.acquisition_plan === "string" ? { acquisitionPlanId: payload.acquisition_plan } : {}),
   }
 }

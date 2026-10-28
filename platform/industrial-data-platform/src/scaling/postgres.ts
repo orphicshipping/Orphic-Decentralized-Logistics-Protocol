@@ -1,3 +1,4 @@
+import { workflowSchemaSql } from "../pilot/workflow-schema"
 import { acquisitionSchemaSql } from "../pilot/acquisition-schema"
 import { randomUUID } from "node:crypto"
 
@@ -21,7 +22,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0010"
+export const SCALE_SCHEMA_VERSION = "0011"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -2237,12 +2238,12 @@ BEGIN
   END IF;
   IF session_user::text = 'pilot_reviewer' THEN
     IF service_id_value IS DISTINCT FROM 'pilot-reviewer'
-      OR NOT (${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
-        OR ${SCALE_SCHEMA}.valid_read_denial_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value))
+      OR (${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
+        OR ${SCALE_SCHEMA}.valid_read_denial_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)) IS DISTINCT FROM TRUE
     THEN RAISE EXCEPTION 'The reviewer audit is not an exact surface read.' USING ERRCODE='42501'; END IF;
   ELSIF NOT owner_session THEN
     IF service_id_value IS DISTINCT FROM 'pilot-api'
-      OR NOT (
+      OR (
         (action_value IN ('compute.enqueue', 'compute.read') AND outcome_value = 'allowed' AND EXISTS (
           SELECT 1 FROM ${SCALE_SCHEMA}.compute_job job
           WHERE job.id = resource_value AND job.tenant_id = tenant_id_value
@@ -2253,6 +2254,7 @@ BEGIN
             AND proposal.action_type = 'shadow.evaluate'
             AND proposal.resource = 'shadow/' || resource_value
         ))
+        OR ${SCALE_SCHEMA}.valid_workflow_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR ${SCALE_SCHEMA}.valid_acquisition_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR ${SCALE_SCHEMA}.valid_product_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
         OR ${SCALE_SCHEMA}.valid_surface_audit_v1(tenant_id_value,actor_id_value,action_value,resource_value,outcome_value,detail_value)
@@ -2317,7 +2319,7 @@ BEGIN
             'authoritative', false
           )
         )
-      )
+      ) IS DISTINCT FROM TRUE
     THEN
       RAISE EXCEPTION 'The API audit event is not bound to an allowed service action and resource.' USING ERRCODE = '42501';
     END IF;
@@ -2407,12 +2409,13 @@ BEGIN
     THEN RAISE EXCEPTION 'A read denial requires its bounded capability witness.' USING ERRCODE='42501'; END IF;
   ELSIF session_user::text = 'pilot_api' THEN
     IF decision_value <> 'ALLOWED' OR result_digest_value IS NULL OR result_count_value IS NULL
-      OR NOT (
+      OR (
         (surface_value='api' AND (
         (purpose_value IN ('compute-status', 'compute-result-inspection') AND resource_value LIKE 'compute/%' AND EXISTS (
           SELECT 1 FROM ${SCALE_SCHEMA}.compute_job job
           WHERE job.tenant_id = tenant_id_value AND job.id = substring(resource_value FROM 9)
         ))
+        OR ${SCALE_SCHEMA}.valid_workflow_read_v1(tenant_id_value,purpose_value,resource_value,result_digest_value,result_count_value)
         OR ${SCALE_SCHEMA}.valid_acquisition_read_v1(tenant_id_value,subject_value,purpose_value,resource_value,result_digest_value,result_count_value)
         OR ${SCALE_SCHEMA}.valid_product_read_v1(tenant_id_value,subject_value,purpose_value,resource_value,result_digest_value)
         OR (purpose_value='observation-inspection' AND result_count_value=1
@@ -2425,18 +2428,18 @@ BEGIN
         OR (purpose_value = 'instrumentation-catalog-inspection'
           AND resource_value = 'instrumentation/catalog' AND result_count_value <= 10000)
         )) OR ${SCALE_SCHEMA}.valid_surface_read_v1(tenant_id_value,subject_value,surface_value,purpose_value,resource_value,result_digest_value,result_count_value)
-      )
+      ) IS DISTINCT FROM TRUE
     THEN
       RAISE EXCEPTION 'The API read receipt is not bound to an allowed read purpose and resource.' USING ERRCODE = '42501';
     END IF;
   ELSIF session_user::text = 'pilot_reviewer' THEN
     IF decision_value <> 'ALLOWED' OR result_digest_value IS NULL OR result_count_value IS NULL
-      OR NOT ((surface_value='api' AND purpose_value='review-action-status'
+      OR ((surface_value='api' AND purpose_value='review-action-status'
       AND resource_value ~ '^actions/[0-9a-f]{64}$'
       AND EXISTS (
         SELECT 1 FROM ${SCALE_SCHEMA}.action_proposal proposal
         WHERE proposal.tenant_id = tenant_id_value AND proposal.action_digest = substring(resource_value FROM 9)
-      )) OR ${SCALE_SCHEMA}.valid_surface_read_v1(tenant_id_value,subject_value,surface_value,purpose_value,resource_value,result_digest_value,result_count_value))
+      )) OR ${SCALE_SCHEMA}.valid_surface_read_v1(tenant_id_value,subject_value,surface_value,purpose_value,resource_value,result_digest_value,result_count_value)) IS DISTINCT FROM TRUE
     THEN
       RAISE EXCEPTION 'The reviewer receipt is not bound to an exact action-status read.' USING ERRCODE = '42501';
     END IF;
@@ -2736,6 +2739,7 @@ ${temporalSchemaSql(SCALE_SCHEMA)}
 ${actionReviewStateSql(SCALE_SCHEMA)}
 ${productSchemaSql(SCALE_SCHEMA)}
 ${acquisitionSchemaSql(SCALE_SCHEMA)}
+${workflowSchemaSql(SCALE_SCHEMA)}
 ${observationReadSchemaSql(SCALE_SCHEMA)}
 ${surfaceReadSchemaSql(SCALE_SCHEMA)}
 ${readDenialSchemaSql(SCALE_SCHEMA)}
@@ -2996,6 +3000,7 @@ BEGIN
     GRANT USAGE ON SCHEMA ${SCALE_SCHEMA} TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.compute_job TO pilot_api;
     GRANT SELECT ON ${SCALE_SCHEMA}.temporal_claim TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_workflow_control_v1(text,text,text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_acquisition_control_v1(text,text,text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_append_temporal_claim_v1(text, text, jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_create_package_v1(text,text,jsonb) TO pilot_api;
@@ -3044,7 +3049,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('0010'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -3057,6 +3062,31 @@ export class PostgresComputeStore {
 
   async install(): Promise<void> {
     await this.pool.query(SCALE_SCHEMA_SQL)
+  }
+
+  /** Fixed workflow coordination uses the existing queue and custody store. */
+  async workflowControl<T = Record<string, unknown>>(tenantId: string, subject: string, serviceId: string | null, operation: string, input: Record<string, unknown>): Promise<T> {
+    if (!["configure","start","status","definition","claim","inspect","heartbeat","enqueue-step","complete-step","fail-step","fail-run","finish","resume","cancel","yield"].includes(operation)) throw new FoundationError("workflow-operation", "Unknown workflow operation.")
+    try {
+      return await this.transaction(async client => {
+        await client.query("SELECT set_config('app.tenant_id',$1,true)", [tenantId])
+        const result = await client.query<{ value: T }>(`SELECT ${SCALE_SCHEMA}.api_workflow_control_v1($1,$2,$3,$4,$5::jsonb) AS value`, [tenantId,subject,serviceId,operation,JSON.stringify(input)])
+        if (!result.rows[0]?.value) throw new FoundationError("workflow-unavailable", "Workflow capability returned no result.", 500)
+        return result.rows[0].value
+      })
+    } catch (error) {
+      const code = (error as { code?: string }).code
+      if (code === "P1601") throw new FoundationError("workflow-stale-control", "The exact workflow revision or occurrence has changed.", 409)
+      if (code === "P1602" || code === "23505") throw new FoundationError("workflow-conflict", "The immutable workflow child or idempotency binding differs.", 409)
+      if (code === "P1603") throw new FoundationError("workflow-stale-lease", "The workflow lease expired, changed owner or was fenced by a definition revision.", 409)
+      if (code === "P1604") throw new FoundationError("workflow-not-found", "The exact tenant/plan-bound workflow resource does not exist.", 404)
+      if (code === "P1605") throw new FoundationError("workflow-held", "The exact predecessor, semantic or terminal-state support does not permit this transition.", 409)
+      if (code === "P1613") throw new FoundationError("workflow-budget", "A bounded workflow operating/history budget was exhausted.", 413)
+      if (code === "P1614") throw new FoundationError("workflow-clock", "The workflow recording clock regressed.", 503)
+      if (["22023","22P02","22003"].includes(code ?? "")) throw new FoundationError("workflow-input", "Invalid exact workflow capability input.", 400)
+      if (code === "42501") throw new FoundationError("workflow-forbidden", "The session or current controller scope cannot perform this workflow action.", 403)
+      throw error
+    }
   }
 
   /** Fixed operation capability; runtime logins have no acquisition table writes. */

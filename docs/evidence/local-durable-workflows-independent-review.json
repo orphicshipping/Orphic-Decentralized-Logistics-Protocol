@@ -1,0 +1,155 @@
+{
+  "contract": "pilot.t17-independent-final-review.v1",
+  "recordedAt": "2026-10-28T08:51:36.258761+00:00",
+  "scope": "Independent READ-ONLY static review and bounded pure execution on author-frozen T17 source; reviewer performed no database, object-store, Docker, network, browser, GPU or hardware actions.",
+  "sourceHashes": {
+    "platform/industrial-data-platform/src/pilot/durable-workflow.ts": "04e102488b209a8c09c4e2a20182f86eec32519125330737e5ae4e68569a1efa",
+    "platform/industrial-data-platform/src/pilot/workflow-schema.ts": "549f51bbf36ceb5718102d8cda67b2549c1965b771bb85332e3529a568f87745",
+    "platform/industrial-data-platform/src/pilot/workflow-broker.ts": "db806e938e31762b70211cd409cad6c62b15da7570367d0c878bfa2172a3bcb1",
+    "platform/industrial-data-platform/src/pilot/workflow-controller.ts": "eb1ab3f4d2762ffc5b8ffd44ab3d1f775e95b5ccd0d5c6507d63cc6af8175e5e",
+    "platform/industrial-data-platform/src/app/api/pilot/workflows/route.ts": "ae80f1b4077cf86452ae9c33467b43f10b9a494f515b36713df5d5b4b660f01b",
+    "platform/industrial-data-platform/scripts/run-workflow-controller.ts": "fa89955f323ac0fd30268f827444d59204a8b1a84fa100eaed47bd656a6a272a",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "3c638f23971e3b6488a6fcb7e406a16e77db1a6f8c1112f3d8c4a4dcea69805e",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "5a4d2f95118adb9680390513b9e70761c00556a8d9b943500adac2cb6445b971",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "6530335151fc4248024a22ae64866e81d5788c9883697972d92e4f368d921e96",
+    "platform/industrial-data-platform/src/pilot/acquisition-controller.ts": "0ae14c66c53b1e2ee9b60a797ed51bd91fba630f31bff334fc08f4b979cf4b43",
+    "platform/industrial-data-platform/deploy/pilot/compose.yml": "ef3a08437c94a9aa964a540ce83d41c713256cb9e20c363be2e3d0dd056bd5be",
+    "platform/industrial-data-platform/deploy/pilot/workers/Dockerfile.node": "d32b8acfd96733dc13eae82dd6cb1210a3e676fd34e86f283c6dbc5c82fe4197",
+    "platform/industrial-data-platform/scripts/pilot-backup.sh": "9c22c390bb1e4cf911728ffdf7d14244b678dcbda48fef57b77ff19e90f8b179",
+    "platform/industrial-data-platform/scripts/pilot-backup-manifest.ts": "cd6f38cf6499dafcc0ca43b4651ca85adc8be32cac607ec9af02c4b13c00d928",
+    "platform/industrial-data-platform/scripts/pilot-recovery-receipt.ts": "d8a72d08a6d4caf962eb0ac6e892d85e340d06b577f27dcd015fd50f91ef4163",
+    "platform/industrial-data-platform/scripts/verify-pilot-postgres-restore.sh": "728beaa928ce872f1d7ce3254f251b1eb7a880a02014e3b64a173796bf0757a8",
+    "platform/industrial-data-platform/tests/durable-workflow.test.ts": "f3be5adfe8d0ab567cace83f96e8ff7738f77474b4ab507babb591c28e0b69f2",
+    "platform/industrial-data-platform/tests/workflow-controller.test.ts": "053d1c3b251141b8a967be73e8eb535fb9903772c1bb62439f77c2d8b6535e61",
+    "platform/industrial-data-platform/tests/workflow-surfaces.test.ts": "553b77a1826020035999838cec8921d535913eeefb283ae345b1342d0ab6c200",
+    "platform/industrial-data-platform/tests/workflow-store.test.ts": "04fc5c252eb1357d1abc2c55dfedc0c0827927963dd310603ec2bda783f0a1d1",
+    "platform/industrial-data-platform/tests/workflow-control-e2e.test.ts": "5f913b9addeb6472389d79f4d82c7a757dceeeab2e85e482140b15b1a56f6ed7",
+    "tests/control-panel.test.mjs": "e55e1cabdca531f15da36617e4287788dac5ee3ecb1d33f841c79cad74c7fbee",
+    "platform/industrial-data-platform/src/pilot/acquisition-schema.ts": "ffd19e738f7fc29d55bb98de306635c469779b54de621dcff0a8c79cd490a575",
+    "platform/industrial-data-platform/scripts/local-database-cleanup.ts": "68ae62c183fd2300597d30720d21fbb50dc1b6b887b0be604ad32ae1d0995efa",
+    "platform/industrial-data-platform/tests/acquisition-store.test.ts": "7d40487b99884d05988f4dc33d95ae557b05f7e28e3e9f82a7e771d4d1b81808",
+    "platform/industrial-data-platform/tests/read-recovery.test.ts": "5b5e0a16b5c5d5b0cd70242b403720976bb952718870cc442a68f6e791f9ce10",
+    "docs/LOCAL-DURABLE-WORKFLOWS.md": "a266d16b20817c62233636348d180c00c51d7c3f42d720c9da72335fc73bf18e"
+  },
+  "sourceFreezeDigest": "03225a36b533e4ce5eaf455d46afbb21323cc33c36b686f961405293774f1712",
+  "freezeMatches": true,
+  "findings": [
+    {
+      "id": "T17-R1",
+      "severity": "medium",
+      "confidence": "high",
+      "originalIssue": "Explicit resume bypassed tenant active-run admission cap8 enforced at start.",
+      "status": "resolved-on-reviewed-source",
+      "remediation": "workflow-schema.ts157 repeats tenant queued/leased cap under existing global/tenant/plan transaction locks.",
+      "verification": "Independent source inspection; author separately executed real PostgreSQL rejection/atomicity regression."
+    },
+    {
+      "id": "T17-R2",
+      "severity": "medium",
+      "confidence": "high",
+      "originalIssue": "Restore validator omitted exact workflow table identities/RLS, relying on minimum count34.",
+      "status": "resolved-on-reviewed-source",
+      "remediation": "Restore SQL explicitly requires all4ordinary workflow tables, RLS, exactly one expected tenant policy, matching policy shape and expression.",
+      "verification": "Independent source and emittedSQL verification; bash-n pass. Author separately executed32actual-PG capability/restore regressions including4rename/4RLS/4extra-policy/4predicate-drift mutations."
+    },
+    {
+      "id": "T17-R3",
+      "severity": "medium",
+      "confidence": "high",
+      "originalIssue": "Adjacent retained-child catch listed compute-result rather than actual compute-result-integrity, delaying a durable RESULT_BINDING_FAILURE.",
+      "status": "resolved-on-reviewed-source",
+      "remediation": "Both broker catch paths now recognize actual compute-result-integrity.",
+      "verification": "Independent inspection of actual throwing validator and both final catch lists. Author separately reproduced baseline failure and exercised actual isolated computation with misbound encrypted result."
+    }
+  ],
+  "sharedGuardReview": {
+    "acquisitionOptionalWitnessesCoalesceFalse": true,
+    "apiAndReviewerAuditReadAggregatesRequireExplicitTrue": true,
+    "qualification": "Static reviewer verification; actualNULL-helper injection tests belong to author evidence."
+  },
+  "independentlyExecuted": {
+    "focusedWorkflowAndRecoveryTests": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/orphic-t17-review-final-pure.log"
+    },
+    "separateProbe": {
+      "semanticMatrixCases": 30,
+      "additionalModelCovarianceCases": 9,
+      "signedScopeCases": 7,
+      "methodCatalogCount": 99,
+      "sourceDigestMutationChangesAdmissionInput": true,
+      "retainedForeignJobRejected": true,
+      "stableGenerationIdentity": true,
+      "artifact": "/tmp/orphic-t17-independent-pure-evidence.json"
+    },
+    "exactRationalCrosscheck": {
+      "corrected": "7",
+      "variance": "431/20",
+      "posteriorMean": "3146/511",
+      "posteriorVariance": "1724/511",
+      "artifact": "/tmp/orphic-t17-independent-rational-evidence.json"
+    },
+    "emittedRestoreSql": {
+      "exactWorkflowTables": 4,
+      "soleExactTenantPolicyRequired": true,
+      "shellSyntaxPassed": true,
+      "artifact": "/tmp/orphic-t17-restore-validation-final.sql"
+    },
+    "diffWhitespaceCheck": "passed"
+  },
+  "architectureReview": {
+    "capabilityBoundariesPreserved": true,
+    "existingMethodCatalogAndRoutingPreserved": true,
+    "oneParentWorkflowRunAndEvidenceTrail": true,
+    "independentDeclaredSemanticAdmissionAndActionGatesPreserved": true,
+    "largeSourceCustodyUsesImmutableReferences": true,
+    "languageImplementationInterchangeabilityNotNewlyQualified": true,
+    "arrowCInterprocessClaimMade": false,
+    "solverSuccessTreatedAsScientificValidation": false
+  },
+  "artifactSha256": {
+    "/tmp/orphic-t17-review-final-pure.log": "f365c4ec452920a69805600799532ca2023b81dcc8a82a30487108ea3893f050",
+    "/tmp/orphic-t17-independent-probe.cjs": "63409e0467570cc01f63ab17429153d7c715462f1b7588004dbb2ba8d340e753",
+    "/tmp/orphic-t17-independent-probe-final.log": "d7522aa7e3092c06766037aa6799e95ba49b8dd2f9aaef3969b9451eecdf2735",
+    "/tmp/orphic-t17-independent-pure-evidence.json": "b1ab5dfd39b8c6a9d3f76bddeaa5f79d3bf1d9e98e75464f1d226f804fa0950a",
+    "/tmp/orphic-t17-independent-rational-evidence.json": "fa01eba5c71e6be8a86ad8662ab1c5e582921a3c4761d15127f2495f9d783244",
+    "/tmp/orphic-t17-restore-validation-final.sql": "193285a1f811325e9f291fc419e85d63cbe05dc522688b320b6c62b5d515d06a",
+    "/tmp/orphic-t17-recovery-freeze.json": "03225a36b533e4ce5eaf455d46afbb21323cc33c36b686f961405293774f1712"
+  },
+  "authorEvidence": {
+    "attribution": "Executed by workflow_fixes_recovery, independently inspected as retained log/proof; not executed by this read-only reviewer.",
+    "finalExactFrozenHostSuite": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "e2eDurationMs": 83484.716,
+      "totalDurationMs": 88513.9,
+      "actualLeaseExpiryWaitMs": 60843,
+      "sqlStateModified": false,
+      "completedCalibrationReruns": 0,
+      "actualDeadLetterAttempts": 3,
+      "explicitResume": true,
+      "retainedBindingFailureRecorded": true,
+      "ownedResourcesAbsenceVerified": true,
+      "log": "/tmp/orphic-t17-workflows-frozen.log",
+      "logSha256": "bc932370cc54cad1d6d01ab4988d0c90eab172e14ee28df473b5e4e1c91777e8"
+    },
+    "proof": "/workspace/orphic-workflows-local/docs/evidence/local-durable-workflows-recovery-fixes-host.json",
+    "proofSha256": "db78930c90cc1c53d3f8fd7bcb9f1d9d9954539e3448be3b0fc5e98ab9f7cbf1"
+  },
+  "verdict": {
+    "specification": "pass-in-independent-static-and-pure-scope",
+    "engineeringQuality": "pass-in-independent-static-and-pure-scope",
+    "production": "NO-GO"
+  },
+  "standing": "UNADMITTED",
+  "productionAuthorityGranted": false,
+  "remainingGaps": [
+    "Immutable controller images/private Compose profile/current full-stack browser/gateway execution not established by this reviewer",
+    "Populated schema0011 encrypted backup/restore remains unqualified; SQL inventory tests are not a restored corpus",
+    "Sustained workload/scale qualification absent",
+    "No scientific-model applicability, sensor calibration, source rights, production TLS/identity or equipment authority established"
+  ]
+}
