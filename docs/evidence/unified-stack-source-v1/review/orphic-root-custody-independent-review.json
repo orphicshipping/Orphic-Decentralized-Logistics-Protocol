@@ -1,0 +1,149 @@
+{
+  "contract": "orphic.root-workflow-custody-independent-review.v1",
+  "result": "PASS_WITH_EXPLICIT_SCOPE",
+  "reviewer": "capability_platform",
+  "root": "/workspace/orphic-real-time-system",
+  "base": "bb3b75bab2278c1749430d978ee9e14d80825b2e",
+  "head": "613e280625f4a89a0d5eebfb5976100fac086e2d",
+  "frozenRootOwnedFileCount": 14,
+  "unchangedDependencyWitnessCount": 10,
+  "sourceFreeze": {
+    "path": "/tmp/orphic-root-custody-independent-final-freeze.json",
+    "sha256": "5650e5a1953f63032ea5c1a5f8839947a65be656db17f46c6c69c5f78aeaa22e",
+    "bytes": 5510
+  },
+  "scope": "Read-only review of root-owned acquisition/corridor release-custody validators, driver/profile/JWT/identity/source census wiring, attestation/restore correlation, fixed qualification-root fixture option and pure tests. No source edits. Acquisition helper authored by reviewer excluded from self-review; it is independently reviewed by workflow_fixes. Storage inspector authored/reviewed separately; exact callback protocol and committed dependency hashes only checked here.",
+  "checks": {
+    "pureCustodySourceAndRestoreTests": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "milliseconds": 12323.627858
+    },
+    "additionalAcquisitionDocumentRebindings": {
+      "refused": 2,
+      "accepted": 0,
+      "description": "Final real validator refuses a different valid child export resultDigest and source/request reference alias."
+    },
+    "actualDriverJwtFactoryProbe": {
+      "accepted": 2,
+      "refused": 8,
+      "description": "Factory copied verbatim, ephemeral in-memory RSA key, production authenticatePilotRequest and controller scope guards. Correct scoped tokens accepted; wrong tenant, wrong role, wrong plan and aged iat refused for each controller. No token output or network."
+    },
+    "backendTypeScript": "PASS",
+    "driverTypeScript": "PASS",
+    "focusedRootCodeEslintMaxWarnings0": "PASS",
+    "focusedBackendEslintMaxWarnings0": "PASS",
+    "gitDiffCheck": "PASS",
+    "postflightSourceSha256": "24/24 unchanged"
+  },
+  "resolvedFindings": [
+    {
+      "id": "R1",
+      "issue": "Acquisition child export resultDigest accepted an unrelated valid digest.",
+      "resolution": "Root binds child.export.resultDigest to child.outputDigest and added a valid-hash mutation regression. Independently replayed mutation now refused."
+    },
+    {
+      "id": "R2",
+      "issue": "Acquisition source and request references could alias despite distinct envelope roles.",
+      "resolution": "Root requires source/request/installation identities to be three distinct retained IDs; existing exact-three encrypted witness correspondence remains. Independently replayed alias now refused."
+    },
+    {
+      "id": "R3",
+      "issue": "Controller JWTs originally minted before bootstrap had exp+1800 but production maxTokenAge15m, allowing slow preparation to age tokens before controller launch.",
+      "resolution": "Root refreshes each owned private file immediately before first controller mount/start with fresh iat and exp+900. Production authentication and age refusal checked through actual extracted factory."
+    }
+  ],
+  "observations": [
+    "RS256 issuer/audience/kid match the owned identity fixture; client_id, signed plan scope and service roles map to the existing controller guards. Browser operator gets management/start/read roles without workflow-run or acquisition-run. Dedicated controller secret mounts and private app:4317 paths match existing Compose/controller allowlists. Actual mounts, TLS/JWKS traffic, DOM and service execution are still unrun by this review.",
+    "App local synthetic/workflow flags are explicit. The two controllers continue through existing durable workflow/acquisition APIs and runtime workers. Read-only outbox quiescence checks do not fabricate compute completion. No SQL grant, queue/store, numerical method, routing implementation or GPU gate changes occur in this integration diff.",
+    "Acquisition remains a separate fixed synthetic document-ingestion component. It is not used to manufacture the declared abstract corridor scenario or physical geography. Receipt validators retain UNADMITTED, unresolved scientific/domain/rights qualifications and false physical/production authorization.",
+    "Source census binds both producer helpers and fixed acquisition control/plans plus corridor fixture from selected clean image-source checkout. Optional fixture root preserves existing default callers while allowing explicit selected-source use. The unchanged-source and separate producer/application/attester checks continue to enforce exact committed bytes.",
+    "Actual-worker recovery profile requires both controller identities, both workflow receipts and unique correlation of eight operational/acquisition/corridor tenant/job/output identities with restored compute objects. Synthetic-seed profile remains separate. These are document-custody validations over supplied receipts, not new worker execution or scientific validation.",
+    "Root independently tightened the corridor terminal resultKey to its exact compute child/output key; final reviewed bytes and existing mutations include this check."
+  ],
+  "lintHistory": {
+    "originalDiagnosticLog": "/tmp/orphic-root-custody-independent-final-eslint.log",
+    "originalErrors": 36,
+    "resolution": "Root confined heterogeneous external test values to documented scoped dynamic aliases and changed generatedAt to const; final root-code ESLint zero. Original diagnostic bytes and preceding freeze preserved. Only driver and source-custody hashes changed in this final lint delta; token factory remains byte-identical to executed probe."
+  },
+  "limitations": [
+    "No Docker, PostgreSQL, S3, provider, native runtime, real browser, real controller image/profile, restoration, production, GPU or scientific/domain qualification performed by this reviewer.",
+    "Pure unit fixtures are contract-shaped synthetic documents, never actual execution receipts. Successful in-memory authentication does not prove deployed OIDC/TLS/container behavior.",
+    "Final composed/image/backup execution remains root-owned and must generate actual evidence before any runtime closure claim.",
+    "Acquisition helper reviewed independently by another agent; no self-review claim made here."
+  ],
+  "openMaterialFindings": [],
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-freeze.json",
+      "sha256": "5650e5a1953f63032ea5c1a5f8839947a65be656db17f46c6c69c5f78aeaa22e",
+      "bytes": 5510
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-pre-lint-freeze.json",
+      "sha256": "c04bdcc3684bfbdb7f0b3240a83b290e4554f7a6aa35ed6753c879bac47026fd",
+      "bytes": 4802
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-post-lint-tests.log",
+      "sha256": "7249ea9eedf01931bd420683f22637a0572dea615d90b542e148eb37b9594997",
+      "bytes": 2687
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-backend-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-post-lint-driver-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-post-lint-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-backend-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-eslint.log",
+      "sha256": "a33894b02969ef744ce6aabc6b0117942410891cd4c468d900d117c65cb35ed3",
+      "bytes": 4087
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-probe.ts",
+      "sha256": "5ab6a64b12676427e1f60eb26d291b4de4d9b268f7c850ca0985c1a88a157b36",
+      "bytes": 1293
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-probe.json",
+      "sha256": "87a0c30ca4875305a113024e3b35b546aad6648863ddac434351f8f8f69be762",
+      "bytes": 684
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-jwt-probe.mts",
+      "sha256": "264a725c3032a2ceca08631cf7281ef65a9b7d39a5322d6d5274041a3a206bc1",
+      "bytes": 3913
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-jwt-probe.json",
+      "sha256": "1f23f986d2a892d5fd998f09c752b6a4b14654bb1a2ac75bc9cd4ade66e85621",
+      "bytes": 226
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-jwt-factory-binding.json",
+      "sha256": "62fa1cc786e4b80c455d77b9498dfb97a2472219f635996910829d4a7e86d6bd",
+      "bytes": 207
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-postflight.json",
+      "sha256": "b208c7a7dc6a73b02219bc4eb05fad552550da1fcd46926be99839ea3a91a2bd",
+      "bytes": 4965
+    }
+  ]
+}

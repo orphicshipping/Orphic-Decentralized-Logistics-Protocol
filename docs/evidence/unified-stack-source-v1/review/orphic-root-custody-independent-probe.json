@@ -1,0 +1,15 @@
+{
+  "scope": "Pure contract-shaped unit document mutations only, no live stack claim.",
+  "outcomes": [
+    {
+      "name": "child-export-resultDigest-unbound",
+      "accepted": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'\n- 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'\n"
+    },
+    {
+      "name": "source-request-alias",
+      "accepted": false,
+      "error": "AssertionError [ERR_ASSERTION]: Acquired source, extraction request and installation support have distinct retained identities.\n\n2 !== 3\n"
+    }
+  ]
+}

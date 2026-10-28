@@ -11,13 +11,15 @@ import { verifyImageScanReports } from "./image-scan-report"
 import { captureCleanReleaseSource, assertReleaseSourceUnchanged } from "./release-source"
 import { publishReleaseEvidence } from "./release-artifacts"
 import { parseStrictJson } from "./strict-json"
+import { validateCorridorReleaseCustody } from "./corridor-release-custody"
+import { validateAcquisitionReleaseCustody } from "./acquisition-release-custody"
 
 const SHA = /^[a-f0-9]{64}$/
 const COMMIT = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/
 const MAX_JSON = 64 * 1024 * 1024
 
-const PRODUCER_FILES = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts"]
-const APPLICATION_MODULES: Record<string, string> = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
+const PRODUCER_FILES = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts"]
+const APPLICATION_MODULES: Record<string, string> = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", corridorFixture: "tests/fixtures/corridor-workflow.ts", acquisitionControl: "src/pilot/acquisition-control.ts", acquisitionPlans: "src/pilot/acquisition-plans.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
 const DEPENDENCY_MANIFESTS = ["platform/industrial-data-platform/package.json", "platform/industrial-data-platform/package-lock.json"]
 
 const KINDS = ["content", "runtime", "security", "composed", "recovery"] as const
@@ -243,6 +245,14 @@ export function buildLocalReleaseManifest(roots: LocalReleaseRoots, rawInputs: L
     retainSource("application", file, row.sha256)
   }
   validateComposed(receipts.composed, lock, lockDigest, producer.commit, profile, now.getTime())
+  if (profile.recoveryScope === "actual-locked-workers") {
+    const tenantId = text(object(object(receipts.composed).firstJob).tenantId)
+    validateCorridorReleaseCustody(object(receipts.composed).corridorWorkflow, { sourceCommit: lock.source.commit, tenantId, images: lock.images, catalog: profile.catalog })
+    const acquisition = profile.catalog.find(item => item.id === "acquisition.extract-usgs" && item.version === "acquisition.extract-usgs.v1")
+    assert.ok(acquisition && acquisition.runtime === "node", "Acquisition requirements are absent from the selected frozen catalog.")
+    const applicationModules = Object.fromEntries(["acquisitionControl", "acquisitionPlans"].map(kind => [text(object(modules[kind]).file), text(object(modules[kind]).sha256)]))
+    validateAcquisitionReleaseCustody(object(receipts.composed).acquisitionWorkflow, { sourceCommit: lock.source.commit, tenantId, image: lock.images.node, sourceDigest: acquisition.sourceDigest, applicationModules })
+  }
   validateRecovery(receipts.recovery, receipts.composed, lock, lockDigest, profile, now.getTime())
   for (const reference of files) assert.equal(hash(readLocalReleaseBytes(path.join(rootFor(reference.space), reference.file))), reference.sha256, "Retained bytes changed while sealing.")
   for (const source of [application, attester, producer]) assertReleaseSourceUnchanged(source)
@@ -257,7 +267,7 @@ function validateComposed(value: unknown, lock: CompleteReleaseLock, lockDigest:
   assert.equal(configuration.contract, "pilot.complete-release-configuration.v1"); assert.equal(configuration.serviceCount, Object.keys(RELEASE_SERVICES).length); assert.equal(configuration.artifactRoles, RELEASE_IMAGE_NAMES.length); assert.equal(configuration.internalBuildRoles, RELEASE_IMAGE_NAMES.length - 1); assert.equal(configuration.physicalImageCount, new Set(Object.values(lock.images)).size); assert.equal(configuration.productionAuthorized, false)
   equalJson(configuration.imagesByService, Object.fromEntries(Object.entries(RELEASE_SERVICES).map(([service, role]) => [service, lock.images[role]])))
   assert.match(text(configuration.resolvedComposeSha256), SHA)
-  equalJson(receipt.configurationScope, { inspectedProfiles: "all", executionProfiles: ["local-object-storage", "local-inspection"], lockedServiceBindings: Object.keys(RELEASE_SERVICES).length, lockedArtifactRoles: RELEASE_IMAGE_NAMES.length })
+  equalJson(receipt.configurationScope, { inspectedProfiles: "all", executionProfiles: profile.recoveryScope === "actual-locked-workers" ? ["local-object-storage", "local-inspection", "workflow-local", "acquisition-local"] : ["local-object-storage", "local-inspection"], lockedServiceBindings: Object.keys(RELEASE_SERVICES).length, lockedArtifactRoles: RELEASE_IMAGE_NAMES.length })
   const custody = object(receipt.sourceCustody); assert.equal(custody.contract, "orphic.rehearsal-source-custody.v2")
   assert.equal(object(custody.application).commit, lock.source.commit); assert.equal(object(custody.harness).commit, producerCommit)
   assert.equal(receipt.catalogCount, profile.catalog.length, "Composed implementation inventory differs from expected method rows.")
@@ -284,6 +294,7 @@ function validateComposed(value: unknown, lock: CompleteReleaseLock, lockDigest:
   }
   const identities = object(receipt.serviceIdentities)
   const executed = ["app", "reviewer", "twin", "worker-node", "worker-python", "worker-rust", "worker-julia", "kernel-node", "kernel-python", "kernel-rust", "kernel-julia", "outbox", "postgres", "minio", "twin-auth", "twin-auth-session"]
+  if (profile.recoveryScope === "actual-locked-workers") executed.push("workflow-controller", "acquisition-controller")
   keys(identities, executed)
   for (const service of executed) { const row = object(identities[service]); assert.equal(row.imageId, lock.images[RELEASE_SERVICES[service]]); assert.equal(row.running, true); if (service.startsWith("kernel-")) assert.equal(row.networkMode, "none") }
 
@@ -309,7 +320,9 @@ function validateRecovery(value: unknown, composed: unknown, lock: CompleteRelea
     assert.equal(receipt.journalHeadSeq, receipt.journalEntries)
     if (Number(receipt.journalEntries) > 0) assert.match(text(receipt.journalHeadHash), SHA)
     else assert.equal(receipt.journalHeadHash, null)
-    for (const field of ["firstJob", "recoveredJob"]) { const job = object(object(composed)[field]); const matches = results.filter(entry => object(entry).tenantId === job.tenantId && object(entry).jobId === job.jobId && object(entry).outputDigest === job.outputDigest); assert.equal(matches.length, 1, "Recovery does not retain the actual composed worker result.") }
+    const completedJobs: Row[] = [object(object(composed).firstJob), object(object(composed).recoveredJob), ...array(object(object(composed).corridorWorkflow).children, 4).map(child => ({ ...object(child), tenantId: object(object(composed).corridorWorkflow).tenantId })), ...array(object(object(composed).acquisitionWorkflow).children, 2).map(child => ({ ...object(child), tenantId: object(object(composed).acquisitionWorkflow).tenantId }))]
+    assert.equal(new Set(completedJobs.map(job => text(job.jobId))).size, completedJobs.length, "Separate composed workflows must retain distinct executed jobs.")
+    for (const job of completedJobs) { const matches = results.filter(entry => object(entry).tenantId === job.tenantId && object(entry).jobId === job.jobId && object(entry).outputDigest === job.outputDigest); assert.equal(matches.length, 1, "Recovery does not retain the actual composed worker result.") }
     assert.ok(Number.isSafeInteger(receipt.postgresTables) && Number(receipt.postgresTables) >= 35); assert.ok(Number.isSafeInteger(receipt.objectFiles) && Number(receipt.objectFiles) > 0); assert.equal(Number(receipt.restoredObjectFiles) + Number(receipt.duplicateObjectFiles), receipt.objectFiles); assert.equal(receipt.schemaVersion, SCALE_SCHEMA_VERSION)
     return
   }

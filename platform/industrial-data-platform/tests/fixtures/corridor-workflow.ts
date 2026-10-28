@@ -3,9 +3,9 @@ import { registerTransformation } from "../../src/scaling/contracts"
 import { CORRIDOR_STEPS, CORRIDOR_WORKFLOW, corridorBinding, corridorDigest, type CorridorDefinition, type CorridorScenario, type CorridorMapping } from "../../src/pilot/corridor-workflow"
 import { repoRoot } from "../support"
 
-export function corridorFixture(){
+export function corridorFixture(qualificationRoot:string=repoRoot){
  const tenantId="tenant-corridor",rawIds=["sample-left","sample-right"],unknown={datum:"UNKNOWN",height:"UNKNOWN",epoch:"UNKNOWN"} as const
- const image=`sha256:${"a".repeat(64)}`,specs=configuredCapabilityRuntimeCatalog(repoRoot,{PILOT_NODE_IMAGE_DIGEST:image,PILOT_RUST_IMAGE_DIGEST:image,PILOT_JULIA_IMAGE_DIGEST:image})
+ const image=`sha256:${"a".repeat(64)}`,specs=configuredCapabilityRuntimeCatalog(qualificationRoot,{PILOT_NODE_IMAGE_DIGEST:image,PILOT_RUST_IMAGE_DIGEST:image,PILOT_JULIA_IMAGE_DIGEST:image})
  const bindings=CORRIDOR_STEPS.map(stage=>corridorBinding(registerTransformation(specs.find(s=>s.id===stage.id)!)))
  const source={sourceObservationIds:rawIds,partial:false,conflictsWith:[]}
  const scenario:CorridorScenario={id:"abstract-scenario",tenantId,contract:"pilot.abstract-corridor-scenario.v1",source,

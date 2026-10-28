@@ -1,0 +1,78 @@
+{
+  "report": {
+    "path": "/tmp/orphic-root-custody-independent-review.json",
+    "sha256": "2556a3cdc2eaf1063ce51645edeff777cb754a4d258ed7fdb5f39ebf4ee769d7"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-freeze.json",
+      "sha256": "5650e5a1953f63032ea5c1a5f8839947a65be656db17f46c6c69c5f78aeaa22e",
+      "bytes": 5510
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-pre-lint-freeze.json",
+      "sha256": "c04bdcc3684bfbdb7f0b3240a83b290e4554f7a6aa35ed6753c879bac47026fd",
+      "bytes": 4802
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-post-lint-tests.log",
+      "sha256": "7249ea9eedf01931bd420683f22637a0572dea615d90b542e148eb37b9594997",
+      "bytes": 2687
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-backend-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-post-lint-driver-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-post-lint-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-backend-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-final-eslint.log",
+      "sha256": "a33894b02969ef744ce6aabc6b0117942410891cd4c468d900d117c65cb35ed3",
+      "bytes": 4087
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-probe.ts",
+      "sha256": "5ab6a64b12676427e1f60eb26d291b4de4d9b268f7c850ca0985c1a88a157b36",
+      "bytes": 1293
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-probe.json",
+      "sha256": "87a0c30ca4875305a113024e3b35b546aad6648863ddac434351f8f8f69be762",
+      "bytes": 684
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-jwt-probe.mts",
+      "sha256": "264a725c3032a2ceca08631cf7281ef65a9b7d39a5322d6d5274041a3a206bc1",
+      "bytes": 3913
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-jwt-probe.json",
+      "sha256": "1f23f986d2a892d5fd998f09c752b6a4b14654bb1a2ac75bc9cd4ade66e85621",
+      "bytes": 226
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-jwt-factory-binding.json",
+      "sha256": "62fa1cc786e4b80c455d77b9498dfb97a2472219f635996910829d4a7e86d6bd",
+      "bytes": 207
+    },
+    {
+      "path": "/tmp/orphic-root-custody-independent-postflight.json",
+      "sha256": "b208c7a7dc6a73b02219bc4eb05fad552550da1fcd46926be99839ea3a91a2bd",
+      "bytes": 4965
+    }
+  ]
+}

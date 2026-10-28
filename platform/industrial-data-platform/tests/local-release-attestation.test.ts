@@ -10,6 +10,9 @@ import { canonical } from "../src/foundation/canonical"
 import { createCompleteReleaseLock, RELEASE_CONFIGURATION_FILES } from "../src/pilot/release-inventory"
 import { RELEASE_IMAGE_NAMES, RELEASE_SERVICES } from "../src/pilot/release-image-map"
 import { generateLocalReleaseKey, localReleasePublicKeyFingerprint, readLocalReleaseBytes, sealLocalRelease, verifyLocalRelease, type LocalReleaseInputs, type LocalReleaseRoots, type LocalEngineeringProfile } from "../src/pilot/local-release-attestation"
+import { CORRIDOR_STEPS } from "../src/pilot/corridor-workflow"
+import { corridorReleaseFixture } from "./fixtures/corridor-release"
+import { acquisitionReleaseFixture } from "./fixtures/acquisition-release"
 
 const sha = (value: string) => createHash("sha256").update(value).digest("hex")
 const now = new Date("2026-10-28T12:00:00.000Z")
@@ -22,8 +25,8 @@ function fixture(distinctCounts = false) {
   const configFiles: Record<string, string> = {}
   for (const file of RELEASE_CONFIGURATION_FILES) { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), `unit fixture ${file}\n`); configFiles[file] = sha(`unit fixture ${file}\n`) }
   fs.writeFileSync(path.join(root, "method.txt"), "unit-source")
-  const producerFiles = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts"]
-  const applicationModules = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
+  const producerFiles = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts"]
+  const applicationModules = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", corridorFixture: "tests/fixtures/corridor-workflow.ts", acquisitionControl: "src/pilot/acquisition-control.ts", acquisitionPlans: "src/pilot/acquisition-plans.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
   const dependencies = ["platform/industrial-data-platform/package.json", "platform/industrial-data-platform/package-lock.json"]
   for (const file of [...producerFiles, ...Object.values(applicationModules).map(file => `platform/industrial-data-platform/${file}`), ...dependencies]) { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), "unit producer") }
   git("add", "."); git("commit", "--quiet", "-m", "Unit-only source")
@@ -34,7 +37,8 @@ function fixture(distinctCounts = false) {
   const images = Object.fromEntries(RELEASE_IMAGE_NAMES.map(role => [role, `sha256:${sha(role)}`]))
   const lock = createCompleteReleaseLock({ release: "unit-only", commit, images, configurationFiles: configFiles, generatedAt: now.toISOString() })
   const advancedIds = ["adapter.stac.pydantic", "spatial.rtree", "projection.corridor-delay.julia", "cost.volume-breakpoint", "registration.rigid-correlated", "replay.recorded-multimodal"]
-  const profile: LocalEngineeringProfile = { contract: "pilot.local-engineering-requirements.v1", catalog: (distinctCounts ? [...advancedIds, "unit.additional-node-implementation"] : advancedIds).map((id, index) => ({ id, version: "unit.v1", sourceFile: "method.txt", sourceDigest: sha("unit-source"), runtime: (["python", "rust", "julia", "node", "node", "node"] as const)[index] ?? "node" })), catalogDefinitions: advancedIds.length, recoveryScope: "synthetic-seed" }
+  const requiredIds = [...advancedIds, "routing.vehicle-routing", "acquisition.extract-usgs"]
+  const profile: LocalEngineeringProfile = { contract: "pilot.local-engineering-requirements.v1", catalog: (distinctCounts ? [...requiredIds, "unit.additional-node-implementation"] : requiredIds).map((id, index) => ({ id, version: CORRIDOR_STEPS.find(stage => stage.id === id)?.version ?? (id === "acquisition.extract-usgs" ? "acquisition.extract-usgs.v1" : "unit.v1"), sourceFile: "method.txt", sourceDigest: sha("unit-source"), runtime: (["python", "rust", "julia", "node", "node", "node"] as const)[index] ?? "node" })), catalogDefinitions: requiredIds.length, recoveryScope: "synthetic-seed" }
   const write = (name: string, value: unknown) => { fs.writeFileSync(path.join(evidenceRoot, name), JSON.stringify(value)); return name }
   const base = { generatedAt: now.toISOString(), sourceCommit: commit, sourceUnchangedAtCompletion: true, result: "passed" }
   const scanReports: LocalReleaseInputs["scanReports"] = {}, scans = []
@@ -133,6 +137,15 @@ test("verification uses the current clock and exact frozen source", () => {
 
 function fullRecovery(f: ReturnType<typeof fixture>) {
   f.mutate("profile.json", value => { value.recoveryScope = "actual-locked-workers" })
+  const corridor = corridorReleaseFixture({ sourceCommit: f.composed.sourceCommit, tenantId: f.composed.firstJob.tenantId, images: f.composed.imageLock.images, catalog: f.profile.catalog })
+  const acquisition = acquisitionReleaseFixture({ sourceCommit: f.composed.sourceCommit, tenantId: f.composed.firstJob.tenantId, image: f.composed.imageLock.images.node, sourceDigest: sha("unit-source"), applicationModules: Object.fromEntries(["src/pilot/acquisition-control.ts", "src/pilot/acquisition-plans.ts"].map(file => [path.join(f.root, "platform/industrial-data-platform", file), sha("unit producer")])) })
+  f.mutate("composed.json", value => {
+    value.acquisitionWorkflow = acquisition
+    value.corridorWorkflow = corridor
+    value.configurationScope.executionProfiles = ["local-object-storage", "local-inspection", "workflow-local", "acquisition-local"]
+    for (const controller of ["workflow-controller", "acquisition-controller"]) value.serviceIdentities[controller] = { imageId: f.composed.imageLock.images.node, running: true, networkMode: "unit" }
+  })
+  const restored = [...[f.composed.firstJob, f.composed.recoveredJob].map(job => ({ tenantId: "unit-tenant", jobId: job.jobId, outputDigest: job.outputDigest })), ...corridor.children.map(job => ({ tenantId: corridor.tenantId, jobId: job.jobId, outputDigest: job.outputDigest })), ...acquisition.children.map(job => ({ tenantId: acquisition.tenantId, jobId: job.jobId, outputDigest: job.outputDigest }))]
   f.write("recovery.json", {
     contract: "pilot.restore-rehearsal.v6", generatedAt: now.toISOString(), result: "passed", sourceCommit: f.composed.sourceCommit, sourceDirty: false, sourceUnchangedAtCompletion: true,
     imageLockSha256: f.composed.imageLockSha256, images: f.composed.imageLock.images,
@@ -142,11 +155,11 @@ function fullRecovery(f: ReturnType<typeof fixture>) {
     databaseValidation: { contract: "pilot.postgres-restore.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: 35, exactCatalogIdentities: "passed", apiReviewerAclPreflight: "passed", metricsAclPreflight: "passed", liveVolumeModified: false },
     journalReplayed: true, computeResultObjectsVerified: true, liveVolumesModified: false,
     postgresTables: 35, schemaVersion: SCALE_SCHEMA_VERSION, objectFiles: 2, restoredObjectFiles: 2, duplicateObjectFiles: 0,
-    computeResults: 2, restoredComputeResults: [f.composed.firstJob, f.composed.recoveredJob].map(job => ({ tenantId: "unit-tenant", jobId: job.jobId, outputDigest: job.outputDigest })),
+    computeResults: restored.length, restoredComputeResults: restored,
   })
 }
 
-test("full unit contract closes only when both actual composed result identities survive restore", () => {
+test("full unit contract closes only when operational, acquisition and corridor result identities survive restore", () => {
   const f = fixture(); try {
     fullRecovery(f); f.seal(); const manifest = f.verify(); assert.equal(manifest.status, "LOCAL_ENGINEERING_CLOSURE"); assert.equal(manifest.productionAuthorized, false)
   } finally { cleanup(f) }
@@ -185,7 +198,7 @@ test("a distinct clean attester commit preserves original application and produc
 
 test("composed implementation count and capability definition count remain distinct and independently bound", () => {
   const valid = fixture(true)
-  try { valid.seal(); const manifest = valid.verify(); assert.equal(manifest.profile.catalog.length, 7); assert.equal(manifest.profile.catalogDefinitions, 6) } finally { cleanup(valid) }
+  try { valid.seal(); const manifest = valid.verify(); assert.equal(manifest.profile.catalog.length, manifest.profile.catalogDefinitions + 1); assert.equal(manifest.profile.catalogDefinitions, 8) } finally { cleanup(valid) }
   for (const field of ["catalogCount", "capabilityDefinitionCount"] as const) {
     const value = fixture(true)
     try { value.mutate("composed.json", row => { row[field]-- }); assert.throws(value.seal) } finally { cleanup(value) }
@@ -194,9 +207,9 @@ test("composed implementation count and capability definition count remain disti
 
 
 test("composed source census requires the retained backup/recovery helper", () => {
-  const value = fixture()
-  try {
-    value.mutate("composed.json", row => { delete row.sourceHashes["scripts/local-stack-rehearsal/backup-recovery.ts"] })
-    assert.throws(value.seal, /Unexpected or missing contract fields/)
-  } finally { cleanup(value) }
+  for (const helper of ["scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts"]) {
+    const value = fixture()
+    try { value.mutate("composed.json", row => { delete row.sourceHashes[helper] }); assert.throws(value.seal, /Unexpected or missing contract fields/) }
+    finally { cleanup(value) }
+  }
 })

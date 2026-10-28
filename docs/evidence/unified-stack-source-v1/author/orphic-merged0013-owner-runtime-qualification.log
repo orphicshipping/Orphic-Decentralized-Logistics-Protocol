@@ -1,0 +1,82 @@
+{"case":"compute-attempt-native-populated-restore","result":"passed","tables":35,"retainedEvents":10,"aclPreserved":true,"exactTenantJobPolicyVerified":true,"immutableTriggersVerified":true}
+{"case":"compute-attempt-native-custody","result":"passed","actualLeaseGenerations":5,"terminalOutcomes":["failed","lease-expired","succeeded","cancelled","timeout"],"realExpiryWaitMs":107,"forgedFenceRefused":true,"wrongTenantRefused":true,"custodyWriteFailureRolledBackLeaseAndReservation":true,"failedAuditRolledBackTerminal":true,"admission":"UNADMITTED"}
+✔ actual PostgreSQL leases retain immutable failures, real expiry, timeout, cancellation and success with fail-closed custody (4658.931261ms)
+{"case":"compute-attempt-cutover-and-bound","result":"passed","legacyGenerationsExplicitlyUnrecorded":[2,3],"queueClockLeasedRetryGenerations":52,"retainedEvents":104,"returnedEvents":100,"backfilledExecutions":0}
+✔ legacy cutover preserves explicit unrecorded generations and the read model bounds actual retry history (1307.161649ms)
+✔ both canonical controller endpoints reach the declared application listener and pass their real configuration contracts (3.123209ms)
+✔ local workflow enablement reaches the application while each controller still rejects a missing local opt-in (0.437031ms)
+✔ the sealed isolation fixture labels Docker metadata stubs and refuses image drift without a database (6442.210114ms)
+▶ the isolation CLI qualifies the valid current schema without weakening its negative probes
+  ✔ the complete current catalog and exact API/reviewer privileges pass (4423.919805ms)
+  ✔ missing API projection capability (1777.198464ms)
+  ✔ missing reviewer denial capability (1748.7652ms)
+  ✔ private receipt append exposed to API (1990.545475ms)
+  ✔ raw receipt read exposed to API (1829.139805ms)
+  ✔ raw temporal write exposed to API (1910.307336ms)
+  ✔ temporal read exposed to worker (3311.050396ms)
+  ✔ product read exposed to publisher (3150.036703ms)
+  ✔ raw job read exposed to metrics (1771.929983ms)
+  ✔ denial capability exposed to worker (3043.355753ms)
+  ✔ worker capability exposed to publisher (3128.615566ms)
+  ✔ worker lease capability missing (3005.69433ms)
+  ✔ catalog truncation exposed to worker (3298.933604ms)
+  ✔ direct sequence access exposed to publisher (3598.952505ms)
+  ✔ column-only job access exposed to worker (2004.914003ms)
+  ✔ temporal RLS disabled (1982.237301ms)
+  ✔ worker binding RLS disabled (3881.751118ms)
+  ✔ API overload uses an approved name (2665.98466ms)
+  ✔ worker overload uses an approved name (4205.753168ms)
+  ✔ worker capability loses its fixed search path (3325.163758ms)
+  ✔ repaired state passes again without persisting any isolation probes (3144.870234ms)
+✔ the isolation CLI qualifies the valid current schema without weakening its negative probes (60198.422305ms)
+✔ the actual Julia handler ignores user startup code outside its pinned profile (16427.44269ms)
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (988.799383ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (2905.055852ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (1719.815706ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (930.174994ms)
+✔ verification uses the current clock and exact frozen source (646.761683ms)
+✔ full unit contract closes only when both actual composed result identities survive restore (2613.183562ms)
+✔ a distinct clean attester commit preserves original application and producer identities (1189.976067ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1524.721154ms)
+✔ composed source census requires the retained backup/recovery helper (184.010104ms)
+✔ journal backup copies and verifies the authoritative chain and blobs (21.894934ms)
+✔ journal backup represents an empty initialized authority and rejects changed blobs (7.774661ms)
+✔ journal backup refuses an uninitialized authority and missing referenced bytes (2.138629ms)
+✔ backup manifest binds a drained PostgreSQL checkpoint, exact component bytes, and replayed journal (21.985365ms)
+✔ recovery receipt propagates actual object and journal results (4.120335ms)
+✔ restore custody binds frozen release and tenant/job/result identities without inventing execution authority (12.533087ms)
+✔ duplicate or malformed restored identities and unbounded inventories refuse (1.883369ms)
+✔ incomplete, stale or inconsistent database/component evidence never acquires release custody (5.871392ms)
+✔ the transformation registry makes versions immutable and keeps workers unadmitted (10.839285ms)
+✔ worker startup binds immutable local transformations to exact stored contracts (1.960598ms)
+✔ worker contract authorization refuses local-rehearsal specifications (1.253737ms)
+✔ the scaling catalog pins every implemented compute runtime by source digest (14.125999ms)
+✔ schema 0013 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role (10.52846ms)
+✔ the reference queue enforces quota, lease, retry, lineage, and outbox boundaries (3.459684ms)
+✔ lease fencing rejects stale work after the same worker identity reacquires an expired job (1.013254ms)
+✔ the compute worker dispatches only registered transformations and cannot self-admit (3.262063ms)
+✔ a timed-out worker waits for handler shutdown before recording the durable failure (106.42809ms)
+✔ an uncooperative handler cannot block timeout settlement past the cleanup grace (121.769995ms)
+✔ heartbeat failure aborts the handler and becomes a bounded durable failure (1.743346ms)
+✔ a synchronous heartbeat throw on a later pulse is contained by the supervisor (11.949377ms)
+✔ hung completion and failure transitions settle as bounded lease loss (41.775531ms)
+✔ lease loss becomes a bounded worker result instead of terminating the supervisor (0.990217ms)
+{"case":"scaling-owned-fixture-custody-cleanup","ownedDatabaseRemoved":true,"sharedRuntimeCredentialsChanged":false,"retiredFixtureJobs":7,"retirement":"installer cancellation preserves jobs, attempts and cost reservations"}
+✔ PostgreSQL persists compute leases, idempotency, lineage, cache, and outbox (3675.435671ms)
+✔ fixed driver advances owned work and requires the durable two-child terminal outcome (4.319477ms)
+✔ wrong run, missing committed children, bad occurrence and changed leases never become a successful driver result (3.412147ms)
+✔ transient429 preserves one owned lease and obeys bounded retry while control fencing stops progression (2.283312ms)
+✔ held and failed outer occurrences stay distinct, and invalid local endpoint/scope configuration is refused (1.886431ms)
+{"case":"workflow-capability-and-quiescence","result":"passed","auditFailureRolledBackControlFenceAndOccurrence":true,"activeWritersDetected":1,"coordinationSourceReferencesOnly":true}
+{"case":"owned-workflow-capability-cleanup","databaseRemoved":true}
+✔ workflow capabilities enforce real fences, fixed method order, budget/shape refusal, atomic audit and complete backup quiescence (966.781857ms)
+{"case":"workflow-resume-admission-bound","result":"passed","activeLimit":8,"refusalAtomic":true,"resumeAfterCapacityReleased":true}
+✔ failed workflow resume shares the tenant active-run admission bound and refuses atomically (666.225245ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113675.91768

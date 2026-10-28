@@ -1,0 +1,123 @@
+{
+  "contract": "orphic.root-workflow-custody-independent-freeze.v1",
+  "root": "/workspace/orphic-real-time-system",
+  "reviewBase": "bb3b75bab2278c1749430d978ee9e14d80825b2e",
+  "currentHead": "613e280625f4a89a0d5eebfb5976100fac086e2d",
+  "rootOwnedReviewedFiles": [
+    {
+      "path": "docs/GOVERNED-COMPUTATIONAL-PLATFORM.md",
+      "sha256": "83492f7f4aee27152ad01f45867cda2df4ebf9efb7a9e6e8258f82e7b3d2cebb"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/acquisition-release-custody.ts",
+      "sha256": "9e99586b2e34e1dd2c0a190218119312109ed3afc8e4c0dcf4e5e72d9bb3cebb"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/corridor-release-custody.ts",
+      "sha256": "a0a7b4ee57c9e36d1af8a068af1cdbe7c6faee1a483a468aa6497f7b433565d3"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/local-release-attestation.ts",
+      "sha256": "840a5d0cbdc414de4eb0dd8ec914b04fc903883d5556723c35645aac4df0e66a"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/acquisition-release-custody.test.ts",
+      "sha256": "5a0bb6ae0755453e5015acb2dd1dd6fd5b9ed2b69250204943c86dbabc3321e1"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/corridor-release-custody.test.ts",
+      "sha256": "025ae096ff636d5cdf3fea6b8c7fc3b7b75c938f95bbef90bbb22e3efa15e0d1"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/fixtures/acquisition-release.ts",
+      "sha256": "0aab690c2ae273ad0676a2704a9e522e48419b500a97ee38a86db4d0d4b8e881"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/fixtures/corridor-release.ts",
+      "sha256": "3c1ec0812a3c467bb53fb7f8ec158db98c6c316fe717ac87ce2f8ab5e24d0bf8"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/fixtures/corridor-workflow.ts",
+      "sha256": "c90450bb7c440028fd428d8c6932341b6112a5c114adfb560b54ea39a0b5e6e9"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/local-release-attestation.test.ts",
+      "sha256": "b9f508d0567ad3169cc84c6e955bbbf790d3bba706ed45e193bc9682ad9916a8"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/rehearsal-source-custody.test.ts",
+      "sha256": "b6ab6ea006204f585b42611fdd2049fd02a47ae8b7b90dfa484eafe7d75cfeaf"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/identity-and-tls.mjs",
+      "sha256": "59877629d135ea28ffb5fa7cd84dfe881e827bb037b562c4d01aaeb3771d91a3"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/source-custody.ts",
+      "sha256": "7b73c1b577d59e6274863edf4b6c0b9ebd044fe6a48b3e569cf7f97e8016dfaf"
+    },
+    {
+      "path": "scripts/rehearse-local-image-stack.ts",
+      "sha256": "0f32a6e167819f124d28c2679ad8cd1bb8b9a6b3178a336ba287ca57151c30a0"
+    }
+  ],
+  "readOnlyDependencyWitnesses": [
+    {
+      "path": "scripts/local-stack-rehearsal/inspect-storage.mjs",
+      "sha256": "c15accbf8e740427ef547646070294d331933078bd8ea7179ccd370cbb1515e5"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/storage-inspector.test.ts",
+      "sha256": "8e23503008dd08f61cf1fd6fdbce904c90253b78e59f178920bb0f6f5a472adf"
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+      "sha256": "66d0ecbf1965be2e796272295ae94311555583fd6bdfafa335403dac5a2a579f"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/auth.ts",
+      "sha256": "5a4d2f95118adb9680390513b9e70761c00556a8d9b943500adac2cb6445b971"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/acquisition-controller.ts",
+      "sha256": "1ad02bb470bd3a958944365662434a537bcee6fdeab9fcdb3bbbf645243070a1"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/workflow-controller.ts",
+      "sha256": "2e92f5708a8430f573b5417010d272502d9e845e1ad909e2b78c9ee16a5e3bb9"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/pilot/acquisition/route.ts",
+      "sha256": "a3ddedba978a6904c02f401f9546a5433ab9261a9d4468b53d64776aefe7f0ea"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/pilot/workflows/route.ts",
+      "sha256": "ae80f1b4077cf86452ae9c33467b43f10b9a494f515b36713df5d5b4b660f01b"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/restore-release-custody.ts",
+      "sha256": "334fa07ac1376da08f3ca9931e5a7016b933c2217a53064380db67fa61e599f6"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/attempt-history.ts",
+      "sha256": "ceca5385216c977c7a0d592fd3035713ae56dac397b73d7b696e2495bb8b521b"
+    }
+  ],
+  "excluded": "Acquisition helper authored by reviewer is independently reviewed by workflow_fixes; no self-review claim. Storage inspector independently authored/root-reviewed; hash retained solely for callback compatibility.",
+  "precedingFreeze": {
+    "path": "/tmp/orphic-root-custody-independent-pre-lint-freeze.json",
+    "sha256": "c04bdcc3684bfbdb7f0b3240a83b290e4554f7a6aa35ed6753c879bac47026fd"
+  },
+  "finalLintOnlyDelta": [
+    {
+      "path": "scripts/local-stack-rehearsal/source-custody.ts",
+      "previousSha256": "239bb0703a510d2352d9e2074a7b972fc18b780cf3859bcf1fbc60dcbde5fdc5",
+      "sha256": "7b73c1b577d59e6274863edf4b6c0b9ebd044fe6a48b3e569cf7f97e8016dfaf"
+    },
+    {
+      "path": "scripts/rehearse-local-image-stack.ts",
+      "previousSha256": "20bdb9c860176591d6382cd1b039877f9877d7f1749416f1bea1bb7543089cf0",
+      "sha256": "0f32a6e167819f124d28c2679ad8cd1bb8b9a6b3178a336ba287ca57151c30a0"
+    }
+  ]
+}

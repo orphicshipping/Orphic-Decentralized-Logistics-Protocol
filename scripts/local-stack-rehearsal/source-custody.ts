@@ -11,6 +11,9 @@ const applicationModules = {
   approvals: 'src/pilot/approval.ts',
   rehearsal: 'src/pilot/rehearsal.ts',
   fixtures: 'tests/catalog-public-fixture.ts',
+  corridorFixture: 'tests/fixtures/corridor-workflow.ts',
+  acquisitionControl: 'src/pilot/acquisition-control.ts',
+  acquisitionPlans: 'src/pilot/acquisition-plans.ts',
   releaseImages: 'src/pilot/release-readiness.ts',
   releaseInventory: 'src/pilot/release-inventory.ts',
   releaseLock: 'src/pilot/release-lock-file.ts',
@@ -59,6 +62,8 @@ export function captureRehearsalSource(harnessRoot: string, applicationRoot: str
   return { contract: 'orphic.rehearsal-source-custody.v2', harness, application, dependencyManifests, applicationInputs };
 }
 
+// Fixed application modules have heterogeneous callable exports, bound to committed bytes.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function importApplicationInput(custody: RehearsalSourceCustody, kind: ModuleKind): Promise<Record<string, any>> {
   const file = moduleFile(custody.application, kind);
   assert.equal(hash(file), custody.applicationInputs[kind]?.sha256, 'Application qualification input changed before import.');

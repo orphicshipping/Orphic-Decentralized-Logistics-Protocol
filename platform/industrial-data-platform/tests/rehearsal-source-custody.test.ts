@@ -17,7 +17,7 @@ function fixture() {
   write(harness, 'package.json', '{"type":"module"}\n')
   write(harness, `${backend}/package.json`, '{"name":"source-fixture","type":"module"}\n')
   write(harness, `${backend}/package-lock.json`, '{"lockfileVersion":3}\n')
-  const modules = ['src/pilot/operations-rehearsal.ts', 'src/pilot/governed-compute.ts', 'src/pilot/approval.ts', 'src/pilot/rehearsal.ts', 'tests/catalog-public-fixture.ts', 'src/pilot/release-readiness.ts', 'src/pilot/release-inventory.ts', 'src/pilot/release-lock-file.ts']
+  const modules = ['src/pilot/operations-rehearsal.ts', 'src/pilot/governed-compute.ts', 'src/pilot/approval.ts', 'src/pilot/rehearsal.ts', 'tests/catalog-public-fixture.ts', 'tests/fixtures/corridor-workflow.ts', 'src/pilot/acquisition-control.ts', 'src/pilot/acquisition-plans.ts', 'src/pilot/release-readiness.ts', 'src/pilot/release-inventory.ts', 'src/pilot/release-lock-file.ts']
   for (const file of modules) write(harness, `${backend}/${file}`, 'export const marker = "APPLICATION_SOURCE";\n')
   write(harness, `${backend}/src/pilot/transitive.ts`, 'export const marker = "TRANSITIVE_SOURCE";\n')
   git(harness, 'add', '.'); git(harness, 'commit', '--no-gpg-sign', '-m', 'Application fixture')

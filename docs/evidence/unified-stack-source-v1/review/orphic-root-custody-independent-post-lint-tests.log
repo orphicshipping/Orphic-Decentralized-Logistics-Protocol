@@ -1,0 +1,31 @@
+✔ acquisition document custody binds two real producer child identities without granting source rights (6.06877ms)
+✔ unbound acquisition checkpoints, encrypted observations, attempts, exports and authority claims are refused (30.099313ms)
+✔ corridor document custody binds all four source/image/attempt records, parent export and mapping hold without granting authority (5.471262ms)
+✔ wrong source/tenant/runtime, missing stages or attempt lineage, guessed holds and authority changes cannot close corridor custody (43.950108ms)
+✔ real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope (1257.706635ms)
+✔ signature, document bytes, missing files and caller trust anchors fail closed (2750.977492ms)
+✔ invalid source, role, digest, finding, duplicate/reference and unreached checks cannot be sealed (1544.863409ms)
+✔ ordinary file and key freshness boundaries reject links, hardlinks and overwrite (839.701607ms)
+✔ verification uses the current clock and exact frozen source (666.303996ms)
+✔ full unit contract closes only when operational, acquisition and corridor result identities survive restore (2190.170305ms)
+✔ a distinct clean attester commit preserves original application and producer identities (893.042121ms)
+✔ composed implementation count and capability definition count remain distinct and independently bound (1149.790819ms)
+✔ composed source census requires the retained backup/recovery helper (369.663952ms)
+✔ separate clean qualification and application versions retain original image source and import only its code (371.498853ms)
+✔ dirty application or harness and changed dependency declarations cannot qualify images (209.184275ms)
+✔ another repository cannot supply a qualification implementation even for a clean application (153.728047ms)
+✔ source changes before import or completion and later commits invalidate a captured run (268.157413ms)
+✔ linked application input paths are refused instead of importing a different tree (141.576178ms)
+✔ hidden index flags cannot conceal changes to direct, transitive or harness source (492.190422ms)
+✔ committed blob checks catch changed bytes even when Git trusts unchanged stat metadata (215.075516ms)
+✔ restore custody binds frozen release and tenant/job/result identities without inventing execution authority (16.472182ms)
+✔ duplicate or malformed restored identities and unbounded inventories refuse (2.293511ms)
+✔ incomplete, stale or inconsistent database/component evidence never acquires release custody (11.110346ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12323.627858

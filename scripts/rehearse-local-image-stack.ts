@@ -6,7 +6,7 @@ import { SCALE_SCHEMA_VERSION } from "../platform/industrial-data-platform/src/s
  */
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { createHash, generateKeyPairSync, randomBytes } from 'node:crypto';
+import { createHash, generateKeyPairSync, randomBytes, sign } from 'node:crypto';
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, statfs, writeFile } from 'node:fs/promises';
 import { request as httpsRequest } from 'node:https';
 import { createServer } from 'node:net';
@@ -14,12 +14,19 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
+import { rehearseAcquisition, ACQUISITION_REHEARSAL_PLAN_ID } from './local-stack-rehearsal/acquisition';
+import { rehearseCorridorWorkflow } from './local-stack-rehearsal/corridor';
 import { rehearseAdvancedMethods } from './local-stack-rehearsal/advanced-methods';
 import { rehearseImageJobBackupRecovery } from './local-stack-rehearsal/backup-recovery';
 import { installBrowserResponseCapture } from './local-stack-rehearsal/browser-response-capture';
 import { captureRehearsalSource, importApplicationInput, verifyRehearsalSource, type RehearsalSourceCustody } from './local-stack-rehearsal/source-custody';
 import { localDockerEnvironment } from '../platform/industrial-data-platform/src/pilot/local-docker';
 import { publishReleaseEvidence } from '../platform/industrial-data-platform/src/pilot/release-artifacts';
+
+// The fixture observes heterogeneous Docker, Playwright and protected API values.
+// Each gate below asserts the observed contract before retaining its witness.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type LiveValue = any;
 
 const exec = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,6 +41,7 @@ if (requestedOutput !== undefined && !requestedOutput.trim()) throw new Error('-
 const output = requestedOutput === undefined ? undefined : path.resolve(requestedOutput);
 const docker = process.env.ORPHIC_DOCKER || 'docker';
 const project = `orphic-local-${Date.now().toString(36)}-${randomBytes(3).toString('hex')}`;
+const corridorPlanId = 'abstract-corridor-plan';
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const secretValues: string[] = [];
 const checks: { case: string; result: 'passed' }[] = [];
@@ -42,15 +50,16 @@ const pageErrors: string[] = [];
 const cleanup: { composeRemoved: boolean; privateDirectoryRemoved: boolean } = { composeRemoved: false, privateDirectoryRemoved: false };
 const check = (label: string) => { checks.push({ case: label, result: 'passed' }); console.log(label); };
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-let directory = '', override = '', envFile = '', selectedCompose = composeFile, browser: any = null, browserContext: any = null, responseCapture: Awaited<ReturnType<typeof installBrowserResponseCapture>> | null = null, resourcesMayExist = false, shuttingDown = false;
+let directory = '', override = '', envFile = '', selectedCompose = composeFile, browser: LiveValue = null, browserContext: LiveValue = null, responseCapture: Awaited<ReturnType<typeof installBrowserResponseCapture>> | null = null, resourcesMayExist = false, shuttingDown = false;
 const cancellation = new AbortController();
 const interpolationEnvironment: Record<string, string> = {};
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => cancellation.abort(new Error(`Rehearsal interrupted by ${signal}`)));
-const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/backup-recovery.ts', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
+const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/backup-recovery.ts', 'scripts/local-stack-rehearsal/corridor.ts', 'scripts/local-stack-rehearsal/acquisition.ts', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
 const initialHarnessHashes = Object.fromEntries(await Promise.all(harnessFiles.map(async file => [file, sha(await readFile(path.join(root, file)))])));
-let lock: any = null, imageLockSha256: string | null = null, configurationDigest: string | null = null, browserVersion: string | null = null;
+let lock: LiveValue = null, imageLockSha256: string | null = null, configurationDigest: string | null = null, browserVersion: string | null = null;
 let sourceCustody: RehearsalSourceCustody | null = null;
-let failure: string | null = null, generatedAt = new Date().toISOString();
+let failure: string | null = null;
+const generatedAt = new Date().toISOString();
 const evidence: Record<string, unknown> = {};
 function redact(raw: string): string { let value = raw; for (const secret of secretValues) if (secret) value = value.split(secret).join('[REDACTED]'); return value.replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[REDACTED_JWT]').slice(0, 20_000); }
 function cookieMetadata(line: string) {
@@ -62,17 +71,17 @@ function cookieMetadata(line: string) {
 async function command(program: string, values: string[], timeout = 120_000, cwd = root) {
   const env = { ...process.env, ...interpolationEnvironment };
   try { const result = await exec(program, program === docker ? ['--host=unix:///var/run/docker.sock', ...values] : values, { cwd, timeout, maxBuffer: 16 * 1024 * 1024, env: program === docker ? localDockerEnvironment(env) : env, ...(!shuttingDown ? { signal: cancellation.signal } : {}) }); return result.stdout.trim(); }
-  catch (error: any) { throw new Error(`${program} failed: ${redact(String(error.stderr || error.message))}`); }
+  catch (error: LiveValue) { throw new Error(`${program} failed: ${redact(String(error.stderr || error.message))}`); }
 }
-function composeArgs(values: string[]) { return ['compose', '--project-name', project, '--project-directory', path.dirname(composeFile), '--env-file', envFile, '-f', selectedCompose, '-f', override, '--profile', 'local-object-storage', '--profile', 'local-inspection', ...values]; }
+function composeArgs(values: string[]) { return ['compose', '--project-name', project, '--project-directory', path.dirname(composeFile), '--env-file', envFile, '-f', selectedCompose, '-f', override, '--profile', 'local-object-storage', '--profile', 'local-inspection', '--profile', 'workflow-local', '--profile', 'acquisition-local', ...values]; }
 async function compose(values: string[], timeout = 120_000) { return command(docker, composeArgs(values), timeout); }
 async function waitFor(label: string, predicate: () => Promise<boolean>, timeout = 120_000) { const until = Date.now() + timeout; while (Date.now() < until) { cancellation.signal.throwIfAborted(); if (await predicate()) return; await pause(700); } throw new Error(`Timed out: ${label}`); }
 async function container(service: string): Promise<string> { const id = await compose(['ps', '-aq', service]); assert.match(id, /^[a-f0-9]{12,64}$/); return id; }
-async function inspect(service: string): Promise<any> { return JSON.parse(await command(docker, ['inspect', await container(service)]))[0]; }
+async function inspect(service: string): Promise<LiveValue> { return JSON.parse(await command(docker, ['inspect', await container(service)]))[0]; }
 async function healthy(service: string) { await waitFor(`${service} healthy`, async () => { try { return (await inspect(service)).State.Health?.Status === 'healthy'; } catch { return false; } }, 180_000); }
-async function sql(query: string): Promise<any> { return JSON.parse(await compose(['exec', '-T', 'postgres', 'psql', '-U', 'pilot_admin', '-d', 'pilot', '-At', '-v', 'ON_ERROR_STOP=1', '-c', query])); }
-async function randomPort(): Promise<number> { const s = createServer(); await new Promise<void>(resolve => s.listen(0, '127.0.0.1', resolve)); const p = (s.address() as any).port; await new Promise<void>((resolve, reject) => s.close(error => error ? reject(error) : resolve())); return p; }
-async function tlsCall(origin: string, ca: string, route: string, method = 'GET', headers: Record<string, string> = {}, body?: string): Promise<{ status: number; headers: any; body: string }> {
+async function sql(query: string): Promise<LiveValue> { return JSON.parse(await compose(['exec', '-T', 'postgres', 'psql', '-U', 'pilot_admin', '-d', 'pilot', '-At', '-v', 'ON_ERROR_STOP=1', '-c', query])); }
+async function randomPort(): Promise<number> { const s = createServer(); await new Promise<void>(resolve => s.listen(0, '127.0.0.1', resolve)); const p = (s.address() as LiveValue).port; await new Promise<void>((resolve, reject) => s.close(error => error ? reject(error) : resolve())); return p; }
+async function tlsCall(origin: string, ca: string, route: string, method = 'GET', headers: Record<string, string> = {}, body?: string): Promise<{ status: number; headers: LiveValue; body: string }> {
   const target = new URL(route, origin);
   return new Promise((resolve, reject) => {
     const request = httpsRequest({ hostname: '127.0.0.1', port: target.port, servername: target.hostname, ca, path: `${target.pathname}${target.search}`, method, headers: { Host: target.host, ...headers }, timeout: 40_000 }, response => {
@@ -86,7 +95,7 @@ async function tlsCall(origin: string, ca: string, route: string, method = 'GET'
 async function closeBrowser() {
   if (responseCapture) { responseCapture.close(); evidence.responseCapture = responseCapture.metadata(); responseCapture = null; }
   if (browserContext && typeof evidence.localOrigin === 'string') {
-    try { evidence.browserCookieStore = (await browserContext.cookies(evidence.localOrigin)).map((cookie: any) => ({ name: cookie.name, domain: cookie.domain, path: cookie.path, secure: cookie.secure, httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, valueLength: cookie.value.length })); } catch { /* A failed browser may no longer supply cookie metadata. */ }
+    try { evidence.browserCookieStore = (await browserContext.cookies(evidence.localOrigin)).map((cookie: LiveValue) => ({ name: cookie.name, domain: cookie.domain, path: cookie.path, secure: cookie.secure, httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, valueLength: cookie.value.length })); } catch { /* A failed browser may no longer supply cookie metadata. */ }
   }
   if (browser) await browser.close();
   browser = null; browserContext = null;
@@ -160,18 +169,28 @@ try {
   await writeFile(path.join(directory, 'server.ext'), 'subjectAltName=DNS:orphic-stack.test\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n');
   await command('openssl', ['x509', '-req', '-in', path.join(directory, 'server.csr'), '-CA', caFile, '-CAkey', caKey, '-CAcreateserial', '-days', '2', '-sha256', '-out', path.join(tls, 'server-cert.pem'), '-extfile', path.join(directory, 'server.ext')]);
   const pair = generateKeyPairSync('rsa', { modulusLength: 2048 }); await writeFile(path.join(tls, 'signing-key.pem'), pair.privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o444 });
+  const issueControllerToken = (service: 'workflow-controller' | 'acquisition-controller') => {
+    const issuedAt = Math.floor(Date.now() / 1000), workflow = service === 'workflow-controller';
+    const claims = { iss: `${origin}/oidc`, aud: 'orphic-local-pilot', sub: `synthetic-${service}`, tenant_id: 'pilot-huron-south', client_id: service, ...(workflow ? { workflow_plan: corridorPlanId } : { acquisition_plan: ACQUISITION_REHEARSAL_PLAN_ID }), roles: workflow ? ['pilot:workflow-run', 'pilot:workflow-read'] : ['pilot:acquisition-run', 'pilot:acquisition-read'], iat: issuedAt, exp: issuedAt + 900 };
+    const body = [JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'synthetic-local-1' }), JSON.stringify(claims)].map(value => Buffer.from(value).toString('base64url')).join('.');
+    return `${body}.${sign('RSA-SHA256', Buffer.from(body), pair.privateKey).toString('base64url')}`;
+  };
+  await putSecret('workflow_controller_token', issueControllerToken('workflow-controller'));
+  await putSecret('acquisition_controller_token', issueControllerToken('acquisition-controller'));
   await chmod(path.join(tls, 'signing-key.pem'), 0o444);
   for (const name of ['server-key.pem', 'server-cert.pem']) await chmod(path.join(tls, name), 0o444); await chmod(tls, 0o755);
   const nss = path.join(home, '.pki/nssdb'); await mkdir(nss, { recursive: true, mode: 0o700 });
   await command('certutil', ['-N', '--empty-password', '-d', `sql:${nss}`]); await command('certutil', ['-A', '-d', `sql:${nss}`, '-n', 'Orphic local stack CA', '-t', 'C,,', '-i', caFile]);
   const environment: Record<string, string> = { PILOT_OIDC_ISSUER: `${origin}/oidc`, PILOT_OIDC_JWKS_URL: `${origin}/oidc/jwks`, PILOT_OIDC_AUDIENCE: 'orphic-local-pilot', PILOT_TWIN_PUBLIC_URL: origin, PILOT_TWIN_OIDC_CLIENT_ID: 'orphic-local-control', PILOT_TENANT_ID: 'pilot-huron-south', PILOT_OBJECT_ENDPOINT: 'http://minio:9000', PILOT_OBJECT_BUCKET: 'pilot-evidence', PILOT_RELEASE: lock.release, PILOT_TWIN_AUTH_IMAGE: lock.images.gateway, PILOT_NODE_IMAGE_DIGEST: lock.images.node, PILOT_PYTHON_IMAGE_DIGEST: lock.images.python, PILOT_RUST_IMAGE_DIGEST: lock.images.rust, PILOT_JULIA_IMAGE_DIGEST: lock.images.julia };
   Object.assign(environment, { PILOT_APP_IMAGE_DIGEST: lock.images.app, PILOT_TWIN_IMAGE_DIGEST: lock.images.twin, PILOT_POSTGRES_IMAGE: lock.images.postgres, PILOT_OBJECT_SERVER_IMAGE: lock.images.object, PILOT_METRICS_IMAGE: lock.images.metrics, PILOT_TWIN_SESSION_IMAGE: lock.images.redis, PILOT_GOSU_GO_SDK_CONTEXT: path.dirname(composeFile), PILOT_HEALTH_COMPILER_CONTEXT: path.dirname(composeFile), PILOT_SEAWEED_BUILD_CONTEXT: path.dirname(composeFile), PILOT_GATEWAY_BUILD_CONTEXT: path.dirname(composeFile) });
+  environment.PILOT_WORKFLOW_PLAN_ID = corridorPlanId; environment.PILOT_ACQUISITION_PLAN_ID = ACQUISITION_REHEARSAL_PLAN_ID;
   Object.assign(interpolationEnvironment, environment);
   envFile = path.join(directory, 'local.env'); await writeFile(envFile, Object.entries(environment).map(([key, value]) => `${key}=${value}`).join('\n') + '\n', { mode: 0o600 });
   const localBypass = [...new Set([...(process.env.NO_PROXY || process.env.no_proxy || '').split(',').filter(Boolean), 'orphic-stack.test', 'twin', 'twin-auth', 'twin-auth-session', 'minio', 'postgres', 'localhost', '127.0.0.1'])].join(',');
-  const serviceOverrides: Record<string, any> = { postgres: { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/docker-entrypoint-initdb.d/010-runtime-roles.sh', read_only: true }, { type: 'bind', source: path.join(mountedPostgres, 'healthcheck.sh'), target: '/usr/local/bin/pilot-healthcheck', read_only: true }] }, 'postgres-role-reconcile': { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/usr/local/bin/reconcile-runtime-roles', read_only: true }] } };
+  const serviceOverrides: Record<string, LiveValue> = { postgres: { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/docker-entrypoint-initdb.d/010-runtime-roles.sh', read_only: true }, { type: 'bind', source: path.join(mountedPostgres, 'healthcheck.sh'), target: '/usr/local/bin/pilot-healthcheck', read_only: true }] }, 'postgres-role-reconcile': { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/usr/local/bin/reconcile-runtime-roles', read_only: true }] } };
   for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) serviceOverrides[name] = { ...(serviceOverrides[name] || {}), image: lock.images[image], build: null };
   for (const name of ['app', 'reviewer']) Object.assign(serviceOverrides[name], { environment: { NODE_EXTRA_CA_CERTS: '/local-trust/ca.pem', NO_PROXY: localBypass, no_proxy: localBypass }, volumes: [{ type: 'bind', source: caFile, target: '/local-trust/ca.pem', read_only: true }] });
+  Object.assign(serviceOverrides.app.environment, { PILOT_LOCAL_REHEARSAL: 'true', PILOT_WORKFLOW_LOCAL: 'true', PILOT_ACQUISITION_SYNTHETIC: 'true' });
   serviceOverrides['worker-node'].environment = { PILOT_WORKER_LEASE_MS: '30000' };
   serviceOverrides['twin-auth'] = { ...(lock.images.gateway ? { image: lock.images.gateway } : {}), environment: { SSL_CERT_FILE: '/etc/ssl/certs/ca-certificates.crt', NO_PROXY: localBypass, no_proxy: localBypass }, volumes: [{ type: 'bind', source: caFile, target: '/local-trust/ca.pem', read_only: true }] };
   // Append CA trust through the provider's supported flag, preserving every
@@ -186,16 +205,16 @@ try {
   serviceOverrides['twin-auth'].command = [...originalConfiguration.services['twin-auth'].command, '--provider-ca-file=/local-trust/ca.pem'];
   evidence.resolvedBaseComposeSha256 = sha(originalResolved);
   serviceOverrides['local-fixture'] = { image: lock.images.node, command: ['node', '/local/identity-and-tls.mjs'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only', LOCAL_TLS_PORT: String(port), LOCAL_PUBLIC_ORIGIN: origin }, volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, { type: 'bind', source: tls, target: '/local-tls', read_only: true }], secrets: ['twin_oidc_client_secret'], networks: { edge: { aliases: ['orphic-stack.test'] } }, ports: [`127.0.0.1:${port}:${port}`], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
-  serviceOverrides['local-inspect'] = { image: lock.images.node, profiles: ['local-inspection'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only' }, command: ['node', '/local/inspect-storage.mjs'], volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, 'pilot-journal:/journal:ro'], secrets: ['postgres_admin_url', 'object_access_key', 'object_secret_key', 'object_encryption_key'], networks: ['backend'], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'] };
+  serviceOverrides['local-inspect'] = { image: lock.images.node, profiles: ['local-inspection'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only' }, command: ['node', '/local/inspect-storage.mjs'], volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, 'pilot-journal:/journal:ro'], secrets: ['postgres_admin_url', 'object_access_key', 'object_secret_key', 'object_encryption_key'], networks: ['backend'], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
   const lines = [`name: ${project}`, 'services:'];
   for (const [name, body] of Object.entries(serviceOverrides)) { lines.push(`  ${name}:`); for (const [key, value] of Object.entries(body)) lines.push(`    ${key}: ${JSON.stringify(value)}`); if (['app', 'reviewer', 'twin'].includes(name)) lines.push('    ports: !override []'); }
   lines.push('  minio:', '    ports: !override []', 'secrets:'); for (const name of secretNames) lines.push(`  ${name}:`, `    file: ${JSON.stringify(path.join(secrets, name))}`);
   override = path.join(directory, 'local.override.yml'); await writeFile(override, lines.join('\n') + '\n', { mode: 0o600 });
   // Inspect every declared binding, including inactive backup/restore profiles.
-  // Execution continues to use only the two explicit rehearsal profiles.
+  // Execution uses the explicit storage, inspection and workflow profiles.
   const resolved = await command(docker, [...composeArgs([]), '--profile', '*', 'config', '--format', 'json']); configurationDigest = sha(resolved); const configuration = JSON.parse(resolved);
-  evidence.configurationScope = { inspectedProfiles: 'all', executionProfiles: ['local-object-storage', 'local-inspection'], lockedServiceBindings: Object.keys(RELEASE_SERVICES).length, lockedArtifactRoles: lockedNames.length };
-  evidence.configuredServiceImages = Object.fromEntries(Object.entries(configuration.services).map(([name, service]: [string, any]) => [name, service.image]));
+  evidence.configurationScope = { inspectedProfiles: 'all', executionProfiles: ['local-object-storage', 'local-inspection', 'workflow-local', 'acquisition-local'], lockedServiceBindings: Object.keys(RELEASE_SERVICES).length, lockedArtifactRoles: lockedNames.length };
+  evidence.configuredServiceImages = Object.fromEntries(Object.entries(configuration.services).map(([name, service]: [string, LiveValue]) => [name, service.image]));
   for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) { assert.equal(configuration.services[name].image, lock.images[image], `Every declared service must use its locked image: ${name}`); assert.equal(configuration.services[name].build, undefined); }
   for (const runtime of ['node', 'python', 'rust', 'julia']) { const kernel = configuration.services[`kernel-${runtime}`]; assert.equal(kernel.network_mode, 'none'); assert.equal(kernel.secrets, undefined); assert.equal(kernel.read_only, true); assert.equal(kernel.image, lock.images[runtime]); }
   assert.equal(configuration.services.app.image, lock.images.app); assert.equal(configuration.services.twin.image, lock.images.twin);
@@ -203,7 +222,7 @@ try {
   check('Generated local override preserves production identities, isolated executors and private service ports');
   const dockerStorage = JSON.parse(await command(docker, ['info', '--format', '{{json .}}']));
   if (dockerStorage.Driver === 'vfs') {
-    const peakServices = ['app', 'reviewer', 'twin', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox', 'local-fixture', 'local-inspect', 'kernel-socket-init', 'journal-init', 'postgres', 'minio', 'twin-auth', 'twin-auth-session'];
+    const peakServices = ['app', 'reviewer', 'twin', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox', 'workflow-controller', 'acquisition-controller', 'local-fixture', 'local-inspect', 'kernel-socket-init', 'journal-init', 'postgres', 'postgres-role-reconcile', 'minio', 'twin-auth', 'twin-auth-session'];
     const sizes = new Map<string, number>(); let estimatedContainerCopiesBytes = 0;
     for (const name of peakServices) { const image = configuration.services[name].image; if (!sizes.has(image)) sizes.set(image, JSON.parse(await command(docker, ['image', 'inspect', image]))[0].Size); estimatedContainerCopiesBytes += sizes.get(image)!; }
     const fs = await statfs(dockerStorage.DockerRootDir); const availableBytes = fs.bavail * fs.bsize;
@@ -218,7 +237,7 @@ try {
   await compose(['up', '-d', '--no-build', 'postgres-role-reconcile']); await waitFor('role reconciliation', async () => { const s = (await inspect('postgres-role-reconcile')).State; if (s.Status === 'exited' && s.ExitCode !== 0) throw new Error('Role reconciliation failed'); return s.Status === 'exited' && s.ExitCode === 0; });
   await compose(['run', '--rm', '--no-deps', 'minio-init']); const installed = JSON.parse(await compose(['run', '--rm', '--no-deps', 'install'])); assert.equal(installed.registered.length, 100); assert.equal(installed.version, SCALE_SCHEMA_VERSION, "The application and qualification driver must declare the same schema version."); evidence.installedSchema = installed.version; evidence.catalogCount = installed.registered.length;
   check('Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities');
-  if (evidence.capacityPreflight) { const fs = await statfs(dockerStorage.DockerRootDir); const availableBytes = fs.bavail * fs.bsize; const initial = evidence.capacityPreflight as any; const requiredRemainingBytes = Math.ceil(initial.estimatedContainerCopiesBytes * 1.35); evidence.capacityBeforeSupervisors = { availableBytes, requiredRemainingBytes }; assert.ok(availableBytes >= requiredRemainingBytes, 'VFS free capacity changed during installation; full service creation withheld.'); }
+  if (evidence.capacityPreflight) { const fs = await statfs(dockerStorage.DockerRootDir); const availableBytes = fs.bavail * fs.bsize; const initial = evidence.capacityPreflight as LiveValue; const requiredRemainingBytes = Math.ceil(initial.estimatedContainerCopiesBytes * 1.35); evidence.capacityBeforeSupervisors = { availableBytes, requiredRemainingBytes }; assert.ok(availableBytes >= requiredRemainingBytes, 'VFS free capacity changed during installation; full service creation withheld.'); }
   await compose(['up', '-d', '--no-build', 'app', 'reviewer', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'outbox', 'twin-auth', 'twin']);
   for (const service of ['app', 'reviewer', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'twin']) await healthy(service);
   for (const service of ['worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'outbox', 'twin-auth']) { const state = await inspect(service); assert.equal(state.State.Running, true); assert.equal(state.RestartCount, 0); }
@@ -264,24 +283,24 @@ try {
   const page = await context.newPage(); page.setDefaultTimeout(20_000); page.on('pageerror', (error: Error) => pageErrors.push(error.message));
   const cookieDiagnostics: unknown[] = []; evidence.browserCookieDiagnostics = cookieDiagnostics;
   const network = await context.newCDPSession(page); await network.send('Network.enable');
-  network.on('Network.responseReceivedExtraInfo', (event: any) => {
+  network.on('Network.responseReceivedExtraInfo', (event: LiveValue) => {
     if (cookieDiagnostics.length >= 100) return;
     const header = Object.entries(event.headers || {}).find(([name]) => name.toLowerCase() === 'set-cookie')?.[1];
     const cookies = String(header || '').split('\n').filter(Boolean).map(cookieMetadata);
-    const blocked = (event.blockedCookies || []).map((entry: any) => ({ cookie: cookieMetadata(entry.cookieLine || ''), reasons: entry.blockedReasons }));
+    const blocked = (event.blockedCookies || []).map((entry: LiveValue) => ({ cookie: cookieMetadata(entry.cookieLine || ''), reasons: entry.blockedReasons }));
     if (cookies.length || blocked.length) cookieDiagnostics.push({ status: event.statusCode, cookies, blocked });
   });
-  const privacyFailures: string[] = []; page.on('response', (response: any) => { void (async () => { const url = new URL(response.url()); if (url.origin !== origin) privacyFailures.push('unexpected outbound origin'); requests.push({ method: response.request().method(), path: url.pathname, status: response.status() }); const headers = await response.allHeaders(); for (const name of ['authorization', 'proxy-authorization', 'x-auth-request-access-token', 'x-forwarded-access-token', 'x-auth-request-authorization', 'x-forwarded-authorization']) if (headers[name]) privacyFailures.push(`credential response header ${name}`); })(); });
+  const privacyFailures: string[] = []; page.on('response', (response: LiveValue) => { void (async () => { const url = new URL(response.url()); if (url.origin !== origin) privacyFailures.push('unexpected outbound origin'); requests.push({ method: response.request().method(), path: url.pathname, status: response.status() }); const headers = await response.allHeaders(); for (const name of ['authorization', 'proxy-authorization', 'x-auth-request-access-token', 'x-forwarded-access-token', 'x-auth-request-authorization', 'x-forwarded-authorization']) if (headers[name]) privacyFailures.push(`credential response header ${name}`); })(); });
   await page.goto(`${origin}/oauth2/start?rd=${encodeURIComponent('/?tenant=pilot-huron-south')}`); await page.waitForURL((url: URL) => url.pathname === '/');
   await page.getByRole('heading', { name: 'Control panel', exact: true }).waitFor();
-  const cookies = await context.cookies(origin), session = cookies.find((cookie: any) => cookie.name === '__Host-orphic_twin_session'); assert.ok(session); assert.equal(session.secure, true); assert.equal(session.httpOnly, true); assert.equal(session.path, '/'); assert.equal(session.sameSite, 'Lax'); assert.ok(!session.value.startsWith('eyJ'));
+  const cookies = await context.cookies(origin), session = cookies.find((cookie: LiveValue) => cookie.name === '__Host-orphic_twin_session'); assert.ok(session); assert.equal(session.secure, true); assert.equal(session.httpOnly, true); assert.equal(session.path, '/'); assert.equal(session.sameSite, 'Lax'); assert.ok(!session.value.startsWith('eyJ'));
   assert.equal(await page.evaluate(() => document.cookie.includes('__Host-orphic_twin_session')), false); check('Actual PKCE authorization/callback establishes a Secure HttpOnly host session through trusted local TLS');
-  const cookieHeader = cookies.map((cookie: any) => `${cookie.name}=${cookie.value}`).join('; '); secretValues.push(cookieHeader, session.value);
+  const cookieHeader = cookies.map((cookie: LiveValue) => `${cookie.name}=${cookie.value}`).join('; '); secretValues.push(cookieHeader, session.value);
   const badOrigin = await tlsCall(origin, ca, '/api/pilot/observations', 'POST', { cookie: cookieHeader, origin: 'https://attacker.test', 'content-type': 'application/json' }, '{}'); assert.equal(badOrigin.status, 403);
   assert.equal((await tlsCall(origin, ca, '/api/pilot/observations', 'POST', { cookie: cookieHeader, 'content-type': 'application/json' }, '{}')).status, 403);
   assert.equal((await tlsCall(origin, ca, '/api/pilot/observations', 'POST', { cookie: cookieHeader, origin, 'content-type': 'text/plain' }, '{}')).status, 415); check('Cookie-authenticated writes reject missing/foreign origin and non-JSON content');
   const read = async () => JSON.parse(await page.getByLabel('Exact response JSON', { exact: true }).innerText());
-  const run = async (text: string, route?: string, status = 200) => { await page.getByLabel('Query or application command', { exact: true }).fill(text); const waiting = route ? page.waitForResponse((r: any) => new URL(r.url()).pathname === route && r.status() === status) : null; await page.getByRole('button', { name: 'Run', exact: true }).click(); const response = waiting ? await waiting : null; await page.waitForFunction(() => !(document.querySelector('.os-command-form button') as HTMLButtonElement)?.disabled); return response; };
+  const run = async (text: string, route?: string, status = 200) => { await page.getByLabel('Query or application command', { exact: true }).fill(text); const waiting = route ? page.waitForResponse((r: LiveValue) => new URL(r.url()).pathname === route && r.status() === status) : null; await page.getByRole('button', { name: 'Run', exact: true }).click(); const response = waiting ? await waiting : null; await page.waitForFunction(() => !(document.querySelector('.os-command-form button') as HTMLButtonElement)?.disabled); return response; };
   const stage = async (target: string, body: unknown, status = 201) => {
     await page.locator('nav [data-view="operations"]').click();
     if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click();
@@ -289,8 +308,8 @@ try {
     await page.getByLabel('Exact request JSON', { exact: true }).fill(JSON.stringify(body));
     if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click();
     await page.getByRole('button', { name: 'Review exact request…', exact: true }).click();
-    const route = target === 'observation' ? '/api/pilot/observations' : target === 'package' ? '/api/pilot/packages' : `/api/pilot/${target}`;
-    const waiting = page.waitForResponse((response: any) => new URL(response.url()).pathname === route && response.request().method() === 'POST');
+    const route = target === 'observation' ? '/api/pilot/observations' : target === 'package' ? '/api/pilot/packages' : target === 'workflow' ? '/api/pilot/workflows' : `/api/pilot/${target}`;
+    const waiting = page.waitForResponse((response: LiveValue) => new URL(response.url()).pathname === route && response.request().method() === 'POST');
     await page.getByRole('button', { name: 'Confirm this exact request', exact: true }).click();
     const response = await waiting;
     if (response.status() !== status) {
@@ -302,22 +321,22 @@ try {
     await page.waitForFunction(() => !(document.querySelector('.os-command-form button') as HTMLButtonElement)?.disabled);
     return read();
   };
-  const browserFetch = async (route: string, purpose: string, method = 'GET', body?: unknown) => page.evaluate(async (input: any) => { const response = await fetch(input.route, { method: input.method, credentials: 'same-origin', headers: { 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': input.purpose, ...(input.body === undefined ? {} : { 'content-type': 'application/json' }) }, ...(input.body === undefined ? {} : { body: JSON.stringify(input.body) }) }); return { status: response.status, headers: Object.fromEntries(response.headers), value: await response.json() }; }, { route, purpose, method, body });
+  const browserFetch = async (route: string, purpose: string, method = 'GET', body?: unknown) => page.evaluate(async (input: LiveValue) => { const response = await fetch(input.route, { method: input.method, credentials: 'same-origin', headers: { 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': input.purpose, ...(input.body === undefined ? {} : { 'content-type': 'application/json' }) }, ...(input.body === undefined ? {} : { body: JSON.stringify(input.body) }) }); return { status: response.status, headers: Object.fromEntries(response.headers), value: await response.json() }; }, { route, purpose, method, body });
   await run('catalog', '/api/pilot/instruments'); const catalog = await read(); assert.equal(catalog.transformations.length, 100); assert.equal(catalog.capabilities.definitions.length, 99); evidence.capabilityDefinitionCount = catalog.capabilities.definitions.length; check('Built control panel reads the complete implementation and capability catalogs through its cookie gateway');
-  const item = operationsRehearsalCases().find((entry: { transformationId: string }) => entry.transformationId === 'acquisition.extract-usgs')!; const payload = structuredClone(item.payload) as any;
+  const item = operationsRehearsalCases().find((entry: { transformationId: string }) => entry.transformationId === 'acquisition.extract-usgs')!; const payload = structuredClone(item.payload) as LiveValue;
   const sourceId = payload.inputObservationIds[0]; const partial = { id: sourceId, tenantId: 'pilot-huron-south', synthetic: true, partial: true, zero: 0, unknown: null, coverage: { status: 'partial', fraction: 0.25 }, valid: { from: '2026-10-27T12:00:00.000Z', to: '2026-10-27T13:00:00.000Z' }, conflictsWith: ['synthetic-competing-capture'], rawDocumentJson: payload.rawDocumentJson };
   const retained = await stage('observation', { observation: partial }); assert.equal(retained.standing, 'UNADMITTED'); const reference = { observationId: retained.observationId, observationDigest: retained.observationDigest };
   await run(`observation ${reference.observationId} ${reference.observationDigest}`, '/api/pilot/observations'); assert.deepEqual((await read()).observation, partial); check('Panel retains and reads exact encrypted partial observation with zero, null, interval and conflict lineage');
   const request = await stage('observation', { observation: createOperationsRequestObservation('local-stack-request', 'pilot-huron-south', payload) });
-  const spec = catalog.transformations.find((entry: any) => entry.id === item.transformationId); assert.ok(spec); assert.equal(installed.registered.find((entry: any) => entry.id === spec.id && entry.version === spec.version)?.imageDigest, lock.images.node, 'Actual installed worker binding must match the immutable Node image.');
+  const spec = catalog.transformations.find((entry: LiveValue) => entry.id === item.transformationId); assert.ok(spec); assert.equal(installed.registered.find((entry: LiveValue) => entry.id === spec.id && entry.version === spec.version)?.imageDigest, lock.images.node, 'Actual installed worker binding must match the immutable Node image.');
   const submission = { contractId: spec.id, contractVersion: spec.version, idempotencyKey: `local-stack-${project}`, payload, sourceEvidence: [reference], requestEvidence: { observationId: request.observationId, observationDigest: request.observationDigest } };
   const submitted = await stage('compute', submission, 202); const jobId = submitted.job.id; assert.match(jobId, /^[a-zA-Z0-9_-]{1,256}$/);
-  let completed: any;
+  let completed: LiveValue;
   await waitFor('actual supervised Node result', async () => { const response = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(jobId)}`, 'compute-status'); assert.equal(response.status, 200); completed = response.value; if (completed.job.state === 'dead-letter') throw new Error('Supervised Node job dead-lettered'); return completed.job.state === 'succeeded'; });
   const completedResult = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(jobId)}&include=result`, 'compute-result-inspection'); assert.equal(completedResult.status, 200); completed = completedResult.value;
   assert.equal(completed.result.admission, 'UNADMITTED'); assert.equal(completed.result.imageDigest, lock.images.node); check('Browser request executes through real queue, Node supervisor/RPC, isolated executor and encrypted retained result');
   await run(`result ${jobId}`, '/api/pilot/compute');
-  await page.getByRole('button', { name: 'Review fresh export…', exact: true }).click(); await page.getByRole('dialog').waitFor(); const exportResponse = page.waitForResponse((r: any) => new URL(r.url()).pathname === '/api/pilot/read' && r.status() === 200).then(async (r: any) => ({ headers: r.headers(), body: await originalResponseJson(r) })); const download = page.waitForEvent('download'); void exportResponse.catch(() => {}); void download.catch(() => {}); await page.getByRole('button', { name: 'Confirm this exact request', exact: true }).click(); const exported = await exportResponse, file = await download; assert.equal(await file.failure(), null); assert.deepEqual(JSON.parse(await readFile(await file.path(), 'utf8')), exported.body); assert.equal(exported.headers['x-read-surface'], 'export'); assert.notEqual(exported.headers['x-read-receipt-hash'], exported.headers['x-source-read-receipt-hash']); check('Actual panel download reopens the exact result with fresh source and export custody');
+  await page.getByRole('button', { name: 'Review fresh export…', exact: true }).click(); await page.getByRole('dialog').waitFor(); const exportResponse = page.waitForResponse((r: LiveValue) => new URL(r.url()).pathname === '/api/pilot/read' && r.status() === 200).then(async (r: LiveValue) => ({ headers: r.headers(), body: await originalResponseJson(r) })); const download = page.waitForEvent('download'); void exportResponse.catch(() => {}); void download.catch(() => {}); await page.getByRole('button', { name: 'Confirm this exact request', exact: true }).click(); const exported = await exportResponse, file = await download; assert.equal(await file.failure(), null); assert.deepEqual(JSON.parse(await readFile(await file.path(), 'utf8')), exported.body); assert.equal(exported.headers['x-read-surface'], 'export'); assert.notEqual(exported.headers['x-read-receipt-hash'], exported.headers['x-source-read-receipt-hash']); check('Actual panel download reopens the exact result with fresh source and export custody');
   const dossier = await stage('package', { operation: 'create', draft: { id: 'local-stack-dossier', version: '1', members: [{ id: 'evidence', dependsOn: [], source: { kind: 'observation', ...reference } }, { id: 'estimate', dependsOn: ['evidence'], source: { kind: 'compute-result', jobId, outputDigest: completed.job.outputDigest } }] } }); assert.equal(dossier.package.members.length, 2);
   const grant = await stage('package', { operation: 'propose-grant', draft: { id: 'local-stack-grant', packageId: 'local-stack-dossier', version: '1', recipientId: 'local-stack-operator', purpose: 'synthetic-local-stack', expiresAt: new Date(Date.now() + 600_000).toISOString(), evidence: reference } }); assert.equal(grant.deliveryAuthorized, false);
   const deliveryRoute = '/api/pilot/packages?mode=delivery&grantId=local-stack-grant&deliveryId=local-stack-delivery'; assert.equal((await browserFetch(deliveryRoute, 'synthetic-local-stack')).status, 403);
@@ -344,7 +363,7 @@ process.kill(matches[0],'SIGKILL');`;
   let crashStdout = '', crashExitCode = 0;
   try {
     crashStdout = (await exec(docker, ['--host=unix:///var/run/docker.sock', 'exec', '--user', '10001:10001', workerBefore.Id, 'node', '-e', crashProgram], { timeout: 15_000, maxBuffer: 64 * 1024, env: localDockerEnvironment({ ...process.env, ...interpolationEnvironment }), signal: cancellation.signal })).stdout;
-  } catch (error: any) {
+  } catch (error: LiveValue) {
     // The container's init exits with its crashed child and may terminate this
     // temporary exec helper too. Accept that code only with its prior proof;
     // an observed automatic restart is still mandatory below.
@@ -355,19 +374,39 @@ process.kill(matches[0],'SIGKILL');`;
   evidence.supervisorCrash = { ...crashProof, helperExitCode: crashExitCode, image: workerBefore.Image, restartCountBefore: workerBefore.RestartCount };
   await command(docker, ['unpause', await container('kernel-node')]); await compose(['restart', '-t', '1', 'kernel-node']);
   await healthy('kernel-node'); await waitFor('supervisor restarted', async () => (await inspect('worker-node')).RestartCount > workerBefore.RestartCount);
-  let recovered: any; await waitFor('expired lease recovered after supervisor/executor fault', async () => { const response = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(retryId)}`, 'compute-status'); assert.equal(response.status, 200); recovered = response.value; if (recovered.job.state === 'dead-letter') throw new Error('Fault rehearsal dead-lettered'); return recovered.job.state === 'succeeded'; }, 120_000);
+  let recovered: LiveValue; await waitFor('expired lease recovered after supervisor/executor fault', async () => { const response = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(retryId)}`, 'compute-status'); assert.equal(response.status, 200); recovered = response.value; if (recovered.job.state === 'dead-letter') throw new Error('Fault rehearsal dead-lettered'); return recovered.job.state === 'succeeded'; }, 120_000);
   assert.ok(recovered.job.attempt >= 2); const recoveredResult = await browserFetch(`/api/pilot/compute?jobId=${encodeURIComponent(retryId)}&include=result`, 'compute-result-inspection'); assert.equal(recoveredResult.status, 200); await waitFor('recovered outbox publication', async () => (await sql(`SELECT json_build_object('n',count(*)) FROM scale_runtime.compute_outbox WHERE job_id='${retryId}' AND published_at IS NOT NULL`)).n === 1); evidence.recoveredJob = JSON.parse(await compose(['run', '--rm', '--no-deps', 'local-inspect', 'node', '/local/inspect-storage.mjs', retryId])); check('Real supervisor/executor interruption recovers through lease expiry and publishes one fenced successful result');
   const duplicate = await browserFetch('/api/pilot/compute', '', 'POST', retrySubmission); assert.equal(duplicate.status, 200); assert.equal(duplicate.value.duplicate, true); assert.equal(duplicate.value.job.id, retryId); check('Retrying the same browser request returns its durable idempotent job');
   evidence.advancedMethods = await rehearseAdvancedMethods({ sourceCustody, page, originalResponseJson, images: lock.images, registered: installed.registered, stage, command: run, waitFor, check });
+  const startScopedController = async (service: 'workflow-controller' | 'acquisition-controller') => {
+    const declared = configuration.services[service];
+    assert.equal(declared.image, lock.images.node); assert.equal(declared.environment[service === 'workflow-controller' ? 'PILOT_WORKFLOW_API' : 'PILOT_ACQUISITION_API'], `http://app:4317/api/pilot/${service === 'workflow-controller' ? 'workflows' : 'acquisition'}`);
+    assert.deepEqual(declared.secrets.map((entry: LiveValue) => entry.source), [service === 'workflow-controller' ? 'workflow_controller_token' : 'acquisition_controller_token']);
+    // Refresh before this first mount: preparation time must not consume the
+    // application's fixed15-minute token-age allowance. No auth rule is widened.
+    const tokenName = service === 'workflow-controller' ? 'workflow_controller_token' : 'acquisition_controller_token';
+    await chmod(path.join(secrets, tokenName), 0o600); await putSecret(tokenName, issueControllerToken(service));
+    await compose(['up', '-d', '--no-build', '--no-deps', service]); await healthy(service);
+    const actual = await inspect(service); assert.equal(actual.Image, lock.images.node); assert.equal(actual.State.Running, true); assert.equal(actual.RestartCount, 0); assert.equal(actual.HostConfig.ReadonlyRootfs, true);
+    assert.ok(!actual.Config.Env.some((value: string) => /(?:DATABASE|OBJECT_|OIDC|SECRET|PASSWORD)/i.test(value)));
+    const mounts = actual.Mounts.filter((mount: LiveValue) => mount.Destination.startsWith('/run/secrets/'));
+    assert.equal(mounts.length, 1); assert.equal(mounts[0].Destination, `/run/secrets/${service === 'workflow-controller' ? 'workflow_controller_token' : 'acquisition_controller_token'}`); assert.equal(mounts[0].RW, false);
+    check(`Actual ${service}: locked Node image, private governed API, one scoped service token and no storage credentials`);
+  };
+  evidence.acquisitionWorkflow = await rehearseAcquisition({ sourceCustody, page, originalResponseJson, images: lock.images, catalog, registered: installed.registered, stage, command: run, browserFetch, waitFor, check, startController: () => startScopedController('acquisition-controller'), inspectStorage: async (id, refs) => JSON.parse(await compose(['run', '--rm', '--no-deps', 'local-inspect', 'node', '--import', 'tsx', '/local/inspect-storage.mjs', id, JSON.stringify(refs)])) });
+  evidence.corridorWorkflow = await rehearseCorridorWorkflow({ sourceCustody, page, originalResponseJson, images: lock.images, catalog, registered: installed.registered, stage, command: run, browserFetch, waitFor, check, startController: () => startScopedController('workflow-controller') });
+  // Backup is meaningful only after every executed result has reached the one
+  // durable publisher; a successful child state alone does not establish this.
+  await waitFor('all actual result publications before recovery', async () => (await sql("SELECT json_build_object('n',count(*)) FROM scale_runtime.compute_outbox WHERE published_at IS NULL")).n === 0);
   const identities: Record<string, unknown> = {};
-  for (const service of ['app', 'reviewer', 'twin', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox', 'postgres', 'minio', 'twin-auth', 'twin-auth-session']) { const state = await inspect(service); identities[service] = { imageId: state.Image, running: state.State.Running, restartCount: state.RestartCount, networkMode: state.HostConfig.NetworkMode, readOnly: state.HostConfig.ReadonlyRootfs, pidLimit: state.HostConfig.PidsLimit }; if (service.startsWith('kernel-')) { assert.equal(state.HostConfig.NetworkMode, 'none'); assert.ok(!state.Config.Env.some((value: string) => /(?:DATABASE|OBJECT_|OIDC|TOKEN|SECRET|PASSWORD)/i.test(value))); assert.ok(!state.Mounts.some((mount: any) => mount.Destination.startsWith('/run/secrets'))); } }
-  evidence.serviceIdentities = identities; const counters = await tlsCall(origin, ca, '/local-fixture/counters'); evidence.identityCounters = JSON.parse(counters.body); assert.ok((evidence.identityCounters as any).token >= 1); assert.ok((evidence.identityCounters as any).jwks >= 1);
+  for (const service of ['app', 'reviewer', 'twin', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'outbox', 'postgres', 'minio', 'twin-auth', 'twin-auth-session', 'workflow-controller', 'acquisition-controller']) { const state = await inspect(service); identities[service] = { imageId: state.Image, running: state.State.Running, restartCount: state.RestartCount, networkMode: state.HostConfig.NetworkMode, readOnly: state.HostConfig.ReadonlyRootfs, pidLimit: state.HostConfig.PidsLimit }; if (service.startsWith('kernel-')) { assert.equal(state.HostConfig.NetworkMode, 'none'); assert.ok(!state.Config.Env.some((value: string) => /(?:DATABASE|OBJECT_|OIDC|TOKEN|SECRET|PASSWORD)/i.test(value))); assert.ok(!state.Mounts.some((mount: LiveValue) => mount.Destination.startsWith('/run/secrets'))); } }
+  evidence.serviceIdentities = identities; const counters = await tlsCall(origin, ca, '/local-fixture/counters'); evidence.identityCounters = JSON.parse(counters.body); assert.ok((evidence.identityCounters as LiveValue).token >= 1); assert.ok((evidence.identityCounters as LiveValue).jwks >= 1);
   await pause(200); assert.deepEqual(privacyFailures, []); assert.deepEqual(pageErrors, []); check('Kernel containers retain no storage/identity credentials and browser responses expose no server-side token headers');
   // Stop browser polling before deliberately retiring the source services.
   // Its retained observations describe the live workflow, not this teardown.
   await closeBrowser();
   evidence.backupRecovery = await rehearseImageJobBackupRecovery({ sourceRoot: source, backend, directory, lock, imageLockSha256: imageLockSha256!, sourceCustody, firstJob: evidence.firstJob, recoveredJob: evidence.recoveredJob, compose, command, retireSourceProject, check, dockerProgram: docker });
-} catch (error: any) {
+} catch (error: LiveValue) {
   failure = redact(String(error?.stack || error)); console.error(failure);
   // Retain bounded service states before removing this disposable project.
   // Never retain environment, raw logs, callback queries or credential bytes.
@@ -397,7 +436,7 @@ finally {
     assert.equal(sha(await readFile(path.join(backend, 'deploy/pilot/image-lock.json'))), imageLockSha256, 'Generated image lock changed during execution.');
     evidence.sourceUnchangedAtCompletion = true;
   } catch (error) { evidence.sourceUnchangedAtCompletion = false; failure ||= redact(String(error)); }
-  const result = { contract: 'orphic.local-immutable-image-stack-rehearsal.v3', generatedAt, completedAt: new Date().toISOString(), project, sourceCommit: lock?.source?.commit || null, sourceCustody, imageLock: lock, imageLockSha256, resolvedComposeSha256: configurationDigest, sourceHashes, checks, checkCount: checks.length, requests, browserVersion, pageErrors, cleanup, ...evidence, result: failure ? 'failed' : 'passed', failure, limits: ['Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification', 'Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.', 'One operational Node method and six catalog-input methods use actual supervised services; workbench DOM and control-panel export coverage are labelled separately; wider model/hardware qualification is separate', 'Synthetic exact-action reviews do not grant production or hardware operating authority', 'No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee'] };
+  const result = { contract: 'orphic.local-immutable-image-stack-rehearsal.v3', generatedAt, completedAt: new Date().toISOString(), project, sourceCommit: lock?.source?.commit || null, sourceCustody, imageLock: lock, imageLockSha256, resolvedComposeSha256: configurationDigest, sourceHashes, checks, checkCount: checks.length, requests, browserVersion, pageErrors, cleanup, ...evidence, result: failure ? 'failed' : 'passed', failure, limits: ['Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification', 'Rehearsal and image-source commits are separately identified; images remain bound to their original clean application checkout. This run does not qualify a later production setup generator.', 'One operational Node method, six catalog-input methods, the fixed synthetic acquisition controller and the abstract four-stage corridor use actual supervised services; wider model/hardware qualification is separate', 'Synthetic exact-action reviews do not grant production or hardware operating authority', 'No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee'] };
   const evidencePath = publishReleaseEvidence({ root: backend, release: lock?.release || 'unconfigured', kind: 'local-stack', evidence: result, output, validateSource: () => { if (!failure) { assert.ok(sourceCustody); verifyRehearsalSource(sourceCustody); } } });
   console.log(JSON.stringify({ result: result.result, checks: checks.length, output: evidencePath, cleanup })); if (failure) process.exitCode = 1;
 }

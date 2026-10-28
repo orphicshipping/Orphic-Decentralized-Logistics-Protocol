@@ -1,0 +1,43 @@
+
+/workspace/orphic-real-time-system/scripts/local-stack-rehearsal/source-custody.ts
+  65:121  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts
+   48:90   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   48:118  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   54:11   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   56:36   error  'generatedAt' is never reassigned. Use 'const' instead  prefer-const
+   68:17   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   74:50   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   76:44   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   77:171  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   78:172  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+   92:107  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  184:42   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  211:127  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  234:182  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  280:59   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  284:62   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  287:72   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  290:82   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  292:45   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  297:203  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  306:53   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  318:126  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  320:195  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  325:53   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  325:162  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  328:18   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  333:180  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  333:274  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  360:19   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  371:18   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  378:51   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  386:49   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  396:814  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  397:210  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  397:268  error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+  403:17   error  Unexpected any. Specify a different type                @typescript-eslint/no-explicit-any
+
+✖ 36 problems (36 errors, 0 warnings)
+

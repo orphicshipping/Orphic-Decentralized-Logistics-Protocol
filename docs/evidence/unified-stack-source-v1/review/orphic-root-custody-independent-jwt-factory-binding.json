@@ -1,0 +1,6 @@
+{
+  "source": "scripts/rehearse-local-image-stack.ts",
+  "factorySha256": "cf95b7d51cb942ea25a4e543454d1e998c5394dc52bd4679713d7d124a5015ab",
+  "factoryVerbatimInProbe": true,
+  "refreshBeforeStart": true
+}

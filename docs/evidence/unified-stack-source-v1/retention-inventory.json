@@ -1,0 +1,155 @@
+{
+  "contract": "orphic.exact-artifact-retention.v1",
+  "files": [
+    {
+      "original": "/tmp/orphic-root-custody-independent-review.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-review.json",
+      "sha256": "2556a3cdc2eaf1063ce51645edeff777cb754a4d258ed7fdb5f39ebf4ee769d7",
+      "bytes": 9022
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-final-freeze.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-final-freeze.json",
+      "sha256": "5650e5a1953f63032ea5c1a5f8839947a65be656db17f46c6c69c5f78aeaa22e",
+      "bytes": 5510
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-pre-lint-freeze.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-pre-lint-freeze.json",
+      "sha256": "c04bdcc3684bfbdb7f0b3240a83b290e4554f7a6aa35ed6753c879bac47026fd",
+      "bytes": 4802
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-post-lint-tests.log",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-post-lint-tests.log",
+      "sha256": "7249ea9eedf01931bd420683f22637a0572dea615d90b542e148eb37b9594997",
+      "bytes": 2687
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-final-backend-tsc.log",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-final-backend-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-post-lint-driver-tsc.log",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-post-lint-driver-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-post-lint-eslint.log",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-post-lint-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-final-backend-eslint.log",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-final-backend-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-final-eslint.log",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-final-eslint.log",
+      "sha256": "a33894b02969ef744ce6aabc6b0117942410891cd4c468d900d117c65cb35ed3",
+      "bytes": 4087
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-probe.ts",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-probe.ts",
+      "sha256": "5ab6a64b12676427e1f60eb26d291b4de4d9b268f7c850ca0985c1a88a157b36",
+      "bytes": 1293
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-probe.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-probe.json",
+      "sha256": "87a0c30ca4875305a113024e3b35b546aad6648863ddac434351f8f8f69be762",
+      "bytes": 684
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-jwt-probe.mts",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-jwt-probe.mts",
+      "sha256": "264a725c3032a2ceca08631cf7281ef65a9b7d39a5322d6d5274041a3a206bc1",
+      "bytes": 3913
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-jwt-probe.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-jwt-probe.json",
+      "sha256": "1f23f986d2a892d5fd998f09c752b6a4b14654bb1a2ac75bc9cd4ade66e85621",
+      "bytes": 226
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-jwt-factory-binding.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-jwt-factory-binding.json",
+      "sha256": "62fa1cc786e4b80c455d77b9498dfb97a2472219f635996910829d4a7e86d6bd",
+      "bytes": 207
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-postflight.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-postflight.json",
+      "sha256": "b208c7a7dc6a73b02219bc4eb05fad552550da1fcd46926be99839ea3a91a2bd",
+      "bytes": 4965
+    },
+    {
+      "original": "/tmp/orphic-root-custody-independent-artifact-list.json",
+      "file": "docs/evidence/unified-stack-source-v1/review/orphic-root-custody-independent-artifact-list.json",
+      "sha256": "06133cc89e822ebc933bb69582141242fbe4ec2b0b53d43f15881edaf8e881ec",
+      "bytes": 2826
+    },
+    {
+      "original": "/tmp/orphic-unified-stack-source-tests-freeze.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-unified-stack-source-tests-freeze.log",
+      "sha256": "2860c9d10fd1995003134f185a5f0443859db32bdccb89b7543a16243a6b3aed",
+      "bytes": 5052
+    },
+    {
+      "original": "/tmp/orphic-unified-stack-backend-tsc-final.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-unified-stack-backend-tsc-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-unified-stack-driver-tsc-final.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-unified-stack-driver-tsc-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "/tmp/orphic-unified-stack-full-lint-final.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-unified-stack-full-lint-final.log",
+      "sha256": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576",
+      "bytes": 37
+    },
+    {
+      "original": "/tmp/orphic-unified-stack-driver-lint-root-final.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-unified-stack-driver-lint-root-final.log",
+      "sha256": "272e4c2b0e16e307699713ad6b529510bfa6a765ef48eba689f6f501a403e27f",
+      "bytes": 161
+    },
+    {
+      "original": "/tmp/orphic-current-unified-frontend-build.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-current-unified-frontend-build.log",
+      "sha256": "0701a0e57a34edc1691758cc3c4fee8e19aea8770691fb521ce66cbfb3ef7ab0",
+      "bytes": 31294
+    },
+    {
+      "original": "/tmp/orphic-unified-stack-handoff-inspection.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-unified-stack-handoff-inspection.log",
+      "sha256": "3b3409b95c82d65f79ef80dc29de82d9f380bf477433eb17e5c330a021c34288",
+      "bytes": 226
+    },
+    {
+      "original": "/tmp/orphic-merged0013-owner-runtime-qualification.log",
+      "file": "docs/evidence/unified-stack-source-v1/author/orphic-merged0013-owner-runtime-qualification.log",
+      "sha256": "11b6891b4db7cd10ab8d12a13bacd02370bc0c55353404556ae727c55a0743a4",
+      "bytes": 7696
+    },
+    {
+      "original": "root-created source checkpoint",
+      "file": "docs/evidence/unified-stack-source-v1/checkpoint.json",
+      "sha256": "562d303c5b4717c78fda6d595a57d208cd23f640c2d53ef6c98a9e3e5b6f6c8f",
+      "bytes": 6435
+    }
+  ]
+}

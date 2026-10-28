@@ -34,9 +34,11 @@ flowchart TD
 | Spatial foundation | Native Rust AABB index; coordinate, geometry and support contracts | Explicit declared frames; STAC metadata, abstract boxes and sampled corridor coordinates do not imply interchangeable physical support |
 | Analysis | Existing Node methods, Python normalization and separate Julia model environments | Numerical and uncertainty products retain their stated limits; covariance demonstrates actual language interchange |
 | Simulation and design | Existing dynamics, scenario, optimization and explicitly synthetic kernels | Bounded declared models; successful simulation is not physical validation |
-| Logistics | Existing transport, routing, allocation and candidate-verification implementations | Algorithms retained; typed corridor handoffs and one parent corridor evidence trail remain under construction |
+| Logistics | Existing transport, routing, allocation and candidate-verification implementations | Algorithms retained; fixed Rust → Julia → route search → route verification handoffs and one durable abstract corridor parent are implemented and locally exercised; current composed image qualification is pending |
 | Presentation | TypeScript/JavaScript maps, workbench, command terminal, read/export interfaces | Submits governed jobs and reads evidence; cannot authorize arbitrary computation or dispatch |
 | Shared infrastructure | Existing identity, queue, journal, database/object retention, replay and release tooling | Immutable attempt custody is exercised; final current-source image/recovery qualification is pending |
+
+The corridor parent binds a frozen abstract transport graph and separate explicit spatial mapping. It preserves the original deadline through resume, bounds child attempts and resource reservations, retains child input/output and attempt identities, and holds before scheduling when mapping is absent. A partial Julia projection remains partial in routing. Route verification currently recomputes with the same implementation; it does not establish independent scientific agreement or measured physical support. Synthetic acquisition exercises its own retained source and extraction trail and does not manufacture measurements for that corridor.
 
 Rust remains the target for bounded systems work where justified. The existing TypeScript supervisor and C process guardian are retained. A language preference does not justify replacing working scheduling or routing behavior. Durable data remains in the database/object store.
 
