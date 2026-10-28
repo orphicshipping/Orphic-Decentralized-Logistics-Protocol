@@ -13,6 +13,7 @@ import { capabilityCatalog } from "../src/capabilities/catalog"
 import { OwnedCommandRunner, OwnedCommandError } from "../../../scripts/local-stack-rehearsal/owned-command"
 import { validateAcceptanceRun, validateCompleteAcceptanceSeries, type AcceptanceExpectation } from "../../../scripts/local-stack-rehearsal/acceptance-series"
 
+async function main() {
 const backend = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), root = path.resolve(backend, "../..")
 const args = process.argv.slice(2)
 assert.ok(args.length % 2 === 0 && args.every((value, i) => i % 2 !== 0 || ["--runs", "--output"].includes(value)), "Usage: pilot:acceptance [--runs 1..10] [--output fresh-absolute-directory]")
@@ -129,3 +130,5 @@ finally {
     imagesQualified: false, recoveryQualified: false, physicalActionAuthorized: false })
   console.log(JSON.stringify({ result: failure ? "failed" : "passed", target, consecutivePasses: failure ? 0 : receipts.length, output, failure }))
 }
+}
+void main().catch(error => { console.error(error instanceof Error ? error.message : "Acceptance preflight failed."); process.exitCode = 1 })
