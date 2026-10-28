@@ -8,7 +8,7 @@ Capabilities define the boundaries; languages implement them. The existing contr
 - **Partial:** executable parts exist, with the stated integration or qualification still pending.
 - **Planned / disabled:** no qualified execution path is exposed.
 
-The current catalog has **99 capability definitions and 100 implementation bindings**, organized into seven bundles. Four capability semantic profiles accept governed capability jobs; the other 95 retain their existing bounded submission paths and remain unresolved in the new semantic adapter. Covariance has interchangeable guarded Node and Julia implementations. This is not a claim that every implementation is interchangeable.
+The current catalog has **100 capability definitions and 101 implementation bindings**, organized into seven bundles. Four capability semantic profiles accept governed capability jobs; the other 96 retain their existing bounded submission paths and remain unresolved in the new semantic adapter. Covariance has interchangeable guarded Node and Julia implementations. This is not a claim that every implementation is interchangeable.
 
 ```mermaid
 flowchart TD
@@ -65,3 +65,7 @@ The [supervisor and kernel boundary review](evidence/node-supervisor-boundary-in
 The [owned-command and nested restore correction](evidence/producer-command-lifecycle-independent-v1/README.md) closes the reproduced process-lifecycle source gaps within its reviewed scope. Commands await owned descendant termination, and nested restore resources carry exact pre-creation identity and owner intent. Uncertain cleanup preserves its private evidence. Independent process/resource probes and focused tests passed. The next recovery clone will execute the reviewed restore source without modification; actual Docker and encrypted recovery still require execution.
 
 No complete image lock was published for `15be755`; its four partial images were retired. The [resource recovery record](evidence/local-build-resource-recovery-15be755/README.md) retains the failed attempts, exact cache retirement and preservation of all existing data volumes. Current complete-image content, runtime, scanner/SBOM, browser/controller/storage and correlated restore gates remain open. These are local engineering tasks, not prerequisites for requesting external credentials.
+
+## Public intelligence source increment
+
+The [source portfolio and cross-check contract](PUBLIC-INTELLIGENCE-SOURCES.md) add 26 descriptive entries, one fixed anonymous SWPC capture adapter and the bounded `evidence.source-corroboration` operation. Declared shared ancestry and retained-reference aliases collapse into one component; comparable direct conflicts remain explicit. Actual SWPC capture and authenticated PostgreSQL/S3 handler intake passed. Other source entries do not imply installed acquisition adapters, verified independence, source admission or scientific qualification. Account-held SAR and requester-pays raw LAZ remain disabled. The four enabled capability-job profiles are unchanged; the new operation uses the existing bounded operational submission path. Historical image evidence above retains its original 100-binding source scope.
