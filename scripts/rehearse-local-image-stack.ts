@@ -241,7 +241,26 @@ try {
   assert.equal((await tlsCall(origin, ca, '/api/pilot/observations', 'POST', { cookie: cookieHeader, origin, 'content-type': 'text/plain' }, '{}')).status, 415); check('Cookie-authenticated writes reject missing/foreign origin and non-JSON content');
   const read = async () => JSON.parse(await page.getByLabel('Exact response JSON', { exact: true }).innerText());
   const run = async (text: string, route?: string, status = 200) => { await page.getByLabel('Query or application command', { exact: true }).fill(text); const waiting = route ? page.waitForResponse((r: any) => new URL(r.url()).pathname === route && r.status() === status) : null; await page.getByRole('button', { name: 'Run', exact: true }).click(); const response = waiting ? await waiting : null; await page.waitForFunction(() => !(document.querySelector('.os-command-form button') as HTMLButtonElement)?.disabled); return response; };
-  const stage = async (target: string, body: unknown, status = 201) => { await page.locator('nav [data-view="operations"]').click(); if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click(); await page.getByLabel('Request target', { exact: true }).selectOption(target); await page.getByLabel('Exact request JSON', { exact: true }).fill(JSON.stringify(body)); if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click(); await page.getByRole('button', { name: 'Review exact request…', exact: true }).click(); const route = target === 'observation' ? '/api/pilot/observations' : target === 'package' ? '/api/pilot/packages' : `/api/pilot/${target}`; const waiting = page.waitForResponse((r: any) => new URL(r.url()).pathname === route && r.request().method() === 'POST'); await page.getByRole('button', { name: 'Confirm this exact request', exact: true }).click(); const response = await waiting; assert.equal(response.status(), status, `Stage ${target}: ${await response.text()}`); await page.getByRole('dialog').waitFor({ state: 'detached' }); return read(); };
+  const stage = async (target: string, body: unknown, status = 201) => {
+    await page.locator('nav [data-view="operations"]').click();
+    if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click();
+    await page.getByLabel('Request target', { exact: true }).selectOption(target);
+    await page.getByLabel('Exact request JSON', { exact: true }).fill(JSON.stringify(body));
+    if (!await page.locator('.os-editor').evaluate((node: HTMLDetailsElement) => node.open)) await page.locator('.os-editor summary').click();
+    await page.getByRole('button', { name: 'Review exact request…', exact: true }).click();
+    const route = target === 'observation' ? '/api/pilot/observations' : target === 'package' ? '/api/pilot/packages' : `/api/pilot/${target}`;
+    const waiting = page.waitForResponse((response: any) => new URL(response.url()).pathname === route && response.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Confirm this exact request', exact: true }).click();
+    const response = await waiting;
+    if (response.status() !== status) {
+      let detail = 'Response body unavailable; status and request remain retained.';
+      try { detail = await response.text(); } catch { /* Preserve the actual status failure when Chromium evicts body data. */ }
+      assert.equal(response.status(), status, `Stage ${target}: ${detail}`);
+    }
+    await page.getByRole('dialog').waitFor({ state: 'detached' });
+    await page.waitForFunction(() => !(document.querySelector('.os-command-form button') as HTMLButtonElement)?.disabled);
+    return read();
+  };
   const browserFetch = async (route: string, purpose: string, method = 'GET', body?: unknown) => page.evaluate(async (input: any) => { const response = await fetch(input.route, { method: input.method, credentials: 'same-origin', headers: { 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': input.purpose, ...(input.body === undefined ? {} : { 'content-type': 'application/json' }) }, ...(input.body === undefined ? {} : { body: JSON.stringify(input.body) }) }); return { status: response.status, headers: Object.fromEntries(response.headers), value: await response.json() }; }, { route, purpose, method, body });
   await run('catalog', '/api/pilot/instruments'); const catalog = await read(); assert.equal(catalog.transformations.length, 99); check('Built control panel reads all 99 catalog methods through its cookie gateway');
   const item = operationsRehearsalCases().find((entry: { transformationId: string }) => entry.transformationId === 'acquisition.extract-usgs')!; const payload = structuredClone(item.payload) as any;
