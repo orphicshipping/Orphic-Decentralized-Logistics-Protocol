@@ -1,0 +1,133 @@
+{
+  "worktrees": [
+    {
+      "path": "/workspace/orphic-acquisition-local",
+      "bytes": 37976167,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-acquisition-stack-helper",
+      "bytes": 48134997,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-auxiliary-runtime-images",
+      "bytes": 45026985,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-capability-platform",
+      "bytes": 39751541,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-compute-attempts",
+      "bytes": 39098468,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-gateway-maintenance",
+      "bytes": 39813904,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-julia-vfs-packaging",
+      "bytes": 49471357,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-pure-api-runtime-boundary",
+      "bytes": 108736845,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-recovery-fixtures",
+      "bytes": 38540389,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-144739f",
+      "bytes": 38546550,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-38cb856",
+      "bytes": 47785910,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-670662f",
+      "bytes": 38374707,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-6ccd94b",
+      "bytes": 45789318,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-95ba817",
+      "bytes": 41343968,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-attestation",
+      "bytes": 39126545,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-b50ae22",
+      "bytes": 48534596,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-current",
+      "bytes": 48541629,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-ecdb2cc",
+      "bytes": 41572445,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-gates",
+      "bytes": 47729350,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-release-platform",
+      "bytes": 49419854,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-storage-inspector",
+      "bytes": 48148157,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-test-fixture-recovery",
+      "bytes": 47935630,
+      "clean": true
+    },
+    {
+      "path": "/workspace/orphic-workflows-local",
+      "bytes": 39002278,
+      "clean": true
+    }
+  ],
+  "references": [
+    {
+      "path": "/workspace/attachments",
+      "bytes": 372372100
+    },
+    {
+      "path": "/workspace/donor-wave2-20261027",
+      "bytes": 136781943
+    },
+    {
+      "path": "/workspace/donor-wave4-20261027",
+      "bytes": 123675276
+    }
+  ]
+}

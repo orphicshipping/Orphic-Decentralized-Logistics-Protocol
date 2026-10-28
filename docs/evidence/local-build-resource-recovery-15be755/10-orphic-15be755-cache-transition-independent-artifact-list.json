@@ -1,0 +1,160 @@
+{
+  "contract": "orphic.private-build-cache-transition-independent-artifacts.v1",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-review.json",
+      "sha256": "04438ee4a213270c5dd057566c1e097bd99d1547f588a13502a3e5aa773263c2",
+      "bytes": 5611
+    },
+    {
+      "path": "/tmp/orphic-15be755-proposed-cache-transition.json",
+      "sha256": "33a355b2f6cf2470eac23b69c4148e75cad4b49aa805c2a7666410d0ca87760c",
+      "bytes": 2117
+    },
+    {
+      "path": "/tmp/orphic-15be755-proposed-cache-transition-state.json",
+      "sha256": "155551eb3f07dbf711def9d71b9bd4fb2cb35e8a9ef338ed14c3325cbf5a7dc6",
+      "bytes": 2541
+    },
+    {
+      "path": "/tmp/orphic-budget-build-bin-15be755-r2/docker",
+      "sha256": "c25a321f6d1487652fcf7a7e2e266d85c398be638f314374a1902ee33ac295ca",
+      "bytes": 9919
+    },
+    {
+      "path": "/tmp/orphic-budget-build-bin-15be755/docker",
+      "sha256": "4f82669a5569143be071148d26f9ab77bc23fd28a75722ba106f05d8946681ea",
+      "bytes": 9895
+    },
+    {
+      "path": "/tmp/orphic-15be755-protected-cache-after-prototype-retirement.jsonl",
+      "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+      "bytes": 29972
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-reviewed-stopped-state-before.json",
+      "sha256": "399e8957d83286d9f9c87c02b7f7310691589f0783d1070b35daf17ab069da2b",
+      "bytes": 2541
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-probe.py",
+      "sha256": "b0d10fcd4c2da1b275647b6d600d913c698bfe9cacab7a6455dee1c63e53e53c",
+      "bytes": 7379
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-source-probe.log",
+      "sha256": "70f96aca37b1c21768a44fc3e2d70a6b23379865932c244c379b1e19cf88ae91",
+      "bytes": 251
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-source-evidence.json",
+      "sha256": "a00cb6842a42a9733976989a2def6743c956837b765fb506b2c8b3f9d28eeec3",
+      "bytes": 2618
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-current-cache.jsonl",
+      "sha256": "0637176105dec360a201e99acbc2fb09fa6bc40b85633f9e9dfece2887ec647c",
+      "bytes": 34366
+    },
+    {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-fresh-graph-evidence.json",
+      "sha256": "c6504b293a7dbd8c48ae40ab717be3d615807538af4590cf6ffd32639af77186",
+      "bytes": 1436
+    },
+    {
+      "path": "/tmp/orphic-15be755-r2-controller-independent-tests.py",
+      "sha256": "809dafb5ba91cf96886917459fa4d9ddbc5a75bde0fef2de9f8b4aae92f51093",
+      "bytes": 8540
+    },
+    {
+      "path": "/tmp/orphic-15be755-r2-controller-independent-tests.log",
+      "sha256": "b4a63a9b71399483bac5cd422b10464b07ec0b2eb192ac3ccfbd26d71f571b86",
+      "bytes": 162
+    },
+    {
+      "path": "/tmp/orphic-15be755-r2-controller-author-tests.py",
+      "sha256": "fd52b6dfb353fe309e5504b3aff99266f347cf3d70334f1cb3c1aab3508041d2",
+      "bytes": 7420
+    },
+    {
+      "path": "/tmp/orphic-15be755-r2-controller-author-tests.log",
+      "sha256": "685cc14125e46191fb02aa73aa957e492d74d3ac33f62af59f092a1742a0f76a",
+      "bytes": 161
+    },
+    {
+      "path": "/tmp/orphic-15be755-r2-controller-state-coupling-test.py",
+      "sha256": "f0f3a17b4b1f1614265b6d2537d3bec220df7ca8822a12b9990ba409ef88746a",
+      "bytes": 2305
+    },
+    {
+      "path": "/tmp/orphic-15be755-r2-controller-state-coupling-test.log",
+      "sha256": "5fbb5f17c0e629827c548b78444588907d3051f5b699c5fabf4aedae352ccec5",
+      "bytes": 573
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-candidate-report.json",
+      "sha256": "6d07ccb10a53c0d7cb50461a0ff079b10d5897dfdbe267727771ed75712f22ee",
+      "bytes": 14939
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-artifact-list.json",
+      "sha256": "a8e6ce815e417f3da2018152d8e3c9ba5fb1528c68166ea745d5fe19e0f2dd05",
+      "bytes": 2284
+    },
+    {
+      "path": "/tmp/orphic-b50ae22-build-cache-before.jsonl",
+      "sha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+      "bytes": 31315
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-audit-current-cache.jsonl",
+      "sha256": "1ada5fe7812517d2c15245ae13ca5c4f09ee427897ef58e19f8316f16e6bb5f4",
+      "bytes": 39790
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-audit-final-cache.jsonl",
+      "sha256": "f265899f39a56168dabd6c26534fdab633720a213d3aad447697b31a0b8e040b",
+      "bytes": 42715
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-audit-stopped-cache.jsonl",
+      "sha256": "ebf827426b4564e087014a8bf3299f58f4d755903cf5afba19888d2da79115aa",
+      "bytes": 34366
+    },
+    {
+      "path": "/tmp/orphic-owned-historical-image-retirement-20261028.json",
+      "sha256": "911fff8326f6381fc97f359e5070847529f88bf60cc6a27d182aeee91e62b972",
+      "bytes": 2813
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-auxiliary-source-witness.json",
+      "sha256": "7f1d6bede2ad74c4f8f02565ef1f4bf352493b6540e81a5d9eb87ec6e0fa0df8",
+      "bytes": 1651
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-old-prototype-image-inspect.log",
+      "sha256": "9f2cce3d15df8f6f7964264542bd312948f6bd4426a731211a8ccfd52d99d55c",
+      "bytes": 116
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-current-images.jsonl",
+      "sha256": "42241e0a7a19fd354d6462aab0e8c88f368e9717baf3c41f4d2a6c5994ed62fa",
+      "bytes": 4264
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-physical-summary.json",
+      "sha256": "e964dc31c45e4119bd5fd24c2f24bf05b47821c2adb1420c8ab5fad2bbcccf8a",
+      "bytes": 957
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-physical-docker-info.json",
+      "sha256": "2b5424bb4543154f5a82315f3f7cedc4f1abd863a211b6ae0aadeaa8222759f9",
+      "bytes": 51
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-proposed-91-survivor-baseline.jsonl",
+      "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+      "bytes": 29972
+    }
+  ]
+}

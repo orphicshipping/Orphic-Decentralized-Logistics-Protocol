@@ -1,0 +1,63 @@
+{
+  "report": {
+    "path": "/tmp/orphic-storage-ownership-candidate-report.json",
+    "sha256": "6d07ccb10a53c0d7cb50461a0ff079b10d5897dfdbe267727771ed75712f22ee"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-b50ae22-build-cache-before.jsonl",
+      "sha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+      "bytes": 31315
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-audit-current-cache.jsonl",
+      "sha256": "1ada5fe7812517d2c15245ae13ca5c4f09ee427897ef58e19f8316f16e6bb5f4",
+      "bytes": 39790
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-audit-final-cache.jsonl",
+      "sha256": "f265899f39a56168dabd6c26534fdab633720a213d3aad447697b31a0b8e040b",
+      "bytes": 42715
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-audit-stopped-cache.jsonl",
+      "sha256": "ebf827426b4564e087014a8bf3299f58f4d755903cf5afba19888d2da79115aa",
+      "bytes": 34366
+    },
+    {
+      "path": "/tmp/orphic-owned-historical-image-retirement-20261028.json",
+      "sha256": "911fff8326f6381fc97f359e5070847529f88bf60cc6a27d182aeee91e62b972",
+      "bytes": 2813
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-auxiliary-source-witness.json",
+      "sha256": "7f1d6bede2ad74c4f8f02565ef1f4bf352493b6540e81a5d9eb87ec6e0fa0df8",
+      "bytes": 1651
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-old-prototype-image-inspect.log",
+      "sha256": "9f2cce3d15df8f6f7964264542bd312948f6bd4426a731211a8ccfd52d99d55c",
+      "bytes": 116
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-current-images.jsonl",
+      "sha256": "42241e0a7a19fd354d6462aab0e8c88f368e9717baf3c41f4d2a6c5994ed62fa",
+      "bytes": 4264
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-physical-summary.json",
+      "sha256": "e964dc31c45e4119bd5fd24c2f24bf05b47821c2adb1420c8ab5fad2bbcccf8a",
+      "bytes": 957
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-physical-docker-info.json",
+      "sha256": "2b5424bb4543154f5a82315f3f7cedc4f1abd863a211b6ae0aadeaa8222759f9",
+      "bytes": 51
+    },
+    {
+      "path": "/tmp/orphic-storage-ownership-proposed-91-survivor-baseline.jsonl",
+      "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+      "bytes": 29972
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sourcePath": "/tmp/orphic-release-95ba817-all-profile-config.json",
+  "sourceSha256": "47e2ed510285df98925c4180e80ec2246b8c386d47782e9e32323d8bafa22bde",
+  "projectName": "industrial-data-platform-pilot",
+  "configuredNamedVolumes": {
+    "minio-data": {
+      "name": "industrial-data-platform-pilot_minio-data"
+    },
+    "pilot-journal": {
+      "name": "industrial-data-platform-pilot_pilot-journal"
+    },
+    "postgres-data": {
+      "name": "industrial-data-platform-pilot_postgres-data"
+    }
+  },
+  "meaning": "Default configured project/persistent-volume names, without an exact disposable rehearsal UUID or cleanup ownership link; not deletion authority."
+}

@@ -1,0 +1,27 @@
+{"moved": "/workspace/orphic-acquisition-local", "verified": true, "rootFreeBytes": 5441978368}
+{"moved": "/workspace/orphic-acquisition-stack-helper", "verified": true, "rootFreeBytes": 5501714432}
+{"moved": "/workspace/orphic-auxiliary-runtime-images", "verified": true, "rootFreeBytes": 5556527104}
+{"moved": "/workspace/orphic-capability-platform", "verified": true, "rootFreeBytes": 5600612352}
+{"moved": "/workspace/orphic-compute-attempts", "verified": true, "rootFreeBytes": 5643739136}
+{"moved": "/workspace/orphic-gateway-maintenance", "verified": true, "rootFreeBytes": 5688537088}
+{"moved": "/workspace/orphic-julia-vfs-packaging", "verified": true, "rootFreeBytes": 5749993472}
+{"moved": "/workspace/orphic-pure-api-runtime-boundary", "verified": true, "rootFreeBytes": 5872918528}
+{"moved": "/workspace/orphic-recovery-fixtures", "verified": true, "rootFreeBytes": 5915385856}
+{"moved": "/workspace/orphic-release-144739f", "verified": true, "rootFreeBytes": 5956874240}
+{"moved": "/workspace/orphic-release-38cb856", "verified": true, "rootFreeBytes": 6015807488}
+{"moved": "/workspace/orphic-release-670662f", "verified": true, "rootFreeBytes": 6057091072}
+{"moved": "/workspace/orphic-release-6ccd94b", "verified": true, "rootFreeBytes": 6105690112}
+{"moved": "/workspace/orphic-release-95ba817", "verified": true, "rootFreeBytes": 6150840320}
+{"moved": "/workspace/orphic-release-attestation", "verified": true, "rootFreeBytes": 6194192384}
+{"moved": "/workspace/orphic-release-b50ae22", "verified": true, "rootFreeBytes": 6254501888}
+{"moved": "/workspace/orphic-release-current", "verified": true, "rootFreeBytes": 6314848256}
+{"moved": "/workspace/orphic-release-ecdb2cc", "verified": true, "rootFreeBytes": 6359281664}
+{"moved": "/workspace/orphic-release-gates", "verified": true, "rootFreeBytes": 6418161664}
+{"moved": "/workspace/orphic-release-platform", "verified": true, "rootFreeBytes": 6479544320}
+{"moved": "/workspace/orphic-storage-inspector", "verified": true, "rootFreeBytes": 6539321344}
+{"moved": "/workspace/orphic-test-fixture-recovery", "verified": true, "rootFreeBytes": 6598467584}
+{"moved": "/workspace/orphic-workflows-local", "verified": true, "rootFreeBytes": 6641397760}
+{"moved": "/workspace/attachments", "verified": true, "rootFreeBytes": 6701830144}
+{"moved": "/workspace/donor-wave2-20261027", "verified": true, "rootFreeBytes": 6701826048}
+{"moved": "/workspace/donor-wave4-20261027", "verified": true, "rootFreeBytes": 6701821952}
+{"status": "COMPLETED", "count": 26, "rootFreeBytes": 6701821952, "scratchFreeBytes": 1620287488}

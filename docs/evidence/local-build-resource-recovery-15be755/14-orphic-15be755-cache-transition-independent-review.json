@@ -1,0 +1,88 @@
+{
+  "contract": "orphic.private-build-cache-transition-independent-review.v1",
+  "verdict": "PASS_BOUNDED_PROPOSED_TRANSITION_WITH_FRESH_PER_STEP_CHECKS",
+  "findings": [],
+  "appliedByReviewer": false,
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "plan": {
+    "path": "/tmp/orphic-15be755-proposed-cache-transition.json",
+    "sha256": "33a355b2f6cf2470eac23b69c4148e75cad4b49aa805c2a7666410d0ca87760c",
+    "bytes": 2117
+  },
+  "reviewedController": {
+    "path": "/tmp/orphic-budget-build-bin-15be755-r2/docker",
+    "sha256": "c25a321f6d1487652fcf7a7e2e266d85c398be638f314374a1902ee33ac295ca",
+    "bytes": 9919
+  },
+  "proposedState": {
+    "path": "/tmp/orphic-15be755-proposed-cache-transition-state.json",
+    "sha256": "155551eb3f07dbf711def9d71b9bd4fb2cb35e8a9ef338ed14c3325cbf5a7dc6",
+    "bytes": 2541
+  },
+  "proposedProtectedBaseline": {
+    "path": "/tmp/orphic-15be755-protected-cache-after-prototype-retirement.jsonl",
+    "sha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+    "bytes": 29972
+  },
+  "checks": {
+    "controlFlow": "Only BASELINEpath differs vs previously reviewed15be755 controller. All11functions and every other ASTnode/text unchanged.",
+    "survivors": "Exact91original rawJSONL rows unchanged, original order retained; only4explicitIDs excluded. Root file byte-identical to independentlygenerated ownership-audit proposal. Mode0400 single-link non-symlink.",
+    "state": "Stopped currentstate read/snapshotted under explicit transition task; SHA matches plan. Proposedstate differs onlycacheBaselineSha256. FourcompletedIDs, operation/times, clean source/release/settings/seed and incomplete lock all preserved. This is stoppedcurrentstate, not originalempty initialstate.",
+    "sourceWitness": "Blockedvendor prototype imageID independently verified against exact committedGitblob; current object source uses separate corrected seaweed_build executable, not blockedvendor copy.",
+    "ownership": "Exact nanosecond leaf timestamp equals retainedprototype image Created; prototype-specific vendorweed COPY description, explicitretired:true historical record and4exclusive reverseparent tail corroborate limitedtask ownership. UsageCount alone not used.",
+    "freshReadonlySnapshot": {
+      "path": "/tmp/orphic-15be755-cache-transition-independent-fresh-graph-evidence.json",
+      "sha256": "c6504b293a7dbd8c48ae40ab717be3d615807538af4590cf6ffd32639af77186",
+      "bytes": 1436
+    },
+    "pureSequentialGraphOrder": [
+      "fr9vy01a6et0ffdojzklxse11",
+      "25897isfwu3qoyl56ydyacj8h",
+      "5birstyfp0ogmjrt682s3c43h",
+      "kk93yw84y2vjbj6pswhdp2ssv"
+    ],
+    "protectedStopBoundary": "moytnclr6mkxz8amdzha9lsk9",
+    "pureTests": {
+      "adaptedAuthorGroups": 6,
+      "ownIndependentGroups": 7,
+      "failed": 0,
+      "additionalStateCoupling": "4mocked retained-role matches with actualproposed91baseline/seed; stale95baseline digest rejected before Dockerinspection."
+    }
+  },
+  "completedIdentitiesPreserved": {
+    "app": {
+      "imageId": "sha256:ab90ac99ea89bd778d54116e49b294ffb44831c1713a069bdbbe0374ab10b93a",
+      "operation": "actual-build-completed",
+      "at": 1793201867.659523
+    },
+    "worker-node": {
+      "imageId": "sha256:827c92276735b743f93b0f7725d94317c985ab574fc64f979b8fdce3e0131eff",
+      "operation": "actual-build-completed",
+      "at": 1793201914.6650999
+    },
+    "worker-python": {
+      "imageId": "sha256:8705b02dc9c5499cbb29f02c131f57c3313fe8987c0cc9371ea8300aff924775",
+      "operation": "actual-build-completed",
+      "at": 1793202039.7820823
+    },
+    "worker-rust": {
+      "imageId": "sha256:bd2e40f5e09ad8409b9bf806e5f71399faf48b00021b4be7840700ff2a898005",
+      "operation": "actual-build-completed",
+      "at": 1793202073.194721
+    }
+  },
+  "conditionsForRootExecution": [
+    "Keep allbuilds inactive while applying controller/baseline/state transition; verify planned input hashes and currentstate-before digest still match.",
+    "Limit retirement exception to exact4IDs in proven order fr9\u219225897\u21925birst\u2192kk93; at each actualstep freshly verify immutable(Mutablefalse), Reclaimabletrue/unused, Sharedfalse and no currentchild. Refuse on newreference or statechange.",
+    "Rereadgraph between steps; retain every91survivor and stopbefore shared moytnclr6mkxz8amdzha9lsk9 and allancestors. Preserve images, containers and volumes.",
+    "Record old95baseline, explicit4exception, immutable91baseline, state/controller digest transition and actualpostgraph/freebytes. Do not describe original95 as stilluniversallyprotected after this explicittransition."
+  ],
+  "limits": [
+    "Reviewer only ran one readonly Docker buildxdu and puremocked tests; no prune/build/image/container/volume/database/S3/network/GPU/nativekernel mutation or productsource edit.",
+    "No direct immutable cacheID\u2192imageID label exists. Ownership is corroborated by combined metadata/history/source/graph; retainedsnapshot eligibility is temporal and does not replacefresh checks.",
+    "Pure graph simulation deletes in-memory rows only. No actualretirement, free-space gain or future buildcompletion demonstrated. Humanlogical layer sizes are not physicalreclaim guarantees.",
+    "The private controller remains scoped to fixedcanonical source/local socket/exclusiveepoch and normalPythonassertions; generic delegation is not a destructivecommand firewall.",
+    "Four existing source15be images remain partial runtimeUNQUALIFIED; nofull11rolelock, release/runtime/scientific/production qualification claim."
+  ],
+  "productionAuthorized": false
+}

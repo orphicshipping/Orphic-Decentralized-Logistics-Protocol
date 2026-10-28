@@ -1,0 +1,28 @@
+{
+  "filesSearched": 1661,
+  "inactiveNamesSearched": 69,
+  "hits": [
+    {
+      "path": "/tmp/orphic-release-95ba817-all-profile-config.json",
+      "volumeNames": [
+        "industrial-data-platform-pilot_minio-data",
+        "industrial-data-platform-pilot_pilot-journal",
+        "industrial-data-platform-pilot_postgres-data"
+      ]
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.json",
+      "volumeNames": [
+        "orphic-local-mvraut5a-19f442_minio-data",
+        "orphic-local-mvraut5a-19f442_postgres-data"
+      ]
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.log",
+      "volumeNames": [
+        "orphic-local-mvraut5a-19f442_minio-data",
+        "orphic-local-mvraut5a-19f442_postgres-data"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "observedAt": "2026-10-28T15:47:24.306804+00:00",
+  "allContainerIds": [
+    "535950797f9ff7245861a1afe5d5fef8f067bbadea6f76fa195522f1bd329c87",
+    "a9a312f480b94a525195bb3671653d08c8e8d0fec23fa63ec960d8f204e8f9e5",
+    "9e3a25c9d6a389e59cdb5072e5f615d416ef06c0a584b42be8a1f1dc6503a1b8",
+    "4c7ed491921e85f1e3c62e663bff7ca979ba0ea0f04c5515e0cf29bb9f88451f"
+  ],
+  "containers": [
+    {
+      "id": "535950797f9ff7245861a1afe5d5fef8f067bbadea6f76fa195522f1bd329c87",
+      "name": "/orphic-read-s3-4bfc45dac9",
+      "status": "running",
+      "labels": {
+        "author": "Chris Lu",
+        "org.opencontainers.image.created": "2025-09-01T06:53:40.916Z",
+        "org.opencontainers.image.description": "SeaweedFS is a distributed storage system for blobs, objects, files, and data lake, to store and serve billions of files fast!",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "76452ab593995ab52b75e681de5b221de1e3f006",
+        "org.opencontainers.image.source": "https://github.com/seaweedfs/seaweedfs",
+        "org.opencontainers.image.title": "seaweedfs",
+        "org.opencontainers.image.url": "https://github.com/seaweedfs/seaweedfs",
+        "org.opencontainers.image.vendor": "Chris Lu",
+        "org.opencontainers.image.version": "3.97",
+        "org.orphic.nonce": "4bfc45dac9",
+        "org.orphic.rehearsal": "read-surface"
+      },
+      "volumes": [
+        {
+          "Type": "volume",
+          "Name": "orphic-read-s3-4bfc45dac9-data",
+          "Destination": "/data",
+          "RW": true
+        }
+      ]
+    },
+    {
+      "id": "a9a312f480b94a525195bb3671653d08c8e8d0fec23fa63ec960d8f204e8f9e5",
+      "name": "/orphic-read-pg-4bfc45dac9",
+      "status": "running",
+      "labels": {
+        "org.orphic.nonce": "4bfc45dac9",
+        "org.orphic.rehearsal": "read-surface"
+      },
+      "volumes": [
+        {
+          "Type": "volume",
+          "Name": "orphic-read-pg-4bfc45dac9-data",
+          "Destination": "/var/lib/postgresql/data",
+          "RW": true
+        }
+      ]
+    },
+    {
+      "id": "9e3a25c9d6a389e59cdb5072e5f615d416ef06c0a584b42be8a1f1dc6503a1b8",
+      "name": "/orphic-t13-s3",
+      "status": "exited",
+      "labels": {
+        "author": "Chris Lu",
+        "org.opencontainers.image.created": "2025-09-01T06:53:40.916Z",
+        "org.opencontainers.image.description": "SeaweedFS is a distributed storage system for blobs, objects, files, and data lake, to store and serve billions of files fast!",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "76452ab593995ab52b75e681de5b221de1e3f006",
+        "org.opencontainers.image.source": "https://github.com/seaweedfs/seaweedfs",
+        "org.opencontainers.image.title": "seaweedfs",
+        "org.opencontainers.image.url": "https://github.com/seaweedfs/seaweedfs",
+        "org.opencontainers.image.vendor": "Chris Lu",
+        "org.opencontainers.image.version": "3.97"
+      },
+      "volumes": [
+        {
+          "Type": "volume",
+          "Name": "b96de58f4a3377c288aa73f23ca59248ea86e7c03d0d72277eef519fb1eb2dbc",
+          "Destination": "/data",
+          "RW": true
+        }
+      ]
+    },
+    {
+      "id": "4c7ed491921e85f1e3c62e663bff7ca979ba0ea0f04c5515e0cf29bb9f88451f",
+      "name": "/orphic-t13-pg",
+      "status": "exited",
+      "labels": {},
+      "volumes": [
+        {
+          "Type": "volume",
+          "Name": "7899b9069870cb9cfad1814fcb96e372af145df694d399aee425170e8715727c",
+          "Destination": "/var/lib/postgresql/data",
+          "RW": true
+        }
+      ]
+    }
+  ]
+}

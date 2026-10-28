@@ -1,0 +1,65 @@
+{
+  "contract": "orphic.private-cache-transition-independent-probe.v1",
+  "controllerOnlyBaselinePathChange": true,
+  "all11FunctionBodiesAndOtherAstExact": true,
+  "originalBaselineRows": 95,
+  "newProtectedRows": 91,
+  "originalSurvivorRawLinesExact": true,
+  "onlyRemovedIds": [
+    "fr9vy01a6et0ffdojzklxse11",
+    "25897isfwu3qoyl56ydyacj8h",
+    "5birstyfp0ogmjrt682s3c43h",
+    "kk93yw84y2vjbj6pswhdp2ssv"
+  ],
+  "proposedBaselineMatchesIndependentOwnershipProposal": true,
+  "stateOnlyBaselineShaChange": true,
+  "stoppedStateSnapshot": "/tmp/orphic-15be755-cache-transition-reviewed-stopped-state-before.json",
+  "completedRolesPreserved": {
+    "app": {
+      "imageId": "sha256:ab90ac99ea89bd778d54116e49b294ffb44831c1713a069bdbbe0374ab10b93a",
+      "operation": "actual-build-completed",
+      "at": 1793201867.659523
+    },
+    "worker-node": {
+      "imageId": "sha256:827c92276735b743f93b0f7725d94317c985ab574fc64f979b8fdce3e0131eff",
+      "operation": "actual-build-completed",
+      "at": 1793201914.6650999
+    },
+    "worker-python": {
+      "imageId": "sha256:8705b02dc9c5499cbb29f02c131f57c3313fe8987c0cc9371ea8300aff924775",
+      "operation": "actual-build-completed",
+      "at": 1793202039.7820823
+    },
+    "worker-rust": {
+      "imageId": "sha256:bd2e40f5e09ad8409b9bf806e5f71399faf48b00021b4be7840700ff2a898005",
+      "operation": "actual-build-completed",
+      "at": 1793202073.194721
+    }
+  },
+  "sourceReleaseSettingsSeedUnchanged": true,
+  "historicalPrototype": {
+    "Id": "sha256:784716837c48d3f33ad649bbe5a924d3ef4f6c292df7fb467983be21a2bcd6c4",
+    "RepoTags": [
+      "idp-pilot-object:aux-prototype"
+    ],
+    "Size": 258376164,
+    "Created": "2026-10-28T08:58:38.116907631Z"
+  },
+  "corroboration": [
+    "Exact nanosecond image/cache timestamp",
+    "Prototype-specific final vendor weed copy description",
+    "Committed blocked prototype image ID and retained retired:true record",
+    "Exclusive4record reverseparent tail; shared boundary remains protected and retains separate child"
+  ],
+  "inferenceLimit": "No direct immutable cache-ID\u2192image-ID label; combined historical metadata corroborates limited local ownership. Snapshot is temporal and cannot replace fresh unused/unshared/leaf checks.",
+  "pureGraphDeletionOrder": [
+    "fr9vy01a6et0ffdojzklxse11",
+    "25897isfwu3qoyl56ydyacj8h",
+    "5birstyfp0ogmjrt682s3c43h",
+    "kk93yw84y2vjbj6pswhdp2ssv"
+  ],
+  "sharedStopBoundaryPreserved": "moytnclr6mkxz8amdzha9lsk9",
+  "currentObjectUsesDistinctCorrectedSource": true,
+  "ownershipArtifactHashesChecked": 11,
+  "noDockerOrMutationsExecuted": true
+}

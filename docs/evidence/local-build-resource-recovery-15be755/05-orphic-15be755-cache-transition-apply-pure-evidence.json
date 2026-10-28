@@ -1,0 +1,34 @@
+{
+  "contract": "orphic.private-cache-transition-apply-independent-pure.v1",
+  "scriptSha256": "ece34b40b645402fa26a2fa3493ae7c96da683df34031828c273476eb101d1ef",
+  "cases": [
+    {
+      "scenario": "valid",
+      "outcome": "completed",
+      "mockPrunedIds": [
+        "fr9vy01a6et0ffdojzklxse11",
+        "25897isfwu3qoyl56ydyacj8h",
+        "5birstyfp0ogmjrt682s3c43h",
+        "kk93yw84y2vjbj6pswhdp2ssv"
+      ]
+    },
+    {
+      "scenario": "mutable-first-leaf",
+      "outcome": "refused",
+      "mockPrunedIds": []
+    },
+    {
+      "scenario": "wrong-proposed-baseline-digest",
+      "outcome": "refused",
+      "mockPrunedIds": []
+    },
+    {
+      "scenario": "collateral-cache-removal",
+      "outcome": "refused",
+      "mockPrunedIds": [
+        "fr9vy01a6et0ffdojzklxse11"
+      ]
+    }
+  ],
+  "scope": "All Docker calls mocked; every Path remapped to disposable copies. No real state/controller/cache/service mutation. Physical inventory and reclaim are synthetic."
+}

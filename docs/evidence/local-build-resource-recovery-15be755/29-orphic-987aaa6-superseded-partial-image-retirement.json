@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.superseded-partial-build-retirement.v1",
+  "generatedAt": "2026-10-28T15:29:46.714675+00:00",
+  "sourceCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc",
+  "scope": "Four unqualified987partial images superseded by a packaging source change. No complete lock or running container referenced them. Code and exact build histories remain in Git; fresh-source images will be rebuilt rather than relabelled.",
+  "freeBefore": 4899364864,
+  "images": [
+    {
+      "service": "app",
+      "imageId": "sha256:121e733f22d4fbca7459299dcadc333fd8632d5691a13bca3f4dc49394f09934",
+      "sizeBytes": 254544102,
+      "repoTags": [
+        "idp-pilot-app:local-987aaa6"
+      ],
+      "output": "Untagged: idp-pilot-app:local-987aaa6\nDeleted: sha256:121e733f22d4fbca7459299dcadc333fd8632d5691a13bca3f4dc49394f09934\n"
+    },
+    {
+      "service": "worker-node",
+      "imageId": "sha256:cd1f484290a0b637125282ab4e1cab51cb3e618bbb92b78cdf1aab2561adc607",
+      "sizeBytes": 179152210,
+      "repoTags": [
+        "idp-pilot-worker-node:local-987aaa6"
+      ],
+      "output": "Untagged: idp-pilot-worker-node:local-987aaa6\nDeleted: sha256:cd1f484290a0b637125282ab4e1cab51cb3e618bbb92b78cdf1aab2561adc607\n"
+    },
+    {
+      "service": "worker-python",
+      "imageId": "sha256:1795ea09489e18f9facad17181261b0dc98d46ded654d9c7f3157fb530ed6a9f",
+      "sizeBytes": 212495327,
+      "repoTags": [
+        "idp-pilot-worker-python:local-987aaa6"
+      ],
+      "output": "Untagged: idp-pilot-worker-python:local-987aaa6\nDeleted: sha256:1795ea09489e18f9facad17181261b0dc98d46ded654d9c7f3157fb530ed6a9f\n"
+    },
+    {
+      "service": "worker-rust",
+      "imageId": "sha256:49efb224ec4e9c11e5d4dec51c0ec4a8ca9885c0ff32af83e11cbbe6fb3fdcb9",
+      "sizeBytes": 179832212,
+      "repoTags": [
+        "idp-pilot-worker-rust:local-987aaa6"
+      ],
+      "output": "Untagged: idp-pilot-worker-rust:local-987aaa6\nDeleted: sha256:49efb224ec4e9c11e5d4dec51c0ec4a8ca9885c0ff32af83e11cbbe6fb3fdcb9\n"
+    }
+  ],
+  "freeAfter": 4899430400,
+  "volumeCountPreserved": 73,
+  "imagesRequalified": 0
+}

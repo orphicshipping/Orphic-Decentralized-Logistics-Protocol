@@ -1,0 +1,32 @@
+{
+  "auxiliaryRoot": "/workspace/orphic-auxiliary-runtime-images",
+  "head": "85f70211f18de552c2ac1cec11f1ff569ec7b2b3",
+  "clean": true,
+  "blockedRecordPath": "platform/industrial-data-platform/deploy/pilot/services/seaweed/blocked-vendor.json",
+  "blockedRecordSha256": "337348e0d50eee08126e49663b4aa2923ef3a70c04be15e840fb0775b3a15cc0",
+  "committedBlobMatches": true,
+  "blockedRecordContract": "orphic.seaweed-blocked-vendor.v1",
+  "blockedResult": "blocked",
+  "prototypeImageId": "sha256:784716837c48d3f33ad649bbe5a924d3ef4f6c292df7fb467983be21a2bcd6c4",
+  "vendorRole": {
+    "service": "minio",
+    "version": "4.50",
+    "vendorReference": "chrislusf/seaweedfs:latest@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860",
+    "binaryPaths": [
+      "/usr/bin/weed"
+    ]
+  },
+  "limits": "Historical unchanged vendor payload remains blocked. The fixed internally built executable is a distinct source/patch/binary identity; no finding was ignored or waived.",
+  "auxiliaryCurrentDockerfile": {
+    "path": "/workspace/orphic-auxiliary-runtime-images/platform/industrial-data-platform/deploy/pilot/services/Dockerfile.object",
+    "sha256": "10204ac8a54dfc5a4c897ae5fd8cd1d18522ff31c094db161e8037b94234c092",
+    "usesCorrectedSourceBuild": true,
+    "usesBlockedVendorExecutableCopy": false
+  },
+  "rootCurrentDockerfile": {
+    "path": "/workspace/orphic-real-time-system/platform/industrial-data-platform/deploy/pilot/services/Dockerfile.object",
+    "sha256": "10204ac8a54dfc5a4c897ae5fd8cd1d18522ff31c094db161e8037b94234c092",
+    "usesCorrectedSourceBuild": true,
+    "usesBlockedVendorExecutableCopy": false
+  }
+}

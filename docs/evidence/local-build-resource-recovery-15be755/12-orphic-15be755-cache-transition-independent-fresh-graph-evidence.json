@@ -1,0 +1,43 @@
+{
+  "contract": "orphic.private-cache-transition-fresh-readonly-graph.v1",
+  "command": "/tmp/orphic-release-bin/docker buildx du --format json",
+  "snapshotSha256": "0637176105dec360a201e99acbc2fb09fa6bc40b85633f9e9dfece2887ec647c",
+  "rows": 104,
+  "original95Present": true,
+  "pureSequentialEligibilitySimulation": [
+    {
+      "id": "fr9vy01a6et0ffdojzklxse11",
+      "createdAt": "2026-10-28 08:58:38.116907631 +0000 UTC",
+      "reclaimable": true,
+      "shared": false,
+      "mutable": false,
+      "childrenBeforeProposedDeletion": []
+    },
+    {
+      "id": "25897isfwu3qoyl56ydyacj8h",
+      "createdAt": "2026-10-28 08:58:34.252144872 +0000 UTC",
+      "reclaimable": true,
+      "shared": false,
+      "mutable": false,
+      "childrenBeforeProposedDeletion": []
+    },
+    {
+      "id": "5birstyfp0ogmjrt682s3c43h",
+      "createdAt": "2026-10-28 08:58:34.043695756 +0000 UTC",
+      "reclaimable": true,
+      "shared": false,
+      "mutable": false,
+      "childrenBeforeProposedDeletion": []
+    },
+    {
+      "id": "kk93yw84y2vjbj6pswhdp2ssv",
+      "createdAt": "2026-10-28 08:54:35.953477767 +0000 UTC",
+      "reclaimable": true,
+      "shared": false,
+      "mutable": false,
+      "childrenBeforeProposedDeletion": []
+    }
+  ],
+  "sharedProtectedBoundaryRemains": true,
+  "limits": "Readonly metadata snapshot only; no cache removed. Temporal eligibility must be reread before each actual root deletion."
+}

@@ -1,0 +1,48 @@
+{
+  "contract": "orphic.private-build-cache-protection-transition.v1",
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "originalBaselineSha256": "7f80b8ca291a93048a991ef06167b729c59254bd3209453bfdc2df6545c78dab",
+  "protectedBaselineSha256": "2c6dfc41c3ebd2ad5b320002e942921218528810d7177a30a87390e59fbabbeb",
+  "removedFromProtection": [
+    "25897isfwu3qoyl56ydyacj8h",
+    "5birstyfp0ogmjrt682s3c43h",
+    "fr9vy01a6et0ffdojzklxse11",
+    "kk93yw84y2vjbj6pswhdp2ssv"
+  ],
+  "survivors": 91,
+  "priorControllerSha256": "4f82669a5569143be071148d26f9ab77bc23fd28a75722ba106f05d8946681ea",
+  "proposedControllerSha256": "c25a321f6d1487652fcf7a7e2e266d85c398be638f314374a1902ee33ac295ca",
+  "onlyControllerChange": "BASELINE path; all other AST nodes identical",
+  "stateBeforeSha256": "399e8957d83286d9f9c87c02b7f7310691589f0783d1070b35daf17ab069da2b",
+  "onlyProposedStateChange": "cacheBaselineSha256",
+  "completedRolesPreserved": {
+    "app": {
+      "imageId": "sha256:ab90ac99ea89bd778d54116e49b294ffb44831c1713a069bdbbe0374ab10b93a",
+      "operation": "actual-build-completed",
+      "at": 1793201867.659523
+    },
+    "worker-node": {
+      "imageId": "sha256:827c92276735b743f93b0f7725d94317c985ab574fc64f979b8fdce3e0131eff",
+      "operation": "actual-build-completed",
+      "at": 1793201914.6650999
+    },
+    "worker-python": {
+      "imageId": "sha256:8705b02dc9c5499cbb29f02c131f57c3313fe8987c0cc9371ea8300aff924775",
+      "operation": "actual-build-completed",
+      "at": 1793202039.7820823
+    },
+    "worker-rust": {
+      "imageId": "sha256:bd2e40f5e09ad8409b9bf806e5f71399faf48b00021b4be7840700ff2a898005",
+      "operation": "actual-build-completed",
+      "at": 1793202073.194721
+    }
+  },
+  "applied": false,
+  "conditions": [
+    "Build inactive before transition",
+    "Exact four candidates tied to retired blocked object prototype by independent ownership audit",
+    "Recheck unused nonshared leaves on each deletion",
+    "Protect all91survivors; no image/container/volume deletion",
+    "Record actual free bytes; no numerical or runtime qualification inferred"
+  ]
+}

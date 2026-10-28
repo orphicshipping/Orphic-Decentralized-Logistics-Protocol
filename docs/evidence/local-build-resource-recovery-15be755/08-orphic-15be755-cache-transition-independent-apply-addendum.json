@@ -1,0 +1,67 @@
+{
+  "contract": "orphic.private-cache-transition-independent-apply-script-addendum.v1",
+  "verdict": "PASS_CORRECTED_FIXED_SCRIPT_SOURCE_AND_PURE_TESTS",
+  "originalStoppedStateReviewUnchanged": {
+    "path": "/tmp/orphic-15be755-cache-transition-independent-review.json",
+    "sha256": "04438ee4a213270c5dd057566c1e097bd99d1547f588a13502a3e5aa773263c2",
+    "bytes": 5611
+  },
+  "reviewedApplyScript": {
+    "path": "/tmp/orphic-15be755-apply-prototype-cache-retirement.py",
+    "sha256": "ece34b40b645402fa26a2fa3493ae7c96da683df34031828c273476eb101d1ef",
+    "bytes": 4562
+  },
+  "additionalGuardsReviewed": [
+    "Mutable isFalse at initial/perstep candidate checks",
+    "Proposedstate baselineSHA equalsplan protectedSHA before replacement",
+    "Exactpostprune cacheID set equals preprune set minus onlyselectedID;91survivors retained"
+  ],
+  "scriptAssessment": "Fixedexplicit4ID leaf-first order with freshgraph checks, stoppedstatehash and retainedimageIDs preflight, absentblockedprototype check, unchangedimages/containers/volumes inventory aftereachdeletion, atomicstateonlydigest replacement and boundedexplicitreceipt. No broadprune or image/container/volume deletion path.",
+  "independentPureApply": {
+    "passed": 4,
+    "failed": 0,
+    "evidence": {
+      "path": "/tmp/orphic-15be755-cache-transition-apply-pure-evidence.json",
+      "sha256": "0fe7b27692552659e8bb29626fc5457d4f055cea06141b245206c02f38ab48ad",
+      "bytes": 989
+    },
+    "log": {
+      "path": "/tmp/orphic-15be755-cache-transition-apply-pure-test.log",
+      "sha256": "366c3773bb968be6774f79598d3ed0cb09e0186c501ca3ca35f3fcd2dbd2fab7",
+      "bytes": 192
+    },
+    "cases": [
+      "exact4ID successfulsimulation",
+      "mutableleaf refused before state/deletion",
+      "wrongproposedbaseline digest refused before state/deletion",
+      "collateralcache removal detected and furtherdeletions stopped"
+    ],
+    "fixture": "EveryPath remapped to disposablecopies including immutable stoppedstate snapshot; Dockercalls fully mocked. No actualstate/cache/service mutation."
+  },
+  "rootActualOutcomeAttributedOnly": {
+    "receipt": {
+      "path": "/tmp/orphic-15be755-prototype-cache-retirement.json",
+      "sha256": "c302ca0aa8c2e1c84312c5a857333ca7ff755d44506fe7a45831d901136b34f6",
+      "bytes": 6533
+    },
+    "rootReportedRemovedIds": [
+      "fr9vy01a6et0ffdojzklxse11",
+      "25897isfwu3qoyl56ydyacj8h",
+      "5birstyfp0ogmjrt682s3c43h",
+      "kk93yw84y2vjbj6pswhdp2ssv"
+    ],
+    "rootReportedProtectedSurvivors": 91,
+    "rootReportedImagesContainersVolumesUnchanged": true,
+    "rootReportedCompleted4ImageIdentitiesUnchanged": true,
+    "rootReportedAvailableByteIncrease": 374411264,
+    "qualification": "NONE_BUILD_CAPACITY_ONLY",
+    "independentlyChecked": "Receipt structure/order/successflags, preserved4IDs and originalreviewSHA internally match reviewedplan/script. Reviewer did not execute retirement or independently measure physicalblocks."
+  },
+  "history": "Original stoppedstate proposalreview04438... and31artifact inventory remain unchanged. This separateaddendum binds correctedapplyscript ece34...; actualoperation followedrootmanual review and rootreservedmutations. Canonicalbuilderresumed later, separatefromthese receipts.",
+  "limits": [
+    "Reviewer ranreadonly Dockerdu earlier only; no Docker mutation/build, image/container/volume action or PG/S3/network/GPU/nativekernel operation.",
+    "Pure script success is synthetic; root actual netavailablebytes are attributedexecution evidence, not an independent causal storage measurement.",
+    "Currentbuild/runtime/image/scientific/releasequalification remains pending. No full11rolelock or production/commercial qualification granted."
+  ],
+  "productionAuthorized": false
+}

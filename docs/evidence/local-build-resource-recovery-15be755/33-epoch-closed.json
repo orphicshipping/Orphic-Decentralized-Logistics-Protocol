@@ -1,0 +1,13 @@
+{
+  "status": "SUPERSEDED_INCOMPLETE_BUILD_EPOCH",
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "partialImagesRetired": [
+    "app",
+    "worker-node",
+    "worker-python",
+    "worker-rust"
+  ],
+  "completeImageLock": false,
+  "runtimeQualification": "NOT_PERFORMED",
+  "retirementReceiptSha256": "1b373cbf7f23e0703c87e2012e20b6892f844fec8c1c35cf8fffb938fc2c9eaf"
+}

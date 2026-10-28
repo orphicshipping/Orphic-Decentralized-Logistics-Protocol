@@ -1,0 +1,246 @@
+{
+  "contract": "orphic.reversible-local-source-cache-offload.v1",
+  "scope": "Inactive clean worktrees and downloaded references; active main/application and all Docker/data volumes unchanged",
+  "entries": [
+    {
+      "original": "/workspace/orphic-acquisition-local",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-acquisition-local",
+      "bytes": 37976167,
+      "entries": 1539,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "9d77a3fbe3011efe7216fa80861f801718e6ba98421e7db40af8e1f849c5e05f",
+      "gitCommit": "fc53b3a76194fb0e2cc339ced67bbe0943656a00"
+    },
+    {
+      "original": "/workspace/orphic-acquisition-stack-helper",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-acquisition-stack-helper",
+      "bytes": 48134997,
+      "entries": 4012,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "dd793c62ee1ccedf253019b13cf4d3b3cfab80d4a870b4f2c4ba6701559ab6f3",
+      "gitCommit": "0c5adc6c623a9cef2d3ff2b355777d21f539a016"
+    },
+    {
+      "original": "/workspace/orphic-auxiliary-runtime-images",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-auxiliary-runtime-images",
+      "bytes": 45026985,
+      "entries": 3337,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "218ec5b7ec31d4a694c8ab45c4c6e4fea307f67e8424bf7ae1524f8f5635caa4",
+      "gitCommit": "85f70211f18de552c2ac1cec11f1ff569ec7b2b3"
+    },
+    {
+      "original": "/workspace/orphic-capability-platform",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-capability-platform",
+      "bytes": 39751541,
+      "entries": 1764,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "0b4c352328744104b5685943489933d18bbaf9057476637b156e53dcc30f7274",
+      "gitCommit": "19107d1b34b33dda2ce1a30024495a48c3a981ec"
+    },
+    {
+      "original": "/workspace/orphic-compute-attempts",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-compute-attempts",
+      "bytes": 39098468,
+      "entries": 1622,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "554be6b5a3841bd461133cd65fa9f5d87527afa4cf7048dc539bca5df2bf9bab",
+      "gitCommit": "ea69f377394b07dd6d0bfa31e47d174b3babb39c"
+    },
+    {
+      "original": "/workspace/orphic-gateway-maintenance",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-gateway-maintenance",
+      "bytes": 39813904,
+      "entries": 1913,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "a228baf0b54eb80fb8a56b2cfe01d1afc81e3516509ffefdb0ecdc522b7de52d",
+      "gitCommit": "8dc7a28e1a75b0f9b63dbbf1d9df35189ff1af8a"
+    },
+    {
+      "original": "/workspace/orphic-julia-vfs-packaging",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-julia-vfs-packaging",
+      "bytes": 49471357,
+      "entries": 4180,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "fdf8d929f5f4a1c3c9206611885c8c50b6118c3765b7901f10a17b63e7a87e8d",
+      "gitCommit": "d5724d22a03a0a7ac0751643e07259b9c537f0cd"
+    },
+    {
+      "original": "/workspace/orphic-pure-api-runtime-boundary",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-pure-api-runtime-boundary",
+      "bytes": 108736845,
+      "entries": 4901,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "ecfc260d0c7692c97a503880899455f5a9d938c8ff2bf311aa87e35cc111e55c",
+      "gitCommit": "6780330d36efa53db5d496411df0246c3da4d700"
+    },
+    {
+      "original": "/workspace/orphic-recovery-fixtures",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-recovery-fixtures",
+      "bytes": 38540389,
+      "entries": 1583,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "2f55c00fbdef53ac49e179583cae6bf985c85a368a6691587236908ba099c4c9",
+      "gitCommit": "6b36f07960c68e0ff2c4dde106f5461f4171d321"
+    },
+    {
+      "original": "/workspace/orphic-release-144739f",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-144739f",
+      "bytes": 38546550,
+      "entries": 1188,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "ece469e3bec5e9219490b6e4847212e815e53bd92d6b61975b115ddca6d9d6cf",
+      "gitCommit": "144739f040a4fdb90081d060fb1631f32bfc2dc9"
+    },
+    {
+      "original": "/workspace/orphic-release-38cb856",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-38cb856",
+      "bytes": 47785910,
+      "entries": 3814,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "86f3d7b1350c7f8edd791ccf2ac9e84dc975ca5563b47437c4b70dde3b4110e6",
+      "gitCommit": "38cb856e4dda566a34a6cdf445f1ee68ec1e0ace"
+    },
+    {
+      "original": "/workspace/orphic-release-670662f",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-670662f",
+      "bytes": 38374707,
+      "entries": 1172,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "46da993b396e4aae14b98928df26994700b9cf8f3b676e85d62fcc4592190e13",
+      "gitCommit": "670662f73e3d273a703aec8177a2fd8782e0b869"
+    },
+    {
+      "original": "/workspace/orphic-release-6ccd94b",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-6ccd94b",
+      "bytes": 45789318,
+      "entries": 1124,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "90dd7b542b3737c74816c116045905b65d5a63d3122b6f2c2e7bc11455aeddbd",
+      "gitCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50"
+    },
+    {
+      "original": "/workspace/orphic-release-95ba817",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-95ba817",
+      "bytes": 41343968,
+      "entries": 1533,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "dee379b27e0c69247e62754cb623d7dce836858a44616f775a362b15653d2a77",
+      "gitCommit": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb"
+    },
+    {
+      "original": "/workspace/orphic-release-attestation",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-attestation",
+      "bytes": 39126545,
+      "entries": 1707,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "c6cec160790e36a48407035dad45d6ce02cee47048dad885eae0f096ba50070e",
+      "gitCommit": "8e957382703150ca15c68e5990203babf6a015a5"
+    },
+    {
+      "original": "/workspace/orphic-release-b50ae22",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-b50ae22",
+      "bytes": 48534596,
+      "entries": 4090,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "97df3aaef3b667020387a46de1d4311bcb3080324674128f01861c7c14f2b798",
+      "gitCommit": "b50ae2241249272a8d673479b06aba92299188d1"
+    },
+    {
+      "original": "/workspace/orphic-release-current",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-current",
+      "bytes": 48541629,
+      "entries": 4099,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "164bca01299089c57d0f48be78060236e34b094fd0342e94e29d089c10221d2a",
+      "gitCommit": "cf56385166010f44d0c3519c013bba31e7636669"
+    },
+    {
+      "original": "/workspace/orphic-release-ecdb2cc",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-ecdb2cc",
+      "bytes": 41572445,
+      "entries": 1148,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "bbddf15b7f2c2a11e88edda8a71b463a3c90d956156acd06d7467d47266c9dc8",
+      "gitCommit": "ecdb2cc122effc482d92085b9c84f9d7865f9aa2"
+    },
+    {
+      "original": "/workspace/orphic-release-gates",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-gates",
+      "bytes": 47729350,
+      "entries": 3814,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "148e351c8b2c62ae340e1e848f61f29f639e989058f7956ccdbd2c47024c14a0",
+      "gitCommit": "38cb856e4dda566a34a6cdf445f1ee68ec1e0ace"
+    },
+    {
+      "original": "/workspace/orphic-release-platform",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-release-platform",
+      "bytes": 49419854,
+      "entries": 4169,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "31877f9b247195c17910cb59d66bd198ced9307d85bb836bcfd69c324b99d153",
+      "gitCommit": "987aaa65fba642d13ea99fd450cff7672c1d15dc"
+    },
+    {
+      "original": "/workspace/orphic-storage-inspector",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-storage-inspector",
+      "bytes": 48148157,
+      "entries": 4020,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "806fa74d4140b2d36202bca0bfaeebb823d8f2d5d8626816b73181678f3f9c5e",
+      "gitCommit": "9a97dcfce7d1d56dccadf2eeecbc606039a10f43"
+    },
+    {
+      "original": "/workspace/orphic-test-fixture-recovery",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-test-fixture-recovery",
+      "bytes": 47935630,
+      "entries": 3842,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "fd2e8cc79d72502de03c5bacb8378896c9c96e13f2b65f318d7432c72dd5f5ab",
+      "gitCommit": "3256230cefbd527950f937cf147c6146d7267232"
+    },
+    {
+      "original": "/workspace/orphic-workflows-local",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/orphic-workflows-local",
+      "bytes": 39002278,
+      "entries": 1582,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "2fa1633f898530dbdfad80c3f21671ead0027cef9d5c5e58140906cdb0385e85",
+      "gitCommit": "40dacc0715dde477bf72d359042b35e2be6b28eb"
+    },
+    {
+      "original": "/workspace/attachments",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/attachments",
+      "bytes": 372372100,
+      "entries": 210,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "565eeb2053d49f1ed8e94e805dc0f172038bdb0dce10fd6b7733b279fa14b124",
+      "gitCommit": null
+    },
+    {
+      "original": "/workspace/donor-wave2-20261027",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/donor-wave2-20261027",
+      "bytes": 136781943,
+      "entries": 4393,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "dac08557e8f3ad375dac61ae67926489150d7c14134e11c11ea3c799f08541f5",
+      "gitCommit": null
+    },
+    {
+      "original": "/workspace/donor-wave4-20261027",
+      "retained": "/tmp/orphic-inactive-source-cache-20261028/donor-wave4-20261027",
+      "bytes": 123675276,
+      "entries": 4164,
+      "allBytesModesAndSymlinkTargetsVerified": true,
+      "manifestSha256": "4266887fd1a2c020090d41f80d829668c4352b17b997e54bdd5f1d782c946d03",
+      "gitCommit": null
+    }
+  ],
+  "rootFreeBefore": 5400195072,
+  "scratchFreeBefore": 3453165568,
+  "rootFreeAfter": 6701821952,
+  "scratchFreeAfter": 1620287488,
+  "status": "COMPLETED",
+  "activeSourceClean": true
+}

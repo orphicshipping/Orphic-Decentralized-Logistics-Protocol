@@ -1,0 +1,23 @@
+Six physical immutable images match a clean source-bound lock
+Generated local override preserves production identities, isolated executors and private service ports
+Error: /tmp/orphic-release-bin/docker failed:  Network orphic-local-mvraut5a-19f442_backend  Creating
+ Network orphic-local-mvraut5a-19f442_backend  Created
+ Network orphic-local-mvraut5a-19f442_identity  Creating
+ Network orphic-local-mvraut5a-19f442_identity  Created
+ Network orphic-local-mvraut5a-19f442_edge  Creating
+ Network orphic-local-mvraut5a-19f442_edge  Created
+ Volume orphic-local-mvraut5a-19f442_minio-data  Creating
+ Volume orphic-local-mvraut5a-19f442_minio-data  Created
+ Volume orphic-local-mvraut5a-19f442_postgres-data  Creating
+ Volume orphic-local-mvraut5a-19f442_postgres-data  Created
+ Container orphic-local-mvraut5a-19f442-minio-1  Creating
+ Container orphic-local-mvraut5a-19f442-twin-auth-session-1  Creating
+ Container orphic-local-mvraut5a-19f442-postgres-1  Creating
+ Container orphic-local-mvraut5a-19f442-local-fixture-1  Creating
+ Container orphic-local-mvraut5a-19f442-twin-auth-session-1  Error response from daemon: invalid mount path: 'mode=0700' mount path must be absolute
+Error response from daemon: invalid mount path: 'mode=0700' mount path must be absolute
+
+    at command (/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts:46:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts:130:3)
+{"result":"failed","checks":2,"output":"/tmp/orphic-local-image-stack-evidence.json","cleanup":{"composeRemoved":true,"privateDirectoryRemoved":true}}

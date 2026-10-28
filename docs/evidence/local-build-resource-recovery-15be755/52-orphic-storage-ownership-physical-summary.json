@@ -1,0 +1,38 @@
+{
+  "root": {
+    "path": "/",
+    "filesystemBytes": 33770192896,
+    "usedBytes": 24845258752,
+    "availableBytes": 7190171648,
+    "freeIncludingReservedBytes": 8924934144,
+    "blockBytes": 4096
+  },
+  "workspace": {
+    "path": "/workspace",
+    "filesystemBytes": 33770192896,
+    "usedBytes": 24845258752,
+    "availableBytes": 7190171648,
+    "freeIncludingReservedBytes": 8924934144,
+    "blockBytes": 4096
+  },
+  "tmp": {
+    "path": "/tmp",
+    "filesystemBytes": 17871880192,
+    "usedBytes": 14418108416,
+    "availableBytes": 3453771776,
+    "freeIncludingReservedBytes": 3453771776,
+    "blockBytes": 4096
+  },
+  "observedAt": "2026-10-28T15:42:44.653473+00:00",
+  "docker": {
+    "driver": "vfs",
+    "dockerRootDir": "/var/lib/docker"
+  },
+  "dockerRootFilesystem": {
+    "path": "/var/lib/docker",
+    "realpath": "/var/lib/docker",
+    "filesystemBytes": 33770192896,
+    "usedBytes": 24845258752,
+    "availableBytes": 7190171648
+  }
+}

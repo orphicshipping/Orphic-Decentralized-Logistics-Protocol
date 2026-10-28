@@ -1,0 +1,65 @@
+{
+  "contract": "orphic.local-immutable-image-stack-rehearsal.v1",
+  "generatedAt": "2026-10-27T23:11:22.895Z",
+  "completedAt": "2026-10-27T23:11:25.073Z",
+  "project": "orphic-local-mvraut5a-19f442",
+  "sourceCommit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+  "imageLock": {
+    "contract": "pilot.image-lock.v1",
+    "release": "local-6ccd94b",
+    "generatedAt": "2026-10-27T23:03:48.564Z",
+    "source": {
+      "commit": "6ccd94b7c1e1cd53428565cdf46c1dfb70f9da50",
+      "dirty": false
+    },
+    "images": {
+      "app": "sha256:2d3c4980a101c3458b01da5f7fa60f61755e31f50946a1307b744fc389b32c7e",
+      "node": "sha256:7cf4b2175a459414e05f0aa276a53ba9197affc323171d76efa243890e5d59bc",
+      "python": "sha256:bd558b2a5102aa1a961db081308fb864329ae0b2228e9611831bff14b1933848",
+      "rust": "sha256:14ce4335a2e7ad5b7b7e49d9f70e7402a2e24ada14f9fa3675ea7df8aa9ceecf",
+      "julia": "sha256:d7badfbb9f35e8aff5e8054bdd693bfbeb5c7639dc766f96f4e20419994e8c89",
+      "twin": "sha256:51869a15f831a9b5546060ef15d158a46bad9916b1d33966c56895c06b366ccf"
+    }
+  },
+  "resolvedComposeSha256": "e409511003c4626591c0d77c79c9a37eac2206867622b02e23cf8922acc79b4e",
+  "sourceHashes": {
+    "scripts/rehearse-local-image-stack.ts": "630f415e9ea3f567f618e56734e0155e84212e1ce4cd26322727127f5dff26a6",
+    "scripts/local-stack-rehearsal/identity-and-tls.mjs": "5868b5920998e68196ee66ad7235c8a32c0f48793a81c1a2d8a20282acbb49bc",
+    "scripts/local-stack-rehearsal/inspect-storage.mjs": "a3925f5252f8a520a4374b907860a3d21bd65f998533c1410044d5d5d80e275e"
+  },
+  "checks": [
+    {
+      "case": "Six physical immutable images match a clean source-bound lock",
+      "result": "passed"
+    },
+    {
+      "case": "Generated local override preserves production identities, isolated executors and private service ports",
+      "result": "passed"
+    }
+  ],
+  "checkCount": 2,
+  "requests": [],
+  "browserVersion": null,
+  "pageErrors": [],
+  "cleanup": {
+    "composeRemoved": true,
+    "privateDirectoryRemoved": true
+  },
+  "postgresBindSourceHashes": {
+    "010-runtime-roles.sh": "114839d83b3a5458054b61c48039669aa72f515c1aaefebe11e55294d9174c1c",
+    "healthcheck.sh": "ab48385290d3efef8516c0b2b51f9070b077a472b29819182b976d58859c8591"
+  },
+  "composeSourceFile": "/workspace/orphic-real-time-system/platform/industrial-data-platform/deploy/pilot/compose.yml",
+  "composeSourceSha256": "ee409d2c2c5067f3f287b7f0d44158a72b1a10dcd1b18d529c5a51cee4bf3bfb",
+  "resolvedBaseComposeSha256": "481991e533de45524363fb61f2a8d303d76f45c6333eab1612af183d7b5a97b7",
+  "localCaSha256": "9a6091034862552688e229728081072e5c005b73a051c87b3b65bcbbe5527650",
+  "localOrigin": "https://orphic-stack.test:44849",
+  "result": "failed",
+  "failure": "Error: /tmp/orphic-release-bin/docker failed:  Network orphic-local-mvraut5a-19f442_backend  Creating\n Network orphic-local-mvraut5a-19f442_backend  Created\n Network orphic-local-mvraut5a-19f442_identity  Creating\n Network orphic-local-mvraut5a-19f442_identity  Created\n Network orphic-local-mvraut5a-19f442_edge  Creating\n Network orphic-local-mvraut5a-19f442_edge  Created\n Volume orphic-local-mvraut5a-19f442_minio-data  Creating\n Volume orphic-local-mvraut5a-19f442_minio-data  Created\n Volume orphic-local-mvraut5a-19f442_postgres-data  Creating\n Volume orphic-local-mvraut5a-19f442_postgres-data  Created\n Container orphic-local-mvraut5a-19f442-minio-1  Creating\n Container orphic-local-mvraut5a-19f442-twin-auth-session-1  Creating\n Container orphic-local-mvraut5a-19f442-postgres-1  Creating\n Container orphic-local-mvraut5a-19f442-local-fixture-1  Creating\n Container orphic-local-mvraut5a-19f442-twin-auth-session-1  Error response from daemon: invalid mount path: 'mode=0700' mount path must be absolute\nError response from daemon: invalid mount path: 'mode=0700' mount path must be absolute\n\n    at command (/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts:46:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async <anonymous> (/workspace/orphic-real-time-system/scripts/rehearse-local-image-stack.ts:130:3)",
+  "limits": [
+    "Synthetic local identity and data only; no hosted provider, Cloudflare IAM or actual commercial rights qualification",
+    "One actual operational Node method in the browser path; native image/runtime qualification is recorded separately",
+    "Synthetic exact-action reviews do not grant production or hardware operating authority",
+    "No general throughput, soak, GPU, physical-model accuracy or zero-failure guarantee"
+  ]
+}

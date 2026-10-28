@@ -1,0 +1,40 @@
+{
+  "needle": "mvraut5a-19f442",
+  "boundedFilesSearched": 1658,
+  "matches": [
+    {
+      "path": "/tmp/orphic-volume-ownership-inspect.json",
+      "matchingLines": [
+        "    \"Mountpoint\": \"/var/lib/docker/volumes/orphic-local-mvraut5a-19f442_minio-data/_data\",",
+        "    \"Name\": \"orphic-local-mvraut5a-19f442_minio-data\",",
+        "    \"Mountpoint\": \"/var/lib/docker/volumes/orphic-local-mvraut5a-19f442_postgres-data/_data\",",
+        "    \"Name\": \"orphic-local-mvraut5a-19f442_postgres-data\","
+      ]
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-list.jsonl",
+      "matchingLines": [
+        "{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/orphic-local-mvraut5a-19f442_minio-data/_data\",\"Name\":\"orphic-local-mvraut5a-19f442_minio-data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}",
+        "{\"Availability\":\"N/A\",\"Driver\":\"local\",\"Group\":\"N/A\",\"Labels\":\"\",\"Links\":\"N/A\",\"Mountpoint\":\"/var/lib/docker/volumes/orphic-local-mvraut5a-19f442_postgres-data/_data\",\"Name\":\"orphic-local-mvraut5a-19f442_postgres-data\",\"Scope\":\"local\",\"Size\":\"N/A\",\"Status\":\"N/A\"}"
+      ]
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.json",
+      "matchingLines": [
+        "  \"project\": \"orphic-local-mvraut5a-19f442\",",
+        "  \"failure\": \"Error: /tmp/orphic-release-bin/docker failed:  Network orphic-local-mvraut5a-19f442_backend  Creating\\n Network orphic-local-mvraut5a-19f442_backend  Created\\n Network orphic-local-mvraut5a-19f442_identity  Creating\\n Network orphic-local-mvraut5a-19f442_identity  Created\\n Network orphic-local-mvraut5a-19f442_edge  Creating\\n Network orphic-local-mvraut5a-19f442_edge  Created\\n Volume orphic-local-mvraut5a-19f442_minio-data  Creating\\n Volume orphic-local-mvraut5a-19f442_minio-data  Created\\n Volume orphic-local-mvraut5a-19f442_postgres-data  Creating\\n Volume orphic-local-mvrau"
+      ]
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.log",
+      "matchingLines": [
+        "Error: /tmp/orphic-release-bin/docker failed:  Network orphic-local-mvraut5a-19f442_backend  Creating",
+        " Network orphic-local-mvraut5a-19f442_backend  Created",
+        " Network orphic-local-mvraut5a-19f442_identity  Creating",
+        " Network orphic-local-mvraut5a-19f442_identity  Created",
+        " Network orphic-local-mvraut5a-19f442_edge  Creating",
+        " Network orphic-local-mvraut5a-19f442_edge  Created"
+      ]
+    }
+  ]
+}

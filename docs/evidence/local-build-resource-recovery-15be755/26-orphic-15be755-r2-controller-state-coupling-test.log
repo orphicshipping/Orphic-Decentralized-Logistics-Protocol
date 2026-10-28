@@ -1,0 +1,5 @@
+Reused exact previously completed same-source build: app
+Reused exact previously completed same-source build: worker-node
+Reused exact previously completed same-source build: worker-python
+Reused exact previously completed same-source build: worker-rust
+{"contract": "orphic.private-cache-transition-state-coupling.v1", "mockedExistingRoleMatches": ["app", "worker-node", "worker-python", "worker-rust"], "staleOriginalBaselineDigestRefusedBeforeDocker": true, "actualProtected91BaselineAndSeedReadOnly": true, "liveStateUntouched": true, "physicalImageInspection": false}

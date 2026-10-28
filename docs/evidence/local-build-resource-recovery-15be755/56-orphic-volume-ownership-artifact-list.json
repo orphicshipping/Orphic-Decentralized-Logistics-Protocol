@@ -1,0 +1,58 @@
+{
+  "report": {
+    "path": "/tmp/orphic-volume-ownership-report.json",
+    "sha256": "8b7271a1bcede179bcd66b36d3ee4d8f3bd859d22ac0e285145d4593e9f06fda"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-volume-ownership-list.jsonl",
+      "sha256": "908375fd9be2ec9fb7c78f000974d8abd562ee18263bc84e8d664af9815260a2",
+      "bytes": 24776
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-inspect.json",
+      "sha256": "e5abd7e96e72f44d12f84b6336f077f980e9e85a4f501b0a873383778bc2c449",
+      "bytes": 27655
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-container-references.json",
+      "sha256": "807ff0bd688a6e3c28289c9b0e80e9b5d5629e16363f824f6924f410c92c74e7",
+      "bytes": 3648
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-name-search.json",
+      "sha256": "0c3026fda716eb98ff639542e0b4868ac2d684ec23d1f00b5e77d31056f9d8d8",
+      "bytes": 2609
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-additional-source-search.json",
+      "sha256": "fed8a3c429a247d317587baff95c365bcb2138fa8318f857ee7d852b3e8fcd08",
+      "bytes": 109936
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.json",
+      "sha256": "98e377de77d65a63ddfb02789c8373869b57a6810f0a084d34c41532735e29f5",
+      "bytes": 4576
+    },
+    {
+      "path": "/tmp/orphic-local-image-stack-attempt2.log",
+      "sha256": "4ba2e780b57735be00c4cfa3db93737e96ed780aad0aedd356a104422c80eda0",
+      "bytes": 1705
+    },
+    {
+      "path": "/workspace/orphic-real-time-system/platform/industrial-data-platform/deploy/pilot/services/evidence/auth-followup/auth-volume-lifecycle.json",
+      "sha256": "6304ef84701e6caa79d329144d6c5ae536e6db7326be6f0995d97983a07f553a",
+      "bytes": 13385
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-all-inactive-name-search.json",
+      "sha256": "476db1add26bade18302b2766f04b750b916713d686e2e063e1c2550d55bcd60",
+      "bytes": 769
+    },
+    {
+      "path": "/tmp/orphic-volume-ownership-generic-project-config-witness.json",
+      "sha256": "8f2be2dfdc51de5ac3d9da8bd55b5f9fc3f4317064406f4d4a55ccf4848288c0",
+      "bytes": 674
+    }
+  ]
+}

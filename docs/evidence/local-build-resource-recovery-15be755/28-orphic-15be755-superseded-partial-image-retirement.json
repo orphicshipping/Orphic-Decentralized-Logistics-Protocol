@@ -1,0 +1,75 @@
+{
+  "contract": "orphic.superseded-partial-image-retirement.v1",
+  "sourceCommit": "15be755caf1948be98d1eb166c223fcbcf5d054f",
+  "release": "local-15be755",
+  "completeImageLockEverPublished": false,
+  "reason": "Actual Julia build peak still exceeds the bounded local reserve before model preparation. A newly source-bound canonical guardian reuse fix will be built fresh. These four partial images have no runtime qualification; retain source and failure evidence, never relabel as new source.",
+  "images": [
+    {
+      "role": "app",
+      "Id": "sha256:ab90ac99ea89bd778d54116e49b294ffb44831c1713a069bdbbe0374ab10b93a",
+      "RepoTags": [
+        "idp-pilot-app:local-15be755"
+      ],
+      "Size": 254594949,
+      "Created": "2026-10-28T15:37:46.565627349Z",
+      "Os": "linux",
+      "Architecture": "amd64"
+    },
+    {
+      "role": "worker-node",
+      "Id": "sha256:827c92276735b743f93b0f7725d94317c985ab574fc64f979b8fdce3e0131eff",
+      "RepoTags": [
+        "idp-pilot-worker-node:local-15be755"
+      ],
+      "Size": 179152210,
+      "Created": "2026-10-28T15:38:33.542088615Z",
+      "Os": "linux",
+      "Architecture": "amd64"
+    },
+    {
+      "role": "worker-python",
+      "Id": "sha256:8705b02dc9c5499cbb29f02c131f57c3313fe8987c0cc9371ea8300aff924775",
+      "RepoTags": [
+        "idp-pilot-worker-python:local-15be755"
+      ],
+      "Size": 212495327,
+      "Created": "2026-10-28T15:40:38.619716693Z",
+      "Os": "linux",
+      "Architecture": "amd64"
+    },
+    {
+      "role": "worker-rust",
+      "Id": "sha256:bd2e40f5e09ad8409b9bf806e5f71399faf48b00021b4be7840700ff2a898005",
+      "RepoTags": [
+        "idp-pilot-worker-rust:local-15be755"
+      ],
+      "Size": 179832212,
+      "Created": "2026-10-28T15:41:12.026448597Z",
+      "Os": "linux",
+      "Architecture": "amd64"
+    }
+  ],
+  "actions": [
+    {
+      "image": "sha256:ab90ac99ea89bd778d54116e49b294ffb44831c1713a069bdbbe0374ab10b93a",
+      "removed": true
+    },
+    {
+      "image": "sha256:827c92276735b743f93b0f7725d94317c985ab574fc64f979b8fdce3e0131eff",
+      "removed": true
+    },
+    {
+      "image": "sha256:8705b02dc9c5499cbb29f02c131f57c3313fe8987c0cc9371ea8300aff924775",
+      "removed": true
+    },
+    {
+      "image": "sha256:bd2e40f5e09ad8409b9bf806e5f71399faf48b00021b4be7840700ff2a898005",
+      "removed": true
+    }
+  ],
+  "freeBeforeCacheRetirement": 3212218368,
+  "freeAfterCacheRetirement": 10467602432,
+  "protectedBaselineSurvivors": 91,
+  "noImageRelabeling": true
+}
