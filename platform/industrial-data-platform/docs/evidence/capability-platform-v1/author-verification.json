@@ -1,0 +1,49 @@
+{
+  "contract": "capability.author-verification.v1",
+  "scope": "First capability slice, reviewed source at base 1505eb6; local source/pure/guarded-host only. No DB, Docker, GPU, network providers, deployment or physical action.",
+  "authorChecks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/capability-platform.test.ts",
+      "passed": 15,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "npx tsc --noEmit --incremental false",
+      "exitCode": 0
+    },
+    {
+      "command": "npx eslint src/capabilities/*.ts src/pilot/governed-write.ts src/pilot/governed-compute.ts src/pilot/runtime-handlers.ts src/scaling/worker.ts src/app/api/pilot/instruments/route.ts tests/capability-platform.test.ts --max-warnings=0",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "compatibilityChecks": {
+    "governedPublicRuntimeReplayAndCovarianceSuite": {
+      "passed": 59,
+      "skipped": 1,
+      "note": "Includes earlier13 capability tests. PostgreSQL role custody check skipped."
+    },
+    "queueWorkerCacheIsolationSuite": {
+      "passed": 15,
+      "skipped": 1,
+      "note": "PostgreSQL test explicitly skipped; no DB used."
+    }
+  },
+  "c1History": {
+    "original": "c1-original-reproduction.json",
+    "fixed": "c1-fixed-reproduction.json",
+    "repair": "Normalize capabilityDefinition using registeredCapabilitySpec before hashing; regression covers99 raw/registered/pinned bindings and public catalog selection into adapter/queue."
+  },
+  "independentReview": {
+    "file": "independent-review.json",
+    "sha256": "44c7ac31b59a74cfd3173546f3b7826312ca22579e61db74ce3a4e9f8bc3eac9",
+    "sourceHashes": "reviewed-source-sha256.json",
+    "verdict": "pass-in-independent-source-pure-and-guarded-host-scope",
+    "production": "NO-GO"
+  },
+  "remaining": "Only abstract covariance submission enabled; other98 semantic adapters, independent/domain qualification, Arrow byte decoding and complete durable attempt ledger unresolved."
+}

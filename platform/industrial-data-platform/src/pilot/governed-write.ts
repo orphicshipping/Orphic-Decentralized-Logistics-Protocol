@@ -5,6 +5,10 @@ import { MAX_RETAINED_OBSERVATION_BYTES, prepareGovernedComputeSubmission, verif
 import { PilotObjectStore } from "./object-store"
 import { computeSubmissionCustodyKey, createComputeSubmissionCustody, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, validateComputeSubmissionCustody } from "./instrument-replay"
 import { PostgresComputeStore } from "../scaling/postgres"
+import { CAPABILITY_JOB_CONTRACT } from "../capabilities/catalog"
+import { CAPABILITY_MARKER } from "../capabilities/execution"
+import { prepareCapabilitySubmission } from "../capabilities/submission"
+import { resolveConfiguredCapabilityImplementation } from "../capabilities/runtime-catalog"
 
 /** Shared application writes. Only authenticated, explicitly authorized route
  * controllers call these; source retention, queue admission and audit remain
@@ -12,7 +16,15 @@ import { PostgresComputeStore } from "../scaling/postgres"
 export async function submitPilotCompute(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>) {
   const store = new PostgresComputeStore(config.databaseUrl)
   try {
-    const submission = prepareGovernedComputeSubmission({
+    const objects = new PilotObjectStore(config.objectStore)
+    if (raw.contract !== CAPABILITY_JOB_CONTRACT && raw.payload && typeof raw.payload === "object" && Object.hasOwn(raw.payload, CAPABILITY_MARKER)) {
+      throw new FoundationError("capability-binding", "Capability bindings must be prepared from immutable request references by the capability adapter.", 409)
+    }
+    const submission = raw.contract === CAPABILITY_JOB_CONTRACT ? await prepareCapabilitySubmission({
+      tenantId: principal.tenantId, raw,
+      resolveImplementation: (id, version) => resolveConfiguredCapabilityImplementation(process.cwd(), id, version),
+      load: key => objects.getJson(principal.tenantId, key, undefined, MAX_RETAINED_OBSERVATION_BYTES),
+    }) : prepareGovernedComputeSubmission({
       tenantId: principal.tenantId,
       contractId: raw.contractId,
       contractVersion: raw.contractVersion,
@@ -21,7 +33,6 @@ export async function submitPilotCompute(config: PilotConfig, principal: PilotPr
       sourceEvidence: raw.sourceEvidence,
       requestEvidence: raw.requestEvidence,
     })
-    const objects = new PilotObjectStore(config.objectStore)
     const verifiedSources = await verifyRetainedSourceEvidence(
       submission,
       principal.tenantId,

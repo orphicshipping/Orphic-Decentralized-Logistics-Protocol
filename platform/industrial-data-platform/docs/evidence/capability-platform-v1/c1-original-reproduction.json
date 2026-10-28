@@ -1,0 +1,9 @@
+{
+  "result": "confirmed-defect",
+  "mismatches": 99,
+  "advertisedDefinitionDigest": "60771f676dac88e35257a88c0a69ff8d47923660ed01334e7f071144f09351db",
+  "implementationDefinitionDigest": "b57e63485151c71d9d8b64c5c7ab0753b62b6a2957382644dcea87c46c19b54f",
+  "adapterError": "capability-binding",
+  "databaseUsed": false,
+  "dockerUsed": false
+}

@@ -1,0 +1,208 @@
+{
+  "contract": "pilot.capability-platform-independent-review.v1",
+  "recordedAt": "2026-10-28T09:09:43.498227+00:00",
+  "worktree": "/workspace/orphic-capability-platform",
+  "scope": "Independent READ-ONLY source review, bounded pure checks and guarded Node child execution. No source/test/configuration edits, DB, Docker, GPU, provider network, deployment or physical actions.",
+  "findings": [
+    {
+      "id": "CAPABILITY-R1",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "resolved-on-author-fixed-source-independently-retested",
+      "location": "src/capabilities/catalog.ts:97",
+      "issue": "Public definition digests differ from their own advertised implementation bindings and runtime adapter expectations.",
+      "mechanism": "capabilityCatalog applies capabilityDefinition to raw source specs; implementation and submission normalize through registerTransformation, which sorts invalidWhen/preserves arrays before hashing.",
+      "reproduction": "All99 advertised definitions mismatch their implementation capabilityDefinitionDigest. A capability covariance request constructed from the advertised catalog selection rejects with capability-binding.",
+      "evidence": "/tmp/orphic-capability-catalog-mismatch-repro.json",
+      "consequence": "The one advertised submit-enabled covariance capability cannot be submitted by faithfully using the public catalog selection. Other98 capability implementations also advertise inconsistent binding references.",
+      "remediationDirection": "Normalize definition inputs consistently and add an advertised catalog selection to adapter submission roundtrip test.",
+      "resolution": "Author normalized capabilityDefinition inputs through registeredCapabilitySpec. Public catalogue and registered implementation bind the same normalized declaration; all99 consistency checks and the advertised covariance selection roundtrip now pass.",
+      "resolvedLocation": "src/capabilities/catalog.ts:38",
+      "fixedReproduction": "/tmp/orphic-capability-catalog-fixed-repro.json"
+    }
+  ],
+  "checks": {
+    "capabilitySuite": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "guardedChildExecuted": true
+    },
+    "compatibility": {
+      "passed": 32,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "Catalogue PostgreSQL custody test intentionally not enabled; reviewer had no DB slot."
+    },
+    "independentProbe": {
+      "contract": "pilot.capability-independent-probe.v1",
+      "result": "passed",
+      "catalogMethods": 99,
+      "unresolvedProfileRefusals": 98,
+      "envelopeAndGpuTenantRefusals": 11,
+      "leasedIdentityAndPayloadMutationRefusals": 13,
+      "expiredAttemptRefused": true,
+      "actualGuardedChild": {
+        "method": "uncertainty.covariance-propagate",
+        "expectedCovariance": [
+          [
+            36
+          ]
+        ],
+        "actualCovariance": [
+          [
+            36
+          ]
+        ],
+        "standing": "UNADMITTED",
+        "authoritative": false
+      },
+      "databaseUsed": false,
+      "dockerUsed": false,
+      "gpuUsed": false
+    },
+    "typeScript": "passed",
+    "finalCombinedPureAndRuntimeSuite": {
+      "command": "node --import tsx --test --test-concurrency=1 tests/capability-platform.test.ts tests/governed-computation.test.ts tests/governed-compute-api.test.ts tests/catalog-public-request.test.ts tests/covariance-scale.test.ts tests/runtime-rehearsal.test.ts tests/governed-runtime-integration.test.ts tests/node-runtime-cache-isolation.test.ts",
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "allNodeLegacyMethodsRehearsedOnHost": 96,
+      "note": "Existing runtime-image rehearsal entrypoint ran on the host; no actual image, Docker or deployment qualification is claimed.",
+      "log": "/tmp/orphic-capability-independent-final-tests.log"
+    },
+    "independentProbeFinal": {
+      "contract": "pilot.capability-independent-probe.v1",
+      "result": "passed",
+      "catalogMethods": 99,
+      "unresolvedProfileRefusals": 98,
+      "envelopeAndGpuTenantRefusals": 11,
+      "leasedIdentityAndPayloadMutationRefusals": 13,
+      "expiredAttemptRefused": true,
+      "actualGuardedChild": {
+        "method": "uncertainty.covariance-propagate",
+        "expectedCovariance": [
+          [
+            36
+          ]
+        ],
+        "actualCovariance": [
+          [
+            36
+          ]
+        ],
+        "standing": "UNADMITTED",
+        "authoritative": false
+      },
+      "databaseUsed": false,
+      "dockerUsed": false,
+      "gpuUsed": false
+    },
+    "catalogRoundtripFixed": {
+      "result": "resolved-by-author-and-independently-retested",
+      "mismatches": 0,
+      "advertisedDefinitionDigest": "b57e63485151c71d9d8b64c5c7ab0753b62b6a2957382644dcea87c46c19b54f",
+      "implementationDefinitionDigest": "b57e63485151c71d9d8b64c5c7ab0753b62b6a2957382644dcea87c46c19b54f",
+      "adapterError": null,
+      "databaseUsed": false,
+      "dockerUsed": false
+    },
+    "finalTypeScript": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    "finalEslint": {
+      "command": "npx eslint selected source and test files --max-warnings=0",
+      "exitCode": 0
+    },
+    "diffWhitespaceCheck": "passed"
+  },
+  "sourceHashesInitial": {
+    "src/capabilities/execution.ts": "d5ce31063bfd86535087668d007e009c1c7ce2a7f92a36da1934e1aa7f9c4ee2",
+    "src/capabilities/submission.ts": "0035f589709e9930875625359a647471047fde274b155814d95d9a3a1d1c5963",
+    "src/capabilities/gates.ts": "e4778a73620c2a633112ac63b266f2f6b1437c7d156364c2669776df5d023edc",
+    "src/capabilities/runtime-catalog.ts": "990547561ead19fa9f7e55bac0e389f2e6e60793ed87bcfd3f2ee63f6158a77d",
+    "src/capabilities/artifacts.ts": "d976ba2dc6b318834cd108ef0ea02d65c5d3c49eb5987ac7c676c7f9e9a36d99",
+    "src/capabilities/catalog.ts": "dcca3702fe7fd8e155213aec5fa7b53edd6bc62cc1deadaf90ef20624577b89f",
+    "docs/capability-architecture.md": "b96675a1e01bbdd650fe6ca412c4ab5de04ffe0b6e82308cbe76b16272804346",
+    "tests/capability-platform.test.ts": "08834208fcda82fb6743ec1cd10dab5315bb974a242c011027476ebecaa0c606",
+    "src/app/api/pilot/instruments/route.ts": "1de08ac182b993a53aa2227d8a3954d3dc0d85b9a8e3b9a80bdc733463f94404",
+    "src/pilot/governed-compute.ts": "3d8e27c748335d6cc31f619ffb730a333862d0805d13b03171304e77265f7325",
+    "src/pilot/governed-write.ts": "5bafb30939b1c1a3e662298939e2833c2c80c6a4babad71afff24815952e95ed",
+    "src/pilot/runtime-handlers.ts": "8a1ee18bd59a5c9d7e33cfb0baf3192e315cd3a4434e96f5edaf28c7fbea03f1",
+    "src/scaling/worker.ts": "1e45d9a26f794e760fd2294df1e1ffad4334779d47c745c988f9f61db611b563"
+  },
+  "artifactSha256": {
+    "/tmp/orphic-capability-independent-tests.log": "48b9f217c511716bb6212a41bc0db3d2c66a4577a16bd0c404fefbb3427abdaf",
+    "/tmp/orphic-capability-independent-compatibility.log": "7dcc841331a2e911d32ff321ca3d108479b135ca6d6ac5ba61221f019322da9e",
+    "/tmp/orphic-capability-independent-probe.json": "0fa58cd6a0389201ccebbe94c98367b5975a529e64fe066c873fbb9f779a5303",
+    "/tmp/orphic-capability-independent-probe.cjs": "8a3fee87736734d3e2ed1f616db9424979dd0a6ba44653db13e0f9959b288a80",
+    "/tmp/orphic-capability-catalog-mismatch-repro.json": "375bbdade272a73ebf4757570a1dcced10d40f8ae1e9d7ab3cf721b31d7da7bb",
+    "/tmp/orphic-capability-catalog-mismatch-probe.cjs": "3bbf1cf9af8345bf168619216ce42cafc712fe41bb3d92799e411bf88ed9b8ba",
+    "/tmp/orphic-capability-independent-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-capability-catalog-fixed-probe.cjs": "fbfe665fc1d4cceac443b67e179bfe147797be012ad221d033d99bc53ed491b7",
+    "/tmp/orphic-capability-catalog-fixed-probe.log": "a74b4553119b038e7aaae686a267d59ec6f7f1933b7609c56c5eadd2a38391b2",
+    "/tmp/orphic-capability-catalog-fixed-repro.json": "53a298caaba6cd40592b98ea69036815668c256e81cb086f085d355c0936c2e6",
+    "/tmp/orphic-capability-independent-probe-final.json": "0fa58cd6a0389201ccebbe94c98367b5975a529e64fe066c873fbb9f779a5303",
+    "/tmp/orphic-capability-independent-final-tests.log": "a45d2699adb1268995b45ca6a87f37bbf8aa323c713b8493b81d382496cebdeb",
+    "/tmp/orphic-capability-independent-runtime.log": "4c389b635a7de17b29675f9f55416c4cc40f86417dcee18369c10ca19f87ba0c",
+    "/tmp/orphic-capability-independent-final-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-capability-independent-final-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/orphic-capability-c1-fixed-source-sha256.json": "9e4d32962fd2eb87973d649a0ac8b0d6eacdbb14b62531879fc184931b55e3f1"
+  },
+  "architectureFindings": {
+    "existingQueueAndCustodyRemainAuthority": true,
+    "schemaOrGrantChanges": false,
+    "legacyMethodIdentitiesPreserved": 99,
+    "implementedCapabilitiesSubmitEnabled": 1,
+    "unresolvedProfilesRemainRefused": 98,
+    "crossRuntimeEquivalenceClaimed": false,
+    "gpuAuthorizationAdded": false,
+    "physicalAuthorizationAdded": false,
+    "independentValidationClaimed": false,
+    "admissionRemains": "UNADMITTED",
+    "arrayDescriptorsAreNotDecodersOrObjectCustody": true,
+    "completeDurableAttemptHistoryClaimed": false
+  },
+  "remainingQualificationGaps": [
+    "No real database/object-store signed HTTP adapter roundtrip performed by this reviewer.",
+    "Three non-Node legacy implementations not rerun by this review.",
+    "No deployment/image/browser, independent numerical/domain validation, source-rights decision, accelerated runtime or physical authority qualification."
+  ],
+  "verdict": {
+    "specification": "pass-in-independent-source-pure-and-guarded-host-scope",
+    "engineeringQuality": "pass-in-independent-source-pure-and-guarded-host-scope",
+    "openMaterialFindings": 0,
+    "production": "NO-GO"
+  },
+  "deadlineScope": {
+    "executionAttemptAndRetentionHandlerDeadline": "Implemented: remaining-deadline timeout before handler, binding/deadline revalidation after handler and before completion transition.",
+    "durableCommitByDeadline": "Not implemented or promised; existing completion transition has a separate bounded timeout and no database capability deadline field.",
+    "documentation": "docs/capability-architecture.md:48",
+    "findingStatus": "Explicit limitation, not an unresolved defect against the declared execution-attempt scope."
+  },
+  "trustBoundaries": {
+    "assessmentHelpers": "Pure trusted-owner assessment inputs, not signed evidence verification, a durable approval store or a public approval API. Caller-provided digests and distinct validator labels alone do not establish rights or algorithmic independence.",
+    "immutableRequest": "Existing tenant-retained observation loading and content-digest verification at submission; immutable request/source/input/parameter commitments checked at attempts.",
+    "runtimePin": "Existing source catalog and runtime image configuration; bindings do not establish deployed image attestation or cross-runtime equivalence.",
+    "independentGates": "Source rights, support, resource budget, execution, independent validation, domain qualification and retention remain separate. Results remain UNADMITTED; physical action remains external.",
+    "schema": "No new database schema, grants, queue, custody store or approval authority."
+  },
+  "sourceHashesFinal": {
+    "src/capabilities/artifacts.ts": "d976ba2dc6b318834cd108ef0ea02d65c5d3c49eb5987ac7c676c7f9e9a36d99",
+    "src/capabilities/catalog.ts": "53888e2db46075566ebcd065910e3a5938253ad9274d923ddbc9aed1513019cc",
+    "src/capabilities/execution.ts": "d5ce31063bfd86535087668d007e009c1c7ce2a7f92a36da1934e1aa7f9c4ee2",
+    "src/capabilities/gates.ts": "e4778a73620c2a633112ac63b266f2f6b1437c7d156364c2669776df5d023edc",
+    "src/capabilities/runtime-catalog.ts": "990547561ead19fa9f7e55bac0e389f2e6e60793ed87bcfd3f2ee63f6158a77d",
+    "src/capabilities/submission.ts": "0035f589709e9930875625359a647471047fde274b155814d95d9a3a1d1c5963",
+    "src/app/api/pilot/instruments/route.ts": "1de08ac182b993a53aa2227d8a3954d3dc0d85b9a8e3b9a80bdc733463f94404",
+    "src/pilot/governed-compute.ts": "3d8e27c748335d6cc31f619ffb730a333862d0805d13b03171304e77265f7325",
+    "src/pilot/governed-write.ts": "5bafb30939b1c1a3e662298939e2833c2c80c6a4babad71afff24815952e95ed",
+    "src/pilot/runtime-handlers.ts": "8a1ee18bd59a5c9d7e33cfb0baf3192e315cd3a4434e96f5edaf28c7fbea03f1",
+    "src/scaling/worker.ts": "1e45d9a26f794e760fd2294df1e1ffad4334779d47c745c988f9f61db611b563",
+    "docs/capability-architecture.md": "f3ef9729d6b647f1f7760e8040c728e3a6c68396b6d299352f53a01cefefd24d",
+    "tests/capability-platform.test.ts": "889bd0b9750cb822c2ade27b8ebf13f2769a79ba8a8f56d4a965230f5dab47a1"
+  },
+  "frozenSourceMatches": true
+}

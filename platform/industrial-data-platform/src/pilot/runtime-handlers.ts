@@ -16,9 +16,10 @@ import { runTerminableJsonProcess } from "./node-kernel-process"
 import { executeOperationsTransformation, isOperationsTransformation, OPERATIONS_TRANSFORMATIONS, validateOperationsOutput } from "./operations-compute"
 import { parseStrictJson } from "./strict-json"
 import { projectCatalogKernelJob } from "./catalog-request-profile"
+import { projectCapabilityKernelJob } from "../capabilities/execution"
 
 export async function executeTransformation(job: ComputeJob, spec: RegisteredTransformation, signal: AbortSignal): Promise<{ value: unknown; observationIds: string[]; artifactIds: string[] }> {
-  const kernelJob = projectCatalogKernelJob(job)
+  const kernelJob = projectCatalogKernelJob(projectCapabilityKernelJob(job, spec))
   const emitted = spec.runtime === "node"
     ? executeNodeTransformation(kernelJob, spec)
     : await runProcess(command(spec.runtime), kernelJob.payload, signal, spec.runtime === "julia" ? "canonical.v1" : undefined)
@@ -71,7 +72,7 @@ const OUTPUT_DECLARATIONS: Readonly<Record<string, OutputDeclaration>> = {
  * Node handlers pass through the same explicit contract boundary.
  */
 export function validateTransformationOutput(job: ComputeJob, spec: RegisteredTransformation, emitted: unknown): unknown {
-  job = projectCatalogKernelJob(job)
+  job = projectCatalogKernelJob(projectCapabilityKernelJob(job, spec))
   const declaration = OUTPUT_DECLARATIONS[spec.id]
   if (!declaration
     || declaration.version !== spec.version

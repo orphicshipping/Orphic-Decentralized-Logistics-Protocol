@@ -3,6 +3,7 @@ import type { DecisionCase } from "../decision/workflow"
 import type { ComputeJob } from "../scaling/queue"
 import { isOperationsTransformation, operationsInputLineage, OPERATIONS_COMPUTE_CONTRACTS } from "./operations-compute"
 import { CATALOG_INPUT_CONTRACTS, catalogInputLineage, isCatalogInputContract, prepareCatalogInput } from "./catalog-request-profile"
+import { capabilityJobView } from "../capabilities/execution"
 
 export const GOVERNED_COMPUTE_CONTRACTS = {
   ...OPERATIONS_COMPUTE_CONTRACTS,
@@ -86,6 +87,7 @@ export type GovernedComputeJobView = {
   errorCode: string | null
   createdAt: string
   updatedAt: string
+  capability?: NonNullable<ReturnType<typeof capabilityJobView>>
 }
 
 export type RetainedComputeResult = {
@@ -365,6 +367,7 @@ export function governedComputeJobView(job: ComputeJob): GovernedComputeJobView 
   if (!Object.hasOwn(GOVERNED_COMPUTE_CONTRACTS, job.contractId) || !expectedVersion || expectedVersion !== job.contractVersion || job.outputAdmission !== "UNADMITTED") {
     throw new FoundationError("compute-contract", "The compute job is outside the governed API allowlist.", 403)
   }
+  const capability = capabilityJobView(job)
   return {
     contract: "pilot.governed-compute-job.v1",
     id: job.id,
@@ -382,6 +385,7 @@ export function governedComputeJobView(job: ComputeJob): GovernedComputeJobView 
     errorCode: job.errorCode,
     createdAt: job.createdAt,
     updatedAt: job.updatedAt,
+    ...(capability ? { capability } : {}),
   }
 }
 
