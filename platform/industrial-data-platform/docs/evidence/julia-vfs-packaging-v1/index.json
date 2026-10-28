@@ -2,11 +2,6 @@
   "contract": "orphic.julia-vfs-packaging-evidence-index.v1",
   "artifacts": [
     {
-      "path": "Dockerfile.julia.patch",
-      "bytes": 3805,
-      "sha256": "085c439e45aef6ab7663072a3c6a6e3c83c93965f71b1a322d45a283d1d4017a"
-    },
-    {
       "path": "julia-1.13.2-trixie-mirror-index.json",
       "bytes": 3904,
       "sha256": "76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e"
@@ -45,6 +40,11 @@
       "path": "runtime-bundle-tests.log",
       "bytes": 112,
       "sha256": "e3d6f212d5a98488f1159cfa7af463c01794905026450f875bfadb63cb60a490"
+    },
+    {
+      "path": "source-diff.json",
+      "bytes": 4067,
+      "sha256": "22b2bdaa71a754f7098e8c168437c8a969859c190e04b05005b530e16c0e9c41"
     },
     {
       "path": "source-freeze.json",
