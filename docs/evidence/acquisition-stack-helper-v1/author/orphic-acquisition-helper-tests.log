@@ -1,0 +1,14 @@
+✔ fixed control starts disabled, uses only the installed synthetic portfolio and never adds routing or provider authority (130.153394ms)
+✔ catalog selection rejects self-rehashed wrong language/image/source and mismatched installed tuples (98.425608ms)
+✔ checkpoint proof preserves actual captured/verified pairs and refuses forged scope, unsupported completeness and changed upstream digests (50.029735ms)
+✔ actual source bytes, zero/null magnitude and partiality survive extraction; forged outer/attempt identity and missingness refuse (70.780047ms)
+✔ ciphertext/outbox/journal facts need separate bound witnesses and never follow from protected plaintext alone (39.282843ms)
+✔ publication lag retries within the bounded observer, but a published wrong witness fails immediately (56.621729ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1689.643238

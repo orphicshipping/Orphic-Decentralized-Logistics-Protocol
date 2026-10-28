@@ -1,0 +1,16 @@
+{
+  "contract": "orphic.acquisition-helper-source-freeze.v1",
+  "root": "/workspace/orphic-acquisition-stack-helper",
+  "branch": "codex/acquisition-stack-helper",
+  "baseCommit": "59ec5f7ef0b779774b8c61469f14ecfac55e59b1",
+  "files": [
+    {
+      "path": "scripts/local-stack-rehearsal/acquisition.ts",
+      "sha256": "2e9611236bfae0de717246ff511bd054d1068a64ec6b85f226b3bfc525dcf832"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/acquisition.test.ts",
+      "sha256": "22ba8889fd30adadf7a1b0d3f2a207857a00cae5399c8d1c0b894e47577450d6"
+    }
+  ]
+}

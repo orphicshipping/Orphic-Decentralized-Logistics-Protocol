@@ -1,0 +1,18 @@
+{
+  "extends": "/workspace/orphic-acquisition-stack-helper/platform/industrial-data-platform/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false,
+    "types": [
+      "node"
+    ],
+    "typeRoots": [
+      "/workspace/orphic-acquisition-stack-helper/platform/industrial-data-platform/node_modules/@types"
+    ]
+  },
+  "include": [
+    "/workspace/orphic-acquisition-stack-helper/scripts/local-stack-rehearsal/acquisition.ts",
+    "/workspace/orphic-acquisition-stack-helper/scripts/local-stack-rehearsal/acquisition.test.ts"
+  ],
+  "exclude": []
+}

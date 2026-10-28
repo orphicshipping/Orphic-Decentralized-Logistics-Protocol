@@ -1,0 +1,42 @@
+{
+  "contract": "orphic.acquisition-helper-author-verification.v1",
+  "sourceManifest": {
+    "path": "/tmp/orphic-acquisition-helper-freeze.json",
+    "sha256": "66714af5da40f3c96320258de2f4f84fcea30bcd06e0f1f9dcf83783e5b19a4e"
+  },
+  "checks": {
+    "pure": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "strictHelperTypeScript": "PASS",
+    "backendTypeScript": "PASS",
+    "focusedEslintMaxWarnings0": "PASS",
+    "eslintEnvironmentNote": "React detection warning because lint runs from harness root without root react package; zero lint diagnostics.",
+    "gitDiffCheck": "PASS"
+  },
+  "scope": "Pure helper construction only. No actual browser/controller/PG/S3/Docker/network execution. No production/scientific/source-rights/physical authority qualification. Protected history exposes lease-token hash, not worker process owner.",
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-acquisition-helper-tests.log",
+      "sha256": "0b5e4d379658434817fc2c454d3cb884b71f4d3789d087af479f81a223127b14"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-helper-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-helper-backend-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-helper-eslint.log",
+      "sha256": "272e4c2b0e16e307699713ad6b529510bfa6a765ef48eba689f6f501a403e27f"
+    },
+    {
+      "path": "/tmp/orphic-acquisition-helper-tsconfig.json",
+      "sha256": "55db3cbd794bc201b6338063c34c9c909a8ec33dd394d2a4b1df61579e0359eb"
+    }
+  ]
+}

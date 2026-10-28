@@ -1,0 +1,59 @@
+{
+  "contract": "orphic.acquisition-helper-evidence-retention.v1",
+  "sourceFreezeSha256": "66714af5da40f3c96320258de2f4f84fcea30bcd06e0f1f9dcf83783e5b19a4e",
+  "sourceFiles": [
+    {
+      "path": "scripts/local-stack-rehearsal/acquisition.ts",
+      "sha256": "2e9611236bfae0de717246ff511bd054d1068a64ec6b85f226b3bfc525dcf832"
+    },
+    {
+      "path": "scripts/local-stack-rehearsal/acquisition.test.ts",
+      "sha256": "22ba8889fd30adadf7a1b0d3f2a207857a00cae5399c8d1c0b894e47577450d6"
+    }
+  ],
+  "scope": "Pure helper construction only. No actual browser/controller/PG/S3/Docker/network execution. No production/scientific/source-rights/physical authority qualification. Protected history exposes lease-token hash, not worker process owner.",
+  "artifacts": [
+    {
+      "retainedPath": "docs/evidence/acquisition-stack-helper-v1/author/orphic-acquisition-helper-freeze.json",
+      "originalPath": "/tmp/orphic-acquisition-helper-freeze.json",
+      "sha256": "66714af5da40f3c96320258de2f4f84fcea30bcd06e0f1f9dcf83783e5b19a4e",
+      "bytes": 563
+    },
+    {
+      "retainedPath": "docs/evidence/acquisition-stack-helper-v1/author/orphic-acquisition-helper-author-verification.json",
+      "originalPath": "/tmp/orphic-acquisition-helper-author-verification.json",
+      "sha256": "358bc96f1e03405260e12544694280f87ed8a8e7603c6a40ba99cbcc438a6e2d",
+      "bytes": 1663
+    },
+    {
+      "retainedPath": "docs/evidence/acquisition-stack-helper-v1/author/orphic-acquisition-helper-tests.log",
+      "originalPath": "/tmp/orphic-acquisition-helper-tests.log",
+      "sha256": "0b5e4d379658434817fc2c454d3cb884b71f4d3789d087af479f81a223127b14",
+      "bytes": 923
+    },
+    {
+      "retainedPath": "docs/evidence/acquisition-stack-helper-v1/author/orphic-acquisition-helper-tsc.log",
+      "originalPath": "/tmp/orphic-acquisition-helper-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "retainedPath": "docs/evidence/acquisition-stack-helper-v1/author/orphic-acquisition-helper-backend-tsc.log",
+      "originalPath": "/tmp/orphic-acquisition-helper-backend-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "retainedPath": "docs/evidence/acquisition-stack-helper-v1/author/orphic-acquisition-helper-eslint.log",
+      "originalPath": "/tmp/orphic-acquisition-helper-eslint.log",
+      "sha256": "272e4c2b0e16e307699713ad6b529510bfa6a765ef48eba689f6f501a403e27f",
+      "bytes": 161
+    },
+    {
+      "retainedPath": "docs/evidence/acquisition-stack-helper-v1/author/orphic-acquisition-helper-tsconfig.json",
+      "originalPath": "/tmp/orphic-acquisition-helper-tsconfig.json",
+      "sha256": "55db3cbd794bc201b6338063c34c9c909a8ec33dd394d2a4b1df61579e0359eb",
+      "bytes": 579
+    }
+  ]
+}
