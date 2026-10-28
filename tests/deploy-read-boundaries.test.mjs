@@ -105,7 +105,8 @@ test('fixture application is fenced before dispatch and its policy requires expl
   assert.ok(declaration);
   const code=ts.transpileModule(declaration.getText(source).replace(/^export\s+/,''),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
   const enabled=vm.runInNewContext(`${code};fixtureDeskEnabled`,{process:{env:{}}});
+  const allowed=new Set(['development/undefined/true','development/false/true','test/undefined/true','test/false/true']);
   for(const mode of [undefined,'production','development','test','invalid'])for(const pilot of [undefined,'false','true'])for(const optIn of [undefined,'false','true']){
-    assert.equal(enabled({NODE_ENV:mode,PILOT_DEPLOYMENT:pilot,ORPHIC_FIXTURE_API:optIn}),(mode==='development'||mode==='test')&&pilot!=='true'&&optIn==='true',`${mode}/${pilot}/${optIn}`);
+    assert.equal(enabled({NODE_ENV:mode,PILOT_DEPLOYMENT:pilot,ORPHIC_FIXTURE_API:optIn}),allowed.has(`${mode}/${pilot}/${optIn}`),`${mode}/${pilot}/${optIn}`);
   }
 });
