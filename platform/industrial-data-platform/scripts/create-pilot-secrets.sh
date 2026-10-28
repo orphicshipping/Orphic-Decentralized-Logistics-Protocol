@@ -3,9 +3,9 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 secret_dir="${1:-${repo_root}/deploy/pilot/secrets}"
-mkdir -p "${secret_dir}"
-chmod 700 "${secret_dir}"
 umask 077
+# Refuse every unsafe existing destination before creating any key bytes.
+secret_dir="$(node "${repo_root}/scripts/prepare-pilot-secret-files.mjs" preflight "${secret_dir}")"
 
 # OAuth2 Proxy reads the cookie file as bytes without trimming line endings.
 # Preserve valid existing raw or URL-safe-base64 keys; never silently rotate a
@@ -51,9 +51,7 @@ fi
 write_secret() {
   local name="$1"
   local value="$2"
-  if [[ ! -e "${secret_dir}/${name}" ]]; then
-    printf '%s' "${value}" > "${secret_dir}/${name}"
-  fi
+  printf '%s' "${value}" | node "${repo_root}/scripts/prepare-pilot-secret-files.mjs" publish "${secret_dir}" "${name}"
 }
 
 random_hex() {
@@ -74,6 +72,7 @@ write_secret minio_root_user "root$(random_hex 8)"
 write_secret minio_root_password "$(random_hex 32)"
 write_secret object_access_key "pilot$(random_hex 10)"
 write_secret object_secret_key "$(random_hex 32)"
+node "${repo_root}/scripts/prepare-local-object-identity.mjs" "${secret_dir}" "${PILOT_OBJECT_BUCKET:-pilot-evidence}" >/dev/null
 write_secret restore_object_access_key "restore$(random_hex 10)"
 write_secret restore_object_secret_key "$(random_hex 32)"
 write_secret object_encryption_key "$(openssl rand -base64 32 | tr -d '\n')"
@@ -85,20 +84,15 @@ if [[ ! -e "${secret_dir}/twin_oidc_client_secret" ]]; then
     printf 'PILOT_TWIN_OIDC_CLIENT_SECRET_FILE must name the readable secret issued for the twin OIDC client.\n' >&2
     exit 1
   fi
-  cp "${oidc_client_secret_source}" "${secret_dir}/twin_oidc_client_secret"
+  node "${repo_root}/scripts/prepare-pilot-secret-files.mjs" publish "${secret_dir}" twin_oidc_client_secret < "${oidc_client_secret_source}"
 fi
 
-write_secret postgres_admin_url "postgresql://pilot_admin:$(cat "${secret_dir}/postgres_admin_password")@postgres:5432/pilot"
-for runtime in "${worker_runtimes[@]}"; do
-  write_secret "postgres_worker_${runtime}_url" "postgresql://pilot_worker_${runtime}:$(cat "${secret_dir}/postgres_worker_${runtime}_password")@postgres:5432/pilot"
+for role in admin worker_node worker_python worker_rust worker_julia publisher api metrics reviewer; do
+  write_secret "postgres_${role}_url" "$(node "${repo_root}/scripts/prepare-pilot-secret-files.mjs" database-url "${secret_dir}" "${role}")"
 done
-write_secret postgres_publisher_url "postgresql://pilot_publisher:$(cat "${secret_dir}/postgres_publisher_password")@postgres:5432/pilot"
-write_secret postgres_api_url "postgresql://pilot_api:$(cat "${secret_dir}/postgres_api_password")@postgres:5432/pilot"
-write_secret postgres_metrics_url "postgresql://pilot_metrics:$(cat "${secret_dir}/postgres_metrics_password")@postgres:5432/pilot"
-write_secret postgres_reviewer_url "postgresql://pilot_reviewer:$(cat "${secret_dir}/postgres_reviewer_password")@postgres:5432/pilot"
 
 # Docker Compose implements local file-backed secrets as bind mounts, so the
 # non-root runtime UID must be able to read the mounted file. The 0700 parent
 # directory keeps these files inaccessible to other host users.
-find "${secret_dir}" -type f -exec chmod 644 {} +
+node "${repo_root}/scripts/prepare-pilot-secret-files.mjs" permissions "${secret_dir}"
 printf 'Created missing pilot secret files in %s. Existing files were preserved.\n' "${secret_dir}"

@@ -22,6 +22,7 @@
     "pilot:install": "node --import tsx scripts/install-pilot.ts",
     "pilot:benchmark": "node --import tsx scripts/benchmark-pilot.ts",
     "pilot:images": "bash scripts/build-pilot-images.sh",
+    "pilot:compose": "node --import tsx scripts/pilot-compose.ts",
     "pilot:backup": "bash scripts/pilot-backup.sh",
     "pilot:restore": "bash scripts/pilot-restore-rehearsal.sh",
     "pilot:verify-isolation": "bash scripts/verify-pilot-isolation.sh",

@@ -10,7 +10,7 @@ const COMPONENT_TYPES = new Set([
   "device", "device-driver", "firmware", "file", "machine-learning-model", "data", "cryptographic-asset",
 ])
 
-export type ImageScanExpectation = { imageId: string; osFamily: "debian" | "alpine"; architecture: "amd64" }
+export type ImageScanExpectation = { imageId: string; osFamily: "debian" | "alpine"; osVersion: string; architecture: "amd64" }
 export type VerifiedImageScanReports = {
   high: number; critical: number; vulnerabilityIds: string[]
   coverage: { osResults: number; languageResults: number; sbomComponents: number }
@@ -42,6 +42,7 @@ function text(value: unknown, field: string, maximum = 4096): string {
  */
 export function verifyImageScanReports(vulnerability: unknown, sbom: unknown, expected: ImageScanExpectation): VerifiedImageScanReports {
   if (!expected || typeof expected.imageId !== "string" || !IMAGE_ID.test(expected.imageId) || expected.imageId === `sha256:${"0".repeat(64)}` || !["debian", "alpine"].includes(expected.osFamily) || expected.architecture !== "amd64") invalid("expected image or platform")
+  if (typeof expected.osVersion !== "string" || !/^\d{1,3}(?:\.\d{1,3}){0,2}$/.test(expected.osVersion)) invalid("expected OS version")
   const report = object(vulnerability, "vulnerability report")
   if (report.SchemaVersion !== 2 || report.ArtifactType !== "container_image") invalid("vulnerability schema or artifact type")
   if (report.ArtifactName !== expected.imageId) invalid("vulnerability artifact identity")
@@ -51,7 +52,8 @@ export function verifyImageScanReports(vulnerability: unknown, sbom: unknown, ex
   if (config.os !== "linux" || config.architecture !== expected.architecture) invalid("image platform")
   const os = object(metadata.OS, "operating system")
   if (os.Family !== expected.osFamily) invalid("operating system family")
-  text(os.Name, "operating system name")
+  if (text(os.Name, "operating system name") !== expected.osVersion) invalid("operating system version")
+  if (Object.hasOwn(os, "EOSL") && os.EOSL !== false) invalid("end-of-life or ambiguous operating-system support")
 
   let high = 0, critical = 0, osResults = 0, languageResults = 0, vulnerabilityCount = 0
   const vulnerabilityIds = new Set<string>()
@@ -86,7 +88,7 @@ export function verifyImageScanReports(vulnerability: unknown, sbom: unknown, ex
   if (!osResults) invalid("missing OS package coverage")
 
   const bom = object(sbom, "SBOM")
-  if (bom.bomFormat !== "CycloneDX" || !["1.4", "1.5", "1.6"].includes(text(bom.specVersion, "SBOM spec version", 16))) invalid("SBOM format or supported spec")
+  if (bom.bomFormat !== "CycloneDX" || !["1.4", "1.5", "1.6", "1.7"].includes(text(bom.specVersion, "SBOM spec version", 16))) invalid("SBOM format or supported spec")
   const container = object(object(bom.metadata, "SBOM metadata").component, "SBOM image component")
   if (container.type !== "container" || container.name !== expected.imageId) invalid("SBOM container identity")
   let imageProperties = 0

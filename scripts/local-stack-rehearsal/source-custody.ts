@@ -12,6 +12,8 @@ const applicationModules = {
   rehearsal: 'src/pilot/rehearsal.ts',
   fixtures: 'tests/catalog-public-fixture.ts',
   releaseImages: 'src/pilot/release-readiness.ts',
+  releaseInventory: 'src/pilot/release-inventory.ts',
+  releaseLock: 'src/pilot/release-lock-file.ts',
 } as const;
 type ModuleKind = keyof typeof applicationModules;
 type ImageSource = { contract: string; source: { commit: string; dirty: boolean } };
@@ -41,7 +43,7 @@ function moduleFile(application: Checkout, kind: ModuleKind): string {
  * Every executable application helper comes from the clean image-source tree;
  * no image is rebound to a later test-only commit. */
 export function captureRehearsalSource(harnessRoot: string, applicationRoot: string, lock: ImageSource): RehearsalSourceCustody {
-  assert.equal(lock.contract, 'pilot.image-lock.v2', 'The complete seven-image lock contract is required.'); assert.equal(lock.source.dirty, false);
+  assert.equal(lock.contract, 'pilot.image-lock.v3', 'The complete eleven-role image lock contract is required.'); assert.equal(lock.source.dirty, false);
   const harness = checkout(harnessRoot), application = checkout(applicationRoot);
   assert.equal(harness.commonDirectory, application.commonDirectory, 'Rehearsal and application must belong to the same repository.');
   assert.equal(application.commit, lock.source.commit, 'The selected application must match the original image-source commit.');

@@ -3,23 +3,16 @@ import path from "node:path"
 import { captureCleanReleaseSource, assertReleaseSourceUnchanged } from "../src/pilot/release-source"
 import { publishReleaseEvidence } from "../src/pilot/release-artifacts"
 import { runLocalDocker, assertLocalReleaseImages } from "../src/pilot/local-docker"
-import { parseStrictJson } from "../src/pilot/strict-json"
+import { readCompleteReleaseLock } from "../src/pilot/release-lock-file"
 
 import type { RuntimeKind } from "../src/scaling/contracts"
-
-type ImageLock = {
-  contract: string
-  release: string
-  source: { commit: string; dirty: boolean }
-  images: Record<"app" | "twin" | "gateway" | RuntimeKind, string>
-}
 
 function main(): void {
   const root = process.cwd()
   const lockPath = path.join(root, "deploy/pilot/image-lock.json")
   const source = captureCleanReleaseSource(root), head = source.commit
-  const originalLock = fs.readFileSync(lockPath, "utf8"), lock = parseStrictJson(originalLock) as ImageLock
-  if (lock.contract !== "pilot.image-lock.v2" || lock.source.dirty !== false || lock.source.commit !== head) {
+  const { lock } = readCompleteReleaseLock(root), originalLock = fs.readFileSync(lockPath, "utf8")
+  if (lock.source.dirty !== false || lock.source.commit !== head) {
     throw new Error("Runtime image rehearsal requires a clean current-commit image lock.")
   }
   const lockedImages = assertLocalReleaseImages(lock.images)

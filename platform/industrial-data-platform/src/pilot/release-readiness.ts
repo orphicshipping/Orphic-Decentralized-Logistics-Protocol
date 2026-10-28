@@ -1,23 +1,27 @@
 /** Engineering preflight only; this result never grants production authority. */
-export const RELEASE_IMAGE_NAMES = ["app", "node", "python", "rust", "julia", "twin", "gateway"] as const
-export type ReleaseImageName = typeof RELEASE_IMAGE_NAMES[number]
-const SHA = /^sha256:[a-f0-9]{64}$/
-export function immutableReleaseImageIds(value: unknown): Record<ReleaseImageName, string> {
-  if (value === null || typeof value !== "object" || Array.isArray(value)) throw new Error("Missing immutable release image table.")
-  const images = value as Record<string, unknown>, result = Object.create(null) as Record<ReleaseImageName, string>
-  for (const name of RELEASE_IMAGE_NAMES) {
-    const image = images[name]
-    if (typeof image !== "string" || !SHA.test(image) || image === `sha256:${"0".repeat(64)}`) throw new Error(`Invalid immutable release image ID: ${name}`)
-    result[name] = image
-  }
-  return result
+import { RELEASE_IMAGE_ENV, RELEASE_IMAGE_NAMES, RELEASE_LOCK_CONTRACT, RELEASE_SERVICES, immutableReleaseImageIds } from "./release-image-map"
+import { validateCompleteReleaseLock } from "./release-inventory"
+export * from "./release-image-map"
+
+/** One producer for every default and inactive-profile image binding. */
+export function renderReleaseOverlay(value: unknown): string {
+  const images = immutableReleaseImageIds(value)
+  return `services:\n${Object.entries(RELEASE_SERVICES).map(([service, role]) => `  ${service}: { image: "${images[role]}", build: null }`).join("\n")}\n`
 }
-export const RELEASE_SERVICES: Record<string, ReleaseImageName> = {
-  app: "app", reviewer: "app", "worker-node": "node", "kernel-node": "node",
-  "worker-python": "python", "kernel-python": "python", "worker-rust": "rust", "kernel-rust": "rust",
-  "worker-julia": "julia", "kernel-julia": "julia", twin: "twin", "twin-auth": "gateway", outbox: "node", install: "node",
-  "workflow-controller": "node", "acquisition-controller": "node", "minio-init": "node", "kernel-socket-init": "node", "journal-init": "node",
-  "object-backup": "node", "journal-backup": "node", "object-restore": "node", "r2-verify": "node",
+
+export function renderReleaseImageEnvironment(value: unknown): string {
+  const images = immutableReleaseImageIds(value)
+  return `${RELEASE_IMAGE_NAMES.map(role => `${RELEASE_IMAGE_ENV[role]}=${images[role]}`).join("\n")}\n`
+}
+export function verifyReleaseImageEnvironment(source: string, value: unknown): void {
+  const images = immutableReleaseImageIds(value), found: Record<string, string> = Object.create(null)
+  if (Buffer.byteLength(source) > 16_384) throw new Error("Image environment exceeds its bound.")
+  for (const line of source.replaceAll("\r\n", "\n").trimEnd().split("\n")) {
+    const match = /^([A-Z][A-Z0-9_]*)=(sha256:[a-f0-9]{64})$/.exec(line)
+    if (!match || !Object.values(RELEASE_IMAGE_ENV).includes(match[1]) || Object.hasOwn(found, match[1])) throw new Error("Invalid or duplicate image environment binding.")
+    found[match[1]] = match[2]
+  }
+  for (const role of RELEASE_IMAGE_NAMES) if (found[RELEASE_IMAGE_ENV[role]] !== images[role]) throw new Error(`Image environment mismatch: ${role}.`)
 }
 
 /** Parse only the overlay emitted by build-pilot-images.sh. Ambiguous YAML,
@@ -43,16 +47,17 @@ export function assessReleaseReadiness(input: {
   const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value)
   const lock = object(input.lock) ? input.lock : null
   if (!lock) issues.push("IMAGE_LOCK_MISSING_OR_INVALID")
-  if (lock && lock.contract !== "pilot.image-lock.v2") issues.push("IMAGE_LOCK_CONTRACT_INVALID")
+  if (lock && lock.contract !== RELEASE_LOCK_CONTRACT) issues.push("IMAGE_LOCK_CONTRACT_INVALID")
   if (!/^[a-f0-9]{40}$/.test(input.head)) issues.push("SOURCE_HEAD_INVALID")
   if (input.dirty) issues.push("SOURCE_WORKTREE_DIRTY")
   const source = lock && object(lock.source) ? lock.source : null
   if (!source || source.commit !== input.head || source.dirty !== false) issues.push("IMAGE_LOCK_NOT_CLEAN_CURRENT_SOURCE")
+  if (lock) { try { validateCompleteReleaseLock(lock) } catch { issues.push("IMAGE_LOCK_INVENTORY_INVALID") } }
   const images = lock && object(lock.images) ? lock.images : null
   const available = new Set(input.availableImages)
   for (const name of RELEASE_IMAGE_NAMES) {
     const image = images?.[name]
-    if (typeof image !== "string" || !SHA.test(image) || image === `sha256:${"0".repeat(64)}`) issues.push(`IMAGE_ID_INVALID:${name}`)
+    if (typeof image !== "string" || !/^sha256:[a-f0-9]{64}$/.test(image) || image === `sha256:${"0".repeat(64)}`) issues.push(`IMAGE_ID_INVALID:${name}`)
     else if (!available.has(image)) issues.push(`IMAGE_NOT_AVAILABLE:${name}`)
   }
   for (const [service, name] of Object.entries(RELEASE_SERVICES)) {

@@ -5,6 +5,9 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_root}"
 compose_file="${repo_root}/deploy/pilot/compose.yml"
 unset DOCKER_HOST DOCKER_CONTEXT DOCKER_TLS DOCKER_TLS_VERIFY DOCKER_CERT_PATH
+unset COMPOSE_FILE COMPOSE_ENV_FILES COMPOSE_PROJECT_NAME COMPOSE_PATH_SEPARATOR
+export COMPOSE_PROFILES=""
+export DOCKER_DEFAULT_PLATFORM=linux/amd64
 docker() { command docker --host=unix:///var/run/docker.sock "$@"; }
 # Preserve the caller's registry identity and managed proxy configuration.
 # When unset, Docker already selects its normal per-user configuration.
@@ -35,6 +38,15 @@ if [[ -n "${HTTP_PROXY:-}" ]]; then HTTP_PROXY="$(normalize_build_proxy "${HTTP_
 if [[ -n "${HTTPS_PROXY:-}" ]]; then HTTPS_PROXY="$(normalize_build_proxy "${HTTPS_PROXY}")"; export HTTPS_PROXY; fi
 PILOT_BUILD_SOURCE_COMMIT="$(node --import tsx -e 'import { captureCleanReleaseSource } from "./src/pilot/release-source.ts"; process.stdout.write(captureCleanReleaseSource(process.cwd()).commit)')"
 export PILOT_BUILD_SOURCE_COMMIT
+build_image_environment="$(node --import tsx scripts/release-build-plan.ts image-environment)"
+mapfile -t build_image_bindings <<< "${build_image_environment}"
+if (( ${#build_image_bindings[@]} != 8 )); then
+  printf 'The verified build image environment is incomplete.\n' >&2
+  exit 2
+fi
+# Export every validated default too: Compose's implicit .env file cannot
+# silently replace a build input that was absent from the parent shell.
+for binding in "${build_image_bindings[@]}"; do export "${binding}"; done
 revision="${PILOT_BUILD_SOURCE_COMMIT:0:12}"
 release="${PILOT_RELEASE:-${revision}}"
 if ! [[ "${release}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$ ]] || [[ "${release}" == *..* ]]; then
@@ -45,6 +57,9 @@ placeholder="sha256:$(printf '0%.0s' {1..64})"
 export PILOT_RELEASE="${release}"
 # Build only our named local gateway tag; deployment consumes its emitted ID.
 export PILOT_TWIN_AUTH_IMAGE="idp-pilot-gateway:${release}"
+export PILOT_POSTGRES_IMAGE="idp-pilot-postgres:${release}"
+export PILOT_OBJECT_SERVER_IMAGE="idp-pilot-object:${release}"
+export PILOT_METRICS_IMAGE="idp-pilot-metrics:${release}"
 export PILOT_OIDC_ISSUER="${PILOT_OIDC_ISSUER:-https://identity.invalid/}"
 export PILOT_OIDC_AUDIENCE="${PILOT_OIDC_AUDIENCE:-pilot-build}"
 export PILOT_OIDC_JWKS_URL="${PILOT_OIDC_JWKS_URL:-https://identity.invalid/.well-known/jwks.json}"
@@ -57,6 +72,21 @@ export PILOT_NODE_IMAGE_DIGEST="${placeholder}"
 export PILOT_PYTHON_IMAGE_DIGEST="${placeholder}"
 export PILOT_RUST_IMAGE_DIGEST="${placeholder}"
 export PILOT_JULIA_IMAGE_DIGEST="${placeholder}"
+# The SDK is verified byte-for-byte before Compose is allowed to consume it.
+# Its cache lives outside Git; no host compiler or arbitrary tool directory is
+# accepted as the source of the pinned gosu build.
+sdk_receipt="$(python3 deploy/pilot/services/ensure-go-sdk.py)"
+PILOT_GOSU_GO_SDK_CONTEXT="$(node -e 'const x=JSON.parse(process.argv[1]); if(typeof x.contextPath!=="string" || !require("node:path").isAbsolute(x.contextPath))process.exit(2);process.stdout.write(x.contextPath)' "${sdk_receipt}")"
+export PILOT_GOSU_GO_SDK_CONTEXT
+compiler_receipt="$(python3 deploy/pilot/services/ensure-health-compiler.py)"
+PILOT_HEALTH_COMPILER_CONTEXT="$(node -e 'const x=JSON.parse(process.argv[1]); if(typeof x.contextPath!=="string" || !require("node:path").isAbsolute(x.contextPath))process.exit(2);process.stdout.write(x.contextPath)' "${compiler_receipt}")"
+export PILOT_HEALTH_COMPILER_CONTEXT
+seaweed_receipt="$(python3 deploy/pilot/services/ensure-seaweed-build.py)"
+PILOT_SEAWEED_BUILD_CONTEXT="$(node -e 'const x=JSON.parse(process.argv[1]); if(typeof x.contextPath!=="string" || !require("node:path").isAbsolute(x.contextPath))process.exit(2);process.stdout.write(x.contextPath)' "${seaweed_receipt}")"
+export PILOT_SEAWEED_BUILD_CONTEXT
+gateway_receipt="$(python3 deploy/pilot/gateway/ensure-gateway-build.py)"
+PILOT_GATEWAY_BUILD_CONTEXT="$(node -e 'const x=JSON.parse(process.argv[1]); if(typeof x.contextPath!=="string" || !require("node:path").isAbsolute(x.contextPath))process.exit(2);process.stdout.write(x.contextPath)' "${gateway_receipt}")"
+export PILOT_GATEWAY_BUILD_CONTEXT
 build_attempts="${PILOT_BUILD_ATTEMPTS:-3}"
 retry_seconds="${PILOT_BUILD_RETRY_SECONDS:-5}"
 if ! [[ "${build_attempts}" =~ ^[1-9][0-9]*$ ]] || (( build_attempts > 10 )); then
@@ -68,7 +98,12 @@ if ! [[ "${retry_seconds}" =~ ^[0-9]+$ ]] || (( retry_seconds > 60 )); then
   exit 2
 fi
 
-for service in app worker-node worker-python worker-rust worker-julia twin twin-auth; do
+mapfile -t build_services < <(node --import tsx scripts/release-build-plan.ts services)
+if (( ${#build_services[@]} != 10 )); then
+  printf 'The complete internal image build plan is missing.\n' >&2
+  exit 2
+fi
+for service in "${build_services[@]}"; do
   built=false
   for (( attempt=1; attempt<=build_attempts; attempt+=1 )); do
     if docker compose -f "${compose_file}" build "${service}"; then
@@ -84,52 +119,12 @@ for service in app worker-node worker-python worker-rust worker-julia twin twin-
     printf 'Build %s failed after %d attempts.\n' "${service}" "${build_attempts}" >&2
     exit 1
   fi
-  if [[ "${PILOT_PRUNE_BUILD_CACHE:-false}" == "true" ]]; then
-    docker builder prune --force --all >/dev/null
-  fi
 done
 
-app="$(docker image inspect --format '{{.Id}}' "idp-pilot-app:${release}")"
-node="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-node:${release}")"
-python="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-python:${release}")"
-rust="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-rust:${release}")"
-julia="$(docker image inspect --format '{{.Id}}' "idp-pilot-worker-julia:${release}")"
-twin="$(docker image inspect --format '{{.Id}}' "orphic-real-time-twin:${release}")"
-gateway="$(docker image inspect --format '{{.Id}}' "idp-pilot-gateway:${release}")"
-
-cat > "${repo_root}/deploy/pilot/.image-digests.env" <<EOF
-PILOT_APP_IMAGE_DIGEST=${app}
-PILOT_NODE_IMAGE_DIGEST=${node}
-PILOT_PYTHON_IMAGE_DIGEST=${python}
-PILOT_RUST_IMAGE_DIGEST=${rust}
-PILOT_JULIA_IMAGE_DIGEST=${julia}
-PILOT_TWIN_IMAGE_DIGEST=${twin}
-PILOT_TWIN_AUTH_IMAGE=${gateway}
-EOF
-
-node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}" "${app}" "${node}" "${python}" "${rust}" "${julia}" "${twin}" "${gateway}"
-cat > "${repo_root}/deploy/pilot/compose.images.yml" <<EOF
-services:
-  app: { image: "${app}", build: null }
-  reviewer: { image: "${app}" }
-  worker-node: { image: "${node}", build: null }
-  kernel-node: { image: "${node}" }
-  worker-python: { image: "${python}", build: null }
-  kernel-python: { image: "${python}" }
-  worker-rust: { image: "${rust}", build: null }
-  kernel-rust: { image: "${rust}" }
-  worker-julia: { image: "${julia}", build: null }
-  kernel-julia: { image: "${julia}" }
-  twin: { image: "${twin}", build: null }
-  twin-auth: { image: "${gateway}", build: null }
-  outbox: { image: "${node}", build: null }
-  install: { image: "${node}", build: null }
-  minio-init: { image: "${node}" }
-  kernel-socket-init: { image: "${node}" }
-  journal-init: { image: "${node}" }
-  object-backup: { image: "${node}" }
-  journal-backup: { image: "${node}" }
-  object-restore: { image: "${node}" }
-  r2-verify: { image: "${node}" }
-EOF
-printf 'Built release %s. Source deploy/pilot/.image-digests.env before installation.\n' "${release}"
+vendor_reference="$(node --import tsx scripts/release-build-plan.ts vendor-reference)"
+docker pull --platform linux/amd64 "${vendor_reference}"
+# One producer publishes all images, every inactive-profile alias and the
+# generated environment. The lock is committed last; launch preflight refuses
+# any interrupted or mixed set. It rechecks clean source after the final build.
+node --import tsx "${repo_root}/scripts/write-image-lock.ts" "${release}"
+printf 'Built complete release %s. Run scripts/pilot-compose.ts with an explicit local project.\n' "${release}"

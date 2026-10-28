@@ -5,6 +5,8 @@ import os from "node:os"
 import path from "node:path"
 import test from "node:test"
 import { fileURLToPath } from "node:url"
+import { createCompleteReleaseLock, RELEASE_CONFIGURATION_FILES } from "../src/pilot/release-inventory"
+import { RELEASE_IMAGE_NAMES } from "../src/pilot/release-image-map"
 
 const sourceRoot = fileURLToPath(new URL("../", import.meta.url))
 const loader = fs.realpathSync(path.join(sourceRoot, "node_modules/tsx/dist/loader.mjs"))
@@ -12,6 +14,7 @@ const retainedInputs = [
   "package.json", "tsconfig.json", "scripts/rehearse-pilot-images.ts",
   "src/pilot/release-readiness.ts", "src/pilot/release-source.ts", "src/pilot/release-artifacts.ts",
   "src/pilot/local-docker.ts", "src/pilot/strict-json.ts", "src/scaling/contracts.ts",
+  "src/pilot/release-lock-file.ts", "src/pilot/release-image-map.ts", "src/pilot/release-inventory.ts", "src/foundation/canonical.ts",
 ]
 
 function fixture() {
@@ -28,9 +31,8 @@ function fixture() {
     fs.copyFileSync(path.join(sourceRoot, relative), target)
   }
   git("add", "."); git("commit", "--no-gpg-sign", "-m", "Retain actual runtime qualification CLI and host helpers")
-  const names = ["app", "node", "python", "rust", "julia", "twin", "gateway"]
-  const images = Object.fromEntries(names.map((name, index) => [name, `sha256:${String(index + 1).repeat(64)}`]))
-  const lock = { contract: "pilot.image-lock.v2", release: "local-boundary", source: { commit: git("rev-parse", "HEAD"), dirty: false }, images }
+  const images = Object.fromEntries(RELEASE_IMAGE_NAMES.map((name, index) => [name, `sha256:${(index + 1).toString(16).padStart(64, "0")}`]))
+  const lock = createCompleteReleaseLock({ release: "local-boundary", commit: git("rev-parse", "HEAD"), images, configurationFiles: Object.fromEntries(RELEASE_CONFIGURATION_FILES.map(file => [file, "d".repeat(64)])) })
   const lockFile = path.join(root, "deploy/pilot/image-lock.json"); fs.mkdirSync(path.dirname(lockFile), { recursive: true })
   const marker = path.join(directory, "docker-calls.jsonl"), output = path.join(directory, "receipt.json")
   // This executable only records arguments and synthetic inspection replies.
@@ -54,13 +56,15 @@ const image=args[args.length-1];console.log(image===process.env.RUNTIME_LOCK_MIS
   return { directory, root, lock, marker, output, run, calls, close: () => fs.rmSync(directory, { recursive: true, force: true }) }
 }
 
-test("the actual runtime CLI rejects mutable, option and incomplete seventh-image IDs before any Docker invocation", () => {
+test("the actual runtime CLI rejects mutable, option and incomplete infrastructure IDs before any Docker invocation", () => {
   const cases: Array<[string, (images: Record<string, string>) => void]> = [
     ["mutable worker", images => { images.node = "node:latest" }],
     ["Docker option injection", images => { images.node = "--privileged" }],
     ["mutable gateway", images => { images.gateway = "gateway:latest" }],
     ["missing gateway", images => { delete images.gateway }],
     ["zero gateway", images => { images.gateway = `sha256:${"0".repeat(64)}` }],
+    ["missing object store", images => { delete images.object }],
+    ["mutable postgres", images => { images.postgres = "postgres:latest" }],
   ]
   for (const [name, mutate] of cases) {
     const f = fixture()
@@ -69,22 +73,22 @@ test("the actual runtime CLI rejects mutable, option and incomplete seventh-imag
       const result = f.run()
       assert.equal(result.error, undefined, name)
       assert.notEqual(result.status, 0, name)
-      assert.match(result.stderr, /Invalid immutable release image ID:/, name)
+      assert.match(result.stderr, /Invalid immutable release image ID:|Unexpected or missing release image role/, name)
       assert.deepEqual(f.calls(), [], `${name} must be refused before inspection or execution.`)
       assert.equal(fs.existsSync(f.output), false, "Invalid locks must not produce passed runtime receipts.")
     } finally { f.close() }
   }
 })
 
-test("all seven physical IDs are inspected locally before any runtime run, and a gateway mismatch blocks publication", () => {
+test("all physical IDs are inspected locally before any runtime run, and an infrastructure mismatch blocks publication", () => {
   const f = fixture()
   try {
-    const result = f.run(f.lock.images.gateway)
+    const result = f.run(f.lock.images.redis)
     assert.equal(result.error, undefined)
     assert.notEqual(result.status, 0)
-    assert.match(result.stderr, /mismatched physical release image: gateway/)
+    assert.match(result.stderr, /mismatched physical release image: redis/)
     const calls = f.calls()
-    assert.equal(calls.length, 7, "The valid-syntax control must reach all seven real CLI inspection boundaries.")
+    assert.equal(calls.length, 11, "The valid-syntax control must reach every real CLI inspection boundary.")
     assert.deepEqual(calls.map(call => call.args.at(-1)), Object.values(f.lock.images))
     for (const call of calls) {
       assert.deepEqual(call.args.slice(0, 5), ["--host=unix:///var/run/docker.sock", "image", "inspect", "--format", "{{.Id}}"])

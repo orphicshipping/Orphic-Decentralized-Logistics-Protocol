@@ -6,6 +6,8 @@ import { immutableReleaseImageIds, RELEASE_IMAGE_NAMES } from "./release-readine
 export function localDockerEnvironment(overrides: Partial<NodeJS.ProcessEnv> = {}): NodeJS.ProcessEnv {
   const env = { ...process.env, ...overrides }
   for (const key of ["DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH"]) delete env[key]
+  for (const key of ["COMPOSE_FILE", "COMPOSE_ENV_FILES", "COMPOSE_PROJECT_NAME", "COMPOSE_PATH_SEPARATOR"]) delete env[key]
+  env.COMPOSE_PROFILES = ""
   return env
 }
 

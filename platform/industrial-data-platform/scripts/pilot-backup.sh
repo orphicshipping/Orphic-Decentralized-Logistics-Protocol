@@ -2,11 +2,11 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-compose_file="${repo_root}/deploy/pilot/compose.yml"
-stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+source "${repo_root}/scripts/pilot-compose-common.sh"
+backup_id="$(node -e 'console.log(require("node:crypto").randomUUID())')"
+stamp="$(date -u +%Y%m%dT%H%M%SZ)-${backup_id}"
 work="${repo_root}/deploy/pilot/backups/${stamp}"
 control="${work}.control"
-backup_id="$(node -e 'console.log(require("node:crypto").randomUUID())')"
 created_at="$(node -e 'console.log(new Date().toISOString())')"
 mkdir -p "${work}/objects"
 mkdir -p "${control}"
@@ -19,7 +19,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-running_services="$(docker compose -f "${compose_file}" ps --status running --services)"
+running_services="$(pilot_compose ps --status running --services)"
 for writer in app reviewer worker-node worker-python worker-rust worker-julia outbox acquisition-controller workflow-controller install journal-init minio-init object-restore r2-verify; do
   if printf '%s\n' "${running_services}" | grep -Fxq "${writer}"; then
     printf 'Backup requires a quiesced deployment; stop write-capable service %s and retry.\n' "${writer}" >&2
@@ -89,15 +89,15 @@ SELECT json_build_object(
 FROM job_state CROSS JOIN outbox_state CROSS JOIN acquisition_state CROSS JOIN acquisition_inventory CROSS JOIN workflow_state CROSS JOIN workflow_inventory;"
 
 capture_checkpoint() {
-  docker compose -f "${compose_file}" exec -T postgres psql --username pilot_admin --dbname pilot --tuples-only --no-align --command "${checkpoint_sql}" > "$1"
+  pilot_compose exec -T postgres psql --username pilot_admin --dbname pilot --tuples-only --no-align --command "${checkpoint_sql}" > "$1"
 }
 
 capture_checkpoint "${control}/checkpoint-start.json"
-docker compose -f "${compose_file}" exec -T postgres pg_dump --username pilot_admin --dbname pilot --format=custom > "${work}/postgres.dump"
+pilot_compose exec -T postgres pg_dump --username pilot_admin --dbname pilot --format=custom > "${work}/postgres.dump"
 capture_checkpoint "${control}/checkpoint-post-dump.json"
-docker compose -f "${compose_file}" --profile backup run --rm --no-deps -T journal-backup verify /ledger > "${control}/journal-before.json"
-docker compose -f "${compose_file}" --profile backup run --rm --no-deps -T object-backup export "/backups/${stamp}/objects"
-docker compose -f "${compose_file}" --profile backup run --rm --no-deps -T journal-backup export /ledger "/backups/${stamp}/journal" > "${control}/journal-after.json"
+pilot_compose --profile backup run --rm --no-deps -T journal-backup verify /ledger > "${control}/journal-before.json"
+pilot_compose --profile backup run --rm --no-deps -T object-backup export "/backups/${stamp}/objects"
+pilot_compose --profile backup run --rm --no-deps -T journal-backup export /ledger "/backups/${stamp}/journal" > "${control}/journal-after.json"
 capture_checkpoint "${control}/checkpoint-end.json"
 node --import tsx "${repo_root}/scripts/pilot-backup-manifest.ts" create \
   "${work}" "${backup_id}" "${created_at}" \

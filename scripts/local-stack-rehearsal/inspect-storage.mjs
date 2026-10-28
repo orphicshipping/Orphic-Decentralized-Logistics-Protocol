@@ -28,6 +28,6 @@ try {
   const publications = journal.filter(entry => entry.type === 'compute.result.unadmitted' && entry.body.jobId === jobId);
   assert.equal(publications.length, 1); assert.equal(publications[0].body.eventId, outbox[0].event_id); assert.equal(publications[0].body.admission, 'UNADMITTED');
   const counts = (await db.query("SELECT (SELECT count(*)::int FROM scale_runtime.read_receipt WHERE decision='ALLOWED') AS allowed_reads,(SELECT count(*)::int FROM scale_runtime.read_receipt WHERE decision='DENIED') AS denied_reads,(SELECT count(*)::int FROM scale_runtime.transformation_contract) AS contracts")).rows[0];
-  console.log(JSON.stringify({ contract: 'orphic.local-stack-storage-proof.v1', jobId, attempt: job.attempt, state: job.state, encryptedMagic: 'IDPOBJ01', authenticatedDecryption: true, outputDigest: job.output_digest, imageDigest: value.imageDigest, contractId: job.contract_id, outboxPublications: 1, journalPublications: publications.length, counts, admission: value.admission }));
+  console.log(JSON.stringify({ contract: 'orphic.local-stack-storage-proof.v1', tenantId: job.tenant_id, jobId, attempt: job.attempt, state: job.state, encryptedMagic: 'IDPOBJ01', authenticatedDecryption: true, outputDigest: job.output_digest, imageDigest: value.imageDigest, contractId: job.contract_id, outboxPublications: 1, journalPublications: publications.length, counts, admission: value.admission }));
   client.destroy();
 } finally { await db.end(); }

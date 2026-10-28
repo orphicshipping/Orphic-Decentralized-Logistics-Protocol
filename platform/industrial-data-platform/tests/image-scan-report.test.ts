@@ -18,7 +18,7 @@ function fixture(osFamily: "debian" | "alpine" = "debian") {
       metadata: { component: { type: "container", name: imageId, properties: [imageProperty] } },
       components: [{ type: "operating-system", name: osFamily }, { type: "library", name: "node" }],
     },
-    expected: { imageId, osFamily, architecture: "amd64" } as ImageScanExpectation,
+    expected: { imageId, osFamily, osVersion: osFamily === "debian" ? "13.7" : "3.24.2", architecture: "amd64" } as ImageScanExpectation,
   }
 }
 
@@ -35,7 +35,7 @@ function finding(severity: unknown = "HIGH", id: unknown = "CVE-2026-10000") {
 function verify(input: ReturnType<typeof fixture>) { return verifyImageScanReports(input.vulnerability, input.sbom, input.expected) }
 
 test("valid Debian and Alpine container reports accept supported CycloneDX versions and legitimate absent/null findings", () => {
-  for (const osFamily of ["debian", "alpine"] as const) for (const version of ["1.4", "1.5", "1.6"]) {
+  for (const osFamily of ["debian", "alpine"] as const) for (const version of ["1.4", "1.5", "1.6", "1.7"]) {
     const input = fixture(osFamily); input.sbom.specVersion = version
     const before = structuredClone(input)
     assert.deepEqual(verify(input), { high: 0, critical: 0, vulnerabilityIds: [], coverage: { osResults: 1, languageResults: 1, sbomComponents: 2 } })
@@ -74,6 +74,9 @@ test("unknown or incomplete platform and operating-system identities cannot pass
     [["vulnerability", "Metadata", "ImageConfig", "architecture"], "arm64"], [["vulnerability", "Metadata", "OS"], {}],
     [["vulnerability", "Metadata", "OS", "Family"], "ubuntu"], [["vulnerability", "Metadata", "OS", "Name"], ""],
     [["vulnerability", "Metadata", "OS", "Name"], "  "], [["expected", "osFamily"], "unknown"], [["expected", "architecture"], "arm64"],
+    [["vulnerability", "Metadata", "OS", "Name"], "99"], [["expected", "osVersion"], undefined],
+    [["vulnerability", "Metadata", "OS", "EOSL"], true], [["vulnerability", "Metadata", "OS", "EOSL"], "false"],
+    [["vulnerability", "Metadata", "OS", "EOSL"], null],
   ]
   for (const [keys, value] of cases) {
     const input = fixture(); change(input, keys, value)

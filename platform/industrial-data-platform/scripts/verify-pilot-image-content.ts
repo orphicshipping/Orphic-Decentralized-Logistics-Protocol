@@ -4,19 +4,14 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
-import { RELEASE_IMAGE_NAMES, type ReleaseImageName } from "../src/pilot/release-readiness"
+import { RELEASE_IMAGE_NAMES } from "../src/pilot/release-readiness"
 import { captureCleanReleaseSource, assertReleaseSourceUnchanged } from "../src/pilot/release-source"
 import { publishReleaseEvidence } from "../src/pilot/release-artifacts"
 import { runLocalDocker, localDockerEnvironment, assertLocalReleaseImages } from "../src/pilot/local-docker"
 import { parseStrictJson } from "../src/pilot/strict-json"
+import { readCompleteReleaseLock } from "../src/pilot/release-lock-file"
+import { REDIS_SOURCE } from "../src/pilot/release-inventory"
 
-type ImageName = ReleaseImageName
-type ImageLock = {
-  contract: string
-  release: string
-  source: { commit: string; dirty: boolean }
-  images: Record<ImageName, string>
-}
 
 const forbidden = new Set([
   ".docker", ".git", ".github", ".env.example", "AGENTS.md", "docs", "evidence", "tests",
@@ -27,8 +22,8 @@ function main(): void {
   const root = process.cwd()
   const source = captureCleanReleaseSource(root), head = source.commit
   const lockFile = path.join(root, "deploy/pilot/image-lock.json"), originalLock = fs.readFileSync(lockFile, "utf8")
-  const lock = parseStrictJson(originalLock) as ImageLock
-  if (lock.contract !== "pilot.image-lock.v2" || lock.source.dirty !== false || lock.source.commit !== head) {
+  const { lock } = readCompleteReleaseLock(root)
+  if (lock.source.dirty !== false || lock.source.commit !== head) {
     throw new Error("Image content verification requires a clean current-commit image lock.")
   }
 
@@ -36,6 +31,12 @@ function main(): void {
   const images = RELEASE_IMAGE_NAMES.map((name) => {
     const image = lockedImages[name]
     if (name === "gateway") return { name, image, gateway: verifyGatewayImage(root, image) }
+    if (name === "object" || name === "metrics" || name === "postgres") return { name, image, runtime: verifyServiceRuntime(root, name, image) }
+    if (name === "redis") {
+      const version = runLocalDocker(["run", "--rm", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--user", "999:1000", "--entrypoint", "redis-server", image, "--version"]).trim()
+      if (!version.includes(`Redis server v=${REDIS_SOURCE.version} `)) throw new Error("Unexpected session-store runtime version.")
+      return { name, image, version, sourceReference: REDIS_SOURCE.reference }
+    }
     const contentRoot = name === "twin" ? "/usr/share/nginx/html" : "/app"
     const entries = name === "twin" ? lines(runTwin(image, `ls -1A ${contentRoot} | sort`))
       : JSON.parse(runNode(image, `console.log(JSON.stringify(require("node:fs").readdirSync(${JSON.stringify(contentRoot)}).sort()))`)) as string[]
@@ -117,7 +118,7 @@ function twinFiles(): string[] {
     "/usr/share/nginx/html/index.html", "/usr/share/nginx/html/instrument-workbench.html"]
 }
 
-function workerFiles(name: Exclude<ImageName, "app" | "twin" | "gateway">): string[] {
+function workerFiles(name: "node" | "python" | "rust" | "julia"): string[] {
   const files = [
     "/app/package.json", "/app/package-lock.json", "/app/tsconfig.json",
     "/app/scripts/run-pilot-worker.ts", "/app/scripts/run-kernel-executor.ts", "/app/scripts/run-node-kernel.ts", "/app/scripts/rehearse-pilot-runtime.ts",
@@ -130,12 +131,27 @@ function workerFiles(name: Exclude<ImageName, "app" | "twin" | "gateway">): stri
     "/app/src/pilot/julia-covariance.ts", "/app/julia/covariance/Project.toml", "/app/julia/covariance/Manifest.toml", "/app/julia/covariance/pushforward.jl",
   ]
   if (name === "node") files.push(
+    "/app/scripts/run-acquisition-controller.ts",
+    "/app/scripts/run-workflow-controller.ts",
     "/app/scripts/initialize-pilot-volumes.mjs",
     "/app/scripts/install-pilot.ts", "/app/scripts/pilot-journal-snapshot.ts", "/app/scripts/pilot-object-snapshot.ts",
     "/app/scripts/run-outbox-publisher.ts", "/app/scripts/verify-r2-storage.ts",
   )
   if (name === "rust") files.push("/app/bin/evidence-spatial-index")
   return files.sort()
+}
+
+function verifyServiceRuntime(root: string, role: "object" | "metrics" | "postgres", image: string): unknown {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pilot-service-runtime-content-")); fs.chmodSync(directory, 0o700)
+  const output = path.join(directory, "verification.json")
+  try {
+    execFileSync(process.execPath, [path.join(root, "deploy/pilot/services/verify-image.mjs"), "--role", role, "--image", image, "--source-dir", path.join(root, "deploy/pilot/services"), "--output", output], { cwd: root, env: localDockerEnvironment(), stdio: ["ignore", "pipe", "inherit"], maxBuffer: 4 * 1024 * 1024 })
+    const stat = fs.lstatSync(output)
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 4 * 1024 * 1024) throw new Error("Service runtime verifier produced no bounded ordinary receipt.")
+    const result = parseStrictJson(fs.readFileSync(output, "utf8")) as Record<string, unknown>
+    if (result.result !== "passed" || result.imageId !== image || result.role !== role) throw new Error("Service runtime verification did not bind this exact image and role.")
+    return result
+  } finally { fs.rmSync(directory, { recursive: true, force: true }) }
 }
 
 function verifyGatewayImage(root: string, image: string): unknown {

@@ -150,7 +150,8 @@ if [[ "$#" -ne 0 ]]; then
   exit 1
 fi
 
-compose_file="${repo_root}/deploy/pilot/compose.yml"
+source "${repo_root}/scripts/pilot-compose-common.sh"
+postgres_image="$(pilot_compose image-id postgres)"
 work="$(mktemp -d /tmp/idp-pilot-postgres-restore-XXXXXX)"
 restore_container="idp-pilot-restore-pg-$RANDOM"
 restore_network="idp-pilot-restore-$RANDOM"
@@ -162,19 +163,19 @@ cleanup() {
 trap cleanup EXIT
 
 sql="$(validation_sql)"
-source_receipt="$(docker compose -f "${compose_file}" exec -T postgres psql --username pilot_admin --dbname pilot --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command "${sql}")"
+source_receipt="$(pilot_compose exec -T postgres psql --username pilot_admin --dbname pilot --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command "${sql}")"
 test -n "${source_receipt}"
 # Recreate only unprivileged, password-free identities inside the disposable
 # server, then preserve the actual database ACLs through dump and restore.
-docker compose -f "${compose_file}" exec -T postgres psql --username pilot_admin --dbname pilot --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command "
+pilot_compose exec -T postgres psql --username pilot_admin --dbname pilot --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command "
  SELECT format('CREATE ROLE %I %s NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT NOBYPASSRLS;',rolname,CASE WHEN rolcanlogin THEN 'LOGIN' ELSE 'NOLOGIN' END)
  FROM pg_roles WHERE rolname IN ('pilot_worker','pilot_worker_node','pilot_worker_python','pilot_worker_rust','pilot_worker_julia','pilot_publisher','pilot_metrics','pilot_api','pilot_reviewer') ORDER BY rolname;
 " > "${work}/runtime-roles.sql"
-docker compose -f "${compose_file}" exec -T postgres pg_dump --username pilot_admin --dbname pilot --format=custom > "${work}/postgres.dump"
+pilot_compose exec -T postgres pg_dump --username pilot_admin --dbname pilot --format=custom > "${work}/postgres.dump"
 test -s "${work}/postgres.dump"
 docker network create --internal "${restore_network}" >/dev/null
 docker run --detach --rm --name "${restore_container}" --network "${restore_network}" \
-  --env POSTGRES_HOST_AUTH_METHOD=trust postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74 >/dev/null
+  --env POSTGRES_HOST_AUTH_METHOD=trust "${postgres_image}" >/dev/null
 ready=false
 for _ in $(seq 1 60); do
   if docker exec "${restore_container}" pg_isready --host 127.0.0.1 --username postgres >/dev/null 2>&1; then ready=true; break; fi
