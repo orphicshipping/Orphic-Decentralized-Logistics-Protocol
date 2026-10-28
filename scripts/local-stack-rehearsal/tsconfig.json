@@ -6,6 +6,6 @@
     "types": ["node"],
     "typeRoots": ["../../platform/industrial-data-platform/node_modules/@types"]
   },
-  "include": ["../rehearse-local-image-stack.ts"],
+  "include": ["../rehearse-local-image-stack.ts", "../rehearse-control-panel.ts", "./unified-compute.ts", "./host-kernel.ts"],
   "exclude": []
 }

@@ -104,8 +104,7 @@ function review(spec: ControlRequest, completed?: (reply: ReadResult) => void): 
   const actions = el('div', '', 'os-dialog-actions');
   const cancel = button('Cancel', () => dialog.close());
   const confirm = button(snapshot.effect === 'release' ? 'Confirm this release' : 'Confirm this exact request', async () => {
-    captured.assertCurrent(); confirm.disabled = true; cancel.disabled = true;
-    try { const reply = await request(snapshot, captured); captured.assertCurrent(); completed?.(reply); dialog.close(); } catch (error) { fail(error); dialog.close(); }
+    try { captured.assertCurrent(); confirm.disabled = true; cancel.disabled = true; const reply = await request(snapshot, captured); captured.assertCurrent(); completed?.(reply); dialog.close(); } catch (error) { if (!captured.signal.aborted) fail(error); dialog.close(); }
   }, 'os-primary');
   actions.append(cancel, confirm); dialog.append(actions); document.body.append(dialog);
   dialog.addEventListener('close', () => { dialog.remove(); if (draftDialog === dialog) draftDialog = null; command.focus(); });
@@ -176,6 +175,7 @@ function open(view: View, operation?: string): void {
   }
 }
 async function run(raw: string): Promise<void> {
+  const captured = workspace.capture();
   try {
     if (pending) throw new Error('Another request is pending. Wait for its outcome.');
     const parsed = parseCommand(raw); log(`› ${raw || 'help'}`); if (raw.trim()) { commandHistory.push(raw); if (commandHistory.length > 100) commandHistory.shift(); historyIndex = commandHistory.length; }
@@ -200,16 +200,16 @@ async function run(raw: string): Promise<void> {
       const child = frame?.contentWindow as (Window & { payloadEarth?: { api?: { runCommand: (text: string) => unknown } }; sceneWorkbench?: { execute: (text: string) => unknown } }) | null;
       const invoke = parsed.kind === 'twin' ? child?.payloadEarth?.api?.runCommand.bind(child.payloadEarth.api) : child?.sceneWorkbench?.execute;
       if (!invoke) throw new Error('Workspace is initializing. Run the command again after its existing tools become ready.');
-      log(JSON.stringify(await invoke(parsed.text))); return;
+      const value = await invoke(parsed.text); captured.assertCurrent(); log(JSON.stringify(value)); return;
     }
-  } catch (error) { fail(error); }
+  } catch (error) { if (!captured.signal.aborted) fail(error); }
 }
 
 tenant.addEventListener('input', () => {
   workspace.change(tenant.value.trim()); draftDialog?.close();
   for (const frame of frames.values()) { frame.src = 'about:blank'; frame.remove(); } frames.clear(); catalog = null; result = null; exportPlan = null;
   editor.value = ''; command.value = ''; commandHistory = []; historyIndex = 0; transcript.replaceChildren(); custody.replaceChildren(); resultBody.textContent = 'Tenant changed. Previous responses, drafts and workspace views were cleared.'; exportResult.disabled = true;
-  status.textContent = 'Tenant changed. Sent requests may still exist under their original tenant; no response from the old scope will be displayed.'; open('overview');
+  status.classList.remove('os-error'); status.textContent = 'Tenant changed. Sent requests may still exist under their original tenant; no response from the old scope will be displayed.'; open('overview');
 });
 command.addEventListener('keydown', event => {
   if (event.key === 'ArrowUp') { event.preventDefault(); historyIndex = Math.max(0, historyIndex - 1); command.value = commandHistory[historyIndex] || ''; }

@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { withProductFixture } from '../platform/industrial-data-platform/tests/product-test-fixture';
+import { withProductFixture, verifyProductFixtureRemoved } from '../platform/industrial-data-platform/tests/product-test-fixture';
 import { scalingTransformationCatalog } from '../platform/industrial-data-platform/src/scaling/catalog';
 import { operationsRehearsalCases } from '../platform/industrial-data-platform/src/pilot/operations-rehearsal';
 import { PILOT_APPROVALS } from '../platform/industrial-data-platform/src/pilot/approval';
@@ -19,19 +19,25 @@ import { TransformationRegistry } from '../platform/industrial-data-platform/src
 import { ComputeWorker } from '../platform/industrial-data-platform/src/scaling/worker';
 import { executeNodeTransformationIsolated } from '../platform/industrial-data-platform/src/pilot/node-kernel-process';
 import { validateTransformationResult } from '../platform/industrial-data-platform/src/pilot/runtime-handlers';
+import { hostProtocolEnvironment, rehearseUnifiedCompute } from './local-stack-rehearsal/unified-compute';
+import { installBrowserResponseCapture } from './local-stack-rehearsal/browser-response-capture';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const backend = path.join(root, 'platform/industrial-data-platform');
 const output = path.resolve(process.argv[2] || path.join(root, 'docs/evidence/local-observation-browser-2026-10-27.json'));
+assert.equal(await stat(output).then(()=>true,error=>{if(error.code==='ENOENT')return false;throw error;}),false,'Use a fresh browser receipt path; historical evidence is never overwritten.');
+const unified = process.env.ORPHIC_UNIFIED_ACCEPTANCE === 'true';
+if (unified) Object.assign(process.env, hostProtocolEnvironment());
 const database = process.env.CLOSURE_PRODUCT_PG_URL, endpoint = process.env.CLOSURE_E2E_S3_ENDPOINT;
 assert.ok(database && endpoint, 'Disposable local PostgreSQL/S3 settings are required.');
 assert.equal(process.env.ORPHIC_CONTROL_REHEARSAL, 'true', 'Set ORPHIC_CONTROL_REHEARSAL=true for this disposable local rehearsal.');
 process.chdir(backend);
 process.env.CLOSURE_PRODUCT_HTTP = 'true';
-const moduleName = process.env.ORPHIC_BROWSER_MODULE || 'playwright-core';
+const moduleName = unified?'playwright-core':process.env.ORPHIC_BROWSER_MODULE || 'playwright-core';
 const driverUrl=path.isAbsolute(moduleName)?pathToFileURL(moduleName).href:import.meta.resolve(moduleName);
 const playwright = await import(driverUrl);
 const driverVersion=JSON.parse(await readFile(new URL('./package.json',driverUrl),'utf8')).version as string;
+const expectedBrowserVersion=unified?JSON.parse(await readFile(new URL('./browsers.json',driverUrl),'utf8')).browsers.find((b:{name:string})=>b.name==='chromium-headless-shell').browserVersion:null;
 const cases: { case: string; result: 'passed' }[] = [], pageErrors: string[] = [];
 const refusedReads: { scope:string; surface:string; status:number; receiptHash:string; auditEventHash:string }[] = [];
 let browserVersion: string | null = null;
@@ -40,16 +46,21 @@ let lastAction = 'initialization';
 const requests: { path: string; method: string; status: number; purpose: string | null }[] = [];
 const check = (label: string) => { cases.push({ case: label, result: 'passed' }); console.log(label); };
 const sha = (value: Uint8Array | string) => createHash('sha256').update(value).digest('hex');
-const sourceFiles = ['src/controlPanel/main.ts','src/controlPanel/model.ts','src/controlPanel/api.ts','src/controlPanel/embedded.ts','src/controlPanel/panel.css','src/instrumentWorkbench/model.ts','src/instrumentWorkbench/main.ts','index.html','twin.html','scripts/rehearse-control-panel.ts',
+const sourceFiles = ['src/core/engine.ts','src/controlPanel/main.ts','src/controlPanel/model.ts','src/controlPanel/api.ts','src/controlPanel/embedded.ts','src/controlPanel/panel.css','src/instrumentWorkbench/model.ts','src/instrumentWorkbench/main.ts','index.html','twin.html','scripts/rehearse-control-panel.ts',
   ...['src/pilot/surface-read.ts','src/pilot/read-policy.ts','src/governance/surface-schema.ts','src/scaling/postgres.ts','src/app/api/pilot/read/route.ts','src/app/api/pilot/review/read/route.ts','src/app/api/pilot/mcp/route.ts',
-    'src/app/api/pilot/observations/route.ts','src/pilot/read-denial.ts','src/governance/read-denial-schema.ts','src/governance/observation-read-schema.ts','src/pilot/auth.ts','src/pilot/strict-json.ts','src/pilot/node-kernel-process.ts','src/pilot/process-guardian.ts','native/process-guardian.c','native/build-process-guardian.sh'].map(file=>`platform/industrial-data-platform/${file}`)];
+    'src/app/api/pilot/observations/route.ts','src/pilot/read-denial.ts','src/governance/read-denial-schema.ts','src/governance/observation-read-schema.ts','src/pilot/auth.ts','src/pilot/strict-json.ts','src/pilot/node-kernel-process.ts','src/pilot/process-guardian.ts','native/process-guardian.c','native/build-process-guardian.sh'].map(file=>`platform/industrial-data-platform/${file}`),
+  ...(unified?['scripts/local-stack-rehearsal/unified-compute.ts','scripts/local-stack-rehearsal/host-kernel.ts','platform/industrial-data-platform/tests/fixtures/native-capability.ts','platform/industrial-data-platform/tests/product-test-fixture.ts','platform/industrial-data-platform/scripts/run-pilot-worker.ts','platform/industrial-data-platform/scripts/run-outbox-publisher.ts']:[])];
 const sourceHashes = Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, sha(await readFile(path.join(root,file)))])));
 let delayedCatalog: { reached: () => void; wait: Promise<void> } | null = null;
 let delayedRead: { reached: () => void; wait: Promise<void>; completed: () => void } | null = null;
 let failMessage: string | null = null;
+let unifiedCase: Awaited<ReturnType<typeof rehearseUnifiedCompute>> | null = null;
+let inactiveWorkspaceRendering: { before: number; after: number; paused: boolean; resumed: boolean } | null = null;
+let responseCapture: Awaited<ReturnType<typeof installBrowserResponseCapture>> | null = null;
+let originalResponseCapture: ReturnType<Awaited<ReturnType<typeof installBrowserResponseCapture>>['metadata']> | null = null;
 try {
   await withProductFixture(database!, endpoint!, async fixture => {
-    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:observation-read','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack','pilot:export'];
+    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:observation-read','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack','pilot:export',...(unified?['pilot:workflow-read']:[])];
     const operator = await fixture.sign('browser-operator', roles);
     const reviewer = await fixture.sign('browser-reviewer', ['pilot:review','pilot:export']);
     const noRole = await fixture.sign('browser-operator', []);
@@ -81,8 +92,8 @@ try {
     }
     await new Promise<void>(resolve=>serve.listen(0,'127.0.0.1',resolve));const address=serve.address();assert.ok(address&&typeof address==='object');const origin=`http://127.0.0.1:${address.port}`;
     let activePage:any=null, browser:any=null;
-    try { browser=await playwright.chromium.launch({executablePath:process.env.ORPHIC_CHROMIUM || '/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});browserVersion=await browser.version();
-      const context=await browser.newContext({viewport:{width:1440,height:1050},acceptDownloads:true});const page=await context.newPage();activePage=page;page.setDefaultTimeout(15_000);page.on('pageerror',(error:Error)=>pageErrors.push(error.message));
+    try { browser=await playwright.chromium.launch({...(unified||process.env.ORPHIC_CHROMIUM==='bundled'?{}:{executablePath:process.env.ORPHIC_CHROMIUM || '/usr/bin/chromium'}),headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});browserVersion=await browser.version();if(unified)assert.equal(browserVersion,expectedBrowserVersion,'Unified acceptance requires the locked driver/browser pairing.');
+      const context=await browser.newContext({viewport:{width:1440,height:1050},acceptDownloads:true});responseCapture=await installBrowserResponseCapture(context,origin);const page=await context.newPage();activePage=page;page.setDefaultTimeout(15_000);page.on('pageerror',(error:Error)=>pageErrors.push(error.message));
       page.on('download',()=>downloads++);
       await page.addInitScript({content:'globalThis.__name = (fn) => fn; if (globalThis.parent === globalThis) globalThis.orphicRuntimeAuthentication = { getAccessToken: () => '+JSON.stringify(operator)+' };'});
       await page.goto(`${origin}/?tenant=tenant-a&provider=synthetic&projection=browser-projection`);await page.getByRole('heading',{name:'Control panel',exact:true}).waitFor();
@@ -91,7 +102,7 @@ try {
       const read=async()=>JSON.parse(await page.getByLabel('Exact response JSON',{exact:true}).innerText());
       const useToken=async(token:string)=>page.evaluate((value:string)=>{(window as any).orphicRuntimeAuthentication={getAccessToken:()=>value};},token);
       const stage=async(target:string,body:unknown,confirm=true,expectedStatus=201)=>{
-        await page.locator('nav [data-view="operations"]').click();if(!await page.locator('.os-editor').evaluate((node:HTMLDetailsElement)=>node.open))await page.locator('.os-editor summary').click();
+        lastAction='stage '+target;console.log(lastAction);await page.locator('nav [data-view="operations"]').click();await page.locator('nav [data-view="operations"][aria-current="page"]').waitFor();assert.equal(await page.locator('iframe[hidden]').evaluateAll((frames:HTMLIFrameElement[])=>frames.every(frame=>getComputedStyle(frame).display==='none')),true,'Inactive workspaces must be visually hidden.');if(!await page.locator('.os-editor').evaluate((node:HTMLDetailsElement)=>node.open))await page.locator('.os-editor summary').click();
         await page.getByLabel('Request target',{exact:true}).selectOption(target);await page.getByLabel('Exact request JSON',{exact:true}).fill(JSON.stringify(body));
         const before=requests.length;await page.getByRole('button',{name:'Review exact request…',exact:true}).click();await page.getByRole('dialog').waitFor();
         assert.equal(requests.length,before,'Preview does not send an API request');
@@ -100,7 +111,7 @@ try {
         const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===`/api/pilot/${routes[target]}`&&r.request().method()==='POST'&&r.status()===expectedStatus);
         await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();await waiting;await page.getByRole('dialog').waitFor({state:'detached'});return expectedStatus<400?read():null;
       };
-      const inspectRefusal=async(response:any,scope:string,surface:string,forbiddenValues:string[]=[])=>{
+      const inspectRefusal=async(response:any,scope:string,surface:string,forbiddenValues:string[]=[],capturedBody?:any)=>{
         const headers=response.headers(),receiptHash=headers['x-denied-read-receipt-hash'],auditEventHash=headers['x-denied-read-audit-hash'];
         assert.match(receiptHash??'',/^[a-f0-9]{64}$/);assert.match(auditEventHash??'',/^[a-f0-9]{64}$/);
         assert.equal(headers['x-denied-read-scope'],scope);assert.equal(headers['x-denied-read-surface'],surface);assert.equal(headers['x-read-receipt-hash'],undefined);assert.equal(headers['x-result-digest'],undefined);
@@ -110,7 +121,7 @@ try {
         assert.equal(audit.action,'read.denied');assert.equal(audit.outcome,'denied');assert.equal(audit.tenant_id,'tenant-a');assert.equal(audit.actor_id,'browser-operator');assert.equal(audit.detail.readReceiptHash,receiptHash);assert.equal(audit.detail.route,scope);assert.equal(audit.detail.surface,surface);assert.equal(audit.detail.status,response.status());assert.equal(audit.resource,receipt.resource);
         assert.deepEqual(Object.keys(audit.detail).sort(),['errorCode','readReceiptHash','requestDigest','route','status','surface']);assert.equal(receipt.resource,`read-requests/${audit.detail.requestDigest}`);
         const custody=JSON.stringify({receipt,audit});for(const value of [...forbiddenValues,'Bearer ',operator,noObservation])assert.equal(custody.includes(value),false,'Denied custody cannot retain raw request/source bytes or tokens.');
-        const body=await response.json();assert.equal(body.observation,undefined);assert.equal(body.bundle,undefined);assert.equal(body.result,undefined);
+        const body=capturedBody??await responseCapture!.json(response);assert.equal(body.observation,undefined);assert.equal(body.bundle,undefined);assert.equal(body.result,undefined);
         assert.ok((await page.getByRole('status').innerText()).includes(`Refused-read receipt ${receiptHash}.`),'The control terminal exposes the durable refusal reference.');
         refusedReads.push({scope,surface,status:response.status(),receiptHash,auditEventHash});return receiptHash;
       };
@@ -122,12 +133,12 @@ try {
         const status=options.status??200,route=options.path??'/api/pilot/read';
         // Capture the HTTP bytes before the subsequent blob download can make
         // Chromium discard its network-resource identifier.
-        const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===route&&r.request().method()==='POST'&&r.status()===status).then(async(response:any)=>({response,payload:await response.json()}));
+        const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===route&&r.request().method()==='POST'&&r.status()===status).then(async(response:any)=>({response,payload:await responseCapture!.json(response)}));
         const download=status<400?page.waitForEvent('download'):null;
         await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();const {response,payload}=await waiting;await page.getByRole('dialog').waitFor({state:'detached'});
         assert.equal(response.request().headers()['x-read-purpose'],'read-surface:export');
         const body=response.request().postDataJSON();assert.deepEqual(Object.keys(body).sort(),['source','surface']);assert.equal(body.surface,'export');
-        if(status>=400){assert.equal(downloads,beforeDownloads,'A refused fresh read cannot download cached bytes.');await inspectRefusal(response,route==='/api/pilot/review/read'?'review-read':'read','export');return null;}
+        if(status>=400){assert.equal(downloads,beforeDownloads,'A refused fresh read cannot download cached bytes.');await inspectRefusal(response,route==='/api/pilot/review/read'?'review-read':'read','export',[],payload);return null;}
         const file=await download;assert.equal(await file.failure(),null);assert.equal(file.suggestedFilename(),'orphic-inspection.json');
         const filename=await file.path();assert.ok(filename);const value=JSON.parse(await readFile(filename,'utf8'));assert.deepEqual(value,payload,'Downloaded bytes represent this fresh server response, not the prior result pane.');
         const custody=response.headers();assert.match(custody['x-read-receipt-hash'],/^[a-f0-9]{64}$/);assert.match(custody['x-source-read-receipt-hash'],/^[a-f0-9]{64}$/);
@@ -173,7 +184,7 @@ try {
       const claim=await stage('state',{id:'claim-browser',entityId:'shipment-browser',predicate:'eta',value:{eta:null,zero:0,note:literal},valid:{from:'2026-10-26T00:00:00.000Z',to:null},sourceEvidence:references,corrects:null,status:'ASSERTED'});assert.equal(claim.claim.id,'claim-browser');
       await run(`state shipment-browser 2026-10-27T12:00:00.000Z ${new Date(Date.now()+1000).toISOString()}`,'/api/pilot/state');const state=await read();assert.equal(state.state.claims[0].value.zero,0);assert.equal(state.state.claims[0].value.eta,null);assert.equal(await page.evaluate(()=>(window as any).__untrustedExecuted===true),false);assert.equal(await page.locator('.os-inspector img').count(),0);check('State terminal reconstructs actual temporal rows and renders untrusted strings as literal JSON');
       const original=scalingTransformationCatalog(backend).find(spec=>spec.id===item.transformationId)!;
-      const spec=(await fixture.owner.registerTransformation({...original,deployment:'immutable-image',imageDigest:`sha256:${'8'.repeat(64)}`})).spec;
+      const spec=(await fixture.owner.registerTransformation({...original,deployment:'immutable-image',imageDigest:process.env.PILOT_NODE_IMAGE_DIGEST||`sha256:${'8'.repeat(64)}`})).spec;
       await fixture.owner.replaceWorkerContractBindings([spec]);const registry=new TransformationRegistry();registry.register(spec);
       const requestObservation=createOperationsRequestObservation('browser-compute-request','tenant-a',payload);
       const retained=await stage('observation',{observation:requestObservation});
@@ -207,7 +218,7 @@ try {
       let releaseGate!:()=>void, reachedGate!:()=>void;const reached=new Promise<void>(resolve=>{reachedGate=resolve;});const gate=new Promise<void>(resolve=>{releaseGate=resolve;});delayedCatalog={reached:reachedGate,wait:gate};
       await page.getByLabel('Query or application command',{exact:true}).fill('catalog');await page.getByRole('button',{name:'Run',exact:true}).click();await reached;
       await page.getByLabel('Workspace tenant',{exact:true}).fill('tenant-b');await page.getByLabel('Workspace tenant',{exact:true}).fill('tenant-a');releaseGate();await page.waitForFunction(()=>!(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled);await page.waitForTimeout(150);
-      assert.equal((await page.getByLabel('Exact response JSON',{exact:true}).innerText()).includes('instrumentation.local-catalog.v1'),false);assert.equal(await page.locator('iframe').count(),0);check('A→B→A tenant switch cancels/discards delayed actual API response and clears embedded scopes');
+      assert.equal((await page.getByLabel('Exact response JSON',{exact:true}).innerText()).includes('instrumentation.local-catalog.v1'),false);assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.getByRole('status').evaluate((node:HTMLElement)=>node.classList.contains('os-error')),false);check('A→B→A tenant switch cancels/discards delayed actual API response and clears embedded scopes without stale error status');
       await run('catalog','/api/pilot/instruments');
       let releaseRead!:()=>void,reachedRead!:()=>void,completeRead!:()=>void;
       const readReached=new Promise<void>(resolve=>{reachedRead=resolve;}),readWait=new Promise<void>(resolve=>{releaseRead=resolve;}),readCompleted=new Promise<void>(resolve=>{completeRead=resolve;});
@@ -217,22 +228,30 @@ try {
       // input events to model an independently initiated tenant replacement.
       await page.getByLabel('Workspace tenant',{exact:true}).evaluate((node:HTMLInputElement)=>{for(const tenant of ['tenant-b','tenant-a']){node.value=tenant;node.dispatchEvent(new Event('input',{bubbles:true}));}});releaseRead();await readCompleted;
       await page.waitForFunction(()=>!(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled);await page.waitForTimeout(150);
-      assert.equal(downloads,downloadsBeforeTenantChange);assert.equal(await page.getByRole('button',{name:'Review fresh export…',exact:true}).isDisabled(),true);assert.ok((await page.getByLabel('Exact response JSON',{exact:true}).innerText()).includes('Tenant changed.'));assert.equal(await page.locator('iframe').count(),0);check('Programmatic A→B→A workspace input aborts an in-flight fresh export and cannot download the old tenant generation');
+      assert.equal(downloads,downloadsBeforeTenantChange);assert.equal(await page.getByRole('button',{name:'Review fresh export…',exact:true}).isDisabled(),true);assert.ok((await page.getByLabel('Exact response JSON',{exact:true}).innerText()).includes('Tenant changed.'));assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.getByRole('status').evaluate((node:HTMLElement)=>node.classList.contains('os-error')),false);check('Programmatic A→B→A workspace input aborts an in-flight fresh export without downloading old bytes or replacing the new tenant status with an old error');
       await run('open twin');const twin=page.frameLocator('iframe[title="Geographic twin"]');await page.waitForFunction(()=>{const frame=document.querySelector('iframe[title="Geographic twin"]')as HTMLIFrameElement;return !!(frame?.contentWindow as any)?.payloadEarth?.api;},undefined,{timeout:40_000});
       const twinUrl=await page.locator('iframe[title="Geographic twin"]').getAttribute('src');assert.ok(twinUrl?.includes('provider=synthetic')&&twinUrl.includes('projection=browser-projection'));
       await run('twin find Toronto');assert.ok((await page.getByRole('log').innerText()).includes('TORONTO'));await page.locator('nav [data-view="operations"]').click();await run('open twin');assert.equal(await page.locator('iframe[title="Geographic twin"]').getAttribute('src'),twinUrl);check('Existing geographic engine, source/projection selection and command grammar survive workspace switching');
-      await twin.getByRole('link',{name:'Open the shared Orphic control panel'}).click();await page.waitForFunction(()=>document.querySelector('[data-view="overview"]')?.getAttribute('aria-current')==='page');check('Same-origin child navigation returns to shared shell instead of nesting another control panel');
+      await page.locator('iframe[title="Geographic twin"]').scrollIntoViewIfNeeded();await twin.getByRole('link',{name:'Open the shared Orphic control panel'}).click();await page.waitForFunction(()=>document.querySelector('[data-view="overview"]')?.getAttribute('aria-current')==='page');check('Same-origin child navigation returns to shared shell instead of nesting another control panel');
+      const readHiddenRender=()=>twin.locator('body').evaluate(()=>{const engine=(window as any).payloadEarth.api.engine;return{frames:engine.renderer.info.render.frame,finite:Number.isFinite(engine.camera.aspect)};});const hiddenBefore=await readHiddenRender();await page.waitForTimeout(250);const hiddenAfter=await readHiddenRender();assert.equal(hiddenAfter.frames,hiddenBefore.frames);assert.equal(hiddenAfter.finite,true);inactiveWorkspaceRendering={before:hiddenBefore.frames,after:hiddenAfter.frames,paused:true,resumed:false};check('Inactive twin stops rendering while its frame, camera and controls remain retained');
+      await run('open twin');assert.equal(await page.locator('iframe[title="Geographic twin"]').getAttribute('src'),twinUrl);await page.waitForFunction((prior:number)=>{const frame=document.querySelector('iframe[title="Geographic twin"]')as HTMLIFrameElement;return (frame?.contentWindow as any)?.payloadEarth?.api?.engine.renderer.info.render.frame>prior;},hiddenAfter.frames,{timeout:10000});inactiveWorkspaceRendering.resumed=true;await page.locator('nav [data-view="overview"]').click();check('Reopening the retained twin resumes rendering without replacing its selected source or frame');
+      // Hold the existing child's async command seam while replacing its scope.
+      // The shared shell must discard success replies as well as stale errors.
+      await page.evaluate(()=>{const frame=document.querySelector('iframe[title="Geographic twin"]')as HTMLIFrameElement;(frame.contentWindow as any).payloadEarth.api.runCommand=()=>new Promise(resolve=>{(window as any).__releaseOldTwin=()=>resolve({oldScopeMarker:'old-tenant-twin-reply'});});});
+      await run('twin find Toronto');await page.waitForFunction(()=>typeof(window as any).__releaseOldTwin==='function');await page.getByLabel('Workspace tenant',{exact:true}).evaluate((node:HTMLInputElement)=>{for(const tenant of ['tenant-b','tenant-a']){node.value=tenant;node.dispatchEvent(new Event('input',{bubbles:true}));}(window as any).__releaseOldTwin();delete(window as any).__releaseOldTwin;});await page.waitForTimeout(150);assert.equal((await page.getByRole('log').innerText()).includes('old-tenant-twin-reply'),false);assert.equal(await page.getByRole('status').evaluate((node:HTMLElement)=>node.classList.contains('os-error')),false);check('A delayed embedded command cannot append its old tenant reply or error after a workspace change');
       await page.keyboard.press('Control+k');assert.equal(await page.getByLabel('Query or application command',{exact:true}).evaluate((node:HTMLElement)=>node===document.activeElement),true);check('Keyboard shortcut focuses shared terminal');
-      await page.setViewportSize({width:375,height:860});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.screenshot({path:'/tmp/orphic-control-mobile.png',fullPage:true});await page.setViewportSize({width:1440,height:1050});await page.screenshot({path:'/tmp/orphic-control-desktop.png',fullPage:true});check('375px responsive layout has no document overflow');
+      await page.setViewportSize({width:375,height:860});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));if(!unified)await page.screenshot({path:output+'.mobile.png',fullPage:true});await page.setViewportSize({width:1440,height:1050});if(!unified)await page.screenshot({path:output+'.desktop.png',fullPage:true});check('375px responsive layout has no document overflow');
       // Independent empty-tenant page must not inherit a deployment default tenant.
       const empty=await context.newPage();await empty.goto(`${origin}/?provider=platform`);const emptyBefore=requests.length;await empty.locator('nav [data-view="twin"]').click();await empty.getByRole('status').filter({hasText:'identifier'}).waitFor();assert.equal(await empty.locator('iframe').count(),0);assert.equal(requests.length,emptyBefore);await empty.close();check('Platform twin with blank global tenant makes no frame or backend call');
       assert.equal(await page.evaluate(()=>Object.keys(localStorage).length+Object.keys(sessionStorage).length),0);check('Control session stores no tokens, request drafts or responses in browser storage');
+      if(unified){await page.bringToFront();assert.equal(await page.evaluate(()=>document.visibilityState),'visible');await page.exposeBinding('__orphicAcceptanceAccessToken',()=>fixture.sign('browser-operator',roles));await page.evaluate(()=>{(window as any).orphicRuntimeAuthentication={getAccessToken:()=>(window as any).__orphicAcceptanceAccessToken()};});await stage('observation',{observation:{id:'post-resize-preview',tenantId:'tenant-a',value:null}},false);check('Shared request preview remains interactive after twin navigation, viewport changes and a second page closes');unifiedCase=await rehearseUnifiedCompute({fixture,backend,check,stage,run,read});}
       assert.deepEqual(pageErrors,[]);check('No uncaught browser page errors in the exercised workflow');
       await context.close();
-    } catch(error) { if(activePage){await activePage.screenshot({path:'/tmp/orphic-control-failure.png',fullPage:true,timeout:5000}).catch(()=>{});console.log(JSON.stringify({lastAction,state:await activePage.evaluate(()=>({disabled:(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled,dialog:!!document.querySelector('dialog[open]'),status:document.querySelector('.os-status')?.textContent,frameCount:document.querySelectorAll('iframe').length})).catch(()=>null)}));}throw error;} finally { await browser?.close();serve.closeAllConnections();await new Promise<void>((resolve,reject)=>serve.close(error=>error?reject(error):resolve())); }
+    } catch(error) { if(activePage){await activePage.screenshot({path:'/tmp/orphic-control-failure.png',fullPage:true,timeout:5000}).catch(()=>{});console.log(JSON.stringify({lastAction,state:await activePage.evaluate(()=>({disabled:(document.querySelector('.os-command-form button')as HTMLButtonElement)?.disabled,dialog:!!document.querySelector('dialog[open]'),status:document.querySelector('.os-status')?.textContent,frameCount:document.querySelectorAll('iframe').length})).catch(()=>null)}));}throw error;} finally { if(responseCapture){responseCapture.close();originalResponseCapture=responseCapture.metadata();}await browser?.close();serve.closeAllConnections();await new Promise<void>((resolve,reject)=>serve.close(error=>error?reject(error):resolve())); }
   });
+  if(unifiedCase) unifiedCase.fixtureCleanup=await verifyProductFixtureRemoved(database!,endpoint!,unifiedCase.resources);
 } catch(error) { failMessage=lastAction+': '+(error instanceof Error?error.message:'Browser rehearsal failed.'); }
 for(const [file,digest]of Object.entries(sourceHashes))if(sha(await readFile(path.join(root,file)))!==digest)failMessage=`Source changed during rehearsal: ${file}`;
 const receipt={contract:'orphic.control-panel-browser-rehearsal.v3',generatedAt:new Date().toISOString(),result:failMessage?'failed':'passed',cases,checkCount:cases.length,pageErrors,observedMethodCount,downloads,refusedReads,requests,sourceHashes,frontendEntrySha256:sha(await readFile(path.join(root,'dist/index.html'))),backendBuildId:await readFile(path.join(backend,'.next/BUILD_ID'),'utf8'),browser:{chromium:process.env.ORPHIC_CHROMIUM||'/usr/bin/chromium',version:browserVersion,driver:'playwright-core',driverVersion},scope:'Built frontend in Chromium with a loopback bearer bridge to actual compiled API/reviewer, disposable PostgreSQL and encrypted S3-compatible storage; exact partial observation inspection/export, authenticated digest-only refusal/audit custody and mismatched-tenant non-attribution, actual guarded isolated Node computation, current permission/recipient grant checks, read-only MCP and tenant-generation cancellation. Gateway cookie/session/CSRF routing is a separate qualification. Synthetic fixtures and image digest do not establish deployed image identity, data rights, model accuracy, GPU availability or operational authority.',limitations:['Browser API traffic uses a local bearer-preserving proxy, not the deployed cookie/session gateway.','Headless SwiftShader responsiveness and hardware rendering performance remain unqualified.','Only the listed synthetic workflow and current local build are exercised; broader production workload, data-rights and operational acceptance remain separate.'],failure:failMessage};
-await mkdir(path.dirname(output),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+'\n');
+await mkdir(path.dirname(output),{recursive:true});await writeFile(output,JSON.stringify({...receipt,browser:{...receipt.browser,chromium:unified?'bundled-headless-shell':receipt.browser.chromium,expectedBrowserVersion},visualCapture:unified?'SEPARATE_UNQUALIFIED_FULL_PAGE_WEBGL_CAPTURE':'LEGACY_SCREENSHOTS',inactiveWorkspaceRendering,unifiedCase,originalResponseCapture},null,2)+'\n',{flag:'wx'});
 if(failMessage)throw new Error(failMessage);console.log(JSON.stringify({result:'passed',checks:cases.length,output}));

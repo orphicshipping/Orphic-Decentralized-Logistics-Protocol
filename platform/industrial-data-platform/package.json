@@ -40,6 +40,7 @@
     "pilot:acquisition": "node --import tsx scripts/run-acquisition-controller.ts",
     "test:acquisition": "ORPHIC_ACQUISITION_TEST=true node --import tsx --test --test-concurrency=1 tests/acquisition-control.test.ts tests/acquisition-store.test.ts tests/acquisition-surfaces.test.ts tests/acquisition-control-e2e.test.ts",
     "pilot:workflow": "node --import tsx scripts/run-workflow-controller.ts",
+    "pilot:acceptance": "node --import tsx scripts/verify-unified-platform.ts",
     "test:workflows": "ORPHIC_WORKFLOW_TEST=true node --import tsx --test --test-concurrency=1 tests/durable-workflow.test.ts tests/workflow-controller.test.ts tests/workflow-surfaces.test.ts tests/workflow-store.test.ts tests/workflow-control-e2e.test.ts"
   },
   "engines": {

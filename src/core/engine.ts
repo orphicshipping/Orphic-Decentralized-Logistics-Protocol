@@ -1,6 +1,6 @@
 /**
  * Render engine: WebGL renderer, scene, camera, cinematic post chain
- * (bloom), frame loop with fps tracking and hidden-tab pause.
+ * (bloom), frame loop with fps tracking and hidden-tab/workspace pause.
  */
 
 import * as THREE from 'three';
@@ -23,6 +23,8 @@ export class Engine {
   private callbacks: FrameCallback[] = [];
   private clock = new THREE.Clock();
   private running = false;
+  private viewportWidth = 0;
+  private viewportHeight = 0;
   private frames = 0;
   private fpsAccum = 0;
   private readonly renderBudget = new AdaptiveRenderBudget();
@@ -58,13 +60,32 @@ export class Engine {
     window.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this.clock.stop();
-      else this.clock.start();
+      else this.resumeClock();
     });
   }
 
+  private drawableViewport(): { width: number; height: number } | null {
+    const width = window.innerWidth, height = window.innerHeight;
+    // CSS-hidden same-origin workspaces retain a visible document and their
+    // last window dimensions. They must not spend render or simulation time.
+    if (document.hidden || width <= 0 || height <= 0 || !Number.isFinite(width) || !Number.isFinite(height)) return null;
+    const frame = window.frameElement;
+    if (frame && frame.getClientRects().length === 0) return null;
+    return { width, height };
+  }
+
+  private resumeClock(): void {
+    if (this.clock.running) return;
+    const elapsed = this.clock.elapsedTime;
+    this.clock.start();
+    this.clock.elapsedTime = elapsed;
+  }
+
   private resize(): void {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const viewport = this.drawableViewport();
+    if (!viewport) return;
+    const { width: w, height: h } = viewport;
+    this.viewportWidth = w; this.viewportHeight = h;
     const dpr = Math.min(window.devicePixelRatio || 1, this.renderBudget.pixelRatioCap());
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
@@ -92,7 +113,10 @@ export class Engine {
     const loop = () => {
       if (!this.running) return;
       requestAnimationFrame(loop);
-      if (document.hidden) return;
+      const viewport = this.drawableViewport();
+      if (!viewport) { this.clock.stop(); return; }
+      this.resumeClock();
+      if (viewport.width !== this.viewportWidth || viewport.height !== this.viewportHeight) this.resize();
       const dt = Math.min(this.clock.getDelta(), 0.1);
       const elapsed = this.clock.elapsedTime;
       for (const cb of this.callbacks) cb(dt, elapsed);
