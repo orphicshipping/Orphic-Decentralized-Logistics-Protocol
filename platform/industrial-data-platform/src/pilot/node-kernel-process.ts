@@ -14,12 +14,8 @@ const MAX_KERNEL_ERROR_BYTES = 4096
 const TERMINATION_GRACE_MS = 750
 let containmentBreached = false
 
-export type TransformationOutput = {
-  value: unknown
-  observationIds: string[]
-  artifactIds: string[]
-  implementationEvidence?: Record<string, unknown>
-}
+import type { TransformationOutput } from "./runtime-output"
+export type { TransformationOutput } from "./runtime-output"
 
 /**
  * Runs a Node kernel outside the supervisor event loop. The child owns no

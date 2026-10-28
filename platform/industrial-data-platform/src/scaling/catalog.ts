@@ -4,7 +4,7 @@ import path from "node:path"
 import { sha256 } from "../foundation/canonical"
 import { SCALE_CONTRACT_VERSION, type RuntimeKind, type TransformationSpec } from "./contracts"
 import { OPERATIONS_PACKAGE_LIBRARIES, OPERATIONS_TRANSFORMATIONS } from "../pilot/operations-compute"
-import { JULIA_COVARIANCE_FILES, JULIA_COVARIANCE_ID, JULIA_COVARIANCE_VERSION } from "../pilot/julia-covariance"
+import { JULIA_COVARIANCE_FILES, JULIA_COVARIANCE_ID, JULIA_COVARIANCE_VERSION } from "../pilot/julia-covariance-contract"
 
 export function scalingTransformationCatalog(repoRoot: string): TransformationSpec[] {
   return [
@@ -122,7 +122,8 @@ export function scalingTransformationCatalog(repoRoot: string): TransformationSp
         "project-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.project))),
         "manifest-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.manifest))),
         "reference-source-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.reference))),
-        "validator-source-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.validator))) },
+        "validator-source-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.validator))),
+        "executor-source-sha256": sha256(fs.readFileSync(path.join(repoRoot, JULIA_COVARIANCE_FILES.executor))) },
       resources: { cpuMillis: 8_000, memoryMiB: 512, gpuCount: 0, timeoutMs: 60_000, maxConcurrency: 2 },
     }),
     spec(repoRoot, {

@@ -1,0 +1,52 @@
+{
+  "contract": "orphic.pure-api-runtime-boundary-source-freeze.v1",
+  "root": "/workspace/orphic-pure-api-runtime-boundary",
+  "baseCommit": "cf56385166010f44d0c3519c013bba31e7636669",
+  "branch": "codex/pure-api-runtime-boundary",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/scripts/verify-pilot-image-content.ts",
+      "sha256": "a7b00fc5d3850042aa3433aef0b4ce07e4eeb5e81c674d328d9819c41dc48fa1"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/corridor-workflow-broker.ts",
+      "sha256": "1629849c4f795c6073e33cc34f7190a0175b4718386f5df67cd789ec7828dbf5"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/julia-covariance-contract.ts",
+      "sha256": "e1147cd66abc9ffc15b4dbc11c86b8ab78d201b7d5738b94da3548fea84801df"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/julia-covariance.ts",
+      "sha256": "6c687db89b3b5bd8aa8c4cc947a933d91141a7d5f456f0a0afcb136a4d6945b9"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/node-kernel-process.ts",
+      "sha256": "f55bb5ef61c68caa171ca4ed8d20fd38ac45fc1cb244bd0775d3d172edce6a56"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/runtime-handlers.ts",
+      "sha256": "e1b48c4c925669bd3556f56169ecfa72db38f372a106e56d721bead6edd61ad3"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/runtime-output.ts",
+      "sha256": "bf8e0a819a8b284de9b43894e849c1210204d0526ffe9c88e4d7391de1e4c51b"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/catalog.ts",
+      "sha256": "9e0944827f7cc44b74ab96e2bb19ad55c4181fd6d4a96eafd0b61f638568bbd3"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/api-runtime-boundary.test.ts",
+      "sha256": "4ca16d84f6791d3fdc338456e59a9f5bac16b7a4b39b83a411874d3456f636b2"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/covariance-interchange.test.ts",
+      "sha256": "f0749e35ba6e2f1725f11e996b22c4e4fe747bbf31b2bb40023a4cc5ed9aec61"
+    },
+    {
+      "path": "platform/industrial-data-platform/tsconfig.json",
+      "sha256": "c5ee3729ad666b234ae4bf7216eae5461cfeb71c82910a8572795fcf905f1372"
+    }
+  ]
+}

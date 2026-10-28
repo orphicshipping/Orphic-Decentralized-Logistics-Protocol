@@ -110,7 +110,7 @@ function appFiles(): string[] {
     "/app/src/pilot/operations-compute.ts", "/app/src/platform/control-protocol-systems.ts",
     "/app/src/app/api/pilot/replay/route.ts", "/app/src/app/api/pilot/acquire/route.ts", "/app/python/stac_observation.py",
     "/app/rust/spatial-index/src/main.rs", "/app/julia/corridor_delay.jl",
-    "/app/src/pilot/julia-covariance.ts", "/app/julia/covariance/Project.toml", "/app/julia/covariance/Manifest.toml", "/app/julia/covariance/pushforward.jl"]
+    "/app/src/pilot/julia-covariance.ts", "/app/src/pilot/julia-covariance-contract.ts", "/app/src/pilot/runtime-output.ts", "/app/julia/covariance/Project.toml", "/app/julia/covariance/Manifest.toml", "/app/julia/covariance/pushforward.jl"]
 }
 
 function twinFiles(): string[] {
@@ -128,7 +128,7 @@ function workerFiles(name: "node" | "python" | "rust" | "julia"): string[] {
     "/app/src/scientific/system-graph.ts", "/app/src/scientific/covariance-propagation.ts",
     "/app/src/scientific/affine-reconciliation.ts", "/app/src/decision/settlement.ts",
     "/app/python/stac_observation.py", "/app/rust/spatial-index/src/main.rs", "/app/julia/corridor_delay.jl",
-    "/app/src/pilot/julia-covariance.ts", "/app/julia/covariance/Project.toml", "/app/julia/covariance/Manifest.toml", "/app/julia/covariance/pushforward.jl",
+    "/app/src/pilot/julia-covariance.ts", "/app/src/pilot/julia-covariance-contract.ts", "/app/src/pilot/runtime-output.ts", "/app/julia/covariance/Project.toml", "/app/julia/covariance/Manifest.toml", "/app/julia/covariance/pushforward.jl",
   ]
   if (name === "node") files.push(
     "/app/scripts/run-acquisition-controller.ts",

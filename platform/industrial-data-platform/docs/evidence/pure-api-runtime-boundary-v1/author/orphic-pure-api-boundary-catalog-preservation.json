@@ -1,0 +1,28 @@
+{
+  "exactDefinitions": 99,
+  "identicalMethods": 99,
+  "metadataOnlyChanges": [
+    {
+      "id": "uncertainty.covariance-propagate.julia",
+      "oldLibraryKeys": [
+        "Julia",
+        "JSON",
+        "LinearAlgebra",
+        "project-sha256",
+        "manifest-sha256",
+        "reference-source-sha256",
+        "validator-source-sha256"
+      ],
+      "newLibraryKeys": [
+        "Julia",
+        "JSON",
+        "LinearAlgebra",
+        "project-sha256",
+        "manifest-sha256",
+        "reference-source-sha256",
+        "validator-source-sha256",
+        "executor-source-sha256"
+      ]
+    }
+  ]
+}

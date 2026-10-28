@@ -1,0 +1,13 @@
+{
+  "frozenSourceFiles": 11,
+  "allSourceHashesUnchanged": true,
+  "packagedGuardianAbsent": true,
+  "guardianDirectoryAbsent": true,
+  "retainedArchiveProbe": {
+    "path": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/orphic-acquisition-helper-independent-probe.test.ts",
+    "sha256": "f4f51f93737f2e3dff4461385db57c585415ef73b8c3a00f061a5cf14b7f2257",
+    "baselineExact": true
+  },
+  "hostNode": "v24.19.0",
+  "dependencyInstall": "Ordinary temporary copy of exact existing /tmp/orphic-backend-cache-20261028/node_modules; no npm installation/network or project-root widening."
+}

@@ -49,7 +49,7 @@ test("both choices refuse unset semantics and missing lineage; Julia refuses ref
   const prepared = await f.prepare(JULIA_IMPL)
   await assert.rejects(executeTransformation(prepared.job, prepared.spec, new AbortController().signal), code("covariance-arithmetic"))
   const valid = covarianceInterchangeFixture(), selected = await valid.prepare(JULIA_IMPL)
-  for (const key of ["project-sha256", "manifest-sha256", "validator-source-sha256", "reference-source-sha256"]) {
+  for (const key of ["project-sha256", "manifest-sha256", "validator-source-sha256", "reference-source-sha256", "executor-source-sha256"]) {
     await assert.rejects(executeJuliaCovariance(projectCapabilityKernelJob(selected.job, selected.spec), { ...selected.spec, libraries: { ...selected.spec.libraries, [key]: "f".repeat(64) } }, new AbortController().signal), code("julia-covariance-contract"))
   }
 })

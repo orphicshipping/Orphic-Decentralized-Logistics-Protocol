@@ -1,0 +1,13 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (10235.4157ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (940.266682ms)
+✔ one unchanged covariance capability has two explicit compatible implementations and keeps Node default (216.248105ms)
+✔ both choices refuse unset semantics and missing lineage; Julia refuses reference-invalid arithmetic before process start (326.377461ms)
+✔ guarded Node and isolated Julia retain identical rational-fixture receipt and actual Julia evidence through RPC/custody (6046.487121ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19658.006446

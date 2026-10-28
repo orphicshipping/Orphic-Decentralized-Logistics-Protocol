@@ -1,0 +1,83 @@
+{
+  "report": {
+    "path": "/tmp/orphic-pure-api-boundary-author-verification.json",
+    "sha256": "dfa580a47ed8d8fc76f452342595bf7f9706904461db2f1be3e990786d810b55"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/orphic-pure-api-boundary-source-freeze.json",
+      "sha256": "2e9228565a915453e7126cacba2fa7ef85f32d6e5c745febc162391d07324978",
+      "bytes": 2213
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-body-equivalence.cjs",
+      "sha256": "8d50568981e316b8a3dcae9aee2f75b54764671f1ef1536f6d9e8a3e8b2e1dea",
+      "bytes": 2809
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-body-equivalence.json",
+      "sha256": "dc1b0dcc84cae7e5c2b45f15188f47a6cbfbf78de04ad3e991bad5f3039e4980",
+      "bytes": 3179
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-baseline-catalog.json",
+      "sha256": "0a0578326f65daf87ca70e7e73bd399941c8d98902cd83a481064df3dc43670b",
+      "bytes": 355050
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-catalog-preservation.json",
+      "sha256": "deb438762123482054adc8a11eaaa266f72ed37e9766af71c7ab4db16ea8f44a",
+      "bytes": 616
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-postflight.json",
+      "sha256": "9d892cb8db1d70e01926d726b3c6a70a570529f381ff6ed14520baf3c127ddc3",
+      "bytes": 623
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-focused-tests.log",
+      "sha256": "2c1dca290e9b4884aedf1bfb0b00c8248b82a4648991eb123c904bc798b6c0e1",
+      "bytes": 11036
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-final-closure-tests.log",
+      "sha256": "fe5e4cb3162c714b68f32cac62a420023acf73ee7e9c152f4463140f82e9ef8f",
+      "bytes": 745
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-import-tests.log",
+      "sha256": "68275f20e13772613d3444d832e2d796adc9e5d1c5415c2367ba0de64954cf61",
+      "bytes": 345
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-final-next-build.log",
+      "sha256": "40ae288f748192a2d3b3731273d8b49dbadc7843dd1bcc365a6be204973d3233",
+      "bytes": 3330
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-next-build.log",
+      "sha256": "bc3fd67a08116e3e1f253e9bb94faf7864b0b5babe27e0d8328ca9b09764d81b",
+      "bytes": 2065
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-next-build-local-deps.log",
+      "sha256": "d93f5a61c0a7243f13f3a13139aaf701292a9ecbbaef5f7cfb62117b5e7d9216",
+      "bytes": 3329
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-frozen-tsc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-tsc.log",
+      "sha256": "4713382d8eef4d6a5ca9eec1ad3be3edfd9152aa67ea0306ae0896a03f246012",
+      "bytes": 4326
+    },
+    {
+      "path": "/tmp/orphic-pure-api-boundary-final-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}
