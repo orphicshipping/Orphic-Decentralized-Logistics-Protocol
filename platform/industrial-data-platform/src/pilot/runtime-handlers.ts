@@ -1,4 +1,4 @@
-import { canonical, FoundationError, hashCanonical, sha256 } from "../foundation/canonical"
+import { canonical, FoundationError, hashCanonical } from "../foundation/canonical"
 import { acceptJuliaCorridorDelay, acceptRustSpatialView, acceptStacAdapterResult } from "../decision/native-bridge"
 import { projectVolumeCost } from "../decision/nonlinear-cost"
 import { buildSpatialIndex, type Bounds, type SpatialIndexItem } from "../decision/spatial-index"
@@ -21,7 +21,7 @@ export async function executeTransformation(job: ComputeJob, spec: RegisteredTra
   const kernelJob = projectCatalogKernelJob(job)
   const emitted = spec.runtime === "node"
     ? executeNodeTransformation(kernelJob, spec)
-    : await runProcess(command(spec.runtime), kernelJob.payload, signal)
+    : await runProcess(command(spec.runtime), kernelJob.payload, signal, spec.runtime === "julia" ? "canonical.v1" : undefined)
   const value = validateTransformationOutput(job, spec, emitted)
   if (Buffer.byteLength(canonical(value), "utf8") > 8 * 1024 * 1024) {
     throw new FoundationError("worker-output-limit", "The transformation exceeded the 8 MiB output boundary.")
@@ -139,8 +139,8 @@ function command(runtime: Exclude<RuntimeKind, "node">): { file: string; args: s
   return { file: process.env.PILOT_JULIA_BIN || "julia", args: ["--startup-file=no", "--project=julia", "julia/corridor_delay.jl"] }
 }
 
-async function runProcess(command: { file: string; args: string[] }, input: unknown, signal: AbortSignal): Promise<unknown> {
-  return runTerminableJsonProcess({ ...command, input, signal, cwd: process.cwd() })
+async function runProcess(command: { file: string; args: string[] }, input: unknown, signal: AbortSignal, inputEncoding?: "canonical.v1"): Promise<unknown> {
+  return runTerminableJsonProcess({ ...command, input, signal, inputEncoding, cwd: process.cwd() })
 }
 
 function bindPythonOutput(job: ComputeJob, spec: RegisteredTransformation, accepted: Record<string, unknown>): void {
@@ -322,7 +322,7 @@ function bindJuliaOutput(job: ComputeJob, spec: RegisteredTransformation, accept
   const expectedSummaryIdentity = {
     contract: "decision.observation", contractVersion: spec.outputSchema, id: `obs-${String(input.id)}`, subject: input.corridor,
     predicate: "projected-corridor-delay-p90-maximum", presence: partial ? "partial" : "present", unit: "h", acquisitionId: `projection:${String(input.id)}`,
-    distributors: ["internal:julia-contract"], digest: sha256(JSON.stringify(input)), observationTime: null, observationScale: null, observationInterval: null, receiptTime: null,
+    distributors: ["internal:julia-contract"], digest: hashCanonical(input), observationTime: null, observationScale: null, observationInterval: null, receiptTime: null,
     frame: input.frame, conflictsWith: [], sourceKind: "julia-nonlinear-projection", sourceIds: input.sourceIds,
     producer: { tool: spec.id, version: spec.version, library: "Interpolations", libraryVersion: spec.libraries.Interpolations },
     review: "unreviewed", kind: "estimate", derivedFrom: null,

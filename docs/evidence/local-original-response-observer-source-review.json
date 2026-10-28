@@ -1,0 +1,59 @@
+{
+  "contract": "orphic.original-response-observer-independent-source-review.v1",
+  "generatedAt": "2026-10-28T05:40:23.279514+00:00",
+  "sourceCommit": "c6e28e62e599b8cbf840094433b797af7efb69cb",
+  "filesSha256": {
+    "scripts/local-stack-rehearsal/browser-fetch-observer.js": "400b49dd77c2405a40d117ab0029f6e27a00ca0f8352e12c9dbe2fb4f88fa0ba",
+    "scripts/local-stack-rehearsal/browser-response-capture.ts": "ae6d7a79904740d359dc7bd3b568db82c6092a712b951a80083e4b58a3c08239",
+    "scripts/local-stack-rehearsal/advanced-methods.ts": "d2da11434e32ea700866f25ff8ac271b0f63b5c07543e2f59339695ebe1811c8",
+    "scripts/rehearse-local-image-stack.ts": "48c2d5c3105225d771db865d3ad03b9349d753d59f7604dae906de87de014fb2"
+  },
+  "result": "NO_MATERIAL_SOURCE_FINDINGS_WITHIN_REVIEWED_SCOPE",
+  "resolvedFindings": [
+    {
+      "finding": "Metadata/key retention and pending waiters were insufficiently bounded",
+      "recheck": "1MiB URL refused;513th waiter refused; all remaining waiters released. Complete UTF8 snapshots and seen/pending keys are charged to64MiB, with explicit metadata/response/count limits and object-overhead disclosure."
+    },
+    {
+      "finding": "Late callbacks and readers were accepted after close",
+      "recheck": "Closed flag rejects binding/json work and cleanup is idempotent; delivery accounting is released even if close precedes a resolved reader continuation."
+    },
+    {
+      "finding": "Same-origin sibling frames could cross-pair identical network metadata",
+      "recheck": "WeakMap source.frame ID is part of the key and paired with response.request().frame(); sibling fixture no longer pairs."
+    }
+  ],
+  "retainedAssertions": [
+    "Real network URL/method/status/exact POST text/public custody headers and actual originating frame",
+    "Status and exact retained request/source/native/result identity",
+    "UNADMITTED standing and receipt/result digests",
+    "DOM exact JSON/XSS boundary and downloaded JSON equality/new linked read custody",
+    "Immediate rejection observers retain original promise failures for cleanup"
+  ],
+  "manualBoundaryReview": [
+    "Native fetch arguments are passed unchanged and original Response is returned after bounded clone capture; no HTTP refetch/mock/response replacement found",
+    "Only selected public custody headers cross binding; foreign origin/API paths and invalid metadata fail closed",
+    "All4 new observer/wiring files remain in the retained harness source hash list",
+    "Cleanup closes capture before recording closed:true and evidenceBytes:0 metadata",
+    "This is trusted test instrumentation in the page realm, not cryptographic wire attestation or production authority"
+  ],
+  "checks": {
+    "independentHostBoundaryFixtures": 4,
+    "passed": 4,
+    "realBrowserReexecutedByReviewer": false,
+    "parentBrowserProbeReviewedAsSeparateEvidence": true
+  },
+  "artifactsSha256": {
+    "/tmp/orphic-browser-capture-boundary-review.json": "405b3d8ebc52d870430c741b605262b5dcc9c27edbac8cf7cc7ca9f4cf01a1ac",
+    "/tmp/orphic-browser-capture-boundary-review-after.json": "e1e9b790ce3b20f343cb244d44ec75f1023ac14382761f19f55753b00fc028a4",
+    "/tmp/orphic-browser-capture-boundary-review-after.mts": "53a1eb47e8ebd74f217408f77719d5dbd09c6c87a4d9de2c0336c5136763ac70",
+    "/tmp/orphic-original-response-browser-probe.json": "b91562870a1895430f72100c7c1be046ad770871f09ce93b9bb60d70847e93eb"
+  },
+  "limits": [
+    "Read-only source and bounded fake-context fixtures; no Docker/database/network/browser runtime or repository changes by reviewer",
+    "Parent actual12-cycle passthrough/frame probe remains separately authored runtime evidence",
+    "No claim that extra CDP sessions caused prior body eviction: parent70+70 fetch and40+40 download diagnostics did not establish that causation",
+    "The observer delays browser fetch delivery and consumes resources, so current composed correctness must not be presented as uninstrumented latency/performance qualification",
+    "The next actual composed run remains required; historical failed attempts are not promoted by this review"
+  ]
+}

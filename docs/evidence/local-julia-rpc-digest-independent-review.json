@@ -1,0 +1,86 @@
+{
+  "contract": "orphic/julia-rpc-digest-independent-review/v1",
+  "generatedAt": "2026-10-28T05:52:44.773743+00:00",
+  "scope": "Independent read-only review of exactly three dirty files fixing Julia native request-byte digest custody. No Docker, shared database, source edits or duplication of the owner-running native suite.",
+  "baselineHead": "c6e28e62e599b8cbf840094433b797af7efb69cb",
+  "targetSha256": {
+    "src/pilot/runtime-handlers.ts": "3099ac96cc3f3f2b35306deaa9d9be83e576f9e8b8e3f7feaa0d0d7855be6e80",
+    "src/pilot/node-kernel-process.ts": "e2746cfdf6f8a332471c61dba7d04974f846fbd839ed320949e12c68ac73e660",
+    "tests/native-request-binding.test.ts": "301928535b8c1c2cd345acb712059e1aa31c18b2370b84b7adb9cede63437389"
+  },
+  "baselineSha256": {
+    "src/pilot/runtime-handlers.ts": "87149879fd3b6dc0fa9c041fc58971b3a64c7a1fe0833ad8be709d8f1d294798",
+    "src/pilot/node-kernel-process.ts": "d06972f8db920c0a3bdf6add5dee5dda402147dbffe45c1c28f0d3c19c41281a",
+    "tests/native-request-binding.test.ts": "c7c54dea5886a7a822d7a0d6aa0144b63faaa006b8328ec7272e056d2cc44e0c",
+    "src/foundation/canonical.ts": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+    "src/pilot/kernel-executor.ts": "093b5d02c955d8c7e8a19ff0ba6a8a24a3d8f60782254abf4f476978dfde3e29",
+    "src/pilot/catalog-request-profile.ts": "aa7e02c2da38e6bf434e17e58f31473679915437024110c94a7e131d67461bb7",
+    "julia/corridor_delay.jl": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+  },
+  "unchangedSupportingSourceSha256": {
+    "src/foundation/canonical.ts": "ffb1594d0d82ef3375ab2245aafddd4ae4ff06b689e6c708b750a3707870772b",
+    "src/pilot/kernel-executor.ts": "093b5d02c955d8c7e8a19ff0ba6a8a24a3d8f60782254abf4f476978dfde3e29",
+    "src/pilot/catalog-request-profile.ts": "aa7e02c2da38e6bf434e17e58f31473679915437024110c94a7e131d67461bb7",
+    "julia/corridor_delay.jl": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+  },
+  "findings": [],
+  "verdict": {
+    "sourceAndPureByteProbe": "PASS; no material correctness/security/custody finding in the reviewed patch",
+    "nativeAndFullStackQualification": "Owner-run native/type/lint checks and new immutable image/full-stack execution are separate gates; this child did not execute or assert those passes."
+  },
+  "requirements": [
+    {
+      "requirement": "One exact digest over the actual Julia stdin bytes",
+      "evidence": "runtime-handlers.ts24 selects canonical.v1 only for Julia; node-kernel-process.ts59 sends canonical(input) directly as UTF8 bytes; unchanged Julia main hashes raw stdin; runtime-handlers.ts325 expects hashCanonical(input) only. No alternate/legacy hash acceptance is introduced.",
+      "result": "source PASS"
+    },
+    {
+      "requirement": "Numeric-looking object keys survive canonical transport without JSON.parse/stringify renormalization",
+      "evidence": "Independent fixed literal canonical-byte oracle, UTF8 SHA256 and numeric-key round-trip adversary passed. New test also inspects actual process input bytes and actual native UDS RPC.",
+      "result": "pure probe PASS; actual native regression reviewed but owner-run"
+    },
+    {
+      "requirement": "Node/Python/Rust defaults unchanged",
+      "evidence": "Optional trusted-call-only encoding parameter; only spec.runtime===julia chooses it. Existing Node isolated caller passes no option. Omitted option keeps the exact prepatch JSON.stringify serialization.",
+      "result": "source PASS"
+    },
+    {
+      "requirement": "Process isolation and limits stay intact",
+      "evidence": "Only import, option type and encoding expression changed in the guarded-process file. Abort checks,16MiB bound, guardian custody/env isolation, output caps, termination/quarantine and strict output decoding remain unchanged.",
+      "result": "source PASS"
+    },
+    {
+      "requirement": "Missingness, arrays/source order and mathematical contract stay intact",
+      "evidence": "Pure probe distinguishes null from absent and zero and preserves ordered source arrays. Julia model/CLI source is byte-identical to HEAD. Existing missing-uncertainty rejection and deterministic zero-noise tests remain, along with unadmitted/no-authority metadata checks.",
+      "result": "source and pure probe PASS"
+    },
+    {
+      "requirement": "History and version meaning remain truthful",
+      "evidence": "canonical.v1 is an existing explicit serialization policy; RPC already used canonical envelopes. New platform executions consistently select canonical stdin, while unchanged raw Julia CLI continues hashing its actual supplied bytes. No schema, catalog/model version, ledger, migration or retained-result read path was changed; result validation call sites are execution/supervisor boundaries. Old retained bytes must not be relabeled as new canonical executions.",
+      "result": "source PASS; no historical-data execution claimed"
+    },
+    {
+      "requirement": "Regression covers direct execution, executor and credential-bearing supervisor",
+      "evidence": "New real-UDS Julia regression uses a wrapped catalog job, numeric-key witness and canonical request digest; checks actual digest, changed-target sensitivity, supervisor validation across object order, direct/RPC equality and forged-digest refusal.",
+      "result": "test design PASS; execution belongs to owner suite"
+    }
+  ],
+  "executedProbe": {
+    "path": "/tmp/orphic-julia-canonical-independent-byte-probe.json",
+    "sha256": "e20031ff5bccd0eaa7044042b26b531da11c690ccadc985d026f55151376138f",
+    "command": "node --import tsx --input-type=module; literal expected canonical string, independent node:crypto hash and ten invariant assertions",
+    "exitCode": 0,
+    "checks": 10
+  },
+  "priorActualNativeFailureEvidence": {
+    "path": "/tmp/orphic-julia-rpc-order-reproduction.json",
+    "sha256": "4776243361cceef8b18930cf20e2e3e983a632ec07de6791d99356765d127189",
+    "result": "Reviewed primary reproduction: original insertion-order digest differed from canonical-RPC digest; actual Julia summary used canonical-RPC bytes and prior supervisor rejected it."
+  },
+  "residualLimits": [
+    "No independent Julia/guardian runtime execution by this child while the owner-running six-case native suite was active.",
+    "No Docker image build, UID/service integration, shared DB, full browser workflow or new release qualification by this child.",
+    "A raw CLI invocation with noncanonical bytes has a different legitimate digest from canonical platform execution; the unchanged CLI contract does not make those byte identities interchangeable."
+  ],
+  "reviewCompletionSourceHashesStable": true
+}

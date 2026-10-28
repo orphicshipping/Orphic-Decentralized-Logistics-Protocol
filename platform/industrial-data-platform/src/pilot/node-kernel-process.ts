@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process"
 import path from "node:path"
 
-import { FoundationError } from "../foundation/canonical"
+import { canonical, FoundationError } from "../foundation/canonical"
 import type { RegisteredTransformation } from "../scaling/contracts"
 import type { ComputeJob } from "../scaling/queue"
 import { parseStrictJson } from "./strict-json"
@@ -49,13 +49,14 @@ export async function runTerminableJsonProcess(input: {
   file: string
   args: string[]
   input: unknown
+  inputEncoding?: "canonical.v1"
   signal: AbortSignal
   cwd?: string
   timeoutMs?: number
 }): Promise<unknown> {
   if (containmentBreached) throw new FoundationError("worker-containment", "Kernel process custody failed; this executor requires restart.", 503)
   if (input.signal.aborted) throw new FoundationError("worker-aborted", "The kernel attempt was aborted before it started.")
-  const encoded = Buffer.from(JSON.stringify(input.input), "utf8")
+  const encoded = Buffer.from(input.inputEncoding === "canonical.v1" ? canonical(input.input) : JSON.stringify(input.input), "utf8")
   if (encoded.length > MAX_KERNEL_INPUT_BYTES) throw new FoundationError("worker-input-limit", "The kernel input exceeded the 16 MiB process boundary.")
 
   const guardian = processGuardianCommand(input.timeoutMs)

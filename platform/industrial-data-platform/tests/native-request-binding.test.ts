@@ -1,12 +1,17 @@
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
+import fs from "node:fs/promises"
+import os from "node:os"
+import path from "node:path"
 import test from "node:test"
 
-import { hashCanonical, isFoundationError } from "../src/foundation/canonical"
+import { canonical, hashCanonical, isFoundationError } from "../src/foundation/canonical"
+import { executeTransformationViaKernelExecutor, startKernelExecutor } from "../src/pilot/kernel-executor"
+import { runTerminableJsonProcess } from "../src/pilot/node-kernel-process"
 import { pilotRehearsalCases } from "../src/pilot/rehearsal"
 import { executeTransformation, validateTransformationResult } from "../src/pilot/runtime-handlers"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
-import { TransformationRegistry, type RuntimeKind } from "../src/scaling/contracts"
+import { registerTransformation, TransformationRegistry, type RuntimeKind } from "../src/scaling/contracts"
 import type { ComputeJob } from "../src/scaling/queue"
 import { repoRoot } from "./support"
 
@@ -96,4 +101,37 @@ test("Julia zero-uncertainty output has independently checkable delay values wit
   const forged = structuredClone(actual), value = forged.value as { results: RecordValue[] }
   value.results[0]!.delayMeanHours = Number(value.results[0]!.delayMeanHours) + 0.1
   assert.throws(() => validateTransformationResult(f.job, f.spec, forged), denied)
+})
+
+test("canonical process encoding preserves exact native bytes including numeric-looking object keys", async context => {
+  const input = { z: 0, nested: { "2": "two", "10": "ten", absent: null }, a: "π" }
+  assert.notEqual(canonical(input), JSON.stringify(JSON.parse(canonical(input))))
+  const command = { file: process.execPath, args: ["-e", "let raw='';process.stdin.setEncoding('utf8');process.stdin.on('data',x=>raw+=x);process.stdin.on('end',()=>process.stdout.write(JSON.stringify({raw})))"], input, signal: context.signal }
+  assert.deepEqual(await runTerminableJsonProcess({ ...command, inputEncoding: "canonical.v1" }), { raw: canonical(input) })
+  assert.deepEqual(await runTerminableJsonProcess(command), { raw: JSON.stringify(input) })
+})
+
+test("actual Julia RPC and supervisor bind the same canonical input across insertion order and numeric-looking keys", { timeout: 60_000 }, async context => {
+  if (!available("julia")) { context.skip("The native Julia provider is required for this conformance test."); return }
+  const f = fixture("julia")
+  f.payload.encodingWitness = { "2": "two", "10": "ten", z: null }
+  const nativeInput = structuredClone(f.payload)
+  const payload = { contract: "pilot.catalog-input.v1", tenantId: f.job.tenantId, inputObservationIds: f.job.inputObservationIds, input: nativeInput }
+  const job = { ...f.job, payload, inputDigest: hashCanonical(payload), payloadBytes: Buffer.byteLength(JSON.stringify(payload)) }
+  const spec = registerTransformation({ ...f.spec, deployment: "immutable-image", imageDigest: `sha256:${"a".repeat(64)}` })
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "orphic-julia-rpc-binding-")), socketPath = path.join(directory, "executor.sock")
+  const executor = await startKernelExecutor({ socketPath, runtime: "julia", specs: [spec] })
+  try {
+    const actual = await executeTransformationViaKernelExecutor(job, spec, context.signal, socketPath)
+    const summary = (actual.value as { summaryObservation: RecordValue }).summaryObservation
+    assert.equal(summary.digest, hashCanonical(nativeInput))
+    assert.notEqual(summary.digest, hashCanonical({ ...nativeInput, targets: [0] }))
+    assert.deepEqual(validateTransformationResult(job, spec, actual), actual)
+    const reordered = JSON.parse(canonical(job)) as ComputeJob
+    assert.deepEqual(validateTransformationResult(reordered, spec, actual), actual)
+    const direct = await executeTransformation(job, spec, context.signal)
+    assert.deepEqual(direct, actual)
+    const forged = structuredClone(actual); (forged.value as { summaryObservation: RecordValue }).summaryObservation.digest = "0".repeat(64)
+    assert.throws(() => validateTransformationResult(job, spec, forged), denied)
+  } finally { await executor.close(); await fs.rm(directory, { recursive: true, force: true }) }
 })

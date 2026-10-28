@@ -1,0 +1,31 @@
+{
+  "contract": "orphic.julia-canonical-rpc-fix-verification.v1",
+  "generatedAt": "2026-10-28T05:53:36.372536+00:00",
+  "baseCommit": "c6e28e62e599b8cbf840094433b797af7efb69cb",
+  "sourceHashes": {
+    "src/pilot/runtime-handlers.ts": "3099ac96cc3f3f2b35306deaa9d9be83e576f9e8b8e3f7feaa0d0d7855be6e80",
+    "src/pilot/node-kernel-process.ts": "e2746cfdf6f8a332471c61dba7d04974f846fbd839ed320949e12c68ac73e660",
+    "tests/native-request-binding.test.ts": "301928535b8c1c2cd345acb712059e1aa31c18b2370b84b7adb9cede63437389"
+  },
+  "checks": {
+    "actualNativeBindings": {
+      "passed": 6,
+      "skipped": 0,
+      "failed": 0,
+      "logSha256": "4f2db8b6a3c35673f5e5d23ac0d757360d7925673f6ec4e8ba8042c7855529d5"
+    },
+    "actualProcessSupervisionRegression": {
+      "passed": 22,
+      "skipped": 0,
+      "failed": 0,
+      "logSha256": "0a617032c7045ee65c8a4d5b16221a9cdb57094164f60cc38c2c447c0fe42296"
+    },
+    "backendTypeScript": "passed",
+    "focusedEslint": "passed",
+    "independentByteInvariants": 10
+  },
+  "history": "New Julia platform executions explicitly use existing canonical.v1 bytes. Raw standalone CLI still hashes its supplied bytes; retained historical results remain unchanged.",
+  "result": "SOURCE_AND_NATIVE_FIX_VERIFIED",
+  "remaining": "Rebuild immutable release and rerun complete composed flow; prior95ba817physical gates remain historical and its21-check attempt6 remains failed.",
+  "productionAuthorized": false
+}

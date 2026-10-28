@@ -1,0 +1,13 @@
+{
+  "contract": "orphic.julia-rpc-input-order-reproduction.v1",
+  "generatedAt": "2026-10-28T05:45:50.671Z",
+  "originalInputDigest": "469ddbae0b0e2939b8109ae1065ba8156234490b2d7808aa5217d6e235633684",
+  "canonicalRpcInputDigest": "892822b92b02dc6920551b32d1a8063b0b382fe9f38b0b3af64e1de0df111ab7",
+  "actualSummaryDigest": "892822b92b02dc6920551b32d1a8063b0b382fe9f38b0b3af64e1de0df111ab7",
+  "supervisorResult": {
+    "code": "worker-output-contract",
+    "detail": "projection.corridor-delay.julia@projection.corridor-delay.julia.v1 changed its corridor summary, source identity or uncertainty metadata."
+  },
+  "result": "REPRODUCED",
+  "limits": "Actual native Julia worker execution and same source validator with canonical RPC transport ordering; no database or full-stack qualification."
+}

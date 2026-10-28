@@ -6454,7 +6454,7 @@
       "scope": "Source review only; no Bevy renderer, donor queue, external tool runner or generic MCP execution transplanted."
     },
     "physicalImageQualification": {
-      "status": "seven_physical_images_qualified_composed_profiles_pending",
+      "status": "physical_fixture_gates_passed_julia_rpc_fix_requires_rebuild",
       "executedSource": "95ba817bc72f2dc3bccb285bdd5e23f43ef3ffbb",
       "executedImages": 7,
       "sourceBuiltServiceBindings": 21,
@@ -6464,11 +6464,13 @@
       "packagedStartupCasesPassed": 3,
       "high": 0,
       "critical": 0,
-      "fullStackBrowser": "Attempt4 passed19checks: trustedTLS/PKCE/nonce cookie identity, partial observation, real supervised computation, encrypted retention/export/reviewed delivery, process crash/autorestart/lease attempt2 with one publication, and Python advanced DOM/export. Later Chromium network-body capture failed; remaining profiles still pending. Source custody and cleanup passed.",
+      "fullStackBrowser": "Attempt6 passed21checks, including actual recovery and Python/Rust advanced DOM/export; Julia supervisor rejected transport-order digest mismatch. New canonical-encoding source/native fix passes6binding+22process checks with0skip; rebuilt source/image and complete composedflow are required.",
       "evidence": "docs/evidence/local-images-95ba817-qualification.json",
-      "composedAttempt": "docs/evidence/local-stack-95ba817-attempt4.json",
+      "composedAttempt": "docs/evidence/local-stack-95ba817-attempt6.json",
       "corrections": "docs/LOCAL-IMAGE-QUALIFICATION.md",
-      "limits": "Other four vendor families, signatures, wider load/recovery and complete composed profiles remain separate local gates. No Julia advisory completeness, general100%, physical-model/rights/production authority."
+      "limits": "Other four vendor families, signatures, wider load/recovery and complete composed profiles remain separate local gates. No Julia advisory completeness, general100%, physical-model/rights/production authority.",
+      "runtimeCorrection": "docs/evidence/local-julia-canonical-rpc-fix-verification.json",
+      "auxiliaryDiagnostic": "docs/evidence/local-auxiliary-images-initial-diagnostic.json"
     },
     "gatewaySourceBuild": {
       "status": "prototype_qualified_clean_seven_image_release_pending",
