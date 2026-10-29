@@ -1,0 +1,16 @@
+{
+  "phase": "python-runtime",
+  "exitedAt": "2026-10-29T00:56:06.064Z",
+  "command": {
+    "id": "python-runtime",
+    "program": "python3",
+    "args": [
+      "--version"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "python-runtime.log",
+    "logSha256": "4c3569f5da09975434dd9fd9a91fadbc4367a91d8f3c3fab59e9241ab9ee4bd8",
+    "durationMs": 14.364994999999908
+  }
+}

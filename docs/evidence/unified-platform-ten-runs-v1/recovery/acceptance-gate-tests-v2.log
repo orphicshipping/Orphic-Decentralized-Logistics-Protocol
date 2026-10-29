@@ -1,0 +1,35 @@
+✔ only ten distinct complete same-source/same-build host workflows close the ten-run gate (8.779823ms)
+✔ acceptance rejects failed browser run (0.595788ms)
+✔ acceptance rejects uncaught page error (0.535101ms)
+✔ acceptance rejects failed individual check (4.378193ms)
+✔ acceptance rejects different source (0.379709ms)
+✔ acceptance rejects missing harness source (0.255645ms)
+✔ acceptance rejects different frontend (0.220914ms)
+✔ acceptance rejects different backend (0.184082ms)
+✔ acceptance rejects mismatched browser driver (0.232601ms)
+✔ acceptance rejects rendering an inactive workspace (0.243009ms)
+✔ acceptance rejects failing to resume a retained workspace (0.20902ms)
+✔ acceptance rejects unsupported backend Node (0.288684ms)
+✔ acceptance rejects skipped worker (0.186115ms)
+✔ acceptance rejects retried attempt (0.170331ms)
+✔ acceptance rejects missing Julia (0.351148ms)
+✔ acceptance rejects wrong language for a capability (0.231681ms)
+✔ acceptance rejects unpublished completion (0.245519ms)
+✔ acceptance rejects different covariance (0.214096ms)
+✔ acceptance rejects dispatch despite missing mapping (0.218468ms)
+✔ acceptance rejects operator workflow controls bypassing the shared panel (0.786801ms)
+✔ acceptance rejects missing browser workflow request evidence (0.274008ms)
+✔ acceptance rejects reused job (0.138162ms)
+✔ acceptance rejects unremoved fixture (0.426475ms)
+✔ acceptance rejects leaked kernel credential (1.720852ms)
+✔ acceptance rejects unjustified image qualification (0.290722ms)
+✔ acceptance rejects physical authority (0.232013ms)
+✔ cached or reused fixture scopes cannot be counted as fresh consecutive runs (0.828575ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.46633

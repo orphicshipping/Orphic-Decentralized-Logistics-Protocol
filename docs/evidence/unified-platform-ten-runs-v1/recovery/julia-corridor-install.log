@@ -1,0 +1,50 @@
+   Installed AxisAlgorithms ─── v1.1.0
+   Installed Requires ───────── v1.3.1
+   Installed PrecompileTools ── v1.3.4
+   Installed OffsetArrays ───── v1.17.0
+   Installed Statistics ─────── v1.11.5
+   Installed Preferences ────── v1.6.1
+   Installed JSON ───────────── v1.12.2
+   Installed Interpolations ─── v0.16.3
+   Installed StaticArraysCore ─ v1.4.4
+   Installed ChainRulesCore ─── v1.26.4
+   Installed StaticArrays ───── v1.9.24
+   Installed Adapt ──────────── v4.7.4
+   Installed Parsers ────────── v3.0.0
+   Installed StructUtils ────── v2.11.1
+   Installed Ratios ─────────── v0.4.5
+   Installed WoodburyMatrices ─ v1.1.0
+Precompiling packages...
+   0.5 s  ✓ Adapt
+   0.6 s  ✓ StaticArraysCore
+   0.8 s  ✓ Serialization
+   1.0 s  ✓ OffsetArrays
+   0.6 s  ✓ Mmap
+   0.7 s  ✓ Statistics
+   0.5 s  ✓ CompilerSupportLibraries_jll
+   0.5 s  ✓ Unicode
+   0.5 s  ✓ OffsetArrays → OffsetArraysAdaptExt
+   1.8 s  ✓ ChainRulesCore
+   0.5 s  ✓ SuiteSparse_jll
+   1.0 s  ✓ Requires
+   0.5 s  ✓ Ratios
+   0.9 s  ✓ Preferences
+   1.3 s  ✓ StructUtils
+   0.8 s  ✓ PrecompileTools
+   2.4 s  ✓ Distributed
+   0.6 s  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   0.4 s  ✓ SharedArrays
+   4.1 s  ✓ SparseArrays
+   0.8 s  ✓ Adapt → AdaptSparseArraysExt
+   0.8 s  ✓ Statistics → SparseArraysExt
+   0.9 s  ✓ WoodburyMatrices
+   0.7 s  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   0.7 s  ✓ AxisAlgorithms
+   6.4 s  ✓ StaticArrays
+   0.5 s  ✓ StaticArrays → StaticArraysStatisticsExt
+   0.6 s  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+   0.7 s  ✓ Adapt → AdaptStaticArraysExt
+   1.5 s  ✓ Interpolations
+  24.6 s  ✓ Parsers
+   9.0 s  ✓ JSON
+  32 dependencies successfully precompiled in 37 seconds. 5 already precompiled.

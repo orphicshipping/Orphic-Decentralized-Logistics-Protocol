@@ -1,0 +1,18 @@
+{
+  "phase": "julia-tests",
+  "exitedAt": "2026-10-29T00:56:21.783Z",
+  "command": {
+    "id": "julia-tests",
+    "program": "julia",
+    "args": [
+      "--startup-file=no",
+      "--project=julia",
+      "julia/test/runtests.jl"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "julia-tests.log",
+    "logSha256": "963cf3f98062977594ab3482365fca70731e6eb236cf5ad3ec76d26a24a5fc6f",
+    "durationMs": 11717.469987999997
+  }
+}

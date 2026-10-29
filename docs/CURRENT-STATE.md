@@ -6,6 +6,8 @@
 
 The application has one control panel and a bounded command terminal. Observations, computations, claims, reviews, deliveries and later corrections retain separate identities. The geographic twin displays those records; it does not promote them to accepted facts or physical control commands.
 
+**Current unified host checkpoint:** [ten consecutive fresh runs](evidence/unified-platform-ten-runs-v1/README.md) passed at `9481ba5`, with 53 browser checks and eleven first-attempt jobs each. The shared panel configured/started the durable corridor workflow, all four worker languages executed, compatible covariance implementations agreed, and publication/cleanup passed for 110 distinct jobs. Fresh frontend/backend preflight passed with zero failures; two complete-image gates were explicitly excluded. This does not promote the historical image evidence below to current-source qualification or resolve the 98 remaining generic semantic adapters.
+
 ```mermaid
 flowchart TD
   source["Partial source observations · Q"] --> intake["Encrypted immutable intake · Q"]

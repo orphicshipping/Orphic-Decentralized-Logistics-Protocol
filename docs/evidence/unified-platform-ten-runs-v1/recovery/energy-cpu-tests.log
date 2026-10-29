@@ -1,0 +1,38 @@
+   Compiling orphic-compute-energy v0.1.0 (/workspace/orphic-real-time-system/platform/industrial-data-platform/rust/compute-energy)
+    Finished `test` profile [unoptimized] target(s) in 0.54s
+     Running unittests src/lib.rs (.tools/energy-target/debug/deps/orphic_compute_energy-3661ede473d6cdd2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (.tools/energy-target/debug/deps/orphic_compute_energy-1048c006729925ef)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pipeline.rs (.tools/energy-target/debug/deps/pipeline-a2b46487ae70093f)
+
+running 12 tests
+test coordinate_then_inertial_matches_independent_manufactured_solution ... ok
+test duplicate_json_members_and_missing_sources_are_refused ... ok
+test frame_chain_units_and_unknown_fields_are_checked ... ok
+test numerical_and_work_limits_refuse_before_execution ... ok
+test affine_translation_does_not_translate_velocity_or_acceleration ... ok
+test overflow_is_refused_instead_of_emitting_null_or_infinity ... ok
+test direct_rust_and_process_entrypoints_share_identity_and_results ... ok
+test sample_identity_treats_both_json_zero_signs_equally_without_erasing_subnormals ... ok
+test output_zero_sign_is_canonical_before_identity_and_json_custody ... ok
+test inertial_steps_match_closed_form_for_many_distinct_states ... ok
+test unmetered_cpu_cannot_satisfy_measured_energy_budget ... ok
+test repeated_requests_keep_computation_identity_and_separate_occurrences ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.04s
+
+   Doc-tests orphic_compute_energy
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -131,3 +131,13 @@ The immediate local sequence is:
 5. Seal and verify the resulting local engineering evidence, then reconcile the task register. Continue local telemetry and remaining semantic-profile work against that explicit scope.
 
 GPU testing remains unauthorized. Arrow byte consumers, jlrs/warm-worker qualification, independent domain validation and general physical support are not established by this source checkpoint. No universal completion, scientific accuracy, production approval or physical-action authority is claimed.
+
+## Ten consecutive unified host runs
+
+Clean source `9481ba531e5a3c7f4738189ea115a08a782adcd6` closes the bounded [unified operator acceptance gate](UNIFIED-PLATFORM-ACCEPTANCE.md). Ten fresh runs each passed 53 browser checks and eleven distinct first-attempt jobs. The same compiled panel/API/reviewer, PostgreSQL/encrypted object store, actual Node/Python/Rust/Julia supervisors and kernel IPC, Node/Julia covariance interchange, linked molding assessment, four-stage corridor parent, completion publisher and cleanup were exercised without source/build drift, failed/retried jobs or skipped worker languages. Six configuration/start controls per run passed through the panel's exact preview/confirmation path.
+
+Fresh preflight passed 403 frontend tests and 1,449 of 1,451 backend tests, with zero failures and two explicit complete-image Docker exclusions. Python, Rust and Julia CPU checks passed; both dependency audits reported zero vulnerabilities including development dependencies. [Receipts, source/build hashes, command outcomes and scope](evidence/unified-platform-ten-runs-v1/README.md) retain the evidence rather than summing overlapping suites into a new count.
+
+The runtime restart cleared earlier `/tmp` test receipts and native caches. Their earlier reported successes do not qualify this series. Native tools were restored from checksum-verified sources without changing pinned Julia manifests; new verification defaults to private persistent workspace storage, with immutable invocation and command-start/exit records. Source/custody tests now compare exact operation identities and unordered lineage membership; runtime secret-mount guards distinguish transient build trust and retain negative mutation checks.
+
+This checkpoint leaves the earlier complete-image/correlated recovery sequence open. Four generic capability semantic profiles remain enabled, 98 adapters remain unresolved in that format, and existing bounded operational request paths remain available. Representative scale, independent domain/production qualification, GPU work and physical authority are not inferred from these ten host runs. The broader task register is not relabelled universally complete.

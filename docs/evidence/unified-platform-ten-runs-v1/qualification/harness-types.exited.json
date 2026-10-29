@@ -1,0 +1,19 @@
+{
+  "phase": "harness-types",
+  "exitedAt": "2026-10-29T00:56:47.996Z",
+  "command": {
+    "id": "harness-types",
+    "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--project",
+      "../../scripts/local-stack-rehearsal/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "harness-types.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "durationMs": 5602.422505000002
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "phase": "julia-tests",
+  "startedAt": "2026-10-29T00:56:10.065Z",
+  "sourceCommit": "9481ba531e5a3c7f4738189ea115a08a782adcd6",
+  "program": "julia",
+  "args": [
+    "--startup-file=no",
+    "--project=julia",
+    "julia/test/runtests.jl"
+  ],
+  "cwd": "platform/industrial-data-platform"
+}

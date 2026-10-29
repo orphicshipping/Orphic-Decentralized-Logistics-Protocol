@@ -2,6 +2,8 @@
 
 Capabilities define the platform boundaries. Runtime implementations share one governed API, transformation catalog, tenant queue, attempt history, retained evidence/result store and human review path. The control panel and query terminal submit and inspect those contracts. PostgreSQL and the encrypted object store retain durable state; language workers do not own separate databases or user applications.
 
+**Verified local checkpoint:** clean source `9481ba531e5a3c7f4738189ea115a08a782adcd6` passed ten consecutive fresh operator/browser/API/storage/worker runs: 53 browser checks per run, 110 distinct first-attempt jobs, zero failed/retried jobs and zero worker skips. The full preflight passed 403 frontend tests and 1,449 backend tests, with two explicit complete-image gates excluded; both dependency audits reported zero vulnerabilities including development dependencies. [Exact receipts and qualification limits](evidence/unified-platform-ten-runs-v1/README.md) bind the tested source and artifacts. The later documentation/evidence commit does not claim a new execution of its own tree.
+
 ## Executable architecture
 
 ```mermaid

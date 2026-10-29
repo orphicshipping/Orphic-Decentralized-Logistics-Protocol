@@ -1,0 +1,10 @@
+{
+  "phase": "backend-lint",
+  "startedAt": "2026-10-29T00:56:48.475Z",
+  "sourceCommit": "9481ba531e5a3c7f4738189ea115a08a782adcd6",
+  "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+  "args": [
+    "node_modules/eslint/bin/eslint.js"
+  ],
+  "cwd": "platform/industrial-data-platform"
+}

@@ -1,0 +1,8 @@
+{
+  "contract": "orphic.unified-host-invocation.v1",
+  "sourceCommit": "9481ba531e5a3c7f4738189ea115a08a782adcd6",
+  "startedAt": "2026-10-29T00:56:05.430Z",
+  "target": 10,
+  "backendNode": "v22.23.4",
+  "scope": "An invocation is not a passing result. Qualification requires a complete successful series.json and its bound receipts."
+}

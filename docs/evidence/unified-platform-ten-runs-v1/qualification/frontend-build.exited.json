@@ -1,0 +1,17 @@
+{
+  "phase": "frontend-build",
+  "exitedAt": "2026-10-29T00:56:29.969Z",
+  "command": {
+    "id": "frontend-build",
+    "program": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "args": [
+      "--run",
+      "build"
+    ],
+    "cwd": ".",
+    "exitCode": 0,
+    "log": "frontend-build.log",
+    "logSha256": "7f73b822858273e392f30ad5e52bcf9a76067da0d54d07d28d10a2b846cd3bf9",
+    "durationMs": 7697.344889
+  }
+}
