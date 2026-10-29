@@ -2229,7 +2229,7 @@
       "capabilityId": "logistics.supplier-dossier",
       "runtime": "node",
       "entrypoint": "src/logistics/supplier-dossier.ts",
-      "sourceDigest": "c5c934f4b290370bab6384f509dc3e4fdeb00533391868af1c5a938e60add792"
+      "sourceDigest": "2c2a4377a0f99de8c3ba3362d0591843d8b0128c95821ee8f7080e894246deef"
     },
     {
       "id": "logistics.supply-chain-risk:node",
@@ -2629,5 +2629,5 @@
     "Source digests retain their declared entrypoint/dependency scope; this inventory is not a full build SBOM.",
     "Admission, independent validation, commercial rights, field performance and physical action remain separate decisions."
   ],
-  "inventoryDigest": "1a924cd5ec1d052765a845853616b8d010257e298d4d783589033448e2d36863"
+  "inventoryDigest": "08c511db4a8ff982372377e665985dfa0f101a9e9de457b865c2b2d5860449a0"
 }

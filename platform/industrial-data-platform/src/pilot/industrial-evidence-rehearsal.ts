@@ -20,9 +20,9 @@ export function materialGenealogyFixture(tenantId = "pilot-huron-south") {
 export function supplierDossierFixture(tenantId = "pilot-huron-south") {
   const kinds = ["MATERIAL_CERTIFICATE", "SPECIFICATION", "PROCESS_RECORD", "QUALITY_RESULT"]
   const refs = kinds.map((_, i) => `obs-pilot-supplier-${i}`)
-  const binding = { customerOrderId: "customer-order", materialId: "resin", grade: "grade-A", specificationRevision: "spec-r1", machineId: "press-1", toolId: "mold-1" }
+  const binding = { caseId: "supplier-case", supplierId: "supplier-A", customerOrderId: "customer-order", materialId: "resin", grade: "grade-A", specificationRevision: "spec-r1", machineId: "press-1", toolId: "mold-1" }
   return { ...base("logistics.supplier-dossier.request.v1", "supplier-dossier-example", tenantId, refs), data: {
-    caseId: "supplier-case", ...binding, lotIds: ["supplier-lot"],
+    ...binding, lotIds: ["supplier-lot"],
     parts: [{ serialId: "part-001", partRevision: "part-r1", lotId: "supplier-lot", cycleId: "cycle-1", cavity: 1, cycleStart: "2026-10-29T09:00:00.000Z", cycleEnd: "2026-10-29T09:01:00.000Z" }],
     evidence: kinds.map((kind, i) => ({ id: `evidence-${i}`, kind, mode: "SYNTHETIC", occurrenceId: `occurrence-${i}`, serialId: "part-001", partRevision: "part-r1", lotId: "supplier-lot", ...binding, cycleId: "cycle-1", cavity: 1,
       occurredAt: kind === "QUALITY_RESULT" ? "2026-10-29T09:02:00.000Z" : "2026-10-29T09:00:00.000Z", receivedAt: "2026-10-29T09:03:00.000Z", validUntil: "2026-10-30T00:00:00.000Z" as string | null, partial: false, sourceObservationIds: [refs[i]!], conflictsWith: [] as string[] })),

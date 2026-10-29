@@ -104,6 +104,19 @@ test("supplier dossier provides review readiness with four distinct bound source
   assert.equal(r.result.qualityReleaseAuthorized, false)
   assert.equal(r.executionAuthorized, false)
   assert.equal(r.result.mode, "SYNTHETIC")
+  assert.equal(r.result.supplierId, "supplier-A")
+  assert.equal(r.result.supplierIdentityAuthenticated, false)
+})
+test("supplier evidence cannot move to another supplier or case under matching lot and order identifiers", () => {
+  for (const key of ["supplierId", "caseId"] as const) {
+    const changedCase = supplierDossierFixture(); changedCase.data[key] = "another-identity"
+    assert.throws(() => assessSupplierDossier(changedCase))
+    const changedEvidence = supplierDossierFixture(); changedEvidence.data.evidence[0]![key] = "another-identity"
+    assert.throws(() => assessSupplierDossier(changedEvidence))
+    const missing = supplierDossierFixture()
+    Reflect.deleteProperty(missing.data.evidence[0]!, key)
+    assert.throws(() => assessSupplierDossier(missing))
+  }
 })
 test("missing certificate, partial quality and unknown validity retain explicit missing support", () => {
   let input = supplierDossierFixture(); input.data.evidence.shift()

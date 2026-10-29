@@ -10,6 +10,8 @@ const runtimes = ["julia", "node", "python", "rust"];
 const requiredSources = ["src/core/engine.ts", "scripts/rehearse-control-panel.ts", "scripts/local-stack-rehearsal/unified-compute.ts", "scripts/local-stack-rehearsal/host-kernel.ts",
   "platform/industrial-data-platform/scripts/run-pilot-worker.ts", "platform/industrial-data-platform/scripts/run-outbox-publisher.ts"];
 
+export const UNIFIED_JOB_COUNT = 24;
+
 /** A single retry, missing worker, source/build drift or reused fixture breaks
  * this series. No caller can turn ten unrelated green summaries into a pass. */
 export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpectation, previous: readonly Witness[] = []) {
@@ -29,9 +31,9 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
   assert.equal(c.contract, "orphic.unified-host-case.v2"); assert.equal(c.result, "passed"); assert.equal(c.backendNode, "v22.23.4");
   assert.match(c.nonce, /^[a-f0-9-]{36}$/); assert.deepEqual([...c.runtimeCoverage].sort(), runtimes);
   assert.deepEqual(c.catalog, { definitions: expected.definitions, bindings: expected.bindings, bundles: 7 });
-  assert.equal(c.successfulJobs, 24); assert.equal(c.preexistingBrowserJobCount, 1); assert.equal(c.retriedJobs, 0); assert.equal(c.failedJobs, 0); assert.equal(c.skippedWorkers, 0);
-  assert.equal(c.jobs.length, 23); assert.equal(c.allJobIds.length, 24); assert.equal(new Set(c.allJobIds).size, 24);
-  assert.equal(new Set(c.jobs.map((job: Witness) => job.jobId)).size, 23);
+  assert.equal(c.successfulJobs, UNIFIED_JOB_COUNT); assert.equal(c.preexistingBrowserJobCount, 1); assert.equal(c.retriedJobs, 0); assert.equal(c.failedJobs, 0); assert.equal(c.skippedWorkers, 0);
+  assert.equal(c.jobs.length, UNIFIED_JOB_COUNT - 1); assert.equal(c.allJobIds.length, UNIFIED_JOB_COUNT); assert.equal(new Set(c.allJobIds).size, UNIFIED_JOB_COUNT);
+  assert.equal(new Set(c.jobs.map((job: Witness) => job.jobId)).size, UNIFIED_JOB_COUNT - 1);
   const observed: Record<string, number> = {};
   const runtimeByMethod: Record<string, string> = { "adapter.stac.pydantic": "python", "spatial.rtree": "rust", "projection.corridor-delay.julia": "julia", "uncertainty.covariance-propagate": "node", "uncertainty.covariance-propagate.julia": "julia", "logistics.molding-readiness": "node", "routing.vehicle-routing": "node", "simulation.finite-game": "node", "simulation.policy-replay": "node", "logistics.economic-scenario": "node", "logistics.shipment-state": "node", "logistics.financial-reconciliation": "node", "logistics.shipment-exception": "node", "logistics.shipment-exception-evaluation": "node", "logistics.material-genealogy": "node", "logistics.supplier-dossier": "node", "logistics.equipment-review": "node", "logistics.action-reconciliation": "node", "measurement.calibrated-window": "node", "instrumentation.investigate": "node" };
   for (const job of c.jobs) {
@@ -50,7 +52,7 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
   assert.deepEqual(c.covariance.independentRationalMatrix, [[.5, -3 / 64], [-3 / 64, 137 / 64]]);
   assert.equal(c.corridor.state, "succeeded"); assert.equal(c.corridor.completedStages, 4); assert.equal(c.corridor.operatorPreviewedControls, 6); assert.equal(c.corridor.missingMappingHeldBeforeDispatch, true); assert.equal(c.corridor.previousSuccessPreserved, true);
   assert.equal(receipt.requests.filter((request: Witness) => request.path === "/api/pilot/workflows" && request.method === "POST" && request.status === 200).length, 6);
-  assert.equal(c.publication.events, 24); assert.equal(c.publication.uniqueJobs, 24); assert.equal(c.publication.chainVerified, true);
+  assert.equal(c.publication.events, UNIFIED_JOB_COUNT); assert.equal(c.publication.uniqueJobs, UNIFIED_JOB_COUNT); assert.equal(c.publication.chainVerified, true);
   assert.match(c.publication.journalDigest, /^[a-f0-9]{64}$/);
   assert.equal(c.cleanup.ownedProcessesQuiesced, true); assert.equal(c.cleanup.privateDirectoryRemoved, true);
   assert.deepEqual(c.fixtureCleanup, { databaseRemoved: true, bucketRemoved: true });
@@ -74,5 +76,5 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
 export function validateCompleteAcceptanceSeries(receipts: readonly Witness[], expected: AcceptanceExpectation, target = 10) {
   assert.ok(Number.isSafeInteger(target) && target >= 1 && target <= 10); assert.equal(receipts.length, target);
   for (let i = 0; i < receipts.length; i++) validateAcceptanceRun(receipts[i], expected, receipts.slice(0, i));
-  return { runs: target, successfulJobs: 24 * target, failedJobs: 0, retriedJobs: 0, skippedWorkers: 0, qualifiedTenConsecutive: target === 10 };
+  return { runs: target, successfulJobs: UNIFIED_JOB_COUNT * target, failedJobs: 0, retriedJobs: 0, skippedWorkers: 0, qualifiedTenConsecutive: target === 10 };
 }

@@ -24,6 +24,7 @@ import { nativeCapabilityExample } from "../../platform/industrial-data-platform
 import { corridorFixture } from "../../platform/industrial-data-platform/tests/fixtures/corridor-workflow";
 import { covarianceInterchangeFixture } from "../../platform/industrial-data-platform/tests/covariance-interchange-fixture";
 import { OwnedCommandRunner, OwnedCommandError } from "./owned-command";
+import { UNIFIED_JOB_COUNT } from "./acceptance-series";
 import { documentedCapabilitySemantics } from "../../platform/industrial-data-platform/src/capabilities/documented-profiles";
 import { shipmentExceptionRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/shipment-exception-rehearsal";
 import { industrialEvidenceRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/industrial-evidence-rehearsal";
@@ -261,21 +262,21 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
 
     await until("all completions published", async () => {
       const counts = (await f.owner.pool.query("SELECT count(*)::int n, count(*) FILTER (WHERE published_at IS NOT NULL)::int published FROM scale_runtime.compute_outbox")).rows[0];
-      return counts.n === 16 && counts.published === 16;
+      return counts.n === UNIFIED_JOB_COUNT && counts.published === UNIFIED_JOB_COUNT;
     });
     const journal = new Journal(path.join(directory, "ledger")).read();
-    assert.equal(journal.length, 24); assert.equal(new Set(journal.map(row => row.body.jobId)).size, 24);
+    assert.equal(journal.length, UNIFIED_JOB_COUNT); assert.equal(new Set(journal.map(row => row.body.jobId)).size, UNIFIED_JOB_COUNT);
     const states = (await f.owner.pool.query("SELECT state,attempt,count(*)::int n FROM scale_runtime.compute_job GROUP BY state,attempt")).rows;
-    assert.deepEqual(states, [{ state: "succeeded", attempt: 1, n: 16 }]);
-    assert.equal(jobs.length, 23); assert.equal(new Set(jobs.map(job => job.jobId)).size, 23);
-    check("Actual publisher closes all sixteen completion outbox records into a verified append-only journal; every job succeeded on its first attempt");
+    assert.deepEqual(states, [{ state: "succeeded", attempt: 1, n: UNIFIED_JOB_COUNT }]);
+    assert.equal(jobs.length, UNIFIED_JOB_COUNT - 1); assert.equal(new Set(jobs.map(job => job.jobId)).size, UNIFIED_JOB_COUNT - 1);
+    check("Actual publisher closes all 24 completion outbox records into a verified append-only journal; every job succeeded on its first attempt");
     receipt = { contract: "orphic.unified-host-case.v2", nonce, result: "passed", backendNode: process.version, catalog: { definitions: catalog.definitions.length, bindings: catalog.implementations.length, bundles: catalog.bundles.length },
       resources: { database: (await f.owner.pool.query("SELECT current_database() AS name")).rows[0].name, bucket: f.bucket }, allJobIds: journal.map(row => row.body.jobId).sort(),
-      runtimeCoverage: runtimes, jobs, preexistingBrowserJobCount: 1, successfulJobs: 24, retriedJobs: 0, failedJobs: 0, skippedWorkers: 0,
+      runtimeCoverage: runtimes, jobs, preexistingBrowserJobCount: 1, successfulJobs: UNIFIED_JOB_COUNT, retriedJobs: 0, failedJobs: 0, skippedWorkers: 0,
       documented: { methods: documentedMethods.sort(), dispositionAndCorrectionRetained: true, refusedInvestigationPrefixRetained: true },
       covariance: { sameRequest: node.request, nodeJob: node.view.job.id, juliaJob: julia.view.job.id, scientificReceiptDigest: hashCanonical(node.view.result.value), exactReceiptEquality: true, independentRationalMatrix: [[.5, -3 / 64], [-3 / 64, 137 / 64]] },
       corridor: { runId, state: "succeeded", completedStages: 4, operatorPreviewedControls, missingMappingHeldBeforeDispatch: true, previousSuccessPreserved: true },
-      publication: { events: journal.length, uniqueJobs: 24, chainVerified: true, journalDigest: createHash("sha256").update(canonical(journal)).digest("hex") }, processes,
+      publication: { events: journal.length, uniqueJobs: UNIFIED_JOB_COUNT, chainVerified: true, journalDigest: createHash("sha256").update(canonical(journal)).digest("hex") }, processes,
       physicalActionAuthorized: false, independentDomainValidation: "NOT_ESTABLISHED", imageIdentity: "PROTOCOL_TEST_STAND_INS_ONLY", networkNamespaceIsolationEstablished: false };
   } finally {
     stopping = true; stop.abort(); await Promise.all(pending); await runner.drain();

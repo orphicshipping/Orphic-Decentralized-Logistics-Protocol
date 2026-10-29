@@ -12,7 +12,7 @@ import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { capabilityCatalog } from "../src/capabilities/catalog"
 import { readSpatialBuild } from "../src/platform/spatial-build"
 import { OwnedCommandRunner, OwnedCommandError } from "../../../scripts/local-stack-rehearsal/owned-command"
-import { validateAcceptanceRun, validateCompleteAcceptanceSeries, type AcceptanceExpectation } from "../../../scripts/local-stack-rehearsal/acceptance-series"
+import { validateAcceptanceRun, validateCompleteAcceptanceSeries, UNIFIED_JOB_COUNT, type AcceptanceExpectation } from "../../../scripts/local-stack-rehearsal/acceptance-series"
 
 async function main() {
 const backend = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), root = path.resolve(backend, "../..")
@@ -144,7 +144,7 @@ try {
     assert.equal(fs.readFileSync(path.join(backend, ".next/BUILD_ID"), "utf8"), expected.backendBuildId)
     assert.equal(builtArtifacts().digest, artifacts.digest, "A compiled server, static asset or frontend file changed during the consecutive series.")
     assert.deepEqual(nativeSpatialArtifacts(), nativeSpatial, "Native artifacts changed during the consecutive series.")
-    console.log(JSON.stringify({ consecutivePasses: ordinal, target, successfulJobs: ordinal * 24 }))
+    console.log(JSON.stringify({ consecutivePasses: ordinal, target, successfulJobs: ordinal * UNIFIED_JOB_COUNT }))
   }
   summary = validateCompleteAcceptanceSeries(receipts, expected, target)
 } catch (error) { failure = redact(error instanceof Error ? error.message : String(error)); process.exitCode = 1 }

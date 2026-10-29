@@ -10,8 +10,8 @@ const KINDS = ["MATERIAL_CERTIFICATE", "SPECIFICATION", "PROCESS_RECORD", "QUALI
  * neither a declared certificate nor a computed result releases product. */
 export function assessSupplierDossier(value: unknown) {
   const base = economicBase(value, "logistics.supplier-dossier.request.v1"), data = base.data
-  exact(data, ["caseId", "customerOrderId", "materialId", "grade", "specificationRevision", "lotIds", "machineId", "toolId", "parts", "evidence"])
-  const caseId = identity(data.caseId), customerOrderId = identity(data.customerOrderId), materialId = identity(data.materialId), grade = identity(data.grade)
+  exact(data, ["caseId", "supplierId", "customerOrderId", "materialId", "grade", "specificationRevision", "lotIds", "machineId", "toolId", "parts", "evidence"])
+  const caseId = identity(data.caseId), supplierId = identity(data.supplierId), customerOrderId = identity(data.customerOrderId), materialId = identity(data.materialId), grade = identity(data.grade)
   const specificationRevision = identity(data.specificationRevision), machineId = identity(data.machineId), toolId = identity(data.toolId), lotIds = identities(data.lotIds, 1, 16)
   const parts = list(data.parts, 1, 16).map(v => {
     const p = object(v); exact(p, ["serialId", "partRevision", "lotId", "cycleId", "cavity", "cycleStart", "cycleEnd"])
@@ -24,9 +24,9 @@ export function assessSupplierDossier(value: unknown) {
   // One cycle identity has one interval even when several cavities were sampled.
   for (const p of parts) if (parts.some(other => other.cycleId === p.cycleId && (other.cycleStart !== p.cycleStart || other.cycleEnd !== p.cycleEnd))) invalid("cycle identity reused with another interval")
   const evidence = list(data.evidence, 0, 64).map(v => {
-    const e = object(v); exact(e, ["id", "kind", "mode", "occurrenceId", "serialId", "partRevision", "lotId", "customerOrderId", "materialId", "grade", "specificationRevision", "machineId", "toolId", "cycleId", "cavity", "occurredAt", "receivedAt", "validUntil", "partial", "sourceObservationIds", "conflictsWith"])
+    const e = object(v); exact(e, ["id", "kind", "mode", "occurrenceId", "caseId", "supplierId", "serialId", "partRevision", "lotId", "customerOrderId", "materialId", "grade", "specificationRevision", "machineId", "toolId", "cycleId", "cavity", "occurredAt", "receivedAt", "validUntil", "partial", "sourceObservationIds", "conflictsWith"])
     const id = identity(e.id), occurrenceId = identity(e.occurrenceId), serialId = identity(e.serialId), lotId = identity(e.lotId), part = parts.find(p => p.serialId === serialId)
-    if (!part || e.partRevision !== part.partRevision || lotId !== part.lotId || e.customerOrderId !== customerOrderId || e.materialId !== materialId || e.grade !== grade || e.specificationRevision !== specificationRevision
+    if (!part || e.caseId !== caseId || e.supplierId !== supplierId || e.partRevision !== part.partRevision || lotId !== part.lotId || e.customerOrderId !== customerOrderId || e.materialId !== materialId || e.grade !== grade || e.specificationRevision !== specificationRevision
       || e.machineId !== machineId || e.toolId !== toolId || e.cycleId !== part.cycleId || e.cavity !== part.cavity) invalid("supplier evidence case/part/cycle/material/equipment binding")
     if (!KINDS.includes(e.kind as typeof KINDS[number]) || !["SYNTHETIC", "OBSERVED_CLAIM"].includes(String(e.mode))) invalid("supplier evidence kind or mode")
     const occurredAt = instant(e.occurredAt), receivedAt = instant(e.receivedAt), validUntil = e.validUntil === null ? null : instant(e.validUntil)
@@ -40,7 +40,7 @@ export function assessSupplierDossier(value: unknown) {
     if (e.kind === "PROCESS_RECORD" && (occurredAt < part.cycleStart || occurredAt > part.cycleEnd)) reasons.push("PROCESS_RECORD_OUTSIDE_BOUND_CYCLE")
     if (e.kind === "QUALITY_RESULT" && occurredAt < part.cycleEnd) reasons.push("QUALITY_RESULT_PRECEDES_CYCLE_END")
     return { id, kind: e.kind as typeof KINDS[number], mode: e.mode as "SYNTHETIC" | "OBSERVED_CLAIM", occurrenceId, serialId, partRevision: part.partRevision, lotId,
-      customerOrderId, materialId, grade, specificationRevision, machineId, toolId, cycleId: part.cycleId, cavity: part.cavity,
+      caseId, supplierId, customerOrderId, materialId, grade, specificationRevision, machineId, toolId, cycleId: part.cycleId, cavity: part.cavity,
       occurredAt, receivedAt, validUntil, ...lineage, reasons, eligible: reasons.length === 0 }
   }).sort((a, b) => compare(a.id, b.id))
   unique(evidence.map(e => e.id)); unique(evidence.map(e => e.occurrenceId))
@@ -61,7 +61,7 @@ export function assessSupplierDossier(value: unknown) {
       readyForEngineeringReview: !holds.length && missingKinds.length === 0 && duplicatedKinds.length === 0 && rows.every(e => e.eligible) }
   })
   const ready = assessments.every(p => p.readyForEngineeringReview)
-  return economicReceipt("logistics.supplier-dossier.receipt.v1", base, value, { caseId, customerOrderId, materialId, grade, specificationRevision, lotIds: [...lotIds].sort(), machineId, toolId,
+  return economicReceipt("logistics.supplier-dossier.receipt.v1", base, value, { caseId, supplierId, customerOrderId, materialId, grade, specificationRevision, lotIds: [...lotIds].sort(), machineId, toolId,
     status: ready ? "READY_FOR_ENGINEERING_REVIEW" : "HELD", holds, mode: modes.size ? [...modes][0]! : null, parts: assessments, evidence,
-    materialSuitabilityEstablished: false, certificateAuthenticityEstablished: false, qualityReleaseAuthorized: false, externalActionPerformed: false }, !ready, "RETAINED_CLAIM_ASSESSMENT")
+    supplierIdentityAuthenticated: false, materialSuitabilityEstablished: false, certificateAuthenticityEstablished: false, qualityReleaseAuthorized: false, externalActionPerformed: false }, !ready, "RETAINED_CLAIM_ASSESSMENT")
 }
