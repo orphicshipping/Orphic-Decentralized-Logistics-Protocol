@@ -1,0 +1,19 @@
+{
+  "phase": "run-08",
+  "exitedAt": "2026-10-29T04:12:57.344Z",
+  "command": {
+    "id": "run-08",
+    "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+    "args": [
+      "--import",
+      "tsx",
+      "/workspace/orphic-real-time-system/scripts/rehearse-control-panel.ts",
+      "/workspace/orphic-local-verification/economic-fb9e8a0-v3/run-08.json"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "run-08.log",
+    "logSha256": "f630f779d515fe2ebaa04d199c53928ae67a28c9bd7179b9781393366bc42213",
+    "durationMs": 90152.39956499985
+  }
+}

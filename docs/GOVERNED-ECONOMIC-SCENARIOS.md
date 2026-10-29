@@ -26,7 +26,7 @@ flowchart LR
 
 Every request has its exact versioned contract, tenant, operation identity, canonical UTC `asOf`, source-reference union, explicit partial/conflicting support and declared data. Source observation time and receipt time remain distinct. Missing, future, expired and conflicted support produces a hold. Statements about source support remain retained declarations; the functions do not certify a measurement or source right.
 
-The shared boundary rejects accessors, non-JSON prototypes, hidden/symbol fields, cycles, secrets, unknown schema fields, nonfinite numbers, oversized trees and requests above 60 KiB. Existing job bindings preserve runtime/source identity, deadline, budget, idempotency, tenant isolation and retained custody. The worker has no network or GPU authorization.
+The shared boundary rejects accessors, non-JSON prototypes, hidden/symbol fields, cycles, secret-bearing fields, unknown schema fields, nonfinite numbers, oversized trees and requests above 60 KiB. Existing job bindings preserve runtime/source identity, deadline, budget, idempotency, tenant isolation and retained custody. The worker has no network or GPU authorization.
 
 Calculation source identities for these methods include their fixed validator, shared-contract and composition dependencies. A helper-only change therefore invalidates the method source identity. This complements, rather than replaces, the existing spec/runtime/image bindings.
 
@@ -75,7 +75,11 @@ No donor source code or graphics were copied into these implementations. The act
 
 ## Verification and acceptance
 
+**Qualified local checkpoint:** clean source `fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0` passed ten consecutive fresh host runs, with **58 browser checks per run and 160 distinct first-attempt jobs**. There were zero failed/retried jobs or skipped workers; publication and owned-fixture cleanup passed every time. Full preflight passed 403 frontend tests and 1,475 backend tests, with zero failures and two explicitly excluded complete-image gates. Both dependency audits reported zero vulnerabilities, including development dependencies. [Exact receipts, failed-attempt history and scope](evidence/economic-platform-ten-runs-v1/README.md) retain the tested source and compiled artifact identities. Subsequent evidence/documentation commits do not claim execution of a different runtime tree.
+
 Behavior tests cover independent payoff references, failed-solver and invalid-probability rejection, restricted multi-player best responses, partial support, deterministic/context-isolated replay, chronological information views, budget exhaustion, physical-plan holds, all-stop completion, conflicting/later claims, preserved financial mismatches, exact rounding and overflow.
+
+Five capability-custody regression cases bind the separate immutable request snapshot through admission, per-attempt validation and idempotent replay. Missing snapshot commitments, request/source substitution and modified retained bytes are rejected. Operational modern submissions use the same request-evidence policy as the existing governed path.
 
 The unified acceptance harness now requires all five methods to execute through the real browser → signed API → retained evidence → PostgreSQL → supervised worker → encrypted result → inspector → publisher/journal path. Together with existing Rust/Python/Julia and corridor coverage, each fresh run requires **16 distinct first-attempt jobs**; the ten-run gate therefore requires 160 distinct jobs. Missing methods, role/tenant violations, tampering, retry, source/build drift, incomplete publication or failed cleanup break the gate.
 
@@ -83,7 +87,7 @@ Run with the installed pinned runtimes and the existing disposable local service
 
 ```bash
 # In platform/industrial-data-platform with the configured local fixture environment:
-node --import tsx --test tests/economic-scenarios.test.ts
+node --import tsx --test tests/economic-scenarios.test.ts tests/economic-capability-custody.test.ts
 npm run pilot:acceptance -- --runs 10 --output /absolute/fresh/evidence-directory
 ```
 

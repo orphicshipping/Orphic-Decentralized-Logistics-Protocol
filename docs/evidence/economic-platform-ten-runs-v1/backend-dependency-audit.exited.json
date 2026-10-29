@@ -1,0 +1,18 @@
+{
+  "phase": "backend-dependency-audit",
+  "exitedAt": "2026-10-29T04:00:56.491Z",
+  "command": {
+    "id": "backend-dependency-audit",
+    "program": "npm",
+    "args": [
+      "audit",
+      "--include=dev",
+      "--audit-level=high"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "backend-dependency-audit.log",
+    "logSha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3",
+    "durationMs": 548.5692249999847
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "phase": "rust-tests",
+  "exitedAt": "2026-10-29T03:45:11.944Z",
+  "command": {
+    "id": "rust-tests",
+    "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+    "args": [
+      "--import",
+      "tsx",
+      "scripts/check-native-runtime.ts",
+      "rust"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "rust-tests.log",
+    "logSha256": "b688647cacd962897e568ea3ad7faad9ac25ae766a0cdd83481c8a3e36e9ce63",
+    "durationMs": 228.5231590000003
+  }
+}

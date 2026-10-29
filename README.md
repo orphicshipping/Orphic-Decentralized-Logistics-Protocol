@@ -6,6 +6,8 @@ The shared catalog currently declares **107 capability definitions and 108 imple
 
 The [unified platform acceptance command](docs/UNIFIED-PLATFORM-ACCEPTANCE.md) builds and audits the local stack, then requires fresh consecutive browser/API/storage/worker workflows, including explicit Node/Julia implementation interchange. Its retained results distinguish host verification from complete-image, recovery and physical qualification.
 
+The [current local qualification](docs/evidence/economic-platform-ten-runs-v1/README.md), tested at `fb9e8a0`, passed ten fresh consecutive runs: 58 browser checks per run, 160 distinct first-attempt jobs, and zero failed/retried jobs or skipped workers. Preflight passed 403 frontend and 1,475 backend tests; two complete-image qualification gates remain explicitly excluded.
+
 The [retained ten-run checkpoint](docs/evidence/unified-platform-ten-runs-v1/README.md) passed at clean source `9481ba5`: 110 distinct first-attempt jobs across ten fresh operator workflows, with all four worker languages, publication and cleanup verified. Each run passed 53 browser checks; the source and compiled artifacts remained unchanged throughout the series.
 
 Start with the [governed capability platform and status graph](docs/GOVERNED-COMPUTATIONAL-PLATFORM.md), [current system map](docs/CURRENT-STATE.md), [category/language/gate/pipeline register](docs/SYSTEM-CAPABILITY-REGISTER.md), [unified operating model and command reference](docs/UNIFIED-OPERATING-WORKSPACE.md), [local completion register](docs/LOCAL-COMPLETION.md), [archive comparison](docs/UPLOADED-SYSTEM-COMPARISON.md) and [gateway contract](docs/CONTROL-PANEL-GATEWAY.md).

@@ -1,0 +1,12 @@
+{
+  "phase": "julia-tests",
+  "startedAt": "2026-10-29T03:45:12.364Z",
+  "sourceCommit": "fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0",
+  "program": "/workspace/orphic-real-time-system/.tools/julia-1.13.2/bin/julia",
+  "args": [
+    "--startup-file=no",
+    "--project=julia",
+    "julia/test/runtests.jl"
+  ],
+  "cwd": "platform/industrial-data-platform"
+}

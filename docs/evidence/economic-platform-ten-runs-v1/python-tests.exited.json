@@ -1,0 +1,22 @@
+{
+  "phase": "python-tests",
+  "exitedAt": "2026-10-29T03:45:11.196Z",
+  "command": {
+    "id": "python-tests",
+    "program": "python3",
+    "args": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "python/tests",
+      "-p",
+      "test_*.py"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "python-tests.log",
+    "logSha256": "45b4073ea0064c63da443ced1663676e35710d2e5bce55c5be0f8eba4393796b",
+    "durationMs": 1519.3918789999998
+  }
+}

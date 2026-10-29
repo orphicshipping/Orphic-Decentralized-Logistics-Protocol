@@ -7,7 +7,9 @@ The [economic scenario and operational-record increment](GOVERNED-ECONOMIC-SCENA
 
 The application has one control panel and a bounded command terminal. Observations, computations, claims, reviews, deliveries and later corrections retain separate identities. The geographic twin displays those records; it does not promote them to accepted facts or physical control commands.
 
-**Current unified host checkpoint:** [ten consecutive fresh runs](evidence/unified-platform-ten-runs-v1/README.md) passed at `9481ba5`, with 53 browser checks and eleven first-attempt jobs each. The shared panel configured/started the durable corridor workflow, all four worker languages executed, compatible covariance implementations agreed, and publication/cleanup passed for 110 distinct jobs. Fresh frontend/backend preflight passed with zero failures; two complete-image gates were explicitly excluded. This does not promote the historical image evidence below to current-source qualification or resolve the 98 remaining generic semantic adapters.
+**Current unified host checkpoint, 29 October:** [ten consecutive fresh runs](evidence/economic-platform-ten-runs-v1/README.md) passed at `fb9e8a0`, with 58 browser checks and sixteen first-attempt jobs each. All five economic/operational additions ran through the shared panel, custody and workers alongside the four-language, covariance and durable-corridor coverage. All 160 distinct jobs completed without failure or retry; publication and cleanup passed. Preflight passed 403 frontend and 1,475 backend tests, with two complete-image gates explicitly excluded and zero vulnerabilities in both dependency audits. This does not promote historical image evidence to current-source qualification or resolve the 98 remaining generic semantic adapters. Evidence/documentation changes after that source are recorded separately from executed runtime code.
+
+**Previous checkpoint:** the [earlier ten-run series](evidence/unified-platform-ten-runs-v1/README.md) at `9481ba5` retains its 53-check/110-job scope and remains unchanged.
 
 ```mermaid
 flowchart TD

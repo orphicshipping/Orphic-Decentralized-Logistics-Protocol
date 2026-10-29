@@ -1,0 +1,10 @@
+{
+  "phase": "julia-runtime",
+  "startedAt": "2026-10-29T03:45:08.764Z",
+  "sourceCommit": "fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0",
+  "program": "/workspace/orphic-real-time-system/.tools/julia-1.13.2/bin/julia",
+  "args": [
+    "--version"
+  ],
+  "cwd": "platform/industrial-data-platform"
+}

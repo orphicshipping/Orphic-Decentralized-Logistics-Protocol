@@ -1,0 +1,11 @@
+{
+  "phase": "frontend-build",
+  "startedAt": "2026-10-29T03:45:19.402Z",
+  "sourceCommit": "fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0",
+  "program": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "args": [
+    "--run",
+    "build"
+  ],
+  "cwd": "."
+}

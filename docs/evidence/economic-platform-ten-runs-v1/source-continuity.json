@@ -1,0 +1,29 @@
+{
+  "contract": "orphic.economic-source-continuity.v1",
+  "testedSource": "fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0",
+  "originalTrackedFilesChecked": 3635,
+  "runtimeAndTestBytesUnchanged": true,
+  "documentationOnlyChanges": [
+    {
+      "path": "README.md",
+      "testedSha256": "d27433894b71e5b574a8191ab4a7ebe0bdfc1b315432869635bd09ab1092b035",
+      "documentedSha256": "dcf4e12c246349f7575d8484e4f2cf738c04441ae6831aaaaccb5817b7188f9c"
+    },
+    {
+      "path": "docs/CURRENT-STATE.md",
+      "testedSha256": "280817af546e7288b758424e239825b4e39d8a751920ae41975b62ae0f26f01f",
+      "documentedSha256": "09e8fe746516fb3c9a27c0520d11946d9dca63a8d27f20f454407015dba436ca"
+    },
+    {
+      "path": "docs/GOVERNED-ECONOMIC-SCENARIOS.md",
+      "testedSha256": "10530230c256bf48edea41c26de8b6b61f5df1c28ca09aaa195bc7b23eb9a10c",
+      "documentedSha256": "cfbf175e9a71ae292364c45f092a5b03783ececba93a738409023560ae971292"
+    },
+    {
+      "path": "docs/UNIFIED-PLATFORM-ACCEPTANCE.md",
+      "testedSha256": "2d7e6052160a19207d02b49fab0333e1f133950b9b53455907a38790509459bd",
+      "documentedSha256": "2aab45ddb06eeaef76473df3187230ea7c8d77cc545d00084fb76029196209d0"
+    }
+  ],
+  "additionalArtifactsPrefix": "docs/evidence/economic-platform-ten-runs-v1/"
+}

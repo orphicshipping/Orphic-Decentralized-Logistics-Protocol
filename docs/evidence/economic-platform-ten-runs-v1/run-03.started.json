@@ -1,0 +1,13 @@
+{
+  "phase": "run-03",
+  "startedAt": "2026-10-29T04:04:02.311Z",
+  "sourceCommit": "fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0",
+  "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+  "args": [
+    "--import",
+    "tsx",
+    "/workspace/orphic-real-time-system/scripts/rehearse-control-panel.ts",
+    "/workspace/orphic-local-verification/economic-fb9e8a0-v3/run-03.json"
+  ],
+  "cwd": "platform/industrial-data-platform"
+}

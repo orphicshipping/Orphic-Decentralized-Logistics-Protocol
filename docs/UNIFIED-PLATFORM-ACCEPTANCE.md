@@ -2,7 +2,9 @@
 
 Capabilities define the platform boundaries. Runtime implementations share one governed API, transformation catalog, tenant queue, attempt history, retained evidence/result store and human review path. The control panel and query terminal submit and inspect those contracts. PostgreSQL and the encrypted object store retain durable state; language workers do not own separate databases or user applications.
 
-**Verified local checkpoint:** clean source `9481ba531e5a3c7f4738189ea115a08a782adcd6` passed ten consecutive fresh operator/browser/API/storage/worker runs: 53 browser checks per run, 110 distinct first-attempt jobs, zero failed/retried jobs and zero worker skips. The full preflight passed 403 frontend tests and 1,449 backend tests, with two explicit complete-image gates excluded; both dependency audits reported zero vulnerabilities including development dependencies. [Exact receipts and qualification limits](evidence/unified-platform-ten-runs-v1/README.md) bind the tested source and artifacts. The later documentation/evidence commit does not claim a new execution of its own tree.
+**Verified local checkpoint:** clean source `fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0` passed ten consecutive fresh operator/browser/API/storage/worker runs: **58 browser checks per run, 160 distinct first-attempt jobs**, zero failed/retried jobs and zero worker skips. This includes all five economic/operational additions. Full preflight passed 403 frontend tests and 1,475 backend tests, with two explicit complete-image gates excluded; both dependency audits reported zero vulnerabilities including development dependencies. [Exact receipts and qualification limits](evidence/economic-platform-ten-runs-v1/README.md) bind the tested source and compiled artifacts. The later documentation/evidence commit does not claim execution of a different runtime tree.
+
+**Previous checkpoint:** the [unchanged 110-job record](evidence/unified-platform-ten-runs-v1/README.md) at `9481ba531e5a3c7f4738189ea115a08a782adcd6` retains its original 53-check and 1,449-passed-backend-test scope. Earlier failures contributed zero runs to the new series.
 
 ## Executable architecture
 

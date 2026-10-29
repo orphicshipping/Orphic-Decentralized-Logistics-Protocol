@@ -1,0 +1,217 @@
+Opening built control panel performs no backend calls
+command catalog
+Actual compiled catalog API exposes every current registered method with read custody
+Fresh export preview and cancel neither query the API nor create a download
+Current explicit export role is required even when an inspection is already cached
+Confirmed browser export downloads a fresh scoped API response with linked source and export custody
+stage mcp
+stage mcp
+stage mcp
+Browser terminal reaches read-only MCP initialization, tool discovery and a fresh retained catalog inspection
+stage mcp
+stage mcp
+MCP permission supplements existing resource roles and cannot introduce an execution tool
+command health
+Gateway health command observes actual database and object-store readiness
+command method acquisition.extract-usgs
+Selected method opens preserved instrument workbench and inherits parent runtime identity
+Embedded identity resolves parent bridge per request and refuses removed identity
+stage observation
+Exact request preview and cancel make no API request
+stage observation
+Confirmed browser request retains actual encrypted source observation with zero/null
+command observation obs-pilot-usgs-raw-document sha256:bd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8
+Observation command reads the exact retained digest and preserves partial coverage, zero, null, absence, interval and conflicts
+Observation export reopens only its exact identity/digest selector and preserves the original partial evidence
+command clear
+command observation obs-pilot-usgs-raw-document sha256:bd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8
+Missing observation-read role returns no source content and logs a digest-only durable refused-read receipt
+command clear
+command observation obs-pilot-usgs-raw-document sha256:bd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8
+Mismatched tenant identity cannot return observation bytes or manufacture read/denial custody in either tenant
+command clear
+command observation obs-pilot-usgs-raw-document sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+An unknown exact observation digest fails with retained refusal custody and no fallback to a same-id source
+stage mcp
+Read-only MCP reaches the same exact retained observation through its original observation role and custody boundary
+stage state
+command state shipment-browser 2026-10-27T12:00:00.000Z 2026-10-29T04:10:11.839Z
+State terminal reconstructs actual temporal rows and renders untrusted strings as literal JSON
+stage observation
+stage compute
+command status f8a869af-6237-4032-a0bb-484c158160c5
+command result f8a869af-6237-4032-a0bb-484c158160c5
+Browser computation request passes real queue, isolated Node kernel, supervisor and encrypted retained result
+stage package
+command package browser-dossier 1
+One browser-created immutable dossier binds observation, computed result and temporal claim
+stage package
+command delivery browser-grant browser-delivery browser-inspection
+Side-effecting delivery GET requires explicit preview and cancel creates no release
+command delivery browser-grant browser-delivery browser-inspection
+Unreviewed release is denied by actual backend without writing a delivery
+command reviews f804aa2b01fa5a1e6c174b5e49228b03223a8e0e13e6f79e9e9a03e8d7dfa169
+stage review
+stage review
+stage review
+stage review
+command reviews f804aa2b01fa5a1e6c174b5e49228b03223a8e0e13e6f79e9e9a03e8d7dfa169
+Four exact review kinds flow through separate compiled reviewer service
+Reviewer export uses its separate compiled service and links an exact fresh action-status read
+command delivery browser-grant browser-delivery browser-inspection
+Reviewed package release returns exact retained bundle and recipient custody
+Delivered-package export preserves exact recipient, grant, delivery and original purpose
+Revoked package grant prevents a fresh browser export despite an earlier cached bundle
+stage package
+stage package
+command correction browser-correction
+command notice browser-correction browser-delivery
+stage package
+command correction browser-correction
+Original delivery acknowledgement does not close a later correction; exact notice acknowledgement does
+A→B→A tenant switch cancels/discards delayed actual API response and clears embedded scopes without stale error status
+command catalog
+Programmatic A→B→A workspace input aborts an in-flight fresh export without downloading old bytes or replacing the new tenant status with an old error
+command open twin
+command twin find Toronto
+command open twin
+Existing geographic engine, source/projection selection and command grammar survive workspace switching
+Same-origin child navigation returns to shared shell instead of nesting another control panel
+Inactive twin stops rendering while its frame, camera and controls remain retained
+command open twin
+Reopening the retained twin resumes rendering without replacing its selected source or frame
+command twin find Toronto
+A delayed embedded command cannot append its old tenant reply or error after a workspace change
+Keyboard shortcut focuses shared terminal
+375px responsive layout has no document overflow
+Platform twin with blank global tenant makes no frame or backend call
+Control session stores no tokens, request drafts or responses in browser storage
+stage observation
+Shared request preview remains interactive after twin navigation, viewport changes and a second page closes
+stage observation
+stage observation
+stage compute
+stage compute
+command result ba6be61b-1783-4ccc-8095-7a9da69f9c26
+Governed acquisition.stac-normalize executes via actual python supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage observation
+stage observation
+stage compute
+stage compute
+command result 5826f1b4-119e-4765-b8ce-3d7a475d379c
+Governed spatial.aabb-query executes via actual rust supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage observation
+stage observation
+stage observation
+stage compute
+stage compute
+command result b12f4634-f515-43c6-82eb-a534dc845573
+Governed projection.corridor-delay executes via actual julia supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage observation
+stage observation
+stage compute
+stage compute
+command result c8ddfe04-778a-4605-b189-151847f66706
+Governed uncertainty.covariance-propagate executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage compute
+stage compute
+command result f8dbf621-c6e2-40b8-ac9e-3b29af5c7956
+Governed uncertainty.covariance-propagate executes via actual julia supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+One immutable covariance request selects Node or Julia with the same capability/semantics and identical rational scientific receipt; Julia implementation evidence is retained
+stage observation
+stage observation
+stage compute
+stage compute
+command result c2aed999-e5d8-465e-adde-36d3430f91e6
+Governed simulation.finite-game executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage compute
+stage compute
+command result 4d6ef3ec-38f7-4d12-b61a-14ca613df031
+Governed simulation.policy-replay executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage observation
+stage compute
+stage compute
+command result 2f686035-ce3f-4f2e-9b87-e226e0080d1a
+Governed logistics.economic-scenario executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage compute
+stage compute
+command result 9cc21d5e-98cc-41b1-b739-2540d49ba50a
+Governed logistics.shipment-state executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage compute
+stage compute
+command result 01f04f7a-b8d9-490e-bcfe-18059a899356
+Governed logistics.financial-reconciliation executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold
+stage observation
+stage compute
+command result 38666de9-e0eb-4c53-b573-6ac9d75e0a86
+Linked resin/tooling/machine assessment executes on the same queue and remains advisory when tooling binds
+stage observation
+stage observation
+stage observation
+stage observation
+stage workflow
+stage workflow
+stage workflow
+command result 754782d5-c7f4-46b5-aa72-e338127834af
+command result ea185943-3952-4373-ac7f-8fad9edc2573
+command result 3319de0d-859b-4124-867f-cfb0ad1dc8a0
+command result 79ac84e3-a1aa-4532-bd93-0ba793d204e6
+stage read
+One durable parent runs Rust spatial selection → Julia field projection → Node route search/check, retaining four attempt/source handoffs visible in the shared control panel
+stage workflow
+stage workflow
+stage workflow
+Missing corridor mapping holds before dispatch; a new definition preserves the prior successful parent's history
+All six operator workflow configuration/start controls pass through exact preview and confirmation in the shared control panel
+Actual publisher closes all sixteen completion outbox records into a verified append-only journal; every job succeeded on its first attempt
+No uncaught browser page errors in the exercised workflow
+{"result":"passed","checks":58,"output":"/workspace/orphic-local-verification/economic-fb9e8a0-v3/run-07.json"}
