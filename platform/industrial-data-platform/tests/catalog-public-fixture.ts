@@ -3,6 +3,8 @@ import { pilotRehearsalCases } from "../src/pilot/rehearsal"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { fileURLToPath } from "node:url"
 
+export { capabilityCatalog } from "../src/capabilities/catalog"
+
 export const tenantId = "tenant-catalog-public"
 export const ids = ["adapter.stac.pydantic", "spatial.rtree", "projection.corridor-delay.julia", "cost.volume-breakpoint", "registration.rigid-correlated", "replay.recorded-multimodal"]
 export const catalog = scalingTransformationCatalog(fileURLToPath(new URL("../", import.meta.url)))

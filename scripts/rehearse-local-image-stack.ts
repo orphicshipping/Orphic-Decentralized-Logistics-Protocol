@@ -19,7 +19,7 @@ import { rehearseAdvancedMethods } from './local-stack-rehearsal/advanced-method
 import { OwnedCommandRunner } from './local-stack-rehearsal/owned-command';
 import { rehearseImageJobBackupRecovery } from './local-stack-rehearsal/backup-recovery';
 import { installBrowserResponseCapture } from './local-stack-rehearsal/browser-response-capture';
-import { captureRehearsalSource, importApplicationInput, verifyRehearsalSource, type RehearsalSourceCustody } from './local-stack-rehearsal/source-custody';
+import { assertExactCatalogRows, captureRehearsalSource, importApplicationInput, verifyRehearsalSource, type RehearsalSourceCustody } from './local-stack-rehearsal/source-custody';
 import { localDockerEnvironment } from '../platform/industrial-data-platform/src/pilot/local-docker';
 import { publishReleaseEvidence } from '../platform/industrial-data-platform/src/pilot/release-artifacts';
 
@@ -127,9 +127,9 @@ try {
   assert.equal(process.env.ORPHIC_LOCAL_IMAGE_STACK, 'true', 'Set ORPHIC_LOCAL_IMAGE_STACK=true to create this disposable local project.');
   lock = JSON.parse(await readFile(path.join(backend, 'deploy/pilot/image-lock.json'), 'utf8'));
   sourceCustody = captureRehearsalSource(await realpath(root), await realpath(source), lock);
-  const [{ operationsRehearsalCases }, { createOperationsRequestObservation }, { PILOT_APPROVALS }, { RELEASE_SERVICES, RELEASE_IMAGE_NAMES }, { verifyResolvedReleaseConfiguration }, { readCompleteReleaseLock }] = await Promise.all([
+  const [{ operationsRehearsalCases }, { createOperationsRequestObservation }, { PILOT_APPROVALS }, { RELEASE_SERVICES, RELEASE_IMAGE_NAMES }, { verifyResolvedReleaseConfiguration }, { readCompleteReleaseLock }, { catalog: sourceCatalog, capabilityCatalog }] = await Promise.all([
     importApplicationInput(sourceCustody, 'operations'), importApplicationInput(sourceCustody, 'custody'), importApplicationInput(sourceCustody, 'approvals'), importApplicationInput(sourceCustody, 'releaseImages'),
-    importApplicationInput(sourceCustody, 'releaseInventory'), importApplicationInput(sourceCustody, 'releaseLock'),
+    importApplicationInput(sourceCustody, 'releaseInventory'), importApplicationInput(sourceCustody, 'releaseLock'), importApplicationInput(sourceCustody, 'fixtures'),
   ]);
   const validatedLock = readCompleteReleaseLock(backend); assert.deepEqual(validatedLock.lock, lock); imageLockSha256 = validatedLock.sha256;
   assert.equal(lock.contract, 'pilot.image-lock.v3'); assert.equal(lock.source.dirty, false);
@@ -248,7 +248,7 @@ try {
   await compose(['up', '-d', '--no-build', 'postgres', 'minio', 'local-fixture', 'twin-auth-session']); await healthy('postgres'); await healthy('minio'); await healthy('twin-auth-session');
   await waitFor('TLS fixture', async () => { try { return (await tlsCall(origin, ca, '/local-fixture/health')).status === 200; } catch { return false; } });
   await compose(['up', '-d', '--no-build', 'postgres-role-reconcile']); await waitFor('role reconciliation', async () => { const s = (await inspect('postgres-role-reconcile')).State; if (s.Status === 'exited' && s.ExitCode !== 0) throw new Error('Role reconciliation failed'); return s.Status === 'exited' && s.ExitCode === 0; });
-  await compose(['run', '--rm', '--no-deps', 'minio-init']); const installed = JSON.parse(await compose(['run', '--rm', '--no-deps', 'install'])); assert.equal(installed.registered.length, 100); assert.equal(installed.version, SCALE_SCHEMA_VERSION, "The application and qualification driver must declare the same schema version."); evidence.installedSchema = installed.version; evidence.catalogCount = installed.registered.length;
+  await compose(['run', '--rm', '--no-deps', 'minio-init']); const installed = JSON.parse(await compose(['run', '--rm', '--no-deps', 'install'])); assertExactCatalogRows(installed.registered, sourceCatalog.map((spec: LiveValue) => ({ id: spec.id, version: spec.version, runtime: spec.runtime, imageDigest: lock.images[spec.runtime] })), ['id', 'version', 'runtime', 'imageDigest'], 'Installed worker catalog'); assert.equal(installed.version, SCALE_SCHEMA_VERSION, "The application and qualification driver must declare the same schema version."); evidence.installedSchema = installed.version; evidence.catalogCount = installed.registered.length;
   check('Actual pinned PostgreSQL/S3 services install the complete implementation catalog with locked runtime identities');
   if (evidence.capacityPreflight) { const fs = await statfs(dockerStorage.DockerRootDir); const availableBytes = fs.bavail * fs.bsize; const initial = evidence.capacityPreflight as LiveValue; const requiredRemainingBytes = Math.ceil(initial.estimatedContainerCopiesBytes * 1.35); evidence.capacityBeforeSupervisors = { availableBytes, requiredRemainingBytes }; assert.ok(availableBytes >= requiredRemainingBytes, 'VFS free capacity changed during installation; full service creation withheld.'); }
   await compose(['up', '-d', '--no-build', 'app', 'reviewer', 'kernel-node', 'kernel-python', 'kernel-rust', 'kernel-julia', 'worker-node', 'worker-python', 'worker-rust', 'worker-julia', 'outbox', 'twin-auth', 'twin']);
@@ -335,7 +335,7 @@ try {
     return read();
   };
   const browserFetch = async (route: string, purpose: string, method = 'GET', body?: unknown) => page.evaluate(async (input: LiveValue) => { const response = await fetch(input.route, { method: input.method, credentials: 'same-origin', headers: { 'x-tenant-id': 'pilot-huron-south', 'x-read-purpose': input.purpose, ...(input.body === undefined ? {} : { 'content-type': 'application/json' }) }, ...(input.body === undefined ? {} : { body: JSON.stringify(input.body) }) }); return { status: response.status, headers: Object.fromEntries(response.headers), value: await response.json() }; }, { route, purpose, method, body });
-  await run('catalog', '/api/pilot/instruments'); const catalog = await read(); assert.equal(catalog.transformations.length, 100); assert.equal(catalog.capabilities.definitions.length, 99); evidence.capabilityDefinitionCount = catalog.capabilities.definitions.length; check('Built control panel reads the complete implementation and capability catalogs through its cookie gateway');
+  await run('catalog', '/api/pilot/instruments'); const catalog = await read(); assertExactCatalogRows(catalog.transformations, sourceCatalog, ['id', 'version', 'runtime', 'sourceDigest'], 'Presented method catalog'); assertExactCatalogRows(catalog.capabilities.definitions, capabilityCatalog(sourceCatalog).definitions, ['id', 'version', 'definitionDigest'], 'Presented capability catalog'); evidence.capabilityDefinitionCount = catalog.capabilities.definitions.length; check('Built control panel reads the complete implementation and capability catalogs through its cookie gateway');
   const item = operationsRehearsalCases().find((entry: { transformationId: string }) => entry.transformationId === 'acquisition.extract-usgs')!; const payload = structuredClone(item.payload) as LiveValue;
   const sourceId = payload.inputObservationIds[0]; const partial = { id: sourceId, tenantId: 'pilot-huron-south', synthetic: true, partial: true, zero: 0, unknown: null, coverage: { status: 'partial', fraction: 0.25 }, valid: { from: '2026-10-27T12:00:00.000Z', to: '2026-10-27T13:00:00.000Z' }, conflictsWith: ['synthetic-competing-capture'], rawDocumentJson: payload.rawDocumentJson };
   const retained = await stage('observation', { observation: partial }); assert.equal(retained.standing, 'UNADMITTED'); const reference = { observationId: retained.observationId, observationDigest: retained.observationDigest };
