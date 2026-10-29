@@ -3,7 +3,8 @@ import type { RegisteredTransformation } from "../scaling/contracts"
 import type { ComputeJob } from "../scaling/queue"
 import { validateCovarianceArtifact, type CovarianceArtifact } from "../scientific/covariance-propagation"
 import { CAPABILITY_JOB_CONTRACT, capabilityDefinition, capabilityImplementation, COVARIANCE_CAPABILITY, registeredCapabilitySpec } from "./catalog"
-import { capabilityProfile, isNativeCapability, nativeTransformationForCapability, parseCapabilitySemantics, validateNativeCapabilitySemantics, type CapabilitySemantics } from "./profiles"
+import { capabilityProfile, nativeTransformationForCapability, parseCapabilitySemantics, validateNativeCapabilitySemantics, type CapabilitySemantics } from "./profiles"
+import { computeRequestProfile } from "../pilot/catalog-request-profile"
 
 export const CAPABILITY_MARKER = "_capability"
 export const MAX_CAPABILITY_REQUEST_BYTES = 16 * 1024
@@ -113,7 +114,7 @@ export function capabilityAttemptTimeout(job: ComputeJob, spec: RegisteredTransf
   void ignored
   const retainedObservationDigest = `sha256:${hashCanonical({ id: request.requestEvidence.observationId, contract: "pilot.capability-request.v1", tenantId: job.tenantId, request: payload })}`
   const sourceEvidence = [...request.sourceEvidence].sort((a, b) => a.observationId.localeCompare(b.observationId))
-  const requestEvidence = isNativeCapability(request.capability.id) ? { requestEvidence: request.requestEvidence } : {}
+  const requestEvidence = computeRequestProfile(spec.id, spec.inputSchema).requiresRequestEvidence ? { requestEvidence: request.requestEvidence } : {}
   if (request.requestEvidence.observationDigest !== retainedObservationDigest
     || hashCanonical({ payload: job.payload, sourceEvidence, ...requestEvidence }) !== job.inputDigest
     || hashCanonical({ tenantBound: true, sourceEvidence, ...requestEvidence }) !== job.parameterDigest
