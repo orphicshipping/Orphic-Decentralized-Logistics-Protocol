@@ -5,15 +5,17 @@ import test from "node:test"
 import { createCompleteReleaseLock, RELEASE_CONFIGURATION_FILES } from "../src/pilot/release-inventory"
 import { RELEASE_IMAGE_NAMES } from "../src/pilot/release-image-map"
 import { bindRestoreReleaseCustody, validateRestoredComputeIdentities } from "../src/pilot/restore-release-custody"
+import { computeRecoveryFixture } from "./fixtures/compute-result-recovery"
 import { alertRecoveryFixture } from "./fixtures/alert-recovery"
 
 function fixture() {
-  const alerts = alertRecoveryFixture()
+  const alerts = alertRecoveryFixture({ succeededJobs: 2 })
+  const results = [{ tenantId: "tenant-b", jobId: "job-2", outputDigest: "e".repeat(64) }, { tenantId: "tenant-a", jobId: "job-1", outputDigest: "d".repeat(64) }]
   const lock = createCompleteReleaseLock({ release: "restore-unit", commit: "a".repeat(40), images: Object.fromEntries(RELEASE_IMAGE_NAMES.map((role, index) => [role, `sha256:${(index + 1).toString(16).padStart(64, "0")}`])), configurationFiles: Object.fromEntries(RELEASE_CONFIGURATION_FILES.map(file => [file, "b".repeat(64)])) })
   return { lock, imageLockSha256: "c".repeat(64), generatedAt: "2026-10-28T12:00:00.000Z",
-    component: { contract: "pilot.restore-rehearsal.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, postgresTables: SCALE_SCHEMA_TABLE_COUNT, computeResults: 2, computeResultObjectsVerified: true, journalReplayed: true, liveVolumesModified: false, checkpointDigest: alerts.checkpointDigest, alertRecovery: alerts.alertRecovery, objectManifestSha256: alerts.objectManifestSha256, recoveryBucket: alerts.recoveryBucket },
+    component: { contract: "pilot.restore-rehearsal.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, postgresTables: SCALE_SCHEMA_TABLE_COUNT, computeResults: 2, computeResultObjectsVerified: true, computeRecovery: computeRecoveryFixture(results, alerts), journalReplayed: true, liveVolumesModified: false, checkpointDigest: alerts.checkpointDigest, alertRecovery: alerts.alertRecovery, objectManifestSha256: alerts.objectManifestSha256, recoveryBucket: alerts.recoveryBucket },
     database: { contract: "pilot.postgres-restore.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: SCALE_SCHEMA_TABLE_COUNT, exactCatalogIdentities: "passed", apiReviewerAclPreflight: "passed", metricsAclPreflight: "passed", liveVolumeModified: false },
-    results: [{ tenantId: "tenant-b", jobId: "job-2", outputDigest: "e".repeat(64) }, { tenantId: "tenant-a", jobId: "job-1", outputDigest: "d".repeat(64) }],
+    results,
   }
 }
 test("restore custody binds frozen release and tenant/job/result identities without inventing execution authority", () => {
@@ -36,6 +38,7 @@ test("incomplete, stale or inconsistent database/component evidence never acquir
   const mutations: Array<(input: ReturnType<typeof fixture>) => void> = [
     input => { input.component.result = "failed" }, input => { input.component.computeResults = 1 },
     input => { input.component.liveVolumesModified = true }, input => { input.component.journalReplayed = false },
+    input => { input.component.computeRecovery.objects.pop() }, input => { input.component.computeRecovery.objects[0].outputDigest = "f".repeat(64) },
     input => { input.component.computeResultObjectsVerified = false }, input => { input.database.exactCatalogIdentities = "failed" },
     input => { input.database.apiReviewerAclPreflight = "failed" }, input => { input.database.metricsAclPreflight = "failed" },
     input => { input.database.scaleRuntimeTables = 34 }, input => { input.database.schemaVersion = "0011" },

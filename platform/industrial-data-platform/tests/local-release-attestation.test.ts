@@ -14,6 +14,7 @@ import { generateLocalReleaseKey, localReleasePublicKeyFingerprint, readLocalRel
 import { CORRIDOR_STEPS } from "../src/pilot/corridor-workflow"
 import { corridorReleaseFixture } from "./fixtures/corridor-release"
 import { acquisitionReleaseFixture } from "./fixtures/acquisition-release"
+import { computeRecoveryFixture } from "./fixtures/compute-result-recovery"
 import { alertRecoveryFixture } from "./fixtures/alert-recovery"
 import { JULIA_DEPOT_OMISSIONS, JULIA_DOCKERFILE_FRONTEND, JULIA_RUNTIME_SOURCE, JULIA_VENDOR_OMISSIONS } from "../scripts/julia-runtime-package.mjs"
 
@@ -188,7 +189,7 @@ test("verification uses the current clock and exact frozen source", () => {
 })
 
 function fullRecovery(f: ReturnType<typeof fixture>) {
-  const alerts = alertRecoveryFixture({ tenantId: f.composed.firstJob.tenantId, ruleId: "image-temperature", repeatDeclaration: false })
+  const alerts = alertRecoveryFixture({ tenantId: f.composed.firstJob.tenantId, ruleId: "image-temperature", repeatDeclaration: false, succeededJobs: 8 })
   f.mutate("profile.json", value => { value.recoveryScope = "actual-locked-workers" })
   const corridor = corridorReleaseFixture({ sourceCommit: f.composed.sourceCommit, tenantId: f.composed.firstJob.tenantId, images: f.composed.imageLock.images, catalog: f.profile.catalog })
   const acquisition = acquisitionReleaseFixture({ sourceCommit: f.composed.sourceCommit, tenantId: f.composed.firstJob.tenantId, image: f.composed.imageLock.images.node, sourceDigest: sha("unit-source"), applicationModules: Object.fromEntries(["src/pilot/acquisition-control.ts", "src/pilot/acquisition-plans.ts"].map(file => [path.join(f.root, "platform/industrial-data-platform", file), sha("unit producer")])) })
@@ -212,20 +213,39 @@ function fullRecovery(f: ReturnType<typeof fixture>) {
     databaseValidation: { contract: "pilot.postgres-restore.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: SCALE_SCHEMA_TABLE_COUNT, exactCatalogIdentities: "passed", apiReviewerAclPreflight: "passed", metricsAclPreflight: "passed", liveVolumeModified: false },
     journalReplayed: true, computeResultObjectsVerified: true, liveVolumesModified: false,
     postgresTables: SCALE_SCHEMA_TABLE_COUNT, schemaVersion: SCALE_SCHEMA_VERSION, objectFiles: 2, restoredObjectFiles: 2, duplicateObjectFiles: 0,
-    computeResults: restored.length, restoredComputeResults: restored,
+    computeResults: restored.length, restoredComputeResults: restored, computeRecovery: computeRecoveryFixture(restored, alerts),
   })
 }
+
+test("a fresh signature and refreshed restore digest cannot bypass authenticated compute-result evidence", () => {
+  const f = fixture()
+  try {
+    fullRecovery(f); f.seal()
+    f.mutate("recovery.json", value => { delete value.computeRecovery })
+    const bytes = fs.readFileSync(path.join(f.roots.evidenceRoot, f.inputs.receipts.recovery))
+    f.mutate("signed.json", value => {
+      const reference = value.manifest.files.find((row: { space: string; file: string }) => row.space === "evidence" && row.file === f.inputs.receipts.recovery)
+      reference.sha256 = createHash("sha256").update(bytes).digest("hex"); reference.bytes = bytes.length
+      value.signature = sign(null, Buffer.from(canonical(value.manifest)), fs.readFileSync(f.privateKey)).toString("base64")
+    })
+    assert.throws(f.verify, /compute-result recovery/)
+  } finally { cleanup(f) }
+})
 
 test("full unit contract closes only when operational, acquisition and corridor result identities survive restore", () => {
   const f = fixture(); try {
     fullRecovery(f); f.seal(); const manifest = f.verify(); assert.equal(manifest.status, "LOCAL_ENGINEERING_CLOSURE"); assert.equal(manifest.productionAuthorized, false)
   } finally { cleanup(f) }
-  for (const attack of ["absent", "digest", "tenant", "duplicate", "old-contract", "image", "cleanup", "unreached", "source-custody", "database", "alert-missing", "alert-corrupt", "alert-row-loss", "alert-checkpoint", "image-alert-missing", "image-alert-reference", "image-alert-ack"] as const) {
+  for (const attack of ["absent", "digest", "tenant", "duplicate", "old-contract", "image", "cleanup", "unreached", "source-custody", "database", "alert-missing", "alert-corrupt", "alert-row-loss", "alert-checkpoint", "image-alert-missing", "image-alert-reference", "image-alert-ack", "compute-witness-missing", "compute-witness-empty", "compute-witness-unauthenticated", "compute-witness-checkpoint"] as const) {
     const value = fixture(); try {
       fullRecovery(value)
       if (attack === "absent") value.mutate("recovery.json", row => { row.restoredComputeResults.pop(); row.computeResults-- })
       if (attack === "digest") value.mutate("recovery.json", row => { row.restoredComputeResults[1].outputDigest = sha("different-result") })
       if (attack === "tenant") value.mutate("recovery.json", row => { row.restoredComputeResults[1].tenantId = "foreign-tenant" })
+      if (attack === "compute-witness-missing") value.mutate("recovery.json", row => { delete row.computeRecovery })
+      if (attack === "compute-witness-empty") value.mutate("recovery.json", row => { row.computeRecovery.objects = [] })
+      if (attack === "compute-witness-unauthenticated") value.mutate("recovery.json", row => { row.computeRecovery.objects[0].authenticatedDecryption = false })
+      if (attack === "compute-witness-checkpoint") value.mutate("recovery.json", row => { row.computeRecovery.checkpointDigest = sha("another-checkpoint") })
       if (attack === "database") value.mutate("recovery.json", row => { delete row.databaseValidation.apiReviewerAclPreflight })
       if (attack === "image-alert-missing") value.mutate("composed.json", row => { delete row.alertWorkflow })
       if (attack === "image-alert-reference") value.mutate("composed.json", row => { row.alertWorkflow.retainedReferences[0].observationDigest = `sha256:${sha("changed-reference")}` })

@@ -159,6 +159,10 @@ compute_results="${control}/compute-results.json"
 docker exec "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command \
   "SELECT COALESCE(json_agg(json_build_object('tenantId', tenant_id, 'jobId', id, 'outputDigest', output_digest) ORDER BY id), '[]'::json)::text FROM scale_runtime.compute_job WHERE state = 'succeeded'" \
   > "${compute_results}"
+compute_bindings="${control}/compute-bindings.json"
+docker exec "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command \
+  "SELECT COALESCE(json_agg(json_build_object('tenantId', tenant_id, 'jobId', id, 'outputDigest', output_digest, 'contractId', contract_id, 'contractVersion', contract_version, 'payload', payload) ORDER BY tenant_id, id), '[]'::json)::text FROM scale_runtime.compute_job WHERE state = 'succeeded'" \
+  > "${compute_bindings}"
 relative_work="${work#${repo_root}/deploy/pilot/backups/}"
 object_report="${control}/object-report.json"
 pilot_compose --profile recovery run --rm --no-deps -T \
@@ -167,12 +171,15 @@ alert_evidence="${control}/alert-evidence.json"
 relative_control="${control#${repo_root}/deploy/pilot/backups/}"
 pilot_compose --profile recovery run --rm --no-deps -T \
   object-restore verify-alert-evidence "/backups/${relative_work}/objects" "/backups/${relative_work}/backup-manifest.json" "/backups/${relative_control}/restored-alerts.json" "/backups/${relative_control}/alert-references.json" > "${alert_evidence}"
+compute_evidence="${control}/compute-evidence.json"
+pilot_compose --profile recovery run --rm --no-deps -T \
+  object-restore verify-compute-results "/backups/${relative_work}/objects" "/backups/${relative_work}/backup-manifest.json" "/backups/${relative_control}/compute-bindings.json" > "${compute_evidence}"
 component_receipt="${control}/component-receipt.json"
 node --import tsx "${repo_root}/scripts/pilot-recovery-receipt.ts" \
   "${table_count}" "${schema_version}" "${object_count}" "${PILOT_RESTORE_OBJECT_BUCKET}" \
   "${object_report}" "${journal_report}" "${compute_results}" "${work}/objects/manifest.json" \
   "${work}/backup-manifest.json" "${backup_verification}" "${encrypted_backup}.json" \
-  "${encrypted_backup}" "${control}/backup.tar" "${restored_alerts}" "${alert_evidence}" > "${component_receipt}"
+  "${encrypted_backup}" "${control}/backup.tar" "${restored_alerts}" "${alert_evidence}" "${compute_evidence}" "${compute_bindings}" > "${component_receipt}"
 final_receipt="$(cd "${repo_root}"; node --import tsx scripts/bind-restore-release.ts create "${component_receipt}" "${postgres_validation}" "${compute_results}" "${control}/release-binding.json")"
 # Nothing can print a passing full-restore receipt until every component and
 # the shared database gate pass and our own container/network/scratch are gone.

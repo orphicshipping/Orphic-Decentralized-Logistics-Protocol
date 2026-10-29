@@ -1,3 +1,4 @@
+import { validateComputeResultRecovery } from "./compute-result-recovery"
 import { SCALE_SCHEMA_TABLE_COUNT } from "../scaling/schema-inventory"
 import { validateAlertRecoveryProof } from "./alert-recovery"
 import { SCALE_SCHEMA_VERSION } from "../scaling/postgres"
@@ -335,7 +336,7 @@ function validateRecovery(value: unknown, composed: unknown, lock: CompleteRelea
     const receipt = passed(value, "pilot.restore-rehearsal.v6", lock, now)
     assert.equal(receipt.imageLockSha256, lockDigest); equalJson(receipt.images, lock.images)
     assert.equal(receipt.componentCustodyContract, "pilot.restore-rehearsal.v4")
-    validateAlertRecoveryProof(receipt.alertRecovery, receipt.checkpointDigest, receipt.objectManifestSha256, receipt.recoveryBucket)
+    const alertRecovery = validateAlertRecoveryProof(receipt.alertRecovery, receipt.checkpointDigest, receipt.objectManifestSha256, receipt.recoveryBucket)
     assert.equal(receipt.executionProvenance, "CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT")
     assert.equal(receipt.databaseOwner, "pilot_admin"); assert.equal(receipt.databaseAclsPreserved, true); assert.equal(receipt.sourceRoleCredentialsRestored, false); assert.equal(receipt.generatedResourcesRemoved, true)
     const database = object(receipt.databaseValidation)
@@ -347,6 +348,7 @@ function validateRecovery(value: unknown, composed: unknown, lock: CompleteRelea
     const results = array(receipt.restoredComputeResults), identities = new Set<string>()
     for (const entry of results) { const row = object(entry); keys(row, ["tenantId", "jobId", "outputDigest"]); assert.match(text(row.tenantId), /^[a-z0-9][a-z0-9_-]{0,62}$/i); assert.match(text(row.jobId), /^[a-z0-9][a-z0-9_.:-]{0,255}$/i); const id = `${text(row.tenantId)}\0${text(row.jobId)}`; assert.ok(!identities.has(id), "Duplicate recovered result identity."); identities.add(id); assert.match(text(row.outputDigest), SHA) }
     assert.equal(receipt.computeResults, results.length)
+    validateComputeResultRecovery(receipt.computeRecovery, { identities: results, checkpointDigest: receipt.checkpointDigest, objectManifestSha256: receipt.objectManifestSha256, recoveryBucket: receipt.recoveryBucket, succeededJobs: alertRecovery.checkpoint.succeededJobs })
     text(receipt.backupId); assert.match(text(receipt.checkpointWalLsn), /^[a-f0-9]+\/[a-f0-9]+$/i)
     for (const field of ["restoredObjectFiles", "duplicateObjectFiles", "journalEntries", "journalHeadSeq", "journalBlobs"]) assert.ok(Number.isSafeInteger(receipt[field]) && Number(receipt[field]) >= 0, `Malformed restore count: ${field}.`)
     assert.equal(receipt.journalHeadSeq, receipt.journalEntries)

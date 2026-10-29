@@ -5,7 +5,7 @@ import { createRetainedObservationEnvelope } from "../../src/pilot/governed-comp
 import { validateAlertReferenceRows } from "../../src/pilot/alert-evidence-recovery"
 
 /** Unit contract fixture only. It is never evidence of a database restore. */
-export function alertRecoveryFixture(options: { tenantId?: string; ruleId?: string; repeatDeclaration?: boolean } = {}) {
+export function alertRecoveryFixture(options: { tenantId?: string; ruleId?: string; repeatDeclaration?: boolean; succeededJobs?: number } = {}) {
   const tenantId = options.tenantId ?? "tenant-a", ruleId = options.ruleId ?? "cold-chain"
   const envelopes = ["declaration", "sample-0", "sample-1", ...(options.repeatDeclaration === false ? ["declaration-2"] : [])].map(id => createRetainedObservationEnvelope(tenantId, { id, tenantId, synthetic: true }))
   const reference = (index: number) => ({ observationId: envelopes[index].observationId, observationDigest: envelopes[index].observationDigest })
@@ -18,7 +18,7 @@ export function alertRecoveryFixture(options: { tenantId?: string; ruleId?: stri
     activeJobs: 0, activeWorkflows: 0, activeAcquisitionRuns: 0, unpublishedOutbox: 0, inFlightOutbox: 0,
     workflowDefinitionCount: 0, workflowRunCount: 0, workflowStepCount: 0, workflowOccurrenceCount: 0, workflowWatermark: null,
     acquisitionRevisionCount: 0, acquisitionRunCount: 0, acquisitionPageCount: 0, acquisitionCheckpointCount: 0, acquisitionWatermark: null,
-    attemptEventCount: 2, attemptEventWatermark: "2026-10-28T12:00:00.000Z", jobCount: 1, outboxCount: 1, succeededJobs: 1,
+    attemptEventCount: 2, attemptEventWatermark: "2026-10-28T12:00:00.000Z", jobCount: options.succeededJobs ?? 1, outboxCount: 1, succeededJobs: options.succeededJobs ?? 1,
     jobWatermark: "2026-10-28T12:00:00.000Z", outboxWatermark: "2026-10-28T12:00:00.000Z",
     activeAlertDeliveries: 0, alertRuleRevisionCount: 2, alertOccurrenceCount: 2, alertDeliveryCount: 2, alertDeliveryEventCount: 4,
     alertStateDigest: "e".repeat(64),
