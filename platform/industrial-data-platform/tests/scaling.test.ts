@@ -162,12 +162,12 @@ test("worker contract authorization refuses local-rehearsal specifications", asy
 
 test("the scaling catalog pins every implemented compute runtime by source digest", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "julia", ...Array<string>(99).fill("node"), "python", "rust"])
+  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "julia", ...Array<string>(104).fill("node"), "python", "rust"])
   assert.equal(catalog.every((item) => /^[a-f0-9]{64}$/.test(item.sourceDigest)), true)
   assert.equal(catalog.every((item) => item.outputAdmission === "UNADMITTED" && item.deployment === "local-rehearsal"), true)
   const registry = new TransformationRegistry()
   for (const spec of catalog) registry.register(spec)
-  assert.equal(registry.list().length, 103)
+  assert.equal(registry.list().length, 108)
 })
 
 test("schema 0013 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {

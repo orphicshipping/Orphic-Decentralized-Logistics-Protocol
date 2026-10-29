@@ -32,7 +32,7 @@ Calculation source identities for these methods include their fixed validator, s
 
 ### Finite games
 
-Games declare 2–4 actors, 2–4 named actions per actor and at most 256 joint-action cells. Each actor supplies a flattened cost tensor in row-major order, with the last actor varying fastest. The objective is to minimize the declared cost. Inputs use abstract units or integer CAD/USD cents; expected model costs are not invoices or realized margin. Missing costs stay missing.
+Games declare 2–4 actors, 2–4 named actions per actor and at most 256 joint-action cells. Each actor supplies a flattened cost tensor in row-major order, with the last actor varying fastest. The objective is to minimize the declared cost. Inputs use abstract units or integer CAD/USD cents, bounded to absolute cost 1e6 declared units; expected model costs are not invoices or realized margin. Missing costs stay missing.
 
 The original candidate generator enumerates product-simplex vertices and the interior 2×2 indifference solution. It does not claim a complete set of mixed equilibria for larger games or uniqueness. A supplied candidate includes its declared solver identity and termination status. Failed/partial solver status cannot pass even if vectors look plausible.
 
@@ -54,7 +54,7 @@ This is conditional comparison of supplied incentive and planning claims. It doe
 
 Shipment assessment takes 2–32 ordered stops and at most 256 immutable event claims. It retains occurrence and receipt times, excludes events unknown at the requested cutoff, preserves conflicting time claims and checks stop chronology/order. A final-stop timestamp alone cannot report complete delivery. Complete delivery is still explicitly *reported*, not independently verified. Later backfills produce new retained requests/results without modifying earlier assessments.
 
-Financial claims use thousandths of quantity and one declared currency's integer cents. BigInt intermediate arithmetic prevents multiplication/sum overflow; output arithmetic is bounded. Rounding is explicitly half away from zero. Unknown quantities, rates or totals remain null. Differences become mismatch assessments; no quantity/rate rewrite occurs to make a total fit, and reconciliation is never authorized by the calculation.
+Financial claims use thousandths of an explicit quantity unit and one declared currency's integer cents. The rate's quantity unit must match; unknown units remain missing and different units hold without conversion or multiplication. BigInt intermediate arithmetic prevents multiplication/sum overflow; quantities are bounded to 1e9 thousandths and money to 1e12 minor units. Rounding is explicitly half away from zero. Unknown quantities, rates or totals remain null. Differences become mismatch assessments; no quantity/rate rewrite occurs to make a total fit, and reconciliation is never authorized by the calculation.
 
 ## Source disposition
 

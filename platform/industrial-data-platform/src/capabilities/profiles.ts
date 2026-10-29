@@ -91,14 +91,14 @@ export function isNativeCapability(id: string): boolean { return nativeTransform
 export function capabilityProfile(id: string) {
   if (id === "logistics.shipment-state" || id === "logistics.financial-reconciliation") return {
     submission: "RETAINED_OPERATIONAL_CLAIMS_ONLY",
-    semantics: { status: "EXPLICIT_RETAINED_CLAIM_PROFILE", units: "Canonical UTC millisecond strings for shipment events; integer CAD/USD cents and thousandths of quantity for financial claims.", coordinates: "Ordered declared stops or invoice lines; no geographic coordinates, transformations or authority.", time: "Retain event occurrence and receipt separately; cutoff is canonical UTC as-of. No clock or physical delivery certification." },
-    limits: ["2..32 stops and at most 256 immutable event claims; delivery requires arrival and handoff support for all stops.", "1..128 financial lines; bounded integer minor-unit arithmetic and declared half-away-from-zero rounding; unknown values remain missing."],
+    semantics: { status: "EXPLICIT_RETAINED_CLAIM_PROFILE", units: "Canonical UTC millisecond strings for shipment events; integer CAD/USD cents and thousandths of explicitly matching quantity/rate units for financial claims.", coordinates: "Ordered declared stops or invoice lines; no geographic coordinates, transformations or authority.", time: "Retain event occurrence and receipt separately; cutoff is canonical UTC as-of. No clock or physical delivery certification." },
+    limits: ["2..32 stops and at most 256 immutable event claims; delivery requires arrival and handoff support for all stops.", "1..128 financial lines; money bounded to 1e12 minor units and quantity to 1e9 thousandths, with exact intermediate arithmetic and half-away-from-zero rounding. Unknown or mismatched units cannot produce a computed total."],
     uncertainty: "Conflicting and partial claims remain explicit; reconciliation is a comparison and never rewrites the submitted quantity, price or total.",
   } as const
   if (id === "simulation.finite-game" || id === "simulation.policy-replay" || id === "logistics.economic-scenario") return {
     submission: "DECLARED_ECONOMIC_SCENARIO_ONLY",
     semantics: { status: "EXPLICIT_BOUNDED_SCENARIO_PROFILE", units: "Declared minimized abstract costs or integer CAD/USD minor-unit input claims; no realized monetary settlement.", coordinates: "Ordered named actors/actions and row-major cost tensors, not physical coordinates.", time: "Canonical UTC evidence cutoff and explicit validity; discrete synthetic replay rounds are not physical durations." },
-    limits: ["Finite games: 2..4 actors, 2..4 actions each, at most 256 joint cells; explicit floor and arithmetic tolerance.", "Policy replay: 2..16 distinct actors, 1..32 rounds, at most 512 events; fixed local seed and declared views only."],
+    limits: ["Finite games: 2..4 actors, 2..4 actions each, at most 256 joint cells; absolute input cost at most 1e6 declared units, with explicit floor and arithmetic tolerance.", "Policy replay: 2..16 distinct actors, 1..32 rounds, at most 512 events; fixed local seed and declared views only."],
     uncertainty: "Partial support and missing costs remain explicit; unknown/conflicted/expired support holds. No empirical behavior, causal or forecast qualification.",
   } as const
   if (id === "uncertainty.covariance-propagate.julia") id = "uncertainty.covariance-propagate"

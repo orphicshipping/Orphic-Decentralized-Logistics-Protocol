@@ -196,6 +196,16 @@ test("minor-unit arithmetic rounds halves away from zero and refuses overflow an
   assert.throws(() => reconcileFinancialClaims(r), /arithmetic limit/)
 })
 
+test("different or unknown quantity/rate units cannot manufacture a financial match", () => {
+  const r = financialClaimsFixture(); r.data.lines[0]!.rateQuantityUnit = "kg"
+  const mismatch = reconcileFinancialClaims(r)
+  assert.equal(mismatch.result.status, "HELD")
+  assert.equal(mismatch.result.lines[0]!.computedTotalMinor, null)
+  assert.ok(mismatch.result.holds.includes("QUANTITY_RATE_UNITS_DIFFER"))
+  r.data.lines[0]!.rateQuantityUnit = null
+  assert.equal(reconcileFinancialClaims(r).result.status, "PARTIAL")
+})
+
 test("validator and shared-rule changes invalidate the calculation source identity", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "economic-source-test-"))
   try {

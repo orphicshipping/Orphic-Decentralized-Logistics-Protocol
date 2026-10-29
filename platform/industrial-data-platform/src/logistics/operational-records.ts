@@ -65,11 +65,13 @@ export function reconcileFinancialClaims(value: unknown) {
   const money = (v: unknown) => v === null ? null : integer(v, -1e12, 1e12)
   const claimedGrandTotalMinor = money(data.claimedGrandTotalMinor)
   const lines = list(data.lines, 1, 128).map(v => {
-    const line = object(v); exact(line, ["id", "quantityMilli", "rateMinor", "claimedTotalMinor"])
+    const line = object(v); exact(line, ["id", "quantityMilli", "quantityUnit", "rateQuantityUnit", "rateMinor", "claimedTotalMinor"])
     const id = identity(line.id), quantityMilli = line.quantityMilli === null ? null : integer(line.quantityMilli, 0, 1e9)
+    const quantityUnit = line.quantityUnit === null ? null : identity(line.quantityUnit), rateQuantityUnit = line.rateQuantityUnit === null ? null : identity(line.rateQuantityUnit)
+    const unitsMatch = quantityUnit !== null && rateQuantityUnit !== null && quantityUnit === rateQuantityUnit
     const rateMinor = money(line.rateMinor), claimedTotalMinor = money(line.claimedTotalMinor)
     let computedTotalMinor: number | null = null
-    if (quantityMilli !== null && rateMinor !== null) {
+    if (quantityMilli !== null && rateMinor !== null && unitsMatch) {
       const product = BigInt(quantityMilli) * BigInt(rateMinor), denominator = THOUSAND
       let rounded = product / denominator
       const remainder = product % denominator
@@ -78,7 +80,8 @@ export function reconcileFinancialClaims(value: unknown) {
       computedTotalMinor = Number(rounded)
     }
     const differenceMinor = computedTotalMinor === null || claimedTotalMinor === null ? null : claimedTotalMinor - computedTotalMinor
-    return { id, quantityMilli, rateMinor, claimedTotalMinor, computedTotalMinor, differenceMinor, status: differenceMinor === null ? "UNKNOWN" : differenceMinor === 0 ? "MATCH" : "MISMATCH" }
+    return { id, quantityMilli, quantityUnit, rateQuantityUnit, rateMinor, claimedTotalMinor, computedTotalMinor, differenceMinor,
+      status: quantityUnit !== null && rateQuantityUnit !== null && !unitsMatch ? "UNIT_MISMATCH" : differenceMinor === null ? "UNKNOWN" : differenceMinor === 0 ? "MATCH" : "MISMATCH" }
   })
   unique(lines.map(l => l.id))
   const sum = (field: "claimedTotalMinor" | "computedTotalMinor") => {
@@ -89,7 +92,8 @@ export function reconcileFinancialClaims(value: unknown) {
   }
   const sumClaimedLineTotalsMinor = sum("claimedTotalMinor"), computedGrandTotalMinor = sum("computedTotalMinor")
   const grandDifferenceMinor = claimedGrandTotalMinor === null || sumClaimedLineTotalsMinor === null ? null : claimedGrandTotalMinor - sumClaimedLineTotalsMinor
-  const holds = supportHolds(base), unknown = grandDifferenceMinor === null || lines.some(l => l.status === "UNKNOWN")
+  const holds = supportHolds(base), unknown = grandDifferenceMinor === null || lines.some(l => l.status === "UNKNOWN" || l.status === "UNIT_MISMATCH")
+  if (lines.some(l => l.status === "UNIT_MISMATCH")) holds.push("QUANTITY_RATE_UNITS_DIFFER")
   const mismatch = grandDifferenceMinor !== null && grandDifferenceMinor !== 0 || lines.some(l => l.status === "MISMATCH")
   return economicReceipt("logistics.financial-reconciliation.receipt.v1", base, value, {
     status: holds.length ? "HELD" : mismatch ? "MISMATCH" : unknown ? "PARTIAL" : "MATCH", holds, currency: data.currency, rounding: data.rounding,

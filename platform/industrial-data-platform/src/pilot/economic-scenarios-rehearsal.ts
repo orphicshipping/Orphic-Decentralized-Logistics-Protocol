@@ -50,7 +50,7 @@ export function financialClaimsFixture(tenantId = "pilot-huron-south") {
   const base = finiteGameFixture(tenantId)
   return { ...base, contract: "logistics.financial-reconciliation.request.v1", operationId: "invoice-claims-example", data: {
     currency: "CAD", rounding: "HALF_AWAY_FROM_ZERO", claimedGrandTotalMinor: 3000 as number | null,
-    lines: [{ id: "shipment-line", quantityMilli: 1500 as number | null, rateMinor: 2000 as number | null, claimedTotalMinor: 3000 as number | null }],
+    lines: [{ id: "shipment-line", quantityMilli: 1500 as number | null, quantityUnit: "load" as string | null, rateQuantityUnit: "load" as string | null, rateMinor: 2000 as number | null, claimedTotalMinor: 3000 as number | null }],
   } }
 }
 

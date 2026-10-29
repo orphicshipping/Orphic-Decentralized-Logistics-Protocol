@@ -151,7 +151,11 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
       const replay = example.transformationId === "simulation.policy-replay";
       const semantics = economicScenarioSemantics(example.transformationId, payload);
       const sources = payload.inputObservationIds.map((id: string) => ({ id, tenantId, synthetic: true, evidenceKind: "unified-source-fixture", partial: true, value: null }));
-      const { view } = await capability(specs.find(s => s.id === example.transformationId)!, payload, semantics, sources);
+      const { view, body } = await capability(specs.find(s => s.id === example.transformationId)!, payload, semantics, sources);
+      const wrongSemantics = structuredClone(body) as Wire;
+      if ("costUnit" in wrongSemantics.semantics) wrongSemantics.semantics.costUnit = "USD-cent";
+      else wrongSemantics.semantics.unit = "USD-cent";
+      assert.equal((await f.invoke(submitPost, request("compute", wrongSemantics))).status, 409, "A retained request cannot be relabeled with different cost/time semantics, including on idempotent replay.");
       assert.equal(view.result.value.executionAuthorized, false); assert.equal(view.result.value.empiricalBehaviorEstablished, false);
       if (replay) { assert.equal(view.result.value.result.termination, "COMPLETE"); assert.equal(view.result.value.result.events.length, 12); }
       else if (example.transformationId === "simulation.finite-game") assert.deepEqual(view.result.value.result.candidates[0].probabilities, [[.5, .5], [.5, .5]]);
