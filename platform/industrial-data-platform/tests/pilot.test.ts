@@ -328,9 +328,10 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(dockerfile, /USER 10001:10001/)
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
   assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
-  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile]) {
     assert.doesNotMatch(source, /^# syntax=/m, "Pilot builds must use the bundled BuildKit frontend instead of pulling one at build time.")
   }
+  assert.match(juliaDockerfile, /^# syntax=docker\/dockerfile:1\.19\.0@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6\n/, "The Julia-only COPY exclusion frontend must retain its reviewed immutable pin.")
   const runtimePin = /^ARG RUNTIME_IMAGE=(gcr\.io\/distroless\/cc-debian13:nonroot@sha256:[a-f0-9]{64})$/m.exec(dockerfile)
   assert.ok(runtimePin, "The minimal runtime must have a complete immutable reference.")
   assert.ok(compose.includes(`RUNTIME_IMAGE: \${PILOT_RUNTIME_BASE_IMAGE:-${runtimePin[1]}}`), "Compose must preserve the exact shared runtime base pin.")
