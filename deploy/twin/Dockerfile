@@ -33,6 +33,7 @@ COPY tests ./tests
 COPY deploy/twin/nginx.conf deploy/twin/instrument-api.inc ./deploy/twin/
 COPY platform/industrial-data-platform/deploy/pilot/compose.yml ./platform/industrial-data-platform/deploy/pilot/compose.yml
 COPY ["platform/industrial-data-platform/src/app/api/[[]...path]/route.ts", "./platform/industrial-data-platform/src/app/api/[...path]/route.ts"]
+COPY platform/industrial-data-platform/src/foundation/fixture-policy.ts ./platform/industrial-data-platform/src/foundation/fixture-policy.ts
 COPY public ./public
 COPY src ./src
 # Node's built-in fetch uses the inherited build proxy and the same verified
