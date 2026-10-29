@@ -151,7 +151,7 @@ async function exercise(f: ProductFixture, receipt: Wire, options: ReturnType<ty
   }
   const request = async (route: string, body?: unknown) => new Request(`http://local.test/api/pilot/${route}`, { method: body === undefined ? "GET" : "POST",
     headers: { authorization: `Bearer ${await f.sign("durable-workload-operator", ["pilot:compute", "pilot:compute-read", "pilot:observation-retain"])}`,
-      "x-tenant-id": tenantId, "x-read-purpose": "bounded-workload-result-inspection", "content-type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+      "x-tenant-id": tenantId, "x-read-purpose": "compute-result-inspection", "content-type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
   async function retain(observation: Wire) {
     const digest = hashCanonical(observation), prior = sourceCache.get(digest); if (prior) return prior
     const response = await f.invoke(observationPost, await request("observations", { observation })), value = await response.json()
