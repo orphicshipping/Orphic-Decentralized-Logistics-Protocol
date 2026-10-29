@@ -123,7 +123,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
   const mirror = checkoutCurrentDockerRelease(release, path.join(work, "project")), project = `restore-fixture-${nonce}`
   const network = `${prefix}-net`, sourceContainer = `${prefix}-source`, objectContainer = `${prefix}-objects`
   const sourceBucket = `restore-source-${nonce}`, targetBucket = `restore-target-${nonce}`
-  const accessKeyId = `synthetic-${nonce}`, secretAccessKey = randomBytes(32).toString("hex"), encryptionKey = randomBytes(32)
+  const accessKeyId = `synthetic-${nonce}`, secretAccessKey = randomBytes(32).toString("hex"), encryptionKey = randomBytes(32), backupEncryptionKey = randomBytes(32)
   const createdContainers: string[] = [], createdBuckets: string[] = [], outcomes: Record<string, unknown>[] = []
   const implementationFiles = Object.fromEntries(BOUND_FILES.map((file) => [file, sha256(fs.readFileSync(path.join(repo, file)))]))
   let client: S3Client | null = null, networkCreated = false, projectPrepared = false, objectConnected = false, passed = false
@@ -209,7 +209,8 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     fs.writeFileSync(path.join(deployment, "compose.images.yml"), renderReleaseOverlay(release.lock.images), { mode: 0o600 })
     fs.copyFileSync(path.join(deployment, ".env.pilot.example"), path.join(deployment, ".env.pilot"))
     fs.chmodSync(path.join(deployment, ".env.pilot"), 0o600)
-    fs.writeFileSync(path.join(deployment, "secrets/backup_encryption_key"), `${encryptionKey.toString("base64")}\n`, { mode: 0o600 })
+    fs.writeFileSync(path.join(deployment, "secrets/backup_encryption_key"), `${backupEncryptionKey.toString("base64")}\n`, { mode: 0o600 })
+    fs.writeFileSync(path.join(deployment, "secrets/object_encryption_key"), `${encryptionKey.toString("base64")}\n`, { mode: 0o600 })
     fs.writeFileSync(path.join(deployment, "secrets/restore_object_access_key"), accessKeyId, { mode: 0o600 })
     fs.writeFileSync(path.join(deployment, "secrets/restore_object_secret_key"), secretAccessKey, { mode: 0o600 })
     // Generated configuration stays ignored; every tracked source/configuration
@@ -249,7 +250,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       fs.writeFileSync(path.join(root, "backup-manifest.json"), JSON.stringify(manifest))
       const tar = path.join(work, `${label}.tar`), encrypted = `${tar}.enc`
       execFileSync("tar", ["-C", root, "-cf", tar, "backup-manifest.json", "postgres.dump", "objects", "journal"])
-      await encrypt(tar, encrypted, encryptionKey)
+      await encrypt(tar, encrypted, backupEncryptionKey)
       return encrypted
     }
     const runRestore = (backup: string) => spawnSync("bash", [path.join(mirror, "scripts/pilot-restore-rehearsal.sh"), backup], {
