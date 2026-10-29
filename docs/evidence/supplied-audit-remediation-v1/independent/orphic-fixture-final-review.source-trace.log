@@ -1,0 +1,108 @@
+$ rg -n getDesk|resetDesk|loadDeskView|observePath|deskRoot|huron\.desk src
+src/architecture/observe.ts:1:import { getDesk } from "../foundation/desk"
+src/architecture/observe.ts:5:export function observePath(): PathObservation {
+src/architecture/observe.ts:6:  const fold = getDesk().fold()
+src/app/retrieve/page.tsx:1:import { getDesk } from "@/foundation/desk"
+src/app/retrieve/page.tsx:12:  const fx = getDesk()
+src/app/path/page.tsx:1:import { observePath } from "@/architecture/observe"
+src/app/path/page.tsx:10:  const observation = observePath()
+src/app/desk/page.tsx:2:import { loadDeskView } from "@/foundation/desk"
+src/app/desk/page.tsx:10:  const view = loadDeskView()
+src/app/api/[...path]/route.ts:1:import { getDesk, resetDesk } from "@/foundation/desk"
+src/app/api/[...path]/route.ts:16:    foundation: getDesk,
+src/app/api/[...path]/route.ts:17:    reset: resetDesk,
+src/foundation/desk.ts:9:const globalKey = Symbol.for("huron.desk")
+src/foundation/desk.ts:19:export function deskRoot(): string {
+src/foundation/desk.ts:23:export function getDesk(): Foundation {
+src/foundation/desk.ts:27:  const root = deskRoot()
+src/foundation/desk.ts:45:export function resetDesk(): Foundation {
+src/foundation/desk.ts:49:  return getDesk()
+src/foundation/desk.ts:52:export function loadDeskView() {
+src/foundation/desk.ts:53:  return deskPayload(getDesk())
+exit_code=0
+
+$ rg -n foundation/http|handleRequest\( src
+src/foundation/http.ts:75:export async function handleRequest(
+src/pilot/kernel-executor.ts:196:      void handleRequest(requestBytes)
+src/app/api/[...path]/route.ts:2:import { handleRequest } from "@/foundation/http"
+src/app/api/[...path]/route.ts:15:  return handleRequest(request, segments, {
+exit_code=0
+
+$ rg -n fixtureDeskEnabled|requireFixtureDesk|ORPHIC_FIXTURE_API|PILOT_DEPLOYMENT|NODE_ENV src/foundation/fixture-policy.ts src/foundation/desk.ts src/app/api/[...path]/route.ts src/app/desk/page.tsx src/app/retrieve/page.tsx src/app/path/page.tsx Dockerfile SECURITY.md next.config.ts
+src/foundation/fixture-policy.ts:4:export function fixtureDeskEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+src/foundation/fixture-policy.ts:5:  return (env.NODE_ENV === "development" || env.NODE_ENV === "test")
+src/foundation/fixture-policy.ts:6:    && env.ORPHIC_FIXTURE_API === "true" && env.PILOT_DEPLOYMENT !== "true"
+src/foundation/fixture-policy.ts:9:export function requireFixtureDesk(): void {
+src/foundation/fixture-policy.ts:10:  if (!fixtureDeskEnabled()) throw new FoundationError("fixture-disabled", "Local fixture APIs are disabled.", 404)
+src/app/retrieve/page.tsx:2:import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
+src/app/retrieve/page.tsx:11:  if (!fixtureDeskEnabled()) notFound()
+SECURITY.md:3:Fixture desk sessions require both `ORPHIC_FIXTURE_API=true` and an explicit development/test process. They are disabled by default and always disabled in production or pilot deployment, including cached desk access and reset. The pilot profile rejects fixture tokens and verifies OIDC issuer, audience, tenant, and roles, but no real identity provider is configured in this repository.
+src/app/desk/page.tsx:3:import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
+src/app/desk/page.tsx:9:  if (!fixtureDeskEnabled()) notFound()
+Dockerfile:26:ENV NODE_ENV=production \
+Dockerfile:27:    PILOT_DEPLOYMENT=true \
+src/foundation/desk.ts:7:import { requireFixtureDesk } from "./fixture-policy"
+src/foundation/desk.ts:24:  requireFixtureDesk()
+src/foundation/desk.ts:46:  requireFixtureDesk()
+src/app/path/page.tsx:2:import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
+src/app/path/page.tsx:9:  if (!fixtureDeskEnabled()) notFound()
+src/app/api/[...path]/route.ts:3:import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
+src/app/api/[...path]/route.ts:11:  if (!fixtureDeskEnabled()) {
+exit_code=0
+
+$ rg -n ^import|^export|dynamic src/app/portfolio/page.tsx src/app/commerce/page.tsx src/app/industrial/page.tsx src/app/operations/page.tsx src/app/decision/page.tsx src/app/flows/page.tsx
+src/app/commerce/page.tsx:1:import { ASSETS, MEASURES, STORES } from "@/commerce/validate"
+src/app/commerce/page.tsx:2:import { harborWindowCase } from "@/commerce/case"
+src/app/commerce/page.tsx:4:export const dynamic = "force-dynamic"
+src/app/commerce/page.tsx:14:export default function CommercePage() {
+src/app/portfolio/page.tsx:1:import fs from "node:fs"
+src/app/portfolio/page.tsx:2:import path from "node:path"
+src/app/portfolio/page.tsx:3:import Link from "next/link"
+src/app/portfolio/page.tsx:5:import { PortfolioRunner } from "@/components/portfolio-runner"
+src/app/portfolio/page.tsx:6:import { INVENTORY } from "@/platform/inventory"
+src/app/portfolio/page.tsx:7:import { operatorReplaySchedule } from "@/platform/schedule"
+src/app/portfolio/page.tsx:8:import { SYSTEM } from "@/platform/system"
+src/app/portfolio/page.tsx:10:export const dynamic = "force-dynamic"
+src/app/portfolio/page.tsx:27:export default function PortfolioPage() {
+src/app/operations/page.tsx:1:import { OperationsDesk } from "@/components/operations-desk"
+src/app/operations/page.tsx:2:import { planEnquiry, WORKED_ENQUIRY } from "@/logistics/workflow"
+src/app/operations/page.tsx:4:export const dynamic = "force-dynamic"
+src/app/operations/page.tsx:6:export default function OperationsPage() {
+src/app/flows/page.tsx:1:import { FlowDesk } from "@/components/flow-desk"
+src/app/flows/page.tsx:2:import { openingChain } from "@/flow/chain"
+src/app/flows/page.tsx:3:import { GEOAI_PIN, reviewChainClaims } from "@/geoai/claim-gate"
+src/app/flows/page.tsx:4:import { comparable } from "@/flow/hypothesis"
+src/app/flows/page.tsx:5:import { assignFacility } from "@/flow/spine"
+src/app/flows/page.tsx:7:export const dynamic = "force-dynamic"
+src/app/flows/page.tsx:9:export default function FlowsPage() {
+src/app/industrial/page.tsx:1:import { closureBrief } from "@/industrial/closure"
+src/app/industrial/page.tsx:2:import { industrialReport } from "@/industrial/report"
+src/app/industrial/page.tsx:4:export const dynamic = "force-dynamic"
+src/app/industrial/page.tsx:6:export default function IndustrialPage() {
+src/app/decision/page.tsx:1:import Link from "next/link"
+src/app/decision/page.tsx:3:import { DecisionDesk } from "@/components/decision-desk"
+src/app/decision/page.tsx:4:import { COPPER_CANDIDATE, copperFlow } from "@/decision/example"
+src/app/decision/page.tsx:5:import { placeContext } from "@/decision/place"
+src/app/decision/page.tsx:6:import { useAs } from "@/decision/relate"
+src/app/decision/page.tsx:7:import { openCase } from "@/decision/workflow"
+src/app/decision/page.tsx:8:import { exposureReport } from "@/products/exposure"
+src/app/decision/page.tsx:10:export const dynamic = "force-dynamic"
+src/app/decision/page.tsx:12:export default function DecisionPage() {
+exit_code=0
+
+$ rg -n authenticatePilotRequest|fixture-token-refused|local\.|jwtVerify|issuer:|audience:|tenant-mismatch src/pilot/auth.ts src/pilot/surface-read.ts src/app/api/pilot/instruments/route.ts src/app/api/pilot/read/route.ts
+src/app/api/pilot/instruments/route.ts:3:import { authenticatePilotRequest } from "@/pilot/auth"
+src/app/api/pilot/instruments/route.ts:27:    const principal = await authenticatePilotRequest(request, config.oidc, ["pilot:compute-read"])
+src/pilot/surface-read.ts:2:import { authenticatePilotRequest } from "./auth"
+src/pilot/surface-read.ts:88:  const principal = await authenticatePilotRequest(request,config.oidc,[])
+src/pilot/auth.ts:1:import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from "jose"
+src/pilot/auth.ts:6:  issuer: string
+src/pilot/auth.ts:7:  audience: string
+src/pilot/auth.ts:38:export async function authenticatePilotRequest(
+src/pilot/auth.ts:47:  if (!token || token.startsWith("local.")) throw new FoundationError("fixture-token-refused", "Local fixture tokens are refused by the pilot profile.", 401)
+src/pilot/auth.ts:51:    payload = (await jwtVerify(token, key, {
+src/pilot/auth.ts:52:      issuer: config.issuer,
+src/pilot/auth.ts:53:      audience: config.audience,
+src/pilot/auth.ts:72:  if (tenantId !== requestedTenant) throw new FoundationError("tenant-mismatch", "The verified tenant does not match the requested tenant.", 403)
+exit_code=0
+

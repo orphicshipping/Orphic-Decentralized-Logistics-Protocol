@@ -15,19 +15,22 @@ export function createStatusBar(api: AppApi): { el: HTMLElement } {
   const el = document.createElement('div');
   el.className = 'pe-statusbar';
 
-  const seg = (): HTMLSpanElement => {
+  const seg = (label: string): HTMLElement => {
     const s = document.createElement('span');
     s.className = 'pe-sb-seg';
+    const value = document.createElement('b');
+    s.appendChild(document.createTextNode(`${label} `));
+    s.appendChild(value);
     el.appendChild(s);
-    return s;
+    return value;
   };
 
-  const fpsSeg = seg();
-  const altSeg = seg();
-  const nodesSeg = seg();
-  const routesSeg = seg();
-  const particlesSeg = seg();
-  const qualitySeg = seg();
+  const fpsSeg = seg('FPS');
+  const altSeg = seg('ALT');
+  const nodesSeg = seg('NODES');
+  const routesSeg = seg('ROUTES');
+  const particlesSeg = seg('PARTICLES');
+  const qualitySeg = seg('QUALITY');
 
   const chip = document.createElement('span');
   chip.className = 'pe-sb-chip';
@@ -51,12 +54,12 @@ export function createStatusBar(api: AppApi): { el: HTMLElement } {
   syncDisclaimer();
 
   const render = (s: AppEvents['status']): void => {
-    fpsSeg.innerHTML = `FPS <b>${fmt(s.fps)}</b>`;
-    altSeg.innerHTML = `ALT <b>${fmt(s.altitudeKm)} KM</b>`;
-    nodesSeg.innerHTML = `NODES <b>${fmt(s.visibleNodes)}</b>`;
-    routesSeg.innerHTML = `ROUTES <b>${fmt(s.visibleRoutes)}</b>`;
-    particlesSeg.innerHTML = `PARTICLES <b>${fmt(s.particles)}</b>`;
-    qualitySeg.innerHTML = `QUALITY <b>${s.quality.toUpperCase()} · ${s.pixelRatio.toFixed(1)}×</b>`;
+    fpsSeg.textContent = fmt(s.fps);
+    altSeg.textContent = `${fmt(s.altitudeKm)} KM`;
+    nodesSeg.textContent = fmt(s.visibleNodes);
+    routesSeg.textContent = fmt(s.visibleRoutes);
+    particlesSeg.textContent = fmt(s.particles);
+    qualitySeg.textContent = `${s.quality.toUpperCase()} · ${s.pixelRatio.toFixed(1)}×`;
   };
 
   render({ fps: 0, altitudeKm: 0, visibleNodes: 0, visibleRoutes: 0, particles: 0, quality: 'quality', pixelRatio: 1 });

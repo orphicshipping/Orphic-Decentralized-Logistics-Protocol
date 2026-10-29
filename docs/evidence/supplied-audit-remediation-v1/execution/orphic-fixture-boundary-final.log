@@ -1,0 +1,23 @@
+✔ fixture GET/POST paths fail closed before parameter or body access (103.659822ms)
+✔ disabled desk access cannot return a cached fixture or delete/create local data (1.965537ms)
+✔ all fixture-backed pages return Next404 before reading fixture state (0.525475ms)
+✔ every API route fails closed without a session (124.469927ms)
+✔ authorized families replay end to end and blocked families are not fetched (663.172248ms)
+✔ duplicate replay, a new parser, and a schema change do not overwrite observations (31.407722ms)
+✔ restart after retention does not fetch again (25.634511ms)
+✔ a new process resumes a retained checkpoint from the journal (18.838443ms)
+✔ retry budget exhaustion stops the transport (2.961071ms)
+✔ malformed bytes are quarantined and an empty census is not a carrier denial (9.372934ms)
+✔ conflicting observations stay separate (14.224586ms)
+✔ publication failure resumes without another fetch (17.921494ms)
+✔ leases, cancellation, backpressure and expiry are enforced (16.738332ms)
+✔ cancellation after retention keeps the bytes and skips parsing (8.171443ms)
+✔ execution cannot admit, and rebuild, revocation and restore keep the boundary (24.270237ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1340.604897

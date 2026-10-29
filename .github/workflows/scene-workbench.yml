@@ -1,7 +1,7 @@
 name: Scene workbench
 on:
   push:
-    branches: [feat/scene-workbench-v1-20260928]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   qualify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -24,18 +24,11 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Install attributed models and build scene entry
-        run: |
-          if test -f scene.html; then
-            npm run scene:assets
-            npm run build:scene
-          fi
-      - name: Browser acceptance when present
-        run: |
-          if test -f scripts/test-scene-browser.mjs; then
-            npm install --no-save --package-lock=false playwright@1.56.1
-            npx playwright install --with-deps chromium
-            node scripts/test-scene-browser.mjs
-          fi
+        run: npm run scene:assets && npm run build:scene
+      - name: Install the lockfile-selected browser
+        run: npx --no-install playwright install chromium
+      - name: Browser acceptance
+        run: node scripts/test-scene-browser.mjs
       - name: Retain source and qualification evidence
         if: always()
         run: |
@@ -43,7 +36,10 @@ jobs:
           git archive --format=tar.gz HEAD > /tmp/scene-evidence/source.tar.gz
           git rev-parse HEAD > /tmp/scene-evidence/commit.txt
           git rev-parse 'HEAD^{tree}' > /tmp/scene-evidence/tree.txt
-          test ! -d node_modules || tar -czf /tmp/scene-evidence/dependencies.tar.gz node_modules
+          node --version > /tmp/scene-evidence/node-version.txt
+          npm --version > /tmp/scene-evidence/npm-version.txt
+          npm ls --all --json > /tmp/scene-evidence/dependency-tree.json
+          cp package-lock.json /tmp/scene-evidence/package-lock.json
           test ! -d artifacts || cp -r artifacts /tmp/scene-evidence/
           test ! -d dist-scene || tar -czf /tmp/scene-evidence/scene-build.tar.gz dist-scene
           sha256sum /tmp/scene-evidence/*.tar.gz > /tmp/scene-evidence/sha256.txt

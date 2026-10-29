@@ -1,4 +1,6 @@
 import { getDesk } from "@/foundation/desk"
+import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
+import { notFound } from "next/navigation"
 import { isFoundationError } from "@/foundation/canonical"
 import { PORTFOLIO } from "@/platform/pipeline"
 import { spatialCoverage } from "@/platform/spatial-registry"
@@ -6,6 +8,7 @@ import { spatialCoverage } from "@/platform/spatial-registry"
 export const dynamic = "force-dynamic"
 
 export default function RetrievePage() {
+  if (!fixtureDeskEnabled()) notFound()
   const fx = getDesk()
   const session = [...fx.fold().sessions.values()].find((item) => item.token === PORTFOLIO.token)
   if (!session) {

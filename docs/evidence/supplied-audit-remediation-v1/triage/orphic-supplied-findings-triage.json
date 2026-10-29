@@ -1,0 +1,1483 @@
+{
+  "schema_version": "triage-finding/v0",
+  "repository": {
+    "path": "/workspace/orphic-real-time-system",
+    "revision": "4a133552b945252aadbcaf14b80ee0ba8a6f916c"
+  },
+  "scope": "Static supplied-finding triage only; no code edits, tests, dynamic reproductions or hosted API queries. Shared plugin security-guidance/static-assessment references could not be read; nearest backend SECURITY.md/AGENTS.md and product/deployment policy reviewed manually. No standard scan or exhaustive coverage claimed. Missing scoped root policy recorded.",
+  "findings": [
+    {
+      "triage_item_id": "triage-001",
+      "input_id": "C1",
+      "source_type": "freeform",
+      "title": "Hosted CI startup failures",
+      "reported_severity": "Critical",
+      "normalized_input": {
+        "vulnerable_component": ".github/workflows/ci.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "Hosted CI startup failures",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": ".github/workflows/ci.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Hosted CI startup failures",
+        "references": [
+          ".github/workflows/ci.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": ".github/workflows/ci.yml",
+          "lines": "unknown",
+          "detail": "Hosted state and billing/policy cause cannot be established from local YAML."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 1,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Hosted state and billing/policy cause cannot be established from local YAML."
+      ],
+      "counterevidence": [
+        "Current workflow declares real qualification steps; no hosted pass is inferred."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-002",
+      "input_id": "H1",
+      "source_type": "freeform",
+      "title": "Branches unprotected",
+      "reported_severity": "High",
+      "normalized_input": {
+        "vulnerable_component": ".github/workflows/ci.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "Branches unprotected",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": ".github/workflows/ci.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Branches unprotected",
+        "references": [
+          ".github/workflows/ci.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": ".github/workflows/ci.yml",
+          "lines": "unknown",
+          "detail": "Branch rules require current authorized GitHub metadata."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 2,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Branch rules require current authorized GitHub metadata."
+      ],
+      "counterevidence": [
+        "Local source cannot establish server-side branch protection."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-003",
+      "input_id": "H2",
+      "source_type": "freeform",
+      "title": "GitHub security features disabled",
+      "reported_severity": "High",
+      "normalized_input": {
+        "vulnerable_component": ".github/dependabot.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "GitHub security features disabled",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": ".github/dependabot.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "GitHub security features disabled",
+        "references": [
+          ".github/dependabot.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": ".github/dependabot.yml",
+          "lines": "unknown",
+          "detail": "403/404 alone cannot distinguish disabled, unavailable and insufficient permission."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 3,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "403/404 alone cannot distinguish disabled, unavailable and insufficient permission."
+      ],
+      "counterevidence": [
+        "Dependabot configuration exists; it does not establish server-side enablement."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-004",
+      "input_id": "H3",
+      "source_type": "freeform",
+      "title": "Fixture catch-all defaults open",
+      "reported_severity": "High",
+      "normalized_input": {
+        "vulnerable_component": "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+        "claimed_source": "HTTP client",
+        "claimed_sink": "fixture desk including reset",
+        "claimed_control": "deployment flag only",
+        "affected_version_or_path": "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+        "preconditions": [
+          "production image run without PILOT_DEPLOYMENT=true"
+        ],
+        "impact": "Fixture catch-all defaults open",
+        "references": [
+          "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "confirmed",
+      "confidence": "high",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+          "lines": "unknown",
+          "detail": "An HTTP caller can reach fixture handlers unless PILOT_DEPLOYMENT is exactly true; bare production image does not set it."
+        }
+      ],
+      "reachable_path": [
+        "HTTP request",
+        "catch-all dispatch",
+        "flag absent or false",
+        "handleRequest fixture desk/reset"
+      ],
+      "boundary_assessment": {
+        "product_surface": "hosted service",
+        "source_trust": "untrusted",
+        "boundary_crossed": true,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "confirmed",
+        "rank": 1,
+        "rationale": "Direct public-to-fixture boundary",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "An HTTP caller can reach fixture handlers unless PILOT_DEPLOYMENT is exactly true; bare production image does not set it."
+      ],
+      "counterevidence": [
+        "Compose sets the flag, but standalone image execution is also a shipped path."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "fix-finding",
+      "fix_finding_handoff": "$fix-finding: close default public fixture catch-all in production/bare images and absent configuration. Require explicit nonproduction fixture opt-in, preserve valid opted-in development fixtures, retain pilot denial, test GET/POST including reset. Narrow files route.ts, Dockerfile, fixture policy helper and focused tests. No auth/tenant/ledger changes."
+    },
+    {
+      "triage_item_id": "triage-005",
+      "input_id": "H4",
+      "source_type": "freeform",
+      "title": "Clean clone lacks image overlay",
+      "reported_severity": "High",
+      "normalized_input": {
+        "vulnerable_component": "platform/industrial-data-platform/deploy/pilot/README.md",
+        "claimed_source": "unknown",
+        "claimed_sink": "Clean clone lacks image overlay",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "platform/industrial-data-platform/deploy/pilot/README.md",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Clean clone lacks image overlay",
+        "references": [
+          "platform/industrial-data-platform/deploy/pilot/README.md",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "platform/industrial-data-platform/deploy/pilot/README.md",
+          "lines": "unknown",
+          "detail": "The release overlay is deliberately generated, not committed. Complete current-source images remain unqualified; cannot remove this guard to claim a working stack."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 4,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "The release overlay is deliberately generated, not committed. Complete current-source images remain unqualified; cannot remove this guard to claim a working stack."
+      ],
+      "counterevidence": [
+        "Canonical image builder and release checks already exist; missing generated artifacts are not proof that no build path exists."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-006",
+      "input_id": "H5",
+      "source_type": "freeform",
+      "title": "Website claims exceed repository",
+      "reported_severity": "High",
+      "normalized_input": {
+        "vulnerable_component": "README.md",
+        "claimed_source": "unknown",
+        "claimed_sink": "Website claims exceed repository",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "README.md",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Website claims exceed repository",
+        "references": [
+          "README.md",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "README.md",
+          "lines": "unknown",
+          "detail": "External website and other repositories were not verified. Root/path searches cannot establish absence in a700-file backend or other systems."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 5,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "External website and other repositories were not verified. Root/path searches cannot establish absence in a700-file backend or other systems."
+      ],
+      "counterevidence": [
+        "Current README explicitly calls this development/pilot machinery; domain kernels are not field-qualified sensing/autonomy."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-007",
+      "input_id": "H6",
+      "source_type": "freeform",
+      "title": "Restore evidence stale",
+      "reported_severity": "High",
+      "normalized_input": {
+        "vulnerable_component": "docs/SECURITY-AUDIT-2026-10-27.md",
+        "claimed_source": "unknown",
+        "claimed_sink": "Restore evidence stale",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "docs/SECURITY-AUDIT-2026-10-27.md",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Restore evidence stale",
+        "references": [
+          "docs/SECURITY-AUDIT-2026-10-27.md",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "docs/SECURITY-AUDIT-2026-10-27.md",
+          "lines": "unknown",
+          "detail": "The reported10-table/4-contract receipt is historical. Current-source composed recovery still remains open."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 6,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "The reported10-table/4-contract receipt is historical. Current-source composed recovery still remains open."
+      ],
+      "counterevidence": [
+        "Later documented owner-executed encrypted restore checked schema0009/99contracts, objects and journal; not current101binding composed qualification."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-008",
+      "input_id": "M1",
+      "source_type": "freeform",
+      "title": "Development dependency vulnerabilities hidden",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "package.json",
+        "claimed_source": "unknown",
+        "claimed_sink": "Development dependency vulnerabilities hidden",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "package.json",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Development dependency vulnerabilities hidden",
+        "references": [
+          "package.json",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "not_actionable",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "package.json",
+          "lines": "unknown",
+          "detail": "The specific Vite5/esbuild baseline is absent: current root pins Vite7.3.7. Fresh audit still required for current vulnerability standing."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": null,
+        "rank": null,
+        "rationale": "Not an actionable security claim in its supplied form",
+        "drivers": []
+      },
+      "evidence": [
+        "The specific Vite5/esbuild baseline is absent: current root pins Vite7.3.7. Fresh audit still required for current vulnerability standing."
+      ],
+      "counterevidence": [
+        "Current manifest and lock supersede cited baseline; CI audit --omit=dev still deserves broader coverage."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "record superseded or maintenance scope",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-009",
+      "input_id": "M2",
+      "source_type": "freeform",
+      "title": "Per-call JWKS construction",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "platform/industrial-data-platform/src/pilot/auth.ts",
+        "claimed_source": "unknown",
+        "claimed_sink": "Per-call JWKS construction",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "platform/industrial-data-platform/src/pilot/auth.ts",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Per-call JWKS construction",
+        "references": [
+          "platform/industrial-data-platform/src/pilot/auth.ts",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "not_actionable",
+      "confidence": "high",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "platform/industrial-data-platform/src/pilot/auth.ts",
+          "lines": "unknown",
+          "detail": "Current source has bounded16-entry URL-keyed remote resolver cache."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": null,
+        "rank": null,
+        "rationale": "Not an actionable security claim in its supplied form",
+        "drivers": []
+      },
+      "evidence": [
+        "Current source has bounded16-entry URL-keyed remote resolver cache."
+      ],
+      "counterevidence": [
+        "SEC-002 review and pilot-auth-cache.test.ts cover cache, rotation, denial and eviction."
+      ],
+      "proof_gaps": [],
+      "recommended_next_step": "record superseded or maintenance scope",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-010",
+      "input_id": "M3",
+      "source_type": "freeform",
+      "title": "API/reviewer published on all interfaces",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "API/reviewer published on all interfaces",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "API/reviewer published on all interfaces",
+        "references": [
+          "platform/industrial-data-platform/deploy/pilot/compose.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "not_actionable",
+      "confidence": "high",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+          "lines": "unknown",
+          "detail": "Current ports explicitly bind127.0.0.1:4317 and127.0.0.1:4318."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": null,
+        "rank": null,
+        "rationale": "Not an actionable security claim in its supplied form",
+        "drivers": []
+      },
+      "evidence": [
+        "Current ports explicitly bind127.0.0.1:4317 and127.0.0.1:4318."
+      ],
+      "counterevidence": [
+        "Plain HTTP is an internal/loopback hop; external gateway is a separate boundary."
+      ],
+      "proof_gaps": [],
+      "recommended_next_step": "record superseded or maintenance scope",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-011",
+      "input_id": "M4",
+      "source_type": "freeform",
+      "title": "Inline scripts permitted by platform CSP",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "platform/industrial-data-platform/next.config.ts",
+        "claimed_source": "unknown",
+        "claimed_sink": "Inline scripts permitted by platform CSP",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "platform/industrial-data-platform/next.config.ts",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Inline scripts permitted by platform CSP",
+        "references": [
+          "platform/industrial-data-platform/next.config.ts",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "platform/industrial-data-platform/next.config.ts",
+          "lines": "unknown",
+          "detail": "Current CSP contains unsafe-inline for scripts. This is a hardening gap; no reachable injection exploit was supplied. Next hydration needs a tested nonce path."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 7,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Current CSP contains unsafe-inline for scripts. This is a hardening gap; no reachable injection exploit was supplied. Next hydration needs a tested nonce path."
+      ],
+      "counterevidence": [
+        "React rendering and fixture/publication guards are independent controls; CSP alone does not prove an injection."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-012",
+      "input_id": "M5",
+      "source_type": "freeform",
+      "title": "Root Node version not declared",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "package.json",
+        "claimed_source": "unknown",
+        "claimed_sink": "Root Node version not declared",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "package.json",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Root Node version not declared",
+        "references": [
+          "package.json",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "package.json",
+          "lines": "unknown",
+          "detail": "Root has no engines or Node selector; CI selects24 and platform separately requires22.x."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 8,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Root has no engines or Node selector; CI selects24 and platform separately requires22.x."
+      ],
+      "counterevidence": [
+        "Different supported runtimes can be intentional; absent root declaration is a compatibility defect, not proof of an exploit."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-013",
+      "input_id": "M6",
+      "source_type": "freeform",
+      "title": "Scene workflow unlocked install and broad artifact",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": ".github/workflows/scene-workbench.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "Scene workflow unlocked install and broad artifact",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": ".github/workflows/scene-workbench.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Scene workflow unlocked install and broad artifact",
+        "references": [
+          ".github/workflows/scene-workbench.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": ".github/workflows/scene-workbench.yml",
+          "lines": "unknown",
+          "detail": "Workflow installs Playwright outside lock, uses stale branch and archives node_modules; fix reproducibility/artifact scope."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 9,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Workflow installs Playwright outside lock, uses stale branch and archives node_modules; fix reproducibility/artifact scope."
+      ],
+      "counterevidence": [
+        "No malicious package or workflow privilege escalation was demonstrated."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-014",
+      "input_id": "M7",
+      "source_type": "freeform",
+      "title": "Tracked large data payloads",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "docs",
+        "claimed_source": "unknown",
+        "claimed_sink": "Tracked large data payloads",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "docs",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Tracked large data payloads",
+        "references": [
+          "docs",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "not_actionable",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "docs",
+          "lines": "unknown",
+          "detail": "Repository size is maintenance/retention concern, not by itself a security boundary violation. Do not delete provenance or rewrite history without an artifact-by-artifact disposition."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": null,
+        "rank": null,
+        "rationale": "Not an actionable security claim in its supplied form",
+        "drivers": []
+      },
+      "evidence": [
+        "Repository size is maintenance/retention concern, not by itself a security boundary violation. Do not delete provenance or rewrite history without an artifact-by-artifact disposition."
+      ],
+      "counterevidence": [
+        "Payloads include retained qualification evidence and licensed inputs; no untrusted runtime path was supplied."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "record superseded or maintenance scope",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-015",
+      "input_id": "M8",
+      "source_type": "freeform",
+      "title": "Single-host stack lacks HA",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "Single-host stack lacks HA",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Single-host stack lacks HA",
+        "references": [
+          "platform/industrial-data-platform/deploy/pilot/compose.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "platform/industrial-data-platform/deploy/pilot/compose.yml",
+          "lines": "unknown",
+          "detail": "Single-host pilot topology is not HA. Production availability/RPO/RTO targets and failover evidence remain open."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 10,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Single-host pilot topology is not HA. Production availability/RPO/RTO targets and failover evidence remain open."
+      ],
+      "counterevidence": [
+        "Repository makes production NO-GO; no production HA claim is established."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-016",
+      "input_id": "M9",
+      "source_type": "freeform",
+      "title": "Dependabot lacks pip cargo docker",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": ".github/dependabot.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "Dependabot lacks pip cargo docker",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": ".github/dependabot.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Dependabot lacks pip cargo docker",
+        "references": [
+          ".github/dependabot.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": ".github/dependabot.yml",
+          "lines": "unknown",
+          "detail": "Only npm/actions ecosystems configured. Add supported first-party environments without mutating vendored snapshots."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 11,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Only npm/actions ecosystems configured. Add supported first-party environments without mutating vendored snapshots."
+      ],
+      "counterevidence": [
+        "Coverage automation does not itself establish that a vulnerable deployed component exists."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-017",
+      "input_id": "M10",
+      "source_type": "freeform",
+      "title": "GPL incompatible with commercial OS",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "LICENSE",
+        "claimed_source": "unknown",
+        "claimed_sink": "GPL incompatible with commercial OS",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "LICENSE",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "GPL incompatible with commercial OS",
+        "references": [
+          "LICENSE",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "LICENSE",
+          "lines": "unknown",
+          "detail": "GPL does not prohibit commercial sale; distribution, linking and third-party terms determine obligations. No ownership or licensing change is authorized by this finding."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 12,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "GPL does not prohibit commercial sale; distribution, linking and third-party terms determine obligations. No ownership or licensing change is authorized by this finding."
+      ],
+      "counterevidence": [
+        "Hosted use is not automatically AGPL-style source distribution; specific deployment/distribution plan remains material."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-018",
+      "input_id": "M11",
+      "source_type": "freeform",
+      "title": "Health/metrics allocate stores per request",
+      "reported_severity": "Medium",
+      "normalized_input": {
+        "vulnerable_component": "platform/industrial-data-platform/src/app/api/pilot/health/route.ts",
+        "claimed_source": "unknown",
+        "claimed_sink": "Health/metrics allocate stores per request",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "platform/industrial-data-platform/src/app/api/pilot/health/route.ts",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Health/metrics allocate stores per request",
+        "references": [
+          "platform/industrial-data-platform/src/app/api/pilot/health/route.ts",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "platform/industrial-data-platform/src/app/api/pilot/health/route.ts",
+          "lines": "unknown",
+          "detail": "Both routes create pools and close in finally. Connection churn is real; exhaustion impact depends on concurrent traffic and limits."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 13,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Both routes create pools and close in finally. Connection churn is real; exhaustion impact depends on concurrent traffic and limits."
+      ],
+      "counterevidence": [
+        "Pools are closed; this is not a demonstrated leaked connection. Metrics verifies its token before creating the store."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-019",
+      "input_id": "L1",
+      "source_type": "freeform",
+      "title": "Missing repository governance/security metadata",
+      "reported_severity": "Low",
+      "normalized_input": {
+        "vulnerable_component": "README.md",
+        "claimed_source": "unknown",
+        "claimed_sink": "Missing repository governance/security metadata",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "README.md",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Missing repository governance/security metadata",
+        "references": [
+          "README.md",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "README.md",
+          "lines": "unknown",
+          "detail": "Several root metadata files absent; CodeQL and release/SBOM qualification require distinct evidence. Do not invent CODEOWNERS or tag an unqualified release."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 14,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Several root metadata files absent; CodeQL and release/SBOM qualification require distinct evidence. Do not invent CODEOWNERS or tag an unqualified release."
+      ],
+      "counterevidence": [
+        "Backend SECURITY.md and explicit release scanner/SBOM tooling already exist."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-020",
+      "input_id": "L2",
+      "source_type": "freeform",
+      "title": "Large projection chunk",
+      "reported_severity": "Low",
+      "normalized_input": {
+        "vulnerable_component": "vite.config.ts",
+        "claimed_source": "unknown",
+        "claimed_sink": "Large projection chunk",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "vite.config.ts",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Large projection chunk",
+        "references": [
+          "vite.config.ts",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "not_actionable",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "vite.config.ts",
+          "lines": "unknown",
+          "detail": "Bundle budget/performance observation; no security boundary crossed by chunk size."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": null,
+        "rank": null,
+        "rationale": "Not an actionable security claim in its supplied form",
+        "drivers": []
+      },
+      "evidence": [
+        "Bundle budget/performance observation; no security boundary crossed by chunk size."
+      ],
+      "counterevidence": [
+        "Chunk splitting should preserve load behavior and be justified by current measurement."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "record superseded or maintenance scope",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-021",
+      "input_id": "L3",
+      "source_type": "freeform",
+      "title": "Branding and external reference drift",
+      "reported_severity": "Low",
+      "normalized_input": {
+        "vulnerable_component": "README.md",
+        "claimed_source": "unknown",
+        "claimed_sink": "Branding and external reference drift",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "README.md",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Branding and external reference drift",
+        "references": [
+          "README.md",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "not_actionable",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "README.md",
+          "lines": "unknown",
+          "detail": "Naming and preserved upstream provenance are documentation/API compatibility concerns, not security vulnerabilities."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": null,
+        "rank": null,
+        "rationale": "Not an actionable security claim in its supplied form",
+        "drivers": []
+      },
+      "evidence": [
+        "Naming and preserved upstream provenance are documentation/API compatibility concerns, not security vulnerabilities."
+      ],
+      "counterevidence": [
+        "Do not remove attribution or silently break window.payloadEarth compatibility."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "record superseded or maintenance scope",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-022",
+      "input_id": "L4",
+      "source_type": "freeform",
+      "title": "Method counts inconsistent",
+      "reported_severity": "Low",
+      "normalized_input": {
+        "vulnerable_component": "README.md",
+        "claimed_source": "unknown",
+        "claimed_sink": "Method counts inconsistent",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "README.md",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Method counts inconsistent",
+        "references": [
+          "README.md",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "README.md",
+          "lines": "unknown",
+          "detail": "Current README says99definitions/100bindings, while new source assertions declare100/101. Correct the current summary; preserve historical receipts."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 15,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Current README says99definitions/100bindings, while new source assertions declare100/101. Correct the current summary; preserve historical receipts."
+      ],
+      "counterevidence": [
+        "The old audit explicitly identifies its original revision and warns against current interpretation."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-023",
+      "input_id": "L5",
+      "source_type": "freeform",
+      "title": "Disposable CI password and tag-only Postgres",
+      "reported_severity": "Low",
+      "normalized_input": {
+        "vulnerable_component": ".github/workflows/ci.yml",
+        "claimed_source": "unknown",
+        "claimed_sink": "Disposable CI password and tag-only Postgres",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": ".github/workflows/ci.yml",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Disposable CI password and tag-only Postgres",
+        "references": [
+          ".github/workflows/ci.yml",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": ".github/workflows/ci.yml",
+          "lines": "unknown",
+          "detail": "Disposable fixture password is not a production secret. Tag-only service should be digest-pinned; do not misreport credential exposure."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 16,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Disposable fixture password is not a production secret. Tag-only service should be digest-pinned; do not misreport credential exposure."
+      ],
+      "counterevidence": [
+        "Database is a disposable CI fixture. Values are intentionally omitted from this triage."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-024",
+      "input_id": "L6",
+      "source_type": "freeform",
+      "title": "Status bar innerHTML",
+      "reported_severity": "Low",
+      "normalized_input": {
+        "vulnerable_component": "src/ui/statusBar.ts",
+        "claimed_source": "unknown",
+        "claimed_sink": "Status bar innerHTML",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": "src/ui/statusBar.ts",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Status bar innerHTML",
+        "references": [
+          "src/ui/statusBar.ts",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "needs_review",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": "src/ui/statusBar.ts",
+          "lines": "unknown",
+          "detail": "Numeric/enum inputs provide counterevidence to injection; use explicit text nodes without losing bold value spans."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": "needs_review",
+        "rank": 17,
+        "rationale": "Provisional ordering: material runtime/hosted/configuration proof remains missing; not a runtime vulnerability ranking",
+        "drivers": [
+          "reachability",
+          "configuration",
+          "evidence quality"
+        ]
+      },
+      "evidence": [
+        "Numeric/enum inputs provide counterevidence to injection; use explicit text nodes without losing bold value spans."
+      ],
+      "counterevidence": [
+        "No attacker-controlled string path into the sink was demonstrated."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "verify claimed boundary; remediate confirmed local engineering issue",
+      "fix_finding_handoff": null
+    },
+    {
+      "triage_item_id": "triage-025",
+      "input_id": "L7",
+      "source_type": "freeform",
+      "title": "Tracked AGENTS and stale branches",
+      "reported_severity": "Low",
+      "normalized_input": {
+        "vulnerable_component": ".gitignore",
+        "claimed_source": "unknown",
+        "claimed_sink": "Tracked AGENTS and stale branches",
+        "claimed_control": "as stated in user-supplied table",
+        "affected_version_or_path": ".gitignore",
+        "preconditions": [
+          "current configuration and reachability require per-finding confirmation"
+        ],
+        "impact": "Tracked AGENTS and stale branches",
+        "references": [
+          ".gitignore",
+          "user-supplied25finding table,28October2026"
+        ]
+      },
+      "verdict": "not_actionable",
+      "confidence": "medium",
+      "affected_locations": [
+        {
+          "label": "current source",
+          "path": ".gitignore",
+          "lines": "unknown",
+          "detail": "Tracked engineering instructions are intentional repository metadata, not a secret. Ignore policy can be clarified. Branch deletion requires per-branch work disposition."
+        }
+      ],
+      "reachable_path": [],
+      "boundary_assessment": {
+        "product_surface": "unknown",
+        "source_trust": "unknown",
+        "boundary_crossed": null,
+        "policy_basis": "platform/industrial-data-platform/SECURITY.md, AGENTS.md and deployment/source evidence; root SECURITY.md absent at baseline"
+      },
+      "exploitability_stack_rank": {
+        "rank_queue": null,
+        "rank": null,
+        "rationale": "Not an actionable security claim in its supplied form",
+        "drivers": []
+      },
+      "evidence": [
+        "Tracked engineering instructions are intentional repository metadata, not a secret. Ignore policy can be clarified. Branch deletion requires per-branch work disposition."
+      ],
+      "counterevidence": [
+        "Ignore rules do not untrack files. Branch age or name alone does not establish safe deletion."
+      ],
+      "proof_gaps": [
+        "Static inspection only; no current runtime or hosted API validation in this triage."
+      ],
+      "recommended_next_step": "record superseded or maintenance scope",
+      "fix_finding_handoff": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (6279.321137ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (446.496627ms)
+✔ production scripts require a nonce and refuse inline event attributes (1.349826ms)
+✔ middleware ignores supplied nonce/CSP and binds independent request and response nonces (4.926989ms)
+✔ fixture GET/POST paths fail closed before parameter or body access (141.598669ms)
+✔ disabled desk access cannot return a cached fixture or delete/create local data (2.146475ms)
+✔ all fixture-backed pages return Next404 before reading fixture state (0.511832ms)
+✔ every API route fails closed without a session (90.003831ms)
+✔ parallel and invalid-token requests reuse a bounded remote key resolver without caching authorization (82.338173ms)
+✔ cached remote keys retain cooldown and refresh on a declared issuer key rotation (15.446512ms)
+✔ a process retains at most sixteen configured remote resolver identities (55.945701ms)
+✔ concurrent probes reuse one store per purpose without sharing role slots (2.42031ms)
+✔ credential rotation closes its predecessor once before concurrent replacements (0.383925ms)
+✔ failed close stays quarantined and cannot allocate a replacement (0.310414ms)
+✔ drain during credential rotation cannot resurrect a new pool (0.301326ms)
+✔ real PostgreSQL probe pools reuse connections and enforce the two-client ceiling (1555.123187ms)
+✔ process drain closes cached PostgreSQL pools once and refuses new probes (356.478973ms)
+✔ public-source draft uses authenticated encrypted retention and governed reads without granting source authority (1181.257896ms)
+✔ authorized families replay end to end and blocked families are not fetched (584.113992ms)
+✔ duplicate replay, a new parser, and a schema change do not overwrite observations (30.008613ms)
+✔ restart after retention does not fetch again (21.408683ms)
+✔ a new process resumes a retained checkpoint from the journal (17.872116ms)
+✔ retry budget exhaustion stops the transport (2.189073ms)
+✔ malformed bytes are quarantined and an empty census is not a carrier denial (7.649802ms)
+✔ conflicting observations stay separate (15.25913ms)
+✔ publication failure resumes without another fetch (18.424239ms)
+✔ leases, cancellation, backpressure and expiry are enforced (16.584386ms)
+✔ cancellation after retention keeps the bytes and skips parsing (7.765277ms)
+✔ execution cannot admit, and rebuild, revocation and restore keep the boundary (23.425382ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14872.859541

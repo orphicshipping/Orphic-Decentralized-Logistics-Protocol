@@ -1,0 +1,9 @@
+npm warn reify Removing non-directory /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'huron-ledger@0.1.0',
+npm warn EBADENGINE   required: { node: '22.x' },
+npm warn EBADENGINE   current: { node: 'v24.19.0', npm: '11.9.0' }
+npm warn EBADENGINE }
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 411 packages in 17s

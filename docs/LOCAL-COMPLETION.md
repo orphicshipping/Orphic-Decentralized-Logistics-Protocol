@@ -4,6 +4,10 @@ Local completion precedes deployment work. Work on one implementation objective,
 
 The macro architecture remains retained observations → versioned transformations → governed jobs and results → evidence/state projections → the shared twin/workbench → exact-action review → outcomes and corrections. The ledger, intake and execution services retain their existing authority boundaries.
 
+## Current supplied-audit follow-up — 28 October 2026
+
+The [25-finding disposition](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) records the default fixture/API/page fence, nonce CSP with actual host Chromium validation, bounded probe pools with real PostgreSQL checks, dependency cleanup, lockfile-owned browser tooling and repository policy updates. Root build passed376tests; the affected merged backend run passed29tests with no skips. The current catalogue is100definitions/101bindings. Hosted Actions startup, server-enforced repository controls and complete current-image/recovery qualification remain open. This source change set is prepared on a review branch rather than presented as a qualified release. Older sections below preserve their original source and evidence scope.
+
 ## Recovery and release safeguards — verified locally
 
 - The release preflight checks all six immutable images and thirteen service bindings against a clean current-source image lock. Missing images, stale locks, duplicate services and unrecognized overlay directives block launch. Root `stack:up`, `stack:install` and `stack:postgres` run this check first. The current historical image set correctly reports `BLOCKED`; it has not been rebuilt or qualified.

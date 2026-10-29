@@ -1,0 +1,13 @@
+$ node --import tsx --test --test-name-pattern=pilot authentication verifies issuer, audience, tenant, and roles tests/pilot.test.ts
+✔ pilot authentication verifies issuer, audience, tenant, and roles (257.416791ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1268.927243
+
+exit_code=0
+elapsed_seconds=1.363

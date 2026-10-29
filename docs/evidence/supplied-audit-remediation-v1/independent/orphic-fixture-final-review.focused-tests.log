@@ -1,0 +1,23 @@
+$ node --import tsx --test --test-concurrency=1 tests/fixture-boundary.test.ts tests/http.test.ts tests/architecture.test.ts tests/standalone-bundle.test.ts
+✔ the skeleton keeps the whole map (2.059316ms)
+✔ rights and admission stop promotion (0.739371ms)
+✔ the path stops at admission and does not consume a fixture admit (0.443855ms)
+✔ fixture GET/POST paths fail closed before parameter or body access (104.093137ms)
+✔ disabled desk access cannot return a cached fixture or delete/create local data (2.184493ms)
+✔ all fixture-backed pages return Next404 before reading fixture state (0.557338ms)
+✔ every API route fails closed without a session (90.427174ms)
+✔ runtime payload excludes development and unknown corpus while preserving exact catalog source bytes (3.736714ms)
+✔ a changed or missing catalog kernel blocks packaging before any development corpus is removed (1.555855ms)
+✔ generated-root and runtime-source symlinks cannot redirect packaging into another directory (0.836985ms)
+✔ unsafe source selectors and an unbound catalog are refused (1.043982ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2653.707413
+
+exit_code=0
+elapsed_seconds=2.734

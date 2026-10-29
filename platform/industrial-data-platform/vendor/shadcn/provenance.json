@@ -1,0 +1,22 @@
+{
+  "package": "shadcn",
+  "version": "4.22.1",
+  "registryTarball": "https://registry.npmjs.org/shadcn/-/shadcn-4.22.1.tgz",
+  "npmIntegrity": "sha512-LbB4Lro+b0qSVki/tgL5edtKylEnXe1ppxMJC12d7NHPgaT+eSgJGMQULwP72V7X9tbiUq7xfx3VDAfB7jdGoA==",
+  "archiveSha256": "93c7018d30af36399f2ad886f046adc63f0f64c6865d9117d2599ccb5ab49226",
+  "scope": "Only the exact static stylesheet and MIT licence; CLI and JavaScript dependency chain are not vendored.",
+  "files": [
+    {
+      "source": "package/dist/tailwind.css",
+      "path": "tailwind.css",
+      "bytes": 16340,
+      "sha256": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+    },
+    {
+      "source": "package/LICENSE.md",
+      "path": "LICENSE.md",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    }
+  ]
+}

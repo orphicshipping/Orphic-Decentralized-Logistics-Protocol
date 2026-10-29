@@ -1,9 +1,12 @@
 import { observePath } from "@/architecture/observe"
+import { fixtureDeskEnabled } from "@/foundation/fixture-policy"
+import { notFound } from "next/navigation"
 import { walkPath } from "@/architecture/path"
 
 export const dynamic = "force-dynamic"
 
 export default function PathPage() {
+  if (!fixtureDeskEnabled()) notFound()
   const observation = observePath()
   const report = walkPath(observation)
   return (

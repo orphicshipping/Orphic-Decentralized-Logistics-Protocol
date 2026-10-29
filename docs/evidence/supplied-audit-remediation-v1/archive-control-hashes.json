@@ -1,0 +1,25 @@
+{
+  "contract": "orphic.supplied-audit-archive-controls.v1",
+  "files": [
+    {
+      "path": "docs/evidence/supplied-audit-remediation-v1/archive-manifest.json",
+      "bytes": 12787,
+      "sha256": "54fd580cef1685c81940cf8b90bb6e621ebfa1126f91849d419a201825a0abc8"
+    },
+    {
+      "path": "docs/evidence/supplied-audit-remediation-v1/README.md",
+      "bytes": 2367,
+      "sha256": "22c3a8af3dca8688149bc19dba4be688ecb08bb13bbc0914645af8af029f75cb"
+    },
+    {
+      "path": "docs/evidence/supplied-audit-remediation-v1/.gitattributes",
+      "bytes": 20,
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae"
+    },
+    {
+      "path": "docs/SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md",
+      "bytes": 14907,
+      "sha256": "4b9929aef07db29a8beeed11765a57b67902c4c91548dd27ebe9a1b2d4943f2c"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Selected status/message fields; raw headers kept local, no credentials copied.",
+  "observations": [
+    {
+      "surface": "vulnerability-alerts",
+      "httpStatus": 403,
+      "message": "Resource not accessible by integration",
+      "rawResponseSha256": "2bd8d44dcbcb361322e85fb81006d3d3814d6841577056af5ff44bfb5e6bf901"
+    },
+    {
+      "surface": "code-scanning",
+      "httpStatus": 403,
+      "message": "Code scanning is not enabled for this repository. Please enable code scanning in the repository settings.",
+      "rawResponseSha256": "2be62f883e1dec123d3f091c2b7f4bd684cb28e55d219ba99005bf8bdf1f7b0e"
+    },
+    {
+      "surface": "actions-permissions",
+      "httpStatus": 403,
+      "message": "gh: Resource not accessible by integration (HTTP 403)",
+      "rawResponseSha256": "67522825656fb8092ae4db6a436b2aad857054a3f7b587f46c1725d77df82871"
+    }
+  ]
+}

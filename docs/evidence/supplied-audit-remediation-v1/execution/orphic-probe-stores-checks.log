@@ -1,0 +1,18 @@
+✔ all pilot API routes and pure output/catalog graphs exclude worker execution dependencies (5583.429673ms)
+✔ actual catalog and corridor imports succeed when loading every native execution module is refused (536.177845ms)
+✔ parallel and invalid-token requests reuse a bounded remote key resolver without caching authorization (179.96968ms)
+✔ cached remote keys retain cooldown and refresh on a declared issuer key rotation (59.43231ms)
+✔ a process retains at most sixteen configured remote resolver identities (138.022898ms)
+✔ concurrent probes reuse one store per purpose without sharing role slots (4.315374ms)
+✔ credential rotation closes its predecessor once before concurrent replacements (1.401247ms)
+✔ failed close stays quarantined and cannot allocate a replacement (0.82442ms)
+✔ drain during credential rotation cannot resurrect a new pool (0.554376ms)
+✔ real PostgreSQL probe pools reuse connections and enforce the two-client ceiling (1684.533435ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7230.690993

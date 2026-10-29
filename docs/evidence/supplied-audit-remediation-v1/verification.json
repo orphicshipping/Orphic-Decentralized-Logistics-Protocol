@@ -1,0 +1,444 @@
+{
+  "contract": "orphic.supplied-audit-remediation.v1",
+  "generatedAt": "2026-10-28T19:31:43.598104+00:00",
+  "baseline": "4a133552b945252aadbcaf14b80ee0ba8a6f916c",
+  "verifiedSourceCommit": "10a49e27fd1bd44e41d69f56f6ee17a9ac8cfa69",
+  "branch": "fix/supplied-audit-20261028",
+  "sourceFiles": [
+    {
+      "path": ".github/dependabot.yml",
+      "bytes": 1678,
+      "sha256": "e7b782186aad9f2325fe8ab2341fa00a0304bc8620963005637f7ece9668b642"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 4159,
+      "sha256": "5f17d1e8b043bb0173fbfd676a4556f7f53b6e9938c7964aeb74b98a8f6c8521"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "bytes": 774,
+      "sha256": "70225639dda5422dc0e61bdfa32f4305b871c63d84cdbf07f067d47e87bb5e57"
+    },
+    {
+      "path": ".github/workflows/scene-workbench.yml",
+      "bytes": 2017,
+      "sha256": "4ab674501a52e4001fb328c8e000d0eb9bca659d5aea787d4a2fb77bb867390b"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 403,
+      "sha256": "5978f45a1d8dcae7f3ff79acfca1c614c0029726520d65f5299b35316c6e8c1a"
+    },
+    {
+      "path": ".nvmrc",
+      "bytes": 3,
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 730,
+      "sha256": "58034cea19e77d95b1af64e1203c494049cfcab4c78ef6f1de13ac05ccd712c6"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2347,
+      "sha256": "c70496d53894e281dd448a9687ba124010954bd0d6a37ea02aa60cea6171e041"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17225,
+      "sha256": "4497d2075bd05eb3da4cef664042b6a81ec010ec70796c55d636beae8921a7d3"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1775,
+      "sha256": "c670c69409daf368930d794564be0b27b924ae604aba71ba38c198cdd7dc4820"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 41560,
+      "sha256": "2e9d228fbbb751d3dbff5eb289093c346e7107a62a856cf0097788f7466281eb"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3410,
+      "sha256": "49caec6f16a52a62dedbd15c226406a913177adab488d979b7bf49500055351d"
+    },
+    {
+      "path": "platform/industrial-data-platform/.nvmrc",
+      "bytes": 3,
+      "sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
+    },
+    {
+      "path": "platform/industrial-data-platform/Dockerfile",
+      "bytes": 1593,
+      "sha256": "7cf9cf6c37651404655ecaf9f74a47d0191927f9f00406f2258bf7672a3fae3c"
+    },
+    {
+      "path": "platform/industrial-data-platform/README.md",
+      "bytes": 10875,
+      "sha256": "4c0e47ec089c4dbb6b05e59eae0d2e5d6430180c39557704913437c5ff545097"
+    },
+    {
+      "path": "platform/industrial-data-platform/SECURITY.md",
+      "bytes": 972,
+      "sha256": "642a33f2949b171aba2305d6724073fef886e909920b37b999af9403d0491805"
+    },
+    {
+      "path": "platform/industrial-data-platform/next.config.ts",
+      "bytes": 1505,
+      "sha256": "a781ba64699384a7b775cf560c1c441bff8a6796d2a3b3fb3ef5e3d90cebed66"
+    },
+    {
+      "path": "platform/industrial-data-platform/package-lock.json",
+      "bytes": 269998,
+      "sha256": "64d938e7b85df27a4f01f04806ceaea6d9715769b4fba801df8ae7bdbd4444b8"
+    },
+    {
+      "path": "platform/industrial-data-platform/package.json",
+      "bytes": 4313,
+      "sha256": "47c271ff99fbcd13bc393af0830997f84219d5476faac3c1fb8542a16e136ed0"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+      "bytes": 701,
+      "sha256": "8c042f7eb76a1406e8ac504a9318d94fb329967c351426fee7a9f9c23fee5bcc"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/pilot/health/route.ts",
+      "bytes": 995,
+      "sha256": "486834186266a77eb93267fb4e0485bcdf68a39e3f8b8fa1f3a265e9293dd0ac"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/pilot/metrics/route.ts",
+      "bytes": 1559,
+      "sha256": "5fb5c42160a95d91f951e076a4907577e6b2124c2f6c5e77901c4f2ae7dacd8c"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/desk/page.tsx",
+      "bytes": 409,
+      "sha256": "fbead4906030ef7031a578a6c6249dd41c6ed9adfaf1146b5a40d1c5dc4adcb0"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/globals.css",
+      "bytes": 4655,
+      "sha256": "d81cb9677431598ad46b1d66abbeb43872ae002ff8c11b1349fbf324fb4b5661"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/layout.tsx",
+      "bytes": 776,
+      "sha256": "9e12110910558c33fcf9a8399355cdb24ba8a263eda20e49d825edd15bfe5797"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/path/page.tsx",
+      "bytes": 1786,
+      "sha256": "bc7783e0fd3250afc92cfb8d22f4a7bd2e36b10632fa40100a8904e51a9fbb17"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/retrieve/page.tsx",
+      "bytes": 4011,
+      "sha256": "ac73e17d0e94452dd907dab098fd030d5ecb0c001e15cd9590e906dba0c93330"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/foundation/desk.ts",
+      "bytes": 1473,
+      "sha256": "11f745aeda0b09364de2bc91ba562cf6f19fd40a2e08f80cfef34e16e781fa95"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/foundation/fixture-policy.ts",
+      "bytes": 532,
+      "sha256": "ebc921be08f70f5129b4f455191264d6e05db9fdea3b23b7c6ff4b5665a1a656"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/middleware.ts",
+      "bytes": 755,
+      "sha256": "e5b12b32a5b8409acb94b24fd4dd23714a8d0c150356ed503c5bf4110d78f068"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/content-security-policy.ts",
+      "bytes": 586,
+      "sha256": "c6e9f8f3c99c6a901440dabafa52b946128136506038e7c66d172b7a2db71b52"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/lifecycle.ts",
+      "bytes": 1557,
+      "sha256": "772f7c0b35bd5fd8cba18128d058666b2e9c81cf106ae84589ebfb2a487fbd98"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/probe-stores.ts",
+      "bytes": 2859,
+      "sha256": "e40f34646ef4e401c0b9a9d4402d33c4acfdca6c155a765e1e810454935df128"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/content-security-policy.test.ts",
+      "bytes": 1728,
+      "sha256": "1948f9a0012ad5d0658ecc721b4994464dc6ea5bfe79d359898a837af905d065"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/fixture-boundary.test.ts",
+      "bytes": 3633,
+      "sha256": "82656647e65f043ecd96c25b166331ae37c9a9a4365f7011cae7d1953692bb16"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/probe-stores.test.ts",
+      "bytes": 5192,
+      "sha256": "8556769d1d3e158a807f314ff65a0105ae58ced080cd4c6cf73a7cd78c6a663b"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/shadcn/.gitattributes",
+      "bytes": 20,
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/shadcn/LICENSE.md",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/shadcn/README.md",
+      "bytes": 349,
+      "sha256": "985620df1453c6571ceabc142540f0d17a779e2dbf15a94649998ac4cda42939"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/shadcn/provenance.json",
+      "bytes": 842,
+      "sha256": "23b51defbba117846bbc9f908d999677f8b3401bc86bf5946e2facc65c570dc0"
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/shadcn/tailwind.css",
+      "bytes": 16340,
+      "sha256": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+    },
+    {
+      "path": "scripts/test-platform-csp.mjs",
+      "bytes": 4777,
+      "sha256": "2d309bcf14eae4a69998834f819781eca8e28082377e9e517c7c09dfa7848638"
+    },
+    {
+      "path": "src/ui/statusBar.ts",
+      "bytes": 2723,
+      "sha256": "c130fd1530772fe39053518906559ddd1f39522a2e80838ac77612411bf18196"
+    },
+    {
+      "path": "tests/deploy-read-boundaries.test.mjs",
+      "bytes": 6830,
+      "sha256": "47816a00a909d1b54e64e7cd228b7908c6699f44b75b8ca59914a739e2943fea"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C1",
+      "reportedSeverity": "Critical",
+      "status": "OPEN_HOSTED",
+      "disposition": "Recent Actions still do not start: latest50/50 sampled runs are startup_failure, latest run has zero jobs/checks; Pages API is false and its URL returns404. Billing/policy cause remains unproven.",
+      "evidence": "hosted/orphic-hosted-actions-current-first-page.json"
+    },
+    {
+      "id": "H1",
+      "reportedSeverity": "High",
+      "status": "OPEN_HOSTED",
+      "disposition": "All13 branches return protected=false. This change set uses a dedicated review branch/PR; no server protection is claimed and no branches were deleted.",
+      "evidence": "hosted/orphic-hosted-branches-current.json"
+    },
+    {
+      "id": "H2",
+      "reportedSeverity": "High",
+      "status": "PARTIAL",
+      "disposition": "Pinned CodeQL configuration added for TypeScript/JavaScript and Python. API explicitly says code scanning disabled; Dependabot-alert read is not accessible by integration and secret-scanning state is unverified. Configuration is not enablement.",
+      "evidence": "hosted/security-feature-observations.json"
+    },
+    {
+      "id": "H3",
+      "reportedSeverity": "High",
+      "status": "FIXED_LOCAL",
+      "disposition": "Shared nonproduction opt-in gate covers API GET/POST before parsing, getDesk before cache/init, reset before deletion and /desk,/retrieve,/path. Production always denies, even with opt-in; runtime image defaults pilot mode. Source, independent fixture probes and actual production host HTTP passed; no current image qualification claimed.",
+      "evidence": "independent/orphic-fixture-final-review.md"
+    },
+    {
+      "id": "H4",
+      "reportedSeverity": "High",
+      "status": "PARTIAL",
+      "disposition": "Generated Compose overlay is intentionally ignored and created by canonical build/release tooling. Complete current-source images and resolvable lock are still absent/unqualified; launch remains blocked rather than replaced with mutable guesses.",
+      "evidence": "../../../platform/industrial-data-platform/deploy/pilot/README.md"
+    },
+    {
+      "id": "H5",
+      "reportedSeverity": "High",
+      "status": "REVIEW_REQUIRED",
+      "disposition": "Do not infer live sensing/autonomy from method labels. Backend does contain LiDAR recorded-point replay and imagery qualification, contrary to a blanket not-found claim; these do not establish field hardware, live acquisition, swarms, VLA or drive-by-wire. External website was not changed or independently qualified.",
+      "evidence": "../../../platform/industrial-data-platform/src/scientific/recorded-replay.ts"
+    },
+    {
+      "id": "H6",
+      "reportedSeverity": "High",
+      "status": "PARTIAL",
+      "disposition": "The10table/4contract receipt is historical; later encrypted recovery evidence exists. Full current schema0013/101binding composed restore qualification is still open; no old receipt was relabelled.",
+      "evidence": "../../../docs/SECURITY-AUDIT-2026-10-27.md"
+    },
+    {
+      "id": "M1",
+      "reportedSeverity": "Medium",
+      "status": "FIXED_LOCAL",
+      "disposition": "Vite5 baseline is stale. Full audits now include development dependencies. Removed shadcn CLI and its3 low advisory chain; retained only exact original MIT CSS/licence. Both fresh whole-package audits report0 advisories.",
+      "evidence": "dependencies/orphic-platform-dependency-audit-after.json"
+    },
+    {
+      "id": "M2",
+      "reportedSeverity": "Medium",
+      "status": "ALREADY_ADDRESSED",
+      "disposition": "Bounded16-entry remote JWKS cache was present before this patch; fresh cache/rotation/denial checks pass. No new cache change claimed.",
+      "evidence": "../../../platform/industrial-data-platform/src/pilot/auth.ts"
+    },
+    {
+      "id": "M3",
+      "reportedSeverity": "Medium",
+      "status": "ALREADY_ADDRESSED",
+      "disposition": "Current app4317/reviewer4318 publications already bind127.0.0.1. Local HTTP hop is separate from public gateway/TLS qualification.",
+      "evidence": "../../../platform/industrial-data-platform/deploy/pilot/compose.yml"
+    },
+    {
+      "id": "M4",
+      "reportedSeverity": "Medium",
+      "status": "FIXED_LOCAL",
+      "disposition": "Production script policy uses fresh128-bit server nonces and forbids inline handlers/eval. Supplied nonce/CSP headers are overwritten; Next request/response and scripts bind the same nonce. Host Chromium hydrated/navigated and refused injected inline script/event handler. Inline styles remain permitted intentionally.",
+      "evidence": "execution/platform-csp.json"
+    },
+    {
+      "id": "M5",
+      "reportedSeverity": "Medium",
+      "status": "FIXED_LOCAL",
+      "disposition": "Root engines and .nvmrc declare Node24; backend .nvmrc matches its existing Node22 engines. Runtime split is intentional. Current host checks used Node24 and do not attest Node22 images.",
+      "evidence": "../../../package.json"
+    },
+    {
+      "id": "M6",
+      "reportedSeverity": "Medium",
+      "status": "CONFIGURED_LOCAL",
+      "disposition": "Playwright1.64.1 is integrity-locked. Scene workflow uses main, no separate unlocked install, no with-deps apt step and no node_modules artifact. Clean root npm ci passes. Hosted scene workflow is still unexecuted due C1.",
+      "evidence": "../../../.github/workflows/scene-workbench.yml"
+    },
+    {
+      "id": "M7",
+      "reportedSeverity": "Medium",
+      "status": "DOCUMENTED_SCOPE",
+      "disposition": "New large datasets/build outputs belong in governed artifact retention. Existing tracked payloads/evidence need per-artifact disposition; no wholesale deletion, LFS migration or history rewrite was performed.",
+      "evidence": "../../../CONTRIBUTING.md"
+    },
+    {
+      "id": "M8",
+      "reportedSeverity": "Medium",
+      "status": "DOCUMENTED_SCOPE",
+      "disposition": "Single-host Compose is a pilot topology, not HA. Replication/failover, operational RPO/RTO and production availability evidence remain open; no untested HA claim was introduced.",
+      "evidence": "../../../platform/industrial-data-platform/deploy/pilot/compose.yml"
+    },
+    {
+      "id": "M9",
+      "reportedSeverity": "Medium",
+      "status": "CONFIGURED_LOCAL",
+      "disposition": "Added pip, both first-party Cargo environments and Docker build directories to Dependabot. Vendor snapshots remain separate; Julia is not falsely claimed as a supported Dependabot ecosystem. Config parses; hosted operation remains unverified.",
+      "evidence": "../../../.github/dependabot.yml"
+    },
+    {
+      "id": "M10",
+      "reportedSeverity": "Medium",
+      "status": "REVIEW_REQUIRED",
+      "disposition": "GPL permits commercial activity subject to applicable obligations. Distribution/linking, third-party code and data/model rights need actual-delivery review. No relicensing or blanket closed/hosted compatibility opinion was made.",
+      "evidence": "../../../LICENSE"
+    },
+    {
+      "id": "M11",
+      "reportedSeverity": "Medium",
+      "status": "FIXED_LOCAL",
+      "disposition": "Separate health/metrics cache slots have max2 connections each, bounded connection/query/statement times, serialized credential rotation, failed-close quarantine and drain cleanup. Real PostgreSQL reused connections and refused a third held client; subprocess drain refused reopening. Metrics token check still precedes store acquisition.",
+      "evidence": "execution/orphic-probe-stores-final.log"
+    },
+    {
+      "id": "L1",
+      "reportedSeverity": "Low",
+      "status": "PARTIAL",
+      "disposition": "Added root SECURITY, CONTRIBUTING, CHANGELOG and CodeQL config; generated two CycloneDX dependency snapshots. Named CODEOWNERS, hosted scanning, signed image SBOM/release qualification and release tags remain open; no owner or release was invented.",
+      "evidence": "dependencies/orphic-platform-dependency-sbom.json"
+    },
+    {
+      "id": "L2",
+      "reportedSeverity": "Low",
+      "status": "DOCUMENTED_SCOPE",
+      "disposition": "Current root build passes; projection chunk is579.41kB/148.09kB gzip. Bundle optimization remains a performance task, not a demonstrated vulnerability or a fixed issue here.",
+      "evidence": "execution/orphic-findings-root-build-final.log"
+    },
+    {
+      "id": "L3",
+      "reportedSeverity": "Low",
+      "status": "DOCUMENTED_SCOPE",
+      "disposition": "Legacy branding/aliases and upstream attribution are compatibility/provenance concerns. No mass rename or breaking removal of window.payloadEarth was performed.",
+      "evidence": "../../../README.md"
+    },
+    {
+      "id": "L4",
+      "reportedSeverity": "Low",
+      "status": "FIXED_LOCAL",
+      "disposition": "README current counts corrected to100definitions/101bindings. Older maps/registers now explicitly identify snapshot scope and link current boundaries; historical counts and receipts remain unchanged. Actual catalog/tenant intake checks pass.",
+      "evidence": "../../../docs/GOVERNED-COMPUTATIONAL-PLATFORM.md"
+    },
+    {
+      "id": "L5",
+      "reportedSeverity": "Low",
+      "status": "CONFIGURED_LOCAL",
+      "disposition": "CI PostgreSQL image now digest-pinned to the repository official16-alpine baseline and service port is loopback. Existing disposable CI fixture password is not a production secret and is not repeated in this record. Hosted service startup remains unverified.",
+      "evidence": "../../../.github/workflows/ci.yml"
+    },
+    {
+      "id": "L6",
+      "reportedSeverity": "Low",
+      "status": "FIXED_LOCAL",
+      "disposition": "Status bar constructs label/bold nodes once and updates textContent. Numeric/enum counterevidence means no pre-existing XSS exploit is claimed; labels and bold value structure are preserved. Root build/tests pass.",
+      "evidence": "../../../src/ui/statusBar.ts"
+    },
+    {
+      "id": "L7",
+      "reportedSeverity": "Low",
+      "status": "DOCUMENTED_SCOPE",
+      "disposition": "Backend AGENTS is intentional tracked policy; explicit ignore exception documents that. Stale-looking branches were not deleted without a work-disposition review. Branch protection remains H1.",
+      "evidence": "../../../.gitignore"
+    }
+  ],
+  "summary": {
+    "OPEN_HOSTED": 2,
+    "PARTIAL": 4,
+    "FIXED_LOCAL": 7,
+    "REVIEW_REQUIRED": 2,
+    "ALREADY_ADDRESSED": 2,
+    "CONFIGURED_LOCAL": 3,
+    "DOCUMENTED_SCOPE": 5
+  },
+  "verification": {
+    "rootBuild": "376pass0fail0skip +TypeScript+Vite; projection chunk579.41kB",
+    "affectedMergedBackend": "29pass0fail0skip,including actualPG and signedJWT/S3intake",
+    "probeFinal": "6pass0fail0skip,including actualPostgreSQL and subprocess drain",
+    "hostNextBuild": "passed after exact licensed stylesheet retention",
+    "hostChromium": "passed real hydration/navigation and negative CSP/fixture checks",
+    "fullBackendLintAndInspect": "passed",
+    "fullDependencyAudits": "0advisories both packages including dev",
+    "sboms": "npm-generated CycloneDX installed dependency snapshots,not complete image SBOMs"
+  },
+  "limits": [
+    "Original supplied triage is static and retains baseline verdicts separately from these post-fix engineering dispositions.",
+    "Counts overlap; no system-wide100percent/security-certification claim.",
+    "HostNode24 and installedChromium do not qualify pinnedNode22 or complete current images.",
+    "No full all-language/full-backend/all-image/hostedCI/native scientific/GPU/physical qualification run was performed for this patch.",
+    "No organization billing/security settings, live website, branch deletion, source licence or release tag was changed.",
+    "Shared Codex Security guidance/artifact references were unavailable; H3 received explicit policy/source review, focused dynamic validation and an independent engineering review,not a standard scan.",
+    "Initial H3 failures, test-only readonly NODE_ENV type error, first CSS-removal build failure and stale regex root-test failure are retained alongside successful corrections.",
+    "Stylesheet bytes match the original4.22.1 dependency tarball integrity; only CSS+MIT licence retained,not CLI JavaScript."
+  ],
+  "delivery": {
+    "pullRequest": 12,
+    "url": "https://github.com/orphicsystems/Orphic-Real-Time-System/pull/12",
+    "draft": true,
+    "observedBranchHead": "e2ee530c7b3ba05d4723a8a87f089cbd22a62c00",
+    "observedRemoteMain": "4a133552b945252aadbcaf14b80ee0ba8a6f916c",
+    "merged": false,
+    "exactHeadActions": "Two observed runs both startup_failure; no green hosted result claimed."
+  }
+}

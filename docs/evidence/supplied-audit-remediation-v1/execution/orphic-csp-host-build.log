@@ -1,0 +1,52 @@
+
+> huron-ledger@0.1.0 build
+> next build --turbopack
+
+   ▲ Next.js 15.5.28 (Turbopack)
+
+   Creating an optimized production build ...
+Error: Can't resolve 'shadcn/tailwind.css' in '/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app'
+    [2m[at finishWithoutResolve (/workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/enhanced-resolve/lib/Resolver.js:959:18)][0m
+    [2m[at /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/enhanced-resolve/lib/Resolver.js:1055:13][0m
+    [2m[at /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/enhanced-resolve/lib/Resolver.js:1139:5][0m
+    [2m[at eval (eval at create (/workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/tapable/lib/HookCodeFactory.js:31:10), <anonymous>:15:1)][0m
+    [2m[at /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/enhanced-resolve/lib/Resolver.js:1139:5][0m
+    [2m[at eval (eval at create (/workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/tapable/lib/HookCodeFactory.js:31:10), <anonymous>:27:1)][0m
+    [2m[at /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/enhanced-resolve/lib/DescriptionFilePlugin.js:94:43][0m
+    [2m[at /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/enhanced-resolve/lib/Resolver.js:1139:5][0m
+    [2m[at eval (eval at create (/workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/tapable/lib/HookCodeFactory.js:31:10), <anonymous>:15:1)][0m
+    [2m[at /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/enhanced-resolve/lib/Resolver.js:1139:5][0m {
+  details: "resolve 'shadcn/tailwind.css' in '/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app'\n" +
+    '  Parsed request is a module\n' +
+    '  using description file: /workspace/orphic-real-time-system/platform/industrial-data-platform/package.json (relative path: ./src/app)\n' +
+    '    resolve as module\n' +
+    "      /workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/node_modules doesn't exist or is not a directory\n" +
+    "      /workspace/orphic-real-time-system/platform/industrial-data-platform/src/node_modules doesn't exist or is not a directory\n" +
+    '      looking for modules in /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules\n' +
+    "        /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/shadcn doesn't exist\n" +
+    "      /workspace/orphic-real-time-system/platform/node_modules doesn't exist or is not a directory\n" +
+    '      looking for modules in /workspace/orphic-real-time-system/node_modules\n' +
+    "        /workspace/orphic-real-time-system/node_modules/shadcn doesn't exist\n" +
+    "      /workspace/node_modules doesn't exist or is not a directory\n" +
+    "      /node_modules doesn't exist or is not a directory\n" +
+    '      looking for modules in /opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules\n' +
+    "        /opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/shadcn doesn't exist"
+}
+ ✓ Finished writing to disk in 221ms
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./src/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /workspace/orphic-real-time-system/platform/industrial-data-platform/src/app/globals.css:1:1: Can't resolve 'shadcn/tailwind.css' in '/workspace/orphic-real-time-system/platform/industrial-data-platform/src/app'
+    at Input.error (node_modules/postcss/lib/input.js:135:16) [/workspace/orphic-real-time-system/platform/industrial-data-platform/.next/build/chunks/node_modules_fe693df6._.js:5030:22]
+    at Root.error (node_modules/postcss/lib/node.js:166:32) [/workspace/orphic-real-time-system/platform/industrial-data-platform/.next/build/chunks/node_modules_fe693df6._.js:1139:38]
+    [at Object.Once (/workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/@tailwindcss/postcss/dist/index.js:10:7013)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    at async LazyResult.runAsync (node_modules/postcss/lib/lazy-result.js:299:11) [/workspace/orphic-real-time-system/platform/industrial-data-platform/.next/build/chunks/node_modules_fe693df6._.js:6717:21]
+    at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34) [/workspace/orphic-real-time-system/platform/industrial-data-platform/.next/build/chunks/[root-of-the-server]__51225daf._.js:146:36]
+    at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23) [/workspace/orphic-real-time-system/platform/industrial-data-platform/.next/build/chunks/[root-of-the-server]__974941ed._.js:442:31]
+
+
+    at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34) [/workspace/orphic-real-time-system/platform/industrial-data-platform/.next/build/chunks/[root-of-the-server]__51225daf._.js:146:36])
+    at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23) [/workspace/orphic-real-time-system/platform/industrial-data-platform/.next/build/chunks/[root-of-the-server]__974941ed._.js:442:31])

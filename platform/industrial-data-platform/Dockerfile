@@ -24,6 +24,7 @@ RUN npm run build && node --import tsx scripts/prepare-pilot-standalone.ts
 FROM ${RUNTIME_IMAGE} AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \
+    PILOT_DEPLOYMENT=true \
     TSX_DISABLE_CACHE=1 \
     NEXT_TELEMETRY_DISABLED=1 \
     HOME=/tmp \

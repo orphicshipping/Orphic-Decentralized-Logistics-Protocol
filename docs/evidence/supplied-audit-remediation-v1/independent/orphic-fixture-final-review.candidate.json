@@ -1,0 +1,66 @@
+{
+  "repository": "/workspace/orphic-real-time-system",
+  "base": "4a133552b945252aadbcaf14b80ee0ba8a6f916c",
+  "tracked_diff_sha256": "a0f7b07114f41cd89e7dee454507a8ce8839797db95b0a5b9de6c5597b55c4d0",
+  "complete_candidate_patch_sha256": "25db1dd46b1309530a43eea7c81ae3056370052e38ba2989d7b2cca82af9d232",
+  "complete_candidate_patch_bytes": 12808,
+  "candidate_files": [
+    {
+      "path": "platform/industrial-data-platform/Dockerfile",
+      "sha256": "7cf9cf6c37651404655ecaf9f74a47d0191927f9f00406f2258bf7672a3fae3c",
+      "bytes": 1593
+    },
+    {
+      "path": "platform/industrial-data-platform/README.md",
+      "sha256": "4c0e47ec089c4dbb6b05e59eae0d2e5d6430180c39557704913437c5ff545097",
+      "bytes": 10875
+    },
+    {
+      "path": "platform/industrial-data-platform/SECURITY.md",
+      "sha256": "642a33f2949b171aba2305d6724073fef886e909920b37b999af9403d0491805",
+      "bytes": 972
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/api/[...path]/route.ts",
+      "sha256": "8c042f7eb76a1406e8ac504a9318d94fb329967c351426fee7a9f9c23fee5bcc",
+      "bytes": 701
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/desk/page.tsx",
+      "sha256": "fbead4906030ef7031a578a6c6249dd41c6ed9adfaf1146b5a40d1c5dc4adcb0",
+      "bytes": 409
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/path/page.tsx",
+      "sha256": "bc7783e0fd3250afc92cfb8d22f4a7bd2e36b10632fa40100a8904e51a9fbb17",
+      "bytes": 1786
+    },
+    {
+      "path": "platform/industrial-data-platform/src/app/retrieve/page.tsx",
+      "sha256": "ac73e17d0e94452dd907dab098fd030d5ecb0c001e15cd9590e906dba0c93330",
+      "bytes": 4011
+    },
+    {
+      "path": "platform/industrial-data-platform/src/foundation/desk.ts",
+      "sha256": "11f745aeda0b09364de2bc91ba562cf6f19fd40a2e08f80cfef34e16e781fa95",
+      "bytes": 1473
+    },
+    {
+      "path": "platform/industrial-data-platform/src/foundation/fixture-policy.ts",
+      "sha256": "ebc921be08f70f5129b4f455191264d6e05db9fdea3b23b7c6ff4b5665a1a656",
+      "bytes": 532
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/fixture-boundary.test.ts",
+      "sha256": "82656647e65f043ecd96c25b166331ae37c9a9a4365f7011cae7d1953692bb16",
+      "bytes": 3633
+    }
+  ],
+  "snapshot_git_status": " M platform/industrial-data-platform/Dockerfile\n M platform/industrial-data-platform/README.md\n M platform/industrial-data-platform/SECURITY.md\n M platform/industrial-data-platform/src/app/api/[...path]/route.ts\n M platform/industrial-data-platform/src/app/desk/page.tsx\n M platform/industrial-data-platform/src/app/path/page.tsx\n M platform/industrial-data-platform/src/app/retrieve/page.tsx\n M platform/industrial-data-platform/src/foundation/desk.ts\n?? platform/industrial-data-platform/src/foundation/fixture-policy.ts\n?? platform/industrial-data-platform/tests/fixture-boundary.test.ts\n",
+  "storage_note": "Shared artifact-storage.md unreadable via skills resource tool. No existing scan directory/IDs. Plain engineering report and raw verification artifacts retained at parent-requested /tmp prefix; no standard scan claim.",
+  "candidate_file_bytes_unchanged_at_review_end": true,
+  "head_at_review_end": "16812fd35a48c8c7659909ad7bacc9c9691798ba",
+  "git_status_at_review_end": " M package-lock.json\n M package.json\n",
+  "node_version": "v24.19.0",
+  "complete_candidate_patch_reconstructed_at_review_end": true
+}

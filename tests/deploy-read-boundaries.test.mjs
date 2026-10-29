@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import ts from 'typescript';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const gateway = read('deploy/twin/nginx.conf');
@@ -90,6 +92,21 @@ test('reviewer retains the deployed fixture fence and its sole database identity
   assert.match(reviewer, /^      PILOT_REVIEWER_DATABASE_URL_FILE: \/run\/secrets\/postgres_reviewer_url$/m);
   assert.match(reviewer, /^    secrets: \[postgres_reviewer_url\]$/m);
   assert.doesNotMatch(reviewer, /PILOT_OBJECT_|object_access_key|object_secret_key|postgres_api_url|postgres_admin_url|pilot-environment/);
-  assert.match(fixture, /if \(process\.env\.PILOT_DEPLOYMENT === "true"\) \{\s*return Response\.json\([\s\S]*?\{ status: 404 \}\)\s*\}/);
-  assert.ok(fixture.indexOf('PILOT_DEPLOYMENT') < fixture.indexOf('return handleRequest('));
+
+});
+
+// Root-only CI does not install backend dependencies. Execute the actual pure
+// policy declaration with the root TypeScript compiler, not a copied predicate.
+test('fixture application is fenced before dispatch and its policy requires explicit nonproduction opt-in',()=>{
+  assert.match(fixture,/if \(!fixtureDeskEnabled\(\)\) \{/);
+  assert.ok(fixture.indexOf('if (!fixtureDeskEnabled())')<fixture.indexOf('await context.params'));
+  const source=ts.createSourceFile('fixture-policy.ts',read('platform/industrial-data-platform/src/foundation/fixture-policy.ts'),ts.ScriptTarget.Latest,true);
+  const declaration=source.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='fixtureDeskEnabled');
+  assert.ok(declaration);
+  const code=ts.transpileModule(declaration.getText(source).replace(/^export\s+/,''),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
+  const enabled=vm.runInNewContext(`${code};fixtureDeskEnabled`,{process:{env:{}}});
+  const allowed=new Set(['development/undefined/true','development/false/true','test/undefined/true','test/false/true']);
+  for(const mode of [undefined,'production','development','test','invalid'])for(const pilot of [undefined,'false','true'])for(const optIn of [undefined,'false','true']){
+    assert.equal(enabled({NODE_ENV:mode,PILOT_DEPLOYMENT:pilot,ORPHIC_FIXTURE_API:optIn}),allowed.has(`${mode}/${pilot}/${optIn}`),`${mode}/${pilot}/${optIn}`);
+  }
 });
