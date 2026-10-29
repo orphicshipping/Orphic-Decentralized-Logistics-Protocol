@@ -12,6 +12,7 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rehearseImageAlerts, IMAGE_ALERT_RULE_ID } from './local-stack-rehearsal/image-alerts';
 import { rehearseAcquisition, ACQUISITION_REHEARSAL_PLAN_ID } from './local-stack-rehearsal/acquisition';
 import { rehearseCorridorWorkflow } from './local-stack-rehearsal/corridor';
 import { rehearseAdvancedMethods } from './local-stack-rehearsal/advanced-methods';
@@ -53,7 +54,7 @@ let directory = '', override = '', envFile = '', selectedCompose = composeFile, 
 const cancellation = new AbortController();
 const interpolationEnvironment: Record<string, string> = {};
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => cancellation.abort(new Error(`Rehearsal interrupted by ${signal}`)));
-const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/backup-recovery.ts', 'scripts/local-stack-rehearsal/owned-command.ts', 'scripts/local-stack-rehearsal/corridor.ts', 'scripts/local-stack-rehearsal/acquisition.ts', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
+const harnessFiles = ['scripts/rehearse-local-image-stack.ts', 'scripts/local-stack-rehearsal/identity-and-tls.mjs', 'scripts/local-stack-rehearsal/inspect-storage.mjs', 'scripts/local-stack-rehearsal/tsconfig.json', 'scripts/local-stack-rehearsal/advanced-methods.ts', 'scripts/local-stack-rehearsal/backup-recovery.ts', 'scripts/local-stack-rehearsal/owned-command.ts', 'scripts/local-stack-rehearsal/corridor.ts', 'scripts/local-stack-rehearsal/acquisition.ts', 'scripts/local-stack-rehearsal/image-alerts.ts', 'scripts/local-stack-rehearsal/image-alert-client.mjs', 'scripts/local-stack-rehearsal/browser-response-capture.ts', 'scripts/local-stack-rehearsal/browser-fetch-observer.js', 'scripts/local-stack-rehearsal/source-custody.ts', 'platform/industrial-data-platform/src/pilot/release-source.ts', 'platform/industrial-data-platform/src/pilot/release-artifacts.ts', 'platform/industrial-data-platform/src/pilot/local-docker.ts'];
 const initialHarnessHashes = Object.fromEntries(await Promise.all(harnessFiles.map(async file => [file, sha(await readFile(path.join(root, file)))])));
 let lock: LiveValue = null, imageLockSha256: string | null = null, configurationDigest: string | null = null, browserVersion: string | null = null;
 let sourceCustody: RehearsalSourceCustody | null = null;
@@ -146,7 +147,7 @@ try {
   const secrets = path.join(directory, 'secrets'), tls = path.join(directory, 'tls'), home = path.join(directory, 'browser-home'), mountedHelpers = path.join(directory, 'helpers'), mountedPostgres = path.join(directory, 'postgres');
   await Promise.all([mkdir(secrets, { mode: 0o700 }), mkdir(tls, { mode: 0o700 }), mkdir(home, { mode: 0o700 }), mkdir(mountedHelpers, { mode: 0o755 }), mkdir(mountedPostgres, { mode: 0o755 })]);
   await chmod(mountedHelpers, 0o755); await chmod(mountedPostgres, 0o755);
-  for (const name of ['identity-and-tls.mjs', 'inspect-storage.mjs']) { await writeFile(path.join(mountedHelpers, name), await readFile(path.join(helpers, name)), { mode: 0o444 }); await chmod(path.join(mountedHelpers, name), 0o444); }
+  for (const name of ['identity-and-tls.mjs', 'inspect-storage.mjs', 'image-alert-client.mjs']) { await writeFile(path.join(mountedHelpers, name), await readFile(path.join(helpers, name)), { mode: 0o444 }); await chmod(path.join(mountedHelpers, name), 0o444); }
   const bindSourceHashes: Record<string, string> = {};
   for (const name of ['010-runtime-roles.sh', 'healthcheck.sh']) { const bytes = await readFile(path.join(backend, 'deploy/pilot/postgres', name)); bindSourceHashes[name] = sha(bytes); await writeFile(path.join(mountedPostgres, name), bytes, { mode: 0o555 }); await chmod(path.join(mountedPostgres, name), 0o555); }
   evidence.postgresBindSourceHashes = bindSourceHashes;
@@ -178,6 +179,15 @@ try {
     const body = [JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'synthetic-local-1' }), JSON.stringify(claims)].map(value => Buffer.from(value).toString('base64url')).join('.');
     return `${body}.${sign('RSA-SHA256', Buffer.from(body), pair.privateKey).toString('base64url')}`;
   };
+  const issueAlertToken = (actor: 'controller' | 'receiver' | 'foreign') => {
+    const issuedAt = Math.floor(Date.now() / 1000), controller = actor === 'controller';
+    const claims = { iss: `${origin}/oidc`, aud: 'orphic-local-pilot', sub: `synthetic-image-alert-${actor}`, tenant_id: actor === 'foreign' ? 'foreign-tenant' : 'pilot-huron-south',
+      client_id: controller ? 'image-alert-controller' : 'image-alert-receiver', alert_rule: IMAGE_ALERT_RULE_ID,
+      roles: controller ? ['pilot:alerts-run', 'pilot:alerts-ingest', 'pilot:observation-read'] : ['pilot:alerts-ack'], iat: issuedAt, exp: issuedAt + 900 };
+    const body = [JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: 'synthetic-local-1' }), JSON.stringify(claims)].map(value => Buffer.from(value).toString('base64url')).join('.');
+    return `${body}.${sign('RSA-SHA256', Buffer.from(body), pair.privateKey).toString('base64url')}`;
+  };
+  for (const actor of ['controller', 'receiver', 'foreign'] as const) await putSecret(`image_alert_${actor}_token`, issueAlertToken(actor));
   await putSecret('workflow_controller_token', issueControllerToken('workflow-controller'));
   await putSecret('acquisition_controller_token', issueControllerToken('acquisition-controller'));
   await chmod(path.join(tls, 'signing-key.pem'), 0o444);
@@ -208,7 +218,7 @@ try {
   serviceOverrides['twin-auth'].command = [...originalConfiguration.services['twin-auth'].command, '--provider-ca-file=/local-trust/ca.pem'];
   evidence.resolvedBaseComposeSha256 = sha(originalResolved);
   serviceOverrides['local-fixture'] = { image: lock.images.node, command: ['node', '/local/identity-and-tls.mjs'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only', LOCAL_TLS_PORT: String(port), LOCAL_PUBLIC_ORIGIN: origin }, volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, { type: 'bind', source: tls, target: '/local-tls', read_only: true }], secrets: ['twin_oidc_client_secret'], networks: { edge: { aliases: ['orphic-stack.test'] } }, ports: [`127.0.0.1:${port}:${port}`], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
-  serviceOverrides['local-inspect'] = { image: lock.images.node, profiles: ['local-inspection'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only' }, command: ['node', '/local/inspect-storage.mjs'], volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, 'pilot-journal:/journal:ro'], secrets: ['postgres_admin_url', 'object_access_key', 'object_secret_key', 'object_encryption_key'], networks: ['backend'], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
+  serviceOverrides['local-inspect'] = { image: lock.images.node, profiles: ['local-inspection'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only' }, command: ['node', '/local/inspect-storage.mjs'], volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, 'pilot-journal:/journal:ro'], secrets: ['postgres_admin_url', 'object_access_key', 'object_secret_key', 'object_encryption_key', 'image_alert_controller_token', 'image_alert_receiver_token', 'image_alert_foreign_token'], networks: ['backend'], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
   const lines = [`name: ${project}`, 'services:'];
   for (const [name, body] of Object.entries(serviceOverrides)) { lines.push(`  ${name}:`); for (const [key, value] of Object.entries(body)) lines.push(`    ${key}: ${JSON.stringify(value)}`); if (['app', 'reviewer', 'twin'].includes(name)) lines.push('    ports: !override []'); }
   lines.push('  minio:', '    ports: !override []', 'secrets:'); for (const name of secretNames) lines.push(`  ${name}:`, `    file: ${JSON.stringify(path.join(secrets, name))}`);
@@ -398,6 +408,15 @@ process.kill(matches[0],'SIGKILL');`;
   };
   evidence.acquisitionWorkflow = await rehearseAcquisition({ sourceCustody, page, originalResponseJson, images: lock.images, catalog, registered: installed.registered, stage, command: run, browserFetch, waitFor, check, startController: () => startScopedController('acquisition-controller'), inspectStorage: async (id, refs) => JSON.parse(await compose(['run', '--rm', '--no-deps', 'local-inspect', 'node', '--import', 'tsx', '/local/inspect-storage.mjs', id, JSON.stringify(refs)])) });
   evidence.corridorWorkflow = await rehearseCorridorWorkflow({ sourceCustody, page, originalResponseJson, images: lock.images, catalog, registered: installed.registered, stage, command: run, browserFetch, waitFor, check, startController: () => startScopedController('workflow-controller') });
+  // Refresh private service files after the scientific workloads; token age
+  // remains bounded by the application's normal verifier. No JWT goes to UI.
+  for (const actor of ['controller', 'receiver', 'foreign'] as const) { const name = `image_alert_${actor}_token`; await chmod(path.join(secrets, name), 0o600); await putSecret(name, issueAlertToken(actor)); }
+  evidence.alertWorkflow = await rehearseImageAlerts({ sourceCustody, apiImage: lock.images.app, stage, browserFetch, check, serviceCall: async (actor, body) => {
+    const file = path.join(mountedHelpers, 'image-alert-request.json');
+    await rm(file, { force: true }); await writeFile(file, JSON.stringify(body), { flag: 'wx', mode: 0o444 }); await chmod(file, 0o444);
+    try { return JSON.parse(await compose(['run', '--rm', '--no-deps', '-T', 'local-inspect', 'node', '/local/image-alert-client.mjs', actor, '/local/image-alert-request.json'])); }
+    finally { await rm(file, { force: true }); }
+  } });
   // Backup is meaningful only after every executed result has reached the one
   // durable publisher; a successful child state alone does not establish this.
   await waitFor('all actual result publications before recovery', async () => (await sql("SELECT json_build_object('n',count(*)) FROM scale_runtime.compute_outbox WHERE published_at IS NULL")).n === 0);

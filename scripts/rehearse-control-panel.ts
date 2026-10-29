@@ -50,7 +50,7 @@ const sha = (value: Uint8Array | string) => createHash('sha256').update(value).d
 const sourceFiles = ['src/core/engine.ts','src/controlPanel/main.ts','src/controlPanel/model.ts','src/controlPanel/api.ts','src/controlPanel/embedded.ts','src/controlPanel/panel.css','src/instrumentWorkbench/model.ts','src/instrumentWorkbench/main.ts','index.html','twin.html','scripts/rehearse-control-panel.ts',
   ...['src/pilot/surface-read.ts','src/pilot/read-policy.ts','src/governance/surface-schema.ts','src/scaling/postgres.ts','src/app/api/pilot/read/route.ts','src/app/api/pilot/review/read/route.ts','src/app/api/pilot/mcp/route.ts',
     'src/app/api/pilot/observations/route.ts','src/pilot/read-denial.ts','src/governance/read-denial-schema.ts','src/governance/observation-read-schema.ts','src/pilot/auth.ts','src/pilot/strict-json.ts','src/pilot/node-kernel-process.ts','src/pilot/process-guardian.ts','native/process-guardian.c','native/build-process-guardian.sh'].map(file=>`platform/industrial-data-platform/${file}`),
-  ...(unified?['scripts/local-stack-rehearsal/unified-compute.ts','scripts/local-stack-rehearsal/host-kernel.ts','platform/industrial-data-platform/tests/fixtures/native-capability.ts','platform/industrial-data-platform/tests/product-test-fixture.ts','platform/industrial-data-platform/scripts/run-pilot-worker.ts','platform/industrial-data-platform/scripts/run-outbox-publisher.ts']:[])];
+  ...(unified?['scripts/local-stack-rehearsal/unified-compute.ts','scripts/local-stack-rehearsal/alerts.ts','scripts/local-stack-rehearsal/host-kernel.ts','platform/industrial-data-platform/tests/fixtures/native-capability.ts','platform/industrial-data-platform/tests/product-test-fixture.ts','platform/industrial-data-platform/scripts/run-pilot-worker.ts','platform/industrial-data-platform/scripts/run-outbox-publisher.ts']:[])];
 const sourceHashes = Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, sha(await readFile(path.join(root,file)))])));
 let delayedCatalog: { reached: () => void; wait: Promise<void> } | null = null;
 let delayedRead: { reached: () => void; wait: Promise<void>; completed: () => void } | null = null;
@@ -61,7 +61,7 @@ let responseCapture: Awaited<ReturnType<typeof installBrowserResponseCapture>> |
 let originalResponseCapture: ReturnType<Awaited<ReturnType<typeof installBrowserResponseCapture>>['metadata']> | null = null;
 try {
   await withProductFixture(database!, endpoint!, async fixture => {
-    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:observation-read','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack','pilot:export',...(unified?['pilot:workflow-read','pilot:workflow-manage','pilot:workflow-start']:[])];
+    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:observation-read','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack','pilot:export',...(unified?['pilot:workflow-read','pilot:workflow-manage','pilot:workflow-start','pilot:alerts-manage','pilot:alerts-read']:[])];
     const operator = await fixture.sign('browser-operator', roles);
     const reviewer = await fixture.sign('browser-reviewer', ['pilot:review','pilot:export']);
     const noRole = await fixture.sign('browser-operator', []);

@@ -21,7 +21,7 @@ const codes = new Map();
 const issued = new Map();
 let nextNonceMismatch = false;
 const counters = { discovery: 0, jwks: 0, authorize: 0, token: 0, userinfo: 0, proxied: 0, mismatchedNonceTokens: 0 };
-const roles = ['pilot:compute-read', 'pilot:compute', 'pilot:observation-retain', 'pilot:observation-read', 'pilot:state-read', 'pilot:state-write', 'pilot:package-write', 'pilot:package-govern', 'pilot:package-read', 'pilot:package-ack', 'pilot:export', 'pilot:review', 'pilot:agent-read', 'pilot:twin-read', 'pilot:workflow-manage', 'pilot:workflow-start', 'pilot:workflow-read', 'pilot:acquisition-manage', 'pilot:acquisition-read'];
+const roles = ['pilot:compute-read', 'pilot:compute', 'pilot:observation-retain', 'pilot:observation-read', 'pilot:state-read', 'pilot:state-write', 'pilot:package-write', 'pilot:package-govern', 'pilot:package-read', 'pilot:package-ack', 'pilot:export', 'pilot:review', 'pilot:agent-read', 'pilot:twin-read', 'pilot:workflow-manage', 'pilot:workflow-start', 'pilot:workflow-read', 'pilot:acquisition-manage', 'pilot:acquisition-read', 'pilot:alerts-manage', 'pilot:alerts-read'];
 const subject = 'local-stack-operator';
 const user = { sub: subject, email: 'operator@synthetic.orphic.test', email_verified: true, preferred_username: subject, name: 'Synthetic local stack operator', tenant_id: 'pilot-huron-south', roles };
 function json(res, code, value) { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(value)); }

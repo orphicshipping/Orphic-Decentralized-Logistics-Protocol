@@ -1,3 +1,6 @@
+import { POLYMER_TRANSFER_TRANSFORMATIONS, assessPolymerTransfer } from "../logistics/polymer-transfer"
+import { OVERSIZE_DOSSIER_TRANSFORMATIONS, assessOversizeDossier } from "../logistics/oversize-dossier"
+import { PHYSICAL_ECONOMY_TRANSFORMATIONS, assessPhysicalEconomy } from "../logistics/physical-economy"
 import { canonical, FoundationError } from "../foundation/canonical"
 import { assessSupplyChainRisk } from "../logistics/donor-risk"
 import { assessFleetDispatch } from "../logistics/fleet-dispatch"
@@ -69,6 +72,10 @@ import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientif
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...POLYMER_TRANSFER_TRANSFORMATIONS,
+  ...OVERSIZE_DOSSIER_TRANSFORMATIONS,
+  ...PHYSICAL_ECONOMY_TRANSFORMATIONS,
+
   ...MATERIAL_GENEALOGY_TRANSFORMATIONS,
   ...SUPPLIER_DOSSIER_TRANSFORMATIONS,
   ...EQUIPMENT_REVIEW_TRANSFORMATIONS,
@@ -228,7 +235,10 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
     throw new FoundationError("compute-tenant", "The operational request must match the authenticated or leased tenant.", 403)
   }
   let value: unknown
-  if (id === "logistics.shipment-exception") value = assessShipmentException(payload)
+  if (id === "logistics.polymer-transfer") value = assessPolymerTransfer(payload)
+  else if (id === "logistics.oversize-dossier") value = assessOversizeDossier(payload)
+  else if (id === "logistics.physical-economy") value = assessPhysicalEconomy(payload)
+  else if (id === "logistics.shipment-exception") value = assessShipmentException(payload)
   else if (id === "logistics.material-genealogy") value = assessMaterialGenealogy(payload)
   else if (id === "logistics.supplier-dossier") value = assessSupplierDossier(payload)
   else if (id === "logistics.equipment-review") value = assessEquipmentReview(payload)

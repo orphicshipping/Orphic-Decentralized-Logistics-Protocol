@@ -46,7 +46,7 @@ const startedAt = new Date().toISOString()
 write("invocation.json", { contract: "orphic.unified-host-invocation.v1", sourceCommit: source.commit, startedAt, target, backendNode: process.version,
   scope: "An invocation is not a passing result. Qualification requires a complete successful series.json and its bound receipts." })
 let expected: AcceptanceExpectation | null = null, failure: string | null = null, summary: unknown = null
-const env: NodeJS.ProcessEnv = { ...process.env, NODE_DISABLE_COLORS: "1", ORPHIC_NATIVE_TEST: "true", ORPHIC_CAPABILITY_NATIVE_TEST: "true", ORPHIC_ACQUISITION_TEST: "true", ORPHIC_WORKFLOW_TEST: "true", ORPHIC_COMPUTE_ATTEMPT_TEST: "true", ORPHIC_CORRIDOR_STORE_TEST: "true", ORPHIC_PROBE_PG_TEST: "true", ORPHIC_PUBLIC_SOURCE_INTEGRATION_TEST: "true", ORPHIC_RESIN_INTEGRATION_TEST: "true", ORPHIC_MOLDING_INTEGRATION_TEST: "true", ORPHIC_DOCUMENTED_GAPS_TEST: "true" }
+const env: NodeJS.ProcessEnv = { ...process.env, NODE_DISABLE_COLORS: "1", ORPHIC_NATIVE_TEST: "true", ORPHIC_CAPABILITY_NATIVE_TEST: "true", ORPHIC_ACQUISITION_TEST: "true", ORPHIC_WORKFLOW_TEST: "true", ORPHIC_COMPUTE_ATTEMPT_TEST: "true", ORPHIC_CORRIDOR_STORE_TEST: "true", ORPHIC_PROBE_PG_TEST: "true", ORPHIC_PUBLIC_SOURCE_INTEGRATION_TEST: "true", ORPHIC_RESIN_INTEGRATION_TEST: "true", ORPHIC_MOLDING_INTEGRATION_TEST: "true", ORPHIC_DOCUMENTED_GAPS_TEST: "true", ORPHIC_ALERT_TEST: "true", ORPHIC_ALERT_RECOVERY_TEST: "true" }
 delete env.ORPHIC_ACQUISITION_FAST_CHECK; delete env.ORPHIC_WORKFLOW_FAST_CHECK
 delete env.PILOT_CATALOG_PUBLIC_DOCKER; delete env.PILOT_ENCRYPTED_RESTORE_DOCKER
 delete env.CLOSURE_PRODUCT_HTTP

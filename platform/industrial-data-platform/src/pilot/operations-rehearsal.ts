@@ -1,3 +1,4 @@
+import { domainExtensionsRehearsalCases } from "./domain-extensions-rehearsal"
 import type { BookingHandoffRequest } from "../logistics/booking-handoff"
 import type { SupplyChainRiskRequest } from "../logistics/donor-risk"
 import type { FleetDispatchRequest } from "../logistics/fleet-dispatch"
@@ -50,6 +51,7 @@ const AT = "2026-10-27T12:00:00.000Z"
 /** Synthetic planning-only inputs; fresh objects and content-bound deterministic payloads on every call. */
 export function operationsRehearsalCases(): PilotRehearsalCase[] {
   return [
+    ...domainExtensionsRehearsalCases(),
     ...industrialEvidenceRehearsalCases(),
     ...actionReconciliationRehearsalCases(),
     ...calibratedWindowRehearsalCases(),

@@ -25,7 +25,7 @@ export async function verifyProductFixtureRemoved(database: string, endpoint: st
 }
 export type ProductFixture = {
   owner: PostgresComputeStore; worker: PostgresComputeStore; bucket: string;
-  sign(subject: string, roles: string[], tenant?: string, scope?: { client_id: string; workflow_plan: string }): Promise<string>;
+  sign(subject: string, roles: string[], tenant?: string, scope?: { client_id: string; workflow_plan?: string; alert_rule?: string }): Promise<string>;
   invoke(handler: Handler, request: Request, reviewer?: boolean): Promise<Response>;
 }
 

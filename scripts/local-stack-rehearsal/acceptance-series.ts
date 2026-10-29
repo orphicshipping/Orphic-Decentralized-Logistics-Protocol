@@ -7,10 +7,10 @@ export type AcceptanceExpectation = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Witness = any;
 const runtimes = ["julia", "node", "python", "rust"];
-const requiredSources = ["src/core/engine.ts", "scripts/rehearse-control-panel.ts", "scripts/local-stack-rehearsal/unified-compute.ts", "scripts/local-stack-rehearsal/host-kernel.ts",
+const requiredSources = ["src/core/engine.ts", "scripts/rehearse-control-panel.ts", "scripts/local-stack-rehearsal/unified-compute.ts", "scripts/local-stack-rehearsal/alerts.ts", "scripts/local-stack-rehearsal/host-kernel.ts",
   "platform/industrial-data-platform/scripts/run-pilot-worker.ts", "platform/industrial-data-platform/scripts/run-outbox-publisher.ts"];
 
-export const UNIFIED_JOB_COUNT = 24;
+export const UNIFIED_JOB_COUNT = 27;
 
 /** A single retry, missing worker, source/build drift or reused fixture breaks
  * this series. No caller can turn ten unrelated green summaries into a pass. */
@@ -35,7 +35,7 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
   assert.equal(c.jobs.length, UNIFIED_JOB_COUNT - 1); assert.equal(c.allJobIds.length, UNIFIED_JOB_COUNT); assert.equal(new Set(c.allJobIds).size, UNIFIED_JOB_COUNT);
   assert.equal(new Set(c.jobs.map((job: Witness) => job.jobId)).size, UNIFIED_JOB_COUNT - 1);
   const observed: Record<string, number> = {};
-  const runtimeByMethod: Record<string, string> = { "adapter.stac.pydantic": "python", "spatial.rtree": "rust", "projection.corridor-delay.julia": "julia", "uncertainty.covariance-propagate": "node", "uncertainty.covariance-propagate.julia": "julia", "logistics.molding-readiness": "node", "routing.vehicle-routing": "node", "simulation.finite-game": "node", "simulation.policy-replay": "node", "logistics.economic-scenario": "node", "logistics.shipment-state": "node", "logistics.financial-reconciliation": "node", "logistics.shipment-exception": "node", "logistics.shipment-exception-evaluation": "node", "logistics.material-genealogy": "node", "logistics.supplier-dossier": "node", "logistics.equipment-review": "node", "logistics.action-reconciliation": "node", "measurement.calibrated-window": "node", "instrumentation.investigate": "node" };
+  const runtimeByMethod: Record<string, string> = { "adapter.stac.pydantic": "python", "spatial.rtree": "rust", "projection.corridor-delay.julia": "julia", "uncertainty.covariance-propagate": "node", "uncertainty.covariance-propagate.julia": "julia", "logistics.molding-readiness": "node", "routing.vehicle-routing": "node", "simulation.finite-game": "node", "simulation.policy-replay": "node", "logistics.economic-scenario": "node", "logistics.shipment-state": "node", "logistics.financial-reconciliation": "node", "logistics.shipment-exception": "node", "logistics.shipment-exception-evaluation": "node", "logistics.material-genealogy": "node", "logistics.supplier-dossier": "node", "logistics.equipment-review": "node", "logistics.action-reconciliation": "node", "measurement.calibrated-window": "node", "logistics.polymer-transfer": "node", "logistics.oversize-dossier": "node", "logistics.physical-economy": "node", "instrumentation.investigate": "node" };
   for (const job of c.jobs) {
     assert.ok(c.allJobIds.includes(job.jobId)); assert.equal(job.attempts, 1); assert.equal(job.admission, "UNADMITTED");
     assert.match(job.inputDigest, /^[a-f0-9]{64}$/); assert.match(job.outputDigest, /^[a-f0-9]{64}$/); assert.match(job.resultDigest, /^[a-f0-9]{64}$/);
@@ -44,8 +44,9 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
     observed[job.method] = (observed[job.method] ?? 0) + 1;
   }
   assert.deepEqual(observed, { "adapter.stac.pydantic": 1, "spatial.rtree": 2, "projection.corridor-delay.julia": 2, "uncertainty.covariance-propagate": 1,
-    "uncertainty.covariance-propagate.julia": 1, "logistics.molding-readiness": 1, "routing.vehicle-routing": 2, "simulation.finite-game": 1, "simulation.policy-replay": 1, "logistics.economic-scenario": 1, "logistics.shipment-state": 1, "logistics.financial-reconciliation": 1, "logistics.shipment-exception": 1, "logistics.shipment-exception-evaluation": 1, "logistics.material-genealogy": 1, "logistics.supplier-dossier": 1, "logistics.equipment-review": 1, "logistics.action-reconciliation": 1, "measurement.calibrated-window": 1, "instrumentation.investigate": 1 });
-  assert.deepEqual(c.documented.methods, ["logistics.action-reconciliation", "logistics.equipment-review", "logistics.material-genealogy", "logistics.shipment-exception", "logistics.shipment-exception-evaluation", "logistics.supplier-dossier", "measurement.calibrated-window"]);
+    "uncertainty.covariance-propagate.julia": 1, "logistics.molding-readiness": 1, "routing.vehicle-routing": 2, "simulation.finite-game": 1, "simulation.policy-replay": 1, "logistics.economic-scenario": 1, "logistics.shipment-state": 1, "logistics.financial-reconciliation": 1, "logistics.shipment-exception": 1, "logistics.shipment-exception-evaluation": 1, "logistics.material-genealogy": 1, "logistics.supplier-dossier": 1, "logistics.equipment-review": 1, "logistics.action-reconciliation": 1, "measurement.calibrated-window": 1, "logistics.polymer-transfer": 1, "logistics.oversize-dossier": 1, "logistics.physical-economy": 1, "instrumentation.investigate": 1 });
+  assert.deepEqual(c.documented.methods, ["logistics.action-reconciliation", "logistics.equipment-review", "logistics.material-genealogy", "logistics.oversize-dossier", "logistics.physical-economy", "logistics.polymer-transfer", "logistics.shipment-exception", "logistics.shipment-exception-evaluation", "logistics.supplier-dossier", "measurement.calibrated-window"]);
+  assert.deepEqual(c.alerts, { ruleId: "acceptance-temperature", revisions: 2, retainedSamples: 2, duplicateIngestDeduplicated: true, independentAckVerified: true, acknowledgedDeliveries: 2, pendingDeliveries: 0, forgedAndForeignAcksRefused: true, partialHeld: true, cursor: 2, physicalActionAuthorized: false });
   assert.equal(c.documented.dispositionAndCorrectionRetained, true); assert.equal(c.documented.refusedInvestigationPrefixRetained, true);
   assert.equal(c.covariance.exactReceiptEquality, true); assert.notEqual(c.covariance.nodeJob, c.covariance.juliaJob);
   assert.ok(c.allJobIds.includes(c.covariance.nodeJob) && c.allJobIds.includes(c.covariance.juliaJob));

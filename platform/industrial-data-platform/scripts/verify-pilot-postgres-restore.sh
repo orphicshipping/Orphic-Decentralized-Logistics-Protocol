@@ -8,16 +8,18 @@ mapfile -t catalog_binding < <(cd "${repo_root}" && node --import tsx --input-ty
 const { createHash } = require("node:crypto")
 const { scalingTransformationCatalog } = require("./src/scaling/catalog.ts")
 const { SCALE_SCHEMA_VERSION } = require("./src/scaling/postgres.ts")
+const { SCALE_SCHEMA_TABLES } = require("./src/scaling/schema-inventory.ts")
 const identities = scalingTransformationCatalog(process.cwd()).map(({id, version}) => ({id, version}))
   .sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : a.version < b.version ? -1 : a.version > b.version ? 1 : 0)
 if (!/^[0-9]{4}$/.test(SCALE_SCHEMA_VERSION) || identities.length === 0 || identities.length > 10000
   || identities.some(({id,version}) => !/^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$/.test(id) || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(version))
+  || SCALE_SCHEMA_TABLES.some(name => !/^[a-z_][a-z0-9_]*$/.test(name))
   || new Set(identities.map(({id,version}) => id+"\0"+version)).size !== identities.length) throw new Error("Unsafe or duplicate recovery catalog identities.")
 process.stdout.write(SCALE_SCHEMA_VERSION+"\n"+createHash("sha256").update(JSON.stringify(identities)).digest("hex")+"\n"
-  +identities.map(({id,version}) => "('"+id+"','"+version+"')").join(",")+"\n")
+  +identities.map(({id,version}) => "('"+id+"','"+version+"')").join(",")+"\n"+SCALE_SCHEMA_TABLES.map(name => "('"+name+"')").join(",")+"\n")
 NODE
 )
-if [[ "${#catalog_binding[@]}" -ne 3 || ! "${catalog_binding[0]}" =~ ^[0-9]{4}$ || ! "${catalog_binding[1]}" =~ ^[0-9a-f]{64}$ || -z "${catalog_binding[2]}" ]]; then
+if [[ "${#catalog_binding[@]}" -ne 4 || ! "${catalog_binding[0]}" =~ ^[0-9]{4}$ || ! "${catalog_binding[1]}" =~ ^[0-9a-f]{64}$ || -z "${catalog_binding[2]}" || -z "${catalog_binding[3]}" ]]; then
   printf 'Cannot bind restore validation to the current catalog.\n' >&2
   exit 1
 fi
@@ -27,8 +29,11 @@ validation_sql() {
 BEGIN;
 CREATE TEMP TABLE restore_expected_contract(contract_id text, contract_version text, PRIMARY KEY(contract_id,contract_version)) ON COMMIT DROP;
 INSERT INTO restore_expected_contract VALUES ${catalog_binding[2]};
+CREATE TEMP TABLE restore_expected_table(table_name text PRIMARY KEY) ON COMMIT DROP;
+INSERT INTO restore_expected_table VALUES ${catalog_binding[3]};
 CREATE TEMP TABLE restore_expected_capability(role_name text, signature text, PRIMARY KEY(role_name,signature)) ON COMMIT DROP;
 INSERT INTO restore_expected_capability VALUES
+ ('pilot_api','scale_runtime.api_alert_control_v1(text,text,text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_workflow_control_v1(text,text,text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_acquisition_control_v1(text,text,text,text,jsonb)'),
  ('pilot_api','scale_runtime.api_append_temporal_claim_v1(text,text,jsonb)'),
@@ -68,10 +73,16 @@ DECLARE
   checked_roles text[] := ARRAY['pilot_api','pilot_reviewer','pilot_metrics'];
 BEGIN
  IF (SELECT max(version) FROM scale_runtime.schema_version) IS DISTINCT FROM '${catalog_binding[0]}'
-   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') <> 35
+   OR (SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime') <> (SELECT count(*) FROM restore_expected_table)
+   OR EXISTS(SELECT 1 FROM restore_expected_table e LEFT JOIN pg_class c ON c.oid=to_regclass('scale_runtime.'||e.table_name) WHERE c.oid IS NULL OR c.relkind<>'r')
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.tenant_quota)
    OR NOT EXISTS(SELECT 1 FROM scale_runtime.audit_log)
  THEN RAISE EXCEPTION 'Restore schema, tables, tenant or audit seed validation failed.'; END IF;
+ IF EXISTS(SELECT 1 FROM unnest(ARRAY['alert_rule_revision','alert_occurrence','alert_delivery','alert_delivery_event']) expected(table_name)
+   LEFT JOIN pg_class c ON c.oid=to_regclass('scale_runtime.'||expected.table_name)
+   WHERE c.oid IS NULL OR c.relkind<>'r' OR NOT c.relrowsecurity
+     OR EXISTS(SELECT 1 FROM pg_policy p WHERE p.polrelid=c.oid))
+ THEN RAISE EXCEPTION 'Restore alert identities or deny-all direct-row boundary differ from the alert contract.'; END IF;
  IF EXISTS(SELECT 1 FROM unnest(ARRAY['workflow_definition_revision','workflow_run','workflow_step','workflow_occurrence']) expected(table_name)
    LEFT JOIN pg_class c ON c.oid=to_regclass('scale_runtime.'||expected.table_name)
    WHERE c.oid IS NULL OR c.relkind<>'r' OR NOT c.relrowsecurity

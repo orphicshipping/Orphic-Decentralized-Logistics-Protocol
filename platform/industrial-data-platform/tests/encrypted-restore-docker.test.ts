@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../src/scaling/schema-inventory"
 import assert from "node:assert/strict"
 import { execFileSync, spawnSync } from "node:child_process"
 import { randomBytes, randomUUID } from "node:crypto"
@@ -24,7 +25,7 @@ const DOCKER_SOCKET = "unix:///var/run/docker.sock"
 const enabled = process.env.PILOT_ENCRYPTED_RESTORE_DOCKER === "true"
 const dockerEnvironment = { ...process.env }
 for (const key of ["DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH"]) delete dockerEnvironment[key]
-const BOUND_FILES = ["scripts/bind-restore-release.ts", "src/pilot/restore-release-custody.ts", "scripts/pilot-backup.sh", "scripts/pilot-compose.ts", "scripts/pilot-compose-common.sh", "src/pilot/release-lock-file.ts", "src/pilot/release-launch.ts", "src/pilot/release-inventory.ts", "src/pilot/release-image-map.ts", "src/pilot/release-source.ts", "src/pilot/release-readiness.ts", "src/pilot/local-docker.ts", "tests/current-release-docker-fixture.ts", "scripts/pilot-restore-rehearsal.sh", "scripts/verify-pilot-postgres-restore.sh", "scripts/pilot-backup-manifest.ts", "scripts/pilot-recovery-receipt.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/foundation/canonical.ts", "src/scaling/catalog.ts", "src/scaling/postgres.ts", "src/scaling/attempt-schema.ts", "src/scaling/attempt-history.ts", "src/governance/surface-schema.ts", "src/governance/observation-read-schema.ts", "src/governance/read-denial-schema.ts", "src/pilot/review-state-sql.ts", "src/products/schema.ts", "src/state/temporal-schema.ts", "tests/encrypted-restore-gate.test.ts", "tests/encrypted-restore-docker.test.ts"]
+const BOUND_FILES = ["scripts/pilot-alert-evidence.ts", "src/pilot/alert-evidence-recovery.ts", "src/pilot/alert-recovery.ts", "tests/alert-recovery.test.ts", "scripts/bind-restore-release.ts", "src/pilot/restore-release-custody.ts", "scripts/pilot-backup.sh", "scripts/pilot-compose.ts", "scripts/pilot-compose-common.sh", "src/pilot/release-lock-file.ts", "src/pilot/release-launch.ts", "src/pilot/release-inventory.ts", "src/pilot/release-image-map.ts", "src/pilot/release-source.ts", "src/pilot/release-readiness.ts", "src/pilot/local-docker.ts", "tests/current-release-docker-fixture.ts", "scripts/pilot-restore-rehearsal.sh", "scripts/verify-pilot-postgres-restore.sh", "scripts/pilot-backup-manifest.ts", "scripts/pilot-recovery-receipt.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/foundation/canonical.ts", "src/scaling/catalog.ts", "src/scaling/postgres.ts", "src/scaling/schema-inventory.ts", "src/pilot/alert-schema.ts", "src/scaling/attempt-schema.ts", "src/scaling/attempt-history.ts", "src/governance/surface-schema.ts", "src/governance/observation-read-schema.ts", "src/governance/read-denial-schema.ts", "src/pilot/review-state-sql.ts", "src/products/schema.ts", "src/state/temporal-schema.ts", "tests/encrypted-restore-gate.test.ts", "tests/encrypted-restore-docker.test.ts"]
 
 function docker(args: string[], input?: string | Buffer): string {
   return execFileSync("docker", ["--host", DOCKER_SOCKET, ...args], { env: dockerEnvironment, input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], maxBuffer: 16 * 1024 * 1024 })
@@ -228,7 +229,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       dumpSource()
       sourceSql("CHECKPOINT;")
       const checkpoints = [JSON.parse(sourceSql(checkpointSql))]
-      assert.equal(checkpoints[0].contract, "pilot.backup-checkpoint.v4")
+      assert.equal(checkpoints[0].contract, "pilot.backup-checkpoint.v5")
       assert.equal(checkpoints[0].schemaVersion, SCALE_SCHEMA_VERSION)
       assert.equal(checkpoints[0].succeededJobs, 1); assert.equal(checkpoints[0].attemptEventCount, 2)
       fs.writeFileSync(path.join(root, "postgres.dump"), dumpSource())
@@ -271,7 +272,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       assert.equal(receipt.databaseValidation.apiReviewerAclPreflight, "passed"); assert.equal(receipt.databaseValidation.metricsAclPreflight, "passed")
       assert.equal(receipt.objectFiles, 2); assert.equal(receipt.journalEntries, 1)
       assert.equal(receipt.computeResults, 1); assert.equal(receipt.computeResultObjectsVerified, true)
-      assert.equal(receipt.postgresTables, 35, "The current schema has exactly 35 retained tables.")
+      assert.equal(receipt.postgresTables, SCALE_SCHEMA_TABLE_COUNT, "The restored schema must contain every exact current table.")
       const recovered = new PilotObjectStore({ ...config, provider: "r2", bucket: targetBucket, encryptionKey, kmsKeyId: null })
       assert.deepEqual(await recovered.getJson(tenant, "observations/synthetic.json"), retainedValue)
       assert.deepEqual(await recovered.getJson(tenant, resultKey), retainedResult)

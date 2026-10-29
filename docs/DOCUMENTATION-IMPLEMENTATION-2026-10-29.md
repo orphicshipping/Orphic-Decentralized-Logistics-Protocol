@@ -6,7 +6,7 @@ Selected implementation and test paths were checked against each requirement fam
 
 ## Current source inventory
 
-The [generated source inventory](CURRENT-CAPABILITY-INVENTORY.json) is the current count owner: **114 capability definitions / 115 implementation bindings**, implemented by **111 Node, one Python, one Rust and two Julia bindings**. Sixteen capabilities have explicit `capability.job.v1` semantic profiles; **98 older methods still require individual semantic-adapter qualification**. They retain their existing bounded legacy submission paths. Catalogue presence does not establish deployment, source rights, scientific validity, admission or physical authority.
+The [generated source inventory](CURRENT-CAPABILITY-INVENTORY.json) is the current count owner: **117 capability definitions / 118 implementation bindings**, implemented by **114 Node, one Python, one Rust and two Julia bindings**. All 117 capabilities have explicit `capability.job.v1` semantic profiles, including 98 individually implemented legacy adapters with pinned method conventions. They retain their existing bounded legacy submission paths. The [local completion increment](LOCAL-COMPLETION-2026-10-29.md) covers current adapters, domain extensions, alerts, workload and recovery gates. Catalogue presence does not establish deployment, source rights, scientific validity, admission or physical authority.
 
 Regenerate or check it from `platform/industrial-data-platform` with Node 22:
 
@@ -42,7 +42,7 @@ Independent review found and corrected stale-review invalidation, future-known r
 
 ## Integration and verification scope
 
-The acceptance harness now requires **24 distinct successful jobs per run**, including all seven additions, authenticated disposition plus correction, and a retained investigation refusal prefix. It retains the prior Node/Python/Rust/Julia, cross-runtime covariance, molding, economic and durable-corridor coverage. It rejects a series missing the new checks rather than counting an older receipt as a pass. Ten runs require 240 distinct job identities with no hidden failed, retried or skipped worker attempts.
+The acceptance harness now requires **27 distinct successful jobs per run**, including all ten additions and browser-operated alert custody, authenticated disposition plus correction, and a retained investigation refusal prefix. It retains the prior Node/Python/Rust/Julia, cross-runtime covariance, molding, economic and durable-corridor coverage. It rejects a series missing the new checks rather than counting an older receipt as a pass. Ten runs require 270 distinct job identities with no hidden failed, retried or skipped worker attempts.
 
 The [required native checkpoint](evidence/documentation-audit-v1/native-spatial-qualification.json) executes actual pinned SOFA/PROJ calls: 24 focused checks passed with zero skips. Required mode rejects missing artifacts; optional mode explicitly reports four native skips. Build and runtime-library hashes are retained; national datum and field qualification remain open.
 
@@ -50,7 +50,9 @@ Focused checks cover pure contracts, exact source binding, hostile metadata, ful
 
 The [previous ten-run series](evidence/economic-platform-ten-runs-v1/README.md) remains evidence for `fb9e8a0`: 16 jobs and 58 browser checks per run, 160 jobs total. It does not qualify the changed source or current physical images.
 
-## Remaining local work, in dependency order
+## Local completion work, in dependency order
+
+The [29 October completion increment](LOCAL-COMPLETION-2026-10-29.md) implements the durable benchmark, bounded continuous alerts, three domain extensions and all98 legacy semantic adapters. The table below preserves the originating requirements; it is not a claim that those implementations are still absent. Current statuses are in the machine-readable register, and final aggregate/current-image qualification is determined by separately retained exact-source receipts.
 
 The [machine-readable gap register](DOCUMENTATION-GAPS-2026-10-29.json) records implemented increments, partial mechanisms, optional work and separate external evidence. No universal completion claim is made.
 
@@ -62,7 +64,7 @@ The [machine-readable gap register](DOCUMENTATION-GAPS-2026-10-29.json) records 
 | Broader polymer process record | Shipment readiness, lot DAG, supplier dossier and equipment epochs | Scale/tare/time/measurement uncertainty, moisture/sample/test basis, cleaning and residual carryover, explicit partial unloading, facility/WMS reconciliation, lot-costing and independently supplied process criteria. Existing full-batch lineage is a bounded part of this product. |
 | Oversize and custody products | Route/fleet methods, source extraction and package custody | Exact load/vehicle/route/permit-revision and carrier/insurance/custody dossier, support completeness, contradictions/expiry and correction fixtures. A dossier is not a safe-route finding or regulatory filing. |
 | Physical-economy semantics | Separate quote/actual/cash meanings and operational records | Typed quantity/flow/capacity accounting, explicit row-level cost allocation and remedy projection. Source-specific capture remains separate from pure assessment. |
-| Generic workflows and semantic adapters | Durable closed mass and corridor workflows; bounded investigation | Arbitrary typed graph compiler, crash/cancel durable child prefixes and individually qualified adapters for the remaining 98 legacy definitions. No blanket unit/frame/time inference. |
+| Generic workflows and semantic adapters | Durable closed mass and corridor workflows; bounded investigation | Arbitrary typed graph compiler, crash/cancel durable child prefixes and the completed98 individually declared legacy adapters, with mathematical/field qualification still separate. No blanket unit/frame/time inference. |
 | Selected acquisition/spatial workers | Synthetic durable acquisition, one-shot public SWPC capture, metadata/geometric formulas | Product-specific no-key decoders and support validators, selected COG/LAS/IFC/geoid-grid consumers, source-pair association and independent derivative provider. A public-source catalogue does not install a collector. |
 | Correction transport and scalable history | Retained recipient acknowledgements and bounded temporal reconstruction | Actual notification transport custody and explicit larger-history pagination/reconstruction when required. Overflow refusal is preferable to silent truncation. |
 | Optional presentation and interchange | Synthetic view sharing and retained numerical artifacts | Governed operational view delivery, bounded foreign numerical/surface-transfer inspection and optional resolved Makie/JETLS rendering/diagnostics. Producer authenticity and recipient authority need explicit support. |

@@ -1,3 +1,5 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../scaling/schema-inventory"
+import { validateAlertRecoveryProof } from "./alert-recovery"
 import { SCALE_SCHEMA_VERSION } from "../scaling/postgres"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
@@ -18,7 +20,7 @@ const SHA = /^[a-f0-9]{64}$/
 const COMMIT = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/
 const MAX_JSON = 64 * 1024 * 1024
 
-const PRODUCER_FILES = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/owned-command.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts"]
+const PRODUCER_FILES = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/owned-command.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts", "scripts/local-stack-rehearsal/image-alerts.ts", "scripts/local-stack-rehearsal/image-alert-client.mjs"]
 const APPLICATION_MODULES: Record<string, string> = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", corridorFixture: "tests/fixtures/corridor-workflow.ts", acquisitionControl: "src/pilot/acquisition-control.ts", acquisitionPlans: "src/pilot/acquisition-plans.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
 const DEPENDENCY_MANIFESTS = ["platform/industrial-data-platform/package.json", "platform/industrial-data-platform/package-lock.json"]
 
@@ -252,11 +254,37 @@ export function buildLocalReleaseManifest(roots: LocalReleaseRoots, rawInputs: L
     assert.ok(acquisition && acquisition.runtime === "node", "Acquisition requirements are absent from the selected frozen catalog.")
     const applicationModules = Object.fromEntries(["acquisitionControl", "acquisitionPlans"].map(kind => [text(object(modules[kind]).file), text(object(modules[kind]).sha256)]))
     validateAcquisitionReleaseCustody(object(receipts.composed).acquisitionWorkflow, { sourceCommit: lock.source.commit, tenantId, image: lock.images.node, sourceDigest: acquisition.sourceDigest, applicationModules })
+    validateImageAlerts(object(receipts.composed), object(receipts.recovery), lock, tenantId)
   }
   validateRecovery(receipts.recovery, receipts.composed, lock, lockDigest, profile, now.getTime())
   for (const reference of files) assert.equal(hash(readLocalReleaseBytes(path.join(rootFor(reference.space), reference.file))), reference.sha256, "Retained bytes changed while sealing.")
   for (const source of [application, attester, producer]) assertReleaseSourceUnchanged(source)
   return { contract: "pilot.local-release-manifest.v1", generatedAt: now.toISOString(), release: lock.release, applicationCommit: application.commit, attesterCommit: attester.commit, producerCommit: producer.commit, inputs: structuredClone(rawInputs), files: files.sort((a, b) => { const left = `${a.space}:${a.file}`, right = `${b.space}:${b.file}`; return left < right ? -1 : left > right ? 1 : 0 }), images: lock.images, services: lock.services, canonicalComposeSha256: lock.configuration.canonicalComposeSha256, profile, status: profile.recoveryScope === "actual-locked-workers" ? "LOCAL_ENGINEERING_CLOSURE" : "LIMITED_ENGINEERING_EVIDENCE", authority: "local-engineering-only", productionAuthorized: false, admission: "UNADMITTED", physicalActionAuthorized: false }
+}
+
+function validateImageAlerts(composed: Row, recovery: Row, lock: CompleteReleaseLock, tenantId: string) {
+  const alert = object(composed.alertWorkflow)
+  keys(alert, ["contract", "sourceCommit", "tenantId", "ruleId", "apiImage", "ruleRevisions", "retainedReferences", "occurrences", "cursor", "activeDeliveries", "duplicateIngestDeduplicated", "duplicateAckDeduplicated", "wrongActorAndForeignAcksRefused", "changedMessageAckRefused", "cookieControlsVerified", "partialHeld", "physicalActionAuthorized"])
+  assert.equal(alert.contract, "orphic.image-alert-rehearsal.v1"); assert.equal(alert.sourceCommit, lock.source.commit); assert.equal(alert.tenantId, tenantId)
+  assert.equal(alert.ruleId, "image-temperature"); assert.equal(alert.apiImage, lock.images.app); assert.equal(alert.ruleRevisions, 2); assert.equal(alert.cursor, 2); assert.equal(alert.activeDeliveries, 0)
+  trueFields(alert, ["duplicateIngestDeduplicated", "duplicateAckDeduplicated", "wrongActorAndForeignAcksRefused", "changedMessageAckRefused", "cookieControlsVerified", "partialHeld"]); assert.equal(alert.physicalActionAuthorized, false)
+  const proof = validateAlertRecoveryProof(recovery.alertRecovery, recovery.checkpointDigest, recovery.objectManifestSha256, recovery.recoveryBucket)
+  const retained = array(alert.retainedReferences, 4); assert.equal(retained.length, 4)
+  const unique = new Set<string>()
+  for (const value of retained) {
+    const ref = object(value); keys(ref, ["observationId", "observationDigest"]); text(ref.observationId); assert.match(text(ref.observationDigest), /^sha256:[a-f0-9]{64}$/)
+    const key = canonical(ref); assert.ok(!unique.has(key)); unique.add(key)
+    assert.ok(proof.evidence.references.some(row => row.tenantId === tenantId && row.ruleId === alert.ruleId && row.reference.observationId === ref.observationId && row.reference.observationDigest === ref.observationDigest), "Image alert evidence did not survive authenticated object recovery.")
+  }
+  const occurrences = array(alert.occurrences, 2); assert.equal(occurrences.length, 2)
+  equalJson(occurrences.map(row => object(row).finding).sort(), ["ALERT", "HELD"])
+  const ids = new Set<string>()
+  for (const value of occurrences) {
+    const row = object(value); keys(row, ["occurrenceId", "messageDigest", "finding", "attempt", "state"])
+    const id = text(row.occurrenceId); assert.ok(!ids.has(id)); ids.add(id); assert.match(text(row.messageDigest), /^sha256:[a-f0-9]{64}$/); assert.equal(row.attempt, 1); assert.equal(row.state, "ACKNOWLEDGED")
+    assert.ok(proof.evidence.references.some(ref => ref.kind === "OCCURRENCE" && ref.tenantId === tenantId && ref.ruleId === alert.ruleId && ref.revision === 2 && ref.rowId === id), "Image alert occurrence did not survive restored SQL custody.")
+  }
+  assert.ok(array(composed.checks, 1024).some(row => object(row).case === "Cookie-governed image alerts retain exact evidence, require distinct authenticated receiver ACKs and drain ALERT plus HELD custody before recovery" && object(row).result === "passed"), "Image alert qualification check was not reached.")
 }
 
 function validateComposed(value: unknown, lock: CompleteReleaseLock, lockDigest: string, producerCommit: string, profile: LocalEngineeringProfile, now: number) {
@@ -304,6 +332,7 @@ function validateRecovery(value: unknown, composed: unknown, lock: CompleteRelea
     const receipt = passed(value, "pilot.restore-rehearsal.v6", lock, now)
     assert.equal(receipt.imageLockSha256, lockDigest); equalJson(receipt.images, lock.images)
     assert.equal(receipt.componentCustodyContract, "pilot.restore-rehearsal.v4")
+    validateAlertRecoveryProof(receipt.alertRecovery, receipt.checkpointDigest, receipt.objectManifestSha256, receipt.recoveryBucket)
     assert.equal(receipt.executionProvenance, "CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT")
     assert.equal(receipt.databaseOwner, "pilot_admin"); assert.equal(receipt.databaseAclsPreserved, true); assert.equal(receipt.sourceRoleCredentialsRestored, false); assert.equal(receipt.generatedResourcesRemoved, true)
     const database = object(receipt.databaseValidation)
@@ -323,7 +352,7 @@ function validateRecovery(value: unknown, composed: unknown, lock: CompleteRelea
     const completedJobs: Row[] = [object(object(composed).firstJob), object(object(composed).recoveredJob), ...array(object(object(composed).corridorWorkflow).children, 4).map(child => ({ ...object(child), tenantId: object(object(composed).corridorWorkflow).tenantId })), ...array(object(object(composed).acquisitionWorkflow).children, 2).map(child => ({ ...object(child), tenantId: object(object(composed).acquisitionWorkflow).tenantId }))]
     assert.equal(new Set(completedJobs.map(job => text(job.jobId))).size, completedJobs.length, "Separate composed workflows must retain distinct executed jobs.")
     for (const job of completedJobs) { const matches = results.filter(entry => object(entry).tenantId === job.tenantId && object(entry).jobId === job.jobId && object(entry).outputDigest === job.outputDigest); assert.equal(matches.length, 1, "Recovery does not retain the actual composed worker result.") }
-    assert.ok(Number.isSafeInteger(receipt.postgresTables) && Number(receipt.postgresTables) >= 35); assert.ok(Number.isSafeInteger(receipt.objectFiles) && Number(receipt.objectFiles) > 0); assert.equal(Number(receipt.restoredObjectFiles) + Number(receipt.duplicateObjectFiles), receipt.objectFiles); assert.equal(receipt.schemaVersion, SCALE_SCHEMA_VERSION)
+    assert.ok(Number.isSafeInteger(receipt.postgresTables) && receipt.postgresTables === SCALE_SCHEMA_TABLE_COUNT); assert.ok(Number.isSafeInteger(receipt.objectFiles) && Number(receipt.objectFiles) > 0); assert.equal(Number(receipt.restoredObjectFiles) + Number(receipt.duplicateObjectFiles), receipt.objectFiles); assert.equal(receipt.schemaVersion, SCALE_SCHEMA_VERSION)
     return
   }
   const receipt = passed(value, "pilot.local-recovery-rehearsal.v1", lock, now)

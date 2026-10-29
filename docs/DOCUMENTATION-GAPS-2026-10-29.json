@@ -132,55 +132,62 @@
       "category": "LOCAL_REMAINING",
       "requirement": "Correlated current-release encrypted database/object/journal recovery",
       "ownerPath": "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts",
-      "closureEvidenceRequired": "Actual current release/worker identities, current schema/catalog/ACL and ciphertext integrity, restricted credentials, cleanup."
+      "closureEvidenceRequired": "Actual current release/worker identities, current schema/catalog/ACL and ciphertext integrity, restricted credentials, cleanup.",
+      "currentIncrement": "Exact installer table inventory, schema0014 alert custody, backup-checkpoint.v5 including ordered alert-state digests; current composed-image correlation remains a distinct acceptance gate."
     },
     {
       "id": "LOCAL-LOAD",
-      "status": "PARTIAL",
-      "category": "LOCAL_REMAINING",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
       "requirement": "Representative durable workload, budget/cost, memory/storage and soak measurements",
-      "ownerPath": "platform/industrial-data-platform/scripts/benchmark-pilot.ts",
-      "closureEvidenceRequired": "Actual DB/object/worker bounded-concurrency benchmark with first-attempt/retry/error/deadline counts and percentiles; declared workload and cleanup."
+      "ownerPath": "platform/industrial-data-platform/scripts/benchmark-pilot-durable.ts",
+      "closureEvidenceRequired": "Actual DB/object/worker bounded-concurrency benchmark with first-attempt/retry/error/deadline counts and percentiles; declared workload and cleanup.",
+      "completionScope": "LOCAL-COMPLETION-2026-10-29.md"
     },
     {
       "id": "LOCAL-ALERTS",
-      "status": "PARTIAL",
-      "category": "LOCAL_REMAINING",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
       "requirement": "Continuous telemetry and durable local alert delivery/acknowledgement",
-      "ownerPath": "platform/industrial-data-platform/src/pilot/telemetry.ts",
-      "closureEvidenceRequired": "Synthetic threshold to fixed authenticated local receiver, durable identity, idempotency, late/duplicate/loss/retry/recovery and retention tests."
+      "ownerPath": "platform/industrial-data-platform/src/pilot/alert-controller.ts",
+      "closureEvidenceRequired": "Synthetic threshold to fixed authenticated local receiver, durable identity, idempotency, late/duplicate/loss/retry/recovery and retention tests.",
+      "completionScope": "LOCAL-COMPLETION-2026-10-29.md"
     },
     {
       "id": "DOMAIN-POLYMER",
-      "status": "PARTIAL",
-      "category": "LOCAL_REMAINING",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
       "requirement": "Complete polymer transfer/quality/measurement/WMS record",
-      "ownerPath": "docs/designs/POLYMER-RESIN-LOGISTICS.md",
-      "closureEvidenceRequired": "Moisture/test/cleaning/carryover and scale/tare/time bases, partial withdrawal, customer criteria and bounded WMS reconciliation; no inferred quality release."
+      "ownerPath": "platform/industrial-data-platform/src/logistics/polymer-transfer.ts",
+      "closureEvidenceRequired": "Moisture/test/cleaning/carryover and scale/tare/time bases, partial withdrawal, customer criteria and bounded WMS reconciliation; no inferred quality release.",
+      "completionScope": "LOCAL-COMPLETION-2026-10-29.md"
     },
     {
       "id": "DOMAIN-OVERSIZE",
-      "status": "REQUIRES_INITIATION",
-      "category": "LOCAL_REMAINING",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
       "requirement": "Oversize route/clearance/permit and carrier/custody dossier",
-      "ownerPath": "docs/SPECIALTY-FREIGHT-ENTRY.md",
-      "closureEvidenceRequired": "Exact load/vehicle/route/issuer/permit/custody bindings, support gaps, expiry/conflict/correction and independent fixtures; no movement authority."
+      "ownerPath": "platform/industrial-data-platform/src/logistics/oversize-dossier.ts",
+      "closureEvidenceRequired": "Exact load/vehicle/route/issuer/permit/custody bindings, support gaps, expiry/conflict/correction and independent fixtures; no movement authority.",
+      "completionScope": "LOCAL-COMPLETION-2026-10-29.md"
     },
     {
       "id": "DOMAIN-ECONOMY",
-      "status": "PARTIAL",
-      "category": "LOCAL_REMAINING",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
       "requirement": "Typed physical-economy quantity/flow/capacity and row accounting/remedy projection",
-      "ownerPath": "platform/industrial-data-platform/src/logistics/operational-records.ts",
-      "closureEvidenceRequired": "Separate dimensions, actual/planned/estimated values, allocation basis and cost views; duplicate/partial/conflict and correction fixtures."
+      "ownerPath": "platform/industrial-data-platform/src/logistics/physical-economy.ts",
+      "closureEvidenceRequired": "Separate dimensions, actual/planned/estimated values, allocation basis and cost views; duplicate/partial/conflict and correction fixtures.",
+      "completionScope": "LOCAL-COMPLETION-2026-10-29.md"
     },
     {
       "id": "PLATFORM-SEMANTICS",
-      "status": "PARTIAL",
-      "category": "LOCAL_REMAINING",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
       "requirement": "98 individually qualified legacy capability semantic adapters",
-      "ownerPath": "platform/industrial-data-platform/src/capabilities/profiles.ts",
-      "closureEvidenceRequired": "Per-method units/frame/axis/datum/epoch/time/validity and independent fixtures through immutable job custody; no blanket opt-in."
+      "ownerPath": "platform/industrial-data-platform/src/capabilities/legacy-profiles.ts",
+      "closureEvidenceRequired": "Per-method units/frame/axis/datum/epoch/time/validity and independent fixtures through immutable job custody; no blanket opt-in.",
+      "completionScope": "LOCAL-COMPLETION-2026-10-29.md"
     },
     {
       "id": "PLATFORM-WORKFLOWS",

@@ -133,8 +133,10 @@ function workerFiles(name: "node" | "python" | "rust" | "julia"): string[] {
   if (name === "node") files.push(
     "/app/scripts/run-acquisition-controller.ts",
     "/app/scripts/run-workflow-controller.ts",
+    "/app/scripts/run-alert-controller.ts",
     "/app/scripts/initialize-pilot-volumes.mjs",
     "/app/scripts/install-pilot.ts", "/app/scripts/pilot-journal-snapshot.ts", "/app/scripts/pilot-object-snapshot.ts",
+    "/app/scripts/pilot-alert-evidence.ts", "/app/scripts/pilot-backup-manifest.ts", "/app/src/pilot/alert-recovery.ts", "/app/src/pilot/alert-evidence-recovery.ts",
     "/app/scripts/run-outbox-publisher.ts", "/app/scripts/verify-r2-storage.ts",
   )
   if (name === "rust") files.push("/app/bin/evidence-spatial-index")

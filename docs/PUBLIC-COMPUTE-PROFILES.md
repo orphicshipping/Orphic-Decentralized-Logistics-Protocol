@@ -1,6 +1,6 @@
 # Public compute request profiles
 
-All **114 capability definitions / 115 current implementation identities** have public submission, status and retained-result read support. The catalog exposes a versioned `requestProfile` so the shared instrument workbench can prepare each existing payload format. This adds no plugin loader or arbitrary command execution.
+All **117 capability definitions / 118 current implementation identities** have public submission, status and retained-result read support. The catalog exposes a versioned `requestProfile` so the shared instrument workbench can prepare each existing payload format. This adds no plugin loader or arbitrary command execution.
 
 | Profile | Methods | Payload / custody |
 | --- | ---: | --- |
@@ -11,7 +11,7 @@ All **114 capability definitions / 115 current implementation identities** have 
 | `GRAPH` | 2 | Existing graph/query or graph/kernel-binding payload and complete source union. |
 | `SETTLEMENT` | 1 | Existing tenant decision envelope and settlement source custody. |
 
-The existing public request formats remain compatible. Sixteen capabilities also accept the modern explicit semantic job format; the other 98 retain their bounded public formats. Existing native/CLI kernel inputs remain compatible. The five older public formats do not receive an unsupported separate `requestEvidence` field from the workbench.
+The existing public request formats remain compatible. All 117 capabilities accept the modern explicit semantic job format. The 98 legacy adapters pin reviewed convention metadata and retained input values; existing bounded public formats remain compatible. Existing native/CLI kernel inputs remain compatible. The five older public formats do not receive an unsupported separate `requestEvidence` field from the workbench.
 
 ## Six fixed kernel adapters
 

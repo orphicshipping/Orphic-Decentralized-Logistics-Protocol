@@ -1,3 +1,5 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../../platform/industrial-data-platform/src/scaling/schema-inventory"
+import { validateAlertRecoveryProof } from "../../platform/industrial-data-platform/src/pilot/alert-recovery"
 import { SCALE_SCHEMA_VERSION } from "../../platform/industrial-data-platform/src/scaling/postgres"
 /** Back up actual locked-worker results before retiring the owned source stack,
  * then use the production restore entrypoint on separate disposable resources.
@@ -71,12 +73,13 @@ export function correlateImageJobRestore(receipt: any, jobs: JobIdentity[], lock
   assert.equal(jobs.length, 2, 'The first and interrupted/recovered worker jobs must both be correlated.');
   assert.notEqual(`${jobs[0].tenantId}\0${jobs[0].jobId}`, `${jobs[1].tenantId}\0${jobs[1].jobId}`);
   assert.equal(receipt.contract, 'pilot.restore-rehearsal.v6'); assert.equal(receipt.result, 'passed');
+  validateAlertRecoveryProof(receipt.alertRecovery, receipt.checkpointDigest, receipt.objectManifestSha256, receipt.recoveryBucket);
   assert.equal(receipt.sourceCommit, lock.source.commit); assert.equal(receipt.imageLockSha256, imageLockSha256); assert.deepEqual(receipt.images, lock.images);
   assert.equal(receipt.sourceDirty, false); assert.equal(receipt.sourceUnchangedAtCompletion, true);
   assert.equal(new Date(receipt.generatedAt).toISOString(), receipt.generatedAt);
-  assert.equal(receipt.schemaVersion, SCALE_SCHEMA_VERSION); assert.equal(receipt.postgresTables, 35);
+  assert.equal(receipt.schemaVersion, SCALE_SCHEMA_VERSION); assert.equal(receipt.postgresTables, SCALE_SCHEMA_TABLE_COUNT);
   assert.equal(receipt.databaseOwner, 'pilot_admin'); assert.equal(receipt.databaseAclsPreserved, true); assert.equal(receipt.sourceRoleCredentialsRestored, false);
-  assert.equal(receipt.databaseValidation?.contract, 'pilot.postgres-restore.v4'); assert.equal(receipt.databaseValidation?.result, 'passed'); assert.equal(receipt.databaseValidation?.schemaVersion, SCALE_SCHEMA_VERSION); assert.equal(receipt.databaseValidation?.scaleRuntimeTables, 35);
+  assert.equal(receipt.databaseValidation?.contract, 'pilot.postgres-restore.v4'); assert.equal(receipt.databaseValidation?.result, 'passed'); assert.equal(receipt.databaseValidation?.schemaVersion, SCALE_SCHEMA_VERSION); assert.equal(receipt.databaseValidation?.scaleRuntimeTables, SCALE_SCHEMA_TABLE_COUNT);
   assert.equal(receipt.databaseValidation?.exactCatalogIdentities, 'passed'); assert.equal(receipt.databaseValidation?.apiReviewerAclPreflight, 'passed'); assert.equal(receipt.databaseValidation?.metricsAclPreflight, 'passed');
   assert.equal(receipt.computeResultObjectsVerified, true); assert.equal(receipt.journalReplayed, true); assert.equal(receipt.liveVolumesModified, false); assert.equal(receipt.generatedResourcesRemoved, true);
   assert.equal(receipt.admission, 'UNADMITTED'); assert.equal(receipt.productionAuthorized, false); assert.equal(receipt.physicalActionAuthorized, false);
@@ -222,14 +225,14 @@ export async function rehearseImageJobBackupRecovery(ctx: BackupRecoveryContext)
     const sourceJobs = JSON.parse(await sourceSql("SELECT coalesce(json_agg(json_build_object('tenantId',tenant_id,'jobId',id,'outputDigest',output_digest)), '[]'::json) FROM scale_runtime.compute_job WHERE state='succeeded'"));
     for (const job of jobs) assert.equal(sourceJobs.filter((row: JobIdentity) => row.tenantId === job.tenantId && row.jobId === job.jobId && row.outputDigest === job.outputDigest).length, 1);
     const schema = JSON.parse(await sourceSql("SELECT json_build_object('version',(SELECT max(version) FROM scale_runtime.schema_version),'tables',(SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime'))"));
-    assert.equal(schema.version, SCALE_SCHEMA_VERSION); assert.equal(schema.tables, 35);
+    assert.equal(schema.version, SCALE_SCHEMA_VERSION); assert.equal(schema.tables, SCALE_SCHEMA_TABLE_COUNT);
     const postgres = (await ctx.compose(['ps', '-aq', 'postgres'])).trim(); assert.match(postgres, /^[a-f0-9]{12,64}$/);
     assert.equal(await docker(['inspect', postgres, '--format', '{{.Image}}']), ctx.lock.images.postgres);
     const dump = async () => (await commands.run(dockerProgram, ['--host=unix:///var/run/docker.sock', 'exec', postgres, 'pg_dump', '--username', 'pilot_admin', '--dbname', 'pilot', '--format=custom'], { env: localEnvironment(), timeoutMs: 120_000, maxBufferBytes: MAX_DUMP_BYTES, signal: ctx.signal })).stdout;
     await dump(); await sourceSql('CHECKPOINT;');
     const checkpointSql = selectedBackupCheckpointSql(fs.readFileSync(path.join(ctx.backend, 'scripts/pilot-backup.sh'), 'utf8'));
     const checkpoints = [JSON.parse(await sourceSql(checkpointSql))];
-    assert.equal(checkpoints[0].contract, 'pilot.backup-checkpoint.v4'); assert.equal(checkpoints[0].schemaVersion, SCALE_SCHEMA_VERSION);
+    assert.equal(checkpoints[0].contract, 'pilot.backup-checkpoint.v5'); assert.equal(checkpoints[0].schemaVersion, SCALE_SCHEMA_VERSION);
     fs.writeFileSync(path.join(archive, 'postgres.dump'), await dump(), { flag: 'wx', mode: 0o600 });
     checkpoints.push(JSON.parse(await sourceSql(checkpointSql)));
     const relativeArchive = `/backups/${path.basename(work)}/archive`;
@@ -303,7 +306,7 @@ export async function rehearseImageJobBackupRecovery(ctx: BackupRecoveryContext)
   const backupFile = path.join(reports, `image-job-backup-${nonce}.json`), restoreFile = path.join(reports, `image-job-restore-${nonce}.json`), correlationFile = path.join(reports, `image-job-recovery-${nonce}.json`);
   const backupReport = { contract: 'orphic.actual-image-job-backup.v1', generatedAt: new Date().toISOString(), sourceCommit: ctx.lock.source.commit, sourceDirty: false, sourceUnchangedAtCompletion: true, imageLockSha256: ctx.imageLockSha256, images: ctx.lock.images, result: 'passed', jobs, verification: backupVerification, backupManifest: manifest, encryption, capacityPreflight: backupCapacity, sourceProjectRetired: true, admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false };
   privateJson(backupFile, backupReport); privateJson(restoreFile, receipt);
-  const correlation = { contract: 'orphic.actual-image-job-backup-recovery.v1', generatedAt: new Date().toISOString(), sourceCommit: ctx.lock.source.commit, sourceDirty: false, imageLockSha256: ctx.imageLockSha256, images: ctx.lock.images, result: 'passed', jobs: matched, archiveCiphertextSha256: encryption.ciphertextSha256, archivePlaintextSha256: encryption.plaintextSha256, backupReceiptSha256: hash(fs.readFileSync(backupFile)), restoreReceiptSha256: hash(fs.readFileSync(restoreFile)), capacityPreflight: restoreCapacity, targetObjectIdentityScope: 'exact-recovery-bucket', targetReadiness, sourceProjectRetired: true, ownRecoveryResourcesRemoved: true, sourceUnchangedAtCompletion: true, executionProvenance: 'CORRELATED_WITH_ORIGINAL_LOCKED_WORKER_STORAGE_PROOFS', admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false };
+  const correlation = { contract: 'orphic.actual-image-job-backup-recovery.v1', generatedAt: new Date().toISOString(), sourceCommit: ctx.lock.source.commit, sourceDirty: false, imageLockSha256: ctx.imageLockSha256, images: ctx.lock.images, result: 'passed', jobs: matched, checkpointDigest: receipt.checkpointDigest, alertRecovery: receipt.alertRecovery, archiveCiphertextSha256: encryption.ciphertextSha256, archivePlaintextSha256: encryption.plaintextSha256, backupReceiptSha256: hash(fs.readFileSync(backupFile)), restoreReceiptSha256: hash(fs.readFileSync(restoreFile)), capacityPreflight: restoreCapacity, targetObjectIdentityScope: 'exact-recovery-bucket', targetReadiness, sourceProjectRetired: true, ownRecoveryResourcesRemoved: true, sourceUnchangedAtCompletion: true, executionProvenance: 'CORRELATED_WITH_ORIGINAL_LOCKED_WORKER_STORAGE_PROOFS', admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false };
   privateJson(correlationFile, correlation);
   ctx.check('Production v6 restore preserved both original image-job identity/digest tuples, exact database ACLs, encrypted object custody and replayed journal; owned recovery resources removed');
   return { backupFile, restoreFile, correlationFile, backup: backupReport, restore: receipt, correlation };

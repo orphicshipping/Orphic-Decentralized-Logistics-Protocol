@@ -656,7 +656,8 @@ services:
       PILOT_RETENTION_DAYS: ${PILOT_RETENTION_DAYS:-30}
       PILOT_OBJECT_ACCESS_KEY_FILE: /run/secrets/restore_object_access_key
       PILOT_OBJECT_SECRET_KEY_FILE: /run/secrets/restore_object_secret_key
-    secrets: [restore_object_access_key, restore_object_secret_key]
+      PILOT_OBJECT_ENCRYPTION_KEY_FILE: /run/secrets/object_encryption_key
+    secrets: [restore_object_access_key, restore_object_secret_key, object_encryption_key]
     volumes: [./backups:/backups]
     networks: [backend, egress]
     read_only: true

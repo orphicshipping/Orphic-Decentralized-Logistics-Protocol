@@ -5,15 +5,15 @@
   "sourceOwners": [
     {
       "path": "platform/industrial-data-platform/src/capabilities/catalog.ts",
-      "sha256": "71690915945b589fce277cd9bd8804468bc858e68a795a67d507b4b7357e9733"
+      "sha256": "670253d83cb2fe70d31297db778e7baf381c3f84e56bb47fae4eaba33612b028"
     },
     {
       "path": "platform/industrial-data-platform/src/capabilities/profiles.ts",
-      "sha256": "fc581aea4a73bcb8fce0f197e30ff2c1c17eabbaa072a826bfd07695eac33e98"
+      "sha256": "0019efde75bf6fce5ac0471ac5315a111c6467c611eb5837517bd5a2399c7a30"
     },
     {
       "path": "platform/industrial-data-platform/src/capabilities/documented-profiles.ts",
-      "sha256": "94c7fa3bd501a1aeefa003c6b2fea61685b1687df58a6472169de0eddea5ca88"
+      "sha256": "05c244017de2641e0dc39d6d5b722636eed88c5b13e9f54a5215722e67988fe4"
     },
     {
       "path": "platform/industrial-data-platform/src/scaling/catalog.ts",
@@ -21,11 +21,11 @@
     },
     {
       "path": "platform/industrial-data-platform/src/scaling/economic-source.ts",
-      "sha256": "71f11ccdf099572d53e0ade7702688807a57234c2f43303928d0f03103b2ba27"
+      "sha256": "f25ec25e49cdabf6bcc56447993aa61824643d614fa47892a349aabf8ed30101"
     },
     {
       "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
-      "sha256": "a8b361ea8618a5ded7f8bd3db3a3bf189cea6fb6c24aed7e3b2365750b2a915c"
+      "sha256": "49da93ec9d80ed529e758d4874b40d64afbc8daf2a3c4c0259157a6437ef6fa4"
     },
     {
       "path": "platform/industrial-data-platform/src/pilot/release-image-map.ts",
@@ -33,16 +33,16 @@
     },
     {
       "path": "platform/industrial-data-platform/src/scaling/postgres.ts",
-      "sha256": "df515d57b644fdea243b704ddf40116ed179bbeeb874eb354d96e285ebe3fc90"
+      "sha256": "b061717836682c5b3efc90b4d8244af0cf80ecf629ec7748b73c2085e262b79d"
     }
   ],
   "counts": {
-    "definitions": 114,
-    "implementationBindings": 115,
-    "semanticProfiles": 16,
-    "unresolvedSemanticProfiles": 98,
+    "definitions": 117,
+    "implementationBindings": 118,
+    "semanticProfiles": 117,
+    "unresolvedSemanticProfiles": 0,
     "byRuntime": {
-      "node": 111,
+      "node": 114,
       "python": 1,
       "rust": 1,
       "julia": 2
@@ -52,13 +52,13 @@
       "spatial-foundation": 13,
       "analysis": 36,
       "simulation-design": 15,
-      "logistics": 30,
+      "logistics": 33,
       "presentation": 3,
       "shared-infrastructure": 10
     }
   },
   "releaseRequirements": {
-    "schemaVersion": "0013",
+    "schemaVersion": "0014",
     "imageRoles": [
       "app",
       "node",
@@ -111,10 +111,10 @@
       "bundle": "acquisition",
       "inputSchema": "acquisition.checkpoint-transition.request.v1",
       "outputSchema": "acquisition.checkpoint-transition.receipt.v1",
-      "definitionDigest": "4f5229f3bd2075bdf78d9b32bfcbb93643ecc9ce803b383f96250f222be1587d",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "74eebf312d6383b1f33fa2b537df7c9c23014389f61823a1706de3aeecb1049a",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -125,10 +125,10 @@
       "bundle": "acquisition",
       "inputSchema": "acquisition.extract-noaa.request.v1",
       "outputSchema": "acquisition.extract-noaa.receipt.v1",
-      "definitionDigest": "6d7e790cf627fa1aba96941272d72b79b111127fd7e43feb28aa3bcda3139924",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "d78a5f59be86b905c82f5f6dd1e9b4bd04603b685a85fc2f14d40434e89f301e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -139,10 +139,10 @@
       "bundle": "acquisition",
       "inputSchema": "acquisition.extract-usgs.request.v1",
       "outputSchema": "acquisition.extract-usgs.receipt.v1",
-      "definitionDigest": "a7b586beba3a88e721208b3c9900f733432a252fecf144b7bc5d8e02fbe50313",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "6c4bd3b5a90cc6a0c6baa113c26bcc67c92a1fdebf958cd32c672e49b88b1748",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -153,10 +153,10 @@
       "bundle": "acquisition",
       "inputSchema": "acquisition.instrument-batch.request.v1",
       "outputSchema": "acquisition.instrument-batch.receipt.v1",
-      "definitionDigest": "e2837100966a0a3510c52694712c818264edac8d313c1aaf92cbb463d260019e",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "ba594de24007e46f1cdddfd7106f9b8b9d020be561f043c18d81477614d95aa6",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -167,10 +167,10 @@
       "bundle": "acquisition",
       "inputSchema": "acquisition.intent-match.request.v1",
       "outputSchema": "acquisition.intent-match.receipt.v1",
-      "definitionDigest": "54532a9e90f71224c4a15d9e4bdcd8776d1eb4bcc817dc2b9e2559c98298b6cb",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "fd35b90e2cd06edb1b8e61bccf85aea349d337c8de794ff07cdc40b65bf5d565",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -181,10 +181,10 @@
       "bundle": "acquisition",
       "inputSchema": "acquisition.plan-assess.request.v1",
       "outputSchema": "acquisition.plan-assess.receipt.v1",
-      "definitionDigest": "82a6282b0b0469a86a0a814d71b6067e5f88c53e66fc7c5159525821cb2f41c0",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "d428c38f38be28fa6c32ec0155b3f4c5058cbfdc32bd61f2a019da3fcc191fe3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -209,10 +209,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.booking-handoff.request.v1",
       "outputSchema": "logistics.booking-handoff.receipt.v1",
-      "definitionDigest": "9378125c57b47a314eec490d0042d0e9ed99508c3e5e31f6762a522b8d51c2a5",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "88160cd352d768ec3d427cad4947db680f4173a7aaf2e8f1319cedd719d93563",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -223,10 +223,10 @@
       "bundle": "logistics",
       "inputSchema": "carrier.safer-extract.request.v1",
       "outputSchema": "carrier.safer-extract.receipt.v1",
-      "definitionDigest": "f79049cf2273ac46d00f5fe77ba9ed5b1923de4db239df9dfc5fd51ffc21edf3",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "73b8a0d4b8fbac2ca5c6a955176fa1c62c6ebe91c1bbd728e7104a076a23d5ad",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -237,10 +237,10 @@
       "bundle": "simulation-design",
       "inputSchema": "control.lyapunov-verdict.request.v1",
       "outputSchema": "control.lyapunov-verdict.receipt.v1",
-      "definitionDigest": "1012d0a8a340c54d25836c5b2599d97cf301a5e7b65aa30fc6417604caf2aab0",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "a22b046556ef97a590f6c67a4eca1d9681601e46a814561072060d1404ddb9a8",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -251,10 +251,10 @@
       "bundle": "logistics",
       "inputSchema": "cost.volume-breakpoint.request.v1",
       "outputSchema": "cost.volume-breakpoint.v1",
-      "definitionDigest": "d05037a83bd090c061a0f1bfb484c411212a4b943b7f95e57234558721f7609a",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "b55618acf86bbdcdd763f55ed203f6b9521de212de5ccee30731d50196624370",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -265,10 +265,10 @@
       "bundle": "presentation",
       "inputSchema": "governed-decision-explanation.request.v1",
       "outputSchema": "governed-decision-explanation.receipt.v1",
-      "definitionDigest": "bfa93c83486786c16387bfe2b7249dcc88555040cb10eb8bf979e1d1ee2c3169",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "6fdc267a6f425f8f5f202ce5e99238d3fefe6bf0ade52bda8f3c9d5da563d2f2",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -279,10 +279,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "decision.operational-settlement.capture-request.v1",
       "outputSchema": "decision.operational-settlement.v1",
-      "definitionDigest": "087d7ab7dd48e994168cae3a90bbf6a5f2456a358f76dcaffd7766ffc109c06a",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "eb6863080e8f1046264e70bb0e124a7cac085969a5f367dfd9466b45844afa63",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -293,10 +293,10 @@
       "bundle": "analysis",
       "inputSchema": "environmental.corridor-exposure.request.v1",
       "outputSchema": "environmental.corridor-exposure.receipt.v1",
-      "definitionDigest": "6b5c9972ce86cf41f8f8588b4930da1dc1c6c9a557318bad80695a705f175db9",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "3dfec03038ec82353882dbfde4b1f925d7012046f6d94a7b739f3af6f0ace7f3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -307,10 +307,10 @@
       "bundle": "analysis",
       "inputSchema": "estimation.linear-fit.request.v1",
       "outputSchema": "estimation.linear-fit.receipt.v1",
-      "definitionDigest": "4c4f40691616cc329d9ba9ce6c28995b4ddda9a6fe876129bb3e47d90c243982",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "248064e3f94330fc33cd8142aa8be617191451506d1bf732fc29af7e00358e62",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -321,10 +321,10 @@
       "bundle": "analysis",
       "inputSchema": "estimation.linear-gaussian.request.v1",
       "outputSchema": "estimation.linear-gaussian.receipt.v1",
-      "definitionDigest": "9db4f078bcfc9386c53d4dfab25c147ca1534644cae4b40ab19e0872fffc7057",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "622d7a53dc3479f64dcb4d924e46f1849f81c10f4248514feb27dc5568861caa",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -335,10 +335,10 @@
       "bundle": "analysis",
       "inputSchema": "estimation.observability.request.v1",
       "outputSchema": "estimation.observability.receipt.v1",
-      "definitionDigest": "aa1de9b62b44d9787c44552ad8c30a5f32f42405ecbd0a503743618fd42483ef",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "7763a52acb30866966766572292bc94b72f6e5869acb850dae6a3c98a1823feb",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -349,10 +349,10 @@
       "bundle": "analysis",
       "inputSchema": "estimation.residual-replay.request.v1",
       "outputSchema": "estimation.residual-replay.receipt.v1",
-      "definitionDigest": "478dada0f6ebe9a4afb1941c5f34df37dc754490f44b0c0b09d4d2936cbba07f",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "530c3c6cc2efe39143e46f9cba1d5be91325650ab6d7be377e5bb352357bde4d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -363,10 +363,10 @@
       "bundle": "analysis",
       "inputSchema": "evidence.correction-impact.request.v1",
       "outputSchema": "evidence.correction-impact.receipt.v1",
-      "definitionDigest": "46f254a499c06496691b802392a81348bfc39a5bf24aae85cd24782bbbd2ce18",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "514cb345974a558b5d14a0de6d14313fdb118483c5edf46c74063a732e96f8c0",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -377,10 +377,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "evidence.source-corroboration.request.v1",
       "outputSchema": "evidence.source-corroboration.receipt.v1",
-      "definitionDigest": "9175849eb1668b0c84b36653a4cc11c5c53767f01a5c0e93c9299b4d26dbf742",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "09ea118a9a8580935f7d885c79fa4ef7dbee599b3a941b46ff32a40aad393c78",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -391,10 +391,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "exchange.inspect-artifact.request.v1",
       "outputSchema": "exchange.inspect-artifact.receipt.v1",
-      "definitionDigest": "1700da7f1bd405ffa69498258bdb5da38a802215e39d4b5b6bfaa950112f14e1",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "0eef25984208cb2ac475e595154afa3027fd3eb5a3c302c822a914db7b8ff02b",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -405,10 +405,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "exchange.map-measurement.request.v1",
       "outputSchema": "exchange.map-measurement.receipt.v1",
-      "definitionDigest": "56f3502046919420efc1937d16f9dc3e09007d3ff2ecf62292f9d5fa4a5a323d",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "50869066db66413df47469ffa3d1996d6381feed1a615fd8e391ea614f19bd14",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -419,10 +419,10 @@
       "bundle": "simulation-design",
       "inputSchema": "facility.bim-disposition.request.v1",
       "outputSchema": "facility.bim-disposition.receipt.v1",
-      "definitionDigest": "71c7eace99bc7c5a36cd4d8583e38a901dbced23068814aa9bbaebd80ca74b2e",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "e4a64398a35490c2311c9c6bef4da0dd4a5172e6352f80d2a6c76119047c14e0",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -433,10 +433,10 @@
       "bundle": "presentation",
       "inputSchema": "facility.obj-profile.request.v1",
       "outputSchema": "facility.obj-profile.receipt.v1",
-      "definitionDigest": "c8f1f48751561f92e15166a573fbdb003f4b5198cbcf3b8cd9b3fb9490c7f3fc",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "8944a77b014c64f315cc08be215c39bb0c6e99e5438e488810b48943c40cf631",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -447,10 +447,10 @@
       "bundle": "presentation",
       "inputSchema": "facility.render-brief.request.v1",
       "outputSchema": "facility.render-brief.receipt.v1",
-      "definitionDigest": "3fdf92a1f58d415de5cf6ee364576e8d49ee64b476cae50650f7e84adf3c18f3",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "79640eb621f0f3b761df0e1b669ee7e4d72d7c949d85875e8717ea06500ddca5",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -461,10 +461,10 @@
       "bundle": "logistics",
       "inputSchema": "fleet.cooperative-allocation.request.v1",
       "outputSchema": "fleet.cooperative-allocation.receipt.v1",
-      "definitionDigest": "b70e2adaaabd22d420ab00824675edb54d32f803a4f6a72c8c683c0ce57da448",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "b927ab8bfdebaa0bbf3059af22ac973984fe329e34bb301164ce40a6440a6431",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -475,10 +475,10 @@
       "bundle": "logistics",
       "inputSchema": "fleet.dispatch.request.v1",
       "outputSchema": "fleet.dispatch.receipt.v1",
-      "definitionDigest": "1741894057643904e6f45cde110bb2db5e6ea6e24bd73568c04171828abac393",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "ecb0072871152f197ee6f04ad878ff75e50cee79ab67bd357f00d8de8d3080ff",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -489,10 +489,10 @@
       "bundle": "logistics",
       "inputSchema": "fleet.separation-assessment.request.v1",
       "outputSchema": "fleet.separation-assessment.receipt.v1",
-      "definitionDigest": "7572542d55466fe2cab7470132674b6a82a2854d7020230c0eb2677008371259",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "1ebc6ae4a21abd04068bf0658efdc6688775cdba8d104ac2e9fe289a50a0919c",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -503,10 +503,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "geometry.circle-tangent.request.v1",
       "outputSchema": "geometry.circle-tangent.receipt.v1",
-      "definitionDigest": "23275fe52966e7db8c4d438aaf503600c52631ab390313081b004037ad4ccf68",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "b48b195d83bf6a950b53fb7ea5681318776a66c03799a6659d44a92fea66eafb",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -517,10 +517,10 @@
       "bundle": "simulation-design",
       "inputSchema": "geometry.curvature-transfer.request.v1",
       "outputSchema": "geometry.curvature-transfer.receipt.v1",
-      "definitionDigest": "b062f41bec1558561bbf1a555b6ac95185f41940786bcee832c9992c0ba58f97",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "80681732b7417d349e7534135812845967830bde2dce0b6bab5001fe2e3b0487",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -531,10 +531,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "geometry.flat-torus.request.v1",
       "outputSchema": "geometry.flat-torus.receipt.v1",
-      "definitionDigest": "bd73f0deb22cd4c08b272998e68bd28430bae379ce0191e5af05ebc4988828e0",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "95c2622d182119e12472c0b984be9c3e7cff791b0fb17d71f62be49ba10d00ef",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -545,10 +545,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "geometry.mesh-differential.request.v1",
       "outputSchema": "geometry.mesh-differential.receipt.v1",
-      "definitionDigest": "0f7a7a95ac9f32781f4273a4a9d7dfd5da65ca47bdfbc85c35a69991afcaaef6",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "139058a69fd75ef590b785b82f42ca976dae3e7b5e4706847555981f593933a7",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -559,10 +559,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "geometry.mesh-edge-path.request.v1",
       "outputSchema": "geometry.mesh-edge-path.receipt.v1",
-      "definitionDigest": "8ebe9835422bcbc26ed255ce4a30bb68b179bad1f611dbdc8f8bc20cb19eca86",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "7f65217328a1d89f8a6b7c115e136dea1ca84b33bf8f919efcd07d6d7b9d314d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -573,10 +573,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "geometry.spd-affine-invariant.request.v1",
       "outputSchema": "geometry.spd-affine-invariant.receipt.v1",
-      "definitionDigest": "96d96ec44f29fc0c74a92bd36061a397b2ac5c9949bcb5ae92f61c504bb8f487",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "afcbfe47be15748689a3dc2240ce7d6098f078757342814ddc6961812f0050c9",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -587,10 +587,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "geometry.sphere-geodesic.request.v1",
       "outputSchema": "geometry.sphere-geodesic.receipt.v1",
-      "definitionDigest": "eef90a0423d6611877fc0f1b32804c3fd0726170009bf12fcefba778efd02f31",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "b2e4f3dce118a4bbf6498da6f7054a7dc14cc108953d3eb6ab4eea0c9724afa3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -601,10 +601,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "geometry.square-tile-flow.request.v1",
       "outputSchema": "geometry.square-tile-flow.receipt.v1",
-      "definitionDigest": "77a9dc625d068ae2ae0dfbeec2aed2ab8ae3d9d2f37f20b73ab1464a9701cb0c",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "8bca8968dc03afaa8fc31a6ed142462d53204ef4c879e7d8b46eb457bf9cde42",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -615,10 +615,10 @@
       "bundle": "analysis",
       "inputSchema": "graphify.import.request.v1",
       "outputSchema": "graphify.import.receipt.v1",
-      "definitionDigest": "650cb3cc6e1b71ccb595c4e9b38833a11b47435159fbe21f9e52e9d1f77ae16c",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "78722140d997bf1cd7100122acaf16ef14b9832552dd3d6fccae8de63a095b2a",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -629,10 +629,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "governed-kernel-eligibility.request.v1",
       "outputSchema": "governed-kernel-eligibility.v1",
-      "definitionDigest": "afa3a3eca68c0190b2ef8adf7e7e892f49715001fa1aa2d63a45ecb7128cd46f",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "5ec96cd24ac0b318aae82049ff4b7d1768c37f0bfcf34c99998b41847984d0c4",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -643,10 +643,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "governed-system-graph.retrieval-request.v1",
       "outputSchema": "governed-system-graph.retrieval.v1",
-      "definitionDigest": "1ea760c65737512556bed451f6e2bc53be510471ebceec82e23c3e98d09654d3",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "0a447fdc2bcb63bbb58e258c9baca15313e3ed2be4dd687258f64cc0cc0806fa",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -657,10 +657,10 @@
       "bundle": "logistics",
       "inputSchema": "imagery.qualification.request.v1",
       "outputSchema": "imagery.qualification.receipt.v1",
-      "definitionDigest": "dc9231fe9d3a495aed4480e0911958fa79e42d57e9bc4e718f3c023357db4df5",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "25b82b105dae26ed4eb1c7aded5af71650fcdcc8f21e9bbf9ec6ff865a0ceaae",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -671,10 +671,10 @@
       "bundle": "analysis",
       "inputSchema": "industrial.recorded-machine.request.v1",
       "outputSchema": "industrial.recorded-machine.receipt.v1",
-      "definitionDigest": "3774ec7cb5f84d0bbe444146317c9c70904ea8ff508d2df1b0946fe145f78617",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "a35e99b1f8371c337af9e185db5edbe05f89dfaee62c75070c15a75ee2519b23",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -685,10 +685,10 @@
       "bundle": "analysis",
       "inputSchema": "industrial.segmented-ewma.request.v1",
       "outputSchema": "industrial.segmented-ewma.receipt.v1",
-      "definitionDigest": "5d87937367a1ed028a14d10e56d2e730dcbdc7a54c00011d249e794685b5fd99",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "bfd2bdd0cdffe8fdccef4d2767aa9f87cf67e013834382be3a6fc556b0ea3d80",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -699,10 +699,10 @@
       "bundle": "analysis",
       "inputSchema": "industrial.thermal-support.request.v1",
       "outputSchema": "industrial.thermal-support.receipt.v1",
-      "definitionDigest": "e25d6954a98f65dc99762d83f116d47b16be6f133505266c991f9066f1c287de",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "d4f4515929f59503a5f71f776cbffcda24211f15b9411247551549a7d53a8883",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -713,10 +713,10 @@
       "bundle": "analysis",
       "inputSchema": "inference.clock-heading.request.v1",
       "outputSchema": "inference.clock-heading.receipt.v1",
-      "definitionDigest": "adb30324a4c36aa34ae5a7aff4bc47a46880531b4b88bf6c179776db7dda8b9d",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "2fa5f65b2965a587be56a9ef2e62fc17527bba7ba5cc609cd57fed98a8ad5e68",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -727,10 +727,10 @@
       "bundle": "analysis",
       "inputSchema": "geometry.square-tile-flow.request.v1",
       "outputSchema": "inference.trajectory-prefix.receipt.v1",
-      "definitionDigest": "786364e2037367b3da8d8dcaccc651269cb8d7afb3a42bda82108042e3ce85e5",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "c441e9888cb3ab37a03c579da0e6530ec54c2f0a94896adfc93f02f6f0e36258",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -741,10 +741,10 @@
       "bundle": "simulation-design",
       "inputSchema": "instrumentation.calibrated-process.request.v1",
       "outputSchema": "instrumentation.calibrated-process.receipt.v1",
-      "definitionDigest": "f9eaf48ed912de5c48762aedcb43783088f84a290e4d4373123aed934d6dcaa0",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "0b50f0de40bed06cb8c2e9786139e1ed31c8e6d936edc080c62edc9728bb6986",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -755,10 +755,10 @@
       "bundle": "simulation-design",
       "inputSchema": "instrumentation.identified-design.request.v1",
       "outputSchema": "instrumentation.identified-design.receipt.v1",
-      "definitionDigest": "74a26c3d301cde447e22f6bb25c0e082cce9ea8071d8211d66e6f4610773c1d9",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "0806b96afa2be3c4ce17faa2abc7fbf955d5df81f8b0b2a6c87db901a4a775c9",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -769,10 +769,10 @@
       "bundle": "analysis",
       "inputSchema": "instrumentation.innovation-monitor.request.v1",
       "outputSchema": "instrumentation.innovation-monitor.receipt.v1",
-      "definitionDigest": "657e65ea5d4fcab12f7e1ec6091b614d6811d9ef78d508bae596a90a980b92f4",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "e4cebb776e1790b6597910fed0046650b1f7955771a81f59ecf8d14b116dc36d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -783,10 +783,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "instrumentation.investigate.request.v1",
       "outputSchema": "instrumentation.investigate.receipt.v1",
-      "definitionDigest": "f0cd38fd3b7e4e6365aaaa24c7238c1f794f8bc15b5a302ec55c6eba982faf29",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "04557f7ab67b81f8a8e6dc88781da7f9f43246c1e4ee06fae6d388a6f33aef4f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -797,10 +797,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "instrumentation.replay-check.request.v1",
       "outputSchema": "instrumentation.replay-check.receipt.v1",
-      "definitionDigest": "cd1709b854dbc84cdd23099c368e3fe40655d912e9d438b07fafe7c188259afc",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "036af9e494b8e1d55b0bb3226452f7e2538b059b3df9f768e93df28713da7d81",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -811,10 +811,10 @@
       "bundle": "analysis",
       "inputSchema": "instrumentation.sensor-information.request.v1",
       "outputSchema": "instrumentation.sensor-information.receipt.v1",
-      "definitionDigest": "5af9c01f240847d3b4cb5758ed3d5a5aa36d69f59ff6a11251416525b65bbb85",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "6f44400073043707c2ece4df61944d6910e419acca3a7cee9fba8c1ed2e465bb",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -867,10 +867,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.eta-window.request.v1",
       "outputSchema": "logistics.eta-window.receipt.v1",
-      "definitionDigest": "2f3fe9be3eac5ed8180b310861d0240bb5aad3374ca9aa100a4f296ef50fb5fa",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "b6f68fc91ca4196a81910845ea95c482e7c2d2e61d8321e8b666379e7b87b609",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -895,10 +895,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.geofence-transitions.request.v1",
       "outputSchema": "logistics.geofence-transitions.receipt.v1",
-      "definitionDigest": "498e8074d835edcb31c21178256737934b87dec8cd7d7623d7c7a9a6cb178b45",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "a35f1bc3d5bd80e1a2509a0e1c0e0da80a184c77fe81e141cb5c436a15d17e95",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -923,10 +923,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.molding-readiness.request.v1",
       "outputSchema": "logistics.molding-readiness.receipt.v1",
-      "definitionDigest": "bc900aeecc7dd90ffa492db2833b9ae9903f5a917f0b385c802048ae93c47ae1",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "ac9bc87d77d532f99e10b480034dc877467c8984611fe07847f5f741e8f3b92e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -937,10 +937,52 @@
       "bundle": "logistics",
       "inputSchema": "logistics.movement-evidence.request.v1",
       "outputSchema": "logistics.movement-evidence.receipt.v1",
-      "definitionDigest": "58c8137ed3b1578e5c965ab450977ab760f3e814b23f0ffea21dfafe7d1a3d17",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "d92972f101b6b6d574aa3d8d94a48988b3bfdd60e3967c26f2f172aabc14b8f3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.oversize-dossier",
+      "version": "logistics.oversize-dossier.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.oversize-dossier.request.v1",
+      "outputSchema": "logistics.oversize-dossier.receipt.v1",
+      "definitionDigest": "2c55efa773cec0186fe2dba7b4452c421bba58fa1da6dc810fa0d0cb9b9978e4",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.physical-economy",
+      "version": "logistics.physical-economy.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.physical-economy.request.v1",
+      "outputSchema": "logistics.physical-economy.receipt.v1",
+      "definitionDigest": "dbbcb7a2769df103f524859f95e7cb27a7cc5054ab2fa330fd9d309295b81c48",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.polymer-transfer",
+      "version": "logistics.polymer-transfer.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.polymer-transfer.request.v1",
+      "outputSchema": "logistics.polymer-transfer.receipt.v1",
+      "definitionDigest": "82aea5d1582d42c5db533a106197cc51964362cdd88f7cc5b6821e003e5f1ca8",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -951,10 +993,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.resin-shipment-assessment.request.v1",
       "outputSchema": "logistics.resin-shipment-assessment.receipt.v1",
-      "definitionDigest": "a6e3c8a3639ce64d308ec94e36d22b76133a7e12464af8df58d2bf3d1ae5e6b2",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "e41361251e8217dad3c90bfc76f11e7c1d487e019a28ad10d042890d4ab010b3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -965,10 +1007,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.satellite-activity.request.v1",
       "outputSchema": "logistics.satellite-activity.receipt.v1",
-      "definitionDigest": "34191e814fe5a3decfef212265d5bc382a3da9a9452572423a09fbbf294b797f",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "907431f021a32c2232baaa5dec613ab6618b4553ee28881fd82c1519e10f5c76",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1035,10 +1077,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.supply-chain-risk.request.v1",
       "outputSchema": "logistics.supply-chain-risk.v1",
-      "definitionDigest": "dee0f8e5e7e35a4a510cba37eb40d1b6caa49264e448630dc346f2c4afc678bf",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "be77be22720b08cfe1d61d35d49c2a3e5fdb62e538efa838ec619e9b4fde7c74",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1049,10 +1091,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.terminal-allocation.request.v1",
       "outputSchema": "logistics.terminal-allocation.receipt.v1",
-      "definitionDigest": "39a616b33ae2961b8ca161acc1efbd0bee306db35a6214ae43921230925647e0",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "33bb77c495df8f04f8df77f18efde3e8a2fafbc8a1fbb4d29e0afd637e168882",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1063,10 +1105,10 @@
       "bundle": "simulation-design",
       "inputSchema": "logistics.terminal-events.request.v1",
       "outputSchema": "logistics.terminal-events.receipt.v1",
-      "definitionDigest": "497c5c7771221c5ea514e09b8218a209c1fd2f018fc3dbbc98c84f00e8ecd226",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "5b3b6354474cd9899c069f27e659f83b6057bf710256da2adfa5c14d9873fd4e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1077,10 +1119,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.terminal-readiness.request.v1",
       "outputSchema": "logistics.terminal-readiness.receipt.v1",
-      "definitionDigest": "e3b5ebaa357c3997ec70598bcb4b3c5b776acd6c1c77bae3f69da6ba254395a7",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "daa897d13cfa18f7a17044665a0a1ee7b3e096dbe1221fba7d241afd7517ed67",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1091,10 +1133,10 @@
       "bundle": "logistics",
       "inputSchema": "logistics.wind-route.request.v1",
       "outputSchema": "logistics.wind-route.receipt.v1",
-      "definitionDigest": "d02c0f6d46149783f5b22e881d1d5397be563db24c2fed100a595b390ee283bb",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "fa36a1e484d142c87933616fc4525bd82160ae5349415f723f15b9b1a7bdd75f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1105,10 +1147,10 @@
       "bundle": "logistics",
       "inputSchema": "maritime.domain-encounters.request.v1",
       "outputSchema": "maritime.domain-encounters.receipt.v1",
-      "definitionDigest": "fa981965f0617590e6801fed168a6ee89f777fb8ce38cb7c2c457e28163640cb",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "f5e3a37596a64a453f6199b93452f80c2acc3a8f9ce558893ecac410b6317be5",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1119,10 +1161,10 @@
       "bundle": "simulation-design",
       "inputSchema": "maritime.replay-window.request.v1",
       "outputSchema": "maritime.replay-window.receipt.v1",
-      "definitionDigest": "42450547fe014de6ba4f957f8b93fa05167fa4fa5a001b461dcf647314053b82",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "fc2f933c1e259b96da8efefd5ea43daed831dc3262547b2225612b388deda902",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1133,10 +1175,10 @@
       "bundle": "logistics",
       "inputSchema": "maritime.ship-domain.request.v1",
       "outputSchema": "maritime.ship-domain.receipt.v1",
-      "definitionDigest": "130192a46a27212ff1168a254c0a75644acbaf4b3aa381ea39eeb687a1fd2d7c",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "54e538c36823eae1fa9785fe8d1cbf7656efce7f913da2d80b0658ad2c6f85b6",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1161,10 +1203,10 @@
       "bundle": "analysis",
       "inputSchema": "measurement.calibration-affine.request.v1",
       "outputSchema": "measurement.calibration-affine.receipt.v1",
-      "definitionDigest": "d570f493b7895fc8adc1c3b3624af1130842d08cb6d7cfa7c222cd4d47be93e1",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "b084c7991a7178ffff0ad312417efd2f30d3576974b9c30c4f1ac140915675f1",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1175,10 +1217,10 @@
       "bundle": "analysis",
       "inputSchema": "measurement.clock-affine.request.v1",
       "outputSchema": "measurement.clock-affine.receipt.v1",
-      "definitionDigest": "c4bff62eb2f4c0b4cc082a4303133e52f96e058c393a554b11bce8e839a4c223",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "8feb0270a9f6445e94c557f93511b7f551df91cf40e55e04992fce6de9b10314",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1189,10 +1231,10 @@
       "bundle": "analysis",
       "inputSchema": "measurement.reservoir-linear.request.v1",
       "outputSchema": "measurement.reservoir-linear.receipt.v1",
-      "definitionDigest": "b36474f254159347b406348b3716832cc43f8ede95ee1705154cde8146117b0a",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "8dd486ea018dd34a498d8e93944b79810cc04754c15217b31d88e1c391303ac4",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1203,10 +1245,10 @@
       "bundle": "analysis",
       "inputSchema": "measurement.streaming-linear.request.v1",
       "outputSchema": "measurement.streaming-linear.receipt.v1",
-      "definitionDigest": "e4b216ff44c8080ce3e8acd7d0f262ae288e4a5daad13e92f5fd68f2e086da41",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "8d083e7eb000a4bec7f9fd8ed37aa9c856723c99ae088c6a083137f626fb4065",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1217,10 +1259,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "physical-ai.clip-custody.request.v1",
       "outputSchema": "physical-ai.clip-custody.receipt.v1",
-      "definitionDigest": "db2cb3b946fa269a511253ce8a26262afc1d6edd835be5a4214f91f34501107a",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "523ba5ed09b9c4f575f397ee897cc7b080f14effb435553b2fad67ed9bd35513",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1245,10 +1287,10 @@
       "bundle": "analysis",
       "inputSchema": "governed-affine-reconciliation.request.v1",
       "outputSchema": "governed-affine-reconciliation.receipt.v1",
-      "definitionDigest": "bc790f0dc503097a23133f6a63749fe5fc01d81e45fdd3fa01baf89fbe0dade9",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "72f8fe3bcadc66d7ea04d91bd7b246568577880b780017c143cb4a2a6bd8614c",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1259,10 +1301,10 @@
       "bundle": "analysis",
       "inputSchema": "reconciliation.rational-constraints.request.v1",
       "outputSchema": "reconciliation.rational-constraints.receipt.v1",
-      "definitionDigest": "098e44fcad79b7208b9c6c61163232b8e24d2d969b60b7ce0fc0ee42ca278bb6",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "719b7e9117d920abbfb3729e786d47ce9708a508f2d5a8d29dc16370d0c7872f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1273,10 +1315,10 @@
       "bundle": "analysis",
       "inputSchema": "registration.rigid-correlated.request.v1",
       "outputSchema": "registration.rigid-correlated.v1",
-      "definitionDigest": "3c881a54fe9bb2d60307bd3f20c81be5a74f357dd6e10485eb98fb7ffa5117af",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "3955cb33d7f40bca9c2d522c5c8336b63891f47c23b255dfe5029d2b6437b7cd",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1287,10 +1329,10 @@
       "bundle": "analysis",
       "inputSchema": "replay.recorded-multimodal.request.v1",
       "outputSchema": "replay.recorded-multimodal.v1",
-      "definitionDigest": "bce6b14e0742461c751883444e5be0b35bc963f7e20915d38a639f62dc21d32e",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "57a6f862ca3a8c03ea4eea81b700d6b48f5a7879ff2dfaeaa600af9f1f27af01",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1301,10 +1343,10 @@
       "bundle": "simulation-design",
       "inputSchema": "retrieval.retained-candidate-rank.request.v1",
       "outputSchema": "retrieval.retained-candidate-rank.receipt.v1",
-      "definitionDigest": "63104bb5e53d6f1a98b756064d5a26d61d84d10120ccec7abdec4ae6f4482d5c",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "cd9d81bac479b16c05e004788389f07581cb4246aff3db4c76edbd5e17ac37fd",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1315,10 +1357,10 @@
       "bundle": "logistics",
       "inputSchema": "routing.route-search.request.v1",
       "outputSchema": "routing.route-search.receipt.v1",
-      "definitionDigest": "342f4bf8e5f807cf0efd5d31128e551d19e72e675cf0eefc546048e295c9f905",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "9b969de896d9996b1db518b68d7b6b26cd7ebcfddc337ac4854bc23673fda963",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1329,10 +1371,10 @@
       "bundle": "logistics",
       "inputSchema": "routing.vehicle-routing.request.v1",
       "outputSchema": "routing.vehicle-routing.receipt.v1",
-      "definitionDigest": "311b15fc31c0a803bf2ca511fafd443b46f65f6b4c32641e83b8c156796fe05b",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "f983c7f9c65d2f981ed1d3a2aec2e0e5c6789b209d6b46695c1152eae6d2809e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1343,10 +1385,10 @@
       "bundle": "analysis",
       "inputSchema": "science.align-observations.request.v1",
       "outputSchema": "science.align-observations.receipt.v1",
-      "definitionDigest": "9fb23a36944d4894ba40286a3b6c88b28e5be2f5106c2d56f8076d5c56329787",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "1ba8c1b9c454e8d5c1809c54b801919967181d1dd6762e737ccfe2bcfe39ff6f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1357,10 +1399,10 @@
       "bundle": "analysis",
       "inputSchema": "science.graph-attention-project.request.v1",
       "outputSchema": "science.graph-attention-project.receipt.v1",
-      "definitionDigest": "9eed71bd6f26249075a5c55252295a5c86a67b256daebd87da08321cfaaa13ac",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "3e1487b3217fa36cb9b3b2b3bf764ae78e7a050443405c361d916ae9ebf31fe1",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1371,10 +1413,10 @@
       "bundle": "analysis",
       "inputSchema": "science.manifold-graph-features.request.v1",
       "outputSchema": "science.manifold-graph-features.receipt.v1",
-      "definitionDigest": "c06f3d73ff379ae693dc29915964c572d897679a5e175f59916da8baef1fd667",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "74aad2bf63f4dc38c5db408f630440a5ad4266859d52462c256c9a8e3335de44",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1385,10 +1427,10 @@
       "bundle": "analysis",
       "inputSchema": "science.replicate-covariance.request.v1",
       "outputSchema": "science.replicate-covariance.receipt.v1",
-      "definitionDigest": "70253f4d4cd17a5804916a00d91f311539be2e20d8ad9fc18e28c13796125f1e",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "1c00a778431df4aa1fe894047d57cf028538d0795b3c5419426fa48e56c31660",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1399,10 +1441,10 @@
       "bundle": "analysis",
       "inputSchema": "sensing.camera-ground.request.v1",
       "outputSchema": "sensing.camera-ground.receipt.v1",
-      "definitionDigest": "7a556fe59482690c9f2b31bd384293d406d4ff2fd68dab845a266d7a53dccc45",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "97eb9eb4275fb0e3d58765dbdb6afc1a1117dcfd7e18b47f4f61099a0b3b54ce",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1413,10 +1455,10 @@
       "bundle": "analysis",
       "inputSchema": "sensing.gnss-solution.request.v1",
       "outputSchema": "sensing.gnss-solution.receipt.v1",
-      "definitionDigest": "e5c72fd8768b2be0dedd4e3dae36df8c6e0d2ba041ac1c31c9c39c057e9513fd",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "bdf2f2b4c8cc3b72fdd6a3924b0cc1c1f3106692a051b2bf3aafb3e231bb38ec",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1427,10 +1469,10 @@
       "bundle": "analysis",
       "inputSchema": "sensing.spectral-indices.request.v1",
       "outputSchema": "sensing.spectral-indices.receipt.v1",
-      "definitionDigest": "d1ade29bf2a21d8a6caf573cf3a1d56f4d17fe7679c7633228486574169d74ce",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "a6fb83b6433191213d43733655ef2c7905cb10c0b6a68a7610322d9ee448371f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1455,10 +1497,10 @@
       "bundle": "simulation-design",
       "inputSchema": "simulation.oscillator.request.v1",
       "outputSchema": "simulation.oscillator.receipt.v1",
-      "definitionDigest": "b6e2fef31bd22fe1eade63f1794998b7b9a624718cfb0ccb80815c8024434966",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "c44654dd66d315073e7efeeaf03710b875cc8a7c2a497bb34fb30453b7214179",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1483,10 +1525,10 @@
       "bundle": "simulation-design",
       "inputSchema": "simulation.ship-step.request.v1",
       "outputSchema": "simulation.ship-step.receipt.v1",
-      "definitionDigest": "44317ed00e820b21c1751989a8123460827eb5a025f878aa35a4d11f3fb5eaf7",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "4742482127ca6920de14bb561f483fdc833703902bb80d4ae9392b18904331a8",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1497,10 +1539,10 @@
       "bundle": "simulation-design",
       "inputSchema": "simulation.truck-replay.request.v1",
       "outputSchema": "simulation.truck-replay.receipt.v1",
-      "definitionDigest": "839f6bf27e1325b0909dbc7f0c2c7c73337573235583d8690c8b9c9802e68b0d",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "cffb99502468f281c20830ff3f04eab2023d678d280ba3545d5c435f4622574f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1525,10 +1567,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "spatial.crs-project.request.v1",
       "outputSchema": "spatial.crs-project.receipt.v1",
-      "definitionDigest": "c52fae68d6bdcfa70de97aa1be42599d65aba3b657555bc6d96a8ab768de044c",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "93898e17a049606825260c4b3c20657440e19d6ac07640f64cfd6c9511b83e3d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1539,10 +1581,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "spatial.frame-transform.request.v1",
       "outputSchema": "spatial.frame-transform.receipt.v1",
-      "definitionDigest": "92575f68c825995d673d306f9a48a71a11353225f5f03bec712d8fb670506ff5",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "573466cd727af3e4ead4902392d07d860118e3783654f547d40461fbc4e8de42",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1553,10 +1595,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "spatial.geodetic-coordinates.request.v1",
       "outputSchema": "spatial.geodetic-coordinates.receipt.v1",
-      "definitionDigest": "1b256127832bd70755beb6b6325b2d5227f84437f1207b47dc7656593c536c9a",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "09fc75f32ba4cfa5fa26dc19009efbefd07813fe52197237fdbd30e8ce52a607",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1567,10 +1609,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "spatial.geofence-evidence.request.v1",
       "outputSchema": "spatial.geofence-evidence.receipt.v1",
-      "definitionDigest": "978ecdef36ce773c8825a64b1905d51f0ae988668bfe40d271a9ca1dfa20bfe7",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "df3c9f871b6afb41010b30a2e02b0c7dd0a4a7150d4c62f53febefdd9e71356e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1581,10 +1623,10 @@
       "bundle": "analysis",
       "inputSchema": "spatial.ordinary-kriging.request.v1",
       "outputSchema": "spatial.ordinary-kriging.receipt.v1",
-      "definitionDigest": "2fb243d4ecea20da386d6108f6b973b37069c9d3bca99ca3b2a17cb155b49afd",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "f465a9f0e75dd85f59022b4552c170af15be656b01267a694fcb2a0e352b8a93",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1595,10 +1637,10 @@
       "bundle": "analysis",
       "inputSchema": "telemetry.normalize-events.request.v1",
       "outputSchema": "telemetry.normalize-events.receipt.v1",
-      "definitionDigest": "abd04b5053eecb4fc7254873b5a13c13ac2caed1063103e1a998a1a06a2dd941",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "f44e83b24f3da3c93d2827da6aef3e015f3edb014131d77444bf91bf68106bb5",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1609,10 +1651,10 @@
       "bundle": "analysis",
       "inputSchema": "telemetry.window-assess.request.v1",
       "outputSchema": "telemetry.window-assess.receipt.v1",
-      "definitionDigest": "8277fded738029e2c7ca8d0e321fb552ee323461b6515f3095d44a6746a0d33b",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "15dd72db0a2fdcdf3e02d4b1239b062be5eb9601ad13920312202440770b3bd4",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1623,10 +1665,10 @@
       "bundle": "analysis",
       "inputSchema": "topology.descent-basins.request.v1",
       "outputSchema": "topology.descent-basins.receipt.v1",
-      "definitionDigest": "c66c5158d3adf058401d812573f4a18dbaa2c1fde12cb8d96371156bf6584f66",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "6210bc3c12a7d738709a1b2825bc609bc4ca628dc881df74e4f3e0fe9cfed258",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1637,10 +1679,10 @@
       "bundle": "analysis",
       "inputSchema": "topology.graph-persistence.request.v1",
       "outputSchema": "topology.graph-persistence.receipt.v1",
-      "definitionDigest": "3bda45604332b350905bf047cf37a1f900e253f8f087fafe5ceb778af046f51a",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "d32e9f249e4b2a8a08fd8f7e85a2ead3b244cef8eb7e7c2a92ffb6dda139031b",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1651,10 +1693,10 @@
       "bundle": "shared-infrastructure",
       "inputSchema": "transformation.evidence-table.join-request.v1",
       "outputSchema": "transformation.evidence-table.join-receipt.v1",
-      "definitionDigest": "6d242cd8546878b7a26c0b442ceaf63159cc1e5796ba4a7ff90862d3706aeece",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "a815b4c98c07aca998ad8c6a6e0b9d42fe8a304a3339d65863c4a23ffdddfe28",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1665,10 +1707,10 @@
       "bundle": "spatial-foundation",
       "inputSchema": "twin.spatial-neighborhood.request.v1",
       "outputSchema": "twin.spatial-neighborhood.receipt.v1",
-      "definitionDigest": "ceefc23898766242bc8127948f84b39505ec18fb3c4c3deee71e4c464af33f64",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "12be274854ae61da0f2cf6c3672dae495958385cd56426007d7c55afb049f881",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -1693,10 +1735,10 @@
       "bundle": "simulation-design",
       "inputSchema": "workload.yield-budget.request.v1",
       "outputSchema": "workload.yield-budget.receipt.v1",
-      "definitionDigest": "7892b7ed758eadbba3d109306b1969fd24ccc047b7c967f864935bd0a1284f07",
-      "submission": "REJECT_UNRESOLVED_PROFILE",
+      "definitionDigest": "e94a560cbf791c21bd0e3215bfa85fde7fd0824deb3e2cf11ec9e027c0d68f41",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
       "qualification": {
-        "engineering": "LEGACY_IMPLEMENTATION_ONLY",
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
         "domain": "UNRESOLVED",
         "field": "UNRESOLVED"
       }
@@ -2117,7 +2159,7 @@
       "capabilityId": "logistics.action-reconciliation",
       "runtime": "node",
       "entrypoint": "src/logistics/action-reconciliation.ts",
-      "sourceDigest": "2ac4e8787a032496d4cd5c52013351d13de6170211e8db843f8510c327836d60"
+      "sourceDigest": "3c3f98d4f7c45087de080e2e7d1212fb7592b6c9cd9e7c591b0f7e5ec9c96d2d"
     },
     {
       "id": "logistics.economic-scenario:node",
@@ -2125,7 +2167,7 @@
       "capabilityId": "logistics.economic-scenario",
       "runtime": "node",
       "entrypoint": "src/logistics/economic-scenario.ts",
-      "sourceDigest": "4b73e5440b55a3e6ae94e7ff80ca3af32ec5b2daa0d7849daf6ca31f05b514ee"
+      "sourceDigest": "bad32ee74e6dd132fd6570de20da3b27258db6552e82cca09579e1ce75177b2d"
     },
     {
       "id": "logistics.equipment-review:node",
@@ -2133,7 +2175,7 @@
       "capabilityId": "logistics.equipment-review",
       "runtime": "node",
       "entrypoint": "src/logistics/equipment-review.ts",
-      "sourceDigest": "1e967b8359fb3eae3be42acabbe1df47a1ac2a3e292e5384d9ff711515f0c7d8"
+      "sourceDigest": "2b6ddc7559c77c9f7ca3e7d8e626e84829936b3ee4e442595dd505d2b8fbed8f"
     },
     {
       "id": "logistics.eta-window:node",
@@ -2149,7 +2191,7 @@
       "capabilityId": "logistics.financial-reconciliation",
       "runtime": "node",
       "entrypoint": "src/logistics/operational-records.ts",
-      "sourceDigest": "569ea41defb3b66ff1e94813479f27cfb9b66969d1c81215cb5f13594c256f30"
+      "sourceDigest": "ee8d730bc2e7f1f17b616f602c90c3968cfa3fd64332c36f73ebcae17b09ff48"
     },
     {
       "id": "logistics.geofence-transitions:node",
@@ -2165,7 +2207,7 @@
       "capabilityId": "logistics.material-genealogy",
       "runtime": "node",
       "entrypoint": "src/logistics/material-genealogy.ts",
-      "sourceDigest": "ba7aca5401794032cc9fb685e52a5cab161d7c2b67f1e4297fd961f84b7c3ac6"
+      "sourceDigest": "98c7dec660c2edc570afd267e769ec5d499d8cbeda6ae43a1bfbbab3c3ec1d4d"
     },
     {
       "id": "logistics.molding-readiness:node",
@@ -2182,6 +2224,30 @@
       "runtime": "node",
       "entrypoint": "src/logistics/movement-evidence.ts",
       "sourceDigest": "a6f4d4888caf7ae34bead70ca8a2881165bacdbc51b015c01d95105d2319d1b6"
+    },
+    {
+      "id": "logistics.oversize-dossier:node",
+      "version": "logistics.oversize-dossier.v1",
+      "capabilityId": "logistics.oversize-dossier",
+      "runtime": "node",
+      "entrypoint": "src/logistics/oversize-dossier.ts",
+      "sourceDigest": "c42351f1de334f6f2bd57462526343e3a13edb0512e6017690ab49461cbd1967"
+    },
+    {
+      "id": "logistics.physical-economy:node",
+      "version": "logistics.physical-economy.v1",
+      "capabilityId": "logistics.physical-economy",
+      "runtime": "node",
+      "entrypoint": "src/logistics/physical-economy.ts",
+      "sourceDigest": "4faf3e7bedc54202cda46eec20c9ee747e8643fbb70ef75583376c97582957d8"
+    },
+    {
+      "id": "logistics.polymer-transfer:node",
+      "version": "logistics.polymer-transfer.v1",
+      "capabilityId": "logistics.polymer-transfer",
+      "runtime": "node",
+      "entrypoint": "src/logistics/polymer-transfer.ts",
+      "sourceDigest": "8af967a3cf858f2955af9800074d5c916a18446c338f09fb9f3854e34a6eeebb"
     },
     {
       "id": "logistics.resin-shipment-assessment:node",
@@ -2205,7 +2271,7 @@
       "capabilityId": "logistics.shipment-exception-evaluation",
       "runtime": "node",
       "entrypoint": "src/logistics/shipment-exception-evaluation.ts",
-      "sourceDigest": "a872e35090dd33a58b085ea04ee03079c5dc5efa5d8fb46cda035796fd8635ad"
+      "sourceDigest": "6e454bc192b2d434a99e616396b907887abb7aa6b8df05eeca84b0893eccf228"
     },
     {
       "id": "logistics.shipment-exception:node",
@@ -2213,7 +2279,7 @@
       "capabilityId": "logistics.shipment-exception",
       "runtime": "node",
       "entrypoint": "src/logistics/shipment-exception.ts",
-      "sourceDigest": "28766676d4eee4b572e355e8aaabd220d95c70ff5c97d98c9c78c4dbd438a370"
+      "sourceDigest": "2b7b96c07be8e60bd1953b342a2c6be549db34ebae915419dd48b14d5f6c8940"
     },
     {
       "id": "logistics.shipment-state:node",
@@ -2221,7 +2287,7 @@
       "capabilityId": "logistics.shipment-state",
       "runtime": "node",
       "entrypoint": "src/logistics/operational-records.ts",
-      "sourceDigest": "569ea41defb3b66ff1e94813479f27cfb9b66969d1c81215cb5f13594c256f30"
+      "sourceDigest": "ee8d730bc2e7f1f17b616f602c90c3968cfa3fd64332c36f73ebcae17b09ff48"
     },
     {
       "id": "logistics.supplier-dossier:node",
@@ -2229,7 +2295,7 @@
       "capabilityId": "logistics.supplier-dossier",
       "runtime": "node",
       "entrypoint": "src/logistics/supplier-dossier.ts",
-      "sourceDigest": "1663e593bca03195068a5d0331aa659c694cddcae4f4df8c71d8e85bd5a66f6f"
+      "sourceDigest": "2934453205747e75b3b5d3c182a1bfc29109890fbb452ee68e12a1dc13035f9f"
     },
     {
       "id": "logistics.supply-chain-risk:node",
@@ -2301,7 +2367,7 @@
       "capabilityId": "measurement.calibrated-window",
       "runtime": "node",
       "entrypoint": "src/scientific/calibrated-window.ts",
-      "sourceDigest": "bb3ad065bdb56d6991ce6db41d4001537a0f904f97e2498d1aece9031574a509"
+      "sourceDigest": "96c38b84aceeba21c21f4864297038fbec6482a779788ba952ceb2124bbfeb16"
     },
     {
       "id": "measurement.calibration-affine:node",
@@ -2469,7 +2535,7 @@
       "capabilityId": "simulation.finite-game",
       "runtime": "node",
       "entrypoint": "src/logistics/finite-game.ts",
-      "sourceDigest": "3a91f71f654fa12cf384a4cbec4a8f68a1da5e763d9a492216ada6107cd154d3"
+      "sourceDigest": "d877e81accf93370a8e1cd1b65f46150a550d9def8aaa68bf77fa0c2b6942c1f"
     },
     {
       "id": "simulation.oscillator:node",
@@ -2485,7 +2551,7 @@
       "capabilityId": "simulation.policy-replay",
       "runtime": "node",
       "entrypoint": "src/logistics/policy-replay.ts",
-      "sourceDigest": "09884ba176f20acab10ea12bcaea14deb4cc63fb746608d6c2d327a67be98f2e"
+      "sourceDigest": "a433cac0fea94bf19803c67a2d9f6f31ebf1eff2dd24d71cb5930f2e031ddf2a"
     },
     {
       "id": "simulation.ship-step:node",
@@ -2629,5 +2695,5 @@
     "Source digests retain their declared entrypoint/dependency scope; this inventory is not a full build SBOM.",
     "Admission, independent validation, commercial rights, field performance and physical action remain separate decisions."
   ],
-  "inventoryDigest": "8a846d04a54612eaca3b1e9f2f297566964191dce39069a43c46d84c689ff8b7"
+  "inventoryDigest": "e7f116b0a2b10556324109e408a8ea756c9382f9c1f8f109819e122e7e9e30ce"
 }

@@ -20,7 +20,7 @@ const code = (expected: string) => (error: unknown) => isFoundationError(error) 
 
 test("one unchanged covariance capability has two explicit compatible implementations and keeps Node default", async () => {
   const f = covarianceInterchangeFixture(), node = await f.prepare(NODE_IMPL), julia = await f.prepare(JULIA_IMPL)
-  assert.equal(f.catalog.definitions.length, 114); assert.equal(f.catalog.implementations.length, 115)
+  assert.equal(f.catalog.definitions.length, 117); assert.equal(f.catalog.implementations.length, 118)
   assert.deepEqual(capabilityDefinition(node.spec), capabilityDefinition(julia.spec))
   assert.equal(f.implementations.length, 2)
   assert.equal(f.catalog.defaultImplementations.find(d => d.capabilityId === COVARIANCE_CAPABILITY)?.implementationId, NODE_IMPL)

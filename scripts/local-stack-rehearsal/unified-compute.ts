@@ -1,3 +1,5 @@
+import { domainExtensionsRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/domain-extensions-rehearsal";
+import { rehearseBrowserAlerts } from "./alerts";
 /** One host-qualified control plane, actual supervisors, IPC kernels and durable
  * corridor parent. Protocol image pins here are deliberately NOT release images. */
 import assert from "node:assert/strict";
@@ -172,14 +174,19 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
       else { assert.equal(view.result.value.result.status, "MATCH"); assert.equal(view.result.value.result.reconciliationAuthorized, false); }
     }
 
+    const alerts = await rehearseBrowserAlerts(f, p.stage);
+    check("Browser alert revisions retain source samples and require a distinct exact-message acknowledgement; partial readings stay HELD");
     const documentedMethods: string[] = [];
-    for (const example of [...shipmentExceptionRehearsalCases(tenantId), ...industrialEvidenceRehearsalCases(tenantId), ...actionReconciliationRehearsalCases(tenantId), ...calibratedWindowRehearsalCases(tenantId)]) {
+    for (const example of [...shipmentExceptionRehearsalCases(tenantId), ...industrialEvidenceRehearsalCases(tenantId), ...actionReconciliationRehearsalCases(tenantId), ...calibratedWindowRehearsalCases(tenantId), ...domainExtensionsRehearsalCases(tenantId)]) {
       const payload = structuredClone(example.payload) as Wire;
       const semantics = documentedCapabilitySemantics(example.transformationId, payload)!;
       const sources = payload.inputObservationIds.map((id: string) => ({ id, tenantId, synthetic: true, evidenceKind: "documented-contract-fixture", value: null }));
       const { view } = await capability(specs.find(s => s.id === example.transformationId)!, payload, semantics, sources);
       assert.equal(view.result.value.executionAuthorized, false);
       documentedMethods.push(example.transformationId);
+      if (example.transformationId === "logistics.polymer-transfer") { assert.equal(view.result.value.result.status, "REVIEWABLE_DECLARATION"); assert.equal(view.result.value.result.inventoryAuthority, false); }
+      if (example.transformationId === "logistics.oversize-dossier") { assert.equal(view.result.value.result.status, "REVIEWABLE_DECLARED_DOSSIER"); assert.equal(view.result.value.result.movementAuthorized, false); }
+      if (example.transformationId === "logistics.physical-economy") { assert.equal(view.result.value.result.status, "REVIEWABLE_DECLARED_ACCOUNTING"); assert.equal(view.result.value.result.financialPostingAuthorized, false); }
       if (example.transformationId === "measurement.calibrated-window") assert.equal(view.result.value.result.featureCovariance[0][0], 9.5);
       if (example.transformationId === "logistics.action-reconciliation") assert.equal(view.result.value.result.effectState, "UNKNOWN");
       if (example.transformationId === "logistics.shipment-exception") {
@@ -269,10 +276,11 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
     const states = (await f.owner.pool.query("SELECT state,attempt,count(*)::int n FROM scale_runtime.compute_job GROUP BY state,attempt")).rows;
     assert.deepEqual(states, [{ state: "succeeded", attempt: 1, n: UNIFIED_JOB_COUNT }]);
     assert.equal(jobs.length, UNIFIED_JOB_COUNT - 1); assert.equal(new Set(jobs.map(job => job.jobId)).size, UNIFIED_JOB_COUNT - 1);
-    check("Actual publisher closes all 24 completion outbox records into a verified append-only journal; every job succeeded on its first attempt");
+    check(`Actual publisher closes all ${UNIFIED_JOB_COUNT} completion outbox records into a verified append-only journal; every job succeeded on its first attempt`);
     receipt = { contract: "orphic.unified-host-case.v2", nonce, result: "passed", backendNode: process.version, catalog: { definitions: catalog.definitions.length, bindings: catalog.implementations.length, bundles: catalog.bundles.length },
       resources: { database: (await f.owner.pool.query("SELECT current_database() AS name")).rows[0].name, bucket: f.bucket }, allJobIds: journal.map(row => row.body.jobId).sort(),
       runtimeCoverage: runtimes, jobs, preexistingBrowserJobCount: 1, successfulJobs: UNIFIED_JOB_COUNT, retriedJobs: 0, failedJobs: 0, skippedWorkers: 0,
+      alerts,
       documented: { methods: documentedMethods.sort(), dispositionAndCorrectionRetained: true, refusedInvestigationPrefixRetained: true },
       covariance: { sameRequest: node.request, nodeJob: node.view.job.id, juliaJob: julia.view.job.id, scientificReceiptDigest: hashCanonical(node.view.result.value), exactReceiptEquality: true, independentRationalMatrix: [[.5, -3 / 64], [-3 / 64, 137 / 64]] },
       corridor: { runId, state: "succeeded", completedStages: 4, operatorPreviewedControls, missingMappingHeldBeforeDispatch: true, previousSuccessPreserved: true },

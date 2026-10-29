@@ -127,7 +127,7 @@ test("actual PostgreSQL restore validation rejects lost versions and excess or m
       for (const table of ["workflow_definition_revision", "workflow_run", "workflow_step", "workflow_occurrence"]) {
         await t.test(`${table} requires its exact table identity`, async () => {
           await client.query(`ALTER TABLE scale_runtime.${table} RENAME TO unrelated_restore_table`)
-          try { await assert.rejects(client.query(sql), /workflow table identities or tenant RLS/) }
+          try { await assert.rejects(client.query(sql), /schema, tables|workflow table identities or tenant RLS/) }
           finally { await client.query("ROLLBACK"); await client.query(`ALTER TABLE scale_runtime.unrelated_restore_table RENAME TO ${table}`) }
         })
         await t.test(`${table} requires enabled tenant RLS`, async () => {
@@ -144,6 +144,18 @@ test("actual PostgreSQL restore validation rejects lost versions and excess or m
           await client.query(`ALTER POLICY ${table}_tenant ON scale_runtime.${table} USING (true)`)
           try { await assert.rejects(client.query(sql), /workflow table identities or tenant RLS/) }
           finally { await client.query("ROLLBACK"); await client.query(`ALTER POLICY ${table}_tenant ON scale_runtime.${table} USING (tenant_id=NULLIF(current_setting('app.tenant_id',true),''))`) }
+        })
+      }
+      for (const table of ["alert_rule_revision", "alert_occurrence", "alert_delivery", "alert_delivery_event"]) {
+        for (const [label, mutation, reversal] of [
+          ["direct access", `GRANT SELECT ON scale_runtime.${table} TO pilot_api`, `REVOKE SELECT ON scale_runtime.${table} FROM pilot_api`],
+          ["RLS loss", `ALTER TABLE scale_runtime.${table} DISABLE ROW LEVEL SECURITY`, `ALTER TABLE scale_runtime.${table} ENABLE ROW LEVEL SECURITY`],
+          ["permissive policy", `CREATE POLICY bypass ON scale_runtime.${table} USING (true)`, `DROP POLICY bypass ON scale_runtime.${table}`],
+          ["wrong identity", `ALTER TABLE scale_runtime.${table} RENAME TO unrelated_restore_table`, `ALTER TABLE scale_runtime.unrelated_restore_table RENAME TO ${table}`],
+        ]) await t.test(`${table} refuses ${label} on restore`, async () => {
+          await client.query(mutation!)
+          try { await assert.rejects(client.query(sql), /direct table access|alert identities|schema, tables/) }
+          finally { await client.query("ROLLBACK"); await client.query(reversal!) }
         })
       }
       await client.query(sql)

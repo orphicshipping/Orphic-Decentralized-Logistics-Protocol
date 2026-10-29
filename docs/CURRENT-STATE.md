@@ -2,11 +2,11 @@
 
 29 October 2026. The platform has one control panel and bounded command terminal over shared identity, intake, retained evidence, jobs, reviews and delivery. The geographic renderer displays governed records. The panel submits exact requests; server-side permissions and existing service owners decide whether to accept them. A displayed result is not canonical fact or equipment authority.
 
-The [documentation-led implementation register](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) records the current increment and [remaining local work](DOCUMENTATION-GAPS-2026-10-29.json). All 157 project documents at the audit baseline were read in full; retained evidence/archive payloads received a separately labelled mechanical inventory. Historical receipts remain bound to their original source.
+The [current local completion scope](LOCAL-COMPLETION-2026-10-29.md) and [documentation-led implementation register](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) record the current increment and [remaining local work](DOCUMENTATION-GAPS-2026-10-29.json). All 157 project documents at the audit baseline were read in full; retained evidence/archive payloads received a separately labelled mechanical inventory. Historical receipts remain bound to their original source.
 
-The [generated source catalogue](CURRENT-CAPABILITY-INVENTORY.json) contains **114 definitions / 115 bindings**: **111 Node, one Python, one Rust and two Julia**. Sixteen capabilities have explicit modern semantic profiles; **98 legacy semantic adapters remain unresolved**. Existing bounded legacy methods remain available. The [profile map](PUBLIC-COMPUTE-PROFILES.md) and [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) explain these different scopes.
+The [generated source catalogue](CURRENT-CAPABILITY-INVENTORY.json) contains **117 definitions / 118 bindings**: **114 Node, one Python, one Rust and two Julia**. All 117 capabilities have explicit modern semantic profiles; the 98 individually reviewed legacy adapters are implemented with 998 pinned convention selectors. Existing bounded legacy methods remain available. The [profile map](PUBLIC-COMPUTE-PROFILES.md) and [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) explain these different scopes.
 
-Seven new methods cover shipment exceptions/evaluation, material genealogy, supplier dossiers, equipment review epochs, ambiguous-action reconciliation and joint calibrated-window covariance. Authenticated operator dispositions append corrections through existing observation custody. Investigation preflight, root launch delegation, quote-versus-actual accounting and historical missing-number handling have also been corrected. Focused source/API checks are distinct from the pending fresh frozen-source integration receipt.
+Ten new methods cover polymer transfer/measurement/WMS assessment, oversize dossiers, typed physical-economy accounting, shipment exceptions/evaluation, material genealogy, supplier dossiers, equipment review epochs, ambiguous-action reconciliation and joint calibrated-window covariance. Authenticated operator dispositions append corrections through existing observation custody. Investigation preflight, root launch delegation, quote-versus-actual accounting and historical missing-number handling have also been corrected. Focused source/API checks are distinct from the pending fresh frozen-source integration receipt.
 
 ```mermaid
 flowchart TD
@@ -26,7 +26,7 @@ flowchart TD
   panel --> disposition["Exact-result operator disposition"]
   disposition --> intake
   workflow["Closed durable workflows · generic graphs partial"] --> queue
-  telemetry["Continuous collectors / alert delivery · partial"] --> intake
+  telemetry["Bounded local telemetry / fenced alert delivery / independent ACK"] --> intake
   images["Current 11-role images / correlated recovery · unqualified"] -.-> runtime
 ```
 
@@ -50,4 +50,4 @@ The most recent completed host series before this increment is [ten consecutive 
 
 The [earlier host series](evidence/unified-platform-ten-runs-v1/README.md) at `9481ba5` retains its 53-check/110-job scope. The `95ba817` [seven-image physical checkpoint](evidence/local-images-95ba817-qualification.json) retains its 99-fixture, guardian, startup and scanner scope. Its composed browser run stopped on a Julia digest-order defect subsequently fixed in source/native tests. None of these receipts establishes the current eleven-role, 28-service release or correlated recovery.
 
-Current database schema is `0013`; the generated inventory derives that value and the image/service roles directly from their owners. Existing restore code verifies database privileges and encrypted object identities. Fresh recovery correlated to the current fully composed release remains required. Local software work proceeds without manufacturing customer rights, measured field performance or live operational authority.
+Current database schema is `0014` with 39 exact tables; the generated inventory derives that value and the image/service roles directly from their owners. Existing restore code verifies database privileges and encrypted object identities. Fresh recovery correlated to the current fully composed release remains required. Local software work proceeds without manufacturing customer rights, measured field performance or live operational authority.
