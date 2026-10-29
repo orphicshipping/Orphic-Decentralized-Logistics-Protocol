@@ -1,4 +1,6 @@
 import fs from "node:fs/promises"
+import path from "node:path"
+import { createHash } from "node:crypto"
 
 export type BenchmarkOptions = {
   output: string; phaseJobs: number; soakSeconds: number; soakJobs: number; wallSeconds: number;
@@ -56,8 +58,7 @@ export async function descendantResources(parent: number) {
   await Promise.all(entries.filter(name => /^\d+$/.test(name)).map(async name => {
     try {
       const stat = await fs.readFile(`/proc/${name}/stat`, "utf8"), tail = stat.slice(stat.lastIndexOf(")") + 2).split(" ")
-      const status = await fs.readFile(`/proc/${name}/status`, "utf8"), rssKiB = Number(/^VmRSS:\s+(\d+)\s+kB$/m.exec(status)?.[1] ?? 0)
-      rows.set(Number(name), { ppid: Number(tail[1]), rssBytes: rssKiB * 1024 })
+      rows.set(Number(name), { ppid: Number(tail[1]), rssBytes: 0 })
     } catch (error) { if (!["ENOENT", "ESRCH", "EACCES"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error }
   }))
   const descendants = new Set<number>(); let changed = true
@@ -65,5 +66,36 @@ export async function descendantResources(parent: number) {
     changed = false
     for (const [pid, row] of rows) if (!descendants.has(pid) && pid !== parent && (row.ppid === parent || descendants.has(row.ppid))) { descendants.add(pid); changed = true }
   }
+  await Promise.all([...descendants].map(async pid => {
+    try {
+      const status = await fs.readFile(`/proc/${pid}/status`, "utf8")
+      rows.get(pid)!.rssBytes = Number(/^VmRSS:\s+(\d+)\s+kB$/m.exec(status)?.[1] ?? 0) * 1024
+    } catch (error) { if (!["ENOENT", "ESRCH", "EACCES"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error }
+  }))
   return { count: descendants.size, rssBytes: [...descendants].reduce((sum, pid) => sum + rows.get(pid)!.rssBytes, 0) }
+}
+
+/** Same server/static scope as unified qualification, plus root runtime metadata.
+ * No redirected paths; explicitly exclude mutable cache, diagnostics and build tooling. */
+export async function compiledBuildArtifacts(directory: string, limits = { files: 20_000, bytes: 512 * 1024 * 1024 }) {
+  const files: { path: string; bytes: number; sha256: string }[] = []; let bytes = 0
+  async function walk(file: string) {
+    const stat = await fs.lstat(file)
+    if (stat.isSymbolicLink()) throw new Error("Build evidence must not follow redirected artifact paths.")
+    if (stat.isDirectory()) { for (const name of (await fs.readdir(file)).sort()) await walk(path.join(file, name)); return }
+    if (!stat.isFile()) throw new Error("Build artifacts must be regular files.")
+    bytes += stat.size
+    if (files.length >= limits.files || bytes > limits.bytes) throw new Error("Compiled artifact inventory safety ceiling exceeded.")
+    const value = await fs.readFile(file)
+    if (value.length !== stat.size) throw new Error("Compiled artifact changed during inventory.")
+    files.push({ path: path.relative(directory, file), bytes: value.length, sha256: createHash("sha256").update(value).digest("hex") })
+  }
+  for (const name of ["server", "static"]) await walk(path.join(directory, name))
+  for (const name of (await fs.readdir(directory)).sort()) {
+    if (["server", "static", "cache", "trace", "types", "diagnostics", "build", "turbopack"].includes(name)) continue
+    await walk(path.join(directory, name))
+  }
+  files.sort((a, b) => a.path.localeCompare(b.path))
+  return { files, bytes, digest: createHash("sha256").update(JSON.stringify(files)).digest("hex"),
+    scope: ".next/server, .next/static and runtime root files; cache, trace, types, diagnostics, build tooling and turbopack bookkeeping excluded" }
 }

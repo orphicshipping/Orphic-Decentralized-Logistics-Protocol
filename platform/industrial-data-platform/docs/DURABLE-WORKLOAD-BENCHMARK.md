@@ -18,12 +18,17 @@ assertions accompany execution and publication checks. Results stay UNADMITTED.
 
 ## Prerequisites and execution
 
-Use the pinned backend Node22.23.4, Python environment, native Rust spatial
+Use the pinned backend Node 22.23.4, Python environment, native Rust spatial
 binary, Julia environment/depot, and an existing local PostgreSQL/S3 fixture.
-Build the local application from the same committed source with
-`npm run build:local`. The benchmark refuses tracked changes, requires that
-compiled build, and hashes the tracked implementation and fixture sources plus
-the host supervisor helpers before and after execution.
+The benchmark refuses tracked changes and runs the same pinned Next/Turbopack
+host build as `npm run build:local` before creating the fixture. That build has
+a separate 180-second ceiling and a credential-minimal environment. Its source,
+command, runtime, exit outcome and output digests are retained separately from
+service timings. Tracked implementation/fixture sources and host supervisor
+helpers are hashed before/after. Compiled server, static assets and root runtime
+metadata are inventoried before/after with file/byte ceilings and no symlink
+following. Mutable cache, tracing, diagnostics and compiler tooling are explicitly
+excluded. A BUILD_ID by itself is never treated as source or artifact custody.
 
 Provide `CLOSURE_PRODUCT_PG_URL` (or `CLOSURE_PG_URL`),
 `CLOSURE_E2E_S3_ENDPOINT`, `CLOSURE_E2E_S3_ACCESS_KEY`,
@@ -51,13 +56,13 @@ Failed runs keep a failed receipt and cannot become a clean pass by retrying.
 
 ## Boundaries and reported evidence
 
-- Tenant concurrency phases1,2,4 use one supervisor/kernel per runtime and the
-  existing atomic SQL quota. The default is12 jobs per phase, followed by complete
-  six-family batches for30 seconds, capped at48 jobs. Reaching the soak job cap
+- Tenant concurrency phases 1, 2, 4 use one supervisor/kernel per runtime and the
+  existing atomic SQL quota. The default is 12 jobs per phase, followed by complete
+  six-family batches for 30 seconds, capped at 48 jobs. Reaching the soak job cap
   early is recorded, not labeled as a completed duration. Already admitted jobs
   drain within the wall ceiling. One recovered negative-control job is excluded
   from measured phase quantiles.
-- The control proves HTTP429 at a full queue, idempotent HTTP200 with the same
+- The control proves HTTP 429 at a full queue, idempotent HTTP 200 with the same
   job, and no lease/attempt/reservation under insufficient budget. Restoring the
   declared fixture budget allows that same job to finish. No timestamps are
   rewritten to manufacture timeouts or performance.
@@ -67,14 +72,15 @@ Failed runs keep a failed receipt and cannot become a clean pass by retrying.
   scientific coverage. Successful execution does not establish completeness.
 - Nearest-rank p50/p95/p99 cover HTTP submission, SQL queue delay, full supervised
   execution, authorized result read, outbox publication and creation-to-publication
-  time. Result polling adds up to100ms. Small samples provide descriptive evidence,
+  time. Result polling adds 100ms idle intervals plus query overhead. Small samples provide descriptive evidence,
   not an accepted production SLO. Per-family and per-phase samples remain visible.
-- Memory sampling covers this harness and its descendants every250ms. It excludes
+- Memory sampling covers this harness and its descendants with 250ms idle intervals;
+  actual inter-sample gaps and measurement overhead are reported. It excludes
   shared PostgreSQL/S3 service memory, can double-count shared pages and miss short
   peaks, and is not cgroup enforcement. Contract process guards remain in effect.
   Parent CPU is measured; whole-host compute/energy and GPU costs are unknown.
 - Actual private-database size, encrypted-object size/count and journal bytes are
-  sampled every second and retained before/after. The ceiling excludes shared WAL
+  sampled every fourth resource sample and retained before/after. The ceiling excludes shared WAL
   and storage-provider amplification. Samples are bounds observed at those times,
   not a provider-wide storage cap.
 - Cost records are **internal contract reservations**. Unknown settled/provider

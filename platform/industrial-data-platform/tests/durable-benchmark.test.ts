@@ -1,8 +1,11 @@
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
 import { once } from "node:events"
+import fs from "node:fs/promises"
+import os from "node:os"
+import path from "node:path"
 import { test } from "node:test"
-import { benchmarkOptions, descendantResources, distribution, resultPartiality } from "../scripts/durable-benchmark-support"
+import { benchmarkOptions, compiledBuildArtifacts, descendantResources, distribution, resultPartiality } from "../scripts/durable-benchmark-support"
 
 test("load safety ceilings reject missing, ambiguous, unbalanced and unbounded workloads", () => {
   const base = ["--output", "/tmp/fresh-receipt.json"]
@@ -39,4 +42,22 @@ test("Linux resource sampling includes owned children and does not call machine 
     assert.ok(result.count >= 1); assert.ok(result.rssBytes > 0)
     assert.deepEqual(await descendantResources(2_000_000_000), { count: 0, rssBytes: 0 })
   } finally { const exited = once(child, "exit"); child.kill("SIGTERM"); await exited }
+})
+
+test("compiled custody detects server mutations while naming its mutable-cache exclusion", async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "orphic-build-inventory-"))
+  try {
+    for (const name of ["server", "static", "cache"]) await fs.mkdir(path.join(directory, name))
+    await fs.writeFile(path.join(directory, "server/api.js"), "compiled-first")
+    await fs.writeFile(path.join(directory, "BUILD_ID"), "same-id")
+    const before = await compiledBuildArtifacts(directory)
+    await fs.writeFile(path.join(directory, "cache/mutable"), "runtime cache")
+    assert.equal((await compiledBuildArtifacts(directory)).digest, before.digest)
+    await fs.writeFile(path.join(directory, "server/api.js"), "compiled-second")
+    assert.notEqual((await compiledBuildArtifacts(directory)).digest, before.digest, "Unchanged BUILD_ID must not conceal changed server bytes.")
+    await assert.rejects(compiledBuildArtifacts(directory, { files: 1, bytes: 1024 }), /ceiling/)
+    await assert.rejects(compiledBuildArtifacts(directory, { files: 100, bytes: 1 }), /ceiling/)
+    await fs.symlink(path.join(directory, "BUILD_ID"), path.join(directory, "server/redirect"))
+    await assert.rejects(compiledBuildArtifacts(directory), /redirected/)
+  } finally { await fs.rm(directory, { recursive: true }) }
 })
