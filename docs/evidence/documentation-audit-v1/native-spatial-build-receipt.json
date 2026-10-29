@@ -1,0 +1,59 @@
+{
+  "verifiedBeforeBuild": true,
+  "transformationsQualified": false,
+  "nationalDatumExecuted": false,
+  "systemInstall": false,
+  "proj": {
+    "version": "9.9.0",
+    "banner": "Rel. 9.9.0, September 15th, 2026\nusage: proj [-bdeEfiIlmorsStTvVwW [args]] [+opt[=arg] ...] [file ...]",
+    "prefix": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/prefix/proj",
+    "source": "proj-9.9.0.tar.gz",
+    "built": true
+  },
+  "sofa": {
+    "version": "20231011",
+    "tool": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/bin/sofa-dtdb",
+    "library": "/workspace/orphic-local-audits/docs-gap-20261029/sofa-build-la1rd9fz/sofa/20231011/c/src/libsofa_c.a",
+    "model": "iauDtdb",
+    "built": true
+  },
+  "sgp4Reference": {
+    "built": false,
+    "reason": "Outside bounded SOFA/PROJ native-test scope."
+  },
+  "spice": {
+    "built": false,
+    "reason": "Outside bounded SOFA/PROJ native-test scope."
+  },
+  "qualificationScope": "CPU source build and bounded numerical reference cases only; no national datum, field sensor, GPU or production-image qualification.",
+  "sourceDigests": {
+    "tools/sofa_dtdb.c": "9ca4a2245d1ca671fce7c2b940db9d8aeb3cd9705db61d53fdb430d2d5653f41",
+    "tools/sofa_c2t.c": "bef22ca59f9f0dd3874da35031b1cdc518159b67d5ef7f2073a59e6793e34cb9"
+  },
+  "binaryDigests": {
+    "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/bin/sofa-dtdb": "21422de25d2d8d3524bef85febcd6aaefa1a02654010390cd105f86cf9d0ef58",
+    "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/bin/sofa-c2t": "a80550fb63cd0f1fe8232bb3aaf9e9701ce37ff4ddbd4ddaf26119090fe9bb6e",
+    "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/prefix/proj/bin/proj": "babdb89cbd8886f072c4c4096463484754705ae3b3bbe049a3dd2527aa9f5955",
+    "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/prefix/proj/bin/projinfo": "c201352b439ba49e4992fd27841e6505c0366c78f5cdfdcdd95817d0df018a57",
+    "/workspace/orphic-local-audits/docs-gap-20261029/sofa-build-la1rd9fz/sofa/20231011/c/src/libsofa_c.a": "4e9c1421a0d2b924b0a54bd55f10cf9158733b88f0efc8b85900dc034ba0ef4e"
+  },
+  "runtimeLibraryDigests": {
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307",
+    "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/prefix/proj/lib/libproj.so.25.9.9.0": "9d3f0fd83e92bdc80d86c4696b85906e5a99f6a01626fb5f986a6b513723b675",
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+    "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/sysroot/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715",
+    "/usr/lib/x86_64-linux-gnu/libtiff.so.6.1.0": "7f2309b13404f98171b54c07f75ad7c54673cec26ecaa874ac5273feda916c6f",
+    "/usr/lib/x86_64-linux-gnu/libwebp.so.7.1.10": "5f547b804f9c8f70aa2d64a70d49eb406ec4e295fa0772ebcadfba719f8c8668",
+    "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7": "27f07c9a49c2c956bcfb64cd4712976586a66facbf15fc7f09bc37413b5f2b21",
+    "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1": "01e05a4b5268805a10a2414a8904fb1fb45c60626dce53b5ea19c1d491049b99",
+    "/usr/lib/x86_64-linux-gnu/libLerc.so.4": "b04bc6a13a8cda1d3f60b7e8b9b69e38f8a998b3364705168510285c29719bee",
+    "/usr/lib/x86_64-linux-gnu/libjbig.so.0": "7a4ff4cd3d0012f610f9eaed154ce593c5a26aaf08993456dbb3f4ac2d23cc6c",
+    "/usr/lib/x86_64-linux-gnu/libjpeg.so.62.3.0": "0928fd49fa79e10f72eb3276f1cf603d928201a628cd78e0118a2e9c01fd2dac",
+    "/usr/lib/x86_64-linux-gnu/libdeflate.so.0": "1f21f19cb8406b030cdf01b598ff399e084618e53164b56c813d8c2cd6e88aca",
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": "85590dd58edf5445e18bc7193e5ebc01ac5841f1ae187e97705a662e90c6421e",
+    "/usr/lib/x86_64-linux-gnu/libsharpyuv.so.0.1.1": "36969fea33a1afb64c381f053a8870b486c41cba93e9cc4779a42687c1b391ca"
+  }
+}

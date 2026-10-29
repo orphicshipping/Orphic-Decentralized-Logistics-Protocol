@@ -1,5 +1,7 @@
 # Commercial pilot gates
 
+> Historical checkpoint: image/schema/browser and integration statements below apply to this document’s recorded source. Current durable state/product/read implementations and current image/recovery requirements are summarized in the [platform map](../../../../docs/CURRENT-STATE.md) and [implementation register](../../../../docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md). Earlier counts and source/service observations are not current qualification.
+
 | Gate | Implemented evidence | Current decision |
 |---|---|---|
 | Repeatable build | Standalone Next build plus every application/worker image path passed locally. The integrated release lock now also includes the twin image. The build resolves host-only proxy names, injects the CA as a secret, bounds package fetch concurrency/retries, and avoids VFS amplification for compiler runtimes. | Rebuild after the registries recover, then create a clean-commit six-image lock, digests, scans, signatures, and promotion |

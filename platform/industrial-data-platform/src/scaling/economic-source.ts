@@ -5,6 +5,13 @@ import { sha256 } from "../foundation/canonical"
 const COMMON = ["src/scaling/economic-source.ts", "src/logistics/economic-contract.ts", "src/foundation/canonical.ts"]
 const GAME = ["src/logistics/finite-game.ts", "src/logistics/finite-game-validation.ts"]
 const FILES: Readonly<Record<string, readonly string[]>> = {
+  "logistics.material-genealogy": [...COMMON, "src/logistics/material-genealogy.ts"],
+  "logistics.supplier-dossier": [...COMMON, "src/logistics/material-genealogy.ts", "src/logistics/supplier-dossier.ts"],
+  "logistics.equipment-review": [...COMMON, "src/logistics/material-genealogy.ts", "src/logistics/equipment-review.ts"],
+  "logistics.action-reconciliation": [...COMMON, "src/logistics/action-reconciliation.ts"],
+  "measurement.calibrated-window": ["src/scaling/economic-source.ts", "src/foundation/canonical.ts", "src/scientific/calibrated-window.ts", "src/scientific/measurement-instrumentation.ts"],
+  "logistics.shipment-exception": [...COMMON, "src/logistics/shipment-exception.ts"],
+  "logistics.shipment-exception-evaluation": [...COMMON, "src/logistics/shipment-exception.ts", "src/logistics/shipment-exception-evaluation.ts"],
   "simulation.finite-game": [...COMMON, ...GAME],
   "simulation.policy-replay": [...COMMON, "src/logistics/policy-replay.ts"],
   "logistics.economic-scenario": [...COMMON, ...GAME, "src/logistics/economic-scenario.ts", "src/logistics/molding-readiness.ts", "src/logistics/resin-shipment.ts"],

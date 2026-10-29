@@ -2,7 +2,7 @@ import { bindWorkflowSubmission, WORKFLOW_MARKER, type WorkflowComputeBinding, t
 import { FoundationError } from "../foundation/canonical"
 import type { PilotPrincipal } from "./auth"
 import type { PilotConfig } from "./config"
-import { MAX_RETAINED_OBSERVATION_BYTES, prepareGovernedComputeSubmission, verifyRetainedSourceEvidence, governedComputeJobView, prepareRetainedObservationRequest, validateRetainedObservationEnvelope, type RetainedObservationReceipt } from "./governed-compute"
+import { MAX_RETAINED_OBSERVATION_BYTES, prepareGovernedComputeSubmission, verifyRetainedSourceEvidence, governedComputeJobView, prepareRetainedObservationRequest, validateRetainedObservationEnvelope, loadRetainedComputeResult, type RetainedObservationReceipt } from "./governed-compute"
 import { PilotObjectStore } from "./object-store"
 import { computeSubmissionCustodyKey, createComputeSubmissionCustody, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, validateComputeSubmissionCustody } from "./instrument-replay"
 import { PostgresComputeStore } from "../scaling/postgres"
@@ -10,6 +10,7 @@ import { CAPABILITY_JOB_CONTRACT } from "../capabilities/catalog"
 import { CAPABILITY_MARKER } from "../capabilities/execution"
 import { prepareCapabilitySubmission } from "../capabilities/submission"
 import { resolveConfiguredCapabilityImplementation } from "../capabilities/runtime-catalog"
+import { SHIPMENT_DISPOSITION_REQUEST, SHIPMENT_DISPOSITION_OBSERVATION, parseShipmentDisposition, prepareShipmentDisposition } from "../logistics/shipment-disposition"
 
 /** Shared application writes. Only authenticated, explicitly authorized route
  * controllers call these; source retention, queue admission and audit remain
@@ -107,6 +108,36 @@ export async function submitPilotCompute(config: PilotConfig, principal: PilotPr
 }
 
 export async function retainPilotObservation(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>) {
+  if (raw.contract === SHIPMENT_DISPOSITION_REQUEST) return retainShipmentDisposition(config, principal, raw)
+  if (raw.observation && typeof raw.observation === "object" && "contract" in raw.observation && raw.observation.contract === SHIPMENT_DISPOSITION_OBSERVATION) {
+    throw new FoundationError("shipment-disposition", "Operator dispositions must be created through the authenticated exact-result contract.", 403)
+  }
+  return retainObservation(config, principal, raw)
+}
+
+async function retainShipmentDisposition(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>) {
+  const request = parseShipmentDisposition(raw)
+  if (!["pilot:observation-retain", "pilot:compute-read"].every(role => principal.roles.includes(role))) throw new FoundationError("forbidden", "Disposition requires current observation-retain and compute-read permissions.", 403)
+  if (request.priorDisposition && !principal.roles.includes("pilot:observation-read")) throw new FoundationError("forbidden", "A correction requires permission to inspect its predecessor.", 403)
+  const store = new PostgresComputeStore(config.databaseUrl), objects = new PilotObjectStore(config.objectStore)
+  try {
+    const job = await store.tenantJob(principal.tenantId, request.jobId)
+    if (job.state !== "succeeded" || job.outputDigest !== request.resultDigest || job.contractId !== "logistics.shipment-exception") throw new FoundationError("shipment-disposition", "The exact successful shipment-exception result is required.", 409)
+    const result = await loadRetainedComputeResult(job, key => objects.getJson(principal.tenantId, key))
+    const submission = validateComputeSubmissionCustody(await objects.getJson(principal.tenantId, computeSubmissionCustodyKey(job.id, job.inputDigest), undefined, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES), job)
+    const prior = request.priorDisposition && validateRetainedObservationEnvelope(await objects.getJson(principal.tenantId, request.priorDisposition.objectKey, undefined, MAX_RETAINED_OBSERVATION_BYTES), principal.tenantId, request.priorDisposition)
+    if (prior) {
+      // The existing SQL read policy requires a matching successful retention
+      // audit. An orphaned immutable object is not a completed predecessor.
+      await store.recordReadReceipt({ tenantId: principal.tenantId, subject: principal.subject, surface: "api", purpose: "observation-inspection",
+        resource: `observations/${prior.observationId}/${prior.observationDigest.slice(7)}`, decision: "ALLOWED", resultDigest: prior.observationDigest.slice(7), resultCount: 1 })
+    }
+    const observation = prepareShipmentDisposition(raw, principal, job, result, submission, prior)
+    return await retainObservation(config, principal, { observation })
+  } finally { await store.close() }
+}
+
+async function retainObservation(config: PilotConfig, principal: PilotPrincipal, raw: Record<string, unknown>) {
   const store = new PostgresComputeStore(config.databaseUrl)
   try {
     const envelope = prepareRetainedObservationRequest(principal.tenantId, raw)

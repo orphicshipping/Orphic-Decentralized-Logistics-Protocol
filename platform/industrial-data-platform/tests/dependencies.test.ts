@@ -1,14 +1,13 @@
 import assert from "node:assert/strict"
-import fs from "node:fs"
-import path from "node:path"
 import test from "node:test"
 
 import { isFoundationError } from "../src/foundation/canonical"
-import { applyUt1, finalsCoverage, readFinals, readFinalsLine } from "../src/platform/eop"
+import { applyUt1, finalsCoverage, loadVerifiedFinals, readFinalsLine } from "../src/platform/eop"
 import { planNationalGrid } from "../src/platform/grid-compatibility"
 import { sourcePolicies } from "../src/platform/source-policy"
 import { projInfoVersion, readSpatialBuild, tdbMinusTt } from "../src/platform/spatial-build"
 import { retainUtc } from "../src/platform/time-scale"
+import { nativeSpatialTestRoot } from "./native-spatial-support"
 import { repoRoot } from "./support"
 
 test("a blank Earth-orientation field stays blank and a filled row keeps its flag", () => {
@@ -41,9 +40,7 @@ test("a blank Earth-orientation field stays blank and a filled row keeps its fla
 })
 
 test("the verified finals snapshot keeps the announced UT1 coverage", () => {
-  const file = path.join(repoRoot, "artifacts/spatial-dependencies/finals2000A.all")
-  if (!fs.existsSync(file)) return
-  const coverage = finalsCoverage(readFinals(fs.readFileSync(file, "utf8")))
+  const coverage = finalsCoverage(loadVerifiedFinals(repoRoot))
   assert.equal(coverage.observedUt1Through, "2026-10-22")
   assert.equal(coverage.predictedUt1Through, "2027-10-29")
 })
@@ -72,14 +69,15 @@ test("pinned grids are not executed and incompatible versions are refused", () =
   assert.equal(single.projInstalled, Boolean(built))
 })
 
-test("a local SOFA build returns unqualified iauDtdb and PROJ reports 9.9.0", () => {
-  if (!readSpatialBuild(repoRoot)) return
-  const tdb = tdbMinusTt(repoRoot, { ttJd1: 2451545, ttJd2: 0, utFraction: 0.5, elongRad: 0, uKm: 0, vKm: 0 })
+test("a local SOFA build returns unqualified iauDtdb and PROJ reports 9.9.0", (context) => {
+  const nativeRoot = nativeSpatialTestRoot(context, repoRoot)
+  if (!nativeRoot) return
+  const tdb = tdbMinusTt(nativeRoot, { ttJd1: 2451545, ttJd2: 0, utFraction: 0.5, elongRad: 0, uKm: 0, vKm: 0 })
   assert.equal(tdb.model, "iauDtdb")
   assert.equal(tdb.geocentric, true)
   assert.equal(tdb.qualified, false)
   assert.ok(Math.abs(tdb.seconds) > 0 && Math.abs(tdb.seconds) < 0.003)
-  assert.deepEqual(projInfoVersion(repoRoot), { version: "9.9.0", qualified: false })
+  assert.deepEqual(projInfoVersion(nativeRoot), { version: "9.9.0", qualified: false })
 })
 
 test("source policy drafts do not appoint a reviewer or grant permission", () => {

@@ -1,8 +1,10 @@
 # Local image qualification
 
+> Current release requirement, 29 October: source owns eleven image roles and 28 service bindings under lock v3. The seven-image section below is the historical `95ba817` checkpoint. Fresh complete current-source images, scans, composed execution and correlated recovery remain unqualified; see the [current gap register](DOCUMENTATION-GAPS-2026-10-29.json).
+
 28 October 2026. This register separates source corrections from an executed, source-bound release. Production admission remains blocked until its required evidence exists.
 
-## Current checkpoint
+## Historical `95ba817` checkpoint
 
 The clean `95ba817` seven-image release now passes all physical gates: seven content inspections, 99 method fixtures at executor UID 10002, 12 process guardian cases, three startup/cache isolation cases and seven pinned vulnerability/SBOM checks with zero known HIGH/CRITICAL findings. The [retained physical receipt index](evidence/local-images-95ba817-qualification.json) binds each original receipt. Its gateway rebuild records the full canonical builder-reference override and proves the other six image identities unchanged.
 

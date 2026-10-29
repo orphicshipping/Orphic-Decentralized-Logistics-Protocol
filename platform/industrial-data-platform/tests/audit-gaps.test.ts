@@ -10,7 +10,8 @@ import { isFoundationError } from "../src/foundation/canonical"
 import { readFinalsLine } from "../src/platform/eop"
 import { historicalGagp, parseGagpHeader, refuseInverseByNegation, resolveRawBroadcastWeek } from "../src/platform/ggto"
 import { decideIdentity, reviseIdentity } from "../src/platform/identity"
-import { basicC2t06a, readSpatialBuild } from "../src/platform/spatial-build"
+import { basicC2t06a } from "../src/platform/spatial-build"
+import { nativeSpatialTestRoot } from "./native-spatial-support"
 import { repoRoot } from "./support"
 
 test("the journal blob protocol detects orphans, missing bytes and repeated publication", () => {
@@ -62,23 +63,6 @@ test("a corrected celestial profile and a name merge do not rewrite history", ()
     }),
     (error: unknown) => isFoundationError(error) && error.code === "orbital-product",
   )
-  if (readSpatialBuild(repoRoot) && fs.existsSync(path.join(repoRoot, "artifacts/spatial-build/bin/sofa-c2t"))) {
-    const matrix = basicC2t06a(repoRoot, {
-      profile: "basic",
-      frame: "ITRF",
-      ttJd1: 2451545,
-      ttJd2: 0,
-      ut1Jd1: 2451545,
-      ut1Jd2: 0,
-      xpArcsec: 0.15,
-      ypArcsec: 0.3,
-      dxMas: null,
-      dyMas: null,
-    })
-    assert.equal(matrix.qualified, false)
-    assert.equal(matrix.teme, false)
-    assert.equal(matrix.matrix.length, 3)
-  }
   const issued = decideIdentity({
     basis: "issuer-assigned-key",
     workspaceId: "ws-source-qualification",
@@ -91,6 +75,34 @@ test("a corrected celestial profile and a name merge do not rewrite history", ()
   assert.equal(split.priorResolutionId, issued.id)
   assert.notEqual(split.canonicalId, issued.canonicalId)
   assert.equal(reviseIdentity(issued, "merge-request").decision, "REFUSED")
+})
+
+test("native basic C2t06a matches the pinned SOFA reference separately from profile refusal", (context) => {
+  const nativeRoot = nativeSpatialTestRoot(context, repoRoot, { c2t: true })
+  if (!nativeRoot) return
+  // SOFA 20231011 t_sofa_c.c:t_c2t06a; polar motion is radians in that reference.
+  const radiansToArcseconds = (180 * 3600) / Math.PI
+  const matrix = basicC2t06a(nativeRoot, {
+    profile: "basic",
+    frame: "GCRS",
+    ttJd1: 2400000.5,
+    ttJd2: 53736,
+    ut1Jd1: 2400000.5,
+    ut1Jd2: 53736,
+    xpArcsec: 2.55060238e-7 * radiansToArcseconds,
+    ypArcsec: 1.860359247e-6 * radiansToArcseconds,
+    dxMas: null,
+    dyMas: null,
+  })
+  assert.equal(matrix.qualified, false)
+  assert.equal(matrix.teme, false)
+  assert.equal(matrix.matrix.length, 3)
+  const reference = [
+    -0.1810332128305897282, 0.9834769806938592296, 0.6555550962998436505e-4,
+    -0.9834768134136214897, -0.1810332203649130832, 0.574980084490559411e-3,
+    0.5773474024748545878e-3, 0.3961816829632690581e-4, 0.9999998325501747785,
+  ]
+  matrix.matrix.flat().forEach((value, index) => assert.ok(Math.abs(value - reference[index]) <= 1e-12))
 })
 
 test("Galileo parsing keeps D exponents and refuses an inverse by negation", () => {

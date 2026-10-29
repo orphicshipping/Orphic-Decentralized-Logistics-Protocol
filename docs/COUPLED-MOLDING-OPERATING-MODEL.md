@@ -1,5 +1,7 @@
 # Coupled materials, tooling and machinery operating model
 
+> Inventory note, 29 October: counts and execution receipts below retain their original feature checkpoint. Use the [generated current inventory](CURRENT-CAPABILITY-INVENTORY.json); later code does not retroactively requalify earlier receipts.
+
 28 October 2026. Orphic's proposed specialist brokerage has two service lines under one customer relationship: polymer raw materials, and molds/tooling/molding machinery/used equipment. The shared platform links their evidence and timing where they actually serve the same production case. Materials distribution, warehousing, transloading, rigging and asset ownership remain distinct contracted roles; sharing a case does not make the broker their operator.
 
 The bounded method `logistics.molding-readiness@logistics.molding-readiness.v1` is implemented in the existing catalog, operational dispatcher, rehearsal portfolio and retained job/result path. It composes the [resin shipment assessment](RESIN-SHIPMENT-ASSESSMENT.md) with a supplied dependency graph. This closes a local analytical slice of the proposed combined firm, rather than installing a live brokerage or plant-control service.

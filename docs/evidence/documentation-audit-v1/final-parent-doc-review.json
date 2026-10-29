@@ -1,0 +1,116 @@
+{
+  "contract": "orphic.final-parent-document-review.v1",
+  "reviewedAt": "2026-10-29T05:43:40.222443+00:00",
+  "scope": "Read-only consistency and requirement-family review; current source census, no DB/tests/native/container activity",
+  "files": [
+    {
+      "path": "docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md",
+      "sha256": "ff504fa162d0732188300d301b09d4ff80b71763ff8e7f1ac18ccf5f303ad49c",
+      "lines": 83,
+      "review": "FULL_TEXT"
+    },
+    {
+      "path": "docs/DOCUMENTATION-GAPS-2026-10-29.json",
+      "sha256": "d1b385f6496bf87eec9e3eb68af182ad0daa92a2ca4d7a3cfc29c94d3698090c",
+      "lines": 263,
+      "review": "FULL_TEXT"
+    },
+    {
+      "path": "docs/CURRENT-STATE.md",
+      "sha256": "252e7652c511ec9b5d7104231f0de27cc1b6ee8eda1abc6afddb94c0ea2e2573",
+      "lines": 53,
+      "review": "FULL_TEXT"
+    },
+    {
+      "path": "docs/CURRENT-CAPABILITY-INVENTORY.json",
+      "sha256": "f6f8caa380a3a7850b1cf41065b602c73e636527feea927ba900fb1470bbb923",
+      "lines": 2633,
+      "review": "FULL_STRUCTURAL_PARSE_AND_HASH_COUNT_CHECK"
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/write-capability-inventory.ts",
+      "sha256": "f0106ddd474e2edf095e72e509244b9da014f553485984e8fc36a294f986f59c",
+      "lines": 49,
+      "review": "FULL_TEXT"
+    },
+    {
+      "path": "scripts/audit-project-docs.mjs",
+      "sha256": "2265a6df978865b0d560c16448350f0f5853aad55bcc7a1ec6c3e093c2df5069",
+      "lines": 53,
+      "review": "FULL_TEXT"
+    },
+    {
+      "path": "docs/evidence/documentation-audit-v1/documentation-full-review-index.json",
+      "sha256": "23e9d9dc18d286024fa3f498320cff107aeb1ba166fdf6970d99c5c30eb44d54",
+      "lines": 3186,
+      "review": "FULL_STRUCTURAL_PARSE_AND_HASH_COUNT_CHECK"
+    },
+    {
+      "path": "docs/evidence/documentation-audit-v1/mechanical-inventory.json",
+      "sha256": "579340c8fe1cb182eadcc6ee19994b05bc319dff9ab16467ddff7bf083401a6e",
+      "lines": 2392,
+      "review": "FULL_STRUCTURAL_PARSE_AND_HASH_COUNT_CHECK"
+    }
+  ],
+  "checks": {
+    "generatorCheck": {
+      "command": "../../.tools/node-22.23.4/bin/node --import tsx scripts/write-capability-inventory.ts --check",
+      "cwd": "platform/industrial-data-platform",
+      "exitCode": 0,
+      "inventoryDigest": "a872a37453c1a49aac5aae3e5702fabd526ecdcb968e9439c070fbacabab05b4"
+    },
+    "definitions": 114,
+    "bindings": 115,
+    "semanticProfiles": 16,
+    "unresolved": 98,
+    "byRuntime": {
+      "node": 111,
+      "python": 1,
+      "rust": 1,
+      "julia": 2
+    },
+    "sourceOwnerHashesMatched": 8,
+    "schema": "0013",
+    "imageRoles": 11,
+    "serviceBindings": 28,
+    "gapRows": 29,
+    "gapOwnerPathsMissing": 0,
+    "primaryMarkdownLinksMissing": 0,
+    "projectDocsIndexed": 157,
+    "mechanicalProjectDocs": 157,
+    "coveragePathSetDifferences": 0,
+    "baselineHashDifferences": 0,
+    "reviewHashMissing": 0,
+    "mechanicalFiles": 237,
+    "mechanicalBytes": 11572829,
+    "mechanicalRequirementCandidates": 1035
+  },
+  "materialIssues": [
+    {
+      "id": "FINALDOC-01",
+      "severity": "LOW",
+      "path": "docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md",
+      "finding": "Historical series sentence says 160 jobs and 58 browser checks per run; the original series was 16 jobs and 58 browser checks per run, 160 distinct jobs total.",
+      "remedy": "State the per-run and total denominators separately.",
+      "status": "REPORTED_TO_PARENT"
+    },
+    {
+      "id": "FINALDOC-02",
+      "severity": "MEDIUM",
+      "path": "docs/DOCUMENTATION-GAPS-2026-10-29.json",
+      "finding": "The gap overlay has no explicit presentation/interchange follow-on mapping for governed operational view-sharing and bounded foreign numerical/surface-transfer record inspection identified by the retained donor/specialist audits. Optional resolved scientific-report rendering/tooling is only implicit in ARROW-NATIVE.",
+      "evidence": [
+        "docs/evidence/documentation-audit-v1/donor-docs.md: Additional locally constructible work",
+        "docs/evidence/documentation-audit-v1/final-specialist-docs.md: Reconciled plans and actual implementation"
+      ],
+      "remedy": "Add a conditional scoped row or explicitly map these to an existing row; preserve their optional/adoption-dependent status and do not equate inspection/rendering with scientific validation.",
+      "status": "REPORTED_TO_PARENT"
+    }
+  ],
+  "limits": [
+    "No new current-source ten-run or physical image/recovery pass is asserted by reviewed prose.",
+    "Acceptance harness counts 24 jobs per run / 240 total consistently; it was inspected, not executed.",
+    "Coverage-index consistency is not an independent re-read of all 157 documents.",
+    "Current worktree remains mutable; findings bind the inspected snapshots and may be addressed after report."
+  ]
+}

@@ -1,5 +1,7 @@
 # Durable package delivery and correction custody
 
+> Inventory note, 29 October: counts and execution receipts below retain their original feature checkpoint. Use the [generated current inventory](CURRENT-CAPABILITY-INVENTORY.json); later code does not retroactively requalify earlier receipts.
+
 Schema `0007` connects retained observations, completed compute results and temporal claims to immutable package versions. `/api/pilot/packages` uses the existing OIDC identity, tenant scope, PostgreSQL authority, object retention, exact-action reviews and purpose-bound read receipts. It introduces no second ledger or executor. Package contents remain **UNADMITTED**; releasing a dossier does not admit its claims or authorize a physical or commercial operation.
 
 ## Content and release

@@ -1,5 +1,7 @@
 # Project integration audit — 2026-10-27
 
+> Subsequent source closure, 29 October: graph/settlement twin overlays are implemented in platform `src/twin/governed-overlay.ts` and consumed by root `src/data/platform/provider.ts`; they are no longer a missing projection seam. The supplied-Jacobian validation limitation remains. This dated audit retains its original findings; see the [current implementation register](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md).
+
 This audit treats the four supplied archives as reference implementations. Their documentation describes intent; it does not override this repository's operating contracts. The integrations below preserve the existing ledger, admission, worker, tenant, and decision authorities.
 
 ## Evidence inspected

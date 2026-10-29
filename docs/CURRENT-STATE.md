@@ -1,57 +1,53 @@
 # Orphic operating system: current local map
 
-> Inventory scope: counts and qualification labels below retain their stated historical baseline. The current source catalogue is **107 definitions / 108 bindings**, with 104 Node methods, nine enabled capability-job semantic profiles and 98 unresolved adapters. The [resin shipment increment](RESIN-SHIPMENT-ASSESSMENT.md) and [coupled molding-readiness increment](COUPLED-MOLDING-OPERATING-MODEL.md) have their own bounded verification scope. Use the [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) for current boundaries and the [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) for the earlier hardening verification and open hosted/release controls.
+29 October 2026. The platform has one control panel and bounded command terminal over shared identity, intake, retained evidence, jobs, reviews and delivery. The geographic renderer displays governed records. The panel submits exact requests; server-side permissions and existing service owners decide whether to accept them. A displayed result is not canonical fact or equipment authority.
 
-The [economic scenario and operational-record increment](GOVERNED-ECONOMIC-SCENARIOS.md) adds five bounded methods and extends fresh acceptance to 16 distinct jobs per run; its new evidence must be read separately from prior checkpoints.
-28 October 2026. This is the navigation index for the current implementation. The [capability register](SYSTEM-CAPABILITY-REGISTER.md) and its [machine-readable companion](SYSTEM-CAPABILITY-REGISTER.json) organize the source by functional category, programming language, authority gate and pipeline. Their baseline inventory is pinned to `e7dcc42`; subsequent changes are recorded in the integration overlay, not silently applied to historical evidence.
+The [documentation-led implementation register](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) records the current increment and [remaining local work](DOCUMENTATION-GAPS-2026-10-29.json). All 157 project documents at the audit baseline were read in full; retained evidence/archive payloads received a separately labelled mechanical inventory. Historical receipts remain bound to their original source.
 
-The application has one control panel and a bounded command terminal. Observations, computations, claims, reviews, deliveries and later corrections retain separate identities. The geographic twin displays those records; it does not promote them to accepted facts or physical control commands.
+The [generated source catalogue](CURRENT-CAPABILITY-INVENTORY.json) contains **114 definitions / 115 bindings**: **111 Node, one Python, one Rust and two Julia**. Sixteen capabilities have explicit modern semantic profiles; **98 legacy semantic adapters remain unresolved**. Existing bounded legacy methods remain available. The [profile map](PUBLIC-COMPUTE-PROFILES.md) and [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) explain these different scopes.
 
-**Current unified host checkpoint, 29 October:** [ten consecutive fresh runs](evidence/economic-platform-ten-runs-v1/README.md) passed at `fb9e8a0`, with 58 browser checks and sixteen first-attempt jobs each. All five economic/operational additions ran through the shared panel, custody and workers alongside the four-language, covariance and durable-corridor coverage. All 160 distinct jobs completed without failure or retry; publication and cleanup passed. Preflight passed 403 frontend and 1,475 backend tests, with two complete-image gates explicitly excluded and zero vulnerabilities in both dependency audits. This does not promote historical image evidence to current-source qualification or resolve the 98 remaining generic semantic adapters. Evidence/documentation changes after that source are recorded separately from executed runtime code.
-
-**Previous checkpoint:** the [earlier ten-run series](evidence/unified-platform-ten-runs-v1/README.md) at `9481ba5` retains its 53-check/110-job scope and remains unchanged.
+Seven new methods cover shipment exceptions/evaluation, material genealogy, supplier dossiers, equipment review epochs, ambiguous-action reconciliation and joint calibrated-window covariance. Authenticated operator dispositions append corrections through existing observation custody. Investigation preflight, root launch delegation, quote-versus-actual accounting and historical missing-number handling have also been corrected. Focused source/API checks are distinct from the pending fresh frozen-source integration receipt.
 
 ```mermaid
 flowchart TD
-  source["Partial source observations · Q"] --> intake["Encrypted immutable intake · Q"]
-  schedule["Recurring acquisition/checkpoints · P"] --> intake
-  intake --> admission["Canonical source admission · P"]
-  intake --> queue["Tenant quota / exact request / fenced job · Q"]
-  queue --> runtime["Node / Python / Rust / Julia execution · Q"]
-  runtime --> verify["Supervisor result validation · Q"]
-  verify --> retain["Artifact / audit / outbox retention · Q"]
-  retain --> state["Valid-at / known-at claims · Q"]
-  retain --> package["Exact package / review / release / correction · Q"]
-  state --> reads["Purpose-bound reads + refusal custody · Q"]
+  source["Partial source observations"] --> intake["Encrypted immutable intake"]
+  schedule["Synthetic recurring acquisition · partial portfolio"] --> intake
+  intake --> queue["Tenant quota / exact request / fenced job"]
+  queue --> runtime["Node / Python / Rust / Julia workers"]
+  runtime --> verify["Supervisor validation and retained result"]
+  verify --> state["Valid-at / known-at claims"]
+  verify --> package["Package / review / delivery / correction"]
+  verify --> domain["Shipment / lot / supplier / equipment evidence"]
+  domain --> reads["Purpose-bound reads and denial custody"]
+  state --> reads
   package --> reads
-  retain --> reads
-  reads --> panel["Shared terminal / instruments / twin / scenes · Q"]
+  reads --> panel["One panel / terminal / instruments / twin"]
   panel --> queue
-  panel --> review["Exact-action human review · Q"]
-  review --> package
-  workflow["Durable semantic workflow steps · P"] --> queue
-  telemetry["Continuous telemetry / alerts · P"] --> intake
-  restore["Encrypted restore / ACL / tenant checks · Q"] -.-> intake
-  images["Seven-image composed release qualification · P"] -.-> runtime
+  panel --> disposition["Exact-result operator disposition"]
+  disposition --> intake
+  workflow["Closed durable workflows · generic graphs partial"] --> queue
+  telemetry["Continuous collectors / alert delivery · partial"] --> intake
+  images["Current 11-role images / correlated recovery · unqualified"] -.-> runtime
 ```
 
-**Key:** `Q` means a bounded local contract has retained execution evidence; `P` means useful implementation exists with an integration or qualification boundary still open. Neither label establishes commercial rights, scientific calibration, production admission or equipment safety. All 99 method fixtures have now executed in the immutable images at executor UID 10002; the composed browser qualification remains separate.
+Solid arrows describe implemented owners, not a claim that every source adapter or scientific model is qualified. The new increment must be read with its exact execution evidence. No layer grants external or physical action through UI confirmation alone.
 
-| Organization | Source of truth |
+| Navigation | Source of truth |
 | --- | --- |
-| Functional categories and donor/request families | [32 categories and 23 request families](SYSTEM-CAPABILITY-REGISTER.md) |
-| Programming languages and runtime ownership | [Language inventory](SYSTEM-CAPABILITY-REGISTER.md#programming-language-ownership) |
-| Authentication, tenant, request, compute, review and read gates | [16 authority gates](SYSTEM-CAPABILITY-REGISTER.md#authority-gates) |
-| Retention, execution, delivery, read and recovery pipelines | [14 pipeline definitions](SYSTEM-CAPABILITY-REGISTER.md#end-to-end-pipelines) |
-| Observation, export, object, graph, dossier and MCP access | [Current read-surface map](READ-SURFACE-COVERAGE.md) |
-| Task status and sequential completion queue | [Local completion](LOCAL-COMPLETION.md), [original audit and overlay](SYSTEM-AUDIT-TASKS-2026-10-27.md) |
-| Security findings and exact review limits | [Independent scoped audit](SECURITY-AUDIT-2026-10-27.md) |
-| Backup restoration and privilege rejection | [Encrypted restore qualification](ENCRYPTED-RESTORE-QUALIFICATION.md) |
+| Current capability/category/runtime counts | [Generated source inventory](CURRENT-CAPABILITY-INVENTORY.json) |
+| Current implementation and open acceptance tasks | [Documentation implementation](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md), [gap register](DOCUMENTATION-GAPS-2026-10-29.json) |
+| Historical category, language, gate and pipeline map | [Capability register](SYSTEM-CAPABILITY-REGISTER.md), baseline `e7dcc42` |
+| Authentication, request, computation, validation and action boundaries | [Governed architecture](GOVERNED-COMPUTATIONAL-PLATFORM.md) |
+| Read, export, object, graph, dossier and MCP surfaces | [Read-surface map](READ-SURFACE-COVERAGE.md) |
+| Material/process and commercial domain | [Resin assessment](RESIN-SHIPMENT-ASSESSMENT.md), [coupled molding](COUPLED-MOLDING-OPERATING-MODEL.md), [specialty freight](SPECIALTY-FREIGHT-ENTRY.md) |
+| Current physical release requirements | [Image qualification history and next gate](LOCAL-IMAGE-QUALIFICATION.md) |
+| Recovery mechanisms and prior evidence | [Encrypted restore qualification](ENCRYPTED-RESTORE-QUALIFICATION.md) |
+| Earlier security findings and remediations | [Security audit](SECURITY-AUDIT-2026-10-27.md), [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) |
 
-The current catalog has **99 public compute identities**. The six previously missing native/older Node adapters now retain exact requests and their complete source unions. The shared advanced workbench selects each method's declared [request profile](PUBLIC-COMPUTE-PROFILES.md), while existing native inputs and public formats remain compatible. Direct-route and compiled HTTP qualification exercise the six adapters with actual local PostgreSQL, encrypted object storage and native execution. Their immutable-image browser path remains a separate release check.
+## Retained checkpoints
 
-Local work proceeds through one integration objective at a time: qualify the corrected physical images and supervised browser path, then add durable acquisition scheduling, semantic workflow custody and continuous telemetry. The [release checkpoint](LOCAL-IMAGE-QUALIFICATION.md) preserves the rejected image set, corrections and outstanding execution gates. The [full task register](SYSTEM-AUDIT-TASKS-2026-10-27.json) retains the broader backlog. Historical green evidence cannot satisfy a changed-source release gate.
+The most recent completed host series before this increment is [ten consecutive runs at `fb9e8a0`](evidence/economic-platform-ten-runs-v1/README.md): 58 browser checks and sixteen first-attempt jobs per run, 160 distinct jobs total, publication and cleanup verified. Its preflight passed 403 frontend and 1,475 backend tests with two complete-image gates explicitly excluded. Those historical counts do not qualify changed source; later audit also identified an older native test's silent absence path, now repaired with explicit required-native execution and separate retained reference checks.
 
-The clean `95ba817` [seven-image checkpoint](evidence/local-images-95ba817-qualification.json) passes content, all 99 UID-10002 fixtures, 12 guardian cases, three startup-isolation cases and pinned scans with zero known HIGH/CRITICAL findings. Lock v2 binds 21 source-built service aliases. Four other vendor image families remain separate qualification work. The source-built Go identity gateway repairs the reproduced Redis secret-file signing defect without adding another compute runtime.
+The [earlier host series](evidence/unified-platform-ten-runs-v1/README.md) at `9481ba5` retains its 53-check/110-job scope. The `95ba817` [seven-image physical checkpoint](evidence/local-images-95ba817-qualification.json) retains its 99-fixture, guardian, startup and scanner scope. Its composed browser run stopped on a Julia digest-order defect subsequently fixed in source/native tests. None of these receipts establishes the current eleven-role, 28-service release or correlated recovery.
 
-The [sixth composed run](evidence/local-stack-95ba817-attempt6.json) records 21 passed checks, including trusted TLS/PKCE/nonce login, retained partial observations, supervised computation/storage/export/review, worker restart/lease retry with one publication, and Python/Rust advanced workbench exports. Julia then exposed a transport-order digest mismatch. The [source/native fix](evidence/local-julia-canonical-rpc-fix-verification.json) passes its actual native RPC and process regressions; rebuilt images and a complete composed run remain required. Auxiliary infrastructure scans also found blocking findings outside the seven-image scope. Local completion has not been declared.
+Current database schema is `0013`; the generated inventory derives that value and the image/service roles directly from their owners. Existing restore code verifies database privileges and encrypted object identities. Fresh recovery correlated to the current fully composed release remains required. Local software work proceeds without manufacturing customer rights, measured field performance or live operational authority.

@@ -1,6 +1,8 @@
 # Optional Julia report and developer tooling
 
-These opt-in tools do not alter the production worker environment, submit jobs, admit observations, connect services or execute physical actions. No donor source is vendored. The Node preparation path is implemented and tested; Julia rendering and JETLS diagnostics are **unexecuted in this workspace because Julia is unavailable**.
+> Environment update, 29 October: host Julia is installed and the two existing governed Julia methods have execution evidence. The optional Makie/JETLS environments described here remain separate and unqualified; the earlier “unavailable” statement is historical.
+
+These opt-in tools do not alter the production worker environment, submit jobs, admit observations, connect services or execute physical actions. No donor source is vendored. The Node preparation path is implemented and tested; Julia rendering and JETLS diagnostics are **unexecuted in this workspace because The optional environments are unqualified**.
 
 ## Prepare a retained analytical result
 

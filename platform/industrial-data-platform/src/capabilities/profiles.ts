@@ -1,5 +1,6 @@
 import { canonical, FoundationError } from "../foundation/canonical"
 import { prepareCatalogInput } from "../pilot/catalog-request-profile"
+import { documentedCapabilityProfile, parseDocumentedSemantics, type DocumentedCapabilitySemantics } from "./documented-profiles"
 
 export type CovarianceSemantics = {
   scope: "ABSTRACT_LINEAR_ALGEBRA"
@@ -46,7 +47,7 @@ export type OperationalClaimSemantics = {
   unit: "UTC-ISO8601-ms" | "CAD-cent" | "USD-cent"
   time: "CANONICAL_UTC_AS_OF_CLAIMS"
 }
-export type CapabilitySemantics = CovarianceSemantics | StacMetadataSemantics | AbstractAabbSemantics | SampledCorridorSemantics | EconomicSemantics | OperationalClaimSemantics
+export type CapabilitySemantics = CovarianceSemantics | StacMetadataSemantics | AbstractAabbSemantics | SampledCorridorSemantics | EconomicSemantics | OperationalClaimSemantics | DocumentedCapabilitySemantics
 
 export const NATIVE_TRANSFORMATION_IDS = ["adapter.stac.pydantic", "spatial.rtree", "projection.corridor-delay.julia"] as const
 export type NativeTransformationId = typeof NATIVE_TRANSFORMATION_IDS[number]
@@ -89,6 +90,8 @@ export function nativeTransformationForCapability(capabilityId: string): NativeT
 export function isNativeCapability(id: string): boolean { return nativeTransformationForCapability(id) !== null }
 
 export function capabilityProfile(id: string) {
+  const documented = documentedCapabilityProfile(id)
+  if (documented) return documented
   if (id === "logistics.shipment-state" || id === "logistics.financial-reconciliation") return {
     submission: "RETAINED_OPERATIONAL_CLAIMS_ONLY",
     semantics: { status: "EXPLICIT_RETAINED_CLAIM_PROFILE", units: "Canonical UTC millisecond strings for shipment events; integer CAD/USD cents and thousandths of explicitly matching quantity/rate units for financial claims.", coordinates: "Ordered declared stops or invoice lines; no geographic coordinates, transformations or authority.", time: "Retain event occurrence and receipt separately; cutoff is canonical UTC as-of. No clock or physical delivery certification." },
@@ -132,6 +135,8 @@ export function capabilityProfile(id: string) {
 
 export function parseCapabilitySemantics(value: unknown): CapabilitySemantics {
   const semantics = record(value)
+  const documented = parseDocumentedSemantics(semantics)
+  if (documented) return documented
   if (semantics.scope === "DECLARED_SHIPMENT_EVENTS" || semantics.scope === "DECLARED_FINANCIAL_CLAIMS") {
     exact(semantics, ["scope", "unit", "time"])
     if (semantics.time !== "CANONICAL_UTC_AS_OF_CLAIMS" || (semantics.scope === "DECLARED_SHIPMENT_EVENTS" ? semantics.unit !== "UTC-ISO8601-ms" : !["CAD-cent", "USD-cent"].includes(String(semantics.unit)))) fail("Explicit retained operational claim units and time required.")

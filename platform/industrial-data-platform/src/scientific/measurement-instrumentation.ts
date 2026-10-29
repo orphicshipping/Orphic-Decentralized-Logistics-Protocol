@@ -283,3 +283,6 @@ function quotient(numerator: number, denominator: number): number {
   if (!Number.isFinite(result) || (numerator !== 0 && result === 0)) fail("Nonzero innovation inverse division underflowed or overflowed binary64.")
   return result === 0 ? 0 : result
 }
+
+// Shared bounded measurement math; callers validate their own versioned shapes.
+export { checkPsd as assertExactMeasurementCovariance, propagate as propagateMeasurementCovariance, sumProducts as exactMeasurementSumProducts }

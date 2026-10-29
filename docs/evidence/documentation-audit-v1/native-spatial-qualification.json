@@ -1,0 +1,79 @@
+{
+  "contract": "orphicsystems.native-spatial-qualification.v1",
+  "createdAt": "2026-10-29T05:49:11.195909+00:00",
+  "status": "passed",
+  "hostRoot": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host",
+  "receiptPath": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/receipt.json",
+  "receiptSha256": "a5e1cb0c179748f7a95ac0ee3218e009dfa9983d6760f7b8608166f4b73c66f3",
+  "files": [
+    {
+      "path": "tests/assets-08.test.ts",
+      "sha256": "af8bd22bee284f480cbffe67775029f81753fc19593623fcfcad1e830c11953a"
+    },
+    {
+      "path": "tests/assets-08-native-gate.test.ts",
+      "sha256": "4ce4f2bf80436c0dbdd0cbc348e0a4f63ed9d73f08b4e4e6da0c97dbf04a2550"
+    },
+    {
+      "path": "tests/native-spatial-support.ts",
+      "sha256": "46d75ae82ca935ec5fbeca61bbc9cd200fc818fbe49f8dee601a2f47e40d5614"
+    },
+    {
+      "path": "tests/dependencies.test.ts",
+      "sha256": "7b761242477b6eab4fced0d7c75bfe621d9f1ba44f665054851588576e0fcff8"
+    },
+    {
+      "path": "tests/audit-gaps.test.ts",
+      "sha256": "b5b27473dfdedb44e70dcf07d05c8573d63c59cd6744aae4d7496e5c16bdaca6"
+    },
+    {
+      "path": "tests/closure.test.ts",
+      "sha256": "0913426e3266d5a3c8b29950edb9a16bbad4b09a1ef3752665a25bd92ced4039"
+    }
+  ],
+  "sourceStableSinceGateCheckpoint": true,
+  "tests": {
+    "count": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "actualNativeCases": 4,
+    "log": "native-spatial-required-actual.tap"
+  },
+  "missingArtifactChecks": {
+    "optional": {
+      "tests": 24,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 4
+    },
+    "required": {
+      "tests": 24,
+      "passed": 20,
+      "failed": 4,
+      "skipped": 0
+    }
+  },
+  "build": "native-spatial-host-build.json",
+  "inputs": "native-spatial-build-inputs.json",
+  "sofaBuild": "sofa-build-la1rd9fz/build-receipt.json",
+  "dependencyReceipt": "native-spatial-tools/dependency-receipt.json",
+  "diskFreeBytes": 3400294400,
+  "diskReserveBytes": 2147483648,
+  "gpuExecuted": false,
+  "dockerUsed": false,
+  "systemPackagesChanged": false,
+  "scope": [
+    "Actual pinned SOFA iauDtdb execution through existing application wrapper",
+    "Actual pinned SOFA iauC2t06a execution with upstream golden matrix through existing application wrapper",
+    "Actual PROJ 9.9.0 version execution",
+    "Existing archived EOP/GGTO evidence parsing and existing non-native assertions"
+  ],
+  "notQualified": [
+    "national datum transformation",
+    "field sensor accuracy",
+    "physical actuation",
+    "GPU or NVML",
+    "deployment images"
+  ]
+}

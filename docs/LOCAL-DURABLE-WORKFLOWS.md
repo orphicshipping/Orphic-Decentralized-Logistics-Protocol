@@ -1,12 +1,12 @@
 # Durable local semantic workflow
 
-`calibrated-mass.v1` is one fixed operating workflow over two existing numerical contracts: `measurement.calibration-affine@measurement.calibration-affine.v1` and `estimation.linear-gaussian@estimation.linear-gaussian.v1`. The existing numerical catalog remains99 methods. The workflow uses the existing retained-observation, encrypted-object, PostgreSQL queue, worker, outbox and audit services; it creates no second ledger, numerical engine or admission authority.
+`calibrated-mass.v1` is one fixed operating workflow over two existing numerical contracts: `measurement.calibration-affine@measurement.calibration-affine.v1` and `estimation.linear-gaussian@estimation.linear-gaussian.v1`. The current catalog inventory is recorded in [current state](CURRENT-STATE.md). The workflow uses the existing retained-observation, encrypted-object, PostgreSQL queue, worker, outbox and audit services; it creates no second ledger, numerical engine or admission authority.
 
 The actual affine-calibration result supplies the next request's measurement and full1×1 covariance. In the synthetic acceptance case, corrected value7 and variance431/20 feed the existing Joseph estimator, producing posterior mean3146/511 and variance1724/511. These checks establish bounded software behavior, not calibrated physical truth.
 
 ## Definition and semantic gate
 
-`/api/pilot/workflows` admits only this named graph. An exact retained definition pins the calibration input, retained source references, declared prior and model version, nominal time, clock, frame, units, source partiality/conflicts and covariance/noise assumptions. New definitions must start disabled. Enabling or revising a definition creates another retained revision; expected-revision checks prevent lost updates. A revision cancels active old-revision runs and fences their leases, preserving their steps and cancellation occurrence.
+This section describes the `calibrated-mass.v1` graph. `/api/pilot/workflows` also admits the later fixed abstract corridor graph documented in [the corridor workflow](../platform/industrial-data-platform/docs/abstract-corridor-workflow.md). It does not admit arbitrary graphs. An exact retained definition pins the calibration input, retained source references, declared prior and model version, nominal time, clock, frame, units, source partiality/conflicts and covariance/noise assumptions. New definitions must start disabled. Enabling or revising a definition creates another retained revision; expected-revision checks prevent lost updates. A revision cancels active old-revision runs and fences their leases, preserving their steps and cancellation occurrence.
 
 The supported handoff requires scalar mass in kg, the same explicitly known frame/clock/nominal time, matching calibration acquisition time, model version `fixed-scalar-mass.v1`, finite declared prior mean/nonnegative variance, an earlier prior time, stationary transition/observation matrices1, known process variance0, positive propagated measurement variance and an explicit declared-independent noise policy. These are declarations with scientific limits; identifiers alone do not establish real sensor calibration or model applicability. The original numerical contracts retain their own validation and uncertainty semantics.
 
@@ -53,7 +53,7 @@ The opt-in Compose profile `workflow-local` runs `workflow-controller` in the im
 
 Host execution uses `npm run pilot:workflow` after configuring `PILOT_LOCAL_REHEARSAL=true`, `PILOT_WORKFLOW_LOCAL=true`, `PILOT_WORKFLOW_API`, `PILOT_WORKFLOW_TOKEN_FILE`, `PILOT_WORKFLOW_PLAN_ID` and `PILOT_TENANT_ID`. Numeric-loopback HTTP or the literal private app:3000 path is allowed only in this explicit local profile. HTTPS retains certificate verification. Other plaintext hosts, URL credentials, query strings, redirects and arbitrary API paths are refused. The container has a read-only filesystem, bounded tmpfs/CPU/memory/PIDs, dropped capabilities and a progress healthcheck.
 
-The service map now requires23 image bindings across28 declared services. This source addition invalidates older image qualification; rebuild and qualify the current seven-image release before launching the profile. The local private plaintext transport is not production TLS/identity qualification.
+The current service map requires eleven image roles across 28 declared services. This source addition invalidates older image qualification; build and qualify the current complete release before launching the profile. The local private plaintext transport is not production TLS/identity qualification.
 
 ## Backup and qualification
 

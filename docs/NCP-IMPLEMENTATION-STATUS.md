@@ -1,5 +1,7 @@
 # NCP adoption implementation checkpoint
 
+> Current overlay, 29 October: NCP-T01–T04 now have bounded timing/evaluation methods, retained request/worker integration and authenticated exact-result dispositions with append-only correction. NCP-T06 has a no-network effect reconciliation method, including UNKNOWN without blind retry; no live sender is installed. See the [implementation and verification register](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md). The 28 October checkpoint below is historical. T05 owner-issued evidence linkage, T07 current physical release, T09 selected raster decoding and T10 task-specific field evidence remain separate open scopes. The original adoption JSON is intentionally not rewritten.
+
 Reviewed 28 October 2026 (America/Toronto). The [adoption map](NCP-ADOPTION.md), [machine-readable register](NCP-ADOPTION-TASKS.json) and [shipment-exception design](designs/SHIPMENT-EXCEPTION-SHADOW.md) retain their exact `0c18980` source snapshot. This checkpoint records subsequent work without relabelling that snapshot.
 
 ## Implemented locally

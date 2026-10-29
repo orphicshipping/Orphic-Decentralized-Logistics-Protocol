@@ -1,5 +1,7 @@
 # Durable temporal claims
 
+> Inventory note, 29 October: counts and execution receipts below retain their original feature checkpoint. Use the [generated current inventory](CURRENT-CAPABILITY-INVENTORY.json); later code does not retroactively requalify earlier receipts.
+
 Schema `0006` adds append-only, tenant-scoped claim history to the existing PostgreSQL coordination service. The API reconstructs a view at a valid time using only claims recorded by the requested known time. Corrections retain their predecessors. Competing claims remain visible as conflicts.
 
 The records are unadmitted assertions. `ASSERTED` describes a claim's status; it does not admit a fact, publish it, or authorize an operational action. `publishedAt` is always null on this API.

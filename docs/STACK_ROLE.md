@@ -1,5 +1,7 @@
 # Geospatial State Visualization in the instrumentation stack
 
+> Scope note, 29 October: inherited component/source-study description, including its former entrypoint or organizational vocabulary. It does not establish current corporate relationships or describe the whole shared application. See [current operating scope](../README.md) and [platform map](CURRENT-STATE.md).
+
 Notation Systems Inc. is a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
 The shared development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution. This component contributes through the current boundary below; the expanded company scope does not imply new implemented capabilities.
 This component owns **geographic and temporal inspection**. The [stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) locates all public components and distinguishes implemented paths from specifications and scaffolds.

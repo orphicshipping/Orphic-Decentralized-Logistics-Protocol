@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "hostRoot": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host",
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-I",
+        "/workspace/orphic-local-audits/docs-gap-20261029/sofa-build-la1rd9fz/sofa/20231011/c/src",
+        "/workspace/orphic-real-time-system/platform/industrial-data-platform/tools/sofa_dtdb.c",
+        "/workspace/orphic-local-audits/docs-gap-20261029/sofa-build-la1rd9fz/sofa/20231011/c/src/libsofa_c.a",
+        "-lm",
+        "-o",
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/bin/sofa-dtdb"
+      ],
+      "log": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-command-01.log",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-I",
+        "/workspace/orphic-local-audits/docs-gap-20261029/sofa-build-la1rd9fz/sofa/20231011/c/src",
+        "/workspace/orphic-real-time-system/platform/industrial-data-platform/tools/sofa_c2t.c",
+        "/workspace/orphic-local-audits/docs-gap-20261029/sofa-build-la1rd9fz/sofa/20231011/c/src/libsofa_c.a",
+        "-lm",
+        "-o",
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/bin/sofa-c2t"
+      ],
+      "log": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-command-02.log",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "argv": [
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/cmake-python/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/proj-9.9.0",
+        "-B",
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/proj-build",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_CXX_COMPILER=g++",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_INSTALL_PREFIX=/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/prefix/proj",
+        "-DCMAKE_INSTALL_RPATH=/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/prefix/proj/lib;/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/sysroot/usr/lib/x86_64-linux-gnu",
+        "-DBUILD_TESTING=OFF",
+        "-DBUILD_SHARED_LIBS=ON",
+        "-DBUILD_PROJSYNC=OFF",
+        "-DENABLE_CURL=OFF",
+        "-DENABLE_TIFF=ON",
+        "-DEXE_SQLITE3=/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/sysroot/usr/bin/sqlite3",
+        "-DSQLite3_INCLUDE_DIR=/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/sysroot/usr/include",
+        "-DSQLite3_LIBRARY=/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/sysroot/usr/lib/x86_64-linux-gnu/libsqlite3.so",
+        "-DTIFF_INCLUDE_DIR=/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/sysroot/usr/include/x86_64-linux-gnu",
+        "-DTIFF_LIBRARY_RELEASE=/usr/lib/x86_64-linux-gnu/libtiff.so.6"
+      ],
+      "log": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-command-03.log",
+      "timeoutSeconds": 90,
+      "exitCode": 0,
+      "elapsedSeconds": 0.821
+    },
+    {
+      "argv": [
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/cmake-python/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/proj-build",
+        "-j",
+        "2"
+      ],
+      "log": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-command-04.log",
+      "timeoutSeconds": 900,
+      "exitCode": 0,
+      "elapsedSeconds": 139.186
+    },
+    {
+      "argv": [
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-tools/cmake-python/cmake/data/bin/cmake",
+        "--install",
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/proj-build"
+      ],
+      "log": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-command-05.log",
+      "timeoutSeconds": 60,
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "argv": [
+        "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-host/artifacts/spatial-build/bin/sofa-dtdb",
+        "2448939.5",
+        ".123",
+        ".76543",
+        "5.0123",
+        "5525.242",
+        "3190"
+      ],
+      "log": "/workspace/orphic-local-audits/docs-gap-20261029/native-spatial-command-06.log",
+      "timeoutSeconds": 10,
+      "exitCode": 0,
+      "elapsedSeconds": 0.004
+    }
+  ],
+  "diskFreeBytes": 3401842688,
+  "diskReserveBytes": 2147483648,
+  "gpu": false,
+  "docker": false,
+  "systemInstall": false
+}

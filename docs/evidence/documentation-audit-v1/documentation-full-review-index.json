@@ -1,0 +1,3186 @@
+{
+  "contract": "orphic.documentation-full-review-index.v1",
+  "baselineCommit": "7a24724c5913a767562f273d509e27e701cbe526",
+  "projectDocumentCount": 157,
+  "coveredDocuments": 157,
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "baselineSha256": "58034cea19e77d95b1af64e1203c494049cfcab4c78ef6f1de13ac05ccd712c6",
+      "baselineLines": 11,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "CHANGELOG.md",
+          "sha256": "58034cea19e77d95b1af64e1203c494049cfcab4c78ef6f1de13ac05ccd712c6",
+          "lines": 10,
+          "readRanges": [
+            [
+              1,
+              10
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "baselineSha256": "c70496d53894e281dd448a9687ba124010954bd0d6a37ea02aa60cea6171e041",
+      "baselineLines": 14,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "CONTRIBUTING.md",
+          "sha256": "c70496d53894e281dd448a9687ba124010954bd0d6a37ea02aa60cea6171e041",
+          "lines": 13,
+          "readRanges": [
+            [
+              1,
+              13
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "baselineSha256": "dcf4e12c246349f7575d8484e4f2cf738c04441ae6831aaaaccb5817b7188f9c",
+      "baselineLines": 278,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "README.md",
+          "sha256": "dcf4e12c246349f7575d8484e4f2cf738c04441ae6831aaaaccb5817b7188f9c",
+          "lines": 277,
+          "readRanges": [
+            [
+              1,
+              277
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "SECURITY.md",
+      "baselineSha256": "c670c69409daf368930d794564be0b27b924ae604aba71ba38c198cdd7dc4820",
+      "baselineLines": 12,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "SECURITY.md",
+          "sha256": "c670c69409daf368930d794564be0b27b924ae604aba71ba38c198cdd7dc4820",
+          "lines": 11,
+          "readRanges": [
+            [
+              1,
+              11
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "docs/3D-GEOSPATIAL-REFERENCE-STUDY.md",
+      "baselineSha256": "7ee1feda3849312ad409c283cd24894b83b3f93fa22c72b149a28814cca25bbd",
+      "baselineLines": 132,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/3D-GEOSPATIAL-REFERENCE-STUDY.md",
+          "sha256": "7ee1feda3849312ad409c283cd24894b83b3f93fa22c72b149a28814cca25bbd",
+          "bytes": 6734,
+          "lines": 131,
+          "readRanges": [
+            [
+              1,
+              131
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "baselineSha256": "9533572e81b16f95bebdee51cac9a40006036df907aa347f2991af2c13dd9ad3",
+      "baselineLines": 309,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/ARCHITECTURE.md",
+          "lines": 308,
+          "sha256": "9533572e81b16f95bebdee51cac9a40006036df907aa347f2991af2c13dd9ad3",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/ATTACHED-INTAKE-INTEGRATION-REGISTER.md",
+      "baselineSha256": "2b239db7da2aa08fb2b74ba01f774667abc55b33dfd442d2030e83ab8f6c3daa",
+      "baselineLines": 98,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/ATTACHED-INTAKE-INTEGRATION-REGISTER.md",
+          "sha256": "2b239db7da2aa08fb2b74ba01f774667abc55b33dfd442d2030e83ab8f6c3daa",
+          "bytes": 16114,
+          "lines": 97,
+          "readRanges": [
+            [
+              1,
+              97
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/AUTHENTICATED_LOCAL_REVIEW.md",
+      "baselineSha256": "bd7ebd49846fc293293d333f01af0ffb97f1fdfece43ea9279bb888fa3ac7be9",
+      "baselineLines": 21,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "docs/AUTHENTICATED_LOCAL_REVIEW.md",
+          "sha256": "bd7ebd49846fc293293d333f01af0ffb97f1fdfece43ea9279bb888fa3ac7be9",
+          "lines": 20,
+          "readRanges": [
+            [
+              1,
+              20
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "docs/CONTROL-PANEL-GATEWAY.md",
+      "baselineSha256": "c0ef3fa6335d34cb1682ea550ff19247e42b6d9e9c82a4e1979ecaeda335f98c",
+      "baselineLines": 68,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/CONTROL-PANEL-GATEWAY.md",
+          "lines": 67,
+          "sha256": "c0ef3fa6335d34cb1682ea550ff19247e42b6d9e9c82a4e1979ecaeda335f98c",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/CONTROL-PROTOCOL-INTEGRATION-REGISTER.md",
+      "baselineSha256": "90b2d222e558bb72b8718f10a528fe551598124c702c4ef126cdb80ac731b01d",
+      "baselineLines": 201,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/CONTROL-PROTOCOL-INTEGRATION-REGISTER.md",
+          "sha256": "90b2d222e558bb72b8718f10a528fe551598124c702c4ef126cdb80ac731b01d",
+          "bytes": 47943,
+          "lines": 200,
+          "readRanges": [
+            [
+              1,
+              200
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/CONTROL-PROTOCOL-INTEGRATION.md",
+      "baselineSha256": "b502d90f7256ea9efd2381493257cf382f496b74a9fb77d161cd368b22d15077",
+      "baselineLines": 147,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/CONTROL-PROTOCOL-INTEGRATION.md",
+          "sha256": "b502d90f7256ea9efd2381493257cf382f496b74a9fb77d161cd368b22d15077",
+          "bytes": 10705,
+          "lines": 146,
+          "readRanges": [
+            [
+              1,
+              146
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/COUPLED-MOLDING-OPERATING-MODEL.md",
+      "baselineSha256": "1e754036efe49f8f70d4a5cbd0ef162f39f8da6b4683d5ed8880fef2e170b0b9",
+      "baselineLines": 85,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/COUPLED-MOLDING-OPERATING-MODEL.md",
+          "sha256": "1e754036efe49f8f70d4a5cbd0ef162f39f8da6b4683d5ed8880fef2e170b0b9",
+          "lines": 84,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/CURRENT-STATE.md",
+      "baselineSha256": "09e8fe746516fb3c9a27c0520d11946d9dca63a8d27f20f454407015dba436ca",
+      "baselineLines": 58,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/CURRENT-STATE.md",
+          "sha256": "09e8fe746516fb3c9a27c0520d11946d9dca63a8d27f20f454407015dba436ca",
+          "lines": 57,
+          "readRanges": [
+            [
+              1,
+              57
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/DONOR-ARCHIVE-PROVENANCE.md",
+      "baselineSha256": "7d025f58b773ec0d65b79e54dc435daee927fea3995f96f35ab0417df3cf1032",
+      "baselineLines": 53,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/DONOR-ARCHIVE-PROVENANCE.md",
+          "sha256": "7d025f58b773ec0d65b79e54dc435daee927fea3995f96f35ab0417df3cf1032",
+          "bytes": 7249,
+          "lines": 52,
+          "readRanges": [
+            [
+              1,
+              52
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/DONOR-WAVE2-PROVENANCE.md",
+      "baselineSha256": "54e686518483101ba127971c0af91751d36b3f3760bf8ccc78a8ceaa1b1093c1",
+      "baselineLines": 57,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/DONOR-WAVE2-PROVENANCE.md",
+          "sha256": "54e686518483101ba127971c0af91751d36b3f3760bf8ccc78a8ceaa1b1093c1",
+          "bytes": 8300,
+          "lines": 56,
+          "readRanges": [
+            [
+              1,
+              56
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/DONOR-WAVE3-PROVENANCE.md",
+      "baselineSha256": "cda5dd1f87cf3b1816491581a6692d1692a3839e801846cb7d0595f1acb71cbd",
+      "baselineLines": 47,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/DONOR-WAVE3-PROVENANCE.md",
+          "sha256": "cda5dd1f87cf3b1816491581a6692d1692a3839e801846cb7d0595f1acb71cbd",
+          "bytes": 7247,
+          "lines": 46,
+          "readRanges": [
+            [
+              1,
+              46
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/DONOR-WAVE4-PROVENANCE.md",
+      "baselineSha256": "d6d5130cfc87273fb7f194c4364269e5ef42892c590dfbece89a96e4816bd423",
+      "baselineLines": 43,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/DONOR-WAVE4-PROVENANCE.md",
+          "sha256": "d6d5130cfc87273fb7f194c4364269e5ef42892c590dfbece89a96e4816bd423",
+          "bytes": 6663,
+          "lines": 42,
+          "readRanges": [
+            [
+              1,
+              42
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/DURABLE-PRODUCT-CUSTODY.md",
+      "baselineSha256": "b311733756e304a6a854b976b79c3b926624e391420d1e2526966dac62f234f7",
+      "baselineLines": 42,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/DURABLE-PRODUCT-CUSTODY.md",
+          "sha256": "b311733756e304a6a854b976b79c3b926624e391420d1e2526966dac62f234f7",
+          "lines": 41,
+          "readRanges": [
+            [
+              1,
+              41
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/DURABLE-TEMPORAL-STATE.md",
+      "baselineSha256": "b56a1e01c72b29f6ed4bad50ade88738a02f17dede0144e55dec15b78866b06b",
+      "baselineLines": 83,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/DURABLE-TEMPORAL-STATE.md",
+          "sha256": "b56a1e01c72b29f6ed4bad50ade88738a02f17dede0144e55dec15b78866b06b",
+          "lines": 82,
+          "readRanges": [
+            [
+              1,
+              82
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/ENCRYPTED-RESTORE-QUALIFICATION.md",
+      "baselineSha256": "a28102891633033500205de7801bd0c78277a8dddd50ccb3c1c13cd4b380200d",
+      "baselineLines": 32,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/ENCRYPTED-RESTORE-QUALIFICATION.md",
+          "sha256": "a28102891633033500205de7801bd0c78277a8dddd50ccb3c1c13cd4b380200d",
+          "lines": 31,
+          "readRanges": [
+            [
+              1,
+              31
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/EXHIBITION.md",
+      "baselineSha256": "a03526b7e6583ff38d5cd85325364ed0c35dcdcca6e2342407098757202226c5",
+      "baselineLines": 26,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "docs/EXHIBITION.md",
+          "sha256": "a03526b7e6583ff38d5cd85325364ed0c35dcdcca6e2342407098757202226c5",
+          "bytes": 1493,
+          "lines": 25,
+          "readRanges": [
+            [
+              1,
+              25
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "historic presentation specification"
+        }
+      ]
+    },
+    {
+      "path": "docs/EXPERIMENTAL-COMPUTE-ENERGY.md",
+      "baselineSha256": "fb2ef420f5f1e64289afd1c3529826050c33199d704eb72e1c87fc398e103cac",
+      "baselineLines": 65,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "docs/EXPERIMENTAL-COMPUTE-ENERGY.md",
+          "sha256": "fb2ef420f5f1e64289afd1c3529826050c33199d704eb72e1c87fc398e103cac",
+          "bytes": 6055,
+          "lines": 64,
+          "readRanges": [
+            [
+              1,
+              64
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "historic CPU correction receipt; experimental CUDA gate"
+        }
+      ]
+    },
+    {
+      "path": "docs/FREIGHT-MARITIME-INTEGRATION.md",
+      "baselineSha256": "ef86bafbb8d90d1ce869a6d2ee6f87102bd493a0fca2592cc6016104c56b63f7",
+      "baselineLines": 165,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/FREIGHT-MARITIME-INTEGRATION.md",
+          "sha256": "ef86bafbb8d90d1ce869a6d2ee6f87102bd493a0fca2592cc6016104c56b63f7",
+          "bytes": 12345,
+          "lines": 164,
+          "readRanges": [
+            [
+              1,
+              164
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/GEOSPATIAL-ROUTING-INTEGRATION.md",
+      "baselineSha256": "b85aeb263ae3176e5ebf5adacd3fa1af209dffe7fe4fbf1f94add7ac3b96652e",
+      "baselineLines": 44,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/GEOSPATIAL-ROUTING-INTEGRATION.md",
+          "sha256": "b85aeb263ae3176e5ebf5adacd3fa1af209dffe7fe4fbf1f94add7ac3b96652e",
+          "bytes": 9168,
+          "lines": 43,
+          "readRanges": [
+            [
+              1,
+              43
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/GOVERNED-COMPUTATIONAL-PLATFORM.md",
+      "baselineSha256": "a519fbf52874aaebabb0afa9cff2e42a4bcf2ca4c4674b5188d88acfc79bddb0",
+      "baselineLines": 78,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/GOVERNED-COMPUTATIONAL-PLATFORM.md",
+          "lines": 77,
+          "sha256": "a519fbf52874aaebabb0afa9cff2e42a4bcf2ca4c4674b5188d88acfc79bddb0",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/GOVERNED-ECONOMIC-SCENARIOS.md",
+      "baselineSha256": "cfbf175e9a71ae292364c45f092a5b03783ececba93a738409023560ae971292",
+      "baselineLines": 95,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/GOVERNED-ECONOMIC-SCENARIOS.md",
+          "sha256": "cfbf175e9a71ae292364c45f092a5b03783ececba93a738409023560ae971292",
+          "lines": 94,
+          "readRanges": [
+            [
+              1,
+              94
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/IMAGERY-GNSS-SPATIAL-TOOLKIT.md",
+      "baselineSha256": "76759b59acfdbf33bf201b5db8bd6689fb9aee5e972d071f94c7953219c09ee8",
+      "baselineLines": 43,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/IMAGERY-GNSS-SPATIAL-TOOLKIT.md",
+          "sha256": "76759b59acfdbf33bf201b5db8bd6689fb9aee5e972d071f94c7953219c09ee8",
+          "bytes": 8631,
+          "lines": 42,
+          "readRanges": [
+            [
+              1,
+              42
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/INDUSTRIAL_SOURCE_REVIEW.md",
+      "baselineSha256": "d48c3a8ba8a30b5321d4f15ba264a858a26a9b5a3bd522e139170c933c4a7b5e",
+      "baselineLines": 62,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/INDUSTRIAL_SOURCE_REVIEW.md",
+          "sha256": "d48c3a8ba8a30b5321d4f15ba264a858a26a9b5a3bd522e139170c933c4a7b5e",
+          "lines": 61,
+          "readRanges": [
+            [
+              1,
+              61
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/INTEGRATED-SYSTEM.md",
+      "baselineSha256": "80e99ccc38f4d20d657c00e0aed709d326c9c1f06045ae9ea2640d2e820d4f75",
+      "baselineLines": 107,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/INTEGRATED-SYSTEM.md",
+          "sha256": "80e99ccc38f4d20d657c00e0aed709d326c9c1f06045ae9ea2640d2e820d4f75",
+          "lines": 106,
+          "readRanges": [
+            [
+              1,
+              106
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/LOCAL-ACQUISITION-INTEGRATION.md",
+      "baselineSha256": "10644f6dab09767a04ad1d8a84a40e0f3be98aa9f2714f312e8c5f34e01d134b",
+      "baselineLines": 170,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/LOCAL-ACQUISITION-INTEGRATION.md",
+          "sha256": "10644f6dab09767a04ad1d8a84a40e0f3be98aa9f2714f312e8c5f34e01d134b",
+          "lines": 169,
+          "readRanges": [
+            [
+              1,
+              169
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/LOCAL-COMPLETION.md",
+      "baselineSha256": "fef574d04753aac0070b80c0df235f3e5321c24a01ed179dbbf9223723ddaee3",
+      "baselineLines": 144,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/LOCAL-COMPLETION.md",
+          "sha256": "fef574d04753aac0070b80c0df235f3e5321c24a01ed179dbbf9223723ddaee3",
+          "lines": 143,
+          "readRanges": [
+            [
+              1,
+              143
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/LOCAL-DURABLE-ACQUISITION.md",
+      "baselineSha256": "5263a358daaaf33a13d5043721fca334ba8d9b659c705111a33dbb82ce853f6a",
+      "baselineLines": 58,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/LOCAL-DURABLE-ACQUISITION.md",
+          "lines": 57,
+          "sha256": "5263a358daaaf33a13d5043721fca334ba8d9b659c705111a33dbb82ce853f6a",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/LOCAL-DURABLE-WORKFLOWS.md",
+      "baselineSha256": "a266d16b20817c62233636348d180c00c51d7c3f42d720c9da72335fc73bf18e",
+      "baselineLines": 72,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/LOCAL-DURABLE-WORKFLOWS.md",
+          "lines": 71,
+          "sha256": "a266d16b20817c62233636348d180c00c51d7c3f42d720c9da72335fc73bf18e",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/LOCAL-IMAGE-QUALIFICATION.md",
+      "baselineSha256": "1c8c44e43b9c216f3d250504fe6474173977ee2b5bcd89b5f7d1fd908ee6ad91",
+      "baselineLines": 86,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/LOCAL-IMAGE-QUALIFICATION.md",
+          "sha256": "1c8c44e43b9c216f3d250504fe6474173977ee2b5bcd89b5f7d1fd908ee6ad91",
+          "lines": 85,
+          "readRanges": [
+            [
+              1,
+              85
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/MACRO-SYSTEM-MODEL.md",
+      "baselineSha256": "8b4e42cae117e5ffd29404d76ddd3ff90054f5e9209cd826be2ed2f68cd59cc4",
+      "baselineLines": 164,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/MACRO-SYSTEM-MODEL.md",
+          "sha256": "8b4e42cae117e5ffd29404d76ddd3ff90054f5e9209cd826be2ed2f68cd59cc4",
+          "lines": 163,
+          "readRanges": [
+            [
+              1,
+              163
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/NATIVE-DOMAIN-INTEGRATION.md",
+      "baselineSha256": "d170c0d417e2df62f3ed02b3d253fba01b444f610ebc77a90430b42d68ebaf9c",
+      "baselineLines": 149,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/NATIVE-DOMAIN-INTEGRATION.md",
+          "sha256": "d170c0d417e2df62f3ed02b3d253fba01b444f610ebc77a90430b42d68ebaf9c",
+          "bytes": 11863,
+          "lines": 148,
+          "readRanges": [
+            [
+              1,
+              148
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/NCP-ADOPTION.md",
+      "baselineSha256": "ff8a831990e7434721709f2df0db3bf02849ef5f000728652e0a60d7ceaf559f",
+      "baselineLines": 71,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/NCP-ADOPTION.md",
+          "sha256": "ff8a831990e7434721709f2df0db3bf02849ef5f000728652e0a60d7ceaf559f",
+          "lines": 70,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/NCP-IMPLEMENTATION-STATUS.md",
+      "baselineSha256": "77734912ae8302cd26e9b9d659a0c78beb2fdc5a0d60b51733fa1a16e64d8384",
+      "baselineLines": 22,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/NCP-IMPLEMENTATION-STATUS.md",
+          "sha256": "77734912ae8302cd26e9b9d659a0c78beb2fdc5a0d60b51733fa1a16e64d8384",
+          "lines": 21,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/NEXT-GEN-UX-STUDY.md",
+      "baselineSha256": "72085714a0675b2b640fe5b16ca515fea5250ea9aed215c101f30cb9bf253858",
+      "baselineLines": 102,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "docs/NEXT-GEN-UX-STUDY.md",
+          "sha256": "72085714a0675b2b640fe5b16ca515fea5250ea9aed215c101f30cb9bf253858",
+          "bytes": 6362,
+          "lines": 101,
+          "readRanges": [
+            [
+              1,
+              101
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "donor interaction study and delivery plan"
+        }
+      ]
+    },
+    {
+      "path": "docs/OMNIMODAL-AUTONOMY-RESEARCH-APPLICATION.md",
+      "baselineSha256": "fb028d2fe9c7f80e0e81313ce1c8042d878a241314bb7e9e81f9d01620e37a39",
+      "baselineLines": 130,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "docs/OMNIMODAL-AUTONOMY-RESEARCH-APPLICATION.md",
+          "sha256": "fb028d2fe9c7f80e0e81313ce1c8042d878a241314bb7e9e81f9d01620e37a39",
+          "bytes": 14126,
+          "lines": 129,
+          "readRanges": [
+            [
+              1,
+              129
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "research applicability; future physical validation"
+        }
+      ]
+    },
+    {
+      "path": "docs/OPERATIONS-DONOR-INTEGRATION.md",
+      "baselineSha256": "9cdb9300f4d45a7368ef51d2bc503485a86547db77f00c89f51297ba706ddf15",
+      "baselineLines": 58,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/OPERATIONS-DONOR-INTEGRATION.md",
+          "sha256": "9cdb9300f4d45a7368ef51d2bc503485a86547db77f00c89f51297ba706ddf15",
+          "bytes": 7967,
+          "lines": 57,
+          "readRanges": [
+            [
+              1,
+              57
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/PROJECT-INTEGRATION-AUDIT-2026-10-27.md",
+      "baselineSha256": "e41efb1349cdd3795139301c9866655cf034af8e25d5da8d86b659921e582f6c",
+      "baselineLines": 83,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/PROJECT-INTEGRATION-AUDIT-2026-10-27.md",
+          "sha256": "e41efb1349cdd3795139301c9866655cf034af8e25d5da8d86b659921e582f6c",
+          "lines": 82,
+          "readRanges": [
+            [
+              1,
+              82
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/PROVIDER_BOUNDARY.md",
+      "baselineSha256": "b9716f4c2cd24a610852703fb0b7b68216fea660157439e934a8ed4ed09f9ee1",
+      "baselineLines": 122,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/PROVIDER_BOUNDARY.md",
+          "sha256": "b9716f4c2cd24a610852703fb0b7b68216fea660157439e934a8ed4ed09f9ee1",
+          "lines": 121,
+          "readRanges": [
+            [
+              1,
+              121
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/PUBLIC-COMPUTE-PROFILES.md",
+      "baselineSha256": "fe8ca897b1a94a3203b94607dcbaaf84394b4405ba6b80483ee5ca0aa604d958",
+      "baselineLines": 60,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/PUBLIC-COMPUTE-PROFILES.md",
+          "lines": 59,
+          "sha256": "fe8ca897b1a94a3203b94607dcbaaf84394b4405ba6b80483ee5ca0aa604d958",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/PUBLIC-INTELLIGENCE-SOURCES.md",
+      "baselineSha256": "fb17c222bb8f058910a36a83c7b3d8a1d3491e691dd8e7111809780724c38095",
+      "baselineLines": 73,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/PUBLIC-INTELLIGENCE-SOURCES.md",
+          "sha256": "fb17c222bb8f058910a36a83c7b3d8a1d3491e691dd8e7111809780724c38095",
+          "lines": 72,
+          "readRanges": [
+            [
+              1,
+              72
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/READ-SURFACE-COVERAGE.md",
+      "baselineSha256": "8d31e01249fa5f298939a15fca2fbb303d94953bf8a47780b17575baae8335e4",
+      "baselineLines": 212,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/READ-SURFACE-COVERAGE.md",
+          "lines": 211,
+          "sha256": "8d31e01249fa5f298939a15fca2fbb303d94953bf8a47780b17575baae8335e4",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/RECHECKABLE_REVIEW.md",
+      "baselineSha256": "b33be032baf35ab259129ad69c4450373c626639414262a1da1bea2e3da8ec87",
+      "baselineLines": 76,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "docs/RECHECKABLE_REVIEW.md",
+          "sha256": "b33be032baf35ab259129ad69c4450373c626639414262a1da1bea2e3da8ec87",
+          "lines": 75,
+          "readRanges": [
+            [
+              1,
+              75
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "docs/RESIN-SHIPMENT-ASSESSMENT.md",
+      "baselineSha256": "fc75ea5ab4ae3d7e4ed2f26e48fc5bf74d21443b57d0bf9bd02b57d1a799c08b",
+      "baselineLines": 64,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/RESIN-SHIPMENT-ASSESSMENT.md",
+          "sha256": "fc75ea5ab4ae3d7e4ed2f26e48fc5bf74d21443b57d0bf9bd02b57d1a799c08b",
+          "lines": 63,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/RETAINED-INSTRUMENT-WORKBENCH.md",
+      "baselineSha256": "a3a28ad495ca3c311d73e818b2c0c6b4b4efd73da1be25fcb18bb221a8a2804d",
+      "baselineLines": 156,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "docs/RETAINED-INSTRUMENT-WORKBENCH.md",
+          "lines": 155,
+          "sha256": "a3a28ad495ca3c311d73e818b2c0c6b4b4efd73da1be25fcb18bb221a8a2804d",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "docs/SCENE_WORKSPACE.md",
+      "baselineSha256": "d916ea5275d51af8a269a405297a940e0272f44bd6fb40f8789d3a0c5efbc20f",
+      "baselineLines": 131,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "docs/SCENE_WORKSPACE.md",
+          "sha256": "d916ea5275d51af8a269a405297a940e0272f44bd6fb40f8789d3a0c5efbc20f",
+          "bytes": 7991,
+          "lines": 130,
+          "readRanges": [
+            [
+              1,
+              130
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "scene implementation and synthetic qualification boundaries"
+        }
+      ]
+    },
+    {
+      "path": "docs/SCIENTIFIC-SIMULATION-INTEGRATION.md",
+      "baselineSha256": "7a5269386da975b40b618726ca2b0147d991a36dac51c926c9fbb7131813b0e4",
+      "baselineLines": 50,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/SCIENTIFIC-SIMULATION-INTEGRATION.md",
+          "sha256": "7a5269386da975b40b618726ca2b0147d991a36dac51c926c9fbb7131813b0e4",
+          "bytes": 9100,
+          "lines": 49,
+          "readRanges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/SECURITY-AUDIT-2026-10-27.md",
+      "baselineSha256": "e784c47b28fa60e9e94aad706fafd964be2ce46f8b78908ead3997c083d5ee4e",
+      "baselineLines": 174,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/SECURITY-AUDIT-2026-10-27.md",
+          "sha256": "e784c47b28fa60e9e94aad706fafd964be2ce46f8b78908ead3997c083d5ee4e",
+          "lines": 173,
+          "readRanges": [
+            [
+              1,
+              173
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/SPECIALTY-FREIGHT-ENTRY.md",
+      "baselineSha256": "5a0154f17a8b36cf803ef36459c50772f50c2790a2602cd27927f982b0e69f58",
+      "baselineLines": 93,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/SPECIALTY-FREIGHT-ENTRY.md",
+          "sha256": "5a0154f17a8b36cf803ef36459c50772f50c2790a2602cd27927f982b0e69f58",
+          "lines": 92,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/STACK_ROLE.md",
+      "baselineSha256": "31985ecda9e0a0904859f1075626c8ed7466f7e6a357483e5082bcab33b31b5f",
+      "baselineLines": 32,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/STACK_ROLE.md",
+          "sha256": "31985ecda9e0a0904859f1075626c8ed7466f7e6a357483e5082bcab33b31b5f",
+          "lines": 31,
+          "readRanges": [
+            [
+              1,
+              31
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md",
+      "baselineSha256": "4b9929aef07db29a8beeed11765a57b67902c4c91548dd27ebe9a1b2d4943f2c",
+      "baselineLines": 73,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md",
+          "sha256": "4b9929aef07db29a8beeed11765a57b67902c4c91548dd27ebe9a1b2d4943f2c",
+          "lines": 72,
+          "readRanges": [
+            [
+              1,
+              72
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/SUPPLY-CHAIN-OPERATING-LOOP.md",
+      "baselineSha256": "8a86222e989551ab5ed0628285bcfa503a738998da1f3fe21ea129716911615f",
+      "baselineLines": 95,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/SUPPLY-CHAIN-OPERATING-LOOP.md",
+          "sha256": "8a86222e989551ab5ed0628285bcfa503a738998da1f3fe21ea129716911615f",
+          "lines": 94,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/SYSTEM-AUDIT-TASKS-2026-10-27.md",
+      "baselineSha256": "ff94c620bf9762fa231b3f0020510ed6d4e74ccf87e23166ab5919db64e3a494",
+      "baselineLines": 160,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/SYSTEM-AUDIT-TASKS-2026-10-27.md",
+          "sha256": "ff94c620bf9762fa231b3f0020510ed6d4e74ccf87e23166ab5919db64e3a494",
+          "lines": 159,
+          "readRanges": [
+            [
+              1,
+              159
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/SYSTEM-CAPABILITY-REGISTER.md",
+      "baselineSha256": "46dabbc67b57c31cf9733f9ac26e790dcad756df686d46135f02d3976fe320f7",
+      "baselineLines": 381,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "docs/SYSTEM-CAPABILITY-REGISTER.md",
+          "sha256": "46dabbc67b57c31cf9733f9ac26e790dcad756df686d46135f02d3976fe320f7",
+          "bytes": 90723,
+          "lines": 380,
+          "readRanges": [
+            [
+              1,
+              380
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "historic baseline with current overlays requiring refresh"
+        }
+      ]
+    },
+    {
+      "path": "docs/THREE-GEOSPATIAL-STUDY.md",
+      "baselineSha256": "a263c660a86f204d10f4f0e41ad61193e02f40b6b1612be029f0be354c587f91",
+      "baselineLines": 82,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/THREE-GEOSPATIAL-STUDY.md",
+          "sha256": "a263c660a86f204d10f4f0e41ad61193e02f40b6b1612be029f0be354c587f91",
+          "bytes": 4037,
+          "lines": 81,
+          "readRanges": [
+            [
+              1,
+              81
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/UNIFIED-OPERATING-WORKSPACE.md",
+      "baselineSha256": "6f5977b4de32a4f443c82afbf090c111bfb595c8e5e382ba60a8863a80bb136a",
+      "baselineLines": 130,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/UNIFIED-OPERATING-WORKSPACE.md",
+          "sha256": "6f5977b4de32a4f443c82afbf090c111bfb595c8e5e382ba60a8863a80bb136a",
+          "lines": 129,
+          "readRanges": [
+            [
+              1,
+              129
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/UNIFIED-PLATFORM-ACCEPTANCE.md",
+      "baselineSha256": "2aab45ddb06eeaef76473df3187230ea7c8d77cc545d00084fb76029196209d0",
+      "baselineLines": 80,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "docs/UNIFIED-PLATFORM-ACCEPTANCE.md",
+          "sha256": "2aab45ddb06eeaef76473df3187230ea7c8d77cc545d00084fb76029196209d0",
+          "lines": 79,
+          "readRanges": [
+            [
+              1,
+              79
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "docs/UPLOADED-SYSTEM-COMPARISON.md",
+      "baselineSha256": "5d35bd16005cd6795b488d906d7827c372cf294e0a13a6a7150170f728e9b7f5",
+      "baselineLines": 127,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "docs/UPLOADED-SYSTEM-COMPARISON.md",
+          "sha256": "5d35bd16005cd6795b488d906d7827c372cf294e0a13a6a7150170f728e9b7f5",
+          "lines": 126,
+          "readRanges": [
+            [
+              1,
+              126
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "docs/designs/POLYMER-RESIN-LOGISTICS.md",
+      "baselineSha256": "5dcee4794e7fdefbd01d801c0ce876cc0617385a70fa497f899293c9c82c5eb5",
+      "baselineLines": 79,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/designs/POLYMER-RESIN-LOGISTICS.md",
+          "sha256": "5dcee4794e7fdefbd01d801c0ce876cc0617385a70fa497f899293c9c82c5eb5",
+          "lines": 78,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/designs/SHIPMENT-EXCEPTION-SHADOW.md",
+      "baselineSha256": "9c73599c75aeca5146d4aad91bf25305ce1393c1174db1ef822c5704bfa81d73",
+      "baselineLines": 78,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "docs/designs/SHIPMENT-EXCEPTION-SHADOW.md",
+          "sha256": "9c73599c75aeca5146d4aad91bf25305ce1393c1174db1ef822c5704bfa81d73",
+          "lines": 77,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "docs/responsive-exhibit.md",
+      "baselineSha256": "4ef0402a9f6c0113c8532161b2bd560999bb6d8a550055e20fd49226a9a13162",
+      "baselineLines": 22,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "docs/responsive-exhibit.md",
+          "sha256": "4ef0402a9f6c0113c8532161b2bd560999bb6d8a550055e20fd49226a9a13162",
+          "bytes": 1237,
+          "lines": 21,
+          "readRanges": [
+            [
+              1,
+              21
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "historic presentation refinement"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/ADDITIONAL-GEOSPATIAL-SOURCE-INTAKE.md",
+      "baselineSha256": "689b7ab011182219a25acf2993f355c1811359db2e28526a8deb8ac497fb6d20",
+      "baselineLines": 55,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/ADDITIONAL-GEOSPATIAL-SOURCE-INTAKE.md",
+          "sha256": "689b7ab011182219a25acf2993f355c1811359db2e28526a8deb8ac497fb6d20",
+          "bytes": 10445,
+          "lines": 54,
+          "readRanges": [
+            [
+              1,
+              54
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/FREIGHT-ENTERPRISE-DESIGN.md",
+      "baselineSha256": "5c7120737e9815e26fea20997106a250e92a4a625241c89b971d2ca87d5d8360",
+      "baselineLines": 246,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/FREIGHT-ENTERPRISE-DESIGN.md",
+          "sha256": "5c7120737e9815e26fea20997106a250e92a4a625241c89b971d2ca87d5d8360",
+          "bytes": 37118,
+          "lines": 245,
+          "readRanges": [
+            [
+              1,
+              245
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/JULIA-PROFILE-ARCHITECTURE.md",
+      "baselineSha256": "100a18f8cee95b4f0ffbb7bf1dd67172d9c32c207973a8b41353952167e95a22",
+      "baselineLines": 98,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/JULIA-PROFILE-ARCHITECTURE.md",
+          "sha256": "100a18f8cee95b4f0ffbb7bf1dd67172d9c32c207973a8b41353952167e95a22",
+          "bytes": 11484,
+          "lines": 97,
+          "readRanges": [
+            [
+              1,
+              97
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/LOGISTICS-SIMULATION-INTAKE.md",
+      "baselineSha256": "f97f21bc9196dcea3f20a17adc08f450405f77a11942ee89065526896022bf6a",
+      "baselineLines": 113,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/LOGISTICS-SIMULATION-INTAKE.md",
+          "sha256": "f97f21bc9196dcea3f20a17adc08f450405f77a11942ee89065526896022bf6a",
+          "bytes": 12616,
+          "lines": 112,
+          "readRanges": [
+            [
+              1,
+              112
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/NATIVE-MODULE-COHERENCE.md",
+      "baselineSha256": "d4f649bad22eb8286fb7f1942c06aad4ef3168ef950b4dc187dfd6dfea15dc22",
+      "baselineLines": 45,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/NATIVE-MODULE-COHERENCE.md",
+          "sha256": "d4f649bad22eb8286fb7f1942c06aad4ef3168ef950b4dc187dfd6dfea15dc22",
+          "bytes": 6882,
+          "lines": 44,
+          "readRanges": [
+            [
+              1,
+              44
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/PHYSICAL-AI-SOURCE-AUDIT.md",
+      "baselineSha256": "8215e28f76622f6f67f480cae162b011dbff1bdec7c2a8e9729a32251cbde89d",
+      "baselineLines": 134,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/PHYSICAL-AI-SOURCE-AUDIT.md",
+          "sha256": "8215e28f76622f6f67f480cae162b011dbff1bdec7c2a8e9729a32251cbde89d",
+          "bytes": 19205,
+          "lines": 133,
+          "readRanges": [
+            [
+              1,
+              133
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/ROUTING-SOLVER-INTAKE.md",
+      "baselineSha256": "99625d684860417219fe5865241a926252d7fd7c6a80fefeb38e8c8c57b1b00d",
+      "baselineLines": 194,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/ROUTING-SOLVER-INTAKE.md",
+          "sha256": "99625d684860417219fe5865241a926252d7fd7c6a80fefeb38e8c8c57b1b00d",
+          "bytes": 22407,
+          "lines": 193,
+          "readRanges": [
+            [
+              1,
+              193
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/RUST-SPATIAL-TWIN-SOURCE-INTAKE.md",
+      "baselineSha256": "61e8037c23c22230f36c464972b56b66b4ec10fab70c6e356e9aa5ee5a198b5d",
+      "baselineLines": 82,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/RUST-SPATIAL-TWIN-SOURCE-INTAKE.md",
+          "sha256": "61e8037c23c22230f36c464972b56b66b4ec10fab70c6e356e9aa5ee5a198b5d",
+          "bytes": 14179,
+          "lines": 81,
+          "readRanges": [
+            [
+              1,
+              81
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "docs/studies/SURFACE-RUNTIME-ENTERPRISE.md",
+      "baselineSha256": "c3ce56e988e7fc0e65d62d21279e4f8bbba86a595f7bc77b2098ec3f7d93a26c",
+      "baselineLines": 231,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "docs/studies/SURFACE-RUNTIME-ENTERPRISE.md",
+          "sha256": "c3ce56e988e7fc0e65d62d21279e4f8bbba86a595f7bc77b2098ec3f7d93a26c",
+          "bytes": 26912,
+          "lines": 230,
+          "readRanges": [
+            [
+              1,
+              230
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/AGENTS.md",
+      "baselineSha256": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0",
+      "baselineLines": 10,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/AGENTS.md",
+          "sha256": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0",
+          "lines": 9,
+          "readRanges": [
+            [
+              1,
+              9
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/README.md",
+      "baselineSha256": "4c0e47ec089c4dbb6b05e59eae0d2e5d6430180c39557704913437c5ff545097",
+      "baselineLines": 113,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/README.md",
+          "sha256": "4c0e47ec089c4dbb6b05e59eae0d2e5d6430180c39557704913437c5ff545097",
+          "lines": 112,
+          "readRanges": [
+            [
+              1,
+              112
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/SCALING.md",
+      "baselineSha256": "393f6c5d8d19ec7c6f6d32a0d82c41b13b9bbcbcc5621a7a9255e25d5afbc391",
+      "baselineLines": 116,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/SCALING.md",
+          "sha256": "393f6c5d8d19ec7c6f6d32a0d82c41b13b9bbcbcc5621a7a9255e25d5afbc391",
+          "lines": 115,
+          "readRanges": [
+            [
+              1,
+              115
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/SECURITY.md",
+      "baselineSha256": "642a33f2949b171aba2305d6724073fef886e909920b37b999af9403d0491805",
+      "baselineLines": 10,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/SECURITY.md",
+          "sha256": "642a33f2949b171aba2305d6724073fef886e909920b37b999af9403d0491805",
+          "lines": 9,
+          "readRanges": [
+            [
+              1,
+              9
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/SYSTEM-GRAPH.md",
+      "baselineSha256": "8d4a63fc518a344147fd6d59287e2b611c87387ed16840af71d518c615eaaf8a",
+      "baselineLines": 432,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/SYSTEM-GRAPH.md",
+          "sha256": "8d4a63fc518a344147fd6d59287e2b611c87387ed16840af71d518c615eaaf8a",
+          "lines": 431,
+          "readRanges": [
+            [
+              1,
+              431
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/README.md",
+      "baselineSha256": "ee004dad34126e4a051b0590bf893d6994253bdcb667ca7af5b5bf5affd12d7c",
+      "baselineLines": 129,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/deploy/pilot/README.md",
+          "sha256": "ee004dad34126e4a051b0590bf893d6994253bdcb667ca7af5b5bf5affd12d7c",
+          "lines": 128,
+          "readRanges": [
+            [
+              1,
+              128
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/README.md",
+      "baselineSha256": "3729b0a3999267124ba437f692ad4f66cda96969e6c182f92556339feac8ab58",
+      "baselineLines": 81,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/deploy/pilot/gateway/README.md",
+          "sha256": "3729b0a3999267124ba437f692ad4f66cda96969e6c182f92556339feac8ab58",
+          "lines": 80,
+          "readRanges": [
+            [
+              1,
+              80
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/README.md",
+      "baselineSha256": "ee6026d34f935122ba3f068e7f6b5279d07b3a06c04f509dadc919155937d0f4",
+      "baselineLines": 130,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/deploy/pilot/services/README.md",
+          "sha256": "ee6026d34f935122ba3f068e7f6b5279d07b3a06c04f509dadc919155937d0f4",
+          "lines": 129,
+          "readRanges": [
+            [
+              1,
+              129
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/CL-20261025-ASSETS-08.md",
+      "baselineSha256": "fa5dbb8f6de94f81e13650b9c1adabff265ed3dd3c644718ce3f3d3aff70c78c",
+      "baselineLines": 126,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "platform/industrial-data-platform/docs/CL-20261025-ASSETS-08.md",
+          "sha256": "fa5dbb8f6de94f81e13650b9c1adabff265ed3dd3c644718ce3f3d3aff70c78c",
+          "bytes": 11595,
+          "lines": 125,
+          "readRanges": [
+            [
+              1,
+              125
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "scientific source-asset handoff; not qualification"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/CONTROL-PROTOCOL-SOURCE-DELTA.md",
+      "baselineSha256": "c7e1d9b09ca1bae65fa656285e877fb093ef67c789cb24daffecaa2021f8095f",
+      "baselineLines": 63,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/CONTROL-PROTOCOL-SOURCE-DELTA.md",
+          "sha256": "c7e1d9b09ca1bae65fa656285e877fb093ef67c789cb24daffecaa2021f8095f",
+          "bytes": 10408,
+          "lines": 62,
+          "readRanges": [
+            [
+              1,
+              62
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/RETAINED-INSTRUMENT-WORKBENCH-REGISTER.md",
+      "baselineSha256": "5d51e74e478df1e18371a6f1e349b4d3a0e6f2df5f2b51d5f8e4168c8b01bc7f",
+      "baselineLines": 118,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "platform/industrial-data-platform/docs/RETAINED-INSTRUMENT-WORKBENCH-REGISTER.md",
+          "sha256": "5d51e74e478df1e18371a6f1e349b4d3a0e6f2df5f2b51d5f8e4168c8b01bc7f",
+          "bytes": 17726,
+          "lines": 117,
+          "readRanges": [
+            [
+              1,
+              117
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "historic instrument integration register"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/abstract-corridor-workflow.md",
+      "baselineSha256": "c5a9b1d1b3d600367c0407b5c3cab299c7f649847c30a1de464ee2001fafef53",
+      "baselineLines": 49,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "platform/industrial-data-platform/docs/abstract-corridor-workflow.md",
+          "lines": 48,
+          "sha256": "c5a9b1d1b3d600367c0407b5c3cab299c7f649847c30a1de464ee2001fafef53",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-bridge-audit.md",
+      "baselineSha256": "cd80bcb10e88e1b171b3b1ed5f1f0c15cb52c14cb1218467a1f931b7bbe9275d",
+      "baselineLines": 51,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/acquisition-bridge-audit.md",
+          "sha256": "cd80bcb10e88e1b171b3b1ed5f1f0c15cb52c14cb1218467a1f931b7bbe9275d",
+          "bytes": 8084,
+          "lines": 50,
+          "readRanges": [
+            [
+              1,
+              50
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-extractors-audit.md",
+      "baselineSha256": "8b9efec0cd032346884daddc8faa4757744b8db4e5871eeef42383df739b266e",
+      "baselineLines": 76,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/acquisition-extractors-audit.md",
+          "sha256": "8b9efec0cd032346884daddc8faa4757744b8db4e5871eeef42383df739b266e",
+          "bytes": 12665,
+          "lines": 75,
+          "readRanges": [
+            [
+              1,
+              75
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-plans-audit.md",
+      "baselineSha256": "b72fcc40c2c3049e15e39820259d2530319c2a3cd143eb47a06e1966fdea80c7",
+      "baselineLines": 55,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/acquisition-plans-audit.md",
+          "sha256": "b72fcc40c2c3049e15e39820259d2530319c2a3cd143eb47a06e1966fdea80c7",
+          "bytes": 8182,
+          "lines": 54,
+          "readRanges": [
+            [
+              1,
+              54
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-science-audit.md",
+      "baselineSha256": "674ab98800a46d89cc9b562aab549428b44027d5cbc43a89832161a583ccdce5",
+      "baselineLines": 56,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/acquisition-science-audit.md",
+          "sha256": "674ab98800a46d89cc9b562aab549428b44027d5cbc43a89832161a583ccdce5",
+          "bytes": 11024,
+          "lines": 55,
+          "readRanges": [
+            [
+              1,
+              55
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/capability-architecture.md",
+      "baselineSha256": "a8e49dacec5da1f045f4d509690d90fef889fc6ae0fa04b5e69ba8c2f7812d31",
+      "baselineLines": 122,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "platform/industrial-data-platform/docs/capability-architecture.md",
+          "lines": 121,
+          "sha256": "a8e49dacec5da1f045f4d509690d90fef889fc6ae0fa04b5e69ba8c2f7812d31",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/carrier-safer-audit.md",
+      "baselineSha256": "644857b9eca0c55e68bce80d34557e335a9d678d3d6ccddbb909ee46c4916012",
+      "baselineLines": 131,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/carrier-safer-audit.md",
+          "sha256": "644857b9eca0c55e68bce80d34557e335a9d678d3d6ccddbb909ee46c4916012",
+          "lines": 130,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/compute-attempt-custody.md",
+      "baselineSha256": "6f29985dda3cd958d61f7c41d3249960e68113bbc9f2bb84feb0de31d79bd5b0",
+      "baselineLines": 34,
+      "reviews": [
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "platform/industrial-data-platform/docs/compute-attempt-custody.md",
+          "lines": 33,
+          "sha256": "6f29985dda3cd958d61f7c41d3249960e68113bbc9f2bb84feb0de31d79bd5b0",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/cooperative-fleet-audit.md",
+      "baselineSha256": "236c02ac0633617e0d6e1d25a9c56e3e0e44ec967ce62f8b9084d3192a1b29a5",
+      "baselineLines": 118,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/cooperative-fleet-audit.md",
+          "sha256": "236c02ac0633617e0d6e1d25a9c56e3e0e44ec967ce62f8b9084d3192a1b29a5",
+          "lines": 117,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/coordinate-transforms-audit.md",
+      "baselineSha256": "60d428021f199fdb697ef65e158eb75cf80f1e326b2d13f8e15535202bb36fbd",
+      "baselineLines": 45,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/coordinate-transforms-audit.md",
+          "sha256": "60d428021f199fdb697ef65e158eb75cf80f1e326b2d13f8e15535202bb36fbd",
+          "bytes": 8124,
+          "lines": 44,
+          "readRanges": [
+            [
+              1,
+              44
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/correction-impact-audit.md",
+      "baselineSha256": "365af23111d9d735759e66ea5a4fcbefb7683caa6ce7c38f35fb2681f1fd9cad",
+      "baselineLines": 34,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/correction-impact-audit.md",
+          "sha256": "365af23111d9d735759e66ea5a4fcbefb7683caa6ce7c38f35fb2681f1fd9cad",
+          "bytes": 6207,
+          "lines": 33,
+          "readRanges": [
+            [
+              1,
+              33
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/dataframes-audit.md",
+      "baselineSha256": "a0cb9f067c4758d2b4e682d6adc0cc0a52d679938fa57e3e9aefa61bccad49f8",
+      "baselineLines": 56,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/dataframes-audit.md",
+          "sha256": "a0cb9f067c4758d2b4e682d6adc0cc0a52d679938fa57e3e9aefa61bccad49f8",
+          "bytes": 9244,
+          "lines": 55,
+          "readRanges": [
+            [
+              1,
+              55
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/domain-instrumentation-audit.md",
+      "baselineSha256": "19e1fca03353f7170e45a9136fab98949d8239357e503fa42405883d56ec0a7c",
+      "baselineLines": 40,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/domain-instrumentation-audit.md",
+          "sha256": "19e1fca03353f7170e45a9136fab98949d8239357e503fa42405883d56ec0a7c",
+          "lines": 39,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/donor-risk-audit.md",
+      "baselineSha256": "2d394acb6413ee8f7db4ba2742d97c5c33f9a3ef81604d0a5d1d54b8392562c2",
+      "baselineLines": 53,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/donor-risk-audit.md",
+          "sha256": "2d394acb6413ee8f7db4ba2742d97c5c33f9a3ef81604d0a5d1d54b8392562c2",
+          "lines": 52,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/dynamics-reference-audit.md",
+      "baselineSha256": "2cdd28aa076f2c45f073d44df7c27e53c5d5b35d13c9f439a093e5fff80dd9a0",
+      "baselineLines": 52,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/dynamics-reference-audit.md",
+          "sha256": "2cdd28aa076f2c45f073d44df7c27e53c5d5b35d13c9f439a093e5fff80dd9a0",
+          "bytes": 10321,
+          "lines": 51,
+          "readRanges": [
+            [
+              1,
+              51
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/environmental-models-audit.md",
+      "baselineSha256": "9c80ab8cc8c04eda5ba54790f78ce87122459dae2b70dee39af2f537a5a53df2",
+      "baselineLines": 68,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/environmental-models-audit.md",
+          "sha256": "9c80ab8cc8c04eda5ba54790f78ce87122459dae2b70dee39af2f537a5a53df2",
+          "bytes": 10624,
+          "lines": 67,
+          "readRanges": [
+            [
+              1,
+              67
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/estimation-instrumentation-audit.md",
+      "baselineSha256": "4e925f91b3395c31c23ce4d8289b266aad62eef64e3ae34ae6b6e3bb992486cc",
+      "baselineLines": 49,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/estimation-instrumentation-audit.md",
+          "sha256": "4e925f91b3395c31c23ce4d8289b266aad62eef64e3ae34ae6b6e3bb992486cc",
+          "lines": 48,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/eu-canada-apis.md",
+      "baselineSha256": "e754328730f59a76b8c907df95956ee057bceb5f9b58ee4f51c7e3db9900c52c",
+      "baselineLines": 389,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "platform/industrial-data-platform/docs/eu-canada-apis.md",
+          "sha256": "e754328730f59a76b8c907df95956ee057bceb5f9b58ee4f51c7e3db9900c52c",
+          "bytes": 46812,
+          "lines": 388,
+          "readRanges": [
+            [
+              1,
+              388
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "historic source research and acquisition acceptance boundaries"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/facility-render-audit.md",
+      "baselineSha256": "8e8d89c58b858e88475f1d998e9371321701fb0c2bf4ed782781a0521d8ef3e9",
+      "baselineLines": 114,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/facility-render-audit.md",
+          "sha256": "8e8d89c58b858e88475f1d998e9371321701fb0c2bf4ed782781a0521d8ef3e9",
+          "bytes": 7105,
+          "lines": 113,
+          "readRanges": [
+            [
+              1,
+              113
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/fleetbase-audit.md",
+      "baselineSha256": "247fb131c3d14749555bea5967832e1dd52009af445bd74a05d529bbf65eee1c",
+      "baselineLines": 54,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/fleetbase-audit.md",
+          "sha256": "247fb131c3d14749555bea5967832e1dd52009af445bd74a05d529bbf65eee1c",
+          "lines": 53,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/freight-eta-audit.md",
+      "baselineSha256": "e86d0310b9ad0ad9714429c67e9455de770b9f1a2148fee3589fd00d7d7e64a1",
+      "baselineLines": 114,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/freight-eta-audit.md",
+          "sha256": "e86d0310b9ad0ad9714429c67e9455de770b9f1a2148fee3589fd00d7d7e64a1",
+          "lines": 113,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/geodesy-gis-audit.md",
+      "baselineSha256": "229b473c61620a801b0c2eb76ddc910c0d042b09177583bdf6cc445eccacef2d",
+      "baselineLines": 43,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/geodesy-gis-audit.md",
+          "sha256": "229b473c61620a801b0c2eb76ddc910c0d042b09177583bdf6cc445eccacef2d",
+          "bytes": 7595,
+          "lines": 42,
+          "readRanges": [
+            [
+              1,
+              42
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/geometry-instrumentation-audit.md",
+      "baselineSha256": "978822421de72d81a87c0d92ee12fafb552003197e4b1d7485c8a234114deb17",
+      "baselineLines": 40,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/geometry-instrumentation-audit.md",
+          "sha256": "978822421de72d81a87c0d92ee12fafb552003197e4b1d7485c8a234114deb17",
+          "bytes": 8385,
+          "lines": 39,
+          "readRanges": [
+            [
+              1,
+              39
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/geostats-audit.md",
+      "baselineSha256": "9dc50c130e6ebca9bc3935a5e950b0936fcfbe45da1c187dbd503439cad74ad8",
+      "baselineLines": 44,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/geostats-audit.md",
+          "sha256": "9dc50c130e6ebca9bc3935a5e950b0936fcfbe45da1c187dbd503439cad74ad8",
+          "bytes": 7560,
+          "lines": 43,
+          "readRanges": [
+            [
+              1,
+              43
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/graph-dynamics-audit.md",
+      "baselineSha256": "969cfd1ffff0870e13a29e01e8bbc7c2c9b003ccd62a14b128aaaae0467353db",
+      "baselineLines": 50,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/graph-dynamics-audit.md",
+          "sha256": "969cfd1ffff0870e13a29e01e8bbc7c2c9b003ccd62a14b128aaaae0467353db",
+          "bytes": 9093,
+          "lines": 49,
+          "readRanges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/graphify-audit.md",
+      "baselineSha256": "1d2f1792c2510c51d9d5198b26d9707c76ce6b2dfb5961419fd38b463b5245bf",
+      "baselineLines": 47,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/graphify-audit.md",
+          "sha256": "1d2f1792c2510c51d9d5198b26d9707c76ce6b2dfb5961419fd38b463b5245bf",
+          "bytes": 9532,
+          "lines": 46,
+          "readRanges": [
+            [
+              1,
+              46
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/imagery-datasets-audit.md",
+      "baselineSha256": "e5e0a703b966dabae50f698ec7b8fb20160a58cc695f3c5e68fe7f230a821ddc",
+      "baselineLines": 40,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/imagery-datasets-audit.md",
+          "sha256": "e5e0a703b966dabae50f698ec7b8fb20160a58cc695f3c5e68fe7f230a821ddc",
+          "bytes": 7074,
+          "lines": 39,
+          "readRanges": [
+            [
+              1,
+              39
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/instrument-exchange-audit.md",
+      "baselineSha256": "149390201b4fdc604153b7e878c21a8184fcfabbfb489ddbd6942a88aab6681b",
+      "baselineLines": 61,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/instrument-exchange-audit.md",
+          "sha256": "149390201b4fdc604153b7e878c21a8184fcfabbfb489ddbd6942a88aab6681b",
+          "bytes": 10762,
+          "lines": 60,
+          "readRanges": [
+            [
+              1,
+              60
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/instrument-replay-audit.md",
+      "baselineSha256": "929962dfc1fded4ea452e846acae34433c7913c651448929db7de69583609635",
+      "baselineLines": 59,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/instrument-replay-audit.md",
+          "sha256": "929962dfc1fded4ea452e846acae34433c7913c651448929db7de69583609635",
+          "bytes": 7334,
+          "lines": 58,
+          "readRanges": [
+            [
+              1,
+              58
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/instrument-workflows-audit.md",
+      "baselineSha256": "151f208f504950b2143f4682bd93e447543594e3b82293e6bfa95ddec77f44cf",
+      "baselineLines": 86,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/instrument-workflows-audit.md",
+          "sha256": "151f208f504950b2143f4682bd93e447543594e3b82293e6bfa95ddec77f44cf",
+          "lines": 85,
+          "review": "FULL_TEXT_READ"
+        },
+        {
+          "coverageFile": "platform.coverage.json",
+          "path": "platform/industrial-data-platform/docs/instrument-workflows-audit.md",
+          "lines": 85,
+          "sha256": "151f208f504950b2143f4682bd93e447543594e3b82293e6bfa95ddec77f44cf",
+          "review": "full-text documentation reading; claims traced selectively to code"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/julia-tooling-audit.md",
+      "baselineSha256": "07f1a6c039caabf7ba9d369a258884cd09d801ef223fe5935bbdc97224a8b889",
+      "baselineLines": 37,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/julia-tooling-audit.md",
+          "sha256": "07f1a6c039caabf7ba9d369a258884cd09d801ef223fe5935bbdc97224a8b889",
+          "bytes": 5703,
+          "lines": 36,
+          "readRanges": [
+            [
+              1,
+              36
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/local-release-attestation.md",
+      "baselineSha256": "226ee7705e9e988e6eaa8421fefa07fd61a36de8e8204dc8ef904633e730aa9a",
+      "baselineLines": 115,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/local-release-attestation.md",
+          "sha256": "226ee7705e9e988e6eaa8421fefa07fd61a36de8e8204dc8ef904633e730aa9a",
+          "lines": 114,
+          "readRanges": [
+            [
+              1,
+              114
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/manifold-geometry-audit.md",
+      "baselineSha256": "291238e829ca4e45bf96a6a38df1e25c1331cb24e50b86f8eec39ab06304a3d8",
+      "baselineLines": 114,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/manifold-geometry-audit.md",
+          "sha256": "291238e829ca4e45bf96a6a38df1e25c1331cb24e50b86f8eec39ab06304a3d8",
+          "bytes": 6543,
+          "lines": 113,
+          "readRanges": [
+            [
+              1,
+              113
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/measurement-instrumentation-audit.md",
+      "baselineSha256": "82eabdac7a2f7d4cfedd65501e99940351c1f2cecc013ef07c36198fbe460b3a",
+      "baselineLines": 53,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/measurement-instrumentation-audit.md",
+          "sha256": "82eabdac7a2f7d4cfedd65501e99940351c1f2cecc013ef07c36198fbe460b3a",
+          "bytes": 12204,
+          "lines": 52,
+          "readRanges": [
+            [
+              1,
+              52
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/moveet-audit.md",
+      "baselineSha256": "9bf5885d08b1305f6a5f8f4a1068477cb5739504910d6ab908fceb7514895566",
+      "baselineLines": 54,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/moveet-audit.md",
+          "sha256": "9bf5885d08b1305f6a5f8f4a1068477cb5739504910d6ab908fceb7514895566",
+          "bytes": 10612,
+          "lines": 53,
+          "readRanges": [
+            [
+              1,
+              53
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/ownership.md",
+      "baselineSha256": "79980644c9fcb60bab3bacafa5d55ff1175ca50dbb39c9f76b16e6679fdb4a5a",
+      "baselineLines": 16,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "platform/industrial-data-platform/docs/ownership.md",
+          "sha256": "79980644c9fcb60bab3bacafa5d55ff1175ca50dbb39c9f76b16e6679fdb4a5a",
+          "lines": 15,
+          "readRanges": [
+            [
+              1,
+              15
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/CLOUDFLARE-R2.md",
+      "baselineSha256": "8ff303095e32f45846b804cf215a0e47b4d70cc84451c91355b2879f658c483e",
+      "baselineLines": 75,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/CLOUDFLARE-R2.md",
+          "sha256": "8ff303095e32f45846b804cf215a0e47b4d70cc84451c91355b2879f658c483e",
+          "lines": 74,
+          "readRanges": [
+            [
+              1,
+              74
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/COMMERCIAL-GATES.md",
+      "baselineSha256": "b4750bc75e4287716966b645f3c5e6779eefbd14f58342156ab21067806e2369",
+      "baselineLines": 16,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/COMMERCIAL-GATES.md",
+          "sha256": "b4750bc75e4287716966b645f3c5e6779eefbd14f58342156ab21067806e2369",
+          "lines": 15,
+          "readRanges": [
+            [
+              1,
+              15
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/NOTATIONS-STATE-LEDGER-REVIEW.md",
+      "baselineSha256": "5159ffba694870e3c60cef7896b509c52d4195a1445fd5c3066c75371613f926",
+      "baselineLines": 42,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/NOTATIONS-STATE-LEDGER-REVIEW.md",
+          "sha256": "5159ffba694870e3c60cef7896b509c52d4195a1445fd5c3066c75371613f926",
+          "lines": 41,
+          "readRanges": [
+            [
+              1,
+              41
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/OPERATIONS.md",
+      "baselineSha256": "7c852079654c9def416a6104996ce01d1a687e7fbd9942b6059898b107a226e2",
+      "baselineLines": 67,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/OPERATIONS.md",
+          "sha256": "7c852079654c9def416a6104996ce01d1a687e7fbd9942b6059898b107a226e2",
+          "lines": 66,
+          "readRanges": [
+            [
+              1,
+              66
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/RECOVERY.md",
+      "baselineSha256": "4625dabcc24bbe6738eb3250e62bc927cfed6af33c6d87f4aae64499622f02bc",
+      "baselineLines": 21,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/RECOVERY.md",
+          "sha256": "4625dabcc24bbe6738eb3250e62bc927cfed6af33c6d87f4aae64499622f02bc",
+          "lines": 20,
+          "readRanges": [
+            [
+              1,
+              20
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/SECURITY-REVIEW.md",
+      "baselineSha256": "0f468c60c2a24c2d8382a54fe8d6a38c6afd00572c7c6bd9b1ce4fdbf38508a0",
+      "baselineLines": 50,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/SECURITY-REVIEW.md",
+          "sha256": "0f468c60c2a24c2d8382a54fe8d6a38c6afd00572c7c6bd9b1ce4fdbf38508a0",
+          "lines": 49,
+          "readRanges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/STATE-LEDGER-INTEGRATION-REGISTER.md",
+      "baselineSha256": "baad103780d1b0c82626e87680a079b4c21009016bec62a7d1e778439c5bb5c6",
+      "baselineLines": 84,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/STATE-LEDGER-INTEGRATION-REGISTER.md",
+          "sha256": "baad103780d1b0c82626e87680a079b4c21009016bec62a7d1e778439c5bb5c6",
+          "lines": 83,
+          "readRanges": [
+            [
+              1,
+              83
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/THREAT-MODEL.md",
+      "baselineSha256": "ca65bceefe539ea6e21b001a9e07dc642f165c6591da78ddfe4d41731a7c1b92",
+      "baselineLines": 30,
+      "reviews": [
+        {
+          "coverageFile": "operations-coverage.json",
+          "path": "platform/industrial-data-platform/docs/pilot/THREAT-MODEL.md",
+          "sha256": "ca65bceefe539ea6e21b001a9e07dc642f165c6591da78ddfe4d41731a7c1b92",
+          "lines": 29,
+          "readRanges": [
+            [
+              1,
+              29
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "statusInterpretation": "Compared dated claims with current source and retained evidence; historical receipt not rerun."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/prabandh-audit.md",
+      "baselineSha256": "8bd4bf5fef24d77e08b7390807d9348935110543af6e30e25babc186472be0d5",
+      "baselineLines": 46,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/prabandh-audit.md",
+          "sha256": "8bd4bf5fef24d77e08b7390807d9348935110543af6e30e25babc186472be0d5",
+          "bytes": 7967,
+          "lines": 45,
+          "readRanges": [
+            [
+              1,
+              45
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/product-scope.md",
+      "baselineSha256": "eae2fe21620fb1a3c2ffbf05cae0b10eb521ab89f9fe5d35c1567d117d684510",
+      "baselineLines": 10,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/product-scope.md",
+          "sha256": "eae2fe21620fb1a3c2ffbf05cae0b10eb521ab89f9fe5d35c1567d117d684510",
+          "lines": 9,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/proj4-audit.md",
+      "baselineSha256": "52b464acb77e103c1b21578cb3fa6b93ed4f78ed617a5e5fbec61557a01eb011",
+      "baselineLines": 38,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/proj4-audit.md",
+          "sha256": "52b464acb77e103c1b21578cb3fa6b93ed4f78ed617a5e5fbec61557a01eb011",
+          "bytes": 7942,
+          "lines": 37,
+          "readRanges": [
+            [
+              1,
+              37
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/routee-audit.md",
+      "baselineSha256": "6402589047f72025870ae845965ebc7ffb0ef3ad252482d469f2558753949b06",
+      "baselineLines": 53,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/routee-audit.md",
+          "sha256": "6402589047f72025870ae845965ebc7ffb0ef3ad252482d469f2558753949b06",
+          "bytes": 8654,
+          "lines": 52,
+          "readRanges": [
+            [
+              1,
+              52
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/rtklib-audit.md",
+      "baselineSha256": "79db0c2d8c76e5f3fa56cf0020251e7443869351e7cc46956daf9bad896f6561",
+      "baselineLines": 45,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/rtklib-audit.md",
+          "sha256": "79db0c2d8c76e5f3fa56cf0020251e7443869351e7cc46956daf9bad896f6561",
+          "bytes": 8534,
+          "lines": 44,
+          "readRanges": [
+            [
+              1,
+              44
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/schnellxai-audit.md",
+      "baselineSha256": "d48ff0475455c85303e79bbf74e00a595b30349e96b5919b9187f5bba51e7ef1",
+      "baselineLines": 42,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/schnellxai-audit.md",
+          "sha256": "d48ff0475455c85303e79bbf74e00a595b30349e96b5919b9187f5bba51e7ef1",
+          "bytes": 8126,
+          "lines": 41,
+          "readRanges": [
+            [
+              1,
+              41
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/sensing-donor-audit.md",
+      "baselineSha256": "9cc5a49686c144bbe1d7c594e4feafb5662f661f2588ec7c27a2df901c4bb835",
+      "baselineLines": 58,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/sensing-donor-audit.md",
+          "sha256": "9cc5a49686c144bbe1d7c594e4feafb5662f661f2588ec7c27a2df901c4bb835",
+          "bytes": 8924,
+          "lines": 57,
+          "readRanges": [
+            [
+              1,
+              57
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/ship-replay-audit.md",
+      "baselineSha256": "110cb03b4610e8033a80a3e1cce46fe39a4776d413e901199ec052769a4f4830",
+      "baselineLines": 131,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/ship-replay-audit.md",
+          "sha256": "110cb03b4610e8033a80a3e1cce46fe39a4776d413e901199ec052769a4f4830",
+          "bytes": 8967,
+          "lines": 130,
+          "readRanges": [
+            [
+              1,
+              130
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/spectral-indices-audit.md",
+      "baselineSha256": "0b9f95eb6f23b9f2f834e6d061bbd36552d05e817be33779f439a8847075ae50",
+      "baselineLines": 49,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/spectral-indices-audit.md",
+          "sha256": "0b9f95eb6f23b9f2f834e6d061bbd36552d05e817be33779f439a8847075ae50",
+          "bytes": 8405,
+          "lines": 48,
+          "readRanges": [
+            [
+              1,
+              48
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/supervisor-kernel-images.md",
+      "baselineSha256": "d688620c63c117185087f5fa6208b1d224532e133816c628b7e75b260a110dc1",
+      "baselineLines": 14,
+      "reviews": [
+        {
+          "coverageFile": "ops-finalcoverage.json",
+          "path": "platform/industrial-data-platform/docs/supervisor-kernel-images.md",
+          "sha256": "d688620c63c117185087f5fa6208b1d224532e133816c628b7e75b260a110dc1",
+          "lines": 13,
+          "readRanges": [
+            [
+              1,
+              13
+            ]
+          ],
+          "coverage": "FULL_MANUAL_DOCUMENT_READ",
+          "scope": "Dated feature/integration history compared with targeted current source; no runtime requalification."
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/telemetry-analysis-audit.md",
+      "baselineSha256": "9580645db5b1ce7febc900883242afc0831929731f4cec31abb6d87014b79508",
+      "baselineLines": 50,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/telemetry-analysis-audit.md",
+          "sha256": "9580645db5b1ce7febc900883242afc0831929731f4cec31abb6d87014b79508",
+          "bytes": 8804,
+          "lines": 49,
+          "readRanges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/topology-analysis-audit.md",
+      "baselineSha256": "c4b807cdd044970dc1d7a43e5a4c92b16e496382c9aa6362c1ebd1ed60327d53",
+      "baselineLines": 46,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/topology-analysis-audit.md",
+          "sha256": "c4b807cdd044970dc1d7a43e5a4c92b16e496382c9aa6362c1ebd1ed60327d53",
+          "bytes": 7990,
+          "lines": 45,
+          "readRanges": [
+            [
+              1,
+              45
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/truck-simulation-audit.md",
+      "baselineSha256": "f260355f1fd5416b1c355403d46a328e1e55dc288f83a62e0a545a78aa7c7f9b",
+      "baselineLines": 50,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/truck-simulation-audit.md",
+          "sha256": "f260355f1fd5416b1c355403d46a328e1e55dc288f83a62e0a545a78aa7c7f9b",
+          "bytes": 10594,
+          "lines": 49,
+          "readRanges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/turf-audit.md",
+      "baselineSha256": "18ef6f1069d08c991f89c188ee67f544adaf07bab6543f601b799e33009f7f74",
+      "baselineLines": 50,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/turf-audit.md",
+          "sha256": "18ef6f1069d08c991f89c188ee67f544adaf07bab6543f601b799e33009f7f74",
+          "bytes": 7228,
+          "lines": 49,
+          "readRanges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/vessel-domain-audit.md",
+      "baselineSha256": "855bc88cced8289eb19d84b96d21cfa849eeae8c1d111e165d73f16a502fd436",
+      "baselineLines": 127,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/vessel-domain-audit.md",
+          "sha256": "855bc88cced8289eb19d84b96d21cfa849eeae8c1d111e165d73f16a502fd436",
+          "bytes": 7651,
+          "lines": 126,
+          "readRanges": [
+            [
+              1,
+              126
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/wind-route-audit.md",
+      "baselineSha256": "df4a8aab439c4d25d0bdab113b1c495808c4fc36717abb2b7f07e6d4b4fcdbe6",
+      "baselineLines": 135,
+      "reviews": [
+        {
+          "coverageFile": "donor-docs-coverage.json",
+          "path": "platform/industrial-data-platform/docs/wind-route-audit.md",
+          "sha256": "df4a8aab439c4d25d0bdab113b1c495808c4fc36717abb2b7f07e6d4b4fcdbe6",
+          "bytes": 7988,
+          "lines": 134,
+          "readRanges": [
+            [
+              1,
+              134
+            ]
+          ],
+          "review": "FULL_TEXT_DOCUMENT_READ",
+          "sourceValidation": "Selected current source seams checked separately; no donor/native qualification rerun"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/workflows/freight-enquiry.md",
+      "baselineSha256": "27a6854109fb318fd68ab8a176e922e406fea1b30d862468960bfc84fa1474b9",
+      "baselineLines": 19,
+      "reviews": [
+        {
+          "coverageFile": "domain-coverage.json",
+          "file": "platform/industrial-data-platform/docs/workflows/freight-enquiry.md",
+          "sha256": "27a6854109fb318fd68ab8a176e922e406fea1b30d862468960bfc84fa1474b9",
+          "lines": 18,
+          "review": "FULL_TEXT_READ"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-001-custody.md",
+      "baselineSha256": "e2e3b227b5beaf5ff99402417ef3f60edfebaa0232ed3229386578772ede3537",
+      "baselineLines": 8,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-001-custody.md",
+          "sha256": "e2e3b227b5beaf5ff99402417ef3f60edfebaa0232ed3229386578772ede3537",
+          "lines": 7,
+          "readRanges": [
+            [
+              1,
+              7
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-002-execution-authority.md",
+      "baselineSha256": "a95590ccfb3c90fa2e218e6d7ea6176985d0653a6150e715598d780be3faedfc",
+      "baselineLines": 8,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-002-execution-authority.md",
+          "sha256": "a95590ccfb3c90fa2e218e6d7ea6176985d0653a6150e715598d780be3faedfc",
+          "lines": 7,
+          "readRanges": [
+            [
+              1,
+              7
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-003-uncertainty-and-fail-closed.md",
+      "baselineSha256": "c35f759dc495835f62531c2fbc8763023344a251e8585ebc8421997dffaf6467",
+      "baselineLines": 6,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-003-uncertainty-and-fail-closed.md",
+          "sha256": "c35f759dc495835f62531c2fbc8763023344a251e8585ebc8421997dffaf6467",
+          "lines": 5,
+          "readRanges": [
+            [
+              1,
+              5
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-004-projections.md",
+      "baselineSha256": "3b534024e658be93b48815a51f4fbab73a94030cd2d1105cb6d2372474f9b873",
+      "baselineLines": 8,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-004-projections.md",
+          "sha256": "3b534024e658be93b48815a51f4fbab73a94030cd2d1105cb6d2372474f9b873",
+          "lines": 7,
+          "readRanges": [
+            [
+              1,
+              7
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-005-identity-and-restore.md",
+      "baselineSha256": "195e99026ee0f45abeb85703b8ad7426500bc7569c732580bd960f4d20f1e353",
+      "baselineLines": 6,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-005-identity-and-restore.md",
+          "sha256": "195e99026ee0f45abeb85703b8ad7426500bc7569c732580bd960f4d20f1e353",
+          "lines": 5,
+          "readRanges": [
+            [
+              1,
+              5
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-006-production-release.md",
+      "baselineSha256": "e285fa4abe0d9164c0ec17198765a8aa7f14aeb64fb286a54c9935ff069d1b6f",
+      "baselineLines": 8,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-006-production-release.md",
+          "sha256": "e285fa4abe0d9164c0ec17198765a8aa7f14aeb64fb286a54c9935ff069d1b6f",
+          "lines": 7,
+          "readRanges": [
+            [
+              1,
+              7
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-007-correction-and-revocation.md",
+      "baselineSha256": "3288f7fc2f1771faea41a56b1bf4a36bf195da998e257bc21cbd08d3bfaae057",
+      "baselineLines": 6,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-007-correction-and-revocation.md",
+          "sha256": "3288f7fc2f1771faea41a56b1bf4a36bf195da998e257bc21cbd08d3bfaae057",
+          "lines": 5,
+          "readRanges": [
+            [
+              1,
+              5
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-008-adapter-holds.md",
+      "baselineSha256": "73c6afd518cc71ed2d8346a51aa57388a27116adc597de758e82887427c5c61b",
+      "baselineLines": 6,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-008-adapter-holds.md",
+          "sha256": "73c6afd518cc71ed2d8346a51aa57388a27116adc597de758e82887427c5c61b",
+          "lines": 5,
+          "readRanges": [
+            [
+              1,
+              5
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-009-evidence-count.md",
+      "baselineSha256": "3b3e227ce85029b425575c9a8546cfaa103e64810896971184b578243d051c0b",
+      "baselineLines": 6,
+      "reviews": [
+        {
+          "coverageFile": "disposition-review/coverage.json",
+          "path": "platform/industrial-data-platform/governance/GOV-009-evidence-count.md",
+          "sha256": "3b3e227ce85029b425575c9a8546cfaa103e64810896971184b578243d051c0b",
+          "lines": 5,
+          "readRanges": [
+            [
+              1,
+              5
+            ]
+          ],
+          "type": "documentation",
+          "manual": "full"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/rust/compute-energy/README.md",
+      "baselineSha256": "8c8dc85e7b2df7f5a7d708e6e36499e594037e049d82b5f0cb403861d710427f",
+      "baselineLines": 173,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "platform/industrial-data-platform/rust/compute-energy/README.md",
+          "sha256": "8c8dc85e7b2df7f5a7d708e6e36499e594037e049d82b5f0cb403861d710427f",
+          "bytes": 8906,
+          "lines": 172,
+          "readRanges": [
+            [
+              1,
+              172
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "experimental CPU/CUDA contract and future qualification"
+        }
+      ]
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/optional-julia/README.md",
+      "baselineSha256": "87ef0d819c0f60b486156e426b9622cc470cf6d6e643797438d856a8f902d14e",
+      "baselineLines": 59,
+      "reviews": [
+        {
+          "coverageFile": "final-specialist-docs.coverage.json",
+          "path": "platform/industrial-data-platform/scripts/optional-julia/README.md",
+          "sha256": "87ef0d819c0f60b486156e426b9622cc470cf6d6e643797438d856a8f902d14e",
+          "bytes": 4949,
+          "lines": 58,
+          "readRanges": [
+            [
+              1,
+              58
+            ]
+          ],
+          "review": "full text read and contextual source cross-check",
+          "classification": "optional reporting/diagnostics environment; unqualified"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Complete project-prose reads; source checks were targeted. Retained evidence and third-party/archive payloads received mechanical inventory, not a new claim of full semantic review.",
+    "Review hashes identify exact read versions; later edits are separate source changes."
+  ]
+}

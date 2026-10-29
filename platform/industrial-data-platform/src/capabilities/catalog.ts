@@ -135,6 +135,6 @@ export function capabilityCatalog(specs: readonly TransformationSpec[]) {
     }),
     executionSurface: "/api/pilot/compute", resultSurface: "/api/pilot/compute?jobId=...&include=result",
     limitations: ["Catalog presence and source tests do not establish source rights, deployed runtime availability, independent validation, domain qualification or admission.",
-      "Explicit profiles accept abstract covariance, STAC metadata retention, abstract 2D AABB, sampled 1D corridor, bounded economic scenarios and retained shipment/financial claims. Other semantic adapters remain unresolved; existing legacy submissions remain supported."],
+      "Explicit profiles accept abstract covariance, STAC metadata retention, abstract 2D AABB, sampled 1D corridor, bounded economic scenarios, shipment/financial claims, exception evaluation, industrial evidence, action reconciliation and calibrated windows. Other semantic adapters remain unresolved; existing legacy submissions remain supported."],
   }
 }

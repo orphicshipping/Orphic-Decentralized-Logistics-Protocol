@@ -1,5 +1,7 @@
 # Geographic scene workspace
 
+> Build update, 29 October: this document retains the original scene-workspace scope. Root `vite.config.ts` now builds five entrypoints; the shared control panel remains the governed request surface. Optional donor/native renderers are not thereby qualified.
+
 This opt-in GSV entry extends the existing Three.js engine and camera substrate.
 The original index/main entry and public homepage pin are unchanged. It does not
 create another firm domain, replace NET, change canonical state, admit evidence,

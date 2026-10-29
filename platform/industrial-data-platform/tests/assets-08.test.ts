@@ -4,11 +4,12 @@ import test from "node:test"
 import { isFoundationError } from "../src/foundation/canonical"
 import { loadVerifiedFinals, selectEopDay, type EopDay } from "../src/platform/eop"
 import { historicalGagp, loadArchivedGagp, QUOTED_GAGP_HEADER } from "../src/platform/ggto"
-import { invokeIauDtdb, readSpatialBuild, tdbMinusTt } from "../src/platform/spatial-build"
+import { invokeIauDtdb, tdbMinusTt } from "../src/platform/spatial-build"
 import { convertDefined, resolveGpsWeek, retainUtc } from "../src/platform/time-scale"
+import { nativeSpatialTestRoot } from "./native-spatial-support"
 import { repoRoot } from "./support"
 
-test("iauDtdb is invoked only as a declared TT model", () => {
+test("iauDtdb refuses invalid declared TT inputs before native execution", () => {
   assert.throws(
     () => invokeIauDtdb(repoRoot, {
       timeScale: "TT",
@@ -31,8 +32,12 @@ test("iauDtdb is invoked only as a declared TT model", () => {
     }),
     (error: unknown) => isFoundationError(error) && error.code === "time-scale",
   )
-  if (!readSpatialBuild(repoRoot)) return
-  const result = invokeIauDtdb(repoRoot, {
+})
+
+test("native iauDtdb executes the geocentric model and independent SOFA reference", (context) => {
+  const nativeRoot = nativeSpatialTestRoot(context, repoRoot)
+  if (!nativeRoot) return
+  const result = invokeIauDtdb(nativeRoot, {
     timeScale: "TT",
     ttJd1: 2451545,
     ttJd2: 0,
@@ -45,7 +50,7 @@ test("iauDtdb is invoked only as a declared TT model", () => {
   assert.equal(result.qualified, false)
   assert.equal(result.leapPolicy, "separate")
   assert.ok(Math.abs(result.seconds) > 0 && Math.abs(result.seconds) < 0.003)
-  const reference = tdbMinusTt(repoRoot, { ttJd1: 2448939.5, ttJd2: 0.123, utFraction: 0.76543, elongRad: 5.0123, uKm: 5525.242, vKm: 3190 })
+  const reference = tdbMinusTt(nativeRoot, { ttJd1: 2448939.5, ttJd2: 0.123, utFraction: 0.76543, elongRad: 5.0123, uKm: 5525.242, vKm: 3190 })
   assert.ok(Math.abs(reference.seconds - -0.1280368005936998991e-2) < 1e-15)
 })
 

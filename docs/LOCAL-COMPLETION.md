@@ -1,5 +1,7 @@
 # Sequential local completion
 
+> Current overlay, 29 October: use the [generated inventory](CURRENT-CAPABILITY-INVENTORY.json) and [documentation implementation/gaps](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) for current source. Acquisition scheduling and two closed durable workflows are implemented with bounded scope. The counts, pending statements and receipts below retain their named historical checkpoints; they do not qualify current images or generic workflow/telemetry completion.
+
 Local completion precedes deployment work. Work on one implementation objective, resolve its failing checks, retain the evidence and then advance the queue. External credentials and commercial approvals are deferred. A local pass does not grant production or operational authority.
 
 The macro architecture remains retained observations → versioned transformations → governed jobs and results → evidence/state projections → the shared twin/workbench → exact-action review → outcomes and corrections. The ledger, intake and execution services retain their existing authority boundaries.

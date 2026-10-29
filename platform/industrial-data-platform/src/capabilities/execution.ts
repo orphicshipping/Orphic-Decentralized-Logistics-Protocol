@@ -5,6 +5,7 @@ import { validateCovarianceArtifact, type CovarianceArtifact } from "../scientif
 import { CAPABILITY_JOB_CONTRACT, capabilityDefinition, capabilityImplementation, COVARIANCE_CAPABILITY, registeredCapabilitySpec } from "./catalog"
 import { capabilityProfile, nativeTransformationForCapability, parseCapabilitySemantics, validateNativeCapabilitySemantics, type CapabilitySemantics } from "./profiles"
 import { computeRequestProfile } from "../pilot/catalog-request-profile"
+import { validateDocumentedSemantics } from "./documented-profiles"
 
 export const CAPABILITY_MARKER = "_capability"
 export const MAX_CAPABILITY_REQUEST_BYTES = 16 * 1024
@@ -70,6 +71,7 @@ export function validateCapabilitySelection(request: CapabilityJobRequest, spec:
 }
 
 export function validateCapabilitySemantics(request: CapabilityJobRequest, payload: Record<string, unknown>): void {
+  if (validateDocumentedSemantics(request.capability.id, request.semantics, payload, request.tenantId)) return
   if (request.capability.id === "logistics.shipment-state" || request.capability.id === "logistics.financial-reconciliation") {
     const s = request.semantics, shipment = request.capability.id === "logistics.shipment-state", data = object(payload.data)
     if (s.scope !== (shipment ? "DECLARED_SHIPMENT_EVENTS" : "DECLARED_FINANCIAL_CLAIMS") || payload.contract !== `${request.capability.id}.request.v1` || payload.tenantId !== request.tenantId) fail("semantics", "Operational claim scope, schema and tenant must match the retained request.")

@@ -1,5 +1,7 @@
 # Geographic provider and comparison boundary
 
+> Current transport overlay, 29 October: the original synthetic-provider description below is component history. The [governed platform provider](../src/data/platform/provider.ts) reads a fixed authenticated retained projection, validates tenant/identity/digests and bounds the response to 8 MiB before parsing. It is not a continuous sensor stream or a blanket live-source adapter. See the [current map](CURRENT-STATE.md).
+
 This client remains a read-only geographic projection with a synthetic provider.
 Runtime eligibility is not source authentication, canonical admission, scientific
 verification, or proof that a shipment or facility exists.

@@ -2,7 +2,7 @@
 
 The default entry is now **one control panel and query/command terminal**. It connects the geographic twin, 3D scenes, scientific instruments, temporal state, package delivery/corrections, action reviews and run inspection through the existing governed backend. The retained geographic client is available at `twin.html`.
 
-The shared catalog currently declares **107 capability definitions and 108 implementation bindings**, including bounded vehicle-routing checks/search, terminal-event simulation, [resin shipment assessment](docs/RESIN-SHIPMENT-ASSESSMENT.md), [linked material/tooling/machine readiness](docs/COUPLED-MOLDING-OPERATING-MODEL.md) and [governed economic scenarios and operational records](docs/GOVERNED-ECONOMIC-SCENARIOS.md). Runtime, retained source, tenant, permission and review checks still determine whether a particular invocation can execute or release data. Model-generated, simulated and observed records keep their separate provenance. This is development/pilot machinery; production qualification remains open.
+The shared catalog currently declares **114 capability definitions and 115 implementation bindings**, including bounded vehicle-routing checks/search, terminal-event simulation, [resin shipment assessment](docs/RESIN-SHIPMENT-ASSESSMENT.md), [linked material/tooling/machine readiness](docs/COUPLED-MOLDING-OPERATING-MODEL.md) and [governed economic scenarios and operational records](docs/GOVERNED-ECONOMIC-SCENARIOS.md). Runtime, retained source, tenant, permission and review checks still determine whether a particular invocation can execute or release data. Model-generated, simulated and observed records keep their separate provenance. This is development/pilot machinery; production qualification remains open.
 
 The [unified platform acceptance command](docs/UNIFIED-PLATFORM-ACCEPTANCE.md) builds and audits the local stack, then requires fresh consecutive browser/API/storage/worker workflows, including explicit Node/Julia implementation interchange. Its retained results distinguish host verification from complete-image, recovery and physical qualification.
 
@@ -90,60 +90,15 @@ presentation; there is no canonical-state write or evidence-admission path.
 The screenshots retain the earlier display branding; they illustrate the same
 synthetic client.
 
-## Organization
+## Operating scope
 
-**Notation Systems Inc.** is the parent organization in the owner-declared
-parent/child company hierarchy. It is a scientific computing and systems
-engineering company developing computational instruments, software and
-interactive environments for understanding and building physical and virtual
-systems.
+Orphic combines geospatial evidence, scientific computation and logistics operations in one governed workbench. The initial domain includes polymer/resin movements, linked molds and machinery, equipment custody and specialty freight. A declared lot, review, model or receipt is retained with its scope; it does not establish physical truth or dispatch authority.
 
-Its development direction connects measurement, state estimation and sensor
-fusion, scientific modelling, simulation and execution, from materials and
-machines to interactive worlds. Each repository's implemented capabilities and
-qualification limits remain those documented for that component.
+The current application owns intake, immutable evidence, temporal state, durable jobs, reviews, delivery and correction records under `platform/industrial-data-platform`. The root application supplies the shared control panel, command terminal, maps and retained-result views. Language-specific workers implement registered capabilities behind the same request, tenant and custody boundaries.
 
-| Activity area | Focus |
-| --- | --- |
-| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
-| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
-| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
+Donor repositories and inherited schemas remain provenance references. They are not separate services required to operate this platform, and their organizational descriptions do not establish Orphic's legal structure.
 
-Geospatial State Visualization is shared geographic inspection infrastructure
-across these companies. It presents supplied state through its checked provider
-boundary and retains the current synthetic demonstration scope.
-
-Evidence, operation, execution and verification identities remain separate.
-Game and simulation state do not acquire industrial evidence or canonical-state
-authority through shared tooling. Cross-company handoffs use explicit contracts
-and the existing admission, execution and release boundaries.
-
-Scientific and industrial applications require calibration, uncertainty,
-repeatability, validation and documented operating envelopes appropriate to the
-application. Simulation alone does not validate a physical model or authorize
-machinery control. Gaming prioritizes interaction, visual quality and play;
-reusable simulations do not make gameplay state scientific evidence.
-
-## Responsibility in the stack
-
-| Component | Responsibility |
-| --- | --- |
-| [Provenance-Preserving Data Acquisition](https://github.com/atomtrapping/Notations-Data-Intake) | Acquire source material and retain observation lineage. |
-| [Evidence and State Management](https://github.com/atomtrapping/Notations-State-Ledger) | Retain and govern evidence, versioned state, admission, and release. |
-| [Scientific Computation Runtime](https://github.com/atomtrapping/Notations-Compute-Runtime) | Specify, dispatch, and record declared scientific computations. |
-| [Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) | Operate and inspect instruments through the existing CIW sessions and adapters. |
-| [Geospatial Systems Compiler (GSC)](https://github.com/atomtrapping/Notations-FrameMapper-RunTime) | Browser presentation and representation-compilation project, formerly Payload Terminal V0; integration of this client's globe and provider boundary is a development target. |
-| **Geospatial State Visualization** | Project geographic state through a provider interface for read-only inspection. |
-
-These are responsibility boundaries, not a claim that cross-repository adapters
-are connected in this build. View commands change camera, selection, layers, or
-playback; they do not admit evidence or commit canonical state.
-
-GSC remains separately maintained from ESM and the engineering workbench.
-Combining visualization components must preserve this client's checked provider
-boundary and synthetic-data labels; it must not create another evidence store,
-scientific runtime, or workbench. This README update does not implement that
-integration or change this repository's current project title.
+The [documentation audit and implementation register](docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) identifies bounded local completion, remaining integration, release and domain-evidence gates. Seven new registered capabilities cover shipment exceptions and evaluation, material genealogy, supplier dossiers, equipment review epochs, unknown-effect reconciliation and shared calibration uncertainty. Authenticated dispositions and corrections use the existing evidence store.
 
 ## Synthetic data and provenance
 
@@ -161,12 +116,12 @@ fields. The persistent status chip labels this build as synthetic.
 
 ## Quickstart
 
-Use Node.js 24 or newer so the existing provenance script can execute erasable
+Use Node.js 24.x so the existing provenance script can execute erasable
 TypeScript directly. Clone the current repository location:
 
 ```sh
-git clone https://github.com/orphicsystems/Orphic-Real-Time-System.git
-cd Orphic-Real-Time-System
+git clone https://github.com/orphicsystems/ORPHIC-LOGISTICS-ENGINE.git
+cd ORPHIC-LOGISTICS-ENGINE
 npm ci
 npm run dev      # Vite dev server
 npm run build    # runs check, then production build
@@ -184,8 +139,9 @@ operation discoverable:
 npm run backend:install  # exact backend lockfile
 npm run backend:check    # types, Python/Rust/Julia/Node tests, inspection, build
 npm run backend:dev      # backend on http://localhost:4317
+export PILOT_COMPOSE_PROJECT=orphic-local
 npm run stack:config     # validate the complete deployment topology
-npm run stack:postgres   # start the database and wait for readiness
+npm run stack:postgres   # start the database; inspect health before installation
 npm run stack:install    # apply schemas, roles, catalogs, and pilot configuration
 npm run stack:up         # twin :4320, backend :4317, reviewer :4318, workers/storage
 npm run stack:status
@@ -193,7 +149,7 @@ npm run stack:status
 
 The complete stack requires the pilot environment and secret files described
 in [`platform/industrial-data-platform/deploy/pilot/README.md`](platform/industrial-data-platform/deploy/pilot/README.md).
-The backend/frontend seam is exercised in CI with the real backend projection
+The backend/frontend seam is covered by local checks and CI definitions (hosted execution is separately tracked) with the real backend projection
 producer and browser provider, including tenant identity, request purpose,
 canonical digest, CRS, full entity-state coverage, and deterministic reads.
 

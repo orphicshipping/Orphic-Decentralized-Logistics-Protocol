@@ -1,5 +1,7 @@
 # State Ledger integration register
 
+> Historical checkpoint: image/schema/browser and integration statements below apply to this document’s recorded source. Current durable state/product/read implementations and current image/recovery requirements are summarized in the [platform map](../../../../docs/CURRENT-STATE.md) and [implementation register](../../../../docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md). Earlier counts and source/service observations are not current qualification.
+
 **Decision:** use the current Industrial Data Platform as the bounded implementation target and adopt State Ledger capabilities through versioned contracts. Do not merge an entire donor branch.
 
 **Status:** production `NO-GO`  

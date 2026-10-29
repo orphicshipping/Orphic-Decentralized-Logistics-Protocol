@@ -24,6 +24,13 @@ import { nativeCapabilityExample } from "../../platform/industrial-data-platform
 import { corridorFixture } from "../../platform/industrial-data-platform/tests/fixtures/corridor-workflow";
 import { covarianceInterchangeFixture } from "../../platform/industrial-data-platform/tests/covariance-interchange-fixture";
 import { OwnedCommandRunner, OwnedCommandError } from "./owned-command";
+import { documentedCapabilitySemantics } from "../../platform/industrial-data-platform/src/capabilities/documented-profiles";
+import { shipmentExceptionRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/shipment-exception-rehearsal";
+import { industrialEvidenceRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/industrial-evidence-rehearsal";
+import { actionReconciliationRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/action-reconciliation-rehearsal";
+import { calibratedWindowRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/calibrated-window-rehearsal";
+import { instrumentationInvestigationRehearsalCases } from "../../platform/industrial-data-platform/src/pilot/instrumentation-investigation-rehearsal";
+import { POST as observationPost } from "../../platform/industrial-data-platform/src/app/api/pilot/observations/route";
 
 // These heterogeneous protected API values are asserted at each boundary below.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -164,6 +171,46 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
       else { assert.equal(view.result.value.result.status, "MATCH"); assert.equal(view.result.value.result.reconciliationAuthorized, false); }
     }
 
+    const documentedMethods: string[] = [];
+    for (const example of [...shipmentExceptionRehearsalCases(tenantId), ...industrialEvidenceRehearsalCases(tenantId), ...actionReconciliationRehearsalCases(tenantId), ...calibratedWindowRehearsalCases(tenantId)]) {
+      const payload = structuredClone(example.payload) as Wire;
+      const semantics = documentedCapabilitySemantics(example.transformationId, payload)!;
+      const sources = payload.inputObservationIds.map((id: string) => ({ id, tenantId, synthetic: true, evidenceKind: "documented-contract-fixture", value: null }));
+      const { view } = await capability(specs.find(s => s.id === example.transformationId)!, payload, semantics, sources);
+      assert.equal(view.result.value.executionAuthorized, false);
+      documentedMethods.push(example.transformationId);
+      if (example.transformationId === "measurement.calibrated-window") assert.equal(view.result.value.result.featureCovariance[0][0], 9.5);
+      if (example.transformationId === "logistics.action-reconciliation") assert.equal(view.result.value.result.effectState, "UNKNOWN");
+      if (example.transformationId === "logistics.shipment-exception") {
+        assert.equal(view.result.value.result.category, "OBSERVED_EXCEPTION");
+        const disposition = { contract: "pilot.shipment-exception-disposition.request.v1", jobId: view.job.id, resultDigest: view.job.outputDigest,
+          decision: "REQUEST_MORE_EVIDENCE", reason: "Synthetic operator review; no external action", priorDisposition: null };
+        const first = await p.stage("disposition", disposition, true, 201);
+        const duplicate = await p.stage("disposition", disposition, true, 200); assert.equal(duplicate.observationDigest, first.observationDigest);
+        await p.run(`observation ${first.observationId} ${first.observationDigest}`, "/api/pilot/observations");
+        const original = await p.read(); assert.equal(original.observation.decision, "REQUEST_MORE_EVIDENCE"); assert.equal(original.observation.executionAuthorized, false);
+        assert.equal((await f.invoke(observationPost, request("observations", { observation: original.observation }))).status, 403);
+        assert.equal((await f.invoke(observationPost, request("observations", { ...disposition, resultDigest: "f".repeat(64) }))).status, 409);
+        const correction = await p.stage("disposition", { ...disposition, decision: "REJECT_ASSESSMENT", reason: "Synthetic append-only correction", priorDisposition: ref(first) }, true, 201);
+        assert.notEqual(correction.observationDigest, first.observationDigest);
+        await p.run(`observation ${first.observationId} ${first.observationDigest}`, "/api/pilot/observations"); assert.deepEqual(await p.read(), original);
+        await p.run(`observation ${correction.observationId} ${correction.observationDigest}`, "/api/pilot/observations"); assert.deepEqual((await p.read()).observation.priorDisposition, ref(first));
+        check("Authenticated shipment dispositions and corrections bind the exact retained assessment; replay deduplicates, forged opinions refuse and original history survives");
+      }
+    }
+    const refusal = structuredClone(instrumentationInvestigationRehearsalCases()[0].payload) as Wire;
+    refusal.tenantId = tenantId;
+    for (const step of refusal.steps) step.payload.tenantId = tenantId;
+    refusal.steps[1].payload.targetCrs = "unsupported";
+    const refusalSources = [];
+    for (const id of refusal.inputObservationIds) refusalSources.push(ref(await retain({ id, tenantId, synthetic: true, evidenceKind: "bounded-refusal-fixture" })));
+    const refusalRequest = ref(await retain(createOperationsRequestObservation("unified-refusal-request", tenantId, refusal)));
+    const refusalSpec = specs.find(s => s.id === "instrumentation.investigate")!;
+    const refusedJob = await p.stage("compute", { contractId: refusalSpec.id, contractVersion: refusalSpec.version, idempotencyKey: "unified-refusal", payload: refusal, sourceEvidence: refusalSources, requestEvidence: refusalRequest }, true, 202);
+    const refusedResult = await completed(refusedJob.job.id, refusalSpec);
+    assert.equal(refusedResult.result.value.incomplete.status, "REFUSED"); assert.equal(refusedResult.result.value.steps.length, 1);
+    check("A deterministic child refusal retains its completed investigation prefix through the real worker and read path without becoming a successful numerical conclusion");
+
     const molding = moldingReadinessFixture(tenantId), spec = specs.find(s => s.id === "logistics.molding-readiness")!, sourceEvidence = [];
     for (const id of molding.inputObservationIds) sourceEvidence.push(ref(await retain({ id, tenantId, synthetic: true, evidenceKind: "unified-source-fixture", partial: true, value: null })));
     const requestEvidence = ref(await retain(createOperationsRequestObservation("unified-molding-request", tenantId, molding)));
@@ -217,17 +264,18 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
       return counts.n === 16 && counts.published === 16;
     });
     const journal = new Journal(path.join(directory, "ledger")).read();
-    assert.equal(journal.length, 16); assert.equal(new Set(journal.map(row => row.body.jobId)).size, 16);
+    assert.equal(journal.length, 24); assert.equal(new Set(journal.map(row => row.body.jobId)).size, 24);
     const states = (await f.owner.pool.query("SELECT state,attempt,count(*)::int n FROM scale_runtime.compute_job GROUP BY state,attempt")).rows;
     assert.deepEqual(states, [{ state: "succeeded", attempt: 1, n: 16 }]);
-    assert.equal(jobs.length, 15); assert.equal(new Set(jobs.map(job => job.jobId)).size, 15);
+    assert.equal(jobs.length, 23); assert.equal(new Set(jobs.map(job => job.jobId)).size, 23);
     check("Actual publisher closes all sixteen completion outbox records into a verified append-only journal; every job succeeded on its first attempt");
-    receipt = { contract: "orphic.unified-host-case.v1", nonce, result: "passed", backendNode: process.version, catalog: { definitions: catalog.definitions.length, bindings: catalog.implementations.length, bundles: catalog.bundles.length },
+    receipt = { contract: "orphic.unified-host-case.v2", nonce, result: "passed", backendNode: process.version, catalog: { definitions: catalog.definitions.length, bindings: catalog.implementations.length, bundles: catalog.bundles.length },
       resources: { database: (await f.owner.pool.query("SELECT current_database() AS name")).rows[0].name, bucket: f.bucket }, allJobIds: journal.map(row => row.body.jobId).sort(),
-      runtimeCoverage: runtimes, jobs, preexistingBrowserJobCount: 1, successfulJobs: 16, retriedJobs: 0, failedJobs: 0, skippedWorkers: 0,
+      runtimeCoverage: runtimes, jobs, preexistingBrowserJobCount: 1, successfulJobs: 24, retriedJobs: 0, failedJobs: 0, skippedWorkers: 0,
+      documented: { methods: documentedMethods.sort(), dispositionAndCorrectionRetained: true, refusedInvestigationPrefixRetained: true },
       covariance: { sameRequest: node.request, nodeJob: node.view.job.id, juliaJob: julia.view.job.id, scientificReceiptDigest: hashCanonical(node.view.result.value), exactReceiptEquality: true, independentRationalMatrix: [[.5, -3 / 64], [-3 / 64, 137 / 64]] },
       corridor: { runId, state: "succeeded", completedStages: 4, operatorPreviewedControls, missingMappingHeldBeforeDispatch: true, previousSuccessPreserved: true },
-      publication: { events: journal.length, uniqueJobs: 16, chainVerified: true, journalDigest: createHash("sha256").update(canonical(journal)).digest("hex") }, processes,
+      publication: { events: journal.length, uniqueJobs: 24, chainVerified: true, journalDigest: createHash("sha256").update(canonical(journal)).digest("hex") }, processes,
       physicalActionAuthorized: false, independentDomainValidation: "NOT_ESTABLISHED", imageIdentity: "PROTOCOL_TEST_STAND_INS_ONLY", networkNamespaceIsolationEstablished: false };
   } finally {
     stopping = true; stop.abort(); await Promise.all(pending); await runner.drain();

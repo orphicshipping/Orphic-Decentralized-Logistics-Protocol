@@ -1,5 +1,7 @@
 # Notations State Ledger script review
 
+> Historical checkpoint: image/schema/browser and integration statements below apply to this document’s recorded source. Current durable state/product/read implementations and current image/recovery requirements are summarized in the [platform map](../../../../docs/CURRENT-STATE.md) and [implementation register](../../../../docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md). Earlier counts and source/service observations are not current qualification.
+
 **Reference:** `orphicsystems/Notations-State-Ledger` branch `claude/payload-os-frontend-cm3d22`  
 **Reviewed commit:** `4fef5f488694d0dd526b2a2166f5e5c90f1dd7ec`  
 **Scope:** every one of the 44 files under `scripts/`  

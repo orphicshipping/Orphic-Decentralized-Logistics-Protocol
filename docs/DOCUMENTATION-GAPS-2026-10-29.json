@@ -1,0 +1,263 @@
+{
+  "contract": "orphic.documentation-gap-register.v1",
+  "baselineCommit": "7a24724c5913a767562f273d509e27e701cbe526",
+  "auditDate": "2026-10-29",
+  "authority": "DESCRIPTIVE_NOT_RELEASE_APPROVAL",
+  "summary": "Current overlay; historical NCP/task registers and receipts retain original status. Status counts describe bounded rows, not percentage completion of all research possibilities.",
+  "sourceInventory": "CURRENT-CAPABILITY-INVENTORY.json",
+  "items": [
+    {
+      "id": "NCP-T01/T02",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Bounded shipment timing assessment and governed worker integration",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/shipment-exception.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "NCP-T03",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Authenticated exact-result disposition and append-only correction",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/shipment-disposition.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "NCP-T04",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Offline independently supplied-label evaluation with explicit denominators",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/shipment-exception-evaluation.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "NCP-T06",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "No-network action effect reconciliation with UNKNOWN and no blind retry",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/action-reconciliation.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-MATERIAL",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Full-batch material genealogy and downstream known-at holds",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/material-genealogy.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-SUPPLIER",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Exact supplier/order/lot/spec/part/tool/machine engineering dossier",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/supplier-dossier.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-EQUIPMENT",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Configuration/repair/calibration/condition/custody review epochs",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/equipment-review.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-COVARIANCE",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Raw shared clock/calibration covariance before nominal window aggregation",
+      "ownerPath": "platform/industrial-data-platform/src/scientific/calibrated-window.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-INVESTIGATION",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Whole-graph preflight and deterministic child-refusal prefix receipt",
+      "ownerPath": "platform/industrial-data-platform/src/pilot/instrumentation-investigation.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "OPS-01",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Root launch/maintenance aliases delegate to sealed launch owner",
+      "ownerPath": "scripts/pilot-stack.mjs",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-ACTUALS",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Separate observed actual revenue/cost/reconciliation from quote forecasts",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/workflow.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-GGTO",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Blank historical fixed-width time fields cannot become zero",
+      "ownerPath": "platform/industrial-data-platform/src/platform/ggto.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "DOC-NATIVE-GATES",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Native scientific tests explicitly skip absent binaries or fail in required mode instead of silently passing",
+      "ownerPath": "platform/industrial-data-platform/tests/native-spatial-support.ts",
+      "closureEvidenceRequired": "Actual pinned SOFA/PROJ wrappers, retained source/build/binary hashes, reference cases under ORPHIC_NATIVE_TEST=true; negative absent-artifact gate checks."
+    },
+    {
+      "id": "DOC-INVENTORY",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
+      "category": "LOCAL_IMPLEMENTATION",
+      "requirement": "Generated source inventory and historical/current documentation separation",
+      "ownerPath": "platform/industrial-data-platform/scripts/write-capability-inventory.ts",
+      "closureEvidenceRequired": "Focused contract/regression evidence; fresh clean-source integrated checks, with each gate scoped separately."
+    },
+    {
+      "id": "LOCAL-IMAGES",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Current eleven-role immutable images, complete fixtures, composed browser, SBOM/scans",
+      "ownerPath": "platform/industrial-data-platform/src/pilot/release-image-map.ts",
+      "closureEvidenceRequired": "Exact clean source and complete image/service identities, all current runtime fixtures, startup/process and scanner receipts; preserve protected storage."
+    },
+    {
+      "id": "LOCAL-RECOVERY",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Correlated current-release encrypted database/object/journal recovery",
+      "ownerPath": "platform/industrial-data-platform/scripts/rehearse-local-recovery.ts",
+      "closureEvidenceRequired": "Actual current release/worker identities, current schema/catalog/ACL and ciphertext integrity, restricted credentials, cleanup."
+    },
+    {
+      "id": "LOCAL-LOAD",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Representative durable workload, budget/cost, memory/storage and soak measurements",
+      "ownerPath": "platform/industrial-data-platform/scripts/benchmark-pilot.ts",
+      "closureEvidenceRequired": "Actual DB/object/worker bounded-concurrency benchmark with first-attempt/retry/error/deadline counts and percentiles; declared workload and cleanup."
+    },
+    {
+      "id": "LOCAL-ALERTS",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Continuous telemetry and durable local alert delivery/acknowledgement",
+      "ownerPath": "platform/industrial-data-platform/src/pilot/telemetry.ts",
+      "closureEvidenceRequired": "Synthetic threshold to fixed authenticated local receiver, durable identity, idempotency, late/duplicate/loss/retry/recovery and retention tests."
+    },
+    {
+      "id": "DOMAIN-POLYMER",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Complete polymer transfer/quality/measurement/WMS record",
+      "ownerPath": "docs/designs/POLYMER-RESIN-LOGISTICS.md",
+      "closureEvidenceRequired": "Moisture/test/cleaning/carryover and scale/tare/time bases, partial withdrawal, customer criteria and bounded WMS reconciliation; no inferred quality release."
+    },
+    {
+      "id": "DOMAIN-OVERSIZE",
+      "status": "REQUIRES_INITIATION",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Oversize route/clearance/permit and carrier/custody dossier",
+      "ownerPath": "docs/SPECIALTY-FREIGHT-ENTRY.md",
+      "closureEvidenceRequired": "Exact load/vehicle/route/issuer/permit/custody bindings, support gaps, expiry/conflict/correction and independent fixtures; no movement authority."
+    },
+    {
+      "id": "DOMAIN-ECONOMY",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Typed physical-economy quantity/flow/capacity and row accounting/remedy projection",
+      "ownerPath": "platform/industrial-data-platform/src/logistics/operational-records.ts",
+      "closureEvidenceRequired": "Separate dimensions, actual/planned/estimated values, allocation basis and cost views; duplicate/partial/conflict and correction fixtures."
+    },
+    {
+      "id": "PLATFORM-SEMANTICS",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "98 individually qualified legacy capability semantic adapters",
+      "ownerPath": "platform/industrial-data-platform/src/capabilities/profiles.ts",
+      "closureEvidenceRequired": "Per-method units/frame/axis/datum/epoch/time/validity and independent fixtures through immutable job custody; no blanket opt-in."
+    },
+    {
+      "id": "PLATFORM-WORKFLOWS",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Generic typed workflow graph and durable crash/cancel child-prefix resumption",
+      "ownerPath": "platform/industrial-data-platform/src/pilot/instrumentation-investigation.ts",
+      "closureEvidenceRequired": "Preflight typed edges, step custody, leases/fencing/restart/cancel and exact resolved-input identity; preserve closed workflow owners."
+    },
+    {
+      "id": "ACQUISITION-PRODUCTS",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Product-specific public-source collectors and support validation",
+      "ownerPath": "platform/industrial-data-platform/src/pilot/acquisition-controller.ts",
+      "closureEvidenceRequired": "Pinned bounded no-key product adapter, retained original bytes, units/spatial/time/support validation, fixed endpoint/resource budgets and replay."
+    },
+    {
+      "id": "SPATIAL-BYTES",
+      "status": "REQUIRES_INITIATION",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Selected COG/LAS/IFC/geoid-grid consumers",
+      "ownerPath": "docs/NCP-ADOPTION.md",
+      "closureEvidenceRequired": "Choose applicable format; strict byte/decompression/resource/CRS/height/axis/epoch validation, original artifact retention and malformed/partial fixtures."
+    },
+    {
+      "id": "ANALYSIS-DERIVATIVE",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Independently checked derivative/Jacobian provider and source association",
+      "ownerPath": "platform/industrial-data-platform/src/scientific/covariance-propagation.ts",
+      "closureEvidenceRequired": "Task-specific derivative and coordinate/time association oracle with independent reference fixtures; supplied matrix is not qualified derivative evidence."
+    },
+    {
+      "id": "CUSTODY-TRANSPORT",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Correction notification transport and scalable temporal history",
+      "ownerPath": "platform/industrial-data-platform/src/products/delivery.ts",
+      "closureEvidenceRequired": "Exact recipient/version delivery attempts/acks and bounded pagination/reconstruction; no implicit downstream acceptance."
+    },
+    {
+      "id": "NCP-T05",
+      "status": "PARTIAL",
+      "category": "LOCAL_REMAINING",
+      "requirement": "Owner-issued evidence-stage linkage",
+      "ownerPath": "platform/industrial-data-platform/src/capabilities/gates.ts",
+      "closureEvidenceRequired": "Bind actual intake/validation/review owners for a named workflow; pure gate assessment is not independent approval authority."
+    },
+    {
+      "id": "ARROW-NATIVE",
+      "status": "CONDITIONAL_FUTURE_SCOPE",
+      "category": "CONDITIONAL",
+      "requirement": "Arrow byte consumers, warm workers, jlrs and selected native parity",
+      "ownerPath": "platform/industrial-data-platform/src/capabilities/artifacts.ts",
+      "closureEvidenceRequired": "Measured workload benefit, bounded byte/layout/lifetime transfer, isolation/deadline parity and relevant pinned environments before adoption."
+    },
+    {
+      "id": "PRESENTATION-INTERCHANGE",
+      "status": "CONDITIONAL_FUTURE_SCOPE",
+      "category": "CONDITIONAL",
+      "requirement": "Governed operational view sharing, bounded foreign numerical/surface transfer and optional Julia reports",
+      "ownerPath": "docs/NEXT-GEN-UX-STUDY.md",
+      "closureEvidenceRequired": "Exact retained producer/schema/frame/units/time identity, tenant/recipient/purpose/digest checks and revision/correction fixtures; optional Makie/JETLS pinned resolved environment plus actual rendering/diagnostic evidence without untrusted-code execution claims."
+    },
+    {
+      "id": "FIELD-EXTERNAL",
+      "status": "SEPARATE_EXTERNAL_EVIDENCE",
+      "category": "EXTERNAL",
+      "requirement": "Hosted controls, commercial rights, domain/field/hardware and live action authority",
+      "ownerPath": "docs/GOVERNED-COMPUTATIONAL-PLATFORM.md",
+      "closureEvidenceRequired": "Evidence from actual service/source/customer/field and responsible authority; local fixtures cannot manufacture it."
+    }
+  ],
+  "limits": [
+    "Implemented increments need the separately retained frozen-source checks before a fresh integrated-pass claim.",
+    "A referenced path may own an existing foundation or product specification; it does not assert remaining code exists.",
+    "No GPU run, commercial or physical-action authority."
+  ]
+}

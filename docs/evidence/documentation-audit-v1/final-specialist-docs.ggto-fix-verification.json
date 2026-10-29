@@ -1,0 +1,55 @@
+{
+  "contract": "orphicsystems.ggto-local-fix-verification.v1",
+  "createdAt": "2026-10-29T05:34:44.343850+00:00",
+  "files": [
+    {
+      "path": "platform/industrial-data-platform/src/platform/ggto.ts",
+      "sha256": "dd73a463a22295c4eccca4575f7cc17068c99c7a756a9e1c2983c13f0db9614e"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/ggto-fixed-fields.test.ts",
+      "sha256": "4a30fb2817d11d61e2aa37a12b4267bfda06bc63d85dcea437dd1a2e2d8b7d06"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/assets-08.test.ts",
+      "sha256": "11436b8795d98921b5b0af8ef9c73d859563ab264665b0dd52ba16fe661da9cd"
+    }
+  ],
+  "changes": [
+    "Reject missing, malformed, negative and out-of-week fixed-width reference fields",
+    "Retain continuous reference weeks; no 10-bit rollover restriction",
+    "Reject nonfinite evaluated historical corrections"
+  ],
+  "before": {
+    "tests": 6,
+    "passed": 2,
+    "failed": 4,
+    "skipped": 0,
+    "log": "final-specialist-docs.ggto-before.tap"
+  },
+  "after": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "log": "final-specialist-docs.ggto-after.tap"
+  },
+  "lint": {
+    "passed": true,
+    "log": "final-specialist-docs.ggto-eslint.txt"
+  },
+  "node": "22.23.4",
+  "databaseTests": false,
+  "gpuExecution": false,
+  "network": false,
+  "limitations": [
+    "Existing assets-08 native test includes an early return if SOFA build is absent; the aggregate pass count does not independently establish native qualification.",
+    "Historical GGTO remains operational:false with unknown uncertainty and absent operational validity."
+  ],
+  "nativeExecution": {
+    "spatialBuildAvailable": false,
+    "sofaInvoked": false,
+    "qualificationClaimed": false,
+    "explanation": "readSpatialBuild returned null. The existing assets test returns before native execution; runner pass count is not native proof."
+  }
+}

@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url"
 import { captureCleanReleaseSource, assertReleaseSourceUnchanged } from "../src/pilot/release-source"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { capabilityCatalog } from "../src/capabilities/catalog"
+import { readSpatialBuild } from "../src/platform/spatial-build"
 import { OwnedCommandRunner, OwnedCommandError } from "../../../scripts/local-stack-rehearsal/owned-command"
 import { validateAcceptanceRun, validateCompleteAcceptanceSeries, type AcceptanceExpectation } from "../../../scripts/local-stack-rehearsal/acceptance-series"
 
@@ -45,7 +46,7 @@ const startedAt = new Date().toISOString()
 write("invocation.json", { contract: "orphic.unified-host-invocation.v1", sourceCommit: source.commit, startedAt, target, backendNode: process.version,
   scope: "An invocation is not a passing result. Qualification requires a complete successful series.json and its bound receipts." })
 let expected: AcceptanceExpectation | null = null, failure: string | null = null, summary: unknown = null
-const env: NodeJS.ProcessEnv = { ...process.env, NODE_DISABLE_COLORS: "1", ORPHIC_CAPABILITY_NATIVE_TEST: "true", ORPHIC_ACQUISITION_TEST: "true", ORPHIC_WORKFLOW_TEST: "true", ORPHIC_COMPUTE_ATTEMPT_TEST: "true", ORPHIC_CORRIDOR_STORE_TEST: "true", ORPHIC_PROBE_PG_TEST: "true", ORPHIC_PUBLIC_SOURCE_INTEGRATION_TEST: "true", ORPHIC_RESIN_INTEGRATION_TEST: "true", ORPHIC_MOLDING_INTEGRATION_TEST: "true" }
+const env: NodeJS.ProcessEnv = { ...process.env, NODE_DISABLE_COLORS: "1", ORPHIC_NATIVE_TEST: "true", ORPHIC_CAPABILITY_NATIVE_TEST: "true", ORPHIC_ACQUISITION_TEST: "true", ORPHIC_WORKFLOW_TEST: "true", ORPHIC_COMPUTE_ATTEMPT_TEST: "true", ORPHIC_CORRIDOR_STORE_TEST: "true", ORPHIC_PROBE_PG_TEST: "true", ORPHIC_PUBLIC_SOURCE_INTEGRATION_TEST: "true", ORPHIC_RESIN_INTEGRATION_TEST: "true", ORPHIC_MOLDING_INTEGRATION_TEST: "true", ORPHIC_DOCUMENTED_GAPS_TEST: "true" }
 delete env.ORPHIC_ACQUISITION_FAST_CHECK; delete env.ORPHIC_WORKFLOW_FAST_CHECK
 delete env.PILOT_CATALOG_PUBLIC_DOCKER; delete env.PILOT_ENCRYPTED_RESTORE_DOCKER
 delete env.CLOSURE_PRODUCT_HTTP
@@ -75,7 +76,25 @@ function builtArtifacts() {
   for (const directory of [path.join(root, "dist"), path.join(backend, ".next/server"), path.join(backend, ".next/static")]) walk(directory)
   return { digest: sha(JSON.stringify(files)), files }
 }
+function nativeSpatialArtifacts() {
+  const spatialRoot = process.env.ORPHIC_SPATIAL_TEST_ROOT ?? backend
+  assert.ok(path.isAbsolute(spatialRoot))
+  const build = readSpatialBuild(spatialRoot)
+  assert.ok(build, "Required native spatial tests must have an actual pinned build.")
+  const receiptFile = path.join(spatialRoot, "artifacts/spatial-build/receipt.json")
+  const receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"))
+  const declared = { ...receipt.binaryDigests, ...receipt.runtimeLibraryDigests } as Record<string, string>
+  for (const [filename, digest] of Object.entries(declared)) {
+    assert.ok(path.isAbsolute(filename) && /^[a-f0-9]{64}$/.test(digest))
+    assert.equal(sha(fs.readFileSync(filename)), digest, "Native spatial build bytes differ from their retained build receipt.")
+  }
+  const filenames = [...new Set([receiptFile, build.sofa.tool, build.sofa.tool.replace(/sofa-dtdb$/, "sofa-c2t"),
+    build.sofa.library, path.join(build.proj.prefix, "bin/projinfo"), path.join(build.proj.prefix, "bin/proj"), ...Object.keys(declared)])].sort()
+  return { root: spatialRoot, build, files: filenames.map(filename => ({ path: filename, sha256: sha(fs.readFileSync(filename)) })),
+    scope: "Actual required host reference calls; declared library closure is checked when present. Not independent geodetic or field qualification." }
+}
 try {
+  const nativeSpatial = nativeSpatialArtifacts()
   const frontendVersion = (await command("frontend-runtime", frontendNode!, ["--version"])).trim()
   assert.match(frontendVersion, /^v24\./)
   await command("python-runtime", process.env.PILOT_PYTHON_BIN ?? "python3", ["--version"])
@@ -90,6 +109,7 @@ try {
   await command("backend-types", process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit", "--incremental", "false"])
   await command("harness-types", process.execPath, ["node_modules/typescript/bin/tsc", "--project", "../../scripts/local-stack-rehearsal/tsconfig.json", "--noEmit"])
   await command("backend-lint", process.execPath, ["node_modules/eslint/bin/eslint.js"])
+  await command("capability-inventory", process.execPath, ["--import", "tsx", "scripts/write-capability-inventory.ts", "--check"])
   await command("backend-inspection", process.execPath, ["--import", "tsx", "-e", 'import { inspectHandoff } from "./src/foundation/handoff.ts"; const r=inspectHandoff(process.cwd()); if(!r.ok){console.log(r.problems.join("\\n"));process.exit(1)}'])
   await command("backend-build", process.execPath, ["node_modules/next/dist/bin/next", "build", "--turbopack"], backend, { ORPHIC_BUILD_TARGET: "host" })
   const tests = fs.readdirSync(path.join(backend, "tests")).filter(name => name.endsWith(".test.ts")).sort().map(name => `tests/${name}`)
@@ -107,9 +127,10 @@ try {
   expected = { definitions: catalog.definitions.length, bindings: catalog.implementations.length, frontendEntrySha256: sha(fs.readFileSync(path.join(root, "dist/index.html"))), backendBuildId: fs.readFileSync(path.join(backend, ".next/BUILD_ID"), "utf8"), sourceHashes,
     browserVersion: browserMetadata.browsers.find((b: { name: string }) => b.name === "chromium-headless-shell").browserVersion, browserDriverVersion: lock.packages["node_modules/playwright-core"].version }
   const artifacts = builtArtifacts()
+  assert.deepEqual(nativeSpatialArtifacts(), nativeSpatial, "Native artifacts changed during preflight.")
   write("built-artifacts.json", artifacts)
   write("frozen-inputs.json", { source: { commit: source.commit }, backendNode: process.version, backendBinarySha256: sha(fs.readFileSync(process.execPath)), frontendVersion, frontendBinarySha256: sha(fs.readFileSync(frontendNode!)), rustBinarySha256: sha(fs.readFileSync(process.env.PILOT_RUST_BIN!)), cpuPrototypeBinarySha256: sha(fs.readFileSync(process.env.ORPHIC_COMPUTE_ENERGY_BIN!)), expected, rootChecks, fullCounts,
-    excludedImageGates: ["catalog-public-e2e complete-image Docker qualification", "encrypted-restore complete-image Docker qualification"], noGpuExecutionAuthorized: true })
+    nativeSpatial, excludedImageGates: ["catalog-public-e2e complete-image Docker qualification", "encrypted-restore complete-image Docker qualification"], noGpuExecutionAuthorized: true })
   for (let ordinal = 1; ordinal <= target; ordinal++) {
     const id = `run-${String(ordinal).padStart(2, "0")}`, filename = path.join(output, `${id}.json`)
     await command(id, process.execPath, ["--import", "tsx", path.join(root, "scripts/rehearse-control-panel.ts"), filename], backend,
@@ -122,7 +143,8 @@ try {
     assert.equal(sha(fs.readFileSync(path.join(root, "dist/index.html"))), expected.frontendEntrySha256)
     assert.equal(fs.readFileSync(path.join(backend, ".next/BUILD_ID"), "utf8"), expected.backendBuildId)
     assert.equal(builtArtifacts().digest, artifacts.digest, "A compiled server, static asset or frontend file changed during the consecutive series.")
-    console.log(JSON.stringify({ consecutivePasses: ordinal, target, successfulJobs: ordinal * 16 }))
+    assert.deepEqual(nativeSpatialArtifacts(), nativeSpatial, "Native artifacts changed during the consecutive series.")
+    console.log(JSON.stringify({ consecutivePasses: ordinal, target, successfulJobs: ordinal * 24 }))
   }
   summary = validateCompleteAcceptanceSeries(receipts, expected, target)
 } catch (error) { failure = redact(error instanceof Error ? error.message : String(error)); process.exitCode = 1 }

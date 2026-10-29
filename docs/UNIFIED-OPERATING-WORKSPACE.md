@@ -1,5 +1,7 @@
 # Orphic Systems operating workspace
 
+> Current overlay, 29 October: catalogue/schema/image counts below are historical; [current source inventory](CURRENT-CAPABILITY-INVENTORY.json) owns the active counts. Raw observation reads and bounded denial custody are implemented (see [read surfaces](READ-SURFACE-COVERAGE.md)). The fixed terminal also stages acquisition, workflow and disposition requests through existing authenticated APIs; UI confirmation grants no server authority. See [current implementation](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md).
+
 > Inventory scope: counts and qualification labels below retain their stated historical baseline. The current source catalogue is **107 definitions / 108 bindings**, with 104 Node methods, nine enabled capability-job semantic profiles and 98 unresolved adapters. The [resin shipment increment](RESIN-SHIPMENT-ASSESSMENT.md) and [coupled molding-readiness increment](COUPLED-MOLDING-OPERATING-MODEL.md) have their own bounded verification scope. Use the [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) for current boundaries and the [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) for the earlier hardening verification and open hosted/release controls.
 
 The [economic scenario and operational-record increment](GOVERNED-ECONOMIC-SCENARIOS.md) adds five bounded methods and extends fresh acceptance to 16 distinct jobs per run; its new evidence must be read separately from prior checkpoints.

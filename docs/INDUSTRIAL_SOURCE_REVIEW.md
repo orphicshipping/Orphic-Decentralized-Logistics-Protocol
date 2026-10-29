@@ -1,5 +1,7 @@
 # Real port sensor and terrain review
 
+> Scope note, 29 October: inherited component/source-study description, including its former entrypoint or organizational vocabulary. It does not establish current corporate relationships or describe the whole shared application. See [current operating scope](../README.md) and [platform map](CURRENT-STATE.md).
+
 This renderer extension consumes `gsc.industrial-review.v1` from the GSC/ESM
 internal evidence path. It uses the existing GSV Engine and geographic display
 projection. The default index, synthetic scene, providers, canonical snapshot,
