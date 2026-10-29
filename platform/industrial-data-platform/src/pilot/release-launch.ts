@@ -51,7 +51,7 @@ export function prepareSealedReleaseInvocation(rootValue: string, project: strin
   // to override both the parent shell and operator env-file defaults.
   env.COMPOSE_PROFILES = ""
   env.PILOT_RELEASE = lock.release
-  // Build-only contexts cannot be reached through a sealed build:null overlay.
+  // Build-only contexts cannot be reached after the sealed overlay resets builds.
   // Compose still interpolates canonical build blocks before applying overlays.
   env.PILOT_GOSU_GO_SDK_CONTEXT = deployment
   env.PILOT_HEALTH_COMPILER_CONTEXT = deployment

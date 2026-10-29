@@ -201,7 +201,7 @@ try {
   envFile = path.join(directory, 'local.env'); await writeFile(envFile, Object.entries(environment).map(([key, value]) => `${key}=${value}`).join('\n') + '\n', { mode: 0o600 });
   const localBypass = [...new Set([...(process.env.NO_PROXY || process.env.no_proxy || '').split(',').filter(Boolean), 'orphic-stack.test', 'twin', 'twin-auth', 'twin-auth-session', 'minio', 'postgres', 'localhost', '127.0.0.1'])].join(',');
   const serviceOverrides: Record<string, LiveValue> = { postgres: { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/docker-entrypoint-initdb.d/010-runtime-roles.sh', read_only: true }, { type: 'bind', source: path.join(mountedPostgres, 'healthcheck.sh'), target: '/usr/local/bin/pilot-healthcheck', read_only: true }] }, 'postgres-role-reconcile': { volumes: [{ type: 'bind', source: path.join(mountedPostgres, '010-runtime-roles.sh'), target: '/usr/local/bin/reconcile-runtime-roles', read_only: true }] } };
-  for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) serviceOverrides[name] = { ...(serviceOverrides[name] || {}), image: lock.images[image], build: null };
+  for (const [name, image] of Object.entries(RELEASE_SERVICES) as [string, string][]) serviceOverrides[name] = { ...(serviceOverrides[name] || {}), image: lock.images[image] };
   for (const name of ['app', 'reviewer']) Object.assign(serviceOverrides[name], { environment: { NODE_EXTRA_CA_CERTS: '/local-trust/ca.pem', NO_PROXY: localBypass, no_proxy: localBypass }, volumes: [{ type: 'bind', source: caFile, target: '/local-trust/ca.pem', read_only: true }] });
   Object.assign(serviceOverrides.app.environment, { PILOT_LOCAL_REHEARSAL: 'true', PILOT_WORKFLOW_LOCAL: 'true', PILOT_ACQUISITION_SYNTHETIC: 'true' });
   serviceOverrides['worker-node'].environment = { PILOT_WORKER_LEASE_MS: '30000' };
@@ -211,7 +211,7 @@ try {
   // A small private seal lets the authoritative renderer inspect canonical
   // configuration without resolving a mutable build or a default vendor tag.
   const seal = path.join(directory, 'images.override.yml');
-  await writeFile(seal, `services:\n${Object.entries(RELEASE_SERVICES).map(([name, role]) => `  ${name}: { image: "${lock.images[role as string]}", build: null }`).join('\n')}\n`, { mode: 0o600 });
+  await writeFile(seal, `services:\n${Object.entries(RELEASE_SERVICES).map(([name, role]) => `  ${name}: { image: "${lock.images[role as string]}", build: !reset null }`).join('\n')}\n`, { mode: 0o600 });
   const originalResolved = await command(docker, ['compose', '--project-name', project, '--project-directory', path.dirname(composeFile), '--env-file', envFile, '-f', selectedCompose, '-f', seal, '--profile', '*', 'config', '--format', 'json']);
   const originalConfiguration = JSON.parse(originalResolved);
   evidence.canonicalReleaseConfiguration = verifyResolvedReleaseConfiguration(originalConfiguration, lock);
@@ -220,8 +220,15 @@ try {
   serviceOverrides['local-fixture'] = { image: lock.images.node, command: ['node', '/local/identity-and-tls.mjs'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only', LOCAL_TLS_PORT: String(port), LOCAL_PUBLIC_ORIGIN: origin }, volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, { type: 'bind', source: tls, target: '/local-tls', read_only: true }], secrets: ['twin_oidc_client_secret'], networks: { edge: { aliases: ['orphic-stack.test'] } }, ports: [`127.0.0.1:${port}:${port}`], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
   serviceOverrides['local-inspect'] = { image: lock.images.node, profiles: ['local-inspection'], environment: { ORPHIC_LOCAL_FIXTURE: 'synthetic-only' }, command: ['node', '/local/inspect-storage.mjs'], volumes: [{ type: 'bind', source: mountedHelpers, target: '/local', read_only: true }, 'pilot-journal:/journal:ro'], secrets: ['postgres_admin_url', 'object_access_key', 'object_secret_key', 'object_encryption_key', 'image_alert_controller_token', 'image_alert_receiver_token', 'image_alert_foreign_token'], networks: ['backend'], read_only: true, tmpfs: ['/tmp'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'], mem_limit: '256m', cpus: 0.5, pids_limit: 64 };
   const lines = [`name: ${project}`, 'services:'];
-  for (const [name, body] of Object.entries(serviceOverrides)) { lines.push(`  ${name}:`); for (const [key, value] of Object.entries(body)) lines.push(`    ${key}: ${JSON.stringify(value)}`); if (['app', 'reviewer', 'twin'].includes(name)) lines.push('    ports: !override []'); }
-  lines.push('  minio:', '    ports: !override []', 'secrets:'); for (const name of secretNames) lines.push(`  ${name}:`, `    file: ${JSON.stringify(path.join(secrets, name))}`);
+  for (const [name, body] of Object.entries(serviceOverrides)) {
+    lines.push(`  ${name}:`);
+    for (const [key, value] of Object.entries(body)) lines.push(`    ${key}: ${JSON.stringify(value)}`);
+    // Compose requires a reset tag to remove inherited builds, including for
+    // vendor-only services. Emit it independently of per-service field updates.
+    if (Object.hasOwn(RELEASE_SERVICES, name)) lines.push('    build: !reset null');
+    if (['app', 'reviewer', 'twin', 'minio'].includes(name)) lines.push('    ports: !override []');
+  }
+  lines.push('secrets:'); for (const name of secretNames) lines.push(`  ${name}:`, `    file: ${JSON.stringify(path.join(secrets, name))}`);
   override = path.join(directory, 'local.override.yml'); await writeFile(override, lines.join('\n') + '\n', { mode: 0o600 });
   // Inspect every declared binding, including inactive backup/restore profiles.
   // Execution uses the explicit storage, inspection and workflow profiles.

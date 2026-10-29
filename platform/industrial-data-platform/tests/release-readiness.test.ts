@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { assessReleaseReadiness, parseReleaseOverlay, RELEASE_IMAGE_NAMES, RELEASE_SERVICES } from "../src/pilot/release-readiness"
+import { assessReleaseReadiness, parseReleaseOverlay, renderReleaseOverlay, RELEASE_IMAGE_NAMES, RELEASE_SERVICES } from "../src/pilot/release-readiness"
 import { createCompleteReleaseLock, RELEASE_CONFIGURATION_FILES } from "../src/pilot/release-inventory"
 
 function fixture() {
@@ -39,10 +39,15 @@ test("missing dirty stale malformed and zero-image locks cannot authorize launch
 
 test("overlay parsing refuses duplicate services and additional execution directives", () => {
   const input = fixture()
-  const lines = Object.entries(input.overlayImages).map(([service, image]) => `  ${service}: { image: "${image}", build: null }`)
+  const lines = Object.entries(input.overlayImages).map(([service, image]) => `  ${service}: { image: "${image}", build: !reset null }`)
   const source = `services:\n${lines.join("\n")}\n`
+  assert.equal(renderReleaseOverlay(input.lock.images), source)
   assert.deepEqual(parseReleaseOverlay(source), input.overlayImages)
-  for (const invalid of [source + lines[0], source + lines[0] + "\n" + lines[0], source + "  app: {}", source + "volumes: {}", source.replace("services:", "other:"), "x".repeat(16_385)]) {
+  for (const invalid of [source + lines[0], source + lines[0] + "\n" + lines[0], source + "  app: {}", source + "volumes: {}", source.replace("services:", "other:"), "x".repeat(16_385),
+    source.replace("build: !reset null", "build: null"), source.replace(", build: !reset null", ""),
+    source.replace("!reset null", "!override null"), source.replace("!reset null", "!reset {}"),
+    source.replace("!reset null", "!reset null, command: [unreviewed]"),
+  ]) {
     assert.throws(() => parseReleaseOverlay(invalid))
   }
 })
