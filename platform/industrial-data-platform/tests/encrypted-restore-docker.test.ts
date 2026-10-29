@@ -11,7 +11,7 @@ import { CreateBucketCommand, DeleteBucketCommand, DeleteObjectsCommand, ListObj
 import { hashCanonical, sha256 } from "../src/foundation/canonical"
 import { Journal } from "../src/foundation/journal"
 import { PilotObjectStore } from "../src/pilot/object-store"
-import { computeResultObjectKey } from "../src/pilot/governed-compute"
+import { computeResultObjectKey, retainedComputeResultDigest } from "../src/pilot/governed-compute"
 import { calculateDockerFixtureCapacity, checkoutCurrentDockerRelease, currentBackupCheckpointSql, loadCurrentDockerRelease, loopbackObjectEndpoint, preflightDockerFixtureCapacity } from "./current-release-docker-fixture"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { registerTransformation } from "../src/scaling/contracts"
@@ -192,7 +192,8 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     // This is a retained completed-job fixture, not a claim that a worker ran.
     const completed = catalog.find(spec => spec.runtime === "node")!, jobId = `recovery-job-${nonce}`
     const retainedResult = { jobId, contractId: completed.id, contractVersion: completed.version, imageDigest: NODE_IMAGE, admission: "UNADMITTED", value: retainedValue }
-    const resultDigest = hashCanonical(retainedResult), resultKey = computeResultObjectKey(jobId, resultDigest)
+    // Result custody binds the retained canonical JSON bytes, including its newline.
+    const resultDigest = retainedComputeResultDigest(retainedResult), resultKey = computeResultObjectKey(jobId, resultDigest)
     assert.equal((await objects.putJson(tenant, resultKey, retainedResult)).digest, resultDigest)
     sourceSql(`INSERT INTO scale_runtime.compute_job(id,tenant_id,contract_id,contract_version,idempotency_key,input_digest,parameter_digest,input_observation_ids,payload,payload_bytes,state,attempt,max_attempts,available_at,created_at,updated_at)
       VALUES(${literal(jobId)},${literal(tenant)},${literal(completed.id)},${literal(completed.version)},'synthetic-recovery',${literal("a".repeat(64))},${literal("b".repeat(64))},ARRAY['recovery-synthetic-input'],'{"synthetic":true}'::jsonb,18,'queued',0,1,${literal(auditAt)},${literal(auditAt)},${literal(auditAt)});
