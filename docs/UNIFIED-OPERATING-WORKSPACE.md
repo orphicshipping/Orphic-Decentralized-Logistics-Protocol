@@ -1,6 +1,6 @@
 # Orphic Systems operating workspace
 
-> Inventory scope: counts and qualification labels below retain their stated historical baseline. The current source catalogue is **100 definitions / 101 bindings**, with 97 Node methods, four enabled capability-job semantic profiles and 96 unresolved adapters. Use the [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) for current boundaries and the [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) for current verification and open hosted/release controls.
+> Inventory scope: counts and qualification labels below retain their stated historical baseline. The current source catalogue is **101 definitions / 102 bindings**, with 98 Node methods, four enabled capability-job semantic profiles and 97 unresolved adapters. The [resin shipment increment](RESIN-SHIPMENT-ASSESSMENT.md) has its own bounded verification scope. Use the [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) for current boundaries and the [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) for the earlier hardening verification and open hosted/release controls.
 
 The root application is one persistent control panel. It keeps the existing geographic twin, scene workspace, industrial review and instrument visualizations, and adds a shared bounded terminal for authenticated data and operations. It uses the current intake, ledger, compute queue, retained result, review and release mechanisms.
 

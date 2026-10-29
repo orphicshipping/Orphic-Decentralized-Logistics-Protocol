@@ -1,0 +1,49 @@
+✔ resin shipment assessment is available through the existing governed method catalog (46.466146ms)
+✔ four-to-six-day port delay is an interval with explicit stock and process exposure (5.992678ms)
+✖ a complete negative assessment stays distinct from incomplete evidence and review eligibility (4.568725ms)
+✔ explicit serial-stage increments add bounds without averaging or clipping; duplicate signal reuse refuses (2.802203ms)
+✔ an undersized critical split cannot be recommended and material capacity is checked against allocation (3.492781ms)
+✔ deadline equality is within; a straddled process or stock window stays held (3.521303ms)
+✔ unknown costs, capacity, stock and windows never become zero or safe defaults (17.096866ms)
+✔ each scenario exposes required signal coverage; no empty feed set establishes a clear corridor (5.871958ms)
+✔ partial, stale, expired, missing and future support stays visible and prevents recommendation (11.947639ms)
+✔ one-sided known conflicts hold every use of the evidence without averaging (3.330049ms)
+✔ an unused signal received after asOf cannot rewrite the earlier assessment via a conflict link (3.914592ms)
+✔ material-specific handling applicability is explicit; unsupported compatibility remains held (4.326495ms)
+✔ alternative grade requires exact shipment/customer/producer/grade/specification approval support (16.478875ms)
+✔ unlabelled producer, grade or specification changes cannot bypass the alternative profile (1.575553ms)
+✔ review order compares worst-case arrival only and does not optimize mixed-currency prices (2.495202ms)
+✔ exact lineage includes excluded/future/conflicting support and rejects omitted or invented sources (2.750159ms)
+✔ receipts are deterministic, immutable-input projections and supervisor rejects modified results (6.877645ms)
+✔ malformed units, calendar instants, bounds, references and authority metadata refuse (9.393283ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 997.716966
+
+✖ failing tests:
+
+test at tests/resin-shipment.test.ts:2:4472
+✖ a complete negative assessment stays distinct from incomplete evidence and review eligibility (4.568725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/resin-shipment.test.ts:55:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,44 @@
+✔ resin shipment assessment is available through the existing governed method catalog (75.160406ms)
+✔ four-to-six-day port delay is an interval with explicit stock and process exposure (5.705629ms)
+✔ explicit serial-stage increments add bounds without averaging or clipping; duplicate signal reuse refuses (2.546985ms)
+✔ an undersized critical split cannot be recommended and material capacity is checked against allocation (3.336497ms)
+✔ deadline equality is within; a straddled process or stock window stays held (2.218232ms)
+✖ unknown costs, capacity, stock and windows never become zero or safe defaults (2.229232ms)
+✔ each scenario exposes required signal coverage; no empty feed set establishes a clear corridor (2.82788ms)
+✔ partial, stale, expired, missing and future support stays visible and prevents recommendation (7.444157ms)
+✔ one-sided known conflicts hold every use of the evidence without averaging (2.741363ms)
+✔ an unused signal received after asOf cannot rewrite the earlier assessment via a conflict link (2.895207ms)
+✔ material-specific handling applicability is explicit; unsupported compatibility remains held (3.202667ms)
+✔ alternative grade requires exact shipment/customer/producer/grade/specification approval support (14.596924ms)
+✔ unlabelled producer, grade or specification changes cannot bypass the alternative profile (1.490598ms)
+✔ review order compares worst-case arrival only and does not optimize mixed-currency prices (2.198459ms)
+✔ exact lineage includes excluded/future/conflicting support and rejects omitted or invented sources (2.591251ms)
+✔ receipts are deterministic, immutable-input projections and supervisor rejects modified results (5.390964ms)
+✔ malformed units, calendar instants, bounds, references and authority metadata refuse (8.983172ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 812.247571
+
+✖ failing tests:
+
+test at tests/resin-shipment.test.ts:2:6355
+✖ unknown costs, capacity, stock and windows never become zero or safe defaults (2.229232ms)
+  Error [FoundationError]: Input lineage must equal all declared evidence and conflicts, including excluded support.
+      at fail (/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/resin-shipment.ts:248:47)
+      at assessResinShipment (/workspace/orphic-real-time-system/platform/industrial-data-platform/src/logistics/resin-shipment.ts:158:75)
+      at run (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/resin-shipment.test.ts:12:36)
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/resin-shipment.test.ts:93:64)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'resin-shipment-invalid',
+    http: 400
+  }

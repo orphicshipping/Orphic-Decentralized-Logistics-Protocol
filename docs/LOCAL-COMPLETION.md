@@ -4,9 +4,13 @@ Local completion precedes deployment work. Work on one implementation objective,
 
 The macro architecture remains retained observations → versioned transformations → governed jobs and results → evidence/state projections → the shared twin/workbench → exact-action review → outcomes and corrections. The ledger, intake and execution services retain their existing authority boundaries.
 
+## Resin shipment assessment — 28 October 2026
+
+The [bounded resin assessment](RESIN-SHIPMENT-ASSESSMENT.md) evaluates declared bottlenecks, conditional arrival/stock/handling-window exposure and critical-lot alternatives through the existing job and custody services. The final merged backend check passes 152 tests with no failures/skips, including all 90 operational fixtures, and its compiled HTTP/PostgreSQL/encrypted-object path passes one test. The root build passes 376 tests plus TypeScript/Vite. [Candidate hashes and exact verification scope](evidence/resin-shipment-assessment-v1/README.md) distinguish this from whole-system release qualification. Current source has 101 definitions / 102 bindings, with four enabled capability-job semantic profiles and 97 unresolved adapters. Continuous live monitoring, provider execution, current immutable images and correlated recovery remain open; no new operating authority is granted.
+
 ## Current supplied-audit follow-up — 28 October 2026
 
-The [25-finding disposition](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) records the default fixture/API/page fence, nonce CSP with actual host Chromium validation, bounded probe pools with real PostgreSQL checks, dependency cleanup, lockfile-owned browser tooling and repository policy updates. Root build passed376tests; the affected merged backend run passed29tests with no skips. The current catalogue is100definitions/101bindings. Hosted Actions startup, server-enforced repository controls and complete current-image/recovery qualification remain open. This source change set is prepared on a review branch rather than presented as a qualified release. Older sections below preserve their original source and evidence scope.
+The [25-finding disposition](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) records the default fixture/API/page fence, nonce CSP with actual host Chromium validation, bounded probe pools with real PostgreSQL checks, dependency cleanup, lockfile-owned browser tooling and repository policy updates. Root build passed376tests; the affected merged backend run passed29tests with no skips. At that audit checkpoint the catalogue contained100definitions/101bindings. Hosted Actions startup, server-enforced repository controls and complete current-image/recovery qualification remain open. This source change set is prepared on a review branch rather than presented as a qualified release. Older sections below preserve their original source and evidence scope.
 
 ## Recovery and release safeguards — verified locally
 

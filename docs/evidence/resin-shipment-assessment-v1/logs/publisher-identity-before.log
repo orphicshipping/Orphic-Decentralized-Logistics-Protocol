@@ -1,0 +1,41 @@
+✖ resin scenario: OIDC intake → exact retained request → PostgreSQL worker → encrypted result → governed read and completion outbox (2899.435565ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3662.187545
+
+✖ failing tests:
+
+test at tests/resin-shipment-api.test.ts:2:1995
+✖ resin scenario: OIDC intake → exact retained request → PostgreSQL worker → encrypted result → governed read and completion outbox (2899.435565ms)
+  error: The authenticated publisher does not own this outbox identity.
+      at /workspace/orphic-real-time-system/platform/industrial-data-platform/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async PostgresComputeStore.leaseOutbox (/workspace/orphic-real-time-system/platform/industrial-data-platform/src/scaling/postgres.ts:3892:20)
+      at async <anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/resin-shipment-api.test.ts:90:20)
+      at async withProductFixture (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/product-test-fixture.ts:59:5)
+      at async TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/resin-shipment-api.test.ts:21:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 202,
+    severity: 'ERROR',
+    code: '42501',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: 'PL/pgSQL function lease_compute_outbox(text,bigint,integer) line 24 at RAISE',
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'pl_exec.c',
+    line: '3911',
+    routine: 'exec_stmt_raise'
+  }

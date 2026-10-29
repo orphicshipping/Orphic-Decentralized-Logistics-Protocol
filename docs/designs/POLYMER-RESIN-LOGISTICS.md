@@ -2,6 +2,8 @@
 
 28 October 2026. Proposed specialist profile for the shared Orphic platform, based on the user's operating-domain description and the source seams below. This document adds no executable profile, warehouse inventory ledger, transloading control or quality-release authority. Customer demand, facility capabilities, commercial rights and unit economics have not been independently qualified here.
 
+The separate [bounded shipment constraint/scenario assessment](../RESIN-SHIPMENT-ASSESSMENT.md) now implements declared-signal assessment, arrival/stock-window comparisons and critical-lot adjustment review through the existing compute services. Lot/inventory integration, recurring live monitoring and physical handling remain outside that increment.
+
 ## Operator and first product
 
 The target operator is a polymer-focused 3PL, transloader or materials distributor serving compounders, injection molders, blow molders and extruders. Its portfolio may include commodity polyolefins, engineering resins, compounds, additives, pellets and powders. Each material and physical form needs its own handling support; the portfolio label does not establish equipment compatibility or product suitability.

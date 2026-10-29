@@ -6,6 +6,8 @@ The [specialty-freight entry design](SPECIALTY-FREIGHT-ENTRY.md) applies this lo
 
 The [polymer/resin profile](designs/POLYMER-RESIN-LOGISTICS.md) applies the same case and evidence authorities to lot identity, material-specific quality support, rail/bulk transfers and packaging conversion. It distinguishes a warehouse/transloader's custody and handling from a distributor's title/commercial exposure; its specialist workflow remains a design.
 
+The later [resin shipment assessment](RESIN-SHIPMENT-ASSESSMENT.md) supplies a bounded executable slice for declared bottlenecks, conditional delay/cost exposure and adjustment review. The table below retains its earlier baseline; this increment has separate source/tests and installs no live monitoring or external action loop.
+
 This mapping follows the current source at `61af7fb`. It distinguishes bounded local implementation from operational deployment. It adds no runtime, source connector, execution permission or new state authority. See the [platform architecture](GOVERNED-COMPUTATIONAL-PLATFORM.md) and [current source portfolio](PUBLIC-INTELLIGENCE-SOURCES.md) for their qualification boundaries.
 
 ## Business categories and current boundaries

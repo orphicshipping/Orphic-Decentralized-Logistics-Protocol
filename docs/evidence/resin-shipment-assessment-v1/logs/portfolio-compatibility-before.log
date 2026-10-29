@@ -1,0 +1,166 @@
+✖ capability catalog covers 102 implementations for 101 capabilities and seven source-backed bundles without domain qualifications (49.411584ms)
+✔ advertised capability definitions match all implementation bindings and roundtrip into governed submission (135.082289ms)
+✔ immutable capability request executes through existing queue/worker/runtime and retains legacy replay custody (19.075351ms)
+✔ tenant mismatch and wrong-tenant immutable request/source evidence are refused (5.852879ms)
+✔ capability bindings cross the existing guarded Node process with unchanged numerical schemas (1129.697697ms)
+✔ unknown or stale capability, implementation, runtime and source bindings fail closed (16.584623ms)
+✔ unknown units, coordinates, time and mismatched declarations cannot be supplied through labels (11.303374ms)
+✔ deadline, runtime resource ceiling, metadata and no-GPU budgets are checked before queueing (10.606976ms)
+✔ caller commands, paths, URLs, images and arbitrary inline payload cannot select executable code (1.67087ms)
+✔ retry reuses immutable binding; a changed binding with the same idempotency key cannot create another job (5.729274ms)
+✔ workers reject stale capability jobs before invoking handlers (3.440325ms)
+✔ runtime images require existing explicit deployment pins and never grant API database catalog access (61.832923ms)
+✔ execution, source rights, domain, independent validation, retention and physical authority remain separate gates (1.123865ms)
+✔ partial, failed and timed-out outcomes remain terminal and cannot authorize operational use (0.569541ms)
+✔ array artifact descriptors require bounded tenant/content identity and explicit dtype, endian and shape (1.208555ms)
+✔ source corroboration remains a bounded governed artifact with explicit source and authority limits (54.377536ms)
+✔ logistics.resin-shipment-assessment: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1079.826281ms)
+✔ evidence.source-corroboration: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1185.166896ms)
+✔ logistics.supply-chain-risk: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1116.904779ms)
+✔ fleet.dispatch-feasibility: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1051.937384ms)
+✔ booking.intent-check: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1146.476718ms)
+✔ decision.explain-additive: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1157.498327ms)
+✔ sensing.camera-ground: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1169.754864ms)
+✔ simulation.truck-replay: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1134.444805ms)
+✔ graph.import-graphify: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1164.085537ms)
+✔ spatial.frame-transform: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1164.012479ms)
+✔ transformation.evidence-table-join: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1143.782458ms)
+✔ environmental.corridor-exposure: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1046.802355ms)
+✔ sensing.spectral-indices: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1262.535365ms)
+✔ spatial.geodetic-coordinates: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (956.086744ms)
+✔ spatial.kriging-ordinary: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (887.123325ms)
+✔ logistics.movement-evidence: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (832.859494ms)
+✔ routing.route-search: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (903.404805ms)
+✔ imagery.qualify-candidates: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (864.754052ms)
+✔ sensing.gnss-solution: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (864.298593ms)
+✔ spatial.geofence-evidence: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (909.47002ms)
+✔ spatial.crs-project: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (881.123471ms)
+✔ measurement.clock-affine: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (868.205736ms)
+✔ measurement.calibration-affine: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (847.118736ms)
+✔ measurement.streaming-linear: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (881.360614ms)
+✔ measurement.reservoir-linear: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (859.876681ms)
+✔ estimation.linear-gaussian: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (916.00796ms)
+✔ estimation.residual-replay: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (939.304137ms)
+✔ estimation.observability: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (912.911741ms)
+✔ estimation.linear-fit: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (881.3836ms)
+✔ instrumentation.innovation-monitor: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (911.42595ms)
+✔ instrumentation.sensor-information: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (892.761808ms)
+✔ geometry.circle-tangent: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (876.091753ms)
+✔ geometry.flat-torus: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (906.528204ms)
+✔ geometry.sphere-geodesic: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (868.200982ms)
+✔ geometry.spd-affine-invariant: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1136.341167ms)
+✔ geometry.mesh-edge-path: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (906.749223ms)
+✔ geometry.square-tile-flow: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1135.703272ms)
+✔ control.lyapunov-verdict: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1032.903501ms)
+✔ facility.bim-disposition: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1224.528129ms)
+✔ retrieval.retained-candidate-rank: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1108.471747ms)
+✔ workload.yield-budget: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (877.634626ms)
+✔ instrumentation.investigate: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (928.049056ms)
+✔ reconciliation.rational-constraints: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (1016.080949ms)
+✔ simulation.oscillator: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (947.640971ms)
+✔ geometry.curvature-transfer: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (957.974112ms)
+✔ exchange.inspect-artifact: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (852.162451ms)
+✔ exchange.map-measurement: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (866.751217ms)
+✔ instrumentation.calibrated-process: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (962.731461ms)
+✔ instrumentation.identified-design: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (992.620253ms)
+✔ instrumentation.replay-check: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (864.492778ms)
+✔ acquisition.extract-usgs: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (953.984449ms)
+✔ acquisition.extract-noaa: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (898.198848ms)
+✔ acquisition.plan-assess: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (859.74843ms)
+✔ acquisition.checkpoint-transition: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (864.046287ms)
+✔ science.align-observations: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (858.024888ms)
+✔ science.replicate-covariance: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (882.099218ms)
+✔ acquisition.intent-match: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (864.74322ms)
+✔ acquisition.instrument-batch: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (918.097159ms)
+✔ evidence.correction-impact: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (853.619241ms)
+✔ topology.graph-persistence: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (850.047583ms)
+✔ topology.descent-basins: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (913.180403ms)
+✔ science.manifold-graph-features: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (882.782646ms)
+✔ science.graph-attention-project: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (903.348205ms)
+✔ logistics.wind-route: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (914.900582ms)
+✔ fleet.cooperative-allocation: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (859.601544ms)
+✔ fleet.separation-assessment: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (894.690116ms)
+✔ telemetry.normalize-events: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (900.410012ms)
+✔ telemetry.window-assess: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (854.022192ms)
+✔ geometry.mesh-differential: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (903.402967ms)
+✔ logistics.eta-window: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (857.253861ms)
+✔ logistics.geofence-transitions: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (877.210317ms)
+✔ facility.obj-profile: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (865.982539ms)
+✔ facility.render-brief: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (827.753463ms)
+✔ maritime.ship-domain: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (896.615059ms)
+✔ maritime.domain-encounters: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (936.750806ms)
+✔ carrier.safer-extract: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (851.637446ms)
+✔ maritime.replay-window: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (902.940181ms)
+✔ simulation.ship-step: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (903.050041ms)
+✔ routing.vehicle-routing: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (897.457529ms)
+✔ logistics.terminal-events: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (866.394557ms)
+✔ logistics.satellite-activity: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (867.11089ms)
+✔ logistics.terminal-readiness: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (851.72335ms)
+✔ logistics.terminal-allocation: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (850.246057ms)
+✔ inference.clock-heading: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (867.759043ms)
+✔ inference.trajectory-prefix: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (829.8306ms)
+✔ industrial.recorded-machine: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (894.437445ms)
+✔ industrial.thermal-support: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (839.552514ms)
+✔ industrial.segmented-ewma: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (867.364639ms)
+✔ twin.spatial-neighborhood: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (863.594922ms)
+✔ physical-ai.clip-custody: retained evidence → governed queue → isolated kernel → supervisor → retained artifact/outbox (860.008947ms)
+✔ all operations require exact retained source sets and reject missing objects, tampering, and foreign tenant evidence (820.577347ms)
+✔ authenticated tenant is server-selected and nested foreign fleet tenant declarations are refused (17.650208ms)
+✔ operational request custody binds the exact immutable submitted claim separately from declared measurement references (819.612194ms)
+✔ supervisor recomputation rejects self-rehashed forged receipts, forged output identities, and leased lineage/tenant changes (184162.257889ms)
+✔ routing.vehicle-routing: exhausted local budgets survive retained admission and isolated execution; supervisor rejects completion forgery (1948.61565ms)
+✔ logistics.terminal-events: exhausted local budgets survive retained admission and isolated execution; supervisor rejects completion forgery (1609.796507ms)
+✖ operation rehearsals are deterministic, bounded, synthetic and independent across calls (52.05347ms)
+✔ risk rehearsal calculates interval cover while retaining missing supplier evidence (14.613487ms)
+✔ booking rehearsal preserves absent provider, signature, amount and authorization as a dry run (9.083649ms)
+✔ fleet rehearsal distinguishes a robust candidate from unconfirmed capacity without dispatch authority (8.293423ms)
+✔ explanation rehearsal retains unknown feature contributions rather than fabricating a complete prediction (42.634037ms)
+✔ camera rehearsal projects calibrated geometry and keeps occlusion and dropout unavailable (7.179484ms)
+ℹ tests 118
+ℹ suites 0
+ℹ pass 116
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 277890.982263
+
+✖ failing tests:
+
+test at tests/capability-platform.test.ts:2:5390
+✖ capability catalog covers 102 implementations for 101 capabilities and seven source-backed bundles without domain qualifications (49.411584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  101 !== 100
+  
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/capability-platform.test.ts:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 101,
+    expected: 100,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/operations-rehearsal.test.ts:2:1878
+✖ operation rehearsals are deterministic, bounded, synthetic and independent across calls (52.05347ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(value.inputObservationIds.every((id) => id.startsWith("obs-pilot-")))
+  
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/operations-rehearsal.test.ts:32:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

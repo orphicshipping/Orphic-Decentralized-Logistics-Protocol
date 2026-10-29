@@ -1,0 +1,30 @@
+✖ resin shipment assessment is available through the existing governed method catalog (42.144923ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 837.519911
+
+✖ failing tests:
+
+test at tests/resin-shipment.test.ts:2:951
+✖ resin shipment assessment is available through the existing governed method catalog (42.144923ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(scalingTransformationCatalog(process.cwd()).find(item => item.id === "logistics.resin-shipment-assessment"))
+  
+      at TestContext.<anonymous> (/workspace/orphic-real-time-system/platform/industrial-data-platform/tests/resin-shipment.test.ts:6:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

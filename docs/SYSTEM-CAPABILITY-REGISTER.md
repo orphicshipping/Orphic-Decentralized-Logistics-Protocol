@@ -1,6 +1,6 @@
 # Orphic system capability register
 
-> Inventory scope: counts and qualification labels below retain their stated historical baseline. The current source catalogue is **100 definitions / 101 bindings**, with 97 Node methods, four enabled capability-job semantic profiles and 96 unresolved adapters. Use the [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) for current boundaries and the [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) for current verification and open hosted/release controls.
+> Inventory scope: counts and qualification labels below retain their stated historical baseline. The current source catalogue is **101 definitions / 102 bindings**, with 98 Node methods, four enabled capability-job semantic profiles and 97 unresolved adapters. The [resin shipment increment](RESIN-SHIPMENT-ASSESSMENT.md) has its own bounded verification scope. Use the [governed platform](GOVERNED-COMPUTATIONAL-PLATFORM.md) for current boundaries and the [25-finding follow-up](SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md) for the earlier hardening verification and open hosted/release controls.
 
 Baseline `e7dcc425cdba312f50caa2108fc880254e874c6a` · 928 tracked files · 27 October 2026. This register organizes actual functions, programming languages, authority gates and end-to-end pipelines. It preserves the original 37-task audit and does not move working code or add another execution authority.
 

@@ -78,7 +78,7 @@ test(`six newly public methods execute via signed ${process.env.PILOT_CATALOG_PU
       await f.owner.replaceWorkerContractBindings(specs)
       const catalogResponse=await readCatalog(new Request("http://local.test/api/pilot/instruments",{headers:{...headers,"x-read-purpose":"instrumentation-catalog-inspection"}}))
       assert.equal(catalogResponse.status,200)
-      const manifest=await catalogResponse.json();assert.equal(manifest.transformations.length,101)
+      const manifest=await catalogResponse.json();assert.equal(manifest.transformations.length,102)
       assert.ok(manifest.transformations.every((spec:{requestProfile?:unknown})=>spec.requestProfile))
       for(const [spec,zeroVolume] of [...specs.map(spec=>[spec,false] as const),[specs.find(spec=>spec.id==="cost.volume-breakpoint")!,true] as const]) await t.test(`${spec.id}${zeroVolume?":zero-volume":""}`,async()=>{
         const base=setup(spec.id),payload={...base.payload,tenantId:"tenant-a"},sourceReferences=[]
