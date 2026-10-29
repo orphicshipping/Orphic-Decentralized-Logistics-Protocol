@@ -24,13 +24,17 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     cp /context/tsconfig.json /app/; \
     cp /guardian/* /app/bin/; \
     cp /context/scripts/initialize-local-object-storage.ts /context/scripts/initialize-pilot-volumes.mjs /context/scripts/install-pilot.ts /context/scripts/pilot-journal-snapshot.ts /context/scripts/pilot-object-snapshot.ts /context/scripts/pilot-alert-evidence.ts /context/scripts/pilot-backup-manifest.ts /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-outbox-publisher.ts /context/scripts/run-pilot-worker.ts /context/scripts/run-acquisition-controller.ts /context/scripts/run-alert-controller.ts /context/scripts/run-workflow-controller.ts /context/scripts/verify-r2-storage.ts /app/scripts/; \
-    chown -R 10001:10001 /app; chmod -R a=rX /app
+    chown -R 10001:10001 /app; chmod -R a=rX /app; \
+    mkdir -p /runtime-rootfs/usr/local/bin /runtime-rootfs/usr/local/share/licenses/node; \
+    mv /app /runtime-rootfs/app; \
+    chown 65532:65532 /runtime-rootfs/app; chmod 0755 /runtime-rootfs/app; \
+    cp -a /usr/local/bin/node /runtime-rootfs/usr/local/bin/node; \
+    cp -a /usr/local/LICENSE /runtime-rootfs/usr/local/share/licenses/node/LICENSE
 
 FROM ${RUNTIME_IMAGE}
 WORKDIR /app
 ENV TSX_DISABLE_CACHE=1 HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=node
-COPY --from=payload /usr/local/LICENSE /usr/local/share/licenses/node/LICENSE
-COPY --from=payload /usr/local/bin/node /usr/local/bin/node
-COPY --from=payload /app /app
+# Retain the same runtime paths and ownership with one VFS filesystem copy.
+COPY --from=payload /runtime-rootfs/ /
 USER 10001:10001
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]
