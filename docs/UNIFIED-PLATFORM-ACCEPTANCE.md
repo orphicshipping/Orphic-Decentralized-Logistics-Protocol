@@ -27,7 +27,7 @@ flowchart TD
   REVIEW --> DELIVERY["Reviewed evidence delivery\nphysical action remains separately gated"]
 ```
 
-There are currently **107 capability definitions / 108 implementation bindings**, grouped into acquisition, spatial foundation, analysis, simulation/design, logistics, presentation and shared infrastructure. Node supplies 99 methods, including 91 operational methods. Python supplies STAC metadata normalization; Rust supplies the abstract spatial index; Julia supplies the sampled corridor model and the second covariance implementation.
+There are currently **107 capability definitions / 108 implementation bindings**, grouped into acquisition, spatial foundation, analysis, simulation/design, logistics, presentation and shared infrastructure. Node supplies 104 methods, including 96 operational methods. Python supplies STAC metadata normalization; Rust supplies the abstract spatial index; Julia supplies the sampled corridor model and the second covariance implementation.
 
 An implementation is selectable only for its declared compatible capability. Covariance has actual Node and Julia implementations accepting the same immutable request, units, frame/basis and output contract. The other capabilities retain their registered implementations. Nine explicit capability-job semantic profiles are enabled; 98 semantic adapters remain unresolved and their original governed submission paths remain available. No arbitrary language, source path, image, executable, URL or plugin is accepted as a runtime selection.
 
