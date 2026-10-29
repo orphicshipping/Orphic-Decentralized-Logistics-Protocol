@@ -11,6 +11,7 @@ import { runLocalDocker, localDockerEnvironment, assertLocalReleaseImages } from
 import { parseStrictJson } from "../src/pilot/strict-json"
 import { readCompleteReleaseLock } from "../src/pilot/release-lock-file"
 import { REDIS_SOURCE } from "../src/pilot/release-inventory"
+import { catalogSourceBindings, catalogSourceImageProbe } from "../src/pilot/catalog-source-binding"
 
 
 const forbidden = new Set([
@@ -62,7 +63,7 @@ function main(): void {
     const guardian = workerImage
       ? JSON.parse(runNode(image, 'import { processGuardianCommand } from "./src/pilot/process-guardian.ts"; const command=processGuardianCommand(); console.log(JSON.stringify({sourceBound:true,nativeProbe:"passed",file:command.file}));', "10002:10002", true)) as { sourceBound: boolean; nativeProbe: string; file: string }
       : null
-    const sourceBindings = name === "twin" ? null : verifyCatalogSources(image,
+    const sourceBindings = name === "twin" ? null : verifyCatalogSources(root, image,
       scalingTransformationCatalog(root).filter(spec => name === "app" || spec.runtime === name), name === "app")
     const packageInventory = name === "twin" ? null : verifyPackageInventory(image)
     const pythonRuntimeBundle = name === "python" ? verifyPythonRuntimeBundle(image) : null
@@ -212,14 +213,8 @@ console.log(JSON.stringify({contract:manifest.contract,verifiedFiles:seen.size,s
   return JSON.parse(runNode(image, program, "10002:10002"))
 }
 
-function verifyCatalogSources(image: string, sources: Array<{ id: string; version: string; entrypoint: string; sourceDigest: string }>, manifest: boolean): unknown {
-  const bindings = sources.map(({ id, version, entrypoint, sourceDigest }) => ({ id, version, entrypoint, sourceDigest }))
-  const encoded = Buffer.from(JSON.stringify(bindings)).toString("base64")
-  const program = `const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
-const expected=JSON.parse(Buffer.from("${encoded}","base64").toString("utf8"));
-${manifest ? 'const manifest=JSON.parse(fs.readFileSync("/app/runtime-bundle.json","utf8"));if(manifest.contract!=="pilot.standalone-bundle.v1"||manifest.developmentCorpusIncluded!==false||JSON.stringify(manifest.catalogSources)!==JSON.stringify(expected))throw Error("Runtime manifest differs from current catalog.");' : ""}
-for(const source of expected){const actual=crypto.createHash("sha256").update(fs.readFileSync(path.join("/app",source.entrypoint))).digest("hex");if(actual!==source.sourceDigest)throw Error("Runtime source identity differs: "+source.id);}
-console.log(JSON.stringify({catalogMethods:expected.length,exactSourceBytes:true,result:"passed"}));`
+function verifyCatalogSources(root: string, image: string, sources: Array<{ id: string; version: string; entrypoint: string; sourceDigest: string }>, manifest: boolean): unknown {
+  const program = catalogSourceImageProbe(catalogSourceBindings(root, sources), manifest)
   return JSON.parse(runNode(image, program, manifest ? undefined : "10002:10002"))
 }
 

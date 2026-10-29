@@ -20,13 +20,16 @@ The complete profile reports `LOCAL_ENGINEERING_CLOSURE` only after validating:
 - Image-content v1, multi-runtime image-rehearsal v1 with nested runtime v2,
   image-security-scan v3 and each physical image's retained Trivy JSON/CycloneDX
   reports, composed image-stack v3, and restore v6 contracts.
-- Expected method IDs, versions, source files and digests for every declared
-  implementation, including all four worker runtimes. Definition count and
-  implementation count are separate caller requirements; no catalog size is
-  hard-coded. Composed `catalogCount` binds the implementation rows and
+- Expected method IDs, versions, source files and digests for every
+  implementation, including all four worker runtimes. Requirements v2 derive
+  the complete catalog from the frozen application's retained source; omitted
+  methods, substituted dependencies and caller-chosen passing subsets fail.
+  Definition count and implementation count remain distinct, with no catalog
+  size hard-coded in the verifier. Composed `catalogCount` binds the implementation rows and
   `capabilityDefinitionCount` independently binds the expected definitions.
-  The requirement document is retained and signed, not inferred from
-  which checks happened to pass.
+  The requirement document is retained and signed. Historical v1 still has its
+  original single-file digest and explicit caller scope; it is not silently
+  reinterpreted as a composite-source profile.
 - Reached composed browser/identity/export/worker/retry checks, the six known
   advanced workbench/export workflows, running service identities and cleanup.
 - Both actual composed worker jobs' tenant IDs, job IDs and exact output digests
@@ -63,6 +66,7 @@ Run from `platform/industrial-data-platform` after freezing source commits:
 
 ```sh
 node --import tsx scripts/seal-local-release.ts keygen /absolute/repository /absolute/repository/platform/industrial-data-platform/deploy/pilot/secrets/fresh-attestation-key
+node --import tsx scripts/seal-local-release.ts profile APPLICATION_ROOT actual-locked-workers FRESH_PROFILE_JSON
 node --import tsx scripts/seal-local-release.ts seal EVIDENCE_ROOT APPLICATION_ROOT ATTESTER_ROOT PRODUCER_ROOT inputs.json PRIVATE_KEY_PEM EXPECTED_PUBLIC_KEY_FINGERPRINT FRESH_OUTPUT_JSON
 node --import tsx scripts/seal-local-release.ts verify EVIDENCE_ROOT APPLICATION_ROOT ATTESTER_ROOT PRODUCER_ROOT SIGNED_OUTPUT_JSON TRUSTED_PUBLIC_KEY_PEM EXPECTED_PUBLIC_KEY_FINGERPRINT -
 ```
@@ -83,7 +87,49 @@ scanner database digests remain claims inside their retained receipts; archive
 payloads and advisory database bytes are not inputs to this document closure. The
 attester does not rerun those experiments or replay the restore.
 
-The profile has exactly:
+Generate current profiles with `profile`; do not edit their counts or omit
+methods to match a partial run. The current source yields 118 implementation
+bindings and 117 capability definitions. Fifteen bindings hash a sorted JSON
+inventory of multiple files. These counts are checked in the current-catalog
+regression, rather than hard-coded as a future catalog rule.
+
+Requirements v2 retain the source owner's declared constituent paths and their
+actual SHA-256 hashes. `sha256-file.v1` preserves the existing entrypoint digest.
+`sha256-sorted-path-inventory.v1` reproduces `economicCalculationDigest` exactly:
+sort backend-relative paths with JavaScript's lexical sort, serialize an array
+of `{path, sha256}` objects with `JSON.stringify`, then SHA-256 those UTF-8 bytes.
+The source owner is itself included in each composite. No numerical method,
+path set, digest algorithm or runtime dispatch changes for this qualification.
+
+The attester does not execute JavaScript from a caller-selected application.
+It checks the catalog/capability resolver's full local import closure, package
+manifests and pinned Julia covariance inputs against its own reviewed source,
+then derives the full catalog using that trusted resolver. All those files and
+all method constituents enter the signed manifest and are reopened before
+publication and verification. A different resolver needs an explicit attester
+update; a different source root cannot impersonate the executing attester.
+
+The v2 row adds `sourceBinding` to the historical fields, for example:
+
+```json
+{
+  "id": "EXACT_METHOD_ID",
+  "version": "EXACT_VERSION",
+  "sourceFile": "platform/industrial-data-platform/src/logistics/EXACT_ENTRYPOINT.ts",
+  "sourceDigest": "EXACT_RECOMPUTED_METHOD_SHA256",
+  "runtime": "node",
+  "sourceBinding": {
+    "algorithm": "sha256-sorted-path-inventory.v1",
+    "files": [{ "path": "src/scaling/economic-source.ts", "sha256": "EXACT_FILE_SHA256" }]
+  }
+}
+```
+
+This illustration omits required constituents and is not a valid profile.
+The profile's top-level keys remain `contract`, `catalogDefinitions`, `catalog`
+and `recoveryScope`; its contract is `pilot.local-engineering-requirements.v2`.
+
+The historical v1 profile has exactly:
 
 ```json
 {
@@ -108,6 +154,25 @@ and all four worker runtimes. Derive it from the selected frozen application,
 review it as engineering policy, and retain it with the receipts. The unit test
 fixtures model contract shapes and real cryptography only; they are not retained
 runtime, scanner, browser, or recovery evidence.
+
+## Standalone and image source custody
+
+The app builder now emits `pilot.standalone-bundle.v2`. Before pruning its
+development corpus, it verifies every declared source in the build context,
+copies missing traced constituents from those exact bytes, and rejects any
+already-traced file whose bytes differ. The full bindings accompany the original
+catalog identities in the manifest. The image content probe independently reads
+every named source from the actual image and recomputes all 118 method digests;
+worker images use the same byte probe without requiring the app manifest.
+The workers' existing Dockerfiles already copy the complete `src` tree. Runtime
+execution continues using the same catalog and source digest algorithm.
+
+Adding the defensive source-file accessor changes `economic-source.ts` itself,
+so the 15 composite identities legitimately change. A new application freeze,
+inventory, images and receipts are required. Existing images from a previous
+freeze must not be relabelled or verified using an overlay of the new build
+tools. Application, producer and attester may still be separate clean worktrees
+when the exact resolver/source and receipt ownership checks agree.
 
 ## Schema compatibility
 

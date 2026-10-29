@@ -23,6 +23,12 @@ const FILES: Readonly<Record<string, readonly string[]>> = {
   "logistics.financial-reconciliation": [...COMMON, "src/logistics/operational-records.ts"],
 }
 
+/** Qualification tools use the same declared inputs as the worker digest.
+ * Return a copy so a verifier cannot mutate the runtime's source declaration. */
+export function economicCalculationSourceFiles(id: string): readonly string[] | null {
+  return Object.hasOwn(FILES, id) ? [...FILES[id]] : null
+}
+
 /** Calculation dependencies are fixed source paths, never request paths or code.
  * Runtime/interface identity is still separately bound by spec/image contracts. */
 export function economicCalculationDigest(repoRoot: string, id: string): string | null {

@@ -15,10 +15,12 @@ import { publishReleaseEvidence } from "./release-artifacts"
 import { parseStrictJson } from "./strict-json"
 import { validateCorridorReleaseCustody } from "./corridor-release-custody"
 import { validateAcquisitionReleaseCustody } from "./acquisition-release-custody"
+import { qualifyLocalEngineeringProfile, type LocalEngineeringProfileV2 } from "./local-release-catalog"
+import { readLocalReleaseBytes, readLocalReleaseJson } from "./local-release-input"
+export { readLocalReleaseBytes, readLocalReleaseJson } from "./local-release-input"
 
 const SHA = /^[a-f0-9]{64}$/
 const COMMIT = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/
-const MAX_JSON = 64 * 1024 * 1024
 
 const PRODUCER_FILES = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/owned-command.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts", "scripts/local-stack-rehearsal/image-alerts.ts", "scripts/local-stack-rehearsal/image-alert-client.mjs"]
 const APPLICATION_MODULES: Record<string, string> = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", corridorFixture: "tests/fixtures/corridor-workflow.ts", acquisitionControl: "src/pilot/acquisition-control.ts", acquisitionPlans: "src/pilot/acquisition-plans.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
@@ -30,12 +32,13 @@ type Row = Record<string, unknown>
 function equalJson(actual: unknown, expected: unknown, message?: string) { assert.equal(canonical(actual), canonical(expected), message) }
 export type CatalogExpectation = { id: string; version: string; sourceDigest: string; sourceFile: string; runtime: "node" | "python" | "rust" | "julia" }
 /** Requirements are caller policy, never inferred from a receipt's success flag. */
-export type LocalEngineeringProfile = {
+export type LocalEngineeringProfileV1 = {
   contract: "pilot.local-engineering-requirements.v1"
   catalog: CatalogExpectation[]
   catalogDefinitions: number
   recoveryScope: "synthetic-seed" | "actual-locked-workers"
 }
+export type LocalEngineeringProfile = LocalEngineeringProfileV1 | LocalEngineeringProfileV2
 export type LocalReleaseInputs = {
   lock: string; receipts: Record<Kind, string>; profile: string
   scanReports: Record<string, { vulnerability: string; sbom: string }>
@@ -68,25 +71,7 @@ function relative(value: unknown): string {
   assert.ok(!path.isAbsolute(file) && !file.includes("\\") && file.split("/").every(part => part && part !== "." && part !== ".."), "Unsafe retained file reference.")
   return file
 }
-/** Descriptor-bound read: reject links, redirection, shared inodes and oversized input. */
-export function readLocalReleaseBytes(file: string, maximum = MAX_JSON): Buffer {
-  const absolute = path.resolve(file)
-  assert.equal(fs.realpathSync(absolute), absolute, "Retained inputs must not redirect through symlinks.")
-  const descriptor = fs.openSync(absolute, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW)
-  try {
-    const before = fs.fstatSync(descriptor), named = fs.lstatSync(absolute)
-    assert.ok(before.isFile() && before.nlink === 1 && before.size > 0 && before.size <= maximum && before.dev === named.dev && before.ino === named.ino, "Input must be a bounded ordinary unshared file.")
-    const bytes = fs.readFileSync(descriptor), after = fs.fstatSync(descriptor), final = fs.lstatSync(absolute)
-    assert.ok(bytes.length === before.size && after.size === before.size && after.mtimeMs === before.mtimeMs && after.ctimeMs === before.ctimeMs && final.ino === before.ino && final.dev === before.dev && final.nlink === 1, "Input changed while retained.")
-    return bytes
-  } finally { fs.closeSync(descriptor) }
-}
-export function readLocalReleaseJson(file: string): unknown {
-  const bytes = readLocalReleaseBytes(file)
-  const value = new TextDecoder("utf-8", { fatal: true }).decode(bytes)
-  return parseStrictJson(value)
-}
-function validateProfile(value: unknown): LocalEngineeringProfile {
+function validateProfile(value: unknown): LocalEngineeringProfileV1 {
   const profile = object(value); keys(profile, ["contract", "catalog", "catalogDefinitions", "recoveryScope"])
   assert.equal(profile.contract, "pilot.local-engineering-requirements.v1")
   assert.ok(profile.recoveryScope === "synthetic-seed" || profile.recoveryScope === "actual-locked-workers", "Unknown recovery scope.")
@@ -99,7 +84,7 @@ function validateProfile(value: unknown): LocalEngineeringProfile {
     relative(row.sourceFile); seen.add(id); runtimes.add(row.runtime as string)
   }
   assert.equal(runtimes.size, 4, "Requirements must cover all four worker runtimes.")
-  return profile as LocalEngineeringProfile
+  return profile as LocalEngineeringProfileV1
 }
 function fresh(value: unknown, now: number, maximumAge = 24 * 3600_000) {
   const time = Date.parse(text(value))
@@ -189,16 +174,20 @@ export function buildLocalReleaseManifest(roots: LocalReleaseRoots, rawInputs: L
   keys(object(inputs.receipts), KINDS)
   const lock = validateCompleteReleaseLock(read("evidence", rawInputs.lock)), lockDigest = files.at(-1)!.sha256
   assert.equal(lock.source.commit, application.commit, "Image lock must bind the frozen application checkout.")
-  const profile = validateProfile(read("evidence", rawInputs.profile))
+  const rawProfile = read("evidence", rawInputs.profile)
+  const v2 = object(rawProfile).contract === "pilot.local-engineering-requirements.v2"
+    ? qualifyLocalEngineeringProfile(rawProfile, application.root, attester.root) : null
+  const profile = v2?.profile ?? validateProfile(rawProfile)
   // Preserve exact expected method source bytes, including multiple definitions
   // from one source. Requirements still describe a declared engineering scope.
-  for (const item of profile.catalog) {
+  for (const item of v2 ? [] : profile.catalog) {
     const file = relative(item.sourceFile), id = `application:${file}`
     if (seen.has(id)) { assert.equal(files.find(ref => ref.space === "application" && ref.file === file)?.sha256, item.sourceDigest); continue }
     const bytes = readLocalReleaseBytes(path.join(application.root, file))
     assert.equal(hash(bytes), item.sourceDigest, "Expected method source differs from frozen application bytes.")
     seen.add(id); retain({ space: "application", file, sha256: item.sourceDigest, bytes: bytes.length })
   }
+  for (const input of v2?.files ?? []) { seen.add(`application:${input.file}`); retain({ space: "application", ...input }) }
   for (const [file, digest] of Object.entries(lock.configuration.files)) {
     const bytes = readLocalReleaseBytes(path.join(application.root, relative(file)), 4 * 1024 * 1024)
     assert.equal(hash(bytes), digest, "Configuration differs from the image lock.")

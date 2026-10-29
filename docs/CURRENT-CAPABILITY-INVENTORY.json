@@ -21,7 +21,7 @@
     },
     {
       "path": "platform/industrial-data-platform/src/scaling/economic-source.ts",
-      "sha256": "f25ec25e49cdabf6bcc56447993aa61824643d614fa47892a349aabf8ed30101"
+      "sha256": "a43ab5b6b33d2f25b11c8f5d21a65f49ee8515b64fa30832fae8e987d64c3d50"
     },
     {
       "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
@@ -2159,7 +2159,7 @@
       "capabilityId": "logistics.action-reconciliation",
       "runtime": "node",
       "entrypoint": "src/logistics/action-reconciliation.ts",
-      "sourceDigest": "3c3f98d4f7c45087de080e2e7d1212fb7592b6c9cd9e7c591b0f7e5ec9c96d2d"
+      "sourceDigest": "f6b8c8146e75b8ba07acd7019b8bb958e7caefaf1d3d60145118a51c6a4bcda5"
     },
     {
       "id": "logistics.economic-scenario:node",
@@ -2167,7 +2167,7 @@
       "capabilityId": "logistics.economic-scenario",
       "runtime": "node",
       "entrypoint": "src/logistics/economic-scenario.ts",
-      "sourceDigest": "bad32ee74e6dd132fd6570de20da3b27258db6552e82cca09579e1ce75177b2d"
+      "sourceDigest": "f0e8563661c9bb1db9d4b1963c550e5412f70d849dfa8f67461b56102f880f71"
     },
     {
       "id": "logistics.equipment-review:node",
@@ -2175,7 +2175,7 @@
       "capabilityId": "logistics.equipment-review",
       "runtime": "node",
       "entrypoint": "src/logistics/equipment-review.ts",
-      "sourceDigest": "2b6ddc7559c77c9f7ca3e7d8e626e84829936b3ee4e442595dd505d2b8fbed8f"
+      "sourceDigest": "0761a3d08f091fd37d6e9609819dc298584bdd5201b9f2f7c5cf46ca0f1d77a3"
     },
     {
       "id": "logistics.eta-window:node",
@@ -2191,7 +2191,7 @@
       "capabilityId": "logistics.financial-reconciliation",
       "runtime": "node",
       "entrypoint": "src/logistics/operational-records.ts",
-      "sourceDigest": "ee8d730bc2e7f1f17b616f602c90c3968cfa3fd64332c36f73ebcae17b09ff48"
+      "sourceDigest": "1ff98fc86108f6af3f05f09654b1e58a7eaf9f48e46f69df8a67a2e46894f4cc"
     },
     {
       "id": "logistics.geofence-transitions:node",
@@ -2207,7 +2207,7 @@
       "capabilityId": "logistics.material-genealogy",
       "runtime": "node",
       "entrypoint": "src/logistics/material-genealogy.ts",
-      "sourceDigest": "98c7dec660c2edc570afd267e769ec5d499d8cbeda6ae43a1bfbbab3c3ec1d4d"
+      "sourceDigest": "79b7302a8570905a7fc43cae52dd176c19bde77eee3c82e1ccb045a722d162a6"
     },
     {
       "id": "logistics.molding-readiness:node",
@@ -2231,7 +2231,7 @@
       "capabilityId": "logistics.oversize-dossier",
       "runtime": "node",
       "entrypoint": "src/logistics/oversize-dossier.ts",
-      "sourceDigest": "c42351f1de334f6f2bd57462526343e3a13edb0512e6017690ab49461cbd1967"
+      "sourceDigest": "d33ee4f6d894d812d4935e33867ff001973772ad5bc9814a3bb7e1687e9cf18b"
     },
     {
       "id": "logistics.physical-economy:node",
@@ -2239,7 +2239,7 @@
       "capabilityId": "logistics.physical-economy",
       "runtime": "node",
       "entrypoint": "src/logistics/physical-economy.ts",
-      "sourceDigest": "4faf3e7bedc54202cda46eec20c9ee747e8643fbb70ef75583376c97582957d8"
+      "sourceDigest": "2401a7bdd89d44535d399349f175076abfe8d54d9ec748b99b94b841f63518e9"
     },
     {
       "id": "logistics.polymer-transfer:node",
@@ -2247,7 +2247,7 @@
       "capabilityId": "logistics.polymer-transfer",
       "runtime": "node",
       "entrypoint": "src/logistics/polymer-transfer.ts",
-      "sourceDigest": "8af967a3cf858f2955af9800074d5c916a18446c338f09fb9f3854e34a6eeebb"
+      "sourceDigest": "6d1eddf649cb27b34dbe3889151661a98e4cef16d25e32c0b0ab5fe1fcd4c173"
     },
     {
       "id": "logistics.resin-shipment-assessment:node",
@@ -2271,7 +2271,7 @@
       "capabilityId": "logistics.shipment-exception-evaluation",
       "runtime": "node",
       "entrypoint": "src/logistics/shipment-exception-evaluation.ts",
-      "sourceDigest": "6e454bc192b2d434a99e616396b907887abb7aa6b8df05eeca84b0893eccf228"
+      "sourceDigest": "82abcc6dab79551f15231d968a16e505fc84455fbafb0e5f0124debcca062f6a"
     },
     {
       "id": "logistics.shipment-exception:node",
@@ -2279,7 +2279,7 @@
       "capabilityId": "logistics.shipment-exception",
       "runtime": "node",
       "entrypoint": "src/logistics/shipment-exception.ts",
-      "sourceDigest": "2b7b96c07be8e60bd1953b342a2c6be549db34ebae915419dd48b14d5f6c8940"
+      "sourceDigest": "62920319e530188feed7d7d022b7deef3acaee291911be52597c9dc98e167b25"
     },
     {
       "id": "logistics.shipment-state:node",
@@ -2287,7 +2287,7 @@
       "capabilityId": "logistics.shipment-state",
       "runtime": "node",
       "entrypoint": "src/logistics/operational-records.ts",
-      "sourceDigest": "ee8d730bc2e7f1f17b616f602c90c3968cfa3fd64332c36f73ebcae17b09ff48"
+      "sourceDigest": "1ff98fc86108f6af3f05f09654b1e58a7eaf9f48e46f69df8a67a2e46894f4cc"
     },
     {
       "id": "logistics.supplier-dossier:node",
@@ -2295,7 +2295,7 @@
       "capabilityId": "logistics.supplier-dossier",
       "runtime": "node",
       "entrypoint": "src/logistics/supplier-dossier.ts",
-      "sourceDigest": "2934453205747e75b3b5d3c182a1bfc29109890fbb452ee68e12a1dc13035f9f"
+      "sourceDigest": "c0a24e73369fe09738a44766db65944a55c2819af4453cd76ab17afed5aa2c04"
     },
     {
       "id": "logistics.supply-chain-risk:node",
@@ -2367,7 +2367,7 @@
       "capabilityId": "measurement.calibrated-window",
       "runtime": "node",
       "entrypoint": "src/scientific/calibrated-window.ts",
-      "sourceDigest": "96c38b84aceeba21c21f4864297038fbec6482a779788ba952ceb2124bbfeb16"
+      "sourceDigest": "3e8c633847485e06d440d149cf9b475a41b098489d230eaa207c253a25e9e3ec"
     },
     {
       "id": "measurement.calibration-affine:node",
@@ -2535,7 +2535,7 @@
       "capabilityId": "simulation.finite-game",
       "runtime": "node",
       "entrypoint": "src/logistics/finite-game.ts",
-      "sourceDigest": "d877e81accf93370a8e1cd1b65f46150a550d9def8aaa68bf77fa0c2b6942c1f"
+      "sourceDigest": "ca300175bf8688f185e8ccf9829204616b6f11777b179e77a1871ffdfa63cc5b"
     },
     {
       "id": "simulation.oscillator:node",
@@ -2551,7 +2551,7 @@
       "capabilityId": "simulation.policy-replay",
       "runtime": "node",
       "entrypoint": "src/logistics/policy-replay.ts",
-      "sourceDigest": "a433cac0fea94bf19803c67a2d9f6f31ebf1eff2dd24d71cb5930f2e031ddf2a"
+      "sourceDigest": "845086b013afe7fc27b9340b904365a3c93039745fea5778f2b900d7b20c28f0"
     },
     {
       "id": "simulation.ship-step:node",
@@ -2695,5 +2695,5 @@
     "Source digests retain their declared entrypoint/dependency scope; this inventory is not a full build SBOM.",
     "Admission, independent validation, commercial rights, field performance and physical action remain separate decisions."
   ],
-  "inventoryDigest": "e7f116b0a2b10556324109e408a8ea756c9382f9c1f8f109819e122e7e9e30ce"
+  "inventoryDigest": "e5476b02e58d36c4b9c1d15ce08566b5d00ce3e8063dd3960ce064246687347c"
 }
