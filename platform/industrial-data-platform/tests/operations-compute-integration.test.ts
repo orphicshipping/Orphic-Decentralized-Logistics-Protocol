@@ -48,7 +48,7 @@ test("source corroboration remains a bounded governed artifact with explicit sou
   assert.throws(() => executeOperationsTransformation("evidence.source-corroboration", request, "foreign-tenant"), /tenant/)
   const catalog = capabilityCatalog(scalingTransformationCatalog(repoRoot)), definition = catalog.definitions.find(value => value.id === "evidence.source-corroboration")!
   assert.equal(definition.bundle, "shared-infrastructure")
-  assert.equal(definition.capabilitySubmission, "REJECT_UNRESOLVED_PROFILE", "This legacy bounded adapter does not invent a capability semantic profile.")
+  assert.equal(definition.capabilitySubmission, "PINNED_METHOD_CONVENTIONS_ONLY", "The source-specific adapter binds retained conventions without granting source or physical qualification.")
   assert.equal(setup.spec.runtime, "node"); assert.equal(setup.spec.resources.gpuCount, 0)
 })
 

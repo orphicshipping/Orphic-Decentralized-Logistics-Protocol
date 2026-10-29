@@ -1,6 +1,7 @@
 import { canonical, FoundationError, hashCanonical } from "../foundation/canonical"
 import { registerTransformation, type RegisteredTransformation, type TransformationSpec } from "../scaling/contracts"
 import { capabilityProfile, capabilityCore } from "./profiles"
+import { assertLegacyProfileCompatible } from "./legacy-profiles"
 
 export const CAPABILITY_DEFINITION_VERSION = "capability.definition.v1" as const
 export const CAPABILITY_JOB_CONTRACT = "capability.job.v1" as const
@@ -43,6 +44,7 @@ export function capabilityDefinition(input: TransformationSpec) {
   // Catalog callers hold source declarations while workers hold registered
   // declarations. Hash the registry's canonical form at both boundaries.
   const spec = registeredCapabilitySpec(input)
+  assertLegacyProfileCompatible(spec)
   const profile = capabilityProfile(spec.id)
   const core = capabilityCore(spec.id)
   const supported = profile !== null
@@ -135,6 +137,6 @@ export function capabilityCatalog(specs: readonly TransformationSpec[]) {
     }),
     executionSurface: "/api/pilot/compute", resultSurface: "/api/pilot/compute?jobId=...&include=result",
     limitations: ["Catalog presence and source tests do not establish source rights, deployed runtime availability, independent validation, domain qualification or admission.",
-      "Explicit profiles accept abstract covariance, STAC metadata retention, abstract 2D AABB, sampled 1D corridor, bounded economic scenarios, shipment/financial claims, exception evaluation, industrial evidence, action reconciliation and calibrated windows. Other semantic adapters remain unresolved; existing legacy submissions remain supported."],
+      "Explicit native and declared profiles coexist with an individually reviewed method-convention registry. Each registry entry pins exact schemas, owner, units, frame/time limits and retained convention fields; unknown methods remain refused. Existing legacy submissions remain supported. Engineering adapter coverage does not establish independent numerical, domain or field qualification."],
   }
 }

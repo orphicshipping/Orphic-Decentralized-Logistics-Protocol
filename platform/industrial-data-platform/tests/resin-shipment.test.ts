@@ -31,7 +31,7 @@ test("resin shipment assessment is available through the existing governed metho
   const catalog = capabilityCatalog(scalingTransformationCatalog(process.cwd()))
   const definition = catalog.definitions.find(item => item.id === operation)!
   assert.equal(definition.bundle, "logistics")
-  assert.equal(definition.capabilitySubmission, "REJECT_UNRESOLVED_PROFILE")
+  assert.equal(definition.capabilitySubmission, "PINNED_METHOD_CONVENTIONS_ONLY")
 })
 
 test("four-to-six-day port delay is an interval with explicit stock and process exposure", () => {

@@ -1,6 +1,7 @@
 import { canonical, FoundationError } from "../foundation/canonical"
 import { prepareCatalogInput } from "../pilot/catalog-request-profile"
 import { documentedCapabilityProfile, parseDocumentedSemantics, type DocumentedCapabilitySemantics } from "./documented-profiles"
+import { legacyCapabilityProfile, parseLegacySemantics, type LegacyCapabilitySemantics } from "./legacy-profiles"
 
 export type CovarianceSemantics = {
   scope: "ABSTRACT_LINEAR_ALGEBRA"
@@ -47,7 +48,7 @@ export type OperationalClaimSemantics = {
   unit: "UTC-ISO8601-ms" | "CAD-cent" | "USD-cent"
   time: "CANONICAL_UTC_AS_OF_CLAIMS"
 }
-export type CapabilitySemantics = CovarianceSemantics | StacMetadataSemantics | AbstractAabbSemantics | SampledCorridorSemantics | EconomicSemantics | OperationalClaimSemantics | DocumentedCapabilitySemantics
+export type CapabilitySemantics = CovarianceSemantics | StacMetadataSemantics | AbstractAabbSemantics | SampledCorridorSemantics | EconomicSemantics | OperationalClaimSemantics | DocumentedCapabilitySemantics | LegacyCapabilitySemantics
 
 export const NATIVE_TRANSFORMATION_IDS = ["adapter.stac.pydantic", "spatial.rtree", "projection.corridor-delay.julia"] as const
 export type NativeTransformationId = typeof NATIVE_TRANSFORMATION_IDS[number]
@@ -130,11 +131,13 @@ export function capabilityProfile(id: string) {
     limits: ["2..256 represented samples, 1..256 targets and 10..4096 seeded ensemble members; interpolation only within at least 2 present distinct observed positions.", "Missing sample values remain missing and outside-support targets remain missing. At least one target must lie within present support."],
     uncertainty: "Explicit dimensionless sample uncertainty drives the existing seeded ensemble; unknown uncertainty cannot become zero. Model calibration and field accuracy remain unresolved.",
   } as const
-  return null
+  return legacyCapabilityProfile(id)
 }
 
 export function parseCapabilitySemantics(value: unknown): CapabilitySemantics {
   const semantics = record(value)
+  const legacy = parseLegacySemantics(semantics)
+  if (legacy) return legacy
   const documented = parseDocumentedSemantics(semantics)
   if (documented) return documented
   if (semantics.scope === "DECLARED_SHIPMENT_EVENTS" || semantics.scope === "DECLARED_FINANCIAL_CLAIMS") {
