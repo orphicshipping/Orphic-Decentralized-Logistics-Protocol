@@ -111,6 +111,19 @@ function byRole(value: unknown, roles: readonly string[], field: string): Map<st
   return result
 }
 function trueFields(row: Row, fields: string[]) { for (const field of fields) assert.equal(row[field], true, `Required check was not reached: ${field}.`) }
+function juliaRuntimePackage(value: unknown) {
+  const bundle = object(value)
+  keys(bundle, ["contract", "sourceImage", "dockerfileFrontend", "retainedEntries", "retainedLicenses", "omittedTrees", "runtimeBytesAndLicensesVerified"])
+  // Independent receipt policy: keep build-script imports out of the attester.
+  assert.equal(bundle.contract, "pilot.julia-runtime-package.v1", "Unsupported Julia packaging contract.")
+  assert.equal(bundle.sourceImage, "julia:1.13.2-trixie@sha256:76f69113719a53d3b5b4fc57fb33e6a112b28ab81b7bdcdb7af1dd7fbfa73f0e", "Julia packaging source differs from the reviewed runtime.")
+  assert.equal(bundle.dockerfileFrontend, "docker/dockerfile:1.19.0@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6", "Julia packaging frontend differs from the reviewed toolchain.")
+  equalJson(array(bundle.omittedTrees, 4), ["share/julia/base/JuliaSyntax/docs", "share/julia/stdlib/v1.13/Tar/test", "share/julia/test", "packages/PrecompileTools/QUxvR/docs"], "Julia packaging omissions differ from the four reviewed whole trees.")
+  // The packager bounds each of the vendor and depot inventories at 30,000.
+  assert.ok(Number.isSafeInteger(bundle.retainedEntries) && Number(bundle.retainedEntries) > 0 && Number(bundle.retainedEntries) <= 60_000, "Invalid Julia retained-entry count.")
+  assert.ok(Number.isSafeInteger(bundle.retainedLicenses) && Number(bundle.retainedLicenses) > 0 && Number(bundle.retainedLicenses) <= Number(bundle.retainedEntries), "Invalid Julia retained-license count.")
+  assert.equal(bundle.runtimeBytesAndLicensesVerified, true, "Julia runtime bytes and license verification was not reached.")
+}
 function content(value: unknown, lock: CompleteReleaseLock, profile: LocalEngineeringProfile, now: number) {
   const receipt = passed(value, "pilot.image-content.v1", lock, now), rows = byRole(receipt.images, RELEASE_IMAGE_NAMES, "name")
   for (const role of RELEASE_IMAGE_NAMES) {
@@ -133,6 +146,7 @@ function content(value: unknown, lock: CompleteReleaseLock, profile: LocalEngine
         const binding = object(row.sourceBindings); assert.equal(binding.exactSourceBytes, true); assert.equal(binding.result, "passed")
         assert.equal(binding.catalogMethods, profile.catalog.filter(item => role === "app" || item.runtime === role).length)
         if (role !== "app") { assert.equal(row.kernelUidReadable, 10002); const guardian = object(row.processGuardian); assert.equal(guardian.sourceBound, true); assert.equal(guardian.nativeProbe, "passed") }
+        if (role === "julia") juliaRuntimePackage(row.juliaRuntimeBundle)
       }
     }
   }

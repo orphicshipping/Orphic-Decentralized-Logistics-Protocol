@@ -15,6 +15,7 @@ import { CORRIDOR_STEPS } from "../src/pilot/corridor-workflow"
 import { corridorReleaseFixture } from "./fixtures/corridor-release"
 import { acquisitionReleaseFixture } from "./fixtures/acquisition-release"
 import { alertRecoveryFixture } from "./fixtures/alert-recovery"
+import { JULIA_DEPOT_OMISSIONS, JULIA_DOCKERFILE_FRONTEND, JULIA_RUNTIME_SOURCE, JULIA_VENDOR_OMISSIONS } from "../scripts/julia-runtime-package.mjs"
 
 const sha = (value: string) => createHash("sha256").update(value).digest("hex")
 const now = new Date("2026-10-28T12:00:00.000Z")
@@ -57,7 +58,8 @@ function fixture(distinctCounts = false) {
     if (role === "gateway") return { ...row, gateway: { contract: "orphic/oauth2-proxy-image-content/v1", imageId: row.image, result: "passed", binarySha256: sha("x"), sourceManifestSha256: sha("x"), buildManifestSha256: sha("x"), cleanup: { verificationContainersRemoved: true, temporaryDirectoryRemoved: true } } }
     if (["object", "metrics", "postgres"].includes(role)) return { ...row, runtime: { contract: "orphic.auxiliary-runtime-image.v1", role, imageId: row.image, result: "passed", sourceProvenanceSha256: sha("x"), cleanup: { ownedContainersRemoved: true, privateDirectoryRemoved: true } } }
     if (role === "redis") return { ...row, version: "Redis server v=7.4.12 unit", sourceReference: lock.artifacts.redis.registryReference }
-    return { ...row, forbiddenPathsAbsent: true, requiredFiles: ["unit"], topLevelDigest: sha("unit"), runtimePackageManagersAbsent: true, runtimeShellAbsent: true, sourceBindings: { exactSourceBytes: true, result: "passed", catalogMethods: profile.catalog.filter(item => role === "app" || item.runtime === role).length }, kernelUidReadable: 10002, processGuardian: { sourceBound: true, nativeProbe: "passed" } }
+    return { ...row, forbiddenPathsAbsent: true, requiredFiles: ["unit"], topLevelDigest: sha("unit"), runtimePackageManagersAbsent: true, runtimeShellAbsent: true, sourceBindings: { exactSourceBytes: true, result: "passed", catalogMethods: profile.catalog.filter(item => role === "app" || item.runtime === role).length }, kernelUidReadable: 10002, processGuardian: { sourceBound: true, nativeProbe: "passed" },
+      ...(role === "julia" ? { juliaRuntimeBundle: { contract: "pilot.julia-runtime-package.v1", sourceImage: JULIA_RUNTIME_SOURCE, dockerfileFrontend: JULIA_DOCKERFILE_FRONTEND, retainedEntries: 24, retainedLicenses: 4, omittedTrees: [...JULIA_VENDOR_OMISSIONS, ...JULIA_DEPOT_OMISSIONS], runtimeBytesAndLicensesVerified: true } } : {}) }
   }) }
   const runtime = { ...base, contract: "pilot.multi-runtime-image-rehearsal.v1", admission: "UNADMITTED", controls: { network: "none", readOnly: true, noNewPrivileges: true, capabilitiesDropped: "ALL", uid: 10002, supervisorUid: 10001 }, runtimes: (["node", "python", "rust", "julia"] as const).map(role => ({ contract: "pilot.runtime-image-rehearsal.v2", image: lock.images[role], runtime: role, result: "passed", admission: "UNADMITTED", authoritative: false, network: "none", transformationCount: profile.catalog.filter(item => item.runtime === role).length, transformations: profile.catalog.filter(item => item.runtime === role).map(item => ({ transformation: { id: item.id, version: item.version, sourceDigest: item.sourceDigest }, result: "passed", outputDigest: sha("unit") })) })) }
   const job = { contract: "orphic.local-stack-storage-proof.v1", tenantId: "unit-tenant", jobId: "unit-first", attempt: 1, state: "succeeded", imageDigest: lock.images.node, authenticatedDecryption: true, admission: "UNADMITTED", outboxPublications: 1, journalPublications: 1, outputDigest: sha("unit") }
@@ -82,6 +84,54 @@ function cleanup(value: ReturnType<typeof fixture>) { fs.rmSync(value.root, { re
 
 test("real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope", () => {
   const f = fixture(); try { f.seal(); const manifest = f.verify(); assert.equal(manifest.authority, "local-engineering-only"); assert.equal(manifest.productionAuthorized, false); assert.equal(manifest.physicalActionAuthorized, false); assert.equal(manifest.admission, "UNADMITTED"); assert.equal(manifest.profile.recoveryScope, "synthetic-seed"); assert.ok(manifest.files.length > 30) } finally { cleanup(f) }
+})
+
+const juliaBundleAttacks: Array<[string, (bundle: Record<string, unknown>) => unknown]> = [
+  ["missing bundle", () => undefined], ["null bundle", () => null], ["array bundle", () => []],
+  ["wrong contract", value => ({ ...value, contract: "pilot.julia-runtime-package.v2" })],
+  ["wrong source", value => ({ ...value, sourceImage: "julia:1.13.2-trixie" })],
+  ["wrong frontend", value => ({ ...value, dockerfileFrontend: "docker/dockerfile:1.19.0" })],
+  ["missing omissions", value => ({ ...value, omittedTrees: undefined })],
+  ["partial omissions", value => ({ ...value, omittedTrees: (value.omittedTrees as string[]).slice(1) })],
+  ["expanded omissions", value => ({ ...value, omittedTrees: [...value.omittedTrees as string[], "lib"] })],
+  ["widened tree", value => ({ ...value, omittedTrees: ["share/julia", ...(value.omittedTrees as string[]).slice(1)] })],
+  ["individual manifest exclusion", value => ({ ...value, omittedTrees: ["share/julia/base/JuliaSyntax/docs/Manifest.toml", ...(value.omittedTrees as string[]).slice(1)] })],
+  ["duplicate tree", value => ({ ...value, omittedTrees: Array(4).fill("share/julia/test") })],
+  ["unreached verification", value => ({ ...value, runtimeBytesAndLicensesVerified: false })],
+  ["truthy verification", value => ({ ...value, runtimeBytesAndLicensesVerified: "true" })],
+  ["extra approval claim", value => ({ ...value, productionAuthorized: true })],
+  ...[undefined, 0, -1, 0.5, "24", 60_001, Number.MAX_SAFE_INTEGER + 1].map(count => [
+    `invalid entry count ${String(count)}`, (value: Record<string, unknown>) => ({ ...value, retainedEntries: count }),
+  ] as [string, (bundle: Record<string, unknown>) => unknown]),
+  ...[undefined, 0, -1, 0.5, "4", 25, 60_001].map(count => [
+    `invalid license count ${String(count)}`, (value: Record<string, unknown>) => ({ ...value, retainedLicenses: count }),
+  ] as [string, (bundle: Record<string, unknown>) => unknown]),
+]
+for (const [name, attack] of juliaBundleAttacks) test(`Julia packaging ${name} cannot receive a release seal`, () => {
+  const f = fixture()
+  try {
+    f.mutate("content.json", value => {
+      const row = value.images.find((image: { name: string }) => image.name === "julia")
+      row.juliaRuntimeBundle = attack(row.juliaRuntimeBundle)
+    })
+    assert.throws(f.seal, name)
+    assert.equal(fs.existsSync(f.output), false, "Invalid Julia evidence must fail before signature publication.")
+  } finally { cleanup(f) }
+})
+
+test("a valid signature and refreshed content digest cannot bypass Julia packaging validation", () => {
+  const f = fixture()
+  try {
+    f.seal()
+    f.mutate("content.json", value => { value.images.find((row: { name: string }) => row.name === "julia").juliaRuntimeBundle.runtimeBytesAndLicensesVerified = false })
+    const bytes = fs.readFileSync(path.join(f.roots.evidenceRoot, f.inputs.receipts.content))
+    f.mutate("signed.json", value => {
+      const reference = value.manifest.files.find((row: { space: string; file: string }) => row.space === "evidence" && row.file === f.inputs.receipts.content)
+      reference.sha256 = createHash("sha256").update(bytes).digest("hex"); reference.bytes = bytes.length
+      value.signature = sign(null, Buffer.from(canonical(value.manifest)), fs.readFileSync(f.privateKey)).toString("base64")
+    })
+    assert.throws(f.verify, /Julia runtime bytes and license verification was not reached/)
+  } finally { cleanup(f) }
 })
 
 test("signature, document bytes, missing files and caller trust anchors fail closed", () => {
