@@ -12,14 +12,15 @@ export const CAPABILITY_BUNDLES = [
   { id: "acquisition", adapters: ["src/pilot/acquisition-broker.ts", "python/stac_observation.py"], referenceFixtures: ["tests/acquisition-capture.test.ts", "tests/capability-native.test.ts"], runtimeBuild: ["python/requirements.txt", "package-lock.json"] },
   { id: "spatial-foundation", adapters: ["src/decision/native-bridge.ts", "src/pilot/catalog-request-profile.ts"], referenceFixtures: ["tests/spatial.test.ts", "tests/capability-native.test.ts"], runtimeBuild: ["rust/spatial-index/Cargo.lock", "package-lock.json"] },
   { id: "analysis", adapters: ["src/capabilities/submission.ts", "src/pilot/operations-compute.ts", "src/pilot/julia-covariance.ts"], referenceFixtures: ["tests/covariance-scale.test.ts", "tests/capability-platform.test.ts", "tests/covariance-interchange.test.ts"], runtimeBuild: ["package-lock.json", "julia/covariance/Project.toml", "julia/covariance/Manifest.toml"] },
-  { id: "simulation-design", adapters: ["src/pilot/operations-compute.ts"], referenceFixtures: ["tests/governed-runtime-integration.test.ts", "tests/capability-native.test.ts"], runtimeBuild: ["julia/Project.toml", "julia/Manifest.toml", "package-lock.json"] },
-  { id: "logistics", adapters: ["src/pilot/operations-compute.ts"], referenceFixtures: ["tests/vehicle-routing.test.ts"], runtimeBuild: ["package-lock.json"] },
+  { id: "simulation-design", adapters: ["src/pilot/operations-compute.ts", "src/logistics/finite-game-validation.ts"], referenceFixtures: ["tests/governed-runtime-integration.test.ts", "tests/capability-native.test.ts", "tests/economic-scenarios.test.ts"], runtimeBuild: ["julia/Project.toml", "julia/Manifest.toml", "package-lock.json"] },
+  { id: "logistics", adapters: ["src/pilot/operations-compute.ts", "src/logistics/operational-records.ts"], referenceFixtures: ["tests/vehicle-routing.test.ts", "tests/economic-scenarios.test.ts"], runtimeBuild: ["package-lock.json"] },
   { id: "presentation", adapters: ["src/pilot/surface-read.ts", "src/components/workbench-shell.tsx"], referenceFixtures: ["tests/workbench-coverage.test.ts"], runtimeBuild: ["package-lock.json"] },
   { id: "shared-infrastructure", adapters: ["src/pilot/governed-write.ts", "src/scaling/worker.ts"], referenceFixtures: ["tests/scaling.test.ts"], runtimeBuild: ["package-lock.json", "deploy/pilot/compose.yml"] },
 ] as const
 export type CapabilityBundleId = typeof CAPABILITY_BUNDLES[number]["id"]
 
 const OWNERS: Readonly<Record<string, CapabilityBundleId>> = {
+  "src/logistics/finite-game.ts": "simulation-design", "src/logistics/policy-replay.ts": "simulation-design",
   "src/logistics/source-corroboration.ts": "shared-infrastructure",
   "src/scientific/acquisition-extractors.ts": "acquisition", "src/pilot/acquisition-plans.ts": "acquisition",
   "src/scientific/acquisition-bridge.ts": "acquisition", "python/stac_observation.py": "acquisition",
@@ -134,6 +135,6 @@ export function capabilityCatalog(specs: readonly TransformationSpec[]) {
     }),
     executionSurface: "/api/pilot/compute", resultSurface: "/api/pilot/compute?jobId=...&include=result",
     limitations: ["Catalog presence and source tests do not establish source rights, deployed runtime availability, independent validation, domain qualification or admission.",
-      "Four explicit profiles accept capability.job.v1: abstract covariance, STAC metadata retention, abstract 2D AABB and sampled 1D corridor. Other 95 semantic adapters remain unresolved; existing legacy submissions remain supported."],
+      "Explicit profiles accept abstract covariance, STAC metadata retention, abstract 2D AABB, sampled 1D corridor, bounded economic scenarios and retained shipment/financial claims. Other semantic adapters remain unresolved; existing legacy submissions remain supported."],
   }
 }

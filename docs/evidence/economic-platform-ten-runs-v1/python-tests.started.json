@@ -1,0 +1,16 @@
+{
+  "phase": "python-tests",
+  "startedAt": "2026-10-29T03:45:09.676Z",
+  "sourceCommit": "fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0",
+  "program": "python3",
+  "args": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "python/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "platform/industrial-data-platform"
+}

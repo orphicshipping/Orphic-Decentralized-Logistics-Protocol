@@ -29,11 +29,11 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
   assert.equal(c.contract, "orphic.unified-host-case.v1"); assert.equal(c.result, "passed"); assert.equal(c.backendNode, "v22.23.4");
   assert.match(c.nonce, /^[a-f0-9-]{36}$/); assert.deepEqual([...c.runtimeCoverage].sort(), runtimes);
   assert.deepEqual(c.catalog, { definitions: expected.definitions, bindings: expected.bindings, bundles: 7 });
-  assert.equal(c.successfulJobs, 11); assert.equal(c.preexistingBrowserJobCount, 1); assert.equal(c.retriedJobs, 0); assert.equal(c.failedJobs, 0); assert.equal(c.skippedWorkers, 0);
-  assert.equal(c.jobs.length, 10); assert.equal(c.allJobIds.length, 11); assert.equal(new Set(c.allJobIds).size, 11);
-  assert.equal(new Set(c.jobs.map((job: Witness) => job.jobId)).size, 10);
+  assert.equal(c.successfulJobs, 16); assert.equal(c.preexistingBrowserJobCount, 1); assert.equal(c.retriedJobs, 0); assert.equal(c.failedJobs, 0); assert.equal(c.skippedWorkers, 0);
+  assert.equal(c.jobs.length, 15); assert.equal(c.allJobIds.length, 16); assert.equal(new Set(c.allJobIds).size, 16);
+  assert.equal(new Set(c.jobs.map((job: Witness) => job.jobId)).size, 15);
   const observed: Record<string, number> = {};
-  const runtimeByMethod: Record<string, string> = { "adapter.stac.pydantic": "python", "spatial.rtree": "rust", "projection.corridor-delay.julia": "julia", "uncertainty.covariance-propagate": "node", "uncertainty.covariance-propagate.julia": "julia", "logistics.molding-readiness": "node", "routing.vehicle-routing": "node" };
+  const runtimeByMethod: Record<string, string> = { "adapter.stac.pydantic": "python", "spatial.rtree": "rust", "projection.corridor-delay.julia": "julia", "uncertainty.covariance-propagate": "node", "uncertainty.covariance-propagate.julia": "julia", "logistics.molding-readiness": "node", "routing.vehicle-routing": "node", "simulation.finite-game": "node", "simulation.policy-replay": "node", "logistics.economic-scenario": "node", "logistics.shipment-state": "node", "logistics.financial-reconciliation": "node" };
   for (const job of c.jobs) {
     assert.ok(c.allJobIds.includes(job.jobId)); assert.equal(job.attempts, 1); assert.equal(job.admission, "UNADMITTED");
     assert.match(job.inputDigest, /^[a-f0-9]{64}$/); assert.match(job.outputDigest, /^[a-f0-9]{64}$/); assert.match(job.resultDigest, /^[a-f0-9]{64}$/);
@@ -42,13 +42,13 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
     observed[job.method] = (observed[job.method] ?? 0) + 1;
   }
   assert.deepEqual(observed, { "adapter.stac.pydantic": 1, "spatial.rtree": 2, "projection.corridor-delay.julia": 2, "uncertainty.covariance-propagate": 1,
-    "uncertainty.covariance-propagate.julia": 1, "logistics.molding-readiness": 1, "routing.vehicle-routing": 2 });
+    "uncertainty.covariance-propagate.julia": 1, "logistics.molding-readiness": 1, "routing.vehicle-routing": 2, "simulation.finite-game": 1, "simulation.policy-replay": 1, "logistics.economic-scenario": 1, "logistics.shipment-state": 1, "logistics.financial-reconciliation": 1 });
   assert.equal(c.covariance.exactReceiptEquality, true); assert.notEqual(c.covariance.nodeJob, c.covariance.juliaJob);
   assert.ok(c.allJobIds.includes(c.covariance.nodeJob) && c.allJobIds.includes(c.covariance.juliaJob));
   assert.deepEqual(c.covariance.independentRationalMatrix, [[.5, -3 / 64], [-3 / 64, 137 / 64]]);
   assert.equal(c.corridor.state, "succeeded"); assert.equal(c.corridor.completedStages, 4); assert.equal(c.corridor.operatorPreviewedControls, 6); assert.equal(c.corridor.missingMappingHeldBeforeDispatch, true); assert.equal(c.corridor.previousSuccessPreserved, true);
   assert.equal(receipt.requests.filter((request: Witness) => request.path === "/api/pilot/workflows" && request.method === "POST" && request.status === 200).length, 6);
-  assert.equal(c.publication.events, 11); assert.equal(c.publication.uniqueJobs, 11); assert.equal(c.publication.chainVerified, true);
+  assert.equal(c.publication.events, 16); assert.equal(c.publication.uniqueJobs, 16); assert.equal(c.publication.chainVerified, true);
   assert.match(c.publication.journalDigest, /^[a-f0-9]{64}$/);
   assert.equal(c.cleanup.ownedProcessesQuiesced, true); assert.equal(c.cleanup.privateDirectoryRemoved, true);
   assert.deepEqual(c.fixtureCleanup, { databaseRemoved: true, bucketRemoved: true });
@@ -72,5 +72,5 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
 export function validateCompleteAcceptanceSeries(receipts: readonly Witness[], expected: AcceptanceExpectation, target = 10) {
   assert.ok(Number.isSafeInteger(target) && target >= 1 && target <= 10); assert.equal(receipts.length, target);
   for (let i = 0; i < receipts.length; i++) validateAcceptanceRun(receipts[i], expected, receipts.slice(0, i));
-  return { runs: target, successfulJobs: 11 * target, failedJobs: 0, retriedJobs: 0, skippedWorkers: 0, qualifiedTenConsecutive: target === 10 };
+  return { runs: target, successfulJobs: 16 * target, failedJobs: 0, retriedJobs: 0, skippedWorkers: 0, qualifiedTenConsecutive: target === 10 };
 }

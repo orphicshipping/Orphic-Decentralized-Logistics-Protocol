@@ -1,0 +1,16 @@
+{
+  "phase": "julia-runtime",
+  "exitedAt": "2026-10-29T03:45:08.802Z",
+  "command": {
+    "id": "julia-runtime",
+    "program": "/workspace/orphic-real-time-system/.tools/julia-1.13.2/bin/julia",
+    "args": [
+      "--version"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "julia-runtime.log",
+    "logSha256": "c29d5954c1aada4beeb5a177f2f8163f57db399a63da5b26f9866de56bc10fa6",
+    "durationMs": 38.37532699999997
+  }
+}

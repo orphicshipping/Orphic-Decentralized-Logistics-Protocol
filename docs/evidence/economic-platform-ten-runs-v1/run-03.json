@@ -1,0 +1,1836 @@
+{
+  "contract": "orphic.control-panel-browser-rehearsal.v3",
+  "generatedAt": "2026-10-29T04:05:26.953Z",
+  "result": "passed",
+  "cases": [
+    {
+      "case": "Opening built control panel performs no backend calls",
+      "result": "passed"
+    },
+    {
+      "case": "Actual compiled catalog API exposes every current registered method with read custody",
+      "result": "passed"
+    },
+    {
+      "case": "Fresh export preview and cancel neither query the API nor create a download",
+      "result": "passed"
+    },
+    {
+      "case": "Current explicit export role is required even when an inspection is already cached",
+      "result": "passed"
+    },
+    {
+      "case": "Confirmed browser export downloads a fresh scoped API response with linked source and export custody",
+      "result": "passed"
+    },
+    {
+      "case": "Browser terminal reaches read-only MCP initialization, tool discovery and a fresh retained catalog inspection",
+      "result": "passed"
+    },
+    {
+      "case": "MCP permission supplements existing resource roles and cannot introduce an execution tool",
+      "result": "passed"
+    },
+    {
+      "case": "Gateway health command observes actual database and object-store readiness",
+      "result": "passed"
+    },
+    {
+      "case": "Selected method opens preserved instrument workbench and inherits parent runtime identity",
+      "result": "passed"
+    },
+    {
+      "case": "Embedded identity resolves parent bridge per request and refuses removed identity",
+      "result": "passed"
+    },
+    {
+      "case": "Exact request preview and cancel make no API request",
+      "result": "passed"
+    },
+    {
+      "case": "Confirmed browser request retains actual encrypted source observation with zero/null",
+      "result": "passed"
+    },
+    {
+      "case": "Observation command reads the exact retained digest and preserves partial coverage, zero, null, absence, interval and conflicts",
+      "result": "passed"
+    },
+    {
+      "case": "Observation export reopens only its exact identity/digest selector and preserves the original partial evidence",
+      "result": "passed"
+    },
+    {
+      "case": "Missing observation-read role returns no source content and logs a digest-only durable refused-read receipt",
+      "result": "passed"
+    },
+    {
+      "case": "Mismatched tenant identity cannot return observation bytes or manufacture read/denial custody in either tenant",
+      "result": "passed"
+    },
+    {
+      "case": "An unknown exact observation digest fails with retained refusal custody and no fallback to a same-id source",
+      "result": "passed"
+    },
+    {
+      "case": "Read-only MCP reaches the same exact retained observation through its original observation role and custody boundary",
+      "result": "passed"
+    },
+    {
+      "case": "State terminal reconstructs actual temporal rows and renders untrusted strings as literal JSON",
+      "result": "passed"
+    },
+    {
+      "case": "Browser computation request passes real queue, isolated Node kernel, supervisor and encrypted retained result",
+      "result": "passed"
+    },
+    {
+      "case": "One browser-created immutable dossier binds observation, computed result and temporal claim",
+      "result": "passed"
+    },
+    {
+      "case": "Side-effecting delivery GET requires explicit preview and cancel creates no release",
+      "result": "passed"
+    },
+    {
+      "case": "Unreviewed release is denied by actual backend without writing a delivery",
+      "result": "passed"
+    },
+    {
+      "case": "Four exact review kinds flow through separate compiled reviewer service",
+      "result": "passed"
+    },
+    {
+      "case": "Reviewer export uses its separate compiled service and links an exact fresh action-status read",
+      "result": "passed"
+    },
+    {
+      "case": "Reviewed package release returns exact retained bundle and recipient custody",
+      "result": "passed"
+    },
+    {
+      "case": "Delivered-package export preserves exact recipient, grant, delivery and original purpose",
+      "result": "passed"
+    },
+    {
+      "case": "Revoked package grant prevents a fresh browser export despite an earlier cached bundle",
+      "result": "passed"
+    },
+    {
+      "case": "Original delivery acknowledgement does not close a later correction; exact notice acknowledgement does",
+      "result": "passed"
+    },
+    {
+      "case": "A→B→A tenant switch cancels/discards delayed actual API response and clears embedded scopes without stale error status",
+      "result": "passed"
+    },
+    {
+      "case": "Programmatic A→B→A workspace input aborts an in-flight fresh export without downloading old bytes or replacing the new tenant status with an old error",
+      "result": "passed"
+    },
+    {
+      "case": "Existing geographic engine, source/projection selection and command grammar survive workspace switching",
+      "result": "passed"
+    },
+    {
+      "case": "Same-origin child navigation returns to shared shell instead of nesting another control panel",
+      "result": "passed"
+    },
+    {
+      "case": "Inactive twin stops rendering while its frame, camera and controls remain retained",
+      "result": "passed"
+    },
+    {
+      "case": "Reopening the retained twin resumes rendering without replacing its selected source or frame",
+      "result": "passed"
+    },
+    {
+      "case": "A delayed embedded command cannot append its old tenant reply or error after a workspace change",
+      "result": "passed"
+    },
+    {
+      "case": "Keyboard shortcut focuses shared terminal",
+      "result": "passed"
+    },
+    {
+      "case": "375px responsive layout has no document overflow",
+      "result": "passed"
+    },
+    {
+      "case": "Platform twin with blank global tenant makes no frame or backend call",
+      "result": "passed"
+    },
+    {
+      "case": "Control session stores no tokens, request drafts or responses in browser storage",
+      "result": "passed"
+    },
+    {
+      "case": "Shared request preview remains interactive after twin navigation, viewport changes and a second page closes",
+      "result": "passed"
+    },
+    {
+      "case": "Governed acquisition.stac-normalize executes via actual python supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed spatial.aabb-query executes via actual rust supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed projection.corridor-delay executes via actual julia supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed uncertainty.covariance-propagate executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed uncertainty.covariance-propagate executes via actual julia supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "One immutable covariance request selects Node or Julia with the same capability/semantics and identical rational scientific receipt; Julia implementation evidence is retained",
+      "result": "passed"
+    },
+    {
+      "case": "Governed simulation.finite-game executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed simulation.policy-replay executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed logistics.economic-scenario executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed logistics.shipment-state executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Governed logistics.financial-reconciliation executes via actual node supervisor/IPC, retained exact request and browser result; duplicates/tampering/role/tenant boundaries hold",
+      "result": "passed"
+    },
+    {
+      "case": "Linked resin/tooling/machine assessment executes on the same queue and remains advisory when tooling binds",
+      "result": "passed"
+    },
+    {
+      "case": "One durable parent runs Rust spatial selection → Julia field projection → Node route search/check, retaining four attempt/source handoffs visible in the shared control panel",
+      "result": "passed"
+    },
+    {
+      "case": "Missing corridor mapping holds before dispatch; a new definition preserves the prior successful parent's history",
+      "result": "passed"
+    },
+    {
+      "case": "All six operator workflow configuration/start controls pass through exact preview and confirmation in the shared control panel",
+      "result": "passed"
+    },
+    {
+      "case": "Actual publisher closes all sixteen completion outbox records into a verified append-only journal; every job succeeded on its first attempt",
+      "result": "passed"
+    },
+    {
+      "case": "No uncaught browser page errors in the exercised workflow",
+      "result": "passed"
+    }
+  ],
+  "checkCount": 58,
+  "pageErrors": [],
+  "observedMethodCount": 108,
+  "downloads": 4,
+  "refusedReads": [
+    {
+      "scope": "read",
+      "surface": "export",
+      "status": 403,
+      "receiptHash": "0ab4b20c9e6beec75175d440cc7b9ea63388cc298ce2fa9c7e0f2ef46799f8e0",
+      "auditEventHash": "8da190d5ef226599b25932f1f52d48ce410a0b0a29161c93f82a555e94b1781f"
+    },
+    {
+      "scope": "observations",
+      "surface": "api",
+      "status": 403,
+      "receiptHash": "8f47364b5ffbfcc36f7add985fc374fd24f9d2e02a1851f3ea690ad6b4ac57d6",
+      "auditEventHash": "a67bd2d8f3a56856dbb1637808d9bd50f3d6619d5a0e1c2fc0731cc9ca43b941"
+    },
+    {
+      "scope": "observations",
+      "surface": "api",
+      "status": 404,
+      "receiptHash": "2b91a7f5172dff2f63f52e03b478785148d41a584701be33725e1eb41e2e0eab",
+      "auditEventHash": "a3bfcb516d67ad4e9f506edb895f43e391f36a7e7c9ceeaab0199fa8cf8d5da7"
+    },
+    {
+      "scope": "read",
+      "surface": "export",
+      "status": 403,
+      "receiptHash": "2330c7db1b5d55bdd50b897623af6c5fb0bb4fe57587f68824d34f083614077c",
+      "auditEventHash": "2d3483e9a9f48daf95b7c05f433df3465875207a0cb2dd9f60786d2c6093dc47"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 403,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/health",
+      "method": "GET",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 403,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Abd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8",
+      "method": "GET",
+      "status": 200,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Abd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8",
+      "method": "GET",
+      "status": 403,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Abd1dca905270b969b73902cc9d8caeaa81635b6959acfe2177631704cfd6b4a8",
+      "method": "GET",
+      "status": 403,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/observations?observationId=obs-pilot-usgs-raw-document&observationDigest=sha256%3Affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "method": "GET",
+      "status": 404,
+      "purpose": "observation-inspection"
+    },
+    {
+      "path": "/api/pilot/mcp",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:mcp"
+    },
+    {
+      "path": "/api/pilot/state",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/state?entityId=shipment-browser&validAt=2026-10-27T12%3A00%3A00.000Z&knownAt=2026-10-29T04%3A04%3A14.687Z",
+      "method": "GET",
+      "status": 200,
+      "purpose": "temporal-state-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=c77edffb-0012-46d2-b168-9adaa33ff862&include=status",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-status"
+    },
+    {
+      "path": "/api/pilot/compute?jobId=c77edffb-0012-46d2-b168-9adaa33ff862&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=manifest&packageId=browser-dossier&version=1",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-management"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=delivery&grantId=browser-grant&deliveryId=browser-delivery",
+      "method": "GET",
+      "status": 403,
+      "purpose": "browser-inspection"
+    },
+    {
+      "path": "/api/pilot/review?actionDigest=6cbb1bca16e93143e3881baa2993a946f71f7dbad662783e851e4fc78062d768",
+      "method": "GET",
+      "status": 200,
+      "purpose": "review-action-status"
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/review?actionDigest=6cbb1bca16e93143e3881baa2993a946f71f7dbad662783e851e4fc78062d768",
+      "method": "GET",
+      "status": 200,
+      "purpose": "review-action-status"
+    },
+    {
+      "path": "/api/pilot/review/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/packages?mode=delivery&grantId=browser-grant&deliveryId=browser-delivery",
+      "method": "GET",
+      "status": 200,
+      "purpose": "browser-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 403,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=correction&correctionId=browser-correction",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-correction-inspection"
+    },
+    {
+      "path": "/api/pilot/packages?mode=notice&correctionId=browser-correction&deliveryId=browser-delivery",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-correction-notice"
+    },
+    {
+      "path": "/api/pilot/packages",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/packages?mode=correction&correctionId=browser-correction",
+      "method": "GET",
+      "status": 200,
+      "purpose": "package-correction-inspection"
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/instruments",
+      "method": "GET",
+      "status": 200,
+      "purpose": "instrumentation-catalog-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:export"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=6fbe5f50-b7a0-4155-9a50-a51a6a023ab1&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=6f823b35-a375-48ea-847a-2b2f1568249b&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=30eff084-3e17-420f-accb-daeb0fc48665&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=2bb579cb-0d3f-41b5-a6a6-4f7e45c8a47c&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=5c3a6bec-850a-4b95-b657-98824c1d4fd2&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=dde0a344-f94c-4ea2-97b5-323d6ba18e6b&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=ccb196cd-69c3-4eb4-9c79-90eb643bc166&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=83904707-4de2-4a9e-bf6d-d246c0b86123&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=44cb66f0-13a7-4435-8dce-2471f1b7e4bc&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=67a05270-1367-48de-861d-8a51a3598b95&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute",
+      "method": "POST",
+      "status": 202,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=220ff527-a6ba-411a-9bcf-d03249847d23&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/observations",
+      "method": "POST",
+      "status": 201,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/workflows",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/workflows",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/workflows",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/compute?jobId=445e1c3f-cbc7-435e-b351-dd441cd0772b&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/compute?jobId=9a19a29f-72b8-4f8d-b4a2-a16fc1ecb305&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/compute?jobId=dcfbd796-af73-4eb6-8977-85d225e7144f&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/compute?jobId=6c1405c3-3901-497a-86ff-36495615e1ad&include=result",
+      "method": "GET",
+      "status": 200,
+      "purpose": "compute-result-inspection"
+    },
+    {
+      "path": "/api/pilot/read",
+      "method": "POST",
+      "status": 200,
+      "purpose": "read-surface:ui"
+    },
+    {
+      "path": "/api/pilot/workflows",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/workflows",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    },
+    {
+      "path": "/api/pilot/workflows",
+      "method": "POST",
+      "status": 200,
+      "purpose": null
+    }
+  ],
+  "sourceHashes": {
+    "src/core/engine.ts": "032d71dd97f5617b853d1134ee9d830b8256c05c01dcee9d8f191896508aa834",
+    "src/controlPanel/main.ts": "12f1c00d4fb88219743595910643efbc1629fee84449af7852a4ed99c33a22a9",
+    "src/controlPanel/model.ts": "5e95823111bd3a756766963080b21229c56d61ac62b88698c3305f5ea22022c8",
+    "src/controlPanel/api.ts": "2d75f7a8bf67a1ca5d2784d7a5ec5e7890024fcb7c4974b23576f42b4f7c449e",
+    "src/controlPanel/embedded.ts": "dd92f26d79c541ee6b6da489a6f8e1b09c6f52022526a4333312e19ebc8f0273",
+    "src/controlPanel/panel.css": "44469a8454716bad3ef9b5167e3ace89acc6d6113cf48c90f45b52aa869b7cb1",
+    "src/instrumentWorkbench/model.ts": "651a7de9d231751e1433b60447b6d43fe7ae5572d792d62cfd0e8eb354eef3ee",
+    "src/instrumentWorkbench/main.ts": "107e664d4725d39c516254ded63d9cbeaf4d602ecabf0771e51bbd9ccedf6f5f",
+    "index.html": "58a6c81f96bc7d3ee26f1d2f84a16a43b87734f732ffa7864c75af6f475f56ca",
+    "twin.html": "c1bbdc0c6f9a18091067229bf5a7b7d18a09ff54937b773f2b397c74c2ca6665",
+    "scripts/rehearse-control-panel.ts": "bc804447bb8f0e42c15b68035779acfdd36f34f231a40cb81ac0ca704c7085a6",
+    "platform/industrial-data-platform/src/pilot/surface-read.ts": "6530335151fc4248024a22ae64866e81d5788c9883697972d92e4f368d921e96",
+    "platform/industrial-data-platform/src/pilot/read-policy.ts": "18cf99759ccff3298f55501b5255b5d6bb2c448539e21bf6baf6f01d964dc68d",
+    "platform/industrial-data-platform/src/governance/surface-schema.ts": "ea154089cf1c154f167e9e33363a6ffa563e089d0e8894f7c97a3a6085de26e8",
+    "platform/industrial-data-platform/src/scaling/postgres.ts": "df515d57b644fdea243b704ddf40116ed179bbeeb874eb354d96e285ebe3fc90",
+    "platform/industrial-data-platform/src/app/api/pilot/read/route.ts": "6559274df99bdccc9e43bb24426c20e5dab103790c1cb8d8cb8f6ca70f316fe2",
+    "platform/industrial-data-platform/src/app/api/pilot/review/read/route.ts": "cc35c17d1cfe4cdfdf5ff48027c2ddfff0d9a7be9c3b44e385f87280fb67430f",
+    "platform/industrial-data-platform/src/app/api/pilot/mcp/route.ts": "121b71d4b20aa83322de83ea8ff80135ca3a79e6de9915147c883661a8b357c0",
+    "platform/industrial-data-platform/src/app/api/pilot/observations/route.ts": "4529f9f5f3e513a8d66f1c36a1f11bc0a523239ee6900608e40b07c37d090cfb",
+    "platform/industrial-data-platform/src/pilot/read-denial.ts": "05affb235619cb0a877728a86d3e91803b6af88d1299fecb7f9d52512cf3a32a",
+    "platform/industrial-data-platform/src/governance/read-denial-schema.ts": "428f62303d14c0602e8821773f8458d9e30a21ffc3888f47c5f6accab6e6e1a7",
+    "platform/industrial-data-platform/src/governance/observation-read-schema.ts": "43668de8038e1067a9e5d5173a536817dbadea2f41462f5f507a0d6e1f05420d",
+    "platform/industrial-data-platform/src/pilot/auth.ts": "5a4d2f95118adb9680390513b9e70761c00556a8d9b943500adac2cb6445b971",
+    "platform/industrial-data-platform/src/pilot/strict-json.ts": "16325a8149bf4577b7d42be174877dfe16cfaa1ea0574bd3d893e0064c496514",
+    "platform/industrial-data-platform/src/pilot/node-kernel-process.ts": "f55bb5ef61c68caa171ca4ed8d20fd38ac45fc1cb244bd0775d3d172edce6a56",
+    "platform/industrial-data-platform/src/pilot/process-guardian.ts": "fe042f5cbc534e423801c4b93f8c8192d7569249f506ea70cc99f30510b67970",
+    "platform/industrial-data-platform/native/process-guardian.c": "1f80b7b3d1bdbc9765b3f0fa0036ae0589c6216ab3022f202237ec9a8472ddd9",
+    "platform/industrial-data-platform/native/build-process-guardian.sh": "59736c1737a18f442c7812f711297ed6400b80d50b914125367e6a054988df27",
+    "scripts/local-stack-rehearsal/unified-compute.ts": "cb3b73939cffff68a2a14bf5fe61a2b80af45170579fcf04bd1ff0f40c7318d8",
+    "scripts/local-stack-rehearsal/host-kernel.ts": "1a28ec6c36595e1b3252939bc86c1cf60f53840c8cda13679d36cd028a6d16ba",
+    "platform/industrial-data-platform/tests/fixtures/native-capability.ts": "f3b8f62c618f84ec394626dc2bb12797d18e85e7bda9f7f3ff2c49692a9b77fe",
+    "platform/industrial-data-platform/tests/product-test-fixture.ts": "73fe95f1bd2250644db90a5556a73d654d25fd9904c1cd5f40dfd52a95542ec6",
+    "platform/industrial-data-platform/scripts/run-pilot-worker.ts": "dfc945dbd51d78b8d66e88c3ac7099a79bc5585eb7d124df36ce2d47472df8c5",
+    "platform/industrial-data-platform/scripts/run-outbox-publisher.ts": "64de03b11f8e6c8d4c16c9e26c86245cebd28b72f4bb6d6383c05e83fc64a209"
+  },
+  "frontendEntrySha256": "d232292b32aa381f6814f6c4e068719aebc4fa5d38c5bdb17cd535451f81a76e",
+  "backendBuildId": "AVF6t-YVMxZj3LNG-RRc7",
+  "browser": {
+    "chromium": "bundled-headless-shell",
+    "version": "156.0.8078.4",
+    "driver": "playwright-core",
+    "driverVersion": "1.64.1",
+    "expectedBrowserVersion": "156.0.8078.4"
+  },
+  "scope": "Built frontend in Chromium with a loopback bearer bridge to actual compiled API/reviewer, disposable PostgreSQL and encrypted S3-compatible storage; exact partial observation inspection/export, authenticated digest-only refusal/audit custody and mismatched-tenant non-attribution, actual guarded isolated Node computation, current permission/recipient grant checks, read-only MCP and tenant-generation cancellation. Gateway cookie/session/CSRF routing is a separate qualification. Synthetic fixtures and image digest do not establish deployed image identity, data rights, model accuracy, GPU availability or operational authority.",
+  "limitations": [
+    "Browser API traffic uses a local bearer-preserving proxy, not the deployed cookie/session gateway.",
+    "Headless SwiftShader responsiveness and hardware rendering performance remain unqualified.",
+    "Only the listed synthetic workflow and current local build are exercised; broader production workload, data-rights and operational acceptance remain separate."
+  ],
+  "failure": null,
+  "visualCapture": "SEPARATE_UNQUALIFIED_FULL_PAGE_WEBGL_CAPTURE",
+  "inactiveWorkspaceRendering": {
+    "before": 285,
+    "after": 285,
+    "paused": true,
+    "resumed": true
+  },
+  "unifiedCase": {
+    "contract": "orphic.unified-host-case.v1",
+    "nonce": "7b4c597a-4214-4425-a1a4-4a9f959a29d3",
+    "result": "passed",
+    "backendNode": "v22.23.4",
+    "catalog": {
+      "definitions": 107,
+      "bindings": 108,
+      "bundles": 7
+    },
+    "resources": {
+      "database": "product_api_da6aae557a6b44eba5bbd4ae200542df",
+      "bucket": "product-api-da6aae557a6b44eba5bbd4ae200542df"
+    },
+    "allJobIds": [
+      "220ff527-a6ba-411a-9bcf-d03249847d23",
+      "2bb579cb-0d3f-41b5-a6a6-4f7e45c8a47c",
+      "30eff084-3e17-420f-accb-daeb0fc48665",
+      "445e1c3f-cbc7-435e-b351-dd441cd0772b",
+      "44cb66f0-13a7-4435-8dce-2471f1b7e4bc",
+      "5c3a6bec-850a-4b95-b657-98824c1d4fd2",
+      "67a05270-1367-48de-861d-8a51a3598b95",
+      "6c1405c3-3901-497a-86ff-36495615e1ad",
+      "6f823b35-a375-48ea-847a-2b2f1568249b",
+      "6fbe5f50-b7a0-4155-9a50-a51a6a023ab1",
+      "83904707-4de2-4a9e-bf6d-d246c0b86123",
+      "9a19a29f-72b8-4f8d-b4a2-a16fc1ecb305",
+      "c77edffb-0012-46d2-b168-9adaa33ff862",
+      "ccb196cd-69c3-4eb4-9c79-90eb643bc166",
+      "dcfbd796-af73-4eb6-8977-85d225e7144f",
+      "dde0a344-f94c-4ea2-97b5-323d6ba18e6b"
+    ],
+    "runtimeCoverage": [
+      "node",
+      "python",
+      "rust",
+      "julia"
+    ],
+    "jobs": [
+      {
+        "jobId": "6fbe5f50-b7a0-4155-9a50-a51a6a023ab1",
+        "method": "adapter.stac.pydantic",
+        "runtime": "python",
+        "inputDigest": "1c290cf7de77b09e83913487c00fe494452595c4dcd5298de9305e484aca13e6",
+        "outputDigest": "691e0fe6b2d386cad7ae647b7bb002dd428c2cf6b913a057f41a608758c3a508",
+        "attemptId": "4c08c957-1f5a-4402-9c98-d965a0aa0f20",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "source-stac-document"
+        ],
+        "resultDigest": "21e5971c38ad37d547561984a7f6f9b184bea3676c6a4071a6e25d2b02d878d7"
+      },
+      {
+        "jobId": "6f823b35-a375-48ea-847a-2b2f1568249b",
+        "method": "spatial.rtree",
+        "runtime": "rust",
+        "inputDigest": "d0810f779cc5c192b14b169570eb6ff56211858520e151bdd7c037497beec56d",
+        "outputDigest": "10e8a7a0b6bf1f0bca35e539bdbad87f64e17a3ed47c99ebca2281d544a0a335",
+        "attemptId": "ebff50ca-8c17-455a-9a05-b92c1c9e962a",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "source-box-a",
+          "source-box-b"
+        ],
+        "resultDigest": "2aea9e05e0830ec50d0bd9d20b7675d502ef0698bcf0a35b1f67ed7b0e1e0685"
+      },
+      {
+        "jobId": "30eff084-3e17-420f-accb-daeb0fc48665",
+        "method": "projection.corridor-delay.julia",
+        "runtime": "julia",
+        "inputDigest": "0510f10f44b511c5a22692a442e476d3684c467ec725597e05f791e2daaa00fe",
+        "outputDigest": "f89fbb2112b08ea679641248f63d164dfec2031079eac3d79f761041b5cb5ec7",
+        "attemptId": "7d5c526c-d02f-4c8a-bee7-10f5fe50a5ef",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "source-gap",
+          "source-left",
+          "source-right"
+        ],
+        "resultDigest": "7a28eb8b9d9da569f76e62836ab6ab136e61b5d19e904941db58c8d9d08979d4"
+      },
+      {
+        "jobId": "2bb579cb-0d3f-41b5-a6a6-4f7e45c8a47c",
+        "method": "uncertainty.covariance-propagate",
+        "runtime": "node",
+        "inputDigest": "ccd877c767380c61b6fa8989a575062c67ade48b2fc870ce840855d7ef60b541",
+        "outputDigest": "7d253b5075c3bccb2abb9941c8247ec13c1dddd42074d090b961aeeb629410cb",
+        "attemptId": "43133b93-8f64-4d1d-9533-adbb0bf587b4",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "source-a",
+          "source-b"
+        ],
+        "resultDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2"
+      },
+      {
+        "jobId": "5c3a6bec-850a-4b95-b657-98824c1d4fd2",
+        "method": "uncertainty.covariance-propagate.julia",
+        "runtime": "julia",
+        "inputDigest": "2085ca50935c9e52bcbf3a22be8094a27df2e331c1e31d25165aca30f1b69055",
+        "outputDigest": "26c85ca72f658f47a8f7bf5924c42cd7449fb22900e5ee9868b9185ba47a6785",
+        "attemptId": "865708b8-01b2-452a-afff-a60f0f140c4d",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "source-a",
+          "source-b"
+        ],
+        "resultDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2"
+      },
+      {
+        "jobId": "dde0a344-f94c-4ea2-97b5-323d6ba18e6b",
+        "method": "simulation.finite-game",
+        "runtime": "node",
+        "inputDigest": "b15fb343779f09fcaaa1c1702c1b665d2faae90fdc2ebdec3b2ff17882caebc0",
+        "outputDigest": "7e1c43dc7eeb499a3bb1342765657a169577bc1aeb9335fdd6e6a0127c1ab51a",
+        "attemptId": "71e1cf3d-2e47-42d8-a79c-f3e77c8319cc",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "obs-pilot-economic-scenario"
+        ],
+        "resultDigest": "3de0ceca4903a403a13f2f55726f90c19bff22e6fab66198ed10d91e537c6212"
+      },
+      {
+        "jobId": "ccb196cd-69c3-4eb4-9c79-90eb643bc166",
+        "method": "simulation.policy-replay",
+        "runtime": "node",
+        "inputDigest": "efb205906fc5d72e554a9c26dcfad97b5e584642e441dc7ec7a68dac38a1c837",
+        "outputDigest": "5ce65d7b8bfd79ec997fe84c8748434a97622a24dc532f9d8edf8a01703e5083",
+        "attemptId": "675c0205-a5d5-451f-a00a-dd647bf9815b",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "obs-pilot-economic-scenario"
+        ],
+        "resultDigest": "3a952592b7eca1b5a0dfbbad6dcf7f0f5217143e95cce15009c2c5b2be657baf"
+      },
+      {
+        "jobId": "83904707-4de2-4a9e-bf6d-d246c0b86123",
+        "method": "logistics.economic-scenario",
+        "runtime": "node",
+        "inputDigest": "ba7183aac3c9174b7a43a2feafd747234aefd7bf386751fcbdc63317d9e7542e",
+        "outputDigest": "ccbd396d231a3be98d05d80c3fded4541fb99913b0f28bb2bdd328973911a4b7",
+        "attemptId": "383fdc91-96fb-47a2-a1c0-b0cc6adea2d8",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "obs-pilot-economic-scenario",
+          "obs-pilot-molding-air-and-earlier-tool-compatibility",
+          "obs-pilot-molding-air-and-earlier-tool-machine",
+          "obs-pilot-molding-air-and-earlier-tool-machine-install",
+          "obs-pilot-molding-air-and-earlier-tool-mold",
+          "obs-pilot-molding-air-and-earlier-tool-qualification",
+          "obs-pilot-molding-air-and-earlier-tool-ready",
+          "obs-pilot-molding-air-and-earlier-tool-setup",
+          "obs-pilot-molding-air-only-compatibility",
+          "obs-pilot-molding-air-only-machine",
+          "obs-pilot-molding-air-only-machine-install",
+          "obs-pilot-molding-air-only-mold",
+          "obs-pilot-molding-air-only-qualification",
+          "obs-pilot-molding-air-only-ready",
+          "obs-pilot-molding-air-only-setup",
+          "obs-pilot-molding-baseline-compatibility",
+          "obs-pilot-molding-baseline-machine",
+          "obs-pilot-molding-baseline-machine-install",
+          "obs-pilot-molding-baseline-mold",
+          "obs-pilot-molding-baseline-qualification",
+          "obs-pilot-molding-baseline-ready",
+          "obs-pilot-molding-baseline-setup",
+          "obs-pilot-molding-case",
+          "obs-pilot-molding-earlier-tool-compatibility",
+          "obs-pilot-molding-earlier-tool-machine",
+          "obs-pilot-molding-earlier-tool-machine-install",
+          "obs-pilot-molding-earlier-tool-mold",
+          "obs-pilot-molding-earlier-tool-qualification",
+          "obs-pilot-molding-earlier-tool-ready",
+          "obs-pilot-molding-earlier-tool-setup",
+          "obs-pilot-resin-CARRIER_CAPACITY",
+          "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+          "obs-pilot-resin-GRADE_AVAILABILITY",
+          "obs-pilot-resin-HANDLING_WINDOW",
+          "obs-pilot-resin-PORT_CONGESTION",
+          "obs-pilot-resin-RAIL_DWELL",
+          "obs-pilot-resin-VESSEL_RELIABILITY",
+          "obs-pilot-resin-capacity-air-critical",
+          "obs-pilot-resin-capacity-ocean",
+          "obs-pilot-resin-handling-air-critical",
+          "obs-pilot-resin-handling-ocean",
+          "obs-pilot-resin-scenario-air-critical",
+          "obs-pilot-resin-scenario-ocean",
+          "obs-pilot-resin-shipment-demo"
+        ],
+        "resultDigest": "b669b05d08c876bdc3cc09c928890188e38ab6558640c0e3ce07679aa2ae8190"
+      },
+      {
+        "jobId": "44cb66f0-13a7-4435-8dce-2471f1b7e4bc",
+        "method": "logistics.shipment-state",
+        "runtime": "node",
+        "inputDigest": "1c6ad3e98ae3d77542224aacd18763346564a684fe57f5490ca1450f5822604f",
+        "outputDigest": "8976a3e12c80cab0ba75a7eb9f4baafce7024f6ab9a60b7ea6d2918f365b6ea0",
+        "attemptId": "376a1503-9c07-4f66-9ba5-0bc5129f2e17",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "obs-pilot-economic-scenario"
+        ],
+        "resultDigest": "0376d4ff88415a68a2ccd1513794c24a09d6656d27588c885170a0f47b498169"
+      },
+      {
+        "jobId": "67a05270-1367-48de-861d-8a51a3598b95",
+        "method": "logistics.financial-reconciliation",
+        "runtime": "node",
+        "inputDigest": "8494a6ccd9f99c85b7a24d1a15c93ff4d31d04b331fb87a085f28ba5d0d723ef",
+        "outputDigest": "4f702ff9d17fccc7467f15cdaf69c9368e41cfc74d4d75d94bf9b68cf2258ffb",
+        "attemptId": "0eb0719c-a369-4362-9f61-e8d5296b7d8a",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "obs-pilot-economic-scenario"
+        ],
+        "resultDigest": "4e08c52e87292be1d57ee8c7d0f7745f82a1c94887c9f6ae2b8ed8fd51b80a63"
+      },
+      {
+        "jobId": "220ff527-a6ba-411a-9bcf-d03249847d23",
+        "method": "logistics.molding-readiness",
+        "runtime": "node",
+        "inputDigest": "f232bee95609dd4c97ca24e3d763edfa91c924623ab259362581454cc81ea514",
+        "outputDigest": "affc85309b911960cf691ada7b46f096db9770544ec014d485cf475e2446d29a",
+        "attemptId": "ef89eadb-516f-4c4f-8f9e-006e4d6554e0",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "obs-pilot-molding-air-and-earlier-tool-compatibility",
+          "obs-pilot-molding-air-and-earlier-tool-machine",
+          "obs-pilot-molding-air-and-earlier-tool-machine-install",
+          "obs-pilot-molding-air-and-earlier-tool-mold",
+          "obs-pilot-molding-air-and-earlier-tool-qualification",
+          "obs-pilot-molding-air-and-earlier-tool-ready",
+          "obs-pilot-molding-air-and-earlier-tool-setup",
+          "obs-pilot-molding-air-only-compatibility",
+          "obs-pilot-molding-air-only-machine",
+          "obs-pilot-molding-air-only-machine-install",
+          "obs-pilot-molding-air-only-mold",
+          "obs-pilot-molding-air-only-qualification",
+          "obs-pilot-molding-air-only-ready",
+          "obs-pilot-molding-air-only-setup",
+          "obs-pilot-molding-baseline-compatibility",
+          "obs-pilot-molding-baseline-machine",
+          "obs-pilot-molding-baseline-machine-install",
+          "obs-pilot-molding-baseline-mold",
+          "obs-pilot-molding-baseline-qualification",
+          "obs-pilot-molding-baseline-ready",
+          "obs-pilot-molding-baseline-setup",
+          "obs-pilot-molding-case",
+          "obs-pilot-molding-earlier-tool-compatibility",
+          "obs-pilot-molding-earlier-tool-machine",
+          "obs-pilot-molding-earlier-tool-machine-install",
+          "obs-pilot-molding-earlier-tool-mold",
+          "obs-pilot-molding-earlier-tool-qualification",
+          "obs-pilot-molding-earlier-tool-ready",
+          "obs-pilot-molding-earlier-tool-setup",
+          "obs-pilot-resin-CARRIER_CAPACITY",
+          "obs-pilot-resin-DOCUMENTATION_CUSTOMS",
+          "obs-pilot-resin-GRADE_AVAILABILITY",
+          "obs-pilot-resin-HANDLING_WINDOW",
+          "obs-pilot-resin-PORT_CONGESTION",
+          "obs-pilot-resin-RAIL_DWELL",
+          "obs-pilot-resin-VESSEL_RELIABILITY",
+          "obs-pilot-resin-capacity-air-critical",
+          "obs-pilot-resin-capacity-ocean",
+          "obs-pilot-resin-handling-air-critical",
+          "obs-pilot-resin-handling-ocean",
+          "obs-pilot-resin-scenario-air-critical",
+          "obs-pilot-resin-scenario-ocean",
+          "obs-pilot-resin-shipment-demo"
+        ],
+        "resultDigest": "823cfa16bb320b010111ee669b092bac4ae6dc4f973dcbeaa58bac74c3684501"
+      },
+      {
+        "jobId": "445e1c3f-cbc7-435e-b351-dd441cd0772b",
+        "method": "spatial.rtree",
+        "runtime": "rust",
+        "inputDigest": "b20479bd983f15859d53e00ee4e9162318fc6f4b697bf9e281a42a09dcce9c0d",
+        "outputDigest": "2a67f087a191323f3a4cd51277ccb95ad74766ea15675fc1b740edb7c15d9909",
+        "attemptId": "07bd3b76-23ce-4f92-b65a-c55f2c1b095e",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "sample-left",
+          "sample-right"
+        ],
+        "resultDigest": "00d007df071994ec04fe815ef02b7c00cbbfa8056fe107ce33dc6c2923876291"
+      },
+      {
+        "jobId": "9a19a29f-72b8-4f8d-b4a2-a16fc1ecb305",
+        "method": "projection.corridor-delay.julia",
+        "runtime": "julia",
+        "inputDigest": "a5e57c616eabb2c314981c9913d038721c96fe509101cd71d45a2c638b3f400c",
+        "outputDigest": "7b1acbf7aaba7cc10cea7d3551937fa6ae7473139a1d004be86826119fa6794b",
+        "attemptId": "c1e024c5-f52b-4dcc-97af-80a9126fb5c9",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "sample-left",
+          "sample-right"
+        ],
+        "resultDigest": "24061da0f98858fa840951bfa32aed906f20edd88adfe430d69b09071e60356c"
+      },
+      {
+        "jobId": "dcfbd796-af73-4eb6-8977-85d225e7144f",
+        "method": "routing.vehicle-routing",
+        "runtime": "node",
+        "inputDigest": "a2b8f09d9a1873cfa55b82406d88e7e38fdd9947c5b4ed070bc7512b1e3a9eee",
+        "outputDigest": "8cc1f03805fdce15327e6f3198a4bdf1d043d6be33c14c542b5e6eb3916784e6",
+        "attemptId": "5e634284-c3a1-48ae-91e8-4c4cd46af2aa",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "abstract-mapping",
+          "abstract-scenario",
+          "corridor-derived-0c49441eb3600b0604e4ba21d97ac543a4d30e61ba19ab5aa2d6b7b0d167c51e",
+          "corridor-derived-65ba482ca0d4ffd1ff98942085410a164204723f6515c73d5c38e01bdb263a65",
+          "sample-left",
+          "sample-right",
+          "workflow-definition-434ec046cd5811ed4f5692e6d9c607cde04d78338e4aff95698497d1968b7924"
+        ],
+        "resultDigest": "b9266814173a332e45777adac30e20d2badc3ae8df5c0f09e1b7f7d00c5b9150"
+      },
+      {
+        "jobId": "6c1405c3-3901-497a-86ff-36495615e1ad",
+        "method": "routing.vehicle-routing",
+        "runtime": "node",
+        "inputDigest": "57f02409e556721f7bad4dbe4c00dc0bfd61da85e812b1bd1a64c80c47a1a494",
+        "outputDigest": "6c266b901ed87604973f5b1848fe522be1bc000a318cd308e1c01a134b4282d6",
+        "attemptId": "2d10703b-7cb6-470a-a7d3-28409a005e58",
+        "attempts": 1,
+        "admission": "UNADMITTED",
+        "sourceObservationIds": [
+          "abstract-mapping",
+          "abstract-scenario",
+          "corridor-derived-0c49441eb3600b0604e4ba21d97ac543a4d30e61ba19ab5aa2d6b7b0d167c51e",
+          "corridor-derived-65ba482ca0d4ffd1ff98942085410a164204723f6515c73d5c38e01bdb263a65",
+          "corridor-derived-ca6a68065653921439bb872a23d3d21766b348f785fc0f22ea490688bda270ce",
+          "sample-left",
+          "sample-right",
+          "workflow-definition-434ec046cd5811ed4f5692e6d9c607cde04d78338e4aff95698497d1968b7924"
+        ],
+        "resultDigest": "3ce9396a851050de81dc834916d422dcc65863cc0ca8fd6a5cc6f0751d92f8bc"
+      }
+    ],
+    "preexistingBrowserJobCount": 1,
+    "successfulJobs": 16,
+    "retriedJobs": 0,
+    "failedJobs": 0,
+    "skippedWorkers": 0,
+    "covariance": {
+      "sameRequest": {
+        "observationId": "unified-shared-covariance",
+        "observationDigest": "sha256:dabc09a59316adeb103b530d4134b539b5cadd32cc398145e315f466f02678e3"
+      },
+      "nodeJob": "2bb579cb-0d3f-41b5-a6a6-4f7e45c8a47c",
+      "juliaJob": "5c3a6bec-850a-4b95-b657-98824c1d4fd2",
+      "scientificReceiptDigest": "975eb90b6bb6935bf0a3a5434ca80c6f77bd2521dc2a999420fa92350ceae0f2",
+      "exactReceiptEquality": true,
+      "independentRationalMatrix": [
+        [
+          0.5,
+          -0.046875
+        ],
+        [
+          -0.046875,
+          2.140625
+        ]
+      ]
+    },
+    "corridor": {
+      "runId": "workflow-run-f436f883-c016-4852-84c7-dbed0409603a",
+      "state": "succeeded",
+      "completedStages": 4,
+      "operatorPreviewedControls": 6,
+      "missingMappingHeldBeforeDispatch": true,
+      "previousSuccessPreserved": true
+    },
+    "publication": {
+      "events": 16,
+      "uniqueJobs": 16,
+      "chainVerified": true,
+      "journalDigest": "dddbc980a7d8f14fc0a3fc68f0eb9151900127c37a5e482fea14df598aa8121c"
+    },
+    "processes": [
+      {
+        "role": "host-kernel",
+        "runtime": "node",
+        "ready": {
+          "contract": "orphic.host-kernel-ready.v1",
+          "runtime": "node",
+          "node": "v22.23.4",
+          "pid": 143386,
+          "specifications": 104,
+          "environmentKeys": [
+            "HOME",
+            "JULIA_DEPOT_PATH",
+            "LANG",
+            "LC_ALL",
+            "ORPHIC_HOST_ACCEPTANCE",
+            "PATH",
+            "PILOT_JULIA_BIN",
+            "PILOT_JULIA_IMAGE_DIGEST",
+            "PILOT_LOCAL_REHEARSAL",
+            "PILOT_NODE_IMAGE_DIGEST",
+            "PILOT_PYTHON_IMAGE_DIGEST",
+            "PILOT_RUST_BIN",
+            "PILOT_RUST_IMAGE_DIGEST",
+            "TSX_DISABLE_CACHE"
+          ],
+          "serviceCredentialsPresent": false,
+          "isolation": "HOST_PROCESS_AND_GUARDIAN_NOT_NETWORK_NAMESPACE",
+          "imageIdentity": "PROTOCOL_TEST_STAND_IN"
+        }
+      },
+      {
+        "role": "supervisor",
+        "runtime": "node"
+      },
+      {
+        "role": "host-kernel",
+        "runtime": "python",
+        "ready": {
+          "contract": "orphic.host-kernel-ready.v1",
+          "runtime": "python",
+          "node": "v22.23.4",
+          "pid": 143405,
+          "specifications": 1,
+          "environmentKeys": [
+            "HOME",
+            "JULIA_DEPOT_PATH",
+            "LANG",
+            "LC_ALL",
+            "ORPHIC_HOST_ACCEPTANCE",
+            "PATH",
+            "PILOT_JULIA_BIN",
+            "PILOT_JULIA_IMAGE_DIGEST",
+            "PILOT_LOCAL_REHEARSAL",
+            "PILOT_NODE_IMAGE_DIGEST",
+            "PILOT_PYTHON_IMAGE_DIGEST",
+            "PILOT_RUST_BIN",
+            "PILOT_RUST_IMAGE_DIGEST",
+            "TSX_DISABLE_CACHE"
+          ],
+          "serviceCredentialsPresent": false,
+          "isolation": "HOST_PROCESS_AND_GUARDIAN_NOT_NETWORK_NAMESPACE",
+          "imageIdentity": "PROTOCOL_TEST_STAND_IN"
+        }
+      },
+      {
+        "role": "supervisor",
+        "runtime": "python"
+      },
+      {
+        "role": "host-kernel",
+        "runtime": "rust",
+        "ready": {
+          "contract": "orphic.host-kernel-ready.v1",
+          "runtime": "rust",
+          "node": "v22.23.4",
+          "pid": 143441,
+          "specifications": 1,
+          "environmentKeys": [
+            "HOME",
+            "JULIA_DEPOT_PATH",
+            "LANG",
+            "LC_ALL",
+            "ORPHIC_HOST_ACCEPTANCE",
+            "PATH",
+            "PILOT_JULIA_BIN",
+            "PILOT_JULIA_IMAGE_DIGEST",
+            "PILOT_LOCAL_REHEARSAL",
+            "PILOT_NODE_IMAGE_DIGEST",
+            "PILOT_PYTHON_IMAGE_DIGEST",
+            "PILOT_RUST_BIN",
+            "PILOT_RUST_IMAGE_DIGEST",
+            "TSX_DISABLE_CACHE"
+          ],
+          "serviceCredentialsPresent": false,
+          "isolation": "HOST_PROCESS_AND_GUARDIAN_NOT_NETWORK_NAMESPACE",
+          "imageIdentity": "PROTOCOL_TEST_STAND_IN"
+        }
+      },
+      {
+        "role": "supervisor",
+        "runtime": "rust"
+      },
+      {
+        "role": "host-kernel",
+        "runtime": "julia",
+        "ready": {
+          "contract": "orphic.host-kernel-ready.v1",
+          "runtime": "julia",
+          "node": "v22.23.4",
+          "pid": 143483,
+          "specifications": 2,
+          "environmentKeys": [
+            "HOME",
+            "JULIA_DEPOT_PATH",
+            "LANG",
+            "LC_ALL",
+            "ORPHIC_HOST_ACCEPTANCE",
+            "PATH",
+            "PILOT_JULIA_BIN",
+            "PILOT_JULIA_IMAGE_DIGEST",
+            "PILOT_LOCAL_REHEARSAL",
+            "PILOT_NODE_IMAGE_DIGEST",
+            "PILOT_PYTHON_IMAGE_DIGEST",
+            "PILOT_RUST_BIN",
+            "PILOT_RUST_IMAGE_DIGEST",
+            "TSX_DISABLE_CACHE"
+          ],
+          "serviceCredentialsPresent": false,
+          "isolation": "HOST_PROCESS_AND_GUARDIAN_NOT_NETWORK_NAMESPACE",
+          "imageIdentity": "PROTOCOL_TEST_STAND_IN"
+        }
+      },
+      {
+        "role": "supervisor",
+        "runtime": "julia"
+      },
+      {
+        "role": "publisher"
+      }
+    ],
+    "physicalActionAuthorized": false,
+    "independentDomainValidation": "NOT_ESTABLISHED",
+    "imageIdentity": "PROTOCOL_TEST_STAND_INS_ONLY",
+    "networkNamespaceIsolationEstablished": false,
+    "cleanup": {
+      "ownedProcessesQuiesced": true,
+      "privateDirectoryRemoved": true
+    },
+    "fixtureCleanup": {
+      "databaseRemoved": true,
+      "bucketRemoved": true
+    }
+  },
+  "originalResponseCapture": {
+    "contract": "orphic.original-browser-fetch-capture.v1",
+    "capturedCount": 153,
+    "consumedCount": 8,
+    "maximumResponseBytes": 8388608,
+    "maximumRetainedBytes": 67108864,
+    "maximumResponses": 512,
+    "maximumUrlBytes": 8192,
+    "maximumRequestBytes": 131072,
+    "maximumSnapshotBytes": 17825792,
+    "maximumKeyBytes": 1048576,
+    "evidenceBytes": 0,
+    "peakEvidenceBytes": 3268380,
+    "closed": true,
+    "byteAccounting": "UTF-8 serialized snapshots plus complete seen/pending identity keys; excludes JavaScript/runtime object overhead",
+    "method": "Native fetch passthrough; bounded original Response.clone copied before delivery; paired to exact network event and frame; no refetch or response replacement",
+    "timingLimit": "Test-only capture delays response delivery. This is not latency/performance qualification."
+  }
+}

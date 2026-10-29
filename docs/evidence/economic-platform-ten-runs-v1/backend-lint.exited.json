@@ -1,0 +1,16 @@
+{
+  "phase": "backend-lint",
+  "exitedAt": "2026-10-29T03:45:57.474Z",
+  "command": {
+    "id": "backend-lint",
+    "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+    "args": [
+      "node_modules/eslint/bin/eslint.js"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "backend-lint.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "durationMs": 10807.452312000001
+  }
+}

@@ -3,7 +3,8 @@ import type { RegisteredTransformation } from "../scaling/contracts"
 import type { ComputeJob } from "../scaling/queue"
 import { validateCovarianceArtifact, type CovarianceArtifact } from "../scientific/covariance-propagation"
 import { CAPABILITY_JOB_CONTRACT, capabilityDefinition, capabilityImplementation, COVARIANCE_CAPABILITY, registeredCapabilitySpec } from "./catalog"
-import { capabilityProfile, isNativeCapability, nativeTransformationForCapability, parseCapabilitySemantics, validateNativeCapabilitySemantics, type CapabilitySemantics } from "./profiles"
+import { capabilityProfile, nativeTransformationForCapability, parseCapabilitySemantics, validateNativeCapabilitySemantics, type CapabilitySemantics } from "./profiles"
+import { computeRequestProfile } from "../pilot/catalog-request-profile"
 
 export const CAPABILITY_MARKER = "_capability"
 export const MAX_CAPABILITY_REQUEST_BYTES = 16 * 1024
@@ -69,6 +70,23 @@ export function validateCapabilitySelection(request: CapabilityJobRequest, spec:
 }
 
 export function validateCapabilitySemantics(request: CapabilityJobRequest, payload: Record<string, unknown>): void {
+  if (request.capability.id === "logistics.shipment-state" || request.capability.id === "logistics.financial-reconciliation") {
+    const s = request.semantics, shipment = request.capability.id === "logistics.shipment-state", data = object(payload.data)
+    if (s.scope !== (shipment ? "DECLARED_SHIPMENT_EVENTS" : "DECLARED_FINANCIAL_CLAIMS") || payload.contract !== `${request.capability.id}.request.v1` || payload.tenantId !== request.tenantId) fail("semantics", "Operational claim scope, schema and tenant must match the retained request.")
+    if (s.scope !== "DECLARED_SHIPMENT_EVENTS" && s.scope !== "DECLARED_FINANCIAL_CLAIMS") fail("semantics", "Operational claim profile required.")
+    if (s.unit !== (shipment ? "UTC-ISO8601-ms" : `${String(data.currency)}-cent`)) fail("semantics", "Retained operational units must match the selected profile.")
+    return
+  }
+  if (["simulation.finite-game", "simulation.policy-replay", "logistics.economic-scenario"].includes(request.capability.id)) {
+    const s = request.semantics, replay = request.capability.id === "simulation.policy-replay", linked = request.capability.id === "logistics.economic-scenario"
+    const expectedScope = linked ? "LINKED_MOLDING_GAME" : replay ? "DECLARED_POLICY_REPLAY" : "DECLARED_FINITE_GAME"
+    if (s.scope !== expectedScope || payload.contract !== `${request.capability.id}.request.v1` || payload.tenantId !== request.tenantId) fail("semantics", "Economic capability scope, schema and tenant must match the retained request.")
+    // The operational boundary independently validates complete bounded data.
+    const outer = object(payload.data), data = linked ? object(object(outer.game).data) : outer, game = replay ? object(data.game) : data
+    if (s.scope !== "DECLARED_FINITE_GAME" && s.scope !== "DECLARED_POLICY_REPLAY" && s.scope !== "LINKED_MOLDING_GAME") fail("semantics", "Economic profile required.")
+    if (!Array.isArray(data.actors) || canonical(data.actors.map(a => object(a).id)) !== canonical(s.actorOrder) || game.costUnit !== s.costUnit) fail("semantics", "Retained economic actor axes and minimized cost units must match the selected profile.")
+    return
+  }
   const nativeTransformation = nativeTransformationForCapability(request.capability.id)
   if (nativeTransformation) {
     validateNativeCapabilitySemantics(nativeTransformation, request.semantics, payload, request.tenantId)
@@ -96,7 +114,7 @@ export function capabilityAttemptTimeout(job: ComputeJob, spec: RegisteredTransf
   void ignored
   const retainedObservationDigest = `sha256:${hashCanonical({ id: request.requestEvidence.observationId, contract: "pilot.capability-request.v1", tenantId: job.tenantId, request: payload })}`
   const sourceEvidence = [...request.sourceEvidence].sort((a, b) => a.observationId.localeCompare(b.observationId))
-  const requestEvidence = isNativeCapability(request.capability.id) ? { requestEvidence: request.requestEvidence } : {}
+  const requestEvidence = computeRequestProfile(spec.id, spec.inputSchema).requiresRequestEvidence ? { requestEvidence: request.requestEvidence } : {}
   if (request.requestEvidence.observationDigest !== retainedObservationDigest
     || hashCanonical({ payload: job.payload, sourceEvidence, ...requestEvidence }) !== job.inputDigest
     || hashCanonical({ tenantBound: true, sourceEvidence, ...requestEvidence }) !== job.parameterDigest

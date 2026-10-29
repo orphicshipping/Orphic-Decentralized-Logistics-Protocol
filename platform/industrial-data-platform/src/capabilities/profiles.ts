@@ -34,7 +34,19 @@ export type SampledCorridorSemantics = UnqualifiedGeography & {
   time: "STATIC_SCENARIO_NO_EPOCH"
   support: "INTERPOLATE_ONLY_WITHIN_OBSERVED_SUPPORT"
 }
-export type CapabilitySemantics = CovarianceSemantics | StacMetadataSemantics | AbstractAabbSemantics | SampledCorridorSemantics
+export type EconomicSemantics = {
+  scope: "DECLARED_FINITE_GAME" | "DECLARED_POLICY_REPLAY" | "LINKED_MOLDING_GAME"
+  costUnit: "abstract-cost" | "CAD-cent" | "USD-cent"
+  objective: "MINIMIZE_DECLARED_COST"
+  actorOrder: string[]
+  time: "FROZEN_SCENARIO_NO_FORECAST_QUALIFICATION"
+}
+export type OperationalClaimSemantics = {
+  scope: "DECLARED_SHIPMENT_EVENTS" | "DECLARED_FINANCIAL_CLAIMS"
+  unit: "UTC-ISO8601-ms" | "CAD-cent" | "USD-cent"
+  time: "CANONICAL_UTC_AS_OF_CLAIMS"
+}
+export type CapabilitySemantics = CovarianceSemantics | StacMetadataSemantics | AbstractAabbSemantics | SampledCorridorSemantics | EconomicSemantics | OperationalClaimSemantics
 
 export const NATIVE_TRANSFORMATION_IDS = ["adapter.stac.pydantic", "spatial.rtree", "projection.corridor-delay.julia"] as const
 export type NativeTransformationId = typeof NATIVE_TRANSFORMATION_IDS[number]
@@ -77,6 +89,18 @@ export function nativeTransformationForCapability(capabilityId: string): NativeT
 export function isNativeCapability(id: string): boolean { return nativeTransformationForCapability(id) !== null }
 
 export function capabilityProfile(id: string) {
+  if (id === "logistics.shipment-state" || id === "logistics.financial-reconciliation") return {
+    submission: "RETAINED_OPERATIONAL_CLAIMS_ONLY",
+    semantics: { status: "EXPLICIT_RETAINED_CLAIM_PROFILE", units: "Canonical UTC millisecond strings for shipment events; integer CAD/USD cents and thousandths of explicitly matching quantity/rate units for financial claims.", coordinates: "Ordered declared stops or invoice lines; no geographic coordinates, transformations or authority.", time: "Retain event occurrence and receipt separately; cutoff is canonical UTC as-of. No clock or physical delivery certification." },
+    limits: ["2..32 stops and at most 256 immutable event claims; delivery requires arrival and handoff support for all stops.", "1..128 financial lines; money bounded to 1e12 minor units and quantity to 1e9 thousandths, with exact intermediate arithmetic and half-away-from-zero rounding. Unknown or mismatched units cannot produce a computed total."],
+    uncertainty: "Conflicting and partial claims remain explicit; reconciliation is a comparison and never rewrites the submitted quantity, price or total.",
+  } as const
+  if (id === "simulation.finite-game" || id === "simulation.policy-replay" || id === "logistics.economic-scenario") return {
+    submission: "DECLARED_ECONOMIC_SCENARIO_ONLY",
+    semantics: { status: "EXPLICIT_BOUNDED_SCENARIO_PROFILE", units: "Declared minimized abstract costs or integer CAD/USD minor-unit input claims; no realized monetary settlement.", coordinates: "Ordered named actors/actions and row-major cost tensors, not physical coordinates.", time: "Canonical UTC evidence cutoff and explicit validity; discrete synthetic replay rounds are not physical durations." },
+    limits: ["Finite games: 2..4 actors, 2..4 actions each, at most 256 joint cells; absolute input cost at most 1e6 declared units, with explicit floor and arithmetic tolerance.", "Policy replay: 2..16 distinct actors, 1..32 rounds, at most 512 events; fixed local seed and declared views only."],
+    uncertainty: "Partial support and missing costs remain explicit; unknown/conflicted/expired support holds. No empirical behavior, causal or forecast qualification.",
+  } as const
   if (id === "uncertainty.covariance-propagate.julia") id = "uncertainty.covariance-propagate"
   id = nativeCapabilityCore(id)?.id ?? id
   if (id === "uncertainty.covariance-propagate") return {
@@ -108,7 +132,17 @@ export function capabilityProfile(id: string) {
 
 export function parseCapabilitySemantics(value: unknown): CapabilitySemantics {
   const semantics = record(value)
-  if (semantics.scope === "ABSTRACT_LINEAR_ALGEBRA") {
+  if (semantics.scope === "DECLARED_SHIPMENT_EVENTS" || semantics.scope === "DECLARED_FINANCIAL_CLAIMS") {
+    exact(semantics, ["scope", "unit", "time"])
+    if (semantics.time !== "CANONICAL_UTC_AS_OF_CLAIMS" || (semantics.scope === "DECLARED_SHIPMENT_EVENTS" ? semantics.unit !== "UTC-ISO8601-ms" : !["CAD-cent", "USD-cent"].includes(String(semantics.unit)))) fail("Explicit retained operational claim units and time required.")
+  } else if (semantics.scope === "DECLARED_FINITE_GAME" || semantics.scope === "DECLARED_POLICY_REPLAY" || semantics.scope === "LINKED_MOLDING_GAME") {
+    exact(semantics, ["scope", "costUnit", "objective", "actorOrder", "time"])
+    if (!["abstract-cost", "CAD-cent", "USD-cent"].includes(String(semantics.costUnit)) || semantics.objective !== "MINIMIZE_DECLARED_COST"
+      || semantics.time !== "FROZEN_SCENARIO_NO_FORECAST_QUALIFICATION" || !Array.isArray(semantics.actorOrder) || semantics.actorOrder.length < 2 || semantics.actorOrder.length > 16) fail("Explicit bounded economic scenario semantics required.")
+    const actorOrder = semantics.actorOrder as unknown[]
+    for (const actor of actorOrder) if (typeof actor !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(actor)) fail("Explicit actor order required.")
+    if (new Set(actorOrder).size !== actorOrder.length) fail("Duplicate actor axes.")
+  } else if (semantics.scope === "ABSTRACT_LINEAR_ALGEBRA") {
     exact(semantics, ["scope", "inputUnits", "outputUnits", "inputFrame", "inputBasis", "outputFrame", "outputBasis", "time"])
     if (semantics.time !== "NOT_APPLICABLE_STATIC_JACOBIAN") fail("Only an explicit static abstract-vector profile is supported; physical time needs separate qualification.")
     for (const key of ["inputUnits", "outputUnits"]) {

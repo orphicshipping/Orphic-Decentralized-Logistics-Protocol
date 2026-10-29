@@ -49,6 +49,10 @@ import { SHIP_REPLAY_TRANSFORMATIONS, executeShipReplay } from "../scientific/sh
 import { SOURCE_CORROBORATION_TRANSFORMATIONS, executeSourceCorroboration } from "../logistics/source-corroboration"
 import { RESIN_SHIPMENT_TRANSFORMATIONS, assessResinShipment } from "../logistics/resin-shipment"
 import { MOLDING_READINESS_TRANSFORMATIONS, assessMoldingReadiness } from "../logistics/molding-readiness"
+import { ECONOMIC_GAME_TRANSFORMATIONS, assessFiniteGame } from "../logistics/finite-game"
+import { POLICY_REPLAY_TRANSFORMATIONS, replayPopulationPolicies } from "../logistics/policy-replay"
+import { ECONOMIC_SCENARIO_TRANSFORMATIONS, assessEconomicScenario } from "../logistics/economic-scenario"
+import { OPERATIONAL_RECORD_TRANSFORMATIONS, assessShipmentState, reconcileFinancialClaims } from "../logistics/operational-records"
 
 import { FREIGHT_PORTFOLIO_TRANSFORMATIONS, assessSatelliteActivity, assessTerminalReadiness, allocateTerminalLoads } from "../logistics/freight-portfolio"
 import { INFERENCE_TIME_TRANSFORMATIONS, executeClockAlignedHeading, executeTrajectoryPrefix } from "../scientific/inference-time-integration"
@@ -58,6 +62,10 @@ import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientif
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...ECONOMIC_GAME_TRANSFORMATIONS,
+  ...POLICY_REPLAY_TRANSFORMATIONS,
+  ...ECONOMIC_SCENARIO_TRANSFORMATIONS,
+  ...OPERATIONAL_RECORD_TRANSFORMATIONS,
   ...MOLDING_READINESS_TRANSFORMATIONS,
   ...RESIN_SHIPMENT_TRANSFORMATIONS,
   ...SOURCE_CORROBORATION_TRANSFORMATIONS,
@@ -206,7 +214,12 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
     throw new FoundationError("compute-tenant", "The operational request must match the authenticated or leased tenant.", 403)
   }
   let value: unknown
-  if (id === "logistics.molding-readiness") value = assessMoldingReadiness(payload)
+  if (id === "simulation.finite-game") value = assessFiniteGame(payload)
+  else if (id === "logistics.shipment-state") value = assessShipmentState(payload)
+  else if (id === "logistics.financial-reconciliation") value = reconcileFinancialClaims(payload)
+  else if (id === "logistics.economic-scenario") value = assessEconomicScenario(payload)
+  else if (id === "simulation.policy-replay") value = replayPopulationPolicies(payload)
+  else if (id === "logistics.molding-readiness") value = assessMoldingReadiness(payload)
   else if (id === "logistics.resin-shipment-assessment") value = assessResinShipment(payload)
   else if (id === "evidence.source-corroboration") value = executeSourceCorroboration(id, payload)
   else if (id === "logistics.satellite-activity") value = assessSatelliteActivity(payload as Parameters<typeof assessSatelliteActivity>[0])

@@ -2,7 +2,7 @@ import { FoundationError, hashCanonical } from "../foundation/canonical"
 import type { RegisteredTransformation } from "../scaling/contracts"
 import { prepareGovernedComputeSubmission, validateRetainedObservationEnvelope, type GovernedComputeSubmission } from "../pilot/governed-compute"
 import { CAPABILITY_MARKER, object, parseCapabilityJobRequest, validateCapabilitySelection, validateCapabilitySemantics } from "./execution"
-import { nativeCapabilityCore } from "./profiles"
+import { computeRequestProfile } from "../pilot/catalog-request-profile"
 
 /** Resolves only existing immutable object custody and produces the existing governed submission. */
 export async function prepareCapabilitySubmission(input: {
@@ -26,12 +26,12 @@ export async function prepareCapabilitySubmission(input: {
   const payload = structuredClone(object(observation.request))
   if (Object.hasOwn(payload, CAPABILITY_MARKER) || payload.tenantId !== input.tenantId) throw new FoundationError("capability-tenant", "Retained capability input has an invalid tenant or reserved binding.", 403)
   validateCapabilitySemantics(request, payload)
-  const native = nativeCapabilityCore(spec.id) !== null
+  const requiresRequestEvidence = computeRequestProfile(spec.id, spec.inputSchema).requiresRequestEvidence
   const submission = prepareGovernedComputeSubmission({
     tenantId: input.tenantId,
     contractId: spec.id, contractVersion: spec.version, idempotencyKey: request.idempotencyKey,
     sourceEvidence: request.sourceEvidence.map(({ observationId, observationDigest }) => ({ observationId, observationDigest })),
-    ...(native ? { requestEvidence: { observationId: request.requestEvidence.observationId, observationDigest: request.requestEvidence.observationDigest } } : {}),
+    ...(requiresRequestEvidence ? { requestEvidence: { observationId: request.requestEvidence.observationId, observationDigest: request.requestEvidence.observationDigest } } : {}),
     payload,
   })
   submission.payload = { ...submission.payload, [CAPABILITY_MARKER]: { contract: "capability.job-binding.v1", request, requestDigest: hashCanonical(request) } }

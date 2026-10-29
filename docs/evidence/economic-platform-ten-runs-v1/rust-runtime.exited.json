@@ -1,0 +1,16 @@
+{
+  "phase": "rust-runtime",
+  "exitedAt": "2026-10-29T03:45:09.271Z",
+  "command": {
+    "id": "rust-runtime",
+    "program": "rustc",
+    "args": [
+      "--version"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "rust-runtime.log",
+    "logSha256": "55cd0529c005d3f62869ea6e2271bfa9d5196f56dc65a8be00a371af114a4a98",
+    "durationMs": 67.55714000000035
+  }
+}

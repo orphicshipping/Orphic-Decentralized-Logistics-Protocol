@@ -108,8 +108,8 @@ try {
         assert.equal(requests.length,before,'Preview does not send an API request');
         if(!confirm){await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(requests.length,before);return null;}
         const routes:Record<string,string>={observation:'observations',state:'state',package:'packages',review:'review',compute:'compute',workflow:'workflows',read:'read','review-read':'review/read',mcp:'mcp'};
-        const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===`/api/pilot/${routes[target]}`&&r.request().method()==='POST'&&r.status()===expectedStatus);
-        await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();await waiting;await page.getByRole('dialog').waitFor({state:'detached'});return expectedStatus<400?read():null;
+        const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===`/api/pilot/${routes[target]}`&&r.request().method()==='POST');
+        await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();const response=await waiting;assert.equal(response.status(),expectedStatus,`Unexpected API status for ${target}`);await page.getByRole('dialog').waitFor({state:'detached'});return expectedStatus<400?read():null;
       };
       const inspectRefusal=async(response:any,scope:string,surface:string,forbiddenValues:string[]=[],capturedBody?:any)=>{
         const headers=response.headers(),receiptHash=headers['x-denied-read-receipt-hash'],auditEventHash=headers['x-denied-read-audit-hash'];

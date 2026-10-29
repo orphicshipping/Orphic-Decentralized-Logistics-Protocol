@@ -1,0 +1,16 @@
+{
+  "contract": "orphic.economic-prior-invocation.v1",
+  "sourceCommit": "73f99ac73fad1ce4a44e3eec0028ee243ed0ddaf",
+  "sourceTree": "414f1f6b6bc0032fe643d6fd9ddc419e0d4b464d",
+  "equivalentRetainedCommit": "79257a9d03fec458d8fda6f95dd4414b2e25e6e0",
+  "result": "failed",
+  "consecutivePasses": 0,
+  "failure": "run-01 failed; inspect /workspace/orphic-local-verification/economic-73f99ac-v2/run-01.log. A new source requires a fresh series.\n\n1 !== 0\n",
+  "failedAssertions": [],
+  "sourceSeriesSha256": "2084533993ad75237ca85166354665d2afad431e26d4df22bddf29ac1fffc9df",
+  "sourceTapSha256": "e663236476acab426caa4772db95899892ba95a6abd02e17d84d008d4d227caa",
+  "disposition": "Browser/API request custody failure reproduced; adapter and per-attempt binding corrected with five regression cases.",
+  "streakPolicy": "New source began a fresh full invocation; no earlier pass was counted.",
+  "browserFailure": "stage compute: page.waitForResponse: Timeout 15000ms exceeded while waiting for event \"response\"",
+  "sourceBrowserReceiptSha256": "9041fe8736981c903d7b54ba16c860264af9abd9b8ebdac21b5ac248b1cc59d3"
+}

@@ -1,0 +1,20 @@
+{
+  "contract": "orphic.economic-prior-invocation.v1",
+  "sourceCommit": "6d48b8a8fea9a68dab3fc83979a430bfa9970c3c",
+  "sourceTree": "32407fef51b7bfd1b6ad65083ac2f041bfda492a",
+  "equivalentRetainedCommit": "bf9f53698fe25e551b2360b985f6a8c99edb75d4",
+  "result": "failed",
+  "consecutivePasses": 0,
+  "failure": "backend-full-regression failed; inspect /workspace/orphic-local-verification/economic-6d48b8a-v1/backend-full-regression.log. A new source requires a fresh series.\n\n1 !== 0\n",
+  "failedAssertions": [
+    "not ok 93 - actual catalog and corridor imports succeed when loading every native execution module is refused",
+    "not ok 191 - every catalogued exact method identity has a governed public submission/read profile",
+    "not ok 271 - one unchanged covariance capability has two explicit compatible implementations and keeps Node default",
+    "not ok 585 - authenticated request flows through PostgreSQL, worker, encrypted object, outbox, and governed read",
+    "not ok 1164 - the scaling catalog pins every implemented compute runtime by source digest"
+  ],
+  "sourceSeriesSha256": "d8796cb3cf0711e9a36a652e6c2c18ca6165ac269ce74f3501a5f3c67e17e952",
+  "sourceTapSha256": "105f2f438d6a3e4032292069508d5a3bf4f7531c323c237eadf081370e41e9f0",
+  "disposition": "Stale inventory assertions corrected without removing checks.",
+  "streakPolicy": "New source began a fresh full invocation; no earlier pass was counted."
+}

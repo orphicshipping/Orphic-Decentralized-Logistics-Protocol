@@ -1,0 +1,76 @@
+{
+  "contract": "orphic.economic-source-intake.v1",
+  "scope": "Exact uploaded archive identities; focused review, not equal-depth audit or donor runtime qualification. New code is original; donor code and graphics are not vendored.",
+  "archives": [
+    {
+      "archive": "Freight-master.zip",
+      "sha256": "dce03fb2dd417cbed0a16e5380393132e628121791042e5a241fbd22b3f8b24b",
+      "files": 418,
+      "expandedBytes": 3357716
+    },
+    {
+      "archive": "tms-main.zip",
+      "sha256": "17ae325f4c6d60935df963be4b3842f62151a02d859fb6c18e0138faf2a264f9",
+      "files": 613,
+      "expandedBytes": 3067138
+    },
+    {
+      "archive": "Awesome-Economic-World-Models-main.zip",
+      "sha256": "347cdacc5083b7fae05d53c007c13e1273d8e4ac19ddb21882039acc5f973ed6",
+      "files": 12,
+      "expandedBytes": 18754301
+    },
+    {
+      "archive": "game-theory-foundation-models-main.zip",
+      "sha256": "4f7c789cdd9dc5013390dc7d0b5b4a19584cd1813c6b910c02a377b19270e569",
+      "files": 38,
+      "expandedBytes": 269740
+    },
+    {
+      "archive": "Axelrod-Game-Theory-Population-Based-main.zip",
+      "sha256": "39d27efb08e55c5b3cac492120f1e95b70fa63e193bfa729dc43ba983b344af7",
+      "files": 13,
+      "expandedBytes": 17442
+    },
+    {
+      "archive": "FLAMEGPU2-Prisoners-Dilemma-ABM-main.zip",
+      "sha256": "d8983917451ea5383d71ded6acef544ede39275d8d32f6e864e1fdcde01ceff2",
+      "files": 22,
+      "expandedBytes": 10686211
+    },
+    {
+      "archive": "Game_Theory-master.zip",
+      "sha256": "ca2c67de13c97dda613cb3d102a8d44fac7048a9f126f9f1819b7fc9e0df0142",
+      "files": 17,
+      "expandedBytes": 2722904
+    },
+    {
+      "archive": "gametheory-master.zip",
+      "sha256": "6fc5a1730c3ed84bcaee2c64ab16873c487227a0d13983fc0b17babf2785a238",
+      "files": 52,
+      "expandedBytes": 402347
+    },
+    {
+      "archive": "DataStructuresAlgorithms-master.zip",
+      "sha256": "65d06a93ea64006d342dfe1f1a84df2fd1c71b310579e959e1e0997b430be754",
+      "files": 191,
+      "expandedBytes": 1493162
+    },
+    {
+      "archive": "TensorGames.jl-main.zip",
+      "sha256": "acb5029d2d810eb29fc8a624cc858b8757a8f4165dcbeab56f352fafce8a3f16",
+      "files": 15,
+      "expandedBytes": 23351
+    }
+  ],
+  "duplicates": [
+    {
+      "archive": "DataStructuresAlgorithms-master.zip",
+      "sha256": "65d06a93ea64006d342dfe1f1a84df2fd1c71b310579e959e1e0997b430be754",
+      "copies": 2
+    }
+  ],
+  "implementation": "docs/GOVERNED-ECONOMIC-SCENARIOS.md",
+  "gpuExecutionAuthorized": false,
+  "physicalActionAuthorized": false
+}

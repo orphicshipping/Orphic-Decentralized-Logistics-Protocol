@@ -1,0 +1,18 @@
+{
+  "phase": "julia-tests",
+  "exitedAt": "2026-10-29T03:45:18.936Z",
+  "command": {
+    "id": "julia-tests",
+    "program": "/workspace/orphic-real-time-system/.tools/julia-1.13.2/bin/julia",
+    "args": [
+      "--startup-file=no",
+      "--project=julia",
+      "julia/test/runtests.jl"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "julia-tests.log",
+    "logSha256": "22532f4bf03c290dc1a33981666c39a0bfd3b1173a004d7a00a7c3de567b6d6d",
+    "durationMs": 6571.88901
+  }
+}

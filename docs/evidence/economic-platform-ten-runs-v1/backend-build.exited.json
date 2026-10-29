@@ -1,0 +1,18 @@
+{
+  "phase": "backend-build",
+  "exitedAt": "2026-10-29T03:46:34.539Z",
+  "command": {
+    "id": "backend-build",
+    "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+    "args": [
+      "node_modules/next/dist/bin/next",
+      "build",
+      "--turbopack"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "backend-build.log",
+    "logSha256": "25cf3aa822d790aa5bc8b628790eaaba85825fd56b34121b3a6cd8848db8e764",
+    "durationMs": 35941.543206999995
+  }
+}

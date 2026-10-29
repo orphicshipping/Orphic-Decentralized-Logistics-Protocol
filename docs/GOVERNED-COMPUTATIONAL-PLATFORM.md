@@ -4,13 +4,15 @@ Capabilities define the boundaries; languages implement them. The existing contr
 
 The [supply-chain operating loop](SUPPLY-CHAIN-OPERATING-LOOP.md) maps these capabilities to visibility, digital-twin modelling, planning, separately authorized execution and outcome feedback. It records the current implementation limits and the interpretation of observability, controllability, coordination cost and chokepoint exposure.
 
+The [economic scenario and operational-record increment](GOVERNED-ECONOMIC-SCENARIOS.md) adds finite-game checks, deterministic policy replay, linked physical-plan review, all-stop shipment state and immutable financial mismatch assessment within the same platform.
+
 ## Current status key
 
 - **Implemented / locally exercised:** the stated bounded behavior has execution evidence; it does not establish scientific accuracy or production authority.
 - **Partial:** executable parts exist, with the stated integration or qualification still pending.
 - **Planned / disabled:** no qualified execution path is exposed.
 
-The current catalog has **102 capability definitions and 103 implementation bindings**, organized into seven bundles. Four capability semantic profiles accept governed capability jobs; the other 98 retain their existing bounded submission paths and remain unresolved in the new semantic adapter. The [resin shipment assessment](RESIN-SHIPMENT-ASSESSMENT.md) and [linked molding-readiness assessment](COUPLED-MOLDING-OPERATING-MODEL.md) use the existing bounded operational submission path. Covariance has interchangeable guarded Node and Julia implementations. This is not a claim that every implementation is interchangeable.
+The current catalog has **107 capability definitions and 108 implementation bindings**, organized into seven bundles. Nine capability semantic profiles accept governed capability jobs; the other 98 retain their existing bounded submission paths and remain unresolved in the new semantic adapter. The [resin shipment assessment](RESIN-SHIPMENT-ASSESSMENT.md) and [linked molding-readiness assessment](COUPLED-MOLDING-OPERATING-MODEL.md) use the existing bounded operational submission path. Covariance has interchangeable guarded Node and Julia implementations. This is not a claim that every implementation is interchangeable.
 
 The [ten-run host acceptance record](evidence/unified-platform-ten-runs-v1/README.md) qualifies one connected operator workflow at clean source `9481ba5`: ten consecutive fresh runs, 53 browser checks and eleven first-attempt jobs per run, all four worker languages, compatible Node/Julia interchange, six exact-preview workflow controls, a four-stage durable parent, publication and verified cleanup. The 110 job identities are distinct; no source/build change, failed job, retry or worker skip occurred. This closes the stated local host workflow gate. Current complete-image/recovery, broader semantic-adapter and independent domain/production qualification remain separate work.
 
