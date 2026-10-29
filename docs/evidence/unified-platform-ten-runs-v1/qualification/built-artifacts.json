@@ -1,0 +1,3350 @@
+{
+  "digest": "68d5cefbcbe042b0a861411eb1adfb3479061e52a69c66f95b293c5b6213cf4e",
+  "files": [
+    {
+      "path": "dist/assets/OrbitControls-UbOrVs_8.js",
+      "sha256": "274e934b3bbc6600e2abc5d4f614218234f62e4aa268586009469560d32f8387",
+      "bytes": 19111
+    },
+    {
+      "path": "dist/assets/accessToken-B7pnIiU3.js",
+      "sha256": "5bf5dc807737f993a45122880778e68e1c12d4cf25c3074a180ff4de0a705069",
+      "bytes": 1018
+    },
+    {
+      "path": "dist/assets/control-Bg98cNbf.js",
+      "sha256": "4172afb4d727caca405244629f74544efb18b49135f86b6cf1d49513705b0854",
+      "bytes": 29745
+    },
+    {
+      "path": "dist/assets/control-ChONiXOC.css",
+      "sha256": "3dff6316da25fbb0442944416a41b7ca8b128713d63000c7b3a6d2efb6e58237",
+      "bytes": 7159
+    },
+    {
+      "path": "dist/assets/embedded-Dow13Tnt.js",
+      "sha256": "885392e5bdb29f473566b4690baac37480d0acb61face94203b1055a142071ac",
+      "bytes": 1174
+    },
+    {
+      "path": "dist/assets/industrial-DBGtLlQV.js",
+      "sha256": "dd35c90741d7b2a438de0cba58010f84bbb43824516fe10aee6a862088de97ed",
+      "bytes": 23322
+    },
+    {
+      "path": "dist/assets/industrial-SHkK-58z.css",
+      "sha256": "58b38a72db1c484ad0a65ceaf32446b028f558d3c8cce0b2c68d43830b242c1f",
+      "bytes": 3429
+    },
+    {
+      "path": "dist/assets/instruments-C5WwTOzf.css",
+      "sha256": "a0cf4669574bb87a0774edd700cc2c8f55a1549c34a0e102a3a1a247f3c0236b",
+      "bytes": 8908
+    },
+    {
+      "path": "dist/assets/instruments-n0xNouoq.js",
+      "sha256": "f85e61f593563b833bf9ec60ae701ac48a30573024cb6a24f361025f50bd4c95",
+      "bytes": 33882
+    },
+    {
+      "path": "dist/assets/model-BOvbKVZR.js",
+      "sha256": "aa04e4ac18c133d4acc528a0a3bc7834c1b826bcae6801f2cb2a2dd91bc8ac6e",
+      "bytes": 17836
+    },
+    {
+      "path": "dist/assets/projection-BYBGrxHD.js",
+      "sha256": "8da2a28bc8b68baa7c7e72d9906368617cd7246d9125a786046d6f9b4811fca2",
+      "bytes": 580017
+    },
+    {
+      "path": "dist/assets/scene-BrsM7czD.css",
+      "sha256": "10a4dca188ff0b17523d7cf655b8afce863157d0b51664038aa41efa85d11edb",
+      "bytes": 7148
+    },
+    {
+      "path": "dist/assets/scene-bzrSjyoq.js",
+      "sha256": "002db8347dc8e7fffc5b1e442c0544527832813c48dd5f116850ae1beaefbedb",
+      "bytes": 97113
+    },
+    {
+      "path": "dist/assets/twin-DJ95yBOV.css",
+      "sha256": "e28caa653294eb70d1bcfba82d10999074e74ed1057c7e97a39de38fa20a4550",
+      "bytes": 10847
+    },
+    {
+      "path": "dist/assets/twin-DMauslx6.js",
+      "sha256": "71871fc59e73a242e0dbfdb634c2c565dc720624f146936d3de29e370cca01d8",
+      "bytes": 106357
+    },
+    {
+      "path": "dist/assets/world-DE4tKohg.js",
+      "sha256": "9d8b61a67d68e8241d8989c59635c7af73cedc38a6e7186ff493e01d6485fbc0",
+      "bytes": 84947
+    },
+    {
+      "path": "dist/assets/world-DnGvODVk.css",
+      "sha256": "8bc0998ac10d349c1b9182719b1e401e01d55e397fd5bdef87c417191b026346",
+      "bytes": 11974
+    },
+    {
+      "path": "dist/data/countries-110m.json",
+      "sha256": "2516c915867c7baf18ddec727aec46c315541a07cfb3d79a6559b05d5e94eee8",
+      "bytes": 107761
+    },
+    {
+      "path": "dist/data/land-50m.json",
+      "sha256": "619477ff690c086885e45cb91707d783805561bd75ae8e437b7d4694b0204e0f",
+      "bytes": 545534
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "d232292b32aa381f6814f6c4e068719aebc4fa5d38c5bdb17cd535451f81a76e",
+      "bytes": 1070
+    },
+    {
+      "path": "dist/industrial.html",
+      "sha256": "553a23be5a09a4761935aae81f20eb957227645ea904f39489974771057c6bef",
+      "bytes": 918
+    },
+    {
+      "path": "dist/instrument-workbench.html",
+      "sha256": "6be851aaef5446dd31911770b1c122eb4948ec4735f2d6b5b8ccbe5005fd9a89",
+      "bytes": 868
+    },
+    {
+      "path": "dist/models/ATTRIBUTION.json",
+      "sha256": "248b4de4cbc1dd006279bd7157d39d9a7a9acb7766a9fd0531d7a048b3aaba10",
+      "bytes": 1934
+    },
+    {
+      "path": "dist/models/atr72.glb",
+      "sha256": "4641e4cd87015dfcbd94d6ec2f1f0a1d6423d814413ce6df8e8f874cb96b1915",
+      "bytes": 263948
+    },
+    {
+      "path": "dist/models/b789.glb",
+      "sha256": "182963a700f02102c8aa3a11e467a33df383cdf1c58418e561104439dfec61af",
+      "bytes": 470200
+    },
+    {
+      "path": "dist/models/bell206.glb",
+      "sha256": "6a47c8b2c13106e40219483598ef772da35b63261688406f427f24c5a8f92027",
+      "bytes": 320788
+    },
+    {
+      "path": "dist/models/citation2.glb",
+      "sha256": "5c8a7a98cdbb24faac928370df7f3adc03da8388663a6bb856b59366d271af1e",
+      "bytes": 562036
+    },
+    {
+      "path": "dist/models/mq9.glb",
+      "sha256": "18e8588f44ed4522f838b5d1ce1ead6ef4c08dc5536e21cf7f2d8e60b045ad35",
+      "bytes": 542880
+    },
+    {
+      "path": "dist/scene.html",
+      "sha256": "ccb7c1076cfebb9aa91e33d16df084ca72505a1b912c082c53cb90a97b2dbc62",
+      "bytes": 1195
+    },
+    {
+      "path": "dist/twin.html",
+      "sha256": "b07ab6547d86759dc4cb0c74736e499d3146b08fe55adfe1e47f895ebc1b01ac",
+      "bytes": 1570
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page/app-build-manifest.json",
+      "sha256": "dffd3561310e996efa5a886b7ec89d16fff7b218d935803b544063bb4b52b15d",
+      "bytes": 449
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page/app-paths-manifest.json",
+      "sha256": "e96e120dd8e4ae7f5c12a0e9695e528fd90b9b885af3e592cd2695ba972bebe1",
+      "bytes": 50
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page.js",
+      "sha256": "0e0c199bc7739524a4bb9489cc36f58f0e2f77d65d0fe23000e9af14b8cb8c46",
+      "bytes": 818
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page.js.nft.json",
+      "sha256": "3e77b6813e178478964315fd1853a27dcf1304a95924fa564fa042e70f94eace",
+      "bytes": 5651
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/_not-found/page_client-reference-manifest.js",
+      "sha256": "7d1e6e23eb290d242ef0af5cd66782207c979ca4e822703c0f24de44d7a1d630",
+      "bytes": 7371
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route/app-build-manifest.json",
+      "sha256": "6465277a8a7f5781d552f4e11e5f8a07605ff668693828efc2a1ef34beeec361",
+      "bytes": 280
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route/app-paths-manifest.json",
+      "sha256": "c5c721267c3407a0246c6731d7cf64093e087e1237874346901277d469561695",
+      "bytes": 58
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route.js",
+      "sha256": "7a01c5004c04afa50be298eca53d67c9faaded29f167347705eba025666dffe1",
+      "bytes": 349
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route.js.nft.json",
+      "sha256": "34a048c3c41e525085291910d6d9f9d7de1138d80290909ee67771c0b637fe6f",
+      "bytes": 204144
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/[...path]/route_client-reference-manifest.js",
+      "sha256": "623962048c888fc2b9a0b0a3068c183a13ea65e68f8101357d4d172d63c22b4d",
+      "bytes": 316
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route/app-build-manifest.json",
+      "sha256": "926667a2114623ee9935181f453b34d7bce7686d3936594d5804b1f24f6561fe",
+      "bytes": 284
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route/app-paths-manifest.json",
+      "sha256": "3b348499868ea3747dc2a8fb9c85e1cb0be8ace5cb02531d898058e37e40d1ca",
+      "bytes": 66
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route.js",
+      "sha256": "48b25fc800f1d9c6fbd24f878bf0f00725289bf31548ee849bd3b06dead11be9",
+      "bytes": 533
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route.js.nft.json",
+      "sha256": "f1d217f53e677f815e26ca211f741f2798c123829ad248b052bbbe563c42cc88",
+      "bytes": 220574
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquire/route_client-reference-manifest.js",
+      "sha256": "b82a1f8379bf15c3c9bdfc45182c5ddf26945bfb3c966f20ed9e6041f0141b8f",
+      "bytes": 320
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route/app-build-manifest.json",
+      "sha256": "b2b218dac2dc4d79d7cb24e77614b2818c0602c9e6ddc2a2cf066a4aba9abb70",
+      "bytes": 288
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route/app-paths-manifest.json",
+      "sha256": "a0da080f2243f793f689e6158f6bc02f03be96fcdf4251fb16ea4a2ba0a22395",
+      "bytes": 74
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route.js",
+      "sha256": "918a16a678a0752a2250e2c61ee9d9c8ba65207c63088d7b62a663a1e9b0ec16",
+      "bytes": 576
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route.js.nft.json",
+      "sha256": "5cd936de3176ae1882987f2b56c150f4f1d6461c639abee1d2e336fbb554834b",
+      "bytes": 220613
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/acquisition/route_client-reference-manifest.js",
+      "sha256": "3d5c23016a2951c308948f24bddbcf9369d429c6cb0083efb147f1ff93cd75d7",
+      "bytes": 324
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route/app-build-manifest.json",
+      "sha256": "ce20fb850c7ec91154e85a0669e3dfb8a809380d7cb965c912ed0ede516f74f5",
+      "bytes": 284
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route/app-paths-manifest.json",
+      "sha256": "7a34cafba86883f13bd41d2e21dd90cf37d708747135f7c76d17f23db239a7d8",
+      "bytes": 66
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route.js",
+      "sha256": "996938559b2ff0ef0a3bbb30cc5e087d8c7777a55ae21bb22e73628fb2cc6892",
+      "bytes": 476
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route.js.nft.json",
+      "sha256": "3a76ca564c635fe4cf87544909eccc512376ec5b9e38495609490292157c3da0",
+      "bytes": 220517
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/compute/route_client-reference-manifest.js",
+      "sha256": "f4d36d0cd48e7c3376388ce6a77230362e29cafc304dd98d334db3dd3d9de505",
+      "bytes": 320
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route/app-build-manifest.json",
+      "sha256": "d928166f800a5d02a1c715066427f8d8e220568fe743745ad98f215c89177376",
+      "bytes": 283
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route/app-paths-manifest.json",
+      "sha256": "9e790c32303805f5bb8283538c08d4ea2c20d2541e625601d0b9794d29c6ea82",
+      "bytes": 64
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route.js",
+      "sha256": "40fe57f999c462a01219e52bafa38cc3bb59971e1c4fc3cd8c6049ac5351da0a",
+      "bytes": 324
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route.js.nft.json",
+      "sha256": "431810eb856f4f738446b7a842886f7beea802f747134246396c53a45d5c34be",
+      "bytes": 14075
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/health/route_client-reference-manifest.js",
+      "sha256": "2702cbf328227090d57d1a5ed19c73c67f48c16fa5b32caad73232d82352d09a",
+      "bytes": 319
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route/app-build-manifest.json",
+      "sha256": "90ab78750d3565c8d37edd7a26dfbd5d391e8ea07d5249a390f0c4f62151ecf4",
+      "bytes": 288
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route/app-paths-manifest.json",
+      "sha256": "b0b482b6de716897271e36a317bb4586be51f059d4ef16b718f0a9adeb0421e7",
+      "bytes": 74
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route.js",
+      "sha256": "2ca63e8b9530eebefa3442713a04dc70a8953b8af935003fce70237f5f46dd36",
+      "bytes": 480
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route.js.nft.json",
+      "sha256": "2cf480631e5f5f2b05140109f911bd6f09fd2b9b97a3a6787488a945f13f0dcd",
+      "bytes": 214925
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/instruments/route_client-reference-manifest.js",
+      "sha256": "8f52ae4adf56a9ca48f5c9fa379195e3bb31ddfba852080c1e4a156d2776a1a8",
+      "bytes": 324
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route/app-build-manifest.json",
+      "sha256": "387bd02bfaf117c37d5ea00daa73ece09929dffbc90e8e12718a288eb247e3eb",
+      "bytes": 281
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route/app-paths-manifest.json",
+      "sha256": "8b0f991f528429c0151ae6796a02e53f92c5ce02f31b127c78cfc7620332c5fa",
+      "bytes": 60
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route.js",
+      "sha256": "e2359d12f7a451270e53d6e9f42792cd58626c416cdf814b6fa02af577b70222",
+      "bytes": 267
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route.js.nft.json",
+      "sha256": "6b829858bd7eae02345ece170a46a7db936aad3e7020c6b38663e188b8f1c055",
+      "bytes": 5370
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/live/route_client-reference-manifest.js",
+      "sha256": "49cfe3605aa55d7f036fc1806b08f06a2d479b7ff33b0020947ee00111f3727b",
+      "bytes": 317
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route/app-build-manifest.json",
+      "sha256": "7adc8d61a4a1d38da5137a2b867990c2487aa45cf9cf4f1ae8332dd3dfcd31ff",
+      "bytes": 280
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route/app-paths-manifest.json",
+      "sha256": "f9f52430a2f69d24fb450c76583e6622aa6601051753cf075ba3b61cdc2977ca",
+      "bytes": 58
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route.js",
+      "sha256": "413103b9ddceee0815551809abb3384a9423a5df78d47c75644e0ec4b58466fb",
+      "bytes": 760
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route.js.nft.json",
+      "sha256": "67f50dc6f7a28158db7c0504ef2e2ec300172beb0681982f2c74795fd9192311",
+      "bytes": 220805
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/mcp/route_client-reference-manifest.js",
+      "sha256": "5f816e59ad34f62ec781f54a01e68d16dbd6e2da19bfb10284c229b55a5cfffd",
+      "bytes": 316
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route/app-build-manifest.json",
+      "sha256": "3b4ce9f3bc6c535a3e6d96074b605e1af6f2add4c74a13e210178cbe99519896",
+      "bytes": 284
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route/app-paths-manifest.json",
+      "sha256": "7947046b4d08ef0070fa7ff85443b0443d3c4b00ffa689ad76776fd31ca50a26",
+      "bytes": 66
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route.js",
+      "sha256": "fbc69ebd5b2776907af59e3456a186a4664d668b61b1ebcf672131f429d2db9e",
+      "bytes": 327
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route.js.nft.json",
+      "sha256": "88a0b4bdea67029f83b2c470c5daf87e3c93e96a19af9f571a1ee595b73f4dc9",
+      "bytes": 8483
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/metrics/route_client-reference-manifest.js",
+      "sha256": "8fcd78f5b1afe7c7f11c0194dcce822296797415ddadb7d4c8698db421394ae3",
+      "bytes": 320
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route/app-build-manifest.json",
+      "sha256": "8912ea6b1afbd69ec03cb03aceb23d46dbec540fe95b74693b0a2c878734a97a",
+      "bytes": 289
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route/app-paths-manifest.json",
+      "sha256": "8bb6ca5c24c4eb6262919870ad3973fde3a10faaa4e05708aff787dad077b132",
+      "bytes": 76
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route.js",
+      "sha256": "229735e6b35fe1ee0bacc6cbd75507bd0b00c6a12bd555800a082537aabd171a",
+      "bytes": 481
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route.js.nft.json",
+      "sha256": "91195480034066f43d0a9fbd9c6cede2ce5d3c23579ffa3b8f6fc630b30b9a24",
+      "bytes": 220517
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/observations/route_client-reference-manifest.js",
+      "sha256": "de871965b86bb230b08e2cfaad08bd4ac1d24407b99d9aa52b230fb9902f559e",
+      "bytes": 325
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route/app-build-manifest.json",
+      "sha256": "22ea32754fb1d12c2bc95feb5b1ba2f0a77e536d8102242522de8bed580b8675",
+      "bytes": 285
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route/app-paths-manifest.json",
+      "sha256": "b7a40a9a45199ab00cc41fbb0cea6fb74c90e8b43e30cf3eaa3e7d097a5dad78",
+      "bytes": 68
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route.js",
+      "sha256": "61e59d9f53177ab445766e4cd66fec42cc51173440e472036fe2fe0e247196b6",
+      "bytes": 438
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route.js.nft.json",
+      "sha256": "cd1e10c106fbee1bc69b01bde5ead8af6f04041ad241441427d9f835e291604c",
+      "bytes": 14185
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/packages/route_client-reference-manifest.js",
+      "sha256": "859cb50932a4aeb8658f9ab6a503337eb9fd9304cd14909e76fff3842c0000ee",
+      "bytes": 321
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route/app-build-manifest.json",
+      "sha256": "ea129ffb9d4f5d2e6293359fe43c5c3a36ba976b33d8887a801725f13a729b6e",
+      "bytes": 281
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route/app-paths-manifest.json",
+      "sha256": "20e33e4661ba93a4bcb0c79d1704dda4f5321747a138379179f9f219fca79856",
+      "bytes": 60
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route.js",
+      "sha256": "891950bfaa450b2168a12e3e39d26ce7db02b21ed42684e3da0d8eeae8da7e59",
+      "bytes": 725
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route.js.nft.json",
+      "sha256": "0ada512a15314a9ae58cff65578359c9ed04a83f3917a6d1b9baa9eda80237db",
+      "bytes": 220769
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/read/route_client-reference-manifest.js",
+      "sha256": "5fa13ec320c1cca253072c9a03ef1f87cacd168c1eba061fafe5e4408ba56b08",
+      "bytes": 317
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route/app-build-manifest.json",
+      "sha256": "9420bc1e92a5d3648151a8dbc495bdb11cda6d3296908d830ea015cb5c467c5c",
+      "bytes": 283
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route/app-paths-manifest.json",
+      "sha256": "9906cb7905c782ce92123a75efc28c8f444506837e1e83325319fffdee5fcb1c",
+      "bytes": 64
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route.js",
+      "sha256": "3de273384c39e496b995860be6da525615be54f20a6997aa5d39103896cb3911",
+      "bytes": 568
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route.js.nft.json",
+      "sha256": "3ca28d3f60ced5e40cdc1c471fdec7f94420fb2df6ebb9a9854c66a496105a93",
+      "bytes": 220610
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/replay/route_client-reference-manifest.js",
+      "sha256": "1bb4af30b5127b17e6b2919fcedcbffeae9fce43deb98f95752281ead0b664b2",
+      "bytes": 319
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route/app-build-manifest.json",
+      "sha256": "34a7c0075798e199e4a3d6c5b181da3fa469bfd2b274f219b3fefc4bce238a0d",
+      "bytes": 290
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route/app-paths-manifest.json",
+      "sha256": "6ad2f57fd30ba5cba74d314bfa6b0800cefd2f0be6055f66742669e6438b9a42",
+      "bytes": 78
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route.js",
+      "sha256": "acb85c5e8043e1f67a6bbd5ea37dc436cc6f561833d697f4eefc792ddaac34cc",
+      "bytes": 336
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route.js.nft.json",
+      "sha256": "f525ea703261dd49d8ff867eea1284c4381b7a31e9828a396254e33fb1ea6726",
+      "bytes": 8843
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/health/route_client-reference-manifest.js",
+      "sha256": "f1fd352610b1b2c1a57a17efb8471b9351aacca0e3f1c22f30e6950aef916149",
+      "bytes": 326
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route/app-build-manifest.json",
+      "sha256": "f904d3496e3f24369da5d172f5e8a641dd8fad650cce23158d2dfb764a140461",
+      "bytes": 288
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route/app-paths-manifest.json",
+      "sha256": "7e05e11252de9cb5ba69245adf9fadf70697ec06e37893c6cb2af598cd4139e5",
+      "bytes": 74
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route.js",
+      "sha256": "468cc5c45d045aabb5e9f2818a046d55c86368a77cb0bf01099efa237a12be03",
+      "bytes": 734
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route.js.nft.json",
+      "sha256": "99d43b007b7237c3e3e737a25ce73c8a27b5ba22b33c14b30a4575e4f1db2f95",
+      "bytes": 228773
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/read/route_client-reference-manifest.js",
+      "sha256": "b4461deb59c466d8695f75c580c30cb0c19a44c57e5238b75b83f199544e4479",
+      "bytes": 324
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route/app-build-manifest.json",
+      "sha256": "703131a51feda0315305a9bbbabba342b0ebdb788b79344dfd87e8ec601e0e03",
+      "bytes": 283
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route/app-paths-manifest.json",
+      "sha256": "ec5933ebe382e92c0fdb107d1a1ef432c0a53fd57832882c34e4dda995acd0f0",
+      "bytes": 64
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route.js",
+      "sha256": "e719494613d7bb4489d56e301015f564b7c9d85bed25e2409f78167d1dc31912",
+      "bytes": 379
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route.js.nft.json",
+      "sha256": "fcb08a2328f3bcee3e0463d32fbbb1fb9f6fb4abc69f0497c073a7ccce697d41",
+      "bytes": 8536
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/review/route_client-reference-manifest.js",
+      "sha256": "697f36995292f29e8b9c5f346bd159b5faf7ff24bc48e4c19d06242225eeab01",
+      "bytes": 319
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route/app-build-manifest.json",
+      "sha256": "793ffc1b745be849f44068cf656a05696c4264f6e71997eb46d749ec27bbbd7e",
+      "bytes": 283
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route/app-paths-manifest.json",
+      "sha256": "7821a8feec1fdc187f3514547c74a2d7bbebd1f154e001184191e5a5df717bce",
+      "bytes": 64
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route.js",
+      "sha256": "f24479edfcbbbd0cf14837ac01fa2194a2996d70d249d358d5426690c7213fc5",
+      "bytes": 379
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route.js.nft.json",
+      "sha256": "22ff49c512254d16714441478d6a4aa1ffc93fcfe7c6a558e4c9dc98bf3a6809",
+      "bytes": 14128
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/shadow/route_client-reference-manifest.js",
+      "sha256": "a6e1c39f892c09c2b32b07f92b9658f4d1855d489b370865e75d310a5752501d",
+      "bytes": 319
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route/app-build-manifest.json",
+      "sha256": "a91386f64c1554648f6411c059891d79555c879845ab6a8b48761952e4dd8979",
+      "bytes": 282
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route/app-paths-manifest.json",
+      "sha256": "50a0c9dbfaf879ef948a7d25cfb2dedd6a3e1c9695c463b89c238b21e2832cae",
+      "bytes": 62
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route.js",
+      "sha256": "301b5378283d33d925bd8d4a0b1f54b61430533413ffaad12a1375158a836698",
+      "bytes": 433
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route.js.nft.json",
+      "sha256": "e4a4c66ff598337893da7ec8c06b2d395763a221d9e570f6516c49a94a4cb74d",
+      "bytes": 14185
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/state/route_client-reference-manifest.js",
+      "sha256": "f0a2a73365d00bf81d030cb9ad2c016b8d7f9916dd664a46522396f2287f4b54",
+      "bytes": 318
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route/app-build-manifest.json",
+      "sha256": "e89c0963fba4b80baff385dbeac552d62a38dd94c4e98337071ff1e5272cbf8b",
+      "bytes": 281
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route/app-paths-manifest.json",
+      "sha256": "3e2414fdd06c686123e005bc26145167ddbfcd96811e889f18c0270da8d9af08",
+      "bytes": 60
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route.js",
+      "sha256": "7a7fec21c795455ada7fd671280a1594d2211a457ce0a5721abc199b17a527ed",
+      "bytes": 473
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route.js.nft.json",
+      "sha256": "4a3407cabb0b7077576fbfaf5b93bf4c328ac94ccd402c40133de9d8c9ac27b7",
+      "bytes": 14224
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/twin/route_client-reference-manifest.js",
+      "sha256": "34a85f62511ca36bd42a129ebfa34c74c9d79455ed98211ed476ec464a4ca33d",
+      "bytes": 317
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route/app-build-manifest.json",
+      "sha256": "eb83f15285964b7b15de3767feddb47577c6f729083e756248f3543b3934efb1",
+      "bytes": 286
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route/app-paths-manifest.json",
+      "sha256": "8c5234855cd6dde3e44e28b2665408a73ce373a39b35bbb9e98e8a32912d9bb0",
+      "bytes": 70
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route.js",
+      "sha256": "c477b33d323f221eff10ccafb4c3b793b403e1bd7c8b70cd0fe50f74123e228d",
+      "bytes": 516
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route.js.nft.json",
+      "sha256": "c885c4827634c0eb0a237470923281be29da091f3956c7bc2a01e06d26b129d8",
+      "bytes": 220556
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/api/pilot/workflows/route_client-reference-manifest.js",
+      "sha256": "8470fccc4dde787108604d2b147d5858ab3791254f05f14550f79d87ab59a925",
+      "bytes": 322
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page/app-build-manifest.json",
+      "sha256": "d141b693b235033df7336c5e11feca1e3304fb144c34c9f5a6ccca7d4c191326",
+      "bytes": 454
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page/app-paths-manifest.json",
+      "sha256": "6c5b89f120fb3c36f4dfb117aa329d86eb4815e2b3022432f4c82d4df79ac3c5",
+      "bytes": 60
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page.js",
+      "sha256": "d97ac29aae7c24d09ae2c6161107c74a7557d33892ae2cd406d0f466f9d151a3",
+      "bytes": 1002
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page.js.nft.json",
+      "sha256": "2a464d393dbf4a8ad49cebe1b34809bca9902d965a6204161113f744ada62a53",
+      "bytes": 6052
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/area/[activity]/page_client-reference-manifest.js",
+      "sha256": "48c3c12bfa5e93d832d0e4a64743c8980072607df8cb9ec104d08c8dba550077",
+      "bytes": 7526
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page/app-build-manifest.json",
+      "sha256": "c0811737bb64c19fdb0aa78214c9134331432cb095c634aa8eccac6f3ac39d1f",
+      "bytes": 447
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page/app-paths-manifest.json",
+      "sha256": "05090f8bae62cd9cf0b2ab1dfe71e8509d34b14e9c5932d81d6b45b7687d9796",
+      "bytes": 46
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page.js",
+      "sha256": "ab0542b04bd8da4ad2efcee1521df9fae534ab7531151e1b2d686a973366e34a",
+      "bytes": 992
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page.js.nft.json",
+      "sha256": "1f767c8a861202fa278017ae28b92e276e2232d8166e2c2ae199990056bd54c4",
+      "bytes": 5815
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/commerce/page_client-reference-manifest.js",
+      "sha256": "43e9a3d61b3f7332ba48414ea1a79cb69dbeb00df813c49ca3e133bd0f7e4e2a",
+      "bytes": 7519
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page/app-build-manifest.json",
+      "sha256": "67313d1e98ddc108a1c8c751797c3c11296e1fe3cb0ad7fa9af828296f8b8ece",
+      "bytes": 451
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page/app-paths-manifest.json",
+      "sha256": "f4f7d4ed01728d473c9436f1e3d438e9744e939d98b84586038d4b1f5e243c74",
+      "bytes": 54
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page.js",
+      "sha256": "3f7919f62404f22746a8d2603c01b202df15666f132637b278a704d7eeeb1028",
+      "bytes": 1039
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page.js.nft.json",
+      "sha256": "bec6dd37c1d41b545388077560fa2579239ae6bb0c2c6a88a35e9a2bfbe108ae",
+      "bytes": 5852
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/construction/page_client-reference-manifest.js",
+      "sha256": "2929a4971ed9027f287001ec1709e791627943904091c1bc60a89b387f8fcc03",
+      "bytes": 7523
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page/app-build-manifest.json",
+      "sha256": "5f40a4880f1e8450ec83e51f526dcbf658e16573ec775391ac34c0f6b7afb7e7",
+      "bytes": 619
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page/app-paths-manifest.json",
+      "sha256": "c177e3e947b4d6730e435837d7e28fc1ee7a097bbb8bae8a97c953e72d4f2f73",
+      "bytes": 46
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page.js",
+      "sha256": "dc59ed9e2cef8ae45530ee13801c73d1c09c22b0085da2f2c0f05e66424e7315",
+      "bytes": 1035
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page.js.nft.json",
+      "sha256": "4dcf0e4c5b51a8211cd8c643c36c571cb8d81ebcb587663fd492fdc3c835d606",
+      "bytes": 6086
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/decision/page_client-reference-manifest.js",
+      "sha256": "7a983bd345d2d212375301a125d97421a963ac5b8949abf2e95598daa8e28397",
+      "bytes": 9981
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page/app-build-manifest.json",
+      "sha256": "d46e48e8e6631121c27262c2201eeb7bddc0690c8f0e2629914530db801948dc",
+      "bytes": 615
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page/app-paths-manifest.json",
+      "sha256": "d2bafe8b61d72498b481d8b056a43debc91e9a49e42a8829f60d5f152f2da017",
+      "bytes": 38
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page.js",
+      "sha256": "4dbd32ac13da5531afa09d921699af41f75780d7fac8b133b7e9cba6f70924cf",
+      "bytes": 1258
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page.js.nft.json",
+      "sha256": "fe70e9ae0efa556924ced121bb6abb9ea5592486338eac2557ab724a5112628c",
+      "bytes": 197636
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/desk/page_client-reference-manifest.js",
+      "sha256": "438fd50beae4ed7ba51584172fc9102febd0fb06fab940a4580e0301b4620c77",
+      "bytes": 8796
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico/route/app-build-manifest.json",
+      "sha256": "9aa5dfe75db2f22b5c2753d3cd23be3fb3ae754e61d20d2e85e6a99a979e9b72",
+      "bytes": 278
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico/route/app-paths-manifest.json",
+      "sha256": "6d628eefccaaab63658823ad2bb96120c5d1756cac1f9f30629fbf5c76ea8939",
+      "bytes": 54
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico/route/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico/route.js",
+      "sha256": "0bdc78219708a65cf719d659c00dbbd5d8e60243efae9f64305415feaad276d9",
+      "bytes": 311
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico/route.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico/route.js.nft.json",
+      "sha256": "4c708e2361f75ce1201379a0ee2c70d3008fe0a2831a21b1722355d0ad005989",
+      "bytes": 4988
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico.body",
+      "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+      "bytes": 25931
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/favicon.ico.meta",
+      "sha256": "c540ff0fd325bc9160c94e04ae3c7da316a275e11f718b27c89d140d789a9a00",
+      "bytes": 419
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page/app-build-manifest.json",
+      "sha256": "6925982e8168473704db84acf2036dfb7410f41d43f6b497be2370dd17af3218",
+      "bytes": 573
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page/app-paths-manifest.json",
+      "sha256": "ea7bc60f281b92df11b0edd0c7721b11fb054824cff74e28f6875721fc05a5cc",
+      "bytes": 40
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page.js",
+      "sha256": "15dbe65c1899c5fdd1dea194d76ba739496f374152a12e84c175d210d632f780",
+      "bytes": 989
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page.js.nft.json",
+      "sha256": "103dbe8781240385980218ec0a42316b4e8c9da17d74841304e43414b06a77ff",
+      "bytes": 5904
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/flows/page_client-reference-manifest.js",
+      "sha256": "11093a897d89f487f4c079c31278dfb1495eba0055ae93d67f99cb08c3c2dcef",
+      "bytes": 8653
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page/app-build-manifest.json",
+      "sha256": "4c6fa418d77810fa0b75139ae2837d0f2d1110c4c801e0d8ded7021eb6d2b8ab",
+      "bytes": 449
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page/app-paths-manifest.json",
+      "sha256": "26a0c586ee1e521f0926294cda9dcdd1974408f0fbe33b8d4cc177b6f6cf6ab5",
+      "bytes": 50
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page.js",
+      "sha256": "476d15d7d2868be8f87f1f58ba0d5df259749cb9c4718b4d04ff2642de470c84",
+      "bytes": 1080
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page.js.nft.json",
+      "sha256": "e8b7b7a10c8a82a95b71b328aa1b61d85740c7cca260695103f5bc5c657e6405",
+      "bytes": 197368
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/industrial/page_client-reference-manifest.js",
+      "sha256": "ac13d5b4cc121fe6bf75aad30c295c50a94ad1d4e7a2491826f661b15b8351e6",
+      "bytes": 7521
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page/app-build-manifest.json",
+      "sha256": "780f8b5b0d414ed307900cc52050f39fde00e893b4151fe1b1298572d4d2983a",
+      "bytes": 629
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page/app-paths-manifest.json",
+      "sha256": "dec1315d338b5a302a8e2dd06ad06dd3f64ece1f477064835d90265582193060",
+      "bytes": 66
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page.js",
+      "sha256": "f603baa111a0a72a36216b6118f856e3f951a903e242f3c0ede01ed16f6a0848",
+      "bytes": 1066
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page.js.nft.json",
+      "sha256": "caedf61497715957376cf077929e759303e438a2b7bdfc456290ce3dec1988fb",
+      "bytes": 205128
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/[surface]/page_client-reference-manifest.js",
+      "sha256": "c4ff5741242c11acfbd1398954f70ce60bd1a84b52f742d3f7f498cdafacf0fc",
+      "bytes": 9877
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page/app-build-manifest.json",
+      "sha256": "07cba30dbd0b829449c826540387807e012722399a72e6a5306ea7ca9a73b311",
+      "bytes": 447
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page/app-paths-manifest.json",
+      "sha256": "e7037580f925b4c52a1d3bf8df57aa6a3e282dfc8749afffe613287d624f3bb3",
+      "bytes": 46
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page.js",
+      "sha256": "d9e1fbcaf2aed2ef64182a3445e66f74e2b92e61a522e922c8375dc10a692d9c",
+      "bytes": 992
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page.js.nft.json",
+      "sha256": "8f4c88aae88cbc058c0a6680a90347344150a05c34a0e73d0226e2596f380b92",
+      "bytes": 5815
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/offering/page_client-reference-manifest.js",
+      "sha256": "f6975287218859978f4fbb846bd10aa6390afe5516e4a03bc75566e2fd0ebe70",
+      "bytes": 8239
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page/app-build-manifest.json",
+      "sha256": "a740ed345396bfefeec83ec1a8e5e97aeb4aa99939b6f575ddc9c5962683a348",
+      "bytes": 621
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page/app-paths-manifest.json",
+      "sha256": "4497b6c687c2c36b42dbcd372ac890f0e0a943b5c4f24d268a19ec8d0ac47a28",
+      "bytes": 50
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page.js",
+      "sha256": "466883753bdb2ec19676a004717992da15259b546e487cbdfac502d6e3c0fab5",
+      "bytes": 994
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page.js.nft.json",
+      "sha256": "bb5f78650002f31d1c0779fbf53f355f36b9c9f55dd5917575962a4dbde7da4e",
+      "bytes": 5938
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/operations/page_client-reference-manifest.js",
+      "sha256": "1779925641772851cbc8723c41ee12beeaa679a49d7deb1523491e3076d54714",
+      "bytes": 8837
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page/app-build-manifest.json",
+      "sha256": "daa850af7cea62431859899754fb1f143291144a2578fd4af2d9476926f67759",
+      "bytes": 438
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page/app-paths-manifest.json",
+      "sha256": "e0be75c853555b01e1a9823abf81903c8d8934e5c7ca49e887afd6d00905d77a",
+      "bytes": 28
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page.js",
+      "sha256": "18db795ecbaf9bfa4f3d95473c44e20536d6821805759e42b5b9386596f86a61",
+      "bytes": 980
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page.js.nft.json",
+      "sha256": "6d404f7f0128b1e7e7992d6d9b5601c406819c6943fed937bc8ddfaaa7a92d32",
+      "bytes": 5578
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/page_client-reference-manifest.js",
+      "sha256": "20edef27ea209ed2e2c3bb34d0ab7fd12ca9e31e09ade6c59aa129f2d4a5832f",
+      "bytes": 8212
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page/app-build-manifest.json",
+      "sha256": "7a86865f4c885dc6db194954cbddb5fea6e6c9f365d69dc3ec1b732a59d605df",
+      "bytes": 443
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page/app-paths-manifest.json",
+      "sha256": "c9d05078741c05991e5feed11dd722e77b47ac1a23e0ec847fa36a2d4d08205d",
+      "bytes": 38
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page.js",
+      "sha256": "86fff1620b54016d39cc7e0e7509019daec1512217ce03c9da42f0c4c3bea6b9",
+      "bytes": 1258
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page.js.nft.json",
+      "sha256": "1481c503f16727b4d82c9562d6a5a036b231d4bd92d26f1a541e545337cf251c",
+      "bytes": 197534
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/path/page_client-reference-manifest.js",
+      "sha256": "e1bdba016906defad060977fc4e1f68049455fdab9ed9338c7041df3545bf801",
+      "bytes": 7515
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page/app-build-manifest.json",
+      "sha256": "edee07266dc61c5497ba33daf6ff02b5f76a7fa99e0dac23fdd85162f45e75a0",
+      "bytes": 534
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page/app-paths-manifest.json",
+      "sha256": "6c491c2b16a62f5a7606dc88748306f3e06f1fd2403be40aef7b09638e807ce3",
+      "bytes": 48
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page.js",
+      "sha256": "11b7c1e0dd9a39330d96a4ff487417bc39144866a0d5a00642ba11be9c6f5e77",
+      "bytes": 993
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page.js.nft.json",
+      "sha256": "a8e20316c7397a572dec1a1f5a31489fa8c8ea8f3d90c5e535bbb5a86d1681ed",
+      "bytes": 5963
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/portfolio/page_client-reference-manifest.js",
+      "sha256": "8b3a3dec31f5408ff5b5f19c3358e36a705cf2dcb320f1ebc0e8807c58eb0e89",
+      "bytes": 9398
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page/app-build-manifest.json",
+      "sha256": "7536f6094f748fd50dda979983d6d9365b2d040da7fd09b3fb4f2ca154914d59",
+      "bytes": 447
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page/app-paths-manifest.json",
+      "sha256": "a28bdb9e139f3868c896e6e708fefc25a4d4813d03f0d27a9419a9d1ef7ac272",
+      "bytes": 46
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page/build-manifest.json",
+      "sha256": "07a6b31e3d46b73d8914c38db7bc97ae36c9b3a10aeac110c15653d453913444",
+      "bytes": 411
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page/server-reference-manifest.json",
+      "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page.js",
+      "sha256": "d314c566490d17aefed636f5d75c25a978acc00aca251b188e3c80f840ef85f8",
+      "bytes": 1262
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page.js.nft.json",
+      "sha256": "ad75c71aac3c90516099ef576bba9866ad74d3d2f6d779617d2e30cb69f523fe",
+      "bytes": 197534
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app/retrieve/page_client-reference-manifest.js",
+      "sha256": "6fba979f13f2a8c8c0a8f20db31545238726166f822f9621a1fdcaea2ddee6a6",
+      "bytes": 7519
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/app-paths-manifest.json",
+      "sha256": "92ed12eb079e9c684e94b49a28e0caf77b6c41310405d8f1fdc514d4d506f087",
+      "bytes": 2016
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__0237b7dc._.js",
+      "sha256": "e4aaa2b0d7a4ae90774304ece73e65310ac2c8f87f1c42b428eb6b59fa62ad30",
+      "bytes": 22891
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__0237b7dc._.js.map",
+      "sha256": "e1037b792195d8b8ebf7240729e9092e12674c12d6c6ba8396aa24e833e31af0",
+      "bytes": 63426
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__05bffd91._.js",
+      "sha256": "a4725c0052dac47d98de3a21aadbd755a507ad30dd9e1f44eb234b1d8e540fe5",
+      "bytes": 14576
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__05bffd91._.js.map",
+      "sha256": "ba41e222556c6f35e1201f6775db172ddece1fc9b0419a764920135c189eb05e",
+      "bytes": 41975
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__0e812c59._.js",
+      "sha256": "4365f984e36d537f356f7ba21637a3294e9f14465bc97d3d88b85f0d9562457e",
+      "bytes": 81139
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__0e812c59._.js.map",
+      "sha256": "2b034dc1712344e9c0352c8fe79f54d240a900063c3d4ab47c38032b16721d17",
+      "bytes": 468127
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__100648f8._.js",
+      "sha256": "2a94e101585ea7e79e17791a2cae7d52bc4870d63612a1716ba7f6793325306a",
+      "bytes": 19371
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__100648f8._.js.map",
+      "sha256": "c9445c55b69d62386403562d70f4391ba6a90d00f1a1ef287fea79e3783e2c26",
+      "bytes": 59732
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__12f5a866._.js",
+      "sha256": "2c84430c915d67314fb0486156ed54d0b7243481ecda2bcec8030d89a0c93d45",
+      "bytes": 9283
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__12f5a866._.js.map",
+      "sha256": "4711edf4108e155d7d7f2b8d306aa87512e187d0d3e5277f3e5d0308054ac04f",
+      "bytes": 33261
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__1a5d16fb._.js",
+      "sha256": "58f0525f49bae81cba4d595ede5658ce2209af00fea59c806d8e02dbfd0b1572",
+      "bytes": 13238
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__1a5d16fb._.js.map",
+      "sha256": "b1a30e4ddc2de52a75845df6e84b212194083511eb3d0401b3b79ff4112b2cdf",
+      "bytes": 42569
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__1d1403db._.js",
+      "sha256": "cec0d6172c57fad2a15e3f0641a0eb93650c297ba03b39ebd2036cb4bfc39e4a",
+      "bytes": 6570
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__1d1403db._.js.map",
+      "sha256": "7855bd35f4cfaa1372033bce5468e052fc9f8f86a74fa4bfe6fd8209c36ba5c5",
+      "bytes": 25552
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__26395f14._.js",
+      "sha256": "0c67d42f711356118a3635c9dec72cac2944e5295776c1b12ddf67f2256d627a",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__26395f14._.js.map",
+      "sha256": "c2bf7f5c76ad546faeca977b82fd91d7ecb384d02314ce9bac49ae5802688834",
+      "bytes": 3336461
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__292f7a29._.js",
+      "sha256": "0b04efb0758bde5dafd457e81284667bad04a8378ce15c8b2625ba249ca55b15",
+      "bytes": 6375
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__292f7a29._.js.map",
+      "sha256": "4a713fd727471b275e95c22f88f0f45673b645279148b84332029e253af0d9d5",
+      "bytes": 25217
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__2972568f._.js",
+      "sha256": "6c4b260615ef4d00390b31f4cff4cb4b66b49c8d0ca84da287bb38e36d88854c",
+      "bytes": 15650
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__2972568f._.js.map",
+      "sha256": "a4ba0b7461f76a3327758ecd351a731f0810f03c8699802e4c4a99e36151b022",
+      "bytes": 46775
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__41978156._.js",
+      "sha256": "b87965c0e5addd74c90aad0ae92cc09958a9d7076fa7a79d2ee189cbdefc919e",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__41978156._.js.map",
+      "sha256": "21aefc820772c1d54094e366fee82c9e17b958f1b90b97f0ff420514603d11fd",
+      "bytes": 3336609
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__4d4109f2._.js",
+      "sha256": "8dca15d81afd0e0ac7706215ca2af8437d3f2c08650f54b4613330720eff0000",
+      "bytes": 23860
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__4d4109f2._.js.map",
+      "sha256": "3641bcfc87db1e7da627c82f2075b0fb6ff1867b20f025518a5ec4f458b1c63c",
+      "bytes": 69083
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__51f22521._.js",
+      "sha256": "2869296586078a5ead67bfc42fe18de2e6c36f3a23e1d5a51f2514dd3cbacdfa",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__51f22521._.js.map",
+      "sha256": "6a5798027ef0f8491b224b2d77b9c18fa6286ad829feb744b78ae9d035feffcd",
+      "bytes": 3334561
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__51f3bb91._.js",
+      "sha256": "916555fbdb4532fb3f14168b7df5dd2670df723b1ed30a52dbb7302861dadf4b",
+      "bytes": 22236
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__51f3bb91._.js.map",
+      "sha256": "62a1fd51e0c7bb92cbb47297fe6444d7f1baa33103afdf2a96f9573e5d9d6f76",
+      "bytes": 61132
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__59e15c63._.js",
+      "sha256": "3453617b56bbe4d7e642c98f4d080132be87c4f1bc3ffb2114d4e67b61c9a07a",
+      "bytes": 6600
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__59e15c63._.js.map",
+      "sha256": "81ab1985d32b4771c0168c4e46b77ffa55e1a9f449950d2d9e0962bfed5c6fee",
+      "bytes": 25571
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__6102aaed._.js",
+      "sha256": "0eaa797592111335722d2904d0c64f40bbb9072e0b6dfc0baff7cf87d874b01f",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__6102aaed._.js.map",
+      "sha256": "2e67360ba9d31fca4342314a1b55d928fd598a0080985fb6e28a58996aefa96a",
+      "bytes": 3336405
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__7bc39fa2._.js",
+      "sha256": "ae9e60073c2523db540c8f82e6ddc94fd6ff5fbe7d0b8163d0bae8fae230d1be",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__7bc39fa2._.js.map",
+      "sha256": "233946a076c030eb0a9842234ba2df53099e2eefc6be6dbe33201d7af2cf4a05",
+      "bytes": 3336424
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__7d316f01._.js",
+      "sha256": "145401b7b3c8ad3932fa999e404d919ab5df81c2d755fe8247f4aeb3ade85b10",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__7d316f01._.js.map",
+      "sha256": "cf01fa30baaf1342dee8573bace78f9958202b6cf571aede3d5ed5a4aac7c302",
+      "bytes": 3336482
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__8a4ebca5._.js",
+      "sha256": "6010ab0b01a8d59d8cfa23286c87ac1ecb150494153899e9aa6c812658fb1541",
+      "bytes": 6404
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__8a4ebca5._.js.map",
+      "sha256": "f3ff0be5eb5dbf493ffed0716b0a3a5a58818f439c2621ea7cf39cd88e97a38d",
+      "bytes": 25217
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__8ca75cdc._.js",
+      "sha256": "0b5e6d09a72b8ead0b5b52b5062dfccbd049a84b6e207235a4835389ce91c4ec",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__8ca75cdc._.js.map",
+      "sha256": "1c5f4e8c74e59530b5a5bb9d07d2b4a54b00eb4d2f1c791c1036eaf40596bfd7",
+      "bytes": 3336408
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__96aea025._.js",
+      "sha256": "89734c7c9225729821b633916d52d8f1d38d185d10bc18c88375f066f51e5a12",
+      "bytes": 6922
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__96aea025._.js.map",
+      "sha256": "4c41e27ff52ee3038f8d43b1cb5fe7ae68045c1a984f171734645e872d513bae",
+      "bytes": 22977
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__984599b8._.js",
+      "sha256": "78bc2ac5a0ab80e96bad67866a974ce82653d3a12ca9d651b5904e6c7f54b0ad",
+      "bytes": 18914
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__984599b8._.js.map",
+      "sha256": "00eecaa487a84a0cfb8c98cd298fab2c2d9b2cc3e0c56643c1b9fa68c1c1a22f",
+      "bytes": 44215
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__9a2f34c4._.js",
+      "sha256": "4f1b67446a2f6c53972aab922c17eb9f350e92b904854ed9c3c9824c23df49cd",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__9a2f34c4._.js.map",
+      "sha256": "46867a4ff7f6696ea0ab52f1d29e3c61de348d4c4122e71ad11fc75bf0c82afd",
+      "bytes": 3336412
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__a82cb35f._.js",
+      "sha256": "cacee2fdbd4da4fe617e5596b2bacd247dc3617534746dc0d93039b195ca4a45",
+      "bytes": 6404
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__a82cb35f._.js.map",
+      "sha256": "f3ff0be5eb5dbf493ffed0716b0a3a5a58818f439c2621ea7cf39cd88e97a38d",
+      "bytes": 25217
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__b11927f8._.js",
+      "sha256": "3572c292e1cbf2bd3af34dac438f03dcd19e4684f294b423b49d6f9f06295fb1",
+      "bytes": 18097
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__b11927f8._.js.map",
+      "sha256": "4fb25b875e11384c8b8d7eb6bd1d0f4962dca98cf6ccc22ed6a6413c6b6c5b10",
+      "bytes": 40981
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__b1a802f9._.js",
+      "sha256": "03eaf3f55d21a5fbea43f173ff7c97a39ffd5c571889b59711f500c99611bbe7",
+      "bytes": 1366
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__b1a802f9._.js.map",
+      "sha256": "bba91168b8031003cc96ad9268cf613f0df3f39694a6b6dfa788d47ed5b30c18",
+      "bytes": 51
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__c161e7d0._.js",
+      "sha256": "83f1a4302c94935b79f4c4dc8eac52770a6bed246ed4b5b88612e8627a09f079",
+      "bytes": 618
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__c161e7d0._.js.map",
+      "sha256": "bba91168b8031003cc96ad9268cf613f0df3f39694a6b6dfa788d47ed5b30c18",
+      "bytes": 51
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__cc82e3da._.js",
+      "sha256": "6b9138faee3bda5aaee2382b15810603f7d377f718dcac6ffd3f645d7b349cbe",
+      "bytes": 618
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__cc82e3da._.js.map",
+      "sha256": "bba91168b8031003cc96ad9268cf613f0df3f39694a6b6dfa788d47ed5b30c18",
+      "bytes": 51
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__d208de98._.js",
+      "sha256": "414f54a4ea60b24f1802228a1a98745b27bec14cfcb2b16cec929f358ad9f37a",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__d208de98._.js.map",
+      "sha256": "5db552ad729977914f80d33ee678b9d7637eaef2a7bbf276ea21fdb7066677e0",
+      "bytes": 3337879
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__dcc2ac87._.js",
+      "sha256": "8f8d0cfe6c2d2e328dc1b56bc643aa1f216d593c91ec2d58f529cc94eef9c856",
+      "bytes": 18285
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__dcc2ac87._.js.map",
+      "sha256": "5fb0ed26103d88647f420c4a4ae8ab67f4203827dcbda0f3b1fd462a8d4f0768",
+      "bytes": 53566
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__df8e7958._.js",
+      "sha256": "7fc53460fadcbead1969879eee84fc97228eaae78ad59aeaae053b19e51ad8e9",
+      "bytes": 24688
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__df8e7958._.js.map",
+      "sha256": "5fb90cb3ee2fb8b5542767755f00c8e56dfe7be1462c03293e035d27119accdf",
+      "bytes": 69621
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__e4fd07fb._.js",
+      "sha256": "62f26532a72c67e018b7437aa7261f6a8673d2d0f609ea477afe5018ec7f02e3",
+      "bytes": 21810
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__e4fd07fb._.js.map",
+      "sha256": "6fc44be9e43206ecb19402ec611865477d21f47e24f3b0ce7b164202c6276fc8",
+      "bytes": 63548
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__f8047034._.js",
+      "sha256": "54fdbcb35bed68d4c214696ff2f4958f34d01f128a20b68495ed061b0e55aa2e",
+      "bytes": 1283019
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__f8047034._.js.map",
+      "sha256": "47d474abeeb5d3c0b64a39e1b2a4a227a69146cafed0e936561a89cb2e259fb8",
+      "bytes": 3336385
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__f99bcac9._.js",
+      "sha256": "9439f64d80c49320fae7235c702b052ef2726407b8cd723566c9ba55e4acabe3",
+      "bytes": 19433
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__f99bcac9._.js.map",
+      "sha256": "8be7d18157f446c19f932232751f53d9cb98b5d58d300e336e5d2433ec2b4a5a",
+      "bytes": 48324
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__fb310e83._.js",
+      "sha256": "04aaef47485326bc68711739042dc61929dea61102bd18e287badb593c2cdae8",
+      "bytes": 17674
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__fb310e83._.js.map",
+      "sha256": "d805e7d24a813de7a88052936162742e8c7dab68c1459e92faf9e6ea7978f8d8",
+      "bytes": 43386
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__fd70d262._.js",
+      "sha256": "731e19559b691ea6e10cab0451f195e5dfff91237e32d6a1d43cef851967b70c",
+      "bytes": 26451
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__fd70d262._.js.map",
+      "sha256": "099bd62a7fe8f9cfcf12b6453b1890c4524246c8ec4f5f29cf38d1d276f1406f",
+      "bytes": 59665
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__fe9e3561._.js",
+      "sha256": "c00ce7eeda9d105afbe5eec1b3b92fb2f3ce991df3d49c1569ad3e448aa978a7",
+      "bytes": 27027
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[root-of-the-server]__fe9e3561._.js.map",
+      "sha256": "45e31768abb6b032ee8158789e04d48209e95424f318629ee1071ecae7cebd18",
+      "bytes": 86419
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[turbopack]_runtime.js",
+      "sha256": "01283c623194b43f8b6f488e90f60cb14aa0d2fe6fc76eb4198a434875ad2470",
+      "bytes": 28457
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/[turbopack]_runtime.js.map",
+      "sha256": "a7ecaf6d11192504778cfaea46ba3fb7114a02edcc138f84e170998545ae26e1",
+      "bytes": 48500
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/_3afc624f._.js",
+      "sha256": "19a017554843e8b6debc4157d10c3e4a1dc16c18d9181b53cebd0327d1b93c6d",
+      "bytes": 11628
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/_3afc624f._.js.map",
+      "sha256": "dbf230e22497467cb04c46e12c1fde6e64829aaa5aae2ed87c6a6a2cb224c039",
+      "bytes": 39783
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/_fdfe93fd._.js",
+      "sha256": "f8f71907d15ea3abd22cd5b3cd60c9fa43fae4d7cf93b4cdb04c8bf45ede21f8",
+      "bytes": 12004
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/_fdfe93fd._.js.map",
+      "sha256": "3ce55de084fed6dc5907f36ed19a6418ec1da16e9cd55755730ce8411d36072b",
+      "bytes": 39638
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/node_modules_next_3fe362d6._.js",
+      "sha256": "190fea79eca52abeb41a5870a7ae1d031b50223a11d4a99cde05e097d3b7c849",
+      "bytes": 113708
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/node_modules_next_3fe362d6._.js.map",
+      "sha256": "1ca69a04fda09caaebd7da52b9905f8e16996aad7cebf72b497d256f1637df24",
+      "bytes": 280906
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/node_modules_next_dist_esm_build_templates_app-route_deb62f41.js",
+      "sha256": "8f8b0ea46e28bc04d5107956a38a306a1b3b99685de667077ff25003d3853354",
+      "bytes": 188501
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/node_modules_next_dist_esm_build_templates_app-route_deb62f41.js.map",
+      "sha256": "2c96404b7e0b45a9ff8bbfa081f05a8b36fbba23ba3451fb8dcf310772ec1ba0",
+      "bytes": 574190
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_01a6977a._.js",
+      "sha256": "e603b0349fed01d0ba76eb8a390020d6ba2dd8ab38d337b89151e5ba4ee5fa55",
+      "bytes": 21588
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_01a6977a._.js.map",
+      "sha256": "16b8882717e9540c961774a97826dabed3652e08a4e51619c3bd47d0dd219a19",
+      "bytes": 67362
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_123706de._.js",
+      "sha256": "10faa33f85cafcf95c595bc07841a5b3307a2f1fc595f33d20b20a89b72d2ba3",
+      "bytes": 39499
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_123706de._.js.map",
+      "sha256": "d09c966e3ebf5c1c56f244f650909ee711ba5e62d74908b4ccde99b2c1a61208",
+      "bytes": 114862
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_1b072d53._.js",
+      "sha256": "02a42dec54768baaa995d3cff6638983087218111878a5d4a14e90ee4dc47a70",
+      "bytes": 15314
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_1b072d53._.js.map",
+      "sha256": "e32358352f5bb077d6a8986a5303d83b4f8b2819a76e5084bb08a19e6dde97da",
+      "bytes": 40513
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_8e98c898._.js",
+      "sha256": "ae8faa780977b4560b84a7096196f467640391ec2be6c60d459ad897204028db",
+      "bytes": 22474
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_8e98c898._.js.map",
+      "sha256": "a6cf587c86bce46ab9c7ea91c40f5f97dadf8ba47246cbf121ce3d64ed72d8e6",
+      "bytes": 57597
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_a6003165._.js",
+      "sha256": "f13ec43332a2f2c67aeb3f1e7c2912a4bf803d5b463eb255bb0bd7989ae9f151",
+      "bytes": 103702
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_a6003165._.js.map",
+      "sha256": "3521e7c6bc293d08fd24e6c7bbac08984f78f538129e83d15cc4edfa9d4e6b5f",
+      "bytes": 81087
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_e99aa390._.js",
+      "sha256": "621934820776a6717520a7521751a8f0ca6077a63743c311ae4fed4dccb4de24",
+      "bytes": 96892
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_e99aa390._.js.map",
+      "sha256": "a098d5332208f67df70ef7926219b6189e25211679be90bddd6f6f5cf4425215",
+      "bytes": 276275
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_pilot_auth_ts_7a5f0131._.js",
+      "sha256": "584fe260d9490721f9b76d1a4bdf9373ab85f5ddcca87b1ee6f8a9390a45ef42",
+      "bytes": 20018
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/src_pilot_auth_ts_7a5f0131._.js.map",
+      "sha256": "45517e8a1900f56495c6e2bcc743ee3fabd6305b2f794b70af81d2d02173dad0",
+      "bytes": 73820
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__03a986b7._.js",
+      "sha256": "728a7c752da9056f79f125adf1f5adf92fcee284e7689cafa03ff46a9101570b",
+      "bytes": 297
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__03a986b7._.js.map",
+      "sha256": "bba91168b8031003cc96ad9268cf613f0df3f39694a6b6dfa788d47ed5b30c18",
+      "bytes": 51
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__1c22191f._.js",
+      "sha256": "cf8dda1edd9d3ee12397660d19a3c3298859104e2b44fe58c66cd4ad0675643d",
+      "bytes": 67366
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__1c22191f._.js.map",
+      "sha256": "05d8562dbb8b14f84564dd138f2ba4e8f262ed4063234536ca0cde8cc14c4c46",
+      "bytes": 210520
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__27ffb95d._.js",
+      "sha256": "2a3c04ac9092c57ef2bd32a6b9d542539f73c1cf85e6c1e7dc5bc8322a0b3174",
+      "bytes": 8787
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__27ffb95d._.js.map",
+      "sha256": "b7e1925c1be305867fecbffb3e5f735871a320888d8bc49ef7f1fd380c5c40e8",
+      "bytes": 16739
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__290607e5._.js",
+      "sha256": "ae966cab370b4d64620dd3657cdb62d167ea4bdbb4ab63c0c47966a8a0527a6c",
+      "bytes": 24128
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__290607e5._.js.map",
+      "sha256": "b769e08ddba86350aedc058a0cf83c082819298240b02db553ccbc2eeffe5603",
+      "bytes": 76770
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__2fb685e0._.js",
+      "sha256": "19254bc07dc39cebadf09003468d8b62c14c3905fd6e937b89851314bb425efa",
+      "bytes": 24980
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__2fb685e0._.js.map",
+      "sha256": "543556068763a53f94a09a0a7cee6270209340372b06bf5b34e6a4b77a960e1a",
+      "bytes": 64957
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__3293ae17._.js",
+      "sha256": "330fa1940ab4e22976f3b3711ab5280ee6b4dbc5fa4d0dd88f57b4d3481db91e",
+      "bytes": 20632
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__3293ae17._.js.map",
+      "sha256": "803ba3c99c157fd2b7b272c739212c04b8b954588212d242b8b5ced3a55d1c72",
+      "bytes": 73214
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__491783dc._.js",
+      "sha256": "6f1e3baad0bcfe4858c0560896108f0a4d345a55322a61f77b9861b159072333",
+      "bytes": 13797
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__491783dc._.js.map",
+      "sha256": "2ee2c6fdfc8bd820477a1b8e2454fe142b78acf3ad38c60824f8253e4005092e",
+      "bytes": 50951
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__4c714827._.js",
+      "sha256": "08c0ee47bb2ae92ee3769df2406186baf059bb0aafdbd585c951ca4b90cd1bba",
+      "bytes": 836
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__4c714827._.js.map",
+      "sha256": "40f4d91872cab0f58c2cfa859eb71139fecb3746ed228fbb66e7dae3ae6b30b7",
+      "bytes": 650
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__4fc84e15._.js",
+      "sha256": "a36220a22c73a432aa98039b8de83ddaa63c46a7a38166dac5bf505d9eb7a113",
+      "bytes": 17781
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__4fc84e15._.js.map",
+      "sha256": "c8d8793359bf20f674a41f0253a8479dd55b3d5ab5e7f3af7fbec120d1e5ebf9",
+      "bytes": 65240
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__5d059a29._.js",
+      "sha256": "55b79482e7662a9e443552af83934bbb7cbd5c7776ed180e0ea39aebbe93c008",
+      "bytes": 26245
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__5d059a29._.js.map",
+      "sha256": "d027a43af59e79a9edd0212735bf5748f70ae1133f47bc34add85cf8b5b9f304",
+      "bytes": 90700
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__5e99fc33._.js",
+      "sha256": "1404dfe832f1ce4e0bc52f3c663e12574bbdb4426479be862dc001db0d1ef687",
+      "bytes": 3698
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__5e99fc33._.js.map",
+      "sha256": "ada55d2f6ec38a17492a4fca7cd1430f50748f04322b8e9defdecb82e9c72021",
+      "bytes": 6835
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__5f0343b0._.js",
+      "sha256": "38e652fcaaa8ea375d16ce27502e24ffb0a016c15c38bdd492bf0efc80b818b4",
+      "bytes": 151563
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__5f0343b0._.js.map",
+      "sha256": "bbb9b7d0e2431df30249c57480404ee7c7553968d170da7c45c86b679571d128",
+      "bytes": 784166
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__6687a444._.js",
+      "sha256": "3334ea82e9a3a11ea3fa2ed53a45b79f730284301fdceccd53de0d7dd2458a74",
+      "bytes": 1407
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__6687a444._.js.map",
+      "sha256": "3ed38be0b523faeaaaa0c96ee8e0845150f3b62f7378e62fa818ec2d26a1a850",
+      "bytes": 6865
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__744ff3bc._.js",
+      "sha256": "69efcbdffab70e8c6f1c36666ffa401f772ffbc1d212bd10a679d4f3e9647c91",
+      "bytes": 6587
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__744ff3bc._.js.map",
+      "sha256": "dc9822d96c89dfde083fe8395b3132ff0cc742cf5b42ff4b56360f14f0766eca",
+      "bytes": 22002
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__8f790fea._.js",
+      "sha256": "e6c75a227d8f89072c7c8c605707d7d34786959abf3119e478a85e18257d0717",
+      "bytes": 23734
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__8f790fea._.js.map",
+      "sha256": "dd1f8d6ee2ba1d9dc91a007692e060bdef42f732afa3cea30b03bf9080a5a62a",
+      "bytes": 48215
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__9809136b._.js",
+      "sha256": "2cb1e273d6c8411b5f12dd9074eacdf1156520a77e0296f0a2de29941917ffdb",
+      "bytes": 15965
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__9809136b._.js.map",
+      "sha256": "a78e7c200826fcfb139987047459e270ca5476aa6690ffc752bf0a690b2eb192",
+      "bytes": 53846
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__9871d52b._.js",
+      "sha256": "2932df6da2bbdac47dc97d4bc2efcb3c60fd1f54bbbd27d81be6ab1aea6ed822",
+      "bytes": 32024
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__9871d52b._.js.map",
+      "sha256": "61ff8bde0d3e150a35250da7822f32ebfa898cf7830ca6f59f30f05ad1e6eca8",
+      "bytes": 109730
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__a5bcba56._.js",
+      "sha256": "206ff6f043e13832afcef81afaa5ea5c5e20a1d1904cde68f7276b05e60a3db0",
+      "bytes": 1762
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__a5bcba56._.js.map",
+      "sha256": "7c237b9c9299d278e9d7a648410805487526a0cd4d5511ac76467acba0aa209b",
+      "bytes": 1772
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__afed3866._.js",
+      "sha256": "f03bac9fe97181af52638173b624687044384eaed2d156a0e57933c5ce6544f1",
+      "bytes": 4246
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__afed3866._.js.map",
+      "sha256": "8ef67bea72a844311eb2c0e38937c318ada0f0da863c833701ccfe8710f5bbc5",
+      "bytes": 33607
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__b06de0ce._.js",
+      "sha256": "2db572708c1d1bdbb1a58b9981aea1a1e0df4d406bbdfce1d7f625bac1ccbaa5",
+      "bytes": 3653
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__b06de0ce._.js.map",
+      "sha256": "613f573ff41901ea2b9ad31899082f8e145eea2b8242316b86f7ddc431d3dede",
+      "bytes": 8405
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__b0ce01b8._.js",
+      "sha256": "b1684206739b32c514a5faa23523b66737d5f7b15d65024bc5cbc9097d3ae8d1",
+      "bytes": 6952
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__b0ce01b8._.js.map",
+      "sha256": "70d8bce5d91b80e555d772b0a45ab69d8b3a1e8732146fdfa6d5bab83f0adbff",
+      "bytes": 24557
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__bd7c6c2c._.js",
+      "sha256": "82bbd9dfae97145c88c14da42f25815aa3e9888951311bcd2cdbdbed017577e0",
+      "bytes": 10437
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__bd7c6c2c._.js.map",
+      "sha256": "bc066828aa3cecbac31e50a2501d01d367b227b3bba51394103699c587b1631d",
+      "bytes": 29550
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__c0aa3057._.js",
+      "sha256": "201bbf346784dcc9a7d5ee9c1d5c5515816ad477ecce81453066af908752506d",
+      "bytes": 14038
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__c0aa3057._.js.map",
+      "sha256": "ea122bc075bddb762c60d0e3bd0c254f5afb4725dac0fa960daa97437914f5f1",
+      "bytes": 48839
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__c636d3bf._.js",
+      "sha256": "51d28d1f7f8dc42955d6e32e86c6befcd7d14daedd2aaeacf9dc377417f3897b",
+      "bytes": 4177
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__c636d3bf._.js.map",
+      "sha256": "c2e633661bc653b358e6aa7af581059173090a23870d9826bc75b5a338d5a50d",
+      "bytes": 8746
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__ca5954f9._.js",
+      "sha256": "a566d3fc6ae06b309921383a1d7f7615526c834a4e21123d6196dc5e15a04802",
+      "bytes": 2907
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__ca5954f9._.js.map",
+      "sha256": "12eac47ecd72a2f67d705e6c49984378465259a19b999b875bc62abc267b1fcb",
+      "bytes": 16169
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__d20a0f54._.js",
+      "sha256": "62d01441a3391afe27ca09d05931b558742dd1e590bfbbf968d4685926a030c6",
+      "bytes": 13142
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__d20a0f54._.js.map",
+      "sha256": "6f8a88901654199bd1508e3cd072080113691b3c8d17760b8793e3929a6f6310",
+      "bytes": 30083
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__d8902163._.js",
+      "sha256": "b8aef9f5fc5bdad2b621ee0a48448b9aa4da183efccceab7b210a402ce73bbaa",
+      "bytes": 10945
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__d8902163._.js.map",
+      "sha256": "067620c23aed30ea8168c623c26352d078e3bc3fafc9dd6c8fd66f6b7c5a6637",
+      "bytes": 34682
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__da00f4cb._.js",
+      "sha256": "e36f540b91a3a3c4183e5b9fcf116672aceaff12891052bd16f72e62d24720a1",
+      "bytes": 1802
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__da00f4cb._.js.map",
+      "sha256": "08388e4182e7d88bff153be73fdeddc8509251055c6037815af4138353bc0202",
+      "bytes": 4244
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__dc838c6a._.js",
+      "sha256": "ed211b7e6046f445ff210408980469f47b6df3685baea42eaf965ded3e1e18e2",
+      "bytes": 19769
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__dc838c6a._.js.map",
+      "sha256": "0e5b064863adc2f1a752ab9f413de1110a3e2189d9ee855279013a8260e0b03d",
+      "bytes": 57898
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__dec2f8db._.js",
+      "sha256": "0a94313ea21d11e7ee460ea891663d10ae3aef76d35396949aed8f813ccb0bd9",
+      "bytes": 5772
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__dec2f8db._.js.map",
+      "sha256": "06051c521883e9cd25bb9517d3178bdf8a131fd563613ef4c81a2d936de7d810",
+      "bytes": 20470
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__f5a0ab67._.js",
+      "sha256": "c5abfabdafe715810b3386344d6945e9f3dab63dc58b6ba9174c693593cdfced",
+      "bytes": 5202
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__f5a0ab67._.js.map",
+      "sha256": "7b273c358e9d79483e7357bd20543a6ed4dd5ad32469f1c559dd123ff5b12785",
+      "bytes": 14868
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__fdefc251._.js",
+      "sha256": "cb3ee6c2ac6c64cee334f6bad4c3830624aaa8aae48715be90cffb254a1642a9",
+      "bytes": 3445
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[root-of-the-server]__fdefc251._.js.map",
+      "sha256": "6fba35501a2038bc195d7c8f9c3e48ad5eabca870d3bf3391a701c1b32a6736a",
+      "bytes": 18140
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[turbopack]_runtime.js",
+      "sha256": "016c9edd265aeca1325f33f5076b2abafd65d0e6ea16d4f6ffafc7530e09c64e",
+      "bytes": 28467
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/[turbopack]_runtime.js.map",
+      "sha256": "a7ecaf6d11192504778cfaea46ba3fb7114a02edcc138f84e170998545ae26e1",
+      "bytes": 48500
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_049c0842._.js",
+      "sha256": "29b0ad12bc1708a1fc02a3f8385e24248cd3fd64a2289324abfda6592793b09e",
+      "bytes": 38973
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_049c0842._.js.map",
+      "sha256": "24236634efe22edfb394ac032591ab6b77c09745593445529ff3f2f2006016bb",
+      "bytes": 146959
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_17ff41c0._.js",
+      "sha256": "d7cd7e6a59e4c8946542294a47351fa596fac7a4c9e49a091760af5aee355410",
+      "bytes": 16194
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_17ff41c0._.js.map",
+      "sha256": "0f7bc903412acf90d5504ddb302be99678b886b6c947a16086eb56522c352083",
+      "bytes": 68784
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_254b77c4._.js",
+      "sha256": "130f2ae94763c45f764234e4125f5e2b426d86c25ce7a4bbc665796db879fef0",
+      "bytes": 16182
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_254b77c4._.js.map",
+      "sha256": "8fc74bebe13b28b2d269f2a6ad4faa24b1b1472553648a5052ac001de7c2d642",
+      "bytes": 68770
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_3137ec84._.js",
+      "sha256": "5cc290dabac587ae2b1318f6125f92071a6f49b52809464b466e4d871799514e",
+      "bytes": 107141
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_3137ec84._.js.map",
+      "sha256": "9eaf41f4beb84bb17e1fef3a565ca44e28713332e6ca53406f8d4c6e2c53ddec",
+      "bytes": 534430
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_452bae4b._.js",
+      "sha256": "02804231180cc4e4d795d1f4983e11ed0ad5c3f0573bb2a8ae2c221e677118e0",
+      "bytes": 16273
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_452bae4b._.js.map",
+      "sha256": "71a6108f8f473ab442af3b8dec52df72739ef5eb3df0b5ba0c92632aaf44ce78",
+      "bytes": 68953
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_48c8e1a0._.js",
+      "sha256": "42c66846dd04f60296a2f717df28f13489e85d8142f31cfd8ea1f6f0c5feed1c",
+      "bytes": 16102
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_48c8e1a0._.js.map",
+      "sha256": "aaf5948b615f7ef8bfc8c86ce54ab45c38f68ef01e81eca9b448c5b537b78381",
+      "bytes": 68609
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_4d414fc2._.js",
+      "sha256": "4fb8d4fa21b14de3b549cf1aae921ed51b1e16b9aaa400081e8856b524827aa9",
+      "bytes": 16208
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_4d414fc2._.js.map",
+      "sha256": "a2ea2fdd45715483a469da154909b429e9d7995edfcc6c56e899c1a4e688043d",
+      "bytes": 68800
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_534d0ff5._.js",
+      "sha256": "9b6edeb0df5c6c4e608ee376d2aff89c31bc7ddb5e97d1b025fe02cd5908ab6a",
+      "bytes": 16164
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_534d0ff5._.js.map",
+      "sha256": "610a57cc00213d4202052f7ae3b1800f7572404c7794eb3dbdcb8e3ca3f7c0cd",
+      "bytes": 68747
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_6531674d._.js",
+      "sha256": "cf7fa3994e181dfad75b93a54f3ce3082de09c4a4bb01231f543b35857573a38",
+      "bytes": 16160
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_6531674d._.js.map",
+      "sha256": "3e16d18b47282e50808e1005aa8196c3ed2eb0576dae2d69bf2533d5e5c47fe1",
+      "bytes": 68740
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_7ce182a0._.js",
+      "sha256": "2f1619abad3cba9560714fb506b8b014e930f10d08ac447847f6910c229c822b",
+      "bytes": 16190
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_7ce182a0._.js.map",
+      "sha256": "26b509bba329ce0b41a5b4b9234e2af8182f98a0f6c6f0e7128e691ddd3c5d7e",
+      "bytes": 68777
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_8c1f87c9._.js",
+      "sha256": "7fa76e7acb7f1eebc284c09b27e576e2332fe738a257f3d66a4790bbc391330b",
+      "bytes": 16184
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_8c1f87c9._.js.map",
+      "sha256": "da0530f064dcd45c211f24ed009d1617544c7bca33a0b6d215f615f095ff614d",
+      "bytes": 68770
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_91a41f3f._.js",
+      "sha256": "d0b52406a19cd3d1a13b706daee271ec263cdc430edae984d2e43e08fbe030b8",
+      "bytes": 14309
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_91a41f3f._.js.map",
+      "sha256": "fa2af634d17056b340d8c06253bf66f15c71e20044deacbb2be9890f45876fe4",
+      "bytes": 130310
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_a6fe62f2._.js",
+      "sha256": "64545b795cc407d3187a5bfe6fc358b91cb0c4fffaad3d08a971bcf8a65f098e",
+      "bytes": 16255
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_a6fe62f2._.js.map",
+      "sha256": "91abf88bdd109781c507022b1f5ec8ad563a8360cd1379d5e850f03e7c09e49d",
+      "bytes": 68932
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_acd88377._.js",
+      "sha256": "b0cdfb3dd165ee41641961815f47b2dcf6352af8efb8ca69c15bd9300eb8614d",
+      "bytes": 26362
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_acd88377._.js.map",
+      "sha256": "7029bc11ffb5d7b25410802f3123362f3c166983636496df5d76627cdac542f0",
+      "bytes": 125588
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_bc202a84._.js",
+      "sha256": "a706b73c044df97856821d59a7f728be447929da9fe4595f17e6f0a70a061523",
+      "bytes": 16160
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_bc202a84._.js.map",
+      "sha256": "6bbff2829ca7a0d18ff7c4622418783c35abd57527a51afbc5ab4b9e95bb576a",
+      "bytes": 68740
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_c62c496e._.js",
+      "sha256": "60a72e9d326e3e197f771cb3ab4dd74e5991e86a45ef9a02006edb873a09c310",
+      "bytes": 23135
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_c62c496e._.js.map",
+      "sha256": "19abc88284a1b7fcac1725bbadd7c15d137279dee33be3050700b8b6c01ef863",
+      "bytes": 100287
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_cd081873._.js",
+      "sha256": "4b07bda136522afd0998d1f1fc6817a3532ba249f84fa951e6662f39fb33e4df",
+      "bytes": 26362
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_cd081873._.js.map",
+      "sha256": "68052a1a20a22631b900f3a3f299272191b2a7b75d7724cb5132c9c88745b689",
+      "bytes": 125566
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_e3f094e0._.js",
+      "sha256": "7bf407d20b4eef42d4741ea7ae10a2b8ba66dbe6210bb0af084c09e14f4912ee",
+      "bytes": 16184
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_e3f094e0._.js.map",
+      "sha256": "9dd488df34b23372b88637e456c060a742c634ef9a93dac92b9cc806a5baebed",
+      "bytes": 68770
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_e4564816._.js",
+      "sha256": "d679cc8d61d2c97aa8b188ebd2e16248be58dc9a2695583783ee5da1a16986b5",
+      "bytes": 16196
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_e4564816._.js.map",
+      "sha256": "2e40453fad9fbea73996036cfa0c8f299f9a29c13b0abd4300aaf0fb782e60a2",
+      "bytes": 68784
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_f789d66f._.js",
+      "sha256": "3b9304c4cb25c36c53ab957a19a29be8a9a199e52869038d17700d2d660a2f58",
+      "bytes": 16184
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_f789d66f._.js.map",
+      "sha256": "94c4d0c1729a5de478329cfeeda99a404ebfd158f761bf517854d448e41133c8",
+      "bytes": 68770
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_facdd768._.js",
+      "sha256": "dbb90f95bc5a25911d424889411411336ff5e6ac2fc132ef384d8fd261a15326",
+      "bytes": 38973
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/_facdd768._.js.map",
+      "sha256": "b50e1e411fc7d6d039a49fe9c3b5551004711fcfb2061bfffc28f73040f8fa3b",
+      "bytes": 146953
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_b235d39a._.js",
+      "sha256": "2fdf7491d191d0b26ad83ae4bb759bbf17b971104160bd1e1ec4662dbc90118a",
+      "bytes": 48847
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_b235d39a._.js.map",
+      "sha256": "74d7a513155dd511b5147f19df4a91580bebfedadc0ad17df78515c15f233e91",
+      "bytes": 339809
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_e7959212._.js",
+      "sha256": "ed924274998873d6bd4ebfe2b5e8071cdd3370167109a1b852d22ac625ec3b9a",
+      "bytes": 127182
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_e7959212._.js.map",
+      "sha256": "3912618edcd9a462367a9e58e6acb7f579eae736a0b0bf595df4faf01d562e65",
+      "bytes": 613213
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_18198b95._.js",
+      "sha256": "b9d974804a89338f87b90f60d2629f259ea20ae6a62e22ad7943ce17f5d65bf9",
+      "bytes": 16174
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_18198b95._.js.map",
+      "sha256": "0d88ca946f502f4b1d8a6cb4521ec95b43d3750061df1715764d8779be45ef8e",
+      "bytes": 68613
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_3bd4d890._.js",
+      "sha256": "bb75cb5f99207b21926bb284b1525e720827561f4df20ce4d27a8f8d17da8bb2",
+      "bytes": 15463
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_3bd4d890._.js.map",
+      "sha256": "88f1b73b2d58f73b7633f8332cb0823a2bddf1a8ab5fc9ff196416b17f385698",
+      "bytes": 56117
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_9774470f._.js",
+      "sha256": "b1186fb1b1aa269b65220bcf3b836d492c9d74ba463be4d9db53bdf87bc2416f",
+      "bytes": 2497
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_9774470f._.js.map",
+      "sha256": "b49c2be1de69a4398fb951ef421bed4733b347fc1ce51ace8bf9333618490faf",
+      "bytes": 4318
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_builtin_forbidden_45780354.js",
+      "sha256": "9c5ab16911957f05269b5542cdf5d7b96550f1d8bfb6807121dd519be114c66e",
+      "bytes": 625
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_builtin_forbidden_45780354.js.map",
+      "sha256": "657a7704bdf83985cef463f34f5caade4062ebfac7f8d04f9739d8fc8a5cac42",
+      "bytes": 631
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_builtin_global-error_ece394eb.js",
+      "sha256": "ffb756d1bb7ac24b0f0f88b41905e8e95202784987f23089df4c19dce2c1bf85",
+      "bytes": 482
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_builtin_global-error_ece394eb.js.map",
+      "sha256": "c68713ffc067e38ed7c9b98642ca8bc5c2012815b2e92b416001cf610eb7b4ab",
+      "bytes": 2635
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthorized_15817684.js",
+      "sha256": "ab7feb34c180f66c9895961ade44bd4324c2ffc4d0d53d7bf6795c7bb5729ed4",
+      "bytes": 638
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthorized_15817684.js.map",
+      "sha256": "f64af7cf743d33294950b71dd370af831cf08d9d732136ffe5a3d7d030a4b08f",
+      "bytes": 650
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_e710a91e._.js",
+      "sha256": "a345eed613dab1f478afe7fca1b68d239e5a31b2ff9a65894de466f9e933e6ef",
+      "bytes": 62193
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_e710a91e._.js.map",
+      "sha256": "f2877fc0558d0241a5830aa12aa8758d3e38266aab419c7546b260ab499f7e08",
+      "bytes": 299369
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_esm_b79d3a52._.js",
+      "sha256": "cd27cb071925682ec2ab36d5dce0240b762e4eb4bf67b8b6f1830d9102302f85",
+      "bytes": 46093
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_dist_esm_b79d3a52._.js.map",
+      "sha256": "4c8b63ebeae03489d5a4ea0166d9f63b8d840a7f72ae9bf6625692ef2fd2d6fa",
+      "bytes": 311090
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_f71b9665._.js",
+      "sha256": "0e6b1602c6906e8608d1a7f29ded5900f41982ab89297ae442c22101688f79ae",
+      "bytes": 797
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/node_modules_next_f71b9665._.js.map",
+      "sha256": "3aab6d3323a29bb2390f79c3d8d4104caef31ebdbfd259b21c2c708c62f9e363",
+      "bytes": 2123
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_0af00463._.js",
+      "sha256": "1ab875f0e5fb4b84ca1162cecb84221c36ff5e9c2425b2bb39c7a7ed50cc8420",
+      "bytes": 107239
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_0af00463._.js.map",
+      "sha256": "a538ca7256cd4bff4a0cc066e53a737568835296559767b4742f3d6de9980333",
+      "bytes": 322936
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_16083000._.js",
+      "sha256": "2cb4d4491a3bbef69bf49fb67c87fa37916a9906984e133792cc63868d68e83e",
+      "bytes": 23341
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_16083000._.js.map",
+      "sha256": "1e9b7f44288ae4486867ce9dd6eeebcd80a8cca1c0b9bdb998445b050803eec9",
+      "bytes": 36364
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_435f18f4._.js",
+      "sha256": "9e46c3119785499456f36098881a6f4475a05a040f04fafeddb4f309304dafe6",
+      "bytes": 33292
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_435f18f4._.js.map",
+      "sha256": "fa2ff7906e53ec6bea941cea29111e5b14ba7d26409058a0854e8d71be1aaea5",
+      "bytes": 66980
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_6641aa8b._.js",
+      "sha256": "7d5d82d95bbf81fa1df6d99360528440e3a2aeb83929d0cce9746f161c185548",
+      "bytes": 107239
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_6641aa8b._.js.map",
+      "sha256": "e87d63a897c17755f01480eab48b2ba350009b85da9cad66b18a1a388d75dd01",
+      "bytes": 322951
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_9c52019c._.js",
+      "sha256": "29ac1fb436ae9ade690499cb74f2c4b362fc5f55ff79bbc8e276792a571828bb",
+      "bytes": 7774
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_9c52019c._.js.map",
+      "sha256": "1856e26557e13bba64bf5647b30fac5688e66760ca5843a9e68cc4bcc538c062",
+      "bytes": 42368
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_app_ca777385._.js",
+      "sha256": "1474612c6195a8685b37e0d68d071b931356353affcb125a5cc2435a9c40060a",
+      "bytes": 223
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_app_ca777385._.js.map",
+      "sha256": "5f69c524a12d1eb570f7e877a0401b4e61d0ef8f7743fecd2af260d417842485",
+      "bytes": 298
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_components_decision-desk_tsx_6a91f294._.js",
+      "sha256": "214c8ae50837d3808b8f3ac3b53233aaf0653a4c680a16dbe6e22cb94c480bf6",
+      "bytes": 14304
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_components_decision-desk_tsx_6a91f294._.js.map",
+      "sha256": "a2853e2676a8057a66282d54e64a0275be504d5655d909dfc4abc265975e0a39",
+      "bytes": 46525
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_components_portfolio-runner_tsx_f33b2a34._.js",
+      "sha256": "3e82a04979a3937a04235d8ba2ee8cac856ae836d0f36772d7a898546406d3c4",
+      "bytes": 1069
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_components_portfolio-runner_tsx_f33b2a34._.js.map",
+      "sha256": "6b25a07a13e404a41f4bd9b01a8ffc02eb1ad071f752d04353447956adde7fd6",
+      "bytes": 2682
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_foundation_desk_ts_e757afa8._.js",
+      "sha256": "aed5639a338401cb87f9504fd8c09ccc7d108fbf6d68c1d8c04666ece28ae245",
+      "bytes": 26486
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/chunks/ssr/src_foundation_desk_ts_e757afa8._.js.map",
+      "sha256": "c95bf631162b8bc48f3c17f30de07c8d552c901c7bd25a5c9447994dd8281d73",
+      "bytes": 83728
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/edge/chunks/[root-of-the-server]__25fe7590._.js",
+      "sha256": "918ab0115e1573f252bd37df9d66f2211f8c7c8489de381201d0ca18f2969e1f",
+      "bytes": 109593
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/edge/chunks/[root-of-the-server]__25fe7590._.js.map",
+      "sha256": "939d9af98799fba5640b0b3c7a870e5663b2fe672481922772683a774b5715e6",
+      "bytes": 484342
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/edge/chunks/edge-wrapper_498bce8e.js.map",
+      "sha256": "3984079d7fcab0d3571660a675ee5c9fddb0885ca612c9182d72bdf21dad979c",
+      "bytes": 58159
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/edge/chunks/edge-wrapper_fa177864.js",
+      "sha256": "47a6ab27ed993d437532efbdab5382fd95701173ea052e98018c38f0d0215f55",
+      "bytes": 429
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/edge/chunks/edge-wrapper_fa177864.js.map",
+      "sha256": "164b3193659c122ffb554d221e3233b33885a9e9cdd7f0aa9298f126b35bdafa",
+      "bytes": 1056
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/edge/chunks/turbopack-edge-wrapper_498bce8e.js",
+      "sha256": "3215847e16e453752ee85ea23b765875d315a25f5182952a4bec278cf2cf6a06",
+      "bytes": 9407
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/functions-config-manifest.json",
+      "sha256": "e7d9c7de4b1a0e8ed521c8ca071261fb4a0de053afc0040538c0a50e5e4c1ee4",
+      "bytes": 37
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/interception-route-rewrite-manifest.js",
+      "sha256": "fc5133e40acf09e6517b073ddd7b5c0c218d09938848902210f2cc13f08e1c81",
+      "bytes": 48
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/middleware/middleware-manifest.json",
+      "sha256": "0c934087b67b174e64702d0dd24ad0ea5e8db0fe4152fa476aae73c888fd6259",
+      "bytes": 1074
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/middleware-build-manifest.js",
+      "sha256": "ca2fd76b12ad070061c33072a12aca21707e386d815eb872808d447ea6f8d209",
+      "bytes": 948
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/middleware-manifest.json",
+      "sha256": "bf173c99f52457f16f4a94706189a50584ac03d2619ca3b4b1f55c58d59c4592",
+      "bytes": 1129
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/next-font-manifest.js",
+      "sha256": "36feb6ff9eda2c958da55bdf3e7280596902cbaf7050cfaca0d5c68ee25d2be2",
+      "bytes": 135
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/next-font-manifest.json",
+      "sha256": "65f953122fe2fb5910d84495421ee32397b0be6321daa59118bd85d3cbc51d4d",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/500.html",
+      "sha256": "b6a3788155fa9035b9e81d9aafc1810aacdce377e4f2e8f1904c1ada890da580",
+      "bytes": 1970
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app/build-manifest.json",
+      "sha256": "4475747ce94a0fd17217a10d6f853161c652dcee1ffe9f50c15f4f888e1a301e",
+      "bytes": 313
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app/client-build-manifest.json",
+      "sha256": "8059f189e98061eb8c6fc06eca315480ca04ee0c1873e3d5b1e02c699ca81daa",
+      "bytes": 62
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app/pages-manifest.json",
+      "sha256": "63a8a8b54cdcae945ccc82dca757f148db88bc643268374cde2072bdf2d78a38",
+      "bytes": 30
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app.js",
+      "sha256": "4b779ffe16a341bef3a6332fae34c233036d391f8560897c6fcfc7fc2e9e2a49",
+      "bytes": 182
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_app.js.nft.json",
+      "sha256": "cb3e2297856347265a8ad57f1e7d21b006ef3eff34733cff3a77742419cbe4e4",
+      "bytes": 521
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_document/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_document/pages-manifest.json",
+      "sha256": "04fbc7aa8ace2767785e137efd2e61a8902ec366d39018f7e9179bc2aa63d792",
+      "bytes": 40
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_document/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_document.js",
+      "sha256": "2bb6ee2286ab063fbc13fb075c07102bb92b1a8918e11b0713e02e1b56f67e45",
+      "bytes": 250
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_document.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_document.js.nft.json",
+      "sha256": "ad1a4d15984804daa28000838f6fdef4ad9dc429b4acd48359de7360a7909c01",
+      "bytes": 5233
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error/build-manifest.json",
+      "sha256": "2e421c8b851bd70f3f9eed17d1d026a84e66fa59aab700fc6c2d4c099c05f65f",
+      "bytes": 315
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error/client-build-manifest.json",
+      "sha256": "6a74cc5355a3aa28b58aed3fb95a22d6257601503affc8950c2c34c9c669857f",
+      "bytes": 64
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error/next-font-manifest.json",
+      "sha256": "dc1719fb3b97327924884a5839c5cfa68896e28803f0cd5e969b7c20f519d1e5",
+      "bytes": 94
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error/pages-manifest.json",
+      "sha256": "9b2714addbe9d646984350e36c0e717d367201d28c2ba758f3e63b551d5aa0ed",
+      "bytes": 34
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error/react-loadable-manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error.js",
+      "sha256": "03cdb948f8409a8e24c0fe048d4a707c931996da73391798a8ecb76390dfc2b5",
+      "bytes": 417
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error.js.map",
+      "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+      "bytes": 53
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages/_error.js.nft.json",
+      "sha256": "0b3138c8cc60d84ffb4de3db20178e8deab0246f779ed18f2326f3a7dc10db97",
+      "bytes": 5448
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/pages-manifest.json",
+      "sha256": "2854a7329f8b9a283b869c91960e741c0b81408dc56dfaed550fc358e7f18800",
+      "bytes": 100
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/server-reference-manifest.js",
+      "sha256": "31c8767d39001ea4f132958557b1a9fdff5c4a3236a9a94c886c4959957f020a",
+      "bytes": 138
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/server/server-reference-manifest.json",
+      "sha256": "55807021678c07ac61a36baed8de9c2637c5a9c36dc6d017a5e51a622f92a602",
+      "bytes": 97
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/ae4tWV6Hi4RZ66mloyy6g/_buildManifest.js",
+      "sha256": "a192fd5130ac17800ee55ce1831f87f8e68964b9cd55bf0d685fd049fd7c981a",
+      "bytes": 281
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/ae4tWV6Hi4RZ66mloyy6g/_clientMiddlewareManifest.json",
+      "sha256": "426c4d876e8a034baca0bcb14f6661816e6fba3d94efb5ffb2f68a9e9de1a690",
+      "bytes": 206
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/ae4tWV6Hi4RZ66mloyy6g/_ssgManifest.js",
+      "sha256": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+      "bytes": 80
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/17722e3ac4e00587.js",
+      "sha256": "8e93285853ceabfc761ec08d1f42efd1c846126cd70030a78c80e63377a34668",
+      "bytes": 20292
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/1eb335906d1c7a78.js",
+      "sha256": "b032263c4cd25f0ab14653a5fffa5fd178cf7dfce3ec6bdecb84c0d9482224a0",
+      "bytes": 5231
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/25ae13af0711bb8e.js",
+      "sha256": "e36be5770ccff16a4f6b92866777ba8fc15a90f3c91b8f6ec903384f5ca05d24",
+      "bytes": 40398
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/27374180c245899b.js",
+      "sha256": "1d9600b0fe78e330d871d1a31a217303fef277cdabde3e6e86d3d8e9ecb901bb",
+      "bytes": 171
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/392b315543530469.js",
+      "sha256": "dc979fb0f7bc80470002d77c9ce743a5da083807fdfee5b35ec9c960675d0ca4",
+      "bytes": 1162
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/538cc02e54714b23.js",
+      "sha256": "68d526258ccc3b7e59b91cf62a910102a8d66723b836d0b074f25d626c870806",
+      "bytes": 6444
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/542ed31ae110a598.js",
+      "sha256": "5900a9e440b02229d497a85ccadbfbc04ad6edebceef379b7041b25b6d31face",
+      "bytes": 111707
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/5488f54a91a3502f.js",
+      "sha256": "beaac352be7eef28287e0edc4fd7ad495a8aba7dc2f53d0528c3ad8416c8c63e",
+      "bytes": 32465
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/617ef314ade995df.js",
+      "sha256": "82c7e387a3448bb35458b26990069ca580ff3e658113301315b73f77c123470f",
+      "bytes": 28645
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/64efe8bc97ebb595.js",
+      "sha256": "ae9914abc8e408a595d93ac533628fbd73fee750eb8927a1713a2c3237fe7c0d",
+      "bytes": 16708
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/65c1b027220c45e8.js",
+      "sha256": "ab5c88720b92594756289761d752cf53a38a63ae97bc1871375ecdbd20470ce9",
+      "bytes": 28645
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/6a0ece05d8273638.js",
+      "sha256": "33ab7df07f9b9d3837d15d13df15f2c6b7a190aa914a5a81980b9722a0438519",
+      "bytes": 10832
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/841f20390e229d44.js",
+      "sha256": "a4f06251a39b192d761b03fc90925a10da77c839c236ca17184927d701149b22",
+      "bytes": 188710
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/8741e52554b0d435.js",
+      "sha256": "4531282a46f1acf374195cf109db62591e8e92e3c408b638875e02a73320f45e",
+      "bytes": 10625
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/9054d4ddf3cab724.js",
+      "sha256": "2f1b69433fef595d3f5cae8aab1e99b0b92496c49eb4cc5579617cd4e1fbe683",
+      "bytes": 15685
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/99a593738fbd94db.js",
+      "sha256": "370535324d2f9fd98a28bfca0cb4b59165297b93aeab9cc390972e96121f99f5",
+      "bytes": 40398
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/9a6d50afcd831d2e.js",
+      "sha256": "d1d6afdd7fff22c4d32d6d9356d519a54197e71fc0b523387d5a51d0b06913db",
+      "bytes": 13786
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/9ece1f4f3767a2f9.js",
+      "sha256": "f385da29f0fb6cd4bedbba0e672106d6c53a1bfbe60c4450271f010ce1396d46",
+      "bytes": 85794
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/a6dad97d9634a72d.js",
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "bytes": 112594
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/bd2dcf98c9b362f6.js",
+      "sha256": "6e924a5ce2ae291ed2ca0a82600149c66850343268c0a1d6fdaee52e04106269",
+      "bytes": 801
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/becab82948ed1662.css",
+      "sha256": "459113ddbb35069addda2a9c39013e395b34ed9b1b261b4a67e1dd797ae27257",
+      "bytes": 67582
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/c20516c263ef3a09.js",
+      "sha256": "c655eb931923b6e001131573db7e7c64913db0b9f6c3deaef0a6b10001f01a11",
+      "bytes": 64744
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/dbf2ce59c9ab025d.js",
+      "sha256": "73820ffc181beae853d18799213a37dd7f084fcea04f297cf357dd5dfd35ffc2",
+      "bytes": 173
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/e390712a4dda0015.js",
+      "sha256": "63de23956629e1bb6e81b02153f27502cc4355621cab2ba5cea1340e7bad2b90",
+      "bytes": 294544
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/e60ef129113f6e24.js",
+      "sha256": "62faafbe1ee9aaf85fe790c252c5fccb8f41f0e2ce7dc040a3f8172d6ce1b281",
+      "bytes": 14647
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/f35f86af9dea1111.js",
+      "sha256": "6abac6bccd64ecca25c5788e1bfacc3ae4b3d1b8b5d2cc6f00726db7354eca16",
+      "bytes": 275
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/f3efeecf825cca77.js",
+      "sha256": "ebb1ff524e2555c31154e01e3c9f55f39881540f6c424b878c16303961470d2f",
+      "bytes": 435492
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/ff1a16fafef87110.js",
+      "sha256": "e9786b1305894e4119bb9811a816dac9cf576755596dd989ee15b455749fc35e",
+      "bytes": 282
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/turbopack-60e22d0879d6fd47.js",
+      "sha256": "d098b4d6b636a0dae0194248f7d1aa671be539a56a0bdd8923074ccdde54be90",
+      "bytes": 9794
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/turbopack-db6e92c0cc7cca87.js",
+      "sha256": "9a91eafb9343a9b0dca3832c4ed531ffb59b13c5ac58f083bc3a904923913a6c",
+      "bytes": 9794
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/chunks/turbopack-e4625596a959606a.js",
+      "sha256": "2007a35f2c9ea0dcfc9ede894c42a77c92ea08b4af48b606b51c88208a515282",
+      "bytes": 9860
+    },
+    {
+      "path": "platform/industrial-data-platform/.next/static/media/favicon.0b3bf435.ico",
+      "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+      "bytes": 25931
+    }
+  ]
+}

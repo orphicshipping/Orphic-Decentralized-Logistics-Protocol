@@ -1,0 +1,16 @@
+{
+  "phase": "frontend-runtime",
+  "exitedAt": "2026-10-29T00:56:05.662Z",
+  "command": {
+    "id": "frontend-runtime",
+    "program": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "args": [
+      "--version"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "frontend-runtime.log",
+    "logSha256": "b7677d3ec37ee1897ba07dc2cfe8292fe421c9ac93396cca5bbece486d1a2a41",
+    "durationMs": 16.6388629999999
+  }
+}

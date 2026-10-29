@@ -168,7 +168,8 @@ test("pilot Compose separates credential supervisors from no-network bounded exe
   assert.match(executorPolicy, /cap_add: \[CHOWN, SETGID, SETUID\]/)
   assert.match(executorPolicy, /user: "0:0"/)
   assert.match(executorPolicy, /stop_grace_period: 75s/)
-  assert.doesNotMatch(executorPolicy, /\n\s+secrets:/)
+  assertNoRuntimeSecrets(executorPolicy, 2)
+  assert.throws(() => assertNoRuntimeSecrets(executorPolicy + "\n  secrets: [object_secret_key]\n", 2))
   const initializer = serviceBlock(compose, "kernel-socket-init")
   assert.match(initializer, /entrypoint: \[node, scripts\/initialize-pilot-volumes\.mjs\]/)
   assert.match(initializer, /command: \[kernel-sockets\]/)
@@ -176,7 +177,11 @@ test("pilot Compose separates credential supervisors from no-network bounded exe
   assert.match(initialization, /own\(directory, 0, 0\); fs\.chmodSync\(directory, 0o755\)/)
   for (const runtime of ["node", "python", "rust", "julia"]) {
     const executor = serviceBlock(compose, `kernel-${runtime}`)
-    assert.doesNotMatch(executor, /\n\s+secrets:/)
+    assert.match(executor, /^    <<: \*kernel-executor$/m)
+    // A transient certificate under build.secrets is not a runtime mount.
+    // The exact runtime-property level must still refuse credentials.
+    assertNoRuntimeSecrets(executor, 4)
+    assert.throws(() => assertNoRuntimeSecrets(executor + "\n    secrets: [object_secret_key]\n", 4))
     assert.match(executor, /mem_limit:/)
     assert.match(executor, /cpus:/)
     assert.match(executor, new RegExp(`kernel-${runtime}:/run/orphic-kernel`))
@@ -185,6 +190,10 @@ test("pilot Compose separates credential supervisors from no-network bounded exe
     assert.match(supervisor, new RegExp(`kernel-${runtime}:/run/orphic-kernel`))
   }
 })
+
+function assertNoRuntimeSecrets(block: string, propertyIndent: number): void {
+  assert.doesNotMatch(block, new RegExp(`^ {${propertyIndent}}secrets\\s*:`, "m"))
+}
 
 test("aborting a synchronous Node child is a hard bounded termination", async () => {
   const controller = new AbortController()

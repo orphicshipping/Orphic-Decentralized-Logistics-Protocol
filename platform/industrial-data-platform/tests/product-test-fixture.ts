@@ -4,16 +4,28 @@ import { randomBytes, randomUUID } from "node:crypto"
 import { createServer } from "node:http"
 import path from "node:path"
 import { setTimeout as delay } from "node:timers/promises"
-import { CreateBucketCommand, DeleteBucketCommand, DeleteObjectsCommand, ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3"
+import { CreateBucketCommand, DeleteBucketCommand, DeleteObjectsCommand, HeadBucketCommand, ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3"
 import { exportJWK, generateKeyPair, SignJWT } from "jose"
 import { Pool } from "pg"
 import { dropLocalRehearsalDatabase } from "../scripts/local-database-cleanup"
 import { PostgresComputeStore } from "../src/scaling/postgres"
 
 type Handler = (request: Request) => Promise<Response>
+export async function verifyProductFixtureRemoved(database: string, endpoint: string, resources: { database: string; bucket: string }) {
+  assert.match(resources.database, /^product_api_[a-f0-9]{32}$/)
+  assert.match(resources.bucket, /^product-api-[a-f0-9]{32}$/)
+  for (const value of [database, endpoint]) assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(new URL(value).hostname))
+  const admin = new Pool({ connectionString: database })
+  const s3 = new S3Client({ endpoint, region: "us-east-1", forcePathStyle: true, credentials: { accessKeyId: process.env.CLOSURE_E2E_S3_ACCESS_KEY ?? "orphic-access", secretAccessKey: process.env.CLOSURE_E2E_S3_SECRET_KEY ?? "orphic-secret-123" } })
+  try {
+    assert.equal((await admin.query("SELECT 1 FROM pg_database WHERE datname=$1", [resources.database])).rowCount, 0)
+    await assert.rejects(s3.send(new HeadBucketCommand({ Bucket: resources.bucket })), (error: unknown) => Boolean(error && typeof error === "object" && "$metadata" in error && (error.$metadata as { httpStatusCode?: number }).httpStatusCode === 404))
+    return { databaseRemoved: true, bucketRemoved: true }
+  } finally { await admin.end(); s3.destroy() }
+}
 export type ProductFixture = {
   owner: PostgresComputeStore; worker: PostgresComputeStore; bucket: string;
-  sign(subject: string, roles: string[], tenant?: string): Promise<string>;
+  sign(subject: string, roles: string[], tenant?: string, scope?: { client_id: string; workflow_plan: string }): Promise<string>;
   invoke(handler: Handler, request: Request, reviewer?: boolean): Promise<Response>;
 }
 
@@ -57,7 +69,7 @@ export async function withProductFixture(database: string, endpoint: string, cal
       reviewOrigin = await start(reviewEnv)
     }
     await callback({ owner, worker, bucket,
-      sign: (subject, roles, tenant = "tenant-a") => new SignJWT({ tenant_id: tenant, roles }).setProtectedHeader({ alg: "RS256", kid: nonce }).setIssuer(issuer).setAudience("orphic-pilot").setSubject(subject).setIssuedAt().setExpirationTime("5m").sign(privateKey),
+      sign: (subject, roles, tenant = "tenant-a", scope) => new SignJWT({ ...scope, tenant_id: tenant, roles }).setProtectedHeader({ alg: "RS256", kid: nonce }).setIssuer(issuer).setAudience("orphic-pilot").setSubject(subject).setIssuedAt().setExpirationTime("5m").sign(privateKey),
       invoke: async (handler, request, reviewer = false) => {
         const origin = reviewer ? reviewOrigin : appOrigin
         if (!origin) return handler(request)

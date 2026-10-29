@@ -1,0 +1,19 @@
+{
+  "phase": "backend-inspection",
+  "exitedAt": "2026-10-29T00:57:00.163Z",
+  "command": {
+    "id": "backend-inspection",
+    "program": "/workspace/orphic-real-time-system/.tools/node-22.23.4/bin/node",
+    "args": [
+      "--import",
+      "tsx",
+      "-e",
+      "import { inspectHandoff } from \"./src/foundation/handoff.ts\"; const r=inspectHandoff(process.cwd()); if(!r.ok){console.log(r.problems.join(\"\\n\"));process.exit(1)}"
+    ],
+    "cwd": "platform/industrial-data-platform",
+    "exitCode": 0,
+    "log": "backend-inspection.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "durationMs": 198.40252099999634
+  }
+}

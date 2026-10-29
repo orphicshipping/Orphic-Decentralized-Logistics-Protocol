@@ -2,7 +2,7 @@
 
 This document maps the capability layer to the existing platform. The executable source of truth is `src/capabilities/catalog.ts`, `execution.ts`, `submission.ts`, `runtime-catalog.ts`, `gates.ts` and `artifacts.ts`, together with the existing authorities listed below. This is one platform with seven logical bundles. It does not create another catalog authority, queue, database, source-rights reviewer, admission service, booking executor or deployment approval path.
 
-The catalog contains 101 transformation implementations for 100 capabilities: 97 Node methods (including the new bounded source-corroboration operation), Python STAC adapter, Rust spatial index and Julia corridor model, plus an optional Julia implementation of the existing abstract covariance capability. The original 99 transformation IDs, versions, schemas, output receipts, snapshots and legacy submission contracts are preserved. Dispatch remains in `src/scaling/catalog.ts`, `src/pilot/operations-compute.ts`, `runtime-handlers.ts` and `node-kernel-process.ts`.
+The current source catalog contains 103 transformation implementations for 102 capabilities: 99 Node methods, Python STAC adapter, Rust spatial index and Julia corridor model, plus an optional Julia implementation of the existing abstract covariance capability. Existing transformation IDs, versions, schemas, output receipts, snapshots and legacy submission contracts are preserved. Dispatch remains in `src/scaling/catalog.ts`, `src/pilot/operations-compute.ts`, `runtime-handlers.ts` and `node-kernel-process.ts`. The [consecutive local acceptance command](../../../docs/UNIFIED-PLATFORM-ACCEPTANCE.md) exercises the shared interface, actual host workers and durable pipeline with explicit image/release limits.
 
 ## Definitions, bindings and bundles
 
@@ -58,7 +58,7 @@ For the three native profiles, `request` contains the unchanged `pilot.catalog-i
 | Abstract AABB query | Explicit `ABSTRACT-2D:` frame, ordered x/y axes and two `abstract-coordinate` units. At most 4,096 complete finite ordered item boxes, with coordinates bounded by 1e12 and exact declared lineage. Datum, height, epoch and universe coverage stay `UNKNOWN`. Physical CRS labels, third axes and missing bounds reject. Query completeness covers only the declared item set, not a complete source inventory or scene. |
 | Sampled corridor scenario | Explicit `LINEAR-REFERENCE:ABSTRACT:` frame; abstract position, dimensionless utilization/uncertainty and declared delay hours (`h`). Between 2 and 256 represented samples, 1 to 256 targets and 10 to 4,096 seeded ensemble members. At least two distinct present samples and at least one target inside present support are required. Missing uncertainty cannot become zero. Missing sample values and out-of-support target results remain missing. Datum, height and epoch stay `UNKNOWN`; no clock alignment, physical route or forecast accuracy is claimed. |
 
-All other 96 semantic profiles remain unresolved and reject capability submission. The original 99 legacy transformations continue to work. Native profile acceptance establishes only the declared engineering scope; it is not independent scientific or field qualification.
+The other 98 semantic adapters remain unresolved and reject capability submission. Their existing governed submission paths remain available. Native profile acceptance establishes only the declared engineering scope; it is not independent scientific or field qualification.
 
 ## Covariance implementation interchange
 

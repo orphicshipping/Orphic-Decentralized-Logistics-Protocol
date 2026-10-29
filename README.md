@@ -4,6 +4,10 @@ The default entry is now **one control panel and query/command terminal**. It co
 
 The shared catalog currently declares **102 capability definitions and 103 implementation bindings**, including bounded vehicle-routing checks/search, terminal-event simulation, [resin shipment assessment](docs/RESIN-SHIPMENT-ASSESSMENT.md) and [linked material/tooling/machine readiness](docs/COUPLED-MOLDING-OPERATING-MODEL.md). Runtime, retained source, tenant, permission and review checks still determine whether a particular invocation can execute or release data. Model-generated, simulated and observed records keep their separate provenance. This is locally verified development/pilot machinery; production qualification remains open.
 
+The [unified platform acceptance command](docs/UNIFIED-PLATFORM-ACCEPTANCE.md) builds and audits the local stack, then requires fresh consecutive browser/API/storage/worker workflows, including explicit Node/Julia implementation interchange. Its retained results distinguish host verification from complete-image, recovery and physical qualification.
+
+The [retained ten-run checkpoint](docs/evidence/unified-platform-ten-runs-v1/README.md) passed at clean source `9481ba5`: 110 distinct first-attempt jobs across ten fresh operator workflows, with all four worker languages, publication and cleanup verified. Each run passed 53 browser checks; the source and compiled artifacts remained unchanged throughout the series.
+
 Start with the [governed capability platform and status graph](docs/GOVERNED-COMPUTATIONAL-PLATFORM.md), [current system map](docs/CURRENT-STATE.md), [category/language/gate/pipeline register](docs/SYSTEM-CAPABILITY-REGISTER.md), [unified operating model and command reference](docs/UNIFIED-OPERATING-WORKSPACE.md), [local completion register](docs/LOCAL-COMPLETION.md), [archive comparison](docs/UPLOADED-SYSTEM-COMPARISON.md) and [gateway contract](docs/CONTROL-PANEL-GATEWAY.md).
 
 ```bash

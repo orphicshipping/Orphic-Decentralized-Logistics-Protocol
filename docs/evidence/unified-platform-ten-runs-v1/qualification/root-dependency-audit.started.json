@@ -1,0 +1,12 @@
+{
+  "phase": "root-dependency-audit",
+  "startedAt": "2026-10-29T01:11:41.583Z",
+  "sourceCommit": "9481ba531e5a3c7f4738189ea115a08a782adcd6",
+  "program": "npm",
+  "args": [
+    "audit",
+    "--include=dev",
+    "--audit-level=high"
+  ],
+  "cwd": "."
+}
