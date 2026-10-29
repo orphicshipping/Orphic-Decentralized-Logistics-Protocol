@@ -2,8 +2,9 @@ import path from "node:path"
 import { canonical, FoundationError, hashCanonical, isFoundationError } from "@/foundation/canonical"
 import { authenticatePilotRequest } from "@/pilot/auth"
 import { loadPilotConfig } from "@/pilot/config"
-import { createOperationsRequestObservation, createRetainedObservationEnvelope, loadRetainedComputeResult, MAX_RETAINED_OBSERVATION_BYTES, verifyRetainedSourceEvidence, type RetainedObservationReceipt } from "@/pilot/governed-compute"
-import { computeSubmissionCustodyKey, createReplayOriginalSummary, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, replayInvocationId, replayResultObservation, validateComputeSubmissionCustody, type InstrumentReplayRequest } from "@/pilot/instrument-replay"
+import { createOperationsRequestObservation, createRetainedObservationEnvelope, loadRetainedComputeResult, MAX_RETAINED_OBSERVATION_BYTES, type RetainedObservationReceipt } from "@/pilot/governed-compute"
+import { computeSubmissionCustodyKey, createReplayOriginalSummary, MAX_COMPUTE_SUBMISSION_CUSTODY_BYTES, replayInvocationId, replayResultObservation, type InstrumentReplayRequest } from "@/pilot/instrument-replay"
+import { loadReplayOriginalInput } from "@/pilot/replay-original-input"
 import { PilotObjectStore } from "@/pilot/object-store"
 import { isOperationsTransformation } from "@/pilot/operations-compute"
 import { readPilotRequest } from "@/pilot/request-json"
@@ -36,10 +37,8 @@ export async function POST(request: Request) {
       if (isFoundationError(error) && error.code === "object-not-found") throw new FoundationError("instrument-replay-custody-missing", "This historical job has no retained submission bindings. Its missing source/request digest preimages cannot be reconstructed; replay is refused.", 409)
       throw error
     }
-    const submission = validateComputeSubmissionCustody(custody, originalJob)
-    await verifyRetainedSourceEvidence(submission, principal.tenantId, (key) => objects.getJson(principal.tenantId, key, undefined, MAX_RETAINED_OBSERVATION_BYTES))
-    const originalRequest = submission.parameters.requestEvidence
-    if (!originalRequest) throw new FoundationError("instrument-replay-custody-missing", "The original local operation has no separately retained exact request claim.", 409)
+    const { submission, originalRequest, originalPayload } = await loadReplayOriginalInput(originalJob, custody,
+      (key) => objects.getJson(principal.tenantId, key, undefined, MAX_RETAINED_OBSERVATION_BYTES))
     const child = scalingTransformationCatalog(path.resolve(process.cwd())).find((spec) => spec.id === originalJob.contractId)
     if (!child) throw new FoundationError("instrument-replay-operation", "The original operation has no current local implementation.", 409)
     const resultObservationId = `replay-result-${hashCanonical({ jobId, resultDigest: originalJob.outputDigest })}`
@@ -47,7 +46,7 @@ export async function POST(request: Request) {
       contract: "instrumentation.replay-check.request.v1", tenantId: principal.tenantId, invocationId,
       inputObservationIds: [...originalJob.inputObservationIds, originalRequest.observationId, resultObservationId].sort(),
       original: { jobId, resultDigest: originalJob.outputDigest, requestObservationId: originalRequest.observationId, resultObservationId,
-        payload: structuredClone(submission.payload), summary: createReplayOriginalSummary(retainedResult, submission.payload) },
+        payload: originalPayload, summary: createReplayOriginalSummary(retainedResult, originalPayload) },
       currentSoftwareBinding: { contractId: child.id, contractVersion: child.version, sourceDigest: child.sourceDigest,
         imageDigest: null, libraries: child.libraries },
     }

@@ -69,3 +69,5 @@ node node_modules/typescript/bin/tsc --noEmit --incremental false
 ```
 
 Each registry also links the original method's focused reference and boundary suites. These preserve method-specific numerical/domain distinctions instead of treating generic command acceptance as scientific qualification.
+
+The existing explicit replay API also reconstructs a completed operational job from its separately verified request observation. The durable job retains the `_capability` or workflow wrapper; that wrapper is not passed into the numerical child or its input comparison. Historical request inspection does not reuse or extend an expired execution deadline. `tests/capability-replay.test.ts` runs both legacy and modern originals through guarded workers and then through a fresh explicit replay, checking matching numerical/content results, unchanged historical custody and rejection of forged/missing/foreign retained requests. The endpoint's existing registered-operation and no-recursive-replay limits remain controlling.
