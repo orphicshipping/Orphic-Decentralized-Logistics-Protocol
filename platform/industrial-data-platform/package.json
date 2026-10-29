@@ -21,6 +21,7 @@
     "scale:install": "node --import tsx scripts/install-scaling.ts",
     "pilot:install": "node --import tsx scripts/install-pilot.ts",
     "pilot:benchmark": "node --import tsx scripts/benchmark-pilot.ts",
+    "pilot:benchmark:durable": "node --import tsx scripts/benchmark-pilot-durable.ts",
     "pilot:images": "bash scripts/build-pilot-images.sh",
     "pilot:compose": "node --import tsx scripts/pilot-compose.ts",
     "pilot:backup": "bash scripts/pilot-backup.sh",
