@@ -138,6 +138,25 @@ test("supplier expiry and received-time boundaries are exact", () => {
   r.data.evidence[0]!.validUntil = "2026-10-30T00:00:00.000Z"; r.data.evidence[0]!.receivedAt = "2026-10-29T12:00:00.001Z"
   assert.ok(assessSupplierDossier(r).result.evidence[0]!.reasons.includes("EVIDENCE_AFTER_AS_OF"))
 })
+test("later received supplier evidence cannot pollute an earlier known-at assessment", () => {
+  for (let i = 0; i < 4; i++) {
+    const r = supplierDossierFixture(), before = assessSupplierDossier(r), ref = "obs-pilot-later-supplier"
+    r.inputObservationIds = [...r.inputObservationIds, ref]
+    r.support.sourceObservationIds = [...r.support.sourceObservationIds, ref]
+    r.data.evidence.push({ ...r.data.evidence[i]!, id: "later-evidence", occurrenceId: "later-occurrence", sourceObservationIds: [ref], receivedAt: "2026-10-29T12:00:00.001Z", partial: true })
+    const earlier = assessSupplierDossier(r)
+    assert.equal(earlier.result.status, before.result.status)
+    assert.deepEqual(earlier.result.parts[0]!.duplicatedKinds, [])
+    assert.deepEqual(earlier.result.parts[0]!.excludedEvidenceIds, ["later-evidence"])
+    assert.equal(earlier.result.evidence.find(e => e.id === "later-evidence")!.included, false)
+    r.asOf = "2026-10-29T12:00:00.001Z"
+    const known = assessSupplierDossier(r)
+    assert.equal(known.result.status, "HELD")
+    assert.deepEqual(known.result.parts[0]!.duplicatedKinds, [r.data.evidence[i]!.kind])
+    assert.equal(known.result.evidence.find(e => e.id === "later-evidence")!.included, true)
+    assert.equal(known.result.evidence.length, 5)
+  }
+})
 test("equipment repairs invalidate prior epoch reviews and unknown costs stay null", () => {
   const r = equipmentReviewFixture(), before = assessEquipmentReview(r)
   assert.equal(before.result.status, "CURRENT_REVIEW_CLAIMS")

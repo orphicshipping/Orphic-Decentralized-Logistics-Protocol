@@ -31,8 +31,8 @@ export function assessSupplierDossier(value: unknown) {
     if (!KINDS.includes(e.kind as typeof KINDS[number]) || !["SYNTHETIC", "OBSERVED_CLAIM"].includes(String(e.mode))) invalid("supplier evidence kind or mode")
     const occurredAt = instant(e.occurredAt), receivedAt = instant(e.receivedAt), validUntil = e.validUntil === null ? null : instant(e.validUntil)
     if (occurredAt > receivedAt) invalid("supplier evidence follows receipt")
-    const lineage = industrialLineage(e, base), reasons: string[] = []
-    if (receivedAt > base.asOf || occurredAt > base.asOf) reasons.push("EVIDENCE_AFTER_AS_OF")
+    const lineage = industrialLineage(e, base), reasons: string[] = [], included = receivedAt <= base.asOf && occurredAt <= base.asOf
+    if (!included) reasons.push("EVIDENCE_AFTER_AS_OF")
     if (validUntil === null) reasons.push("VALIDITY_UNKNOWN")
     else if (validUntil <= base.asOf) reasons.push("EVIDENCE_EXPIRED")
     if (lineage.partial) reasons.push("EVIDENCE_PARTIAL")
@@ -41,7 +41,7 @@ export function assessSupplierDossier(value: unknown) {
     if (e.kind === "QUALITY_RESULT" && occurredAt < part.cycleEnd) reasons.push("QUALITY_RESULT_PRECEDES_CYCLE_END")
     return { id, kind: e.kind as typeof KINDS[number], mode: e.mode as "SYNTHETIC" | "OBSERVED_CLAIM", occurrenceId, serialId, partRevision: part.partRevision, lotId,
       caseId, supplierId, customerOrderId, materialId, grade, specificationRevision, machineId, toolId, cycleId: part.cycleId, cavity: part.cavity,
-      occurredAt, receivedAt, validUntil, ...lineage, reasons, eligible: reasons.length === 0 }
+      occurredAt, receivedAt, validUntil, ...lineage, included, reasons, eligible: reasons.length === 0 }
   }).sort((a, b) => compare(a.id, b.id))
   unique(evidence.map(e => e.id)); unique(evidence.map(e => e.occurrenceId))
   // An original occurrence may support one row, not be counted again after renaming.
@@ -55,10 +55,11 @@ export function assessSupplierDossier(value: unknown) {
   if (modes.size > 1) invalid("synthetic and observed supplier evidence cannot be mixed")
   const holds = supportHolds(base); if (base.support.partial) holds.push("SOURCE_COVERAGE_PARTIAL")
   const assessments = parts.map(part => {
-    const rows = evidence.filter(e => e.serialId === part.serialId), missingKinds = KINDS.filter(kind => !rows.some(e => e.kind === kind && e.eligible))
-    const duplicatedKinds = KINDS.filter(kind => rows.filter(e => e.kind === kind).length > 1)
+    const rows = evidence.filter(e => e.serialId === part.serialId), knownRows = rows.filter(e => e.included)
+    const missingKinds = KINDS.filter(kind => !knownRows.some(e => e.kind === kind && e.eligible))
+    const duplicatedKinds = KINDS.filter(kind => knownRows.filter(e => e.kind === kind).length > 1)
     return { ...part, missingKinds, duplicatedKinds, excludedEvidenceIds: rows.filter(e => !e.eligible).map(e => e.id),
-      readyForEngineeringReview: !holds.length && missingKinds.length === 0 && duplicatedKinds.length === 0 && rows.every(e => e.eligible) }
+      readyForEngineeringReview: !holds.length && missingKinds.length === 0 && duplicatedKinds.length === 0 && knownRows.every(e => e.eligible) }
   })
   const ready = assessments.every(p => p.readyForEngineeringReview)
   return economicReceipt("logistics.supplier-dossier.receipt.v1", base, value, { caseId, supplierId, customerOrderId, materialId, grade, specificationRevision, lotIds: [...lotIds].sort(), machineId, toolId,
