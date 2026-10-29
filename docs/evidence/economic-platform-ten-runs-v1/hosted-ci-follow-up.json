@@ -1,0 +1,56 @@
+{
+  "contract": "orphic.economic-hosted-ci-follow-up.v1",
+  "observedAt": "2026-10-29T04:23:44.206697+00:00",
+  "localQualifiedSource": "fb9e8a0aa362ae35e590e1f6a5a00f566cc89fd0",
+  "headUnderObservation": "fe53157d8be4c30be8df1571432c79c07b89e1b4",
+  "hostedRuns": [
+    {
+      "id": 40817105457,
+      "head_sha": "fe53157d8be4c30be8df1571432c79c07b89e1b4",
+      "event": "push",
+      "path": "BuildFailed",
+      "status": "completed",
+      "conclusion": "startup_failure",
+      "html_url": "https://github.com/orphicsystems/ORPHIC-LOGISTICS-ENGINE/actions/runs/40817105457",
+      "created_at": "2026-10-29T04:19:32Z",
+      "jobs": 0,
+      "diagnosticCheckRuns": 0
+    },
+    {
+      "id": 40817111309,
+      "head_sha": "fe53157d8be4c30be8df1571432c79c07b89e1b4",
+      "event": "pull_request",
+      "path": "BuildFailed",
+      "status": "completed",
+      "conclusion": "startup_failure",
+      "html_url": "https://github.com/orphicsystems/ORPHIC-LOGISTICS-ENGINE/actions/runs/40817111309",
+      "created_at": "2026-10-29T04:19:36Z",
+      "jobs": 0,
+      "diagnosticCheckRuns": 0
+    }
+  ],
+  "cause": "UNDETERMINED_NO_DIAGNOSTIC_CHECK_RUNS",
+  "actionsAdministrationProbe": {
+    "httpStatus": 403,
+    "message": "Resource not accessible by integration",
+    "settingsChanged": false
+  },
+  "workflowSyntaxValidation": {
+    "tool": "actionlint",
+    "version": "1.7.12",
+    "release": "https://github.com/rhysd/actionlint/releases/tag/v1.7.12",
+    "officialArchiveSha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+    "binarySha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+    "officialChecksumVerified": true,
+    "shellcheckEnabled": false,
+    "pyflakesEnabled": false,
+    "exitCode": 0,
+    "workflowFiles": {
+      ".github/workflows/ci.yml": "5f17d1e8b043bb0173fbfd676a4556f7f53b6e9938c7964aeb74b98a8f6c8521",
+      ".github/workflows/codeql.yml": "70225639dda5422dc0e61bdfa32f4305b871c63d84cdbf07f067d47e87bb5e57",
+      ".github/workflows/pages.yml": "8eae25203dd9421c83b8ea8e01fd73b805eb45dfbd59b69f4570270d42094cf7",
+      ".github/workflows/scene-workbench.yml": "4ab674501a52e4001fb328c8e000d0eb9bca659d5aea787d4a2fb77bb867390b"
+    }
+  },
+  "scope": "Subsequent read-only hosted-CI diagnostic and local workflow-syntax check; it does not change the tested runtime, qualify hosted CI, or establish the startup failure cause."
+}
