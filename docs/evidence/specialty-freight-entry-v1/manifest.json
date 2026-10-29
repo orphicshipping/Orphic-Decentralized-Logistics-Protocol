@@ -1,0 +1,15 @@
+{
+  "contract": "orphic.specialty-freight-research-artifacts.v1",
+  "files": [
+    {
+      "path": "source-assessment.json",
+      "bytes": 12688,
+      "sha256": "973c9e1db154fd1a79469c6673d8adebe929e65646e904219cc0f90e7fff1679"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1199,
+      "sha256": "cf804fe3570a47792685a7da1455cb7575d2df4e0436f2ef73bbecd725721f81"
+    }
+  ]
+}
