@@ -5,6 +5,7 @@ import { sha256 } from "../foundation/canonical"
 import { SCALE_CONTRACT_VERSION, type RuntimeKind, type TransformationSpec } from "./contracts"
 import { OPERATIONS_PACKAGE_LIBRARIES, OPERATIONS_TRANSFORMATIONS } from "../pilot/operations-compute"
 import { JULIA_COVARIANCE_FILES, JULIA_COVARIANCE_ID, JULIA_COVARIANCE_VERSION } from "../pilot/julia-covariance-contract"
+import { economicCalculationDigest } from "./economic-source"
 
 export function scalingTransformationCatalog(repoRoot: string): TransformationSpec[] {
   return [
@@ -198,7 +199,7 @@ function spec(repoRoot: string, input: CatalogInput): TransformationSpec {
     contract: "scale.transformation",
     contractVersion: SCALE_CONTRACT_VERSION,
     ...input,
-    sourceDigest: sha256(fs.readFileSync(absolute)),
+    sourceDigest: economicCalculationDigest(repoRoot, input.id) ?? sha256(fs.readFileSync(absolute)),
     imageDigest: null,
     deployment: "local-rehearsal",
     deterministic: true,

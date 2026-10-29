@@ -122,7 +122,7 @@ try {
     assert.equal(sha(fs.readFileSync(path.join(root, "dist/index.html"))), expected.frontendEntrySha256)
     assert.equal(fs.readFileSync(path.join(backend, ".next/BUILD_ID"), "utf8"), expected.backendBuildId)
     assert.equal(builtArtifacts().digest, artifacts.digest, "A compiled server, static asset or frontend file changed during the consecutive series.")
-    console.log(JSON.stringify({ consecutivePasses: ordinal, target, successfulJobs: ordinal * 11 }))
+    console.log(JSON.stringify({ consecutivePasses: ordinal, target, successfulJobs: ordinal * 16 }))
   }
   summary = validateCompleteAcceptanceSeries(receipts, expected, target)
 } catch (error) { failure = redact(error instanceof Error ? error.message : String(error)); process.exitCode = 1 }

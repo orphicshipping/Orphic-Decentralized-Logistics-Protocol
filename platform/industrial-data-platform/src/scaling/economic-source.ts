@@ -1,0 +1,26 @@
+import fs from "node:fs"
+import path from "node:path"
+import { sha256 } from "../foundation/canonical"
+
+const COMMON = ["src/scaling/economic-source.ts", "src/logistics/economic-contract.ts", "src/foundation/canonical.ts"]
+const GAME = ["src/logistics/finite-game.ts", "src/logistics/finite-game-validation.ts"]
+const FILES: Readonly<Record<string, readonly string[]>> = {
+  "simulation.finite-game": [...COMMON, ...GAME],
+  "simulation.policy-replay": [...COMMON, "src/logistics/policy-replay.ts"],
+  "logistics.economic-scenario": [...COMMON, ...GAME, "src/logistics/economic-scenario.ts", "src/logistics/molding-readiness.ts", "src/logistics/resin-shipment.ts"],
+  "logistics.shipment-state": [...COMMON, "src/logistics/operational-records.ts"],
+  "logistics.financial-reconciliation": [...COMMON, "src/logistics/operational-records.ts"],
+}
+
+/** Calculation dependencies are fixed source paths, never request paths or code.
+ * Runtime/interface identity is still separately bound by spec/image contracts. */
+export function economicCalculationDigest(repoRoot: string, id: string): string | null {
+  const files = Object.hasOwn(FILES, id) ? FILES[id] : null
+  if (!files) return null
+  return sha256(JSON.stringify([...files].sort().map(file => {
+    const absolute = path.join(repoRoot, file)
+    const stat = fs.lstatSync(absolute)
+    if (!stat.isFile() || stat.isSymbolicLink()) throw new Error("Economic calculation source must be a regular retained source file.")
+    return { path: file, sha256: sha256(fs.readFileSync(absolute)) }
+  })))
+}

@@ -5,6 +5,7 @@ import { bevCalibrationDigest, type BevCalibration, type BevProjectionRequest } 
 import { decisionExplanationModelDigest, type DecisionExplanationRequest } from "../scientific/decision-explanation"
 import type { PilotRehearsalCase } from "./rehearsal"
 import { scientificRehearsalCases } from "./scientific-rehearsal"
+import { economicScenariosRehearsalCases } from "./economic-scenarios-rehearsal"
 import { geospatialRehearsalCases } from "./geospatial-rehearsal"
 import { geospatialToolkitRehearsalCases } from "./geospatial-toolkit-rehearsal"
 import { measurementInstrumentationRehearsalCases } from "./measurement-instrumentation-rehearsal"
@@ -45,6 +46,7 @@ const AT = "2026-10-27T12:00:00.000Z"
 /** Synthetic planning-only inputs; fresh objects and content-bound deterministic payloads on every call. */
 export function operationsRehearsalCases(): PilotRehearsalCase[] {
   return [
+    ...economicScenariosRehearsalCases(),
     ...moldingReadinessRehearsalCases(),
     ...resinShipmentRehearsalCases(),
     ...sourceCorroborationRehearsalCases(),
