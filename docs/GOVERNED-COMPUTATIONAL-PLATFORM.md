@@ -10,7 +10,7 @@ The [supply-chain operating loop](SUPPLY-CHAIN-OPERATING-LOOP.md) maps these cap
 - **Partial:** executable parts exist, with the stated integration or qualification still pending.
 - **Planned / disabled:** no qualified execution path is exposed.
 
-The current catalog has **101 capability definitions and 102 implementation bindings**, organized into seven bundles. Four capability semantic profiles accept governed capability jobs; the other 97 retain their existing bounded submission paths and remain unresolved in the new semantic adapter. The [resin shipment assessment](RESIN-SHIPMENT-ASSESSMENT.md) uses the existing bounded operational submission path. Covariance has interchangeable guarded Node and Julia implementations. This is not a claim that every implementation is interchangeable.
+The current catalog has **102 capability definitions and 103 implementation bindings**, organized into seven bundles. Four capability semantic profiles accept governed capability jobs; the other 98 retain their existing bounded submission paths and remain unresolved in the new semantic adapter. The [resin shipment assessment](RESIN-SHIPMENT-ASSESSMENT.md) and [linked molding-readiness assessment](COUPLED-MOLDING-OPERATING-MODEL.md) use the existing bounded operational submission path. Covariance has interchangeable guarded Node and Julia implementations. This is not a claim that every implementation is interchangeable.
 
 ```mermaid
 flowchart TD

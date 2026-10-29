@@ -1,0 +1,10 @@
+✔ linked molding scenario: OIDC intake → exact retained request → PostgreSQL worker → encrypted result → governed read and completion outbox (17390.338231ms)
+✔ resin scenario: OIDC intake → exact retained request → PostgreSQL worker → encrypted result → governed read and completion outbox (9419.488225ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28815.809592

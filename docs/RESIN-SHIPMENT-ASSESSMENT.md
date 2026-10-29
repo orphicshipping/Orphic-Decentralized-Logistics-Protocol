@@ -2,6 +2,8 @@
 
 28 October 2026. The bounded Node method `logistics.resin-shipment-assessment@logistics.resin-shipment-assessment.v1` is implemented in the shared catalog, dispatcher and rehearsal portfolio. It evaluates declared shipment/scenario evidence through the existing governed compute path. It is an advisory assessment, not a continuously connected control tower or an equipment/booking integration.
 
+The subsequent [coupled molding-readiness method](COUPLED-MOLDING-OPERATING-MODEL.md) reuses this calculation to compare material availability with mold arrival, machine installation, setup and process qualification at one customer site. Its new evidence does not relabel this original increment's source baseline or qualify real equipment/production actions.
+
 ## What works in this increment
 
 | Requested function | Implemented behavior | Remaining operational work |
@@ -11,7 +13,7 @@
 | Proactive adjustment | Compare keep-plan, critical-lot expedite, gateway reroute, booking reschedule and explicitly approved alternative-material scenarios. Rank supported critical-lot review options by latest arrival, then ID. | Transport providers, feasible routes, quotations and exact customer material approvals must be supplied and verified by their relevant processes. This is a bounded comparison, not a route search, grade-equivalence model or cost optimizer. |
 | Shared execution trail | Use the existing authenticated intake, immutable request/source references, job idempotency, tenant-bound worker, supervisor recomputation, encrypted result, read receipts and completion outbox. The existing workbench lists the method and stages its compute request. | A completed calculation/outbox record is distinct from customer notification, carrier acceptance or physical execution. No provider booking, customer-message sender, material release or equipment-action adapter is installed. |
 
-This method is a capability implementation in the logistics bundle. Its generic `capability-job.v1` semantic adapter remains unresolved; it uses the existing governed operational submission profile. No second scheduler, inventory ledger, approval service or storage authority is introduced. The current source has **101 capability definitions / 102 implementation bindings**, including **98 Node methods / 90 operational methods**, four enabled capability-job semantic profiles and 97 unresolved adapters. These counts describe source, not qualified immutable images.
+This method is a capability implementation in the logistics bundle. Its generic `capability-job.v1` semantic adapter remains unresolved; it uses the existing governed operational submission profile. No second scheduler, inventory ledger, approval service or storage authority is introduced. At this increment's original verification baseline, source had **101 capability definitions / 102 implementation bindings**, including **98 Node methods / 90 operational methods**, four enabled capability-job semantic profiles and 97 unresolved adapters. See the [current platform counts](GOVERNED-COMPUTATIONAL-PLATFORM.md) for subsequent additions. These counts describe source, not qualified immutable images.
 
 ## Conditional example
 

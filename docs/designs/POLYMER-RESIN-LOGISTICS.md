@@ -1,5 +1,7 @@
 # Polymer and resin logistics profile
 
+The subsequent [coupled materials/tooling/machinery model](../COUPLED-MOLDING-OPERATING-MODEL.md) adds a bounded executable readiness graph over the existing resin assessment. It links one process case's declared material, mold and installed machine while preserving this broader lot/transfer/quality design's open boundaries.
+
 28 October 2026. Proposed specialist profile for the shared Orphic platform, based on the user's operating-domain description and the source seams below. This document adds no executable profile, warehouse inventory ledger, transloading control or quality-release authority. Customer demand, facility capabilities, commercial rights and unit economics have not been independently qualified here.
 
 The separate [bounded shipment constraint/scenario assessment](../RESIN-SHIPMENT-ASSESSMENT.md) now implements declared-signal assessment, arrival/stock-window comparisons and critical-lot adjustment review through the existing compute services. Lot/inventory integration, recurring live monitoring and physical handling remain outside that increment.

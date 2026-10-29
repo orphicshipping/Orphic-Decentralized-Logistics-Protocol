@@ -1,0 +1,91 @@
+{
+  "contract": "orphic.molding-readiness-evidence-manifest.v1",
+  "scope": "Exact retained artifact bytes; excludes this manifest to avoid self-reference.",
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "bytes": 20,
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5605,
+      "sha256": "79e950a6e820ea4bcc1d14acb021887b935eba25ab75a0a5715036de6625a550"
+    },
+    {
+      "path": "catalog-snapshot.json",
+      "bytes": 1761,
+      "sha256": "f4b20511f601d60dbb028bbda06cccdb7a2ab33ebad7d6d3bb563b80664ea913"
+    },
+    {
+      "path": "logs/backend-audit.log",
+      "bytes": 24,
+      "sha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3"
+    },
+    {
+      "path": "logs/backend-build.log",
+      "bytes": 3326,
+      "sha256": "11d4119746d0cbe69b2cf2a6b44eb630483157a58c48b15e38692a31999956be"
+    },
+    {
+      "path": "logs/before-missing-method.log",
+      "bytes": 1103,
+      "sha256": "ddce205bcf95671d80d067b03bf14a7c829eae966682de1bc4bbfeb027c5f700"
+    },
+    {
+      "path": "logs/before-types.log",
+      "bytes": 277,
+      "sha256": "a943a4f306e4f84b6bac4295c4c7415fa79b9bb30f8617191669b2d076b2cd18"
+    },
+    {
+      "path": "logs/compiled-http.log",
+      "bytes": 443,
+      "sha256": "3097d7fb92ff3019a3571be62d9a2aee96691e79b31aa67b1684fbc359d00b9c"
+    },
+    {
+      "path": "logs/domain.log",
+      "bytes": 4091,
+      "sha256": "003e59df7de705a580af1106ad852c5725c4a11180a241586f63373b1a1fd97d"
+    },
+    {
+      "path": "logs/inspect.log",
+      "bytes": 226,
+      "sha256": "3b3409b95c82d65f79ef80dc29de82d9f380bf477433eb17e5c330a021c34288"
+    },
+    {
+      "path": "logs/lint.log",
+      "bytes": 37,
+      "sha256": "54ec8a69dfaa2f0982ea133730df8ff19aad75a3d038dc4f137b301aa5c89576"
+    },
+    {
+      "path": "logs/merged-verification.log",
+      "bytes": 22802,
+      "sha256": "6564485824b8dd8271b49643e7ad490bdbebbdfa6a3600a6ba6eaf03e19a20e7"
+    },
+    {
+      "path": "logs/root-audit.log",
+      "bytes": 24,
+      "sha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3"
+    },
+    {
+      "path": "logs/root-build.log",
+      "bytes": 31435,
+      "sha256": "e22bb5a4cf46f42eaa8ca3089e717f5b3127b5a6437408f7b856ea637df53d91"
+    },
+    {
+      "path": "logs/types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "synthetic-example.json",
+      "bytes": 95874,
+      "sha256": "81e58b3ef96cdf9bd95ad96c670d3248a531645a8a6c22840741addd5aee5bdb"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 12668,
+      "sha256": "6cabfc42f80083fadfeec734733e70953fff83dc88b7ee8e2bb1f22f51189a49"
+    }
+  ]
+}

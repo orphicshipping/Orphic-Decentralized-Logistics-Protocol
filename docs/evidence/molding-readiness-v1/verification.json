@@ -1,0 +1,289 @@
+{
+  "contract": "orphic.molding-readiness-local-verification.v1",
+  "verifiedAt": "2026-10-28T21:29:22.639425+00:00",
+  "sourceBaseline": "4f91fdfc56dde67ff09f92ca6638d0aa5d3da1cc",
+  "candidateBinding": "Exact modified/new source and test bytes over the clean source baseline. Documentation and evidence are recorded by the artifact manifest. This is host source verification, not immutable-image qualification.",
+  "candidateFiles": [
+    {
+      "path": "platform/industrial-data-platform/src/logistics/molding-readiness.ts",
+      "bytes": 29665,
+      "sha256": "0fb275ecd7810c0fb834ecd1dec53710344c50fdf4e4c74e327123117bfe46e3"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/logistics/resin-shipment.ts",
+      "bytes": 24755,
+      "sha256": "10058ed0eb70f722ab978939f83eccc92ac8c224c9c497b8988751931da73923"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/molding-readiness-rehearsal.ts",
+      "bytes": 4452,
+      "sha256": "9e6a886f69469044c6f7644fea2eb888ac89e59fc1fbe98424d5526624fa9c43"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
+      "bytes": 23126,
+      "sha256": "467a83af3b6169c9e811ad881dcf160f2d93fbd94d4a0e474963e88010d7e0bd"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-rehearsal.ts",
+      "bytes": 11298,
+      "sha256": "0f88bbbc350fd464fc2b56f176ba9cf4905027485b92c3982e4dcecd0681799f"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/api-runtime-boundary.test.ts",
+      "bytes": 5318,
+      "sha256": "7632110505d6ae6f16d7b96bee92024ffab0e28b87961088eb460e763f25e642"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/capability-platform.test.ts",
+      "bytes": 21886,
+      "sha256": "2c1d932a8b40e74e0ded5ead1e31e0a81fcd98302c14bf59da5e1a568b99a90d"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-e2e.test.ts",
+      "bytes": 15466,
+      "sha256": "5bf7c161813c98e5085a8b303196bfcad0e026bfcc6d2c80a5139abcdb8a4975"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/catalog-public-request.test.ts",
+      "bytes": 5778,
+      "sha256": "893d295557e4e3f44a4fc334d319abbe35ecf8d1711f49d4e67eee182e3037fa"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/covariance-interchange.test.ts",
+      "bytes": 8799,
+      "sha256": "8c4fc84a94bd5e5f8da8ec88b7f3bf432d041ff2f9319302550f461f34900f04"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/governed-compute-e2e.test.ts",
+      "bytes": 34160,
+      "sha256": "7413e985e39c668ee2e8e1aa29bc0676b15aca8d961fcfdf811593469abf6b10"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/molding-readiness-api.test.ts",
+      "bytes": 8278,
+      "sha256": "d6a81cd98e3c3e9d389802c5da69441d6c4d4c32140ef7ab7902f894f32aa084"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/molding-readiness.test.ts",
+      "bytes": 16809,
+      "sha256": "7778c4495bcf2b626f329189dd10581c9f33ad9de2e61653a3156f893a42c8e6"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/scaling.test.ts",
+      "bytes": 139527,
+      "sha256": "c20ecfaa475cb61880e914cfa20437d25502a13c81657098527cd64fefc2c663"
+    },
+    {
+      "path": "platform/industrial-data-platform/tests/workbench-coverage.test.ts",
+      "bytes": 8705,
+      "sha256": "9fad81bcc5aa5a6d79bd61755df7f9805c340da059f08de17e19c97988a1a8f3"
+    }
+  ],
+  "hostNode": "v24.19.0",
+  "declaredWorkerNode": "22.23.4",
+  "checks": [
+    {
+      "id": "domain",
+      "cwd": "platform/industrial-data-platform",
+      "exitCode": 0,
+      "log": "logs/domain.log",
+      "scope": "19 new readiness cases and 18 existing resin cases; fixed independent example dates and meaningful boundary/negative cases. Its original argument order was not retained; the final merged command independently reruns these same domain cases.",
+      "counts": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "reproductionCommand": "node --import tsx --test tests/molding-readiness.test.ts tests/resin-shipment.test.ts",
+      "command": null,
+      "exactInvocationRetained": false
+    },
+    {
+      "id": "merged-backend",
+      "cwd": "platform/industrial-data-platform",
+      "command": "node --import tsx --test --test-concurrency=1 tests/operations-compute-integration.test.ts tests/operations-rehearsal.test.ts tests/capability-platform.test.ts tests/resin-shipment.test.ts tests/molding-readiness.test.ts tests/catalog-public-request.test.ts tests/workbench-coverage.test.ts tests/api-runtime-boundary.test.ts",
+      "exitCode": 0,
+      "log": "logs/merged-verification.log",
+      "scope": "All 91 operational fixtures with in-memory retained evidence, actual isolated Node execution, queue, supervisor and artifact/outbox; plus request/profile/capability/workbench/pure API import checks. Not all backend or native suites.",
+      "counts": {
+        "tests": 172,
+        "pass": 172,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "compiled-http",
+      "cwd": "platform/industrial-data-platform",
+      "command": "ORPHIC_MOLDING_INTEGRATION_TEST=true ORPHIC_RESIN_INTEGRATION_TEST=true CLOSURE_PRODUCT_HTTP=true node --import tsx --test --test-concurrency=1 tests/molding-readiness-api.test.ts tests/resin-shipment-api.test.ts",
+      "exitCode": 0,
+      "log": "logs/compiled-http.log",
+      "scope": "Actual compiled loopback API/reviewer HTTP, local PostgreSQL and encrypted S3-compatible objects, synthetic OIDC identities and isolated host Node workers. Both original and new methods execute; publisher-scoped outbox verifies completion.",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "fixtureConfiguration": "Existing private loopback-service environment file sourced without logging its values; each fixture owns its databases, bucket and server processes.",
+      "protocolImageDigest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "physicalImmutableImageEstablished": false
+    },
+    {
+      "id": "root-build",
+      "cwd": ".",
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": "logs/root-build.log",
+      "scope": "Root seam/provenance checks, all root tests, TypeScript and Vite. Existing 579.41 kB projection chunk is unchanged; no rendering performance claim.",
+      "counts": {
+        "tests": 376,
+        "pass": 376,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "backend-types",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npx tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "log": "logs/types.log",
+      "scope": "Backend source typecheck on host Node24; exit 0 with empty output is expected."
+    },
+    {
+      "id": "backend-lint",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "log": "logs/lint.log",
+      "scope": "Whole backend ESLint."
+    },
+    {
+      "id": "backend-inspection",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npm run inspect",
+      "exitCode": 0,
+      "log": "logs/inspect.log",
+      "scope": "Existing handoff inspection."
+    },
+    {
+      "id": "backend-host-build",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npm run build:local",
+      "exitCode": 0,
+      "log": "logs/backend-build.log",
+      "scope": "Host-target Next production build, lint/types and generated routes; source unchanged from the compiled HTTP test. No container qualification."
+    },
+    {
+      "id": "root-dependency-audit",
+      "cwd": ".",
+      "command": "npm audit --audit-level=high",
+      "exitCode": 0,
+      "log": "logs/root-audit.log",
+      "scope": "Includes development dependencies; zero reported vulnerabilities. No dependencies/lockfiles changed."
+    },
+    {
+      "id": "backend-dependency-audit",
+      "cwd": "platform/industrial-data-platform",
+      "command": "npm audit --audit-level=high",
+      "exitCode": 0,
+      "log": "logs/backend-audit.log",
+      "scope": "Includes development dependencies; zero reported vulnerabilities. No dependencies/lockfiles changed."
+    }
+  ],
+  "requirementEvidence": [
+    {
+      "requirement": "One coupled customer/site/process case with parallel installation and distinct setup/qualification",
+      "evidence": [
+        "logs/domain.log",
+        "synthetic-example.json"
+      ],
+      "result": "PASS within declared bounded timing profile"
+    },
+    {
+      "requirement": "Exact material-machine-mold/process compatibility, alternative-grade support and expiry at later use",
+      "evidence": [
+        "logs/domain.log"
+      ],
+      "result": "PASS for supplied records; independent process qualification NOT_ESTABLISHED"
+    },
+    {
+      "requirement": "Missing/partial/conflicting/future evidence cannot authorize readiness",
+      "evidence": [
+        "logs/domain.log",
+        "logs/merged-verification.log"
+      ],
+      "result": "PASS for documented holds, rejection and asOf rules"
+    },
+    {
+      "requirement": "Reuse existing governed control plane and retained requests, with no tenant/role bypass",
+      "evidence": [
+        "logs/compiled-http.log",
+        "logs/merged-verification.log"
+      ],
+      "result": "PASS on host synthetic local services; no new browser interaction claimed"
+    },
+    {
+      "requirement": "Financial targets are assumptions and useful-window arithmetic is not valuation",
+      "evidence": [
+        "../../COUPLED-MOLDING-OPERATING-MODEL.md",
+        "logs/domain.log"
+      ],
+      "result": "Documented; no financial/asset valuation model or performance qualification claimed"
+    },
+    {
+      "requirement": "Successful computation cannot authorize substitution, equipment action or production",
+      "evidence": [
+        "logs/domain.log",
+        "logs/compiled-http.log",
+        "synthetic-example.json"
+      ],
+      "result": "PASS; authority outputs remain false and results UNADMITTED"
+    }
+  ],
+  "failureHistory": [
+    {
+      "kind": "intended missing capability reproduction",
+      "command": null,
+      "commandRetention": "Original invocation string not retained; initial focused test and failure output are retained.",
+      "exitCode": 1,
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      },
+      "log": "logs/before-missing-method.log",
+      "sourceScope": "Initial development test over the clean starting catalog, not the final 19-case test file.",
+      "correction": "Implemented and registered the bounded method and fixed fixture; final checks cover the resulting composition."
+    },
+    {
+      "kind": "intermediate implementation type defect",
+      "command": "npx tsc --noEmit --incremental false",
+      "exitCode": 2,
+      "log": "logs/before-types.log",
+      "sourceScope": "Intermediate unpublished candidate before final parallel installation and compatibility strengthening.",
+      "correction": "Narrow required roles through an explicit readonly literal tuple; final typecheck and build pass."
+    },
+    {
+      "kind": "incomplete earlier tool session",
+      "result": "INCONCLUSIVE",
+      "countedAsPass": false,
+      "details": "Earlier merged process stopped before its final summary and its process/exit receipt could not be recovered. Fresh complete merged run and exit receipt supersede it; no product cause is inferred."
+    }
+  ],
+  "limits": [
+    "Overlapping groups must not be summed. Full backend/native, current immutable images, complete release and correlated restore are not qualified by these checks.",
+    "Host Node24.19.0 is distinct from declared Node22.23.4; synthetic protocol image identity does not represent a physical image.",
+    "Source support, compatibility and asOf records are supplied claims. Deterministic supervisor agreement is not independent numerical/domain validation or field measurement.",
+    "Fixed one-site/machine/mold AND timing graph; no shift calendar, shared-resource allocator, continuous feed or separately durable child scheduling.",
+    "Timing order is not all-in economic optimization; residual equipment value, profitability and physical production remain unestablished.",
+    "No real customer data, external action, source admission, booking, broker registration, plant control, installed learned model or GPU execution."
+  ]
+}

@@ -1,0 +1,45 @@
+✔ linked molding readiness is available through the governed method catalog (13.175626ms)
+✔ mold-bound production does not improve when only the resin is expedited (28.323553ms)
+✔ earlier tooling exposes a different material bottleneck and combined changes improve the endpoint (10.306184ms)
+✔ site work-window opening becomes an explicit driver and closing-time equality is allowed (23.289144ms)
+✔ all tied latest dependencies are retained instead of selecting a unique causal bottleneck (12.617526ms)
+✔ machine installation can proceed during mold transit; task records stay bound to that machine (12.035281ms)
+✔ missing mold identity or mandatory ordering cannot create production readiness (9.895213ms)
+✔ material must be a prerequisite of qualification and available at the declared customer site (7.396695ms)
+✔ unknown machine, duration, access or process demand is held without zero/default substitution (55.072056ms)
+✔ known incompatible assets and insufficient material are complete negative assessments (7.702511ms)
+✔ remaining use time is bounded but does not establish residual equipment value or net profit (14.716679ms)
+✔ process compatibility is an explicit exact binding rather than inherited from a shipment-grade approval (26.226302ms)
+✔ customer and process approval support must cover the later process use, including alternative grades (13.445326ms)
+✔ case/site/process/customer mismatches, cycles, unknown references and disconnected evidence refuse (19.669351ms)
+✔ stale/partial evidence stays held; future receipts cannot contribute a readiness date (20.254022ms)
+✔ cross-domain one-sided conflicts taint material and asset uses only when knowable at asOf (11.369494ms)
+✔ input lineage includes every case/material/asset/conflict, including held plans (10.411453ms)
+✔ receipts preserve tenant/authority boundaries and supervisor recomputes the fixed composition (20.531019ms)
+✔ schema/resource/unit boundaries refuse malformed or executable-looking requests (18.190757ms)
+✔ resin shipment assessment is available through the existing governed method catalog (54.592402ms)
+✔ four-to-six-day port delay is an interval with explicit stock and process exposure (5.902456ms)
+✔ a complete negative assessment stays distinct from incomplete evidence and review eligibility (9.660239ms)
+✔ explicit serial-stage increments add bounds without averaging or clipping; duplicate signal reuse refuses (2.035309ms)
+✔ an undersized critical split cannot be recommended and material capacity is checked against allocation (7.324218ms)
+✔ deadline equality is within; a straddled process or stock window stays held (2.339676ms)
+✔ unknown costs, capacity, stock and windows never become zero or safe defaults (8.505708ms)
+✔ each scenario exposes required signal coverage; no empty feed set establishes a clear corridor (1.941131ms)
+✔ partial, stale, expired, missing and future support stays visible and prevents recommendation (9.402949ms)
+✔ one-sided known conflicts hold every use of the evidence without averaging (2.283459ms)
+✔ an unused signal received after asOf cannot rewrite the earlier assessment via a conflict link (3.173258ms)
+✔ material-specific handling applicability is explicit; unsupported compatibility remains held (2.65627ms)
+✔ alternative grade requires exact shipment/customer/producer/grade/specification approval support (13.221859ms)
+✔ unlabelled producer, grade or specification changes cannot bypass the alternative profile (1.663949ms)
+✔ review order compares worst-case arrival only and does not optimize mixed-currency prices (2.326003ms)
+✔ exact lineage includes excluded/future/conflicting support and rejects omitted or invented sources (2.558235ms)
+✔ receipts are deterministic, immutable-input projections and supervisor rejects modified results (5.807399ms)
+✔ malformed units, calendar instants, bounds, references and authority metadata refuse (9.362725ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1135.18419

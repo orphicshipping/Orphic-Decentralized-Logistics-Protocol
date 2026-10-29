@@ -48,6 +48,7 @@ import { CARRIER_SAFER_TRANSFORMATIONS, executeCarrierSafer } from "../logistics
 import { SHIP_REPLAY_TRANSFORMATIONS, executeShipReplay } from "../scientific/ship-replay"
 import { SOURCE_CORROBORATION_TRANSFORMATIONS, executeSourceCorroboration } from "../logistics/source-corroboration"
 import { RESIN_SHIPMENT_TRANSFORMATIONS, assessResinShipment } from "../logistics/resin-shipment"
+import { MOLDING_READINESS_TRANSFORMATIONS, assessMoldingReadiness } from "../logistics/molding-readiness"
 
 import { FREIGHT_PORTFOLIO_TRANSFORMATIONS, assessSatelliteActivity, assessTerminalReadiness, allocateTerminalLoads } from "../logistics/freight-portfolio"
 import { INFERENCE_TIME_TRANSFORMATIONS, executeClockAlignedHeading, executeTrajectoryPrefix } from "../scientific/inference-time-integration"
@@ -57,6 +58,7 @@ import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientif
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...MOLDING_READINESS_TRANSFORMATIONS,
   ...RESIN_SHIPMENT_TRANSFORMATIONS,
   ...SOURCE_CORROBORATION_TRANSFORMATIONS,
   ...VEHICLE_ROUTING_TRANSFORMATIONS,
@@ -204,7 +206,8 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
     throw new FoundationError("compute-tenant", "The operational request must match the authenticated or leased tenant.", 403)
   }
   let value: unknown
-  if (id === "logistics.resin-shipment-assessment") value = assessResinShipment(payload)
+  if (id === "logistics.molding-readiness") value = assessMoldingReadiness(payload)
+  else if (id === "logistics.resin-shipment-assessment") value = assessResinShipment(payload)
   else if (id === "evidence.source-corroboration") value = executeSourceCorroboration(id, payload)
   else if (id === "logistics.satellite-activity") value = assessSatelliteActivity(payload as Parameters<typeof assessSatelliteActivity>[0])
   else if (id === "logistics.terminal-readiness") value = assessTerminalReadiness(payload as Parameters<typeof assessTerminalReadiness>[0])
