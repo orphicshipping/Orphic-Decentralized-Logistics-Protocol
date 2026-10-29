@@ -41,7 +41,9 @@ Build input overrides must retain the exact content digest declared in the sourc
 
 The Julia worker loads packages and compiled code from the immutable `/opt/julia-depot` before consulting its writable `/tmp` scratch depot. This keeps read-only execution independent of executable temporary storage.
 
-Image scanning passes configured proxy variables into the pinned Trivy container. Set `PILOT_SCAN_CA_FILE` (or reuse `PILOT_BUILD_CA_FILE`) when the scanner must trust an enterprise proxy CA.
+Image scanning inherits container proxy settings from the Docker client's configuration; those addresses must resolve inside containers. Set `PILOT_SCAN_CA_FILE` (or reuse `PILOT_BUILD_CA_FILE`) when the scanner must trust an enterprise proxy CA.
+
+The scanner runs with the invoking POSIX UID:GID and uses a fixed 4 GiB tmpfs ceiling for advisory downloads, Docker image exports and analysis. Its cache and reports remain in caller-owned directories with mode `0700`; the retained advisory database occupies the separate cache mount. The scratch ceiling allows the reviewed Julia image export to exceed 1.3 GB while keeping temporary storage bounded.
 
 After a clean-commit build, exercise every runtime kernel inside its matching read-only, non-root image with networking disabled, then generate per-image CycloneDX SBOMs and HIGH/CRITICAL vulnerability reports:
 
