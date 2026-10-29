@@ -280,6 +280,19 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       assert.deepEqual(await recovered.getJson(tenant, resultKey), retainedResult)
       outcomes.push({ case: "valid", result: "passed", receipt })
     })
+    await t.test("authenticated archive refuses an incorrect object decryption key before publishing a receipt", async () => {
+      const objectKeyFile = path.join(deployment, "secrets/object_encryption_key")
+      fs.writeFileSync(objectKeyFile, `${randomBytes(32).toString("base64")}\n`, { mode: 0o600 })
+      try {
+        const restored = runRestore(await archive("wrong-object-decryption-key"))
+        assert.notEqual(restored.status, 0, "A readable backup with unreadable retained results must not pass recovery.")
+        assert.match(restored.stderr, /authenticated decryption|compute.*result/i)
+        assert.equal(restored.stdout.trim(), "", "Unreadable results must not produce a passing restore receipt.")
+        outcomes.push({ case: "wrong-object-decryption-key", result: "refused-before-receipt" })
+      } finally {
+        fs.writeFileSync(objectKeyFile, `${encryptionKey.toString("base64")}\n`, { mode: 0o600 })
+      }
+    })
     const native = catalog.find((spec) => spec.id === "projection.corridor-delay.julia")!
     const nativeInsert = `INSERT INTO scale_runtime.transformation_contract(contract_id,contract_version,spec_digest,spec,runtime,deterministic,cacheable,max_concurrency) VALUES(${literal(native.id)},${literal(native.version)},${literal(native.specDigest)},${literal(JSON.stringify(native))}::jsonb,${literal(native.runtime)},${native.deterministic},${native.cacheable},${native.resources.maxConcurrency})`
     for (const [label, mutate, undo, expected] of [
@@ -302,7 +315,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     })
     assert.equal(docker(["ps", "--all", "--filter", "name=^/idp-pilot-restore-pg-", "--format", "{{.Names}}"]).trim(), beforeRestores)
     assert.equal(fs.readdirSync(path.join(mirror, "deploy/pilot/backups")).length, 0)
-    assert.equal(outcomes.length, 8, "Every required success/refusal witness must exist before evidence publication.")
+    assert.equal(outcomes.length, 9, "Every required success/refusal witness must exist before evidence publication.")
     release.validate()
     passed = true
   } finally {
