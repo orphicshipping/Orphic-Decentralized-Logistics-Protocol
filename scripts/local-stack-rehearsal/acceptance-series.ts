@@ -46,7 +46,8 @@ export function validateAcceptanceRun(receipt: Witness, expected: AcceptanceExpe
   assert.equal(c.covariance.exactReceiptEquality, true); assert.notEqual(c.covariance.nodeJob, c.covariance.juliaJob);
   assert.ok(c.allJobIds.includes(c.covariance.nodeJob) && c.allJobIds.includes(c.covariance.juliaJob));
   assert.deepEqual(c.covariance.independentRationalMatrix, [[.5, -3 / 64], [-3 / 64, 137 / 64]]);
-  assert.equal(c.corridor.state, "succeeded"); assert.equal(c.corridor.completedStages, 4); assert.equal(c.corridor.missingMappingHeldBeforeDispatch, true); assert.equal(c.corridor.previousSuccessPreserved, true);
+  assert.equal(c.corridor.state, "succeeded"); assert.equal(c.corridor.completedStages, 4); assert.equal(c.corridor.operatorPreviewedControls, 6); assert.equal(c.corridor.missingMappingHeldBeforeDispatch, true); assert.equal(c.corridor.previousSuccessPreserved, true);
+  assert.equal(receipt.requests.filter((request: Witness) => request.path === "/api/pilot/workflows" && request.method === "POST" && request.status === 200).length, 6);
   assert.equal(c.publication.events, 11); assert.equal(c.publication.uniqueJobs, 11); assert.equal(c.publication.chainVerified, true);
   assert.match(c.publication.journalDigest, /^[a-f0-9]{64}$/);
   assert.equal(c.cleanup.ownedProcessesQuiesced, true); assert.equal(c.cleanup.privateDirectoryRemoved, true);

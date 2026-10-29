@@ -161,7 +161,11 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
     definition.sourceEvidence = [...rawReferences, definition.scenario, definition.mapping].sort((a, b) => a.observationId.localeCompare(b.observationId));
     definition.implementations = CORRIDOR_STEPS.map(step => corridorBinding(specs.find(s => s.id === step.id)!));
     definition.planId = "unified-corridor"; definition.controllerServiceId = "unified-controller";
-    const control = async (body: Wire, token = operator) => { const response = await f.invoke(workflowPost, request("workflows", body, token)); const value = await response.json(); assert.equal(response.status, 200, JSON.stringify(value)); return value; };
+    let operatorPreviewedControls = 0;
+    const control = async (body: Wire, token = operator) => {
+      if (token === operator) { const value = await p.stage("workflow", body, true, 200); operatorPreviewedControls++; return value; }
+      const response = await f.invoke(workflowPost, request("workflows", body, token)); const value = await response.json(); assert.equal(response.status, 200, JSON.stringify(value)); return value;
+    };
     definition.enabled = false; await control({ operation: "configure", expectedRevision: 0, definition });
     definition.enabled = true; await control({ operation: "configure", expectedRevision: 1, definition });
     const start = await control({ operation: "start", planId: definition.planId, expectedRevision: 2, expectedDefinitionDigest: corridorDigest(definition), idempotencyKey: "unified-corridor-start" });
@@ -185,6 +189,8 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
     assert.equal((await f.owner.pool.query("SELECT count(*)::int n FROM scale_runtime.compute_job")).rows[0].n, beforeHeld);
     assert.equal((await f.owner.workflowControl<Wire>(tenantId, "qualification", null, "status", { planId: definition.planId, mode: "run", id: runId })).value.run.state, "succeeded");
     check("Missing corridor mapping holds before dispatch; a new definition preserves the prior successful parent's history");
+    assert.equal(operatorPreviewedControls, 6);
+    check("All six operator workflow configuration/start controls pass through exact preview and confirmation in the shared control panel");
 
     await until("all completions published", async () => {
       const counts = (await f.owner.pool.query("SELECT count(*)::int n, count(*) FILTER (WHERE published_at IS NOT NULL)::int published FROM scale_runtime.compute_outbox")).rows[0];
@@ -200,7 +206,7 @@ export async function rehearseUnifiedCompute(p: BrowserPorts) {
       resources: { database: (await f.owner.pool.query("SELECT current_database() AS name")).rows[0].name, bucket: f.bucket }, allJobIds: journal.map(row => row.body.jobId).sort(),
       runtimeCoverage: runtimes, jobs, preexistingBrowserJobCount: 1, successfulJobs: 11, retriedJobs: 0, failedJobs: 0, skippedWorkers: 0,
       covariance: { sameRequest: node.request, nodeJob: node.view.job.id, juliaJob: julia.view.job.id, scientificReceiptDigest: hashCanonical(node.view.result.value), exactReceiptEquality: true, independentRationalMatrix: [[.5, -3 / 64], [-3 / 64, 137 / 64]] },
-      corridor: { runId, state: "succeeded", completedStages: 4, missingMappingHeldBeforeDispatch: true, previousSuccessPreserved: true },
+      corridor: { runId, state: "succeeded", completedStages: 4, operatorPreviewedControls, missingMappingHeldBeforeDispatch: true, previousSuccessPreserved: true },
       publication: { events: journal.length, uniqueJobs: 11, chainVerified: true, journalDigest: createHash("sha256").update(canonical(journal)).digest("hex") }, processes,
       physicalActionAuthorized: false, independentDomainValidation: "NOT_ESTABLISHED", imageIdentity: "PROTOCOL_TEST_STAND_INS_ONLY", networkNamespaceIsolationEstablished: false };
   } finally {

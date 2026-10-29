@@ -60,7 +60,7 @@ let responseCapture: Awaited<ReturnType<typeof installBrowserResponseCapture>> |
 let originalResponseCapture: ReturnType<Awaited<ReturnType<typeof installBrowserResponseCapture>>['metadata']> | null = null;
 try {
   await withProductFixture(database!, endpoint!, async fixture => {
-    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:observation-read','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack','pilot:export',...(unified?['pilot:workflow-read']:[])];
+    const roles = ['pilot:compute-read','pilot:compute','pilot:observation-retain','pilot:observation-read','pilot:state-read','pilot:state-write','pilot:package-write','pilot:package-govern','pilot:package-read','pilot:package-ack','pilot:export',...(unified?['pilot:workflow-read','pilot:workflow-manage','pilot:workflow-start']:[])];
     const operator = await fixture.sign('browser-operator', roles);
     const reviewer = await fixture.sign('browser-reviewer', ['pilot:review','pilot:export']);
     const noRole = await fixture.sign('browser-operator', []);
@@ -107,7 +107,7 @@ try {
         const before=requests.length;await page.getByRole('button',{name:'Review exact request…',exact:true}).click();await page.getByRole('dialog').waitFor();
         assert.equal(requests.length,before,'Preview does not send an API request');
         if(!confirm){await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(requests.length,before);return null;}
-        const routes:Record<string,string>={observation:'observations',state:'state',package:'packages',review:'review',compute:'compute',read:'read','review-read':'review/read',mcp:'mcp'};
+        const routes:Record<string,string>={observation:'observations',state:'state',package:'packages',review:'review',compute:'compute',workflow:'workflows',read:'read','review-read':'review/read',mcp:'mcp'};
         const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===`/api/pilot/${routes[target]}`&&r.request().method()==='POST'&&r.status()===expectedStatus);
         await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();await waiting;await page.getByRole('dialog').waitFor({state:'detached'});return expectedStatus<400?read():null;
       };

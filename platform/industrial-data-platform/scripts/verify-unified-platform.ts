@@ -27,7 +27,9 @@ assert.ok(frontendNode && path.isAbsolute(frontendNode), "ORPHIC_FRONTEND_NODE m
 for (const name of ["CLOSURE_PRODUCT_PG_URL", "CLOSURE_E2E_S3_ENDPOINT", "CLOSURE_PG_URL", "PILOT_RUST_BIN", "ORPHIC_COMPUTE_ENERGY_BIN"]) assert.ok(process.env[name], `${name} is required; no worker/integration skips are accepted.`)
 for (const name of ["CLOSURE_PRODUCT_PG_URL", "CLOSURE_E2E_S3_ENDPOINT", "CLOSURE_PG_URL"]) assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(new URL(process.env[name]!).hostname), "Acceptance uses only existing disposable loopback services.")
 const source = captureCleanReleaseSource(root)
-const output = option("--output") ?? path.join("/tmp", `orphic-unified-${source.commit.slice(0, 12)}-${randomUUID()}`)
+// A runtime restart can discard /tmp while preserving the source workspace.
+// Keep the default evidence beside the checkout, outside its frozen tree.
+const output = option("--output") ?? path.join(path.dirname(root), `orphic-unified-${source.commit.slice(0, 12)}-${randomUUID()}`)
 assert.ok(path.isAbsolute(output) && !output.startsWith(root + path.sep) && !fs.existsSync(output), "Use a fresh output directory outside the source checkout.")
 fs.mkdirSync(output, { mode: 0o700 })
 const sha = (value: Buffer | string) => createHash("sha256").update(value).digest("hex")
@@ -40,6 +42,8 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => 
 const commands: { id: string; program: string; args: string[]; cwd: string; exitCode: number | null; log: string; logSha256: string; durationMs: number }[] = []
 const receipts: unknown[] = [], runs: unknown[] = []
 const startedAt = new Date().toISOString()
+write("invocation.json", { contract: "orphic.unified-host-invocation.v1", sourceCommit: source.commit, startedAt, target, backendNode: process.version,
+  scope: "An invocation is not a passing result. Qualification requires a complete successful series.json and its bound receipts." })
 let expected: AcceptanceExpectation | null = null, failure: string | null = null, summary: unknown = null
 const env: NodeJS.ProcessEnv = { ...process.env, NODE_DISABLE_COLORS: "1", ORPHIC_CAPABILITY_NATIVE_TEST: "true", ORPHIC_ACQUISITION_TEST: "true", ORPHIC_WORKFLOW_TEST: "true", ORPHIC_COMPUTE_ATTEMPT_TEST: "true", ORPHIC_CORRIDOR_STORE_TEST: "true", ORPHIC_PROBE_PG_TEST: "true", ORPHIC_PUBLIC_SOURCE_INTEGRATION_TEST: "true", ORPHIC_RESIN_INTEGRATION_TEST: "true", ORPHIC_MOLDING_INTEGRATION_TEST: "true" }
 delete env.ORPHIC_ACQUISITION_FAST_CHECK; delete env.ORPHIC_WORKFLOW_FAST_CHECK
@@ -48,12 +52,14 @@ delete env.CLOSURE_PRODUCT_HTTP
 async function command(id: string, program: string, values: string[], cwd = backend, extra: Record<string, string | undefined> = {}, timeoutMs = 240_000) {
   cancellation.signal.throwIfAborted(); assertReleaseSourceUnchanged(source)
   console.log(JSON.stringify({ phase: id, state: "running" }))
+  write(`${id}.started.json`, { phase: id, startedAt: new Date().toISOString(), sourceCommit: source.commit, program, args: values, cwd: path.relative(root, cwd) || "." })
   const start = performance.now(); let stdout: Buffer = Buffer.alloc(0), stderr = "", exitCode: number | null = 0
   try { const result = await runner.run(program, values, { cwd, env: { ...env, ...extra }, signal: cancellation.signal, timeoutMs, maxBufferBytes: 32 * 1024 * 1024 }); stdout = result.stdout; stderr = result.stderr.toString("utf8") }
   catch (error) { if (error instanceof OwnedCommandError) { stdout = error.stdout; stderr = error.stderr; exitCode = error.code ?? 1 } else throw error }
   const raw = redact(stdout.toString("utf8") + (stderr ? "\n[stderr]\n" + stderr : "")), log = `${id}.log`
   fs.writeFileSync(path.join(output, log), raw, { flag: "wx", mode: 0o600 })
   commands.push({ id, program, args: values, cwd: path.relative(root, cwd) || ".", exitCode, log, logSha256: sha(raw), durationMs: performance.now() - start })
+  write(`${id}.exited.json`, { phase: id, exitedAt: new Date().toISOString(), command: commands.at(-1) })
   assertReleaseSourceUnchanged(source)
   assert.equal(exitCode, 0, `${id} failed; inspect ${path.join(output, log)}. A new source requires a fresh series.`)
   console.log(JSON.stringify({ phase: id, state: "passed", durationMs: Math.round(performance.now() - start) }))
@@ -92,8 +98,8 @@ try {
   assert.equal(fullCounts.failed + fullCounts.cancelled, 0)
   assert.equal(fullCounts.skipped, 2, "Only the two unexecuted complete-image qualification gates may remain skipped in this host regression.")
   assert.ok(fullLog.includes("six newly public methods execute via signed") && fullLog.includes("actual sealed encrypted restore of synthetic recovery seeds"))
-  await command("root-dependency-audit", "npm", ["audit", "--audit-level=high"], root, frontEnv)
-  await command("backend-dependency-audit", "npm", ["audit", "--audit-level=high"], backend, { PATH: `${path.dirname(process.execPath)}${path.delimiter}${env.PATH ?? ""}` })
+  await command("root-dependency-audit", "npm", ["audit", "--include=dev", "--audit-level=high"], root, frontEnv)
+  await command("backend-dependency-audit", "npm", ["audit", "--include=dev", "--audit-level=high"], backend, { PATH: `${path.dirname(process.execPath)}${path.delimiter}${env.PATH ?? ""}` })
   const specs = scalingTransformationCatalog(backend), catalog = capabilityCatalog(specs)
   const files = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean)
   const sourceHashes = Object.fromEntries(files.map(file => { const filename = path.join(root, file); return [file, sha(fs.lstatSync(filename).isSymbolicLink() ? fs.readlinkSync(filename) : fs.readFileSync(filename))] }))
