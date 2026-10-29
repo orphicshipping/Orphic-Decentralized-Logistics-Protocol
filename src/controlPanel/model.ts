@@ -3,9 +3,9 @@ import type { Json, JsonRecord } from '../instrumentWorkbench/types';
 
 export const VIEWS = ['overview', 'twin', 'scene', 'instruments', 'industrial', 'state', 'packages', 'review', 'operations'] as const;
 export type View = typeof VIEWS[number];
-export const WRITE_TARGETS = ['state', 'package', 'review', 'shadow', 'observation', 'disposition', 'compute', 'replay', 'acquire', 'acquisition', 'workflow', 'read', 'review-read', 'mcp'] as const;
+export const WRITE_TARGETS = ['state', 'package', 'review', 'shadow', 'observation', 'disposition', 'alerts', 'compute', 'replay', 'acquire', 'acquisition', 'workflow', 'read', 'review-read', 'mcp'] as const;
 export type WriteTarget = typeof WRITE_TARGETS[number];
-const PATHS: Record<WriteTarget, string> = { state: '/api/pilot/state', package: '/api/pilot/packages', review: '/api/pilot/review', shadow: '/api/pilot/shadow', observation: '/api/pilot/observations', disposition: '/api/pilot/observations', compute: '/api/pilot/compute', replay: '/api/pilot/replay', acquire: '/api/pilot/acquire', acquisition: '/api/pilot/acquisition', workflow: '/api/pilot/workflows', read: '/api/pilot/read', 'review-read': '/api/pilot/review/read', mcp: '/api/pilot/mcp' };
+const PATHS: Record<WriteTarget, string> = { state: '/api/pilot/state', package: '/api/pilot/packages', review: '/api/pilot/review', shadow: '/api/pilot/shadow', observation: '/api/pilot/observations', disposition: '/api/pilot/observations', alerts: '/api/pilot/alerts', compute: '/api/pilot/compute', replay: '/api/pilot/replay', acquire: '/api/pilot/acquire', acquisition: '/api/pilot/acquisition', workflow: '/api/pilot/workflows', read: '/api/pilot/read', 'review-read': '/api/pilot/review/read', mcp: '/api/pilot/mcp' };
 export type ControlRequest = { path: string; method: 'GET' | 'POST'; purpose: string | null; effect: 'inspect' | 'change' | 'release'; body?: JsonRecord };
 export type Command =
   | { kind: 'help' | 'clear' | 'health' }
@@ -34,7 +34,7 @@ correction <id>               Inspect a proposed correction and notice closure
 notice <correction> <delivery>   Inspect your exact recipient notice
 reviews <action-sha256>       Inspect current exact-action reviews
 stage <target>                Preview the JSON editor request; confirmation sends it
-                             targets: state · package · review · shadow · observation · disposition · compute · replay · acquire · acquisition · workflow · read · review-read · mcp
+                             targets: state · package · review · shadow · observation · disposition · alerts · compute · replay · acquire · acquisition · workflow · read · review-read · mcp
 twin <command>               Existing geographic search, layers, time and routes
 scene <command>              Existing bounded scene-workspace command grammar
 health                       Inspect gateway dependency readiness
@@ -79,7 +79,7 @@ export function parseCommand(raw: string): Command {
 
 export function stageRequest(target: WriteTarget, raw: string, tenantId: string): ControlRequest {
   identifier(tenantId); requireValue(Object.hasOwn(PATHS, target), 'Unknown request target.');
-  const maximum = (target === 'acquire' || target === 'acquisition') ? 128 * 1024 : target === 'state' ? 32 * 1024 : 64 * 1024;
+  const maximum = (target === 'acquire' || target === 'acquisition') ? 128 * 1024 : target === 'state' ? 32 * 1024 : target === 'alerts' ? 16 * 1024 : 64 * 1024;
   const body = record(parseBoundedJson(raw, maximum));
   if (target === 'disposition') requireValue(body.contract === 'pilot.shipment-exception-disposition.request.v1', 'Choose the exact shipment-exception disposition contract.');
   for (const value of [body, body.payload, body.observation]) {

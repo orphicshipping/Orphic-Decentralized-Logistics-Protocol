@@ -108,7 +108,7 @@ try {
         const before=requests.length;await page.getByRole('button',{name:'Review exact request…',exact:true}).click();await page.getByRole('dialog').waitFor();
         assert.equal(requests.length,before,'Preview does not send an API request');
         if(!confirm){await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(requests.length,before);return null;}
-        const routes:Record<WriteTarget,string>={observation:'observations',disposition:'observations',state:'state',package:'packages',review:'review',shadow:'shadow',compute:'compute',replay:'replay',acquire:'acquire',acquisition:'acquisition',workflow:'workflows',read:'read','review-read':'review/read',mcp:'mcp'};
+        const routes:Record<WriteTarget,string>={observation:'observations',disposition:'observations',alerts:'alerts',state:'state',package:'packages',review:'review',shadow:'shadow',compute:'compute',replay:'replay',acquire:'acquire',acquisition:'acquisition',workflow:'workflows',read:'read','review-read':'review/read',mcp:'mcp'};
         assert.ok(Object.hasOwn(routes,target),'Every staged target needs an explicit expected API route.');
         const waiting=page.waitForResponse((r:any)=>new URL(r.url()).pathname===`/api/pilot/${routes[target as WriteTarget]}`&&r.request().method()==='POST');
         await page.getByRole('button',{name:'Confirm this exact request',exact:true}).click();const response=await waiting;assert.equal(response.status(),expectedStatus,`Unexpected API status for ${target}`);await page.getByRole('dialog').waitFor({state:'detached'});return expectedStatus<400?read():null;

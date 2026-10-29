@@ -38,6 +38,8 @@
     "pilot:release-check": "node --import tsx scripts/check-pilot-release.ts",
     "pilot:rehearse-recovery": "node --import tsx scripts/rehearse-local-recovery.ts",
     "test:gateway": "node --test deploy/pilot/gateway/gateway-source-build.test.mjs",
+    "pilot:alerts": "node --import tsx scripts/run-alert-controller.ts",
+    "test:alerts": "ORPHIC_ALERT_TEST=true node --import tsx --test --test-concurrency=1 tests/alert-contract.test.ts tests/alert-store.test.ts tests/alert-api-e2e.test.ts",
     "pilot:acquisition": "node --import tsx scripts/run-acquisition-controller.ts",
     "test:acquisition": "ORPHIC_ACQUISITION_TEST=true node --import tsx --test --test-concurrency=1 tests/acquisition-control.test.ts tests/acquisition-store.test.ts tests/acquisition-surfaces.test.ts tests/acquisition-control-e2e.test.ts",
     "pilot:workflow": "node --import tsx scripts/run-workflow-controller.ts",

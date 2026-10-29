@@ -140,3 +140,15 @@ test('fixed workflows are exposed as staged exact controls and purpose-bound pla
   assert.equal(calls.length,0);await api.request(plan);await api.request(run);await api.request(staged);assert.equal(calls[1].options.headers['x-read-purpose'],'workflow-inspection');assert.equal(calls[2].options.method,'POST');assert.equal(calls[2].options.credentials,'same-origin');
   for(const command of['workflow ../foreign','workflow plan extra','workflow-run run-1','workflow-run plan run extra'])assert.throws(()=>parseCommand(command));
 });
+
+
+test('alert control stages one bounded authenticated route without inventing acknowledgement',async()=>{
+  assert.deepEqual(parseCommand('stage alerts'),{kind:'stage',target:'alerts'});
+  const calls=[],api=new ControlApi({origin,tenantId,accessToken:()=> 'test-session',fetcher:async(url,options)=>{calls.push({url:String(url),options});return Response.json({state:'UNKNOWN',physicalActionAuthorized:false});}});
+  const staged=stageRequest('alerts',JSON.stringify({operation:'status',ruleId:'cold-chain'}),tenantId);
+  assert.equal(calls.length,0);
+  const received=await api.request(staged);assert.equal(received.value.state,'UNKNOWN');assert.equal(received.value.physicalActionAuthorized,false);
+  assert.equal(calls[0].url,origin+'/api/pilot/alerts');assert.equal(calls[0].options.method,'POST');assert.equal(calls[0].options.headers.authorization,'Bearer test-session');
+  await assert.rejects(api.request({...staged,method:'GET',effect:'inspect',body:undefined}),/Unsupported application/);
+  assert.throws(()=>stageRequest('alerts',JSON.stringify({value:'x'.repeat(16384)}),tenantId));
+});

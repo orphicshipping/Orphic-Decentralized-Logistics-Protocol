@@ -3,6 +3,7 @@ import { corridorWorkflowSchemaSql } from "../pilot/corridor-workflow-schema"
 import { workflowSchemaSql } from "../pilot/workflow-schema"
 import { computeAttemptSchemaSql } from "./attempt-schema"
 import type { ComputeAttemptEvent, ComputeAttemptHistory } from "./attempt-history"
+import { alertSchemaSql } from "../pilot/alert-schema"
 import { acquisitionSchemaSql } from "../pilot/acquisition-schema"
 import { randomUUID } from "node:crypto"
 
@@ -26,7 +27,7 @@ import { registerTransformation, transformationKey, type RegisteredTransformatio
 import { normalizeComputeOutputIds, type ComputeJob, type ComputeJobState, type ComputeOutboxEvent, type TenantQuota } from "./queue"
 
 export const SCALE_SCHEMA = "scale_runtime"
-export const SCALE_SCHEMA_VERSION = "0013"
+export const SCALE_SCHEMA_VERSION = "0014"
 const MAX_COMPUTE_LINEAGE_EDGES = 100_000
 const WORKER_DATABASE_ROLE_BY_RUNTIME: Record<RuntimeKind, string> = {
   node: "pilot_worker_node",
@@ -1627,7 +1628,7 @@ BEGIN
   IF tenant_id_value IS NULL OR length(tenant_id_value) NOT BETWEEN 1 AND 128 OR tenant_id_value ~ '[[:cntrl:]]'
     OR actor_id_value IS NULL OR length(actor_id_value) NOT BETWEEN 1 AND 256 OR actor_id_value ~ '[[:cntrl:]]'
     OR service_id_value IS NULL OR length(service_id_value) NOT BETWEEN 1 AND 256 OR service_id_value ~ '[[:cntrl:]]'
-    OR action_value NOT IN ('compute.execute', 'outbox.publish')
+    OR action_value NOT IN ('compute.execute', 'outbox.publish', 'alerts.configure', 'alerts.ingest', 'alerts.claim', 'alerts.outcome', 'alerts.ack', 'alerts.status', 'alerts.prune')
     OR resource_value IS NULL OR length(resource_value) NOT BETWEEN 1 AND 1024 OR resource_value ~ '[[:cntrl:]]'
     OR outcome_value NOT IN ('succeeded', 'failed')
     OR detail_value IS NULL OR jsonb_typeof(detail_value) <> 'object'
@@ -2749,6 +2750,7 @@ ${surfaceReadSchemaSql(SCALE_SCHEMA)}
 ${readDenialSchemaSql(SCALE_SCHEMA)}
 ${computeAttemptSchemaSql(SCALE_SCHEMA)}
 ${corridorWorkflowSchemaSql(SCALE_SCHEMA)}
+${alertSchemaSql(SCALE_SCHEMA)}
 
 ALTER TABLE ${SCALE_SCHEMA}.worker_contract_binding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ${SCALE_SCHEMA}.tenant_quota ENABLE ROW LEVEL SECURITY;
@@ -3009,6 +3011,7 @@ BEGIN
     GRANT SELECT ON ${SCALE_SCHEMA}.temporal_claim TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_workflow_control_v1(text,text,text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_acquisition_control_v1(text,text,text,text,jsonb) TO pilot_api;
+    GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_alert_control_v1(text,text,text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_append_temporal_claim_v1(text, text, jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_create_package_v1(text,text,jsonb) TO pilot_api;
     GRANT EXECUTE ON FUNCTION ${SCALE_SCHEMA}.api_product_get_package_v1(text,text,jsonb) TO pilot_api;
@@ -3056,7 +3059,7 @@ END
 $grants$;
 
 INSERT INTO ${SCALE_SCHEMA}.schema_version (version)
-VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('0010'), ('0011'), ('0012'), ('${SCALE_SCHEMA_VERSION}')
+VALUES ('0005'), ('0006'), ('0007'), ('0008'), ('0009'), ('0010'), ('0011'), ('0012'), ('0013'), ('${SCALE_SCHEMA_VERSION}')
 ON CONFLICT (version) DO NOTHING;
 `
 
@@ -3069,6 +3072,23 @@ export class PostgresComputeStore {
 
   async install(): Promise<void> {
     await this.pool.query(SCALE_SCHEMA_SQL)
+  }
+
+  async alertControl<T = Record<string, unknown>>(tenantId: string, subject: string, serviceId: string | null, operation: string, input: Record<string, unknown>): Promise<T> {
+    try {
+      return await this.transaction(async client => {
+        await client.query("SELECT set_config('app.tenant_id',$1,true)", [tenantId])
+        const result = await client.query<{ value: T }>(`SELECT ${SCALE_SCHEMA}.api_alert_control_v1($1,$2,$3,$4,$5::jsonb) value`, [tenantId,subject,serviceId,operation,JSON.stringify(input)])
+        return result.rows[0]!.value
+      })
+    } catch (error) {
+      const code=(error as {code?:string}).code
+      if(code==="42501")throw new FoundationError("alert-forbidden","Alert capability is not authorized.",403)
+      if(code==="P1704")throw new FoundationError("alert-not-found","The exact alert resource is absent.",404)
+      if(code?.startsWith("P170")||code==="23505")throw new FoundationError("alert-conflict","The alert revision, sequence, lease or acknowledgement does not match.",409)
+      if(code==="22023"||code==="22007"||code==="22008"||code==="22P02")throw new FoundationError("alert-input","Malformed alert control.")
+      throw error
+    }
   }
 
   /** Fixed workflow coordination uses the existing queue and custody store. */
