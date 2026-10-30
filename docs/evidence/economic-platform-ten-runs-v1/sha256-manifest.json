@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 2795,
-      "sha256": "a9c103e583cdebf371f545b480ff39c97cf348d48897b2d23b821149e452f32d"
+      "bytes": 3049,
+      "sha256": "4ae0f030391f845841ffb19b002b5925b467e2920817aed6081a4364cff41dac"
     },
     {
       "path": "backend-build.exited.json",
@@ -156,6 +156,11 @@
       "path": "harness-types.started.json",
       "bytes": 407,
       "sha256": "a4361d1ac17f7094f989b6c0cf63f708cb3ef7c34246edabc395350b590d92c3"
+    },
+    {
+      "path": "hosted-ci-follow-up.json",
+      "bytes": 2421,
+      "sha256": "eba47fd4d8b7d8c6d20998e94beba145b22d9dbd3a69c7c1c560546608e75665"
     },
     {
       "path": "invocation.json",
