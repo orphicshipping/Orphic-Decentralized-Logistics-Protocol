@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { hashCanonical } from "../src/foundation/canonical"
 import { assessDomainFreightBrokerage, translateDomainFreightNotice } from "../src/logistics/domain-freight-brokerage"
-import { domainFreightBrokerageFixture } from "../src/pilot/domain-extensions-rehearsal"
+import { domainFreightAirFixture, domainFreightBrokerageFixture, domainFreightSeaFixture } from "../src/pilot/domain-extensions-rehearsal"
 import { executeOperationsTransformation } from "../src/pilot/operations-compute"
 
 test("a complete declared resin brokerage stays a dry run with no geographic or agent authority", () => {
@@ -67,6 +67,7 @@ test("unknown money, missing custody, excess mass and an unlisted corridor stay 
   input = domainFreightBrokerageFixture()
   input.data.lane.corridorId = "corridor.unlisted"
   input.data.corridor.id = "corridor.unlisted"
+  input.data.legs[0]!.corridorId = "corridor.unlisted"
   input.data.matches[0]!.corridorId = "corridor.unlisted"
   assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("CORRIDOR_NOT_IN_DECLARED_VOCABULARY"))
   assert.equal(assessDomainFreightBrokerage(input).result.corridor.postgisInstalled, false)
@@ -92,6 +93,8 @@ test("competing custody holds, a later status head replaces the earlier claim, a
   input.data.corridor.nodes = [{ id: "node.windsor", sequence: 0 }, { id: "node.gta", sequence: 1 }, { id: "node.alliston", sequence: 2 }]
   input.data.lane.originId = "node.windsor"
   input.data.lane.destinationId = "node.alliston"
+  input.data.legs[0]!.originId = "node.windsor"
+  input.data.legs[0]!.destinationId = "node.alliston"
   input.data.matches[0]!.originId = "node.windsor"
   input.data.matches[0]!.destinationId = "node.alliston"
   assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("CORRIDOR_NOT_FOLLOWING_DECLARED_ORDER"))
@@ -112,4 +115,117 @@ test("a carrier notice translates into an unbound claim and the registered kerne
   assert.equal(output.result.status, "REVIEWABLE_DECLARATION")
   assert.equal(output.executionAuthorized, false)
   assert.throws(() => executeOperationsTransformation("logistics.domain-freight-brokerage", input, "foreign-tenant"), /tenant/)
+})
+
+test("a declared air lab-sample move prices chargeable mass without a flight plan or filing authority", () => {
+  const input = domainFreightAirFixture(), prior = structuredClone(input)
+  const receipt = assessDomainFreightBrokerage(input)
+  assert.equal(receipt.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(receipt.result.holds, [])
+  assert.deepEqual(receipt.result.modes, ["land", "air"])
+  assert.equal(receipt.result.volumetricMassKg, "1")
+  assert.equal(receipt.result.chargeableMassKg, "2.5")
+  assert.equal(receipt.result.rates[0]!.amountMinor, 1250)
+  assert.equal(receipt.result.airspaceChecked, false)
+  assert.equal(receipt.result.flightPlanAuthorized, false)
+  assert.equal(receipt.result.customsFilingEstablished, false)
+  assert.equal(receipt.executionAuthorized, false)
+  assert.equal(receipt.result.bookingStatus, "dry-run")
+  assert.equal(receipt.result.corridor.vocabulary, "DECLARED_AIR_SEA_GATEWAY_VOCABULARY")
+  assert.equal(receipt.result.corridor.postgisInstalled, false)
+  assert.deepEqual(input, prior)
+
+  const synthetic = domainFreightAirFixture()
+  synthetic.data.provenanceClass = "SYNTHETIC_SCENARIO"
+  const simulated = assessDomainFreightBrokerage(synthetic)
+  assert.equal(simulated.evidenceMode, "SIMULATED")
+  assert.equal(simulated.result.status, "SYNTHETIC_DRY_RUN")
+  assert.equal(simulated.result.observedShipmentEstablished, false)
+})
+
+test("air and sea gaps stay explicit and a machine cannot be rated as air cargo", () => {
+  let input = domainFreightAirFixture()
+  input.data.commodity.class = "RESIDUAL_MACHINERY"
+  for (const match of input.data.matches) match.commodityClass = "RESIDUAL_MACHINERY"
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("MODE_COMMODITY_UNSUPPORTED"))
+
+  input = domainFreightAirFixture()
+  input.data.load.lengthCm = null
+  input.data.load.widthCm = null
+  input.data.load.heightCm = null
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("CHARGEABLE_MASS_UNKNOWN"))
+
+  input = domainFreightAirFixture()
+  input.data.load.pieces = null
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("PIECES_UNKNOWN"))
+
+  input = domainFreightAirFixture()
+  input.data.dangerousGoods = []
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("DG_DECLARATION_MISSING"))
+
+  input = domainFreightAirFixture()
+  input.data.documents = input.data.documents.filter(row => row.kind !== "MAWB")
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("DOCUMENT_REQUIRED_MISSING:MAWB_OR_HAWB"))
+
+  input = domainFreightAirFixture()
+  input.data.legs[1]!.destinationId = "node.ord"
+  input.data.legs[1]!.corridorId = "corridor.yyz-ord"
+  input.data.matches[1]!.destinationId = "node.ord"
+  input.data.matches[1]!.corridorId = "corridor.yyz-ord"
+  input.data.lane.destinationId = "node.ord"
+  input.data.corridor.nodes[2]!.id = "node.ord"
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("GATEWAY_NOT_IN_DECLARED_VOCABULARY"))
+
+  input = domainFreightAirFixture()
+  input.data.schedules[0]!.cutoffAt = "2026-10-29T10:30:00.000Z"
+  input.data.schedules[0]!.eventAt = "2026-10-29T10:00:00.000Z"
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("CUTOFF_AFTER_DEPARTURE"))
+
+  input = domainFreightAirFixture()
+  input.data.rates[0]!.amountMinor = 1251
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("RATE_EXTENSION_DIFFERENCE"))
+
+  input = domainFreightAirFixture()
+  input.data.rates[0]!.basisQuantity = "2"
+  input.data.rates[0]!.amountMinor = 1000
+  assert.ok(assessDomainFreightBrokerage(input).result.holds.includes("RATE_BASIS_MISMATCH"))
+})
+
+test("a declared sea machinery leg stays a dry run and does not accrue demurrage or stow the ship", () => {
+  const input = domainFreightSeaFixture()
+  const receipt = assessDomainFreightBrokerage(input)
+  assert.equal(receipt.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(receipt.result.holds, [])
+  assert.deepEqual(receipt.result.modes, ["sea"])
+  assert.equal(receipt.result.vesselStabilityEstablished, false)
+  assert.equal(receipt.result.stowageAuthorized, false)
+  assert.equal(receipt.result.demurrageAccrualEstablished, false)
+  assert.equal(receipt.result.customsFilingEstablished, false)
+  assert.equal(receipt.executionAuthorized, false)
+  assert.equal(receipt.result.bookingStatus, "dry-run")
+  assert.equal(receipt.result.documents.some(row => row.kind === "BOL"), false)
+
+  let held = domainFreightSeaFixture()
+  held.data.documents = []
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DOCUMENT_REQUIRED_MISSING:MBL_OR_HBL"))
+
+  held = domainFreightSeaFixture()
+  held.data.legs[0]!.handlingClass = "LCL"
+  held.data.matches[0]!.equipmentClass = "LCL"
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("VOLUME_UNKNOWN"))
+
+  held = domainFreightSeaFixture()
+  held.data.clocks = []
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DEMURRAGE_CLOCK_UNKNOWN"))
+
+  held = domainFreightSeaFixture()
+  held.data.schedules[0]!.eventAt = "2026-10-29T11:00:00.000Z"
+  held.data.schedules[0]!.cutoffAt = "2026-10-29T09:00:00.000Z"
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("GATE_IN_AFTER_CUTOFF"))
+
+  held = domainFreightSeaFixture()
+  held.data.legs[0]!.handlingClass = "FCL"
+  held.data.matches[0]!.equipmentClass = "FCL"
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DOCUMENT_REQUIRED_MISSING:CONTAINER_SEAL"))
+  assert.equal(assessDomainFreightBrokerage(held).result.demurrageAccrualEstablished, false)
 })
