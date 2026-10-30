@@ -8,7 +8,7 @@ import './ui/inspect.css';
 import './ui/responsive.css';
 import './ui/exhibition.css';
 import './controlPanel/embedded';
-import { readPresentation } from './app/presentation';
+import { readPresentation, worldViewRequested } from './app/presentation';
 import { mountExhibitionControls } from './ui/exhibition';
 import { App } from './app/app';
 import { buildToolSurface } from './app/toolSurface';
@@ -27,10 +27,16 @@ async function start(): Promise<void> {
   const presentation = readPresentation(window.location.search);
   document.documentElement.dataset.presentation = presentation;
   if (presentation === 'exhibit') mountExhibitionControls(canvas);
+  if (worldViewRequested(window.location.search)) {
+    document.title = '3D world · Orphic';
+    const mark = document.querySelector('.boot-sub');
+    if (mark) mark.textContent = '3D WORLD · SYNTHETIC GLOBE';
+  }
   let app: App;
   try {
     app = new App(configuredProvider(window.location.search));
     await app.boot(canvas, hud, presentation);
+    if (worldViewRequested(window.location.search)) app.showWorldOnly();
   } catch (err) {
     const status = document.getElementById('boot-status');
     if (status) status.textContent = `BOOT FAILED — ${String(err)}`;

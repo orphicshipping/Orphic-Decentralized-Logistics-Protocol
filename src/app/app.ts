@@ -515,6 +515,14 @@ export class App implements AppApi {
     this.events.emit('flowMode', { enabled: this.getFlowMode() });
   }
 
+  /** Globe, cities, night lights and graticule only. Other layers stay in the list, switched off. */
+  showWorldOnly(): void {
+    const visible = new Set<LayerId>(['world.countries', 'world.cities', 'world.terrain', 'world.nightlights']);
+    for (const layer of this.layerMgr.list()) this.setLayerVisible(layer.id, visible.has(layer.id));
+    this.preset = 'world';
+    this.events.emit('preset', { preset: 'world' });
+  }
+
   getPreset(): ViewPreset {
     return this.preset;
   }

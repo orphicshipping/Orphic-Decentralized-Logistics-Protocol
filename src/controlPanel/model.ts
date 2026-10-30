@@ -1,7 +1,7 @@
 import { identifier, parseBoundedJson, record, requireValue } from '../instrumentWorkbench/model.ts';
 import type { Json, JsonRecord } from '../instrumentWorkbench/types';
 
-export const VIEWS = ['overview', 'twin', 'scene', 'instruments', 'industrial', 'state', 'packages', 'review', 'operations'] as const;
+export const VIEWS = ['overview', 'twin', 'world', 'scene', 'instruments', 'industrial', 'state', 'packages', 'review', 'operations'] as const;
 export type View = typeof VIEWS[number];
 export const WRITE_TARGETS = ['state', 'package', 'review', 'shadow', 'observation', 'disposition', 'alerts', 'compute', 'replay', 'acquire', 'acquisition', 'workflow', 'read', 'review-read', 'mcp'] as const;
 export type WriteTarget = typeof WRITE_TARGETS[number];
@@ -18,7 +18,7 @@ export type Command =
   | { kind: 'scene'; text: string };
 
 export const COMMAND_HELP = `help                         Show this reference
-open <workspace>             overview · twin · scene · instruments · industrial · state · packages · review · operations
+open <workspace>             overview · twin · world · scene · instruments · industrial · state · packages · review · operations
 catalog [filter]              Inspect the authenticated method catalog
 method <operation-id>         Inspect a loaded method and open its workbench
 status <job-id>               Read retained run status
@@ -135,5 +135,5 @@ export class WorkspaceSession {
 }
 
 export function framePath(view: View): string | null {
-  return ({ twin: 'twin.html', scene: 'scene.html', instruments: 'instrument-workbench.html', industrial: 'industrial.html' } as Partial<Record<View, string>>)[view] ?? null;
+  return ({ twin: 'twin.html', world: 'twin.html', scene: 'scene.html', instruments: 'instrument-workbench.html', industrial: 'industrial.html' } as Partial<Record<View, string>>)[view] ?? null;
 }

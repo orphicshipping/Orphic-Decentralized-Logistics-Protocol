@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { assessDeclaredLoad } from '../src/interaction/loadFit.ts';
 import { renderThreadDecision } from '../src/core/renderThread.ts';
 import { assertConfigurable, capabilityEnabled, sharedConfigurationSummary } from '../src/core/sharedIntegration.ts';
+import { worldViewRequested } from '../src/app/presentation.ts';
 
 test('a declared load fits in order and never becomes stowage authority', () => {
   assert.equal(assessDeclaredLoad(null, []).status, 'no-envelope');
@@ -42,4 +43,7 @@ test('shared projects configure adopted boundaries and refuse held ones', () => 
   assert.throws(() => assertConfigurable('worker-render'), /held/);
   assert.throws(() => renderThreadDecision('worker'), /held/);
   assert.deepEqual(sharedConfigurationSummary(), { adopted: 5, held: 4 });
+  assert.equal(worldViewRequested('?world=1'), true);
+  assert.equal(worldViewRequested('?world=1&world=1'), false);
+  assert.equal(worldViewRequested(''), false);
 });

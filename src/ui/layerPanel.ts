@@ -84,7 +84,8 @@ export function createLayerPanel(api: AppApi): { el: HTMLElement } {
   workspaceTitle.textContent = 'WORKSPACES';
   workspaces.appendChild(workspaceTitle);
   for (const item of [
-    { href: './', label: 'SYSTEM TWIN', current: true },
+    { href: './twin.html', label: 'SYSTEM TWIN', current: !new URLSearchParams(location.search).has('world') },
+    { href: './twin.html?world=1', label: '3D WORLD', current: new URLSearchParams(location.search).get('world') === '1' },
     { href: './scene.html', label: 'SCENE WORKSPACE', current: false },
     { href: './industrial.html', label: 'SOURCE REVIEW', current: false },
   ]) {

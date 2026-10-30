@@ -9,9 +9,10 @@ const root = document.getElementById('control-panel')!;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') => { const item = document.createElement(tag); item.textContent = text; if (className) item.className = className; return item; };
 const button = (text: string, action: () => unknown, className = '') => { const item = el('button', text, className); item.type = 'button'; item.addEventListener('click', () => { try { const value = action(); if (value instanceof Promise) void value.catch(fail); } catch (error) { fail(error); } }); return item; };
 const field = (label: string, placeholder = '') => { const item = el('input'); item.type = 'text'; item.autocomplete = 'off'; item.spellcheck = false; item.setAttribute('aria-label', label); item.placeholder = placeholder || label; return item; };
-const labels: Record<View, string> = { overview: 'Overview', twin: 'Geographic twin', scene: '3D scenes', instruments: 'Instruments', industrial: 'Industrial review', state: 'Evidence & state', packages: 'Packages & corrections', review: 'Action reviews', operations: 'Operations' };
+const labels: Record<View, string> = { overview: 'Overview', twin: 'Geographic twin', world: '3D world', scene: '3D scenes', instruments: 'Instruments', industrial: 'Industrial review', state: 'Evidence & state', packages: 'Packages & corrections', review: 'Action reviews', operations: 'Operations' };
 const descriptions: Record<View, string> = {
   overview: 'Evidence, computation and operations in one workspace.', twin: 'Search entities, inspect geographic projections and compare routes.',
+  world: 'Orbit the synthetic globe with countries, cities, night lights and a graticule. Logistics layers stay off.',
   scene: 'Inspect spatial scenes, retained geometry and local annotations.', instruments: 'Inspect versioned methods, retain inputs, review execution and compare results.',
   industrial: 'Inspect the existing bounded industrial evidence and terrain review.', state: 'Reconstruct what was valid, what was known and what later evidence corrected.',
   packages: 'Inspect exact package membership, recipient releases and correction-specific acknowledgements.', review: 'Inspect and record dispositions for an exact action digest.',
@@ -139,6 +140,7 @@ function open(view: View, operation?: string): void {
       if (tenant.value.trim()) url.searchParams.set('tenant', identifier(tenant.value.trim()));
       if (operation) url.searchParams.set('operation', identifier(operation));
       if (view === 'twin') { url.searchParams.set('provider', twinProvider); url.searchParams.set('projection', identifier(projectionId)); }
+      if (view === 'world') url.searchParams.set('world', '1');
       frame.src = url.href; frames.set(view, frame); viewport.append(frame);
     }
     frame.hidden = false;
@@ -147,7 +149,7 @@ function open(view: View, operation?: string): void {
     if (view === 'overview') {
       panel.append(el('h3', 'One workspace. Traceable decisions.'), el('p', 'Move from retained evidence and geographic views to versioned computation, state history, reviewed releases and correction custody. Each view keeps its existing tools.'));
       const cards = el('div', '', 'os-cards');
-      for (const name of ['twin','instruments','state','packages','review','operations'] as View[]) { const card = button(labels[name], () => open(name), 'os-card'); card.append(el('span', descriptions[name])); cards.append(card); }
+      for (const name of ['world','twin','instruments','state','packages','review','operations'] as View[]) { const card = button(labels[name], () => open(name), 'os-card'); card.append(el('span', descriptions[name])); cards.append(card); }
       panel.append(cards, button('Inspect connected method catalog', () => run('catalog'), 'os-primary'), el('p', 'The twin and 3D scene retain their own source/mode labels. Demo views are not evidence of a live feed. Backend data is loaded only by an explicit request.', 'os-note'));
     } else if (view === 'state') {
       const entity = field('Entity ID'), valid = field('Valid at UTC', '2026-10-27T12:00:00.000Z'), known = field('Known at UTC', '2026-10-27T12:00:00.000Z');

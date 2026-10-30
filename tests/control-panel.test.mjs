@@ -13,7 +13,8 @@ test('terminal maps explicit time, recipient and exact action scopes to bounded 
   for(const command of ['status job-1','result job-1','package dossier 1','correction correction-1','notice correction-1 delivery-1'])assert.equal(parseCommand(command).request.effect,'inspect');
   const delivery=parseCommand('delivery grant-1 delivery-1 margin-review').request;
   assert.equal(delivery.method,'GET');assert.equal(delivery.effect,'release');assert.equal(delivery.purpose,'margin-review');
-  assert.equal(framePath('twin'),'twin.html');assert.equal(framePath('state'),null);
+  assert.equal(framePath('twin'),'twin.html');assert.equal(framePath('world'),'twin.html');assert.equal(framePath('state'),null);
+  assert.deepEqual(parseCommand('open world'),{kind:'open',view:'world'});
 });
 test('terminal refuses ambiguous dates, extra arguments, arbitrary URLs and shell dispatch',()=>{
   for(const command of ['rm -rf /','curl https://bad.invalid','https://bad.invalid','open ../../etc','status job-1 extra','reviews xyz','delivery grant delivery','state id 2026-02-30T00:00:00Z 2026-10-27T00:00:00Z','help\nopen twin'])assert.throws(()=>parseCommand(command),command);
