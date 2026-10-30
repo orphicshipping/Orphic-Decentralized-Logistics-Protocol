@@ -273,14 +273,42 @@ test("a complete clock projects UTC days and does not invoice, pay, or change th
   assert.equal(assessDomainFreightBrokerage(held).result.demurrageAccrualEstablished, false)
 
   held = domainFreightSeaFixture()
-  held.data.clocks[0]!.startedAt = "2026-10-29T13:00:00.000Z"
-  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DEMURRAGE_CLOCK_AFTER_AS_OF"))
+  held.data.clocks[0]!.tariffMinorPerDay = 2500
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DEMURRAGE_ACCRUAL_INCOMPLETE"))
   assert.equal(assessDomainFreightBrokerage(held).result.clocks[0]!.accruedMinor, null)
 
   held = domainFreightSeaFixture()
-  held.data.clocks.push({ ...held.data.clocks[0]!, id: "detention", occurrenceId: "occurrence-detention", kind: "DETENTION", freeDays: 2, tariffMinorPerDay: null })
-  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DETENTION_ACCRUAL_INCOMPLETE"))
-  assert.equal(assessDomainFreightBrokerage(held).result.invoiceEstablished, false)
+  held.data.clocks[0]!.startedAt = "2026-10-29T13:00:00.000Z"
+  held.data.clocks[0]!.freeDays = 1
+  held.data.clocks[0]!.tariffMinorPerDay = 2500
+  const future = assessDomainFreightBrokerage(held)
+  assert.ok(future.result.holds.includes("DEMURRAGE_CLOCK_AFTER_AS_OF"))
+  assert.equal(future.result.holds.includes("DEMURRAGE_ACCRUAL_INCOMPLETE"), false)
+  assert.equal(future.result.clocks[0]!.dayCount, "AFTER_AS_OF")
+  assert.equal(future.result.clocks[0]!.accruedMinor, null)
+  assert.equal(future.result.invoiceEstablished, false)
+
+  const both = domainFreightSeaFixture()
+  both.data.clocks[0]!.startedAt = "2026-10-27T12:00:00.000Z"
+  both.data.clocks[0]!.freeDays = 1
+  both.data.clocks[0]!.tariffMinorPerDay = 2500
+  both.data.clocks.push({ ...both.data.clocks[0]!, id: "detention", occurrenceId: "occurrence-detention", kind: "DETENTION", freeDays: 0, tariffMinorPerDay: 1000 })
+  const detention = assessDomainFreightBrokerage(both)
+  assert.equal(detention.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(detention.result.holds, [])
+  assert.equal(detention.result.clocks.find(row => row.kind === "DETENTION")!.elapsedDays, 2)
+  assert.equal(detention.result.clocks.find(row => row.kind === "DETENTION")!.billableDays, 2)
+  assert.equal(detention.result.clocks.find(row => row.kind === "DETENTION")!.accruedMinor, 2000)
+  assert.equal(detention.result.clocks.find(row => row.kind === "DEMURRAGE")!.accruedMinor, 2500)
+  assert.equal(detention.result.rates[0]!.amountMinor, 850000)
+  assert.equal(detention.result.demurrageAccrualEstablished, false)
+  assert.equal(detention.result.invoiceEstablished, false)
+  assert.equal(detention.result.paymentAuthorized, false)
+
+  const incomplete = domainFreightSeaFixture()
+  incomplete.data.clocks.push({ ...incomplete.data.clocks[0]!, id: "detention", occurrenceId: "occurrence-detention", kind: "DETENTION", freeDays: 2, tariffMinorPerDay: null })
+  assert.ok(assessDomainFreightBrokerage(incomplete).result.holds.includes("DETENTION_ACCRUAL_INCOMPLETE"))
+  assert.equal(assessDomainFreightBrokerage(incomplete).result.invoiceEstablished, false)
 })
 
 test("a house bill or a per-cubic-metre extension can be reviewable without becoming authority", () => {
@@ -334,6 +362,19 @@ test("a document notice stays an unbound digest and a Halifax resin move can con
   assert.throws(() => translateDomainFreightDocumentNotice({ contract: "logistics.domain-freight-document-notice.v1", noticeId: "doc-notice-2", holderId: "carrier-air", shipmentRef: "shipment-air", kind: "RELEASE", documentId: "hawb-9", digest, occurredAt: "2026-10-29T11:00:00.000Z", receivedAt: "2026-10-29T11:01:00.000Z" }), /document kind/)
   assert.throws(() => translateDomainFreightDocumentNotice({ contract: "logistics.domain-freight-document-notice.v1", noticeId: "doc-notice-3", holderId: "carrier-air", shipmentRef: "shipment-air", kind: "BOL", documentId: "bol-9", digest: null, occurredAt: "2026-10-29T11:00:00.000Z", receivedAt: "2026-10-29T11:01:00.000Z" }), /digest/)
   assert.throws(() => assessDomainFreightBrokerage(notice), /wrong contract|object required|unknown or missing fields/)
+  for (const kind of ["MAWB", "HAWB", "MBL", "HBL", "BOL", "POD", "COA", "CONTAINER_SEAL"] as const) {
+    const translated = translateDomainFreightDocumentNotice({ contract: "logistics.domain-freight-document-notice.v1", noticeId: `doc-${kind}`, holderId: "holder-1", shipmentRef: "shipment-1", kind, documentId: `doc-${kind}`, digest, occurredAt: "2026-10-29T11:00:00.000Z", receivedAt: "2026-10-29T11:01:00.000Z" })
+    assert.equal(translated.kind, kind)
+    assert.equal(translated.admitted, false)
+    assert.equal(translated.executionAuthorized, false)
+    assert.equal(translated.observationBound, false)
+    assert.equal(translated.documentBytesAccepted, false)
+    assert.throws(() => assessDomainFreightBrokerage(translated), /wrong contract|object required|unknown or missing fields/)
+  }
+  const milestone = translateDomainFreightNotice({ contract: "logistics.domain-freight-notice.v1", noticeId: "notice-milestone", carrierId: "carrier-A", shipmentRef: "shipment-1", milestone: "ACCEPTED", occurredAt: "2026-10-29T11:00:00.000Z", receivedAt: "2026-10-29T11:01:00.000Z" })
+  assert.equal(milestone.contract, "logistics.domain-freight-notice.translation.v1")
+  assert.equal(milestone.milestone, "ACCEPTED_CLAIM")
+  assert.equal(milestone.admitted, false)
 
   const input = domainFreightInlandResinFixture(), prior = structuredClone(input)
   const receipt = assessDomainFreightBrokerage(input)
