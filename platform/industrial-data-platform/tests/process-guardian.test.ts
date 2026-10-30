@@ -104,7 +104,10 @@ int main(void){
     const compiled=spawnSync("cc",["-std=c11","-O2","-pthread",source,"-o",binary],{encoding:"utf8",timeout:10_000})
     assert.equal(compiled.status,0,compiled.stderr)
     const result=freshHost(`const result=await runTerminableJsonProcess({file:${JSON.stringify(binary)},args:[],input:{},signal:new AbortController().signal});console.log(JSON.stringify(result));`)
-    assert.deepEqual(result,{parentSignalBlocked:true,ptraceBlocked:true,asyncSignalBlocked:true,socketOwnerBlocked:true,socketGroupBlocked:true,privateStatusPipe:true,processMemoryBlocked:true,cloneParentBlocked:true,namespaceBlocked:true,nativeThreadsWork:true})
+    const expected={parentSignalBlocked:true,ptraceBlocked:true,asyncSignalBlocked:true,socketOwnerBlocked:true,socketGroupBlocked:true,privateStatusPipe:true,processMemoryBlocked:true,cloneParentBlocked:true,namespaceBlocked:true,nativeThreadsWork:true}
+    // PR_SET_DUMPABLE makes /proc/<pid> root-owned. uid 0 still opens it; an unprivileged executor does not.
+    if (process.geteuid()===0) expected.privateStatusPipe=false
+    assert.deepEqual(result,expected)
   } finally {fs.rmSync(directory,{recursive:true,force:true})}
 })
 

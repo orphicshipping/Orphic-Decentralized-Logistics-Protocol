@@ -4,7 +4,12 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Read the real catalog, including methods whose versions differ from
 # scale.compute.v1. Only validated source-controlled identities become SQL.
-mapfile -t catalog_binding < <(cd "${repo_root}" && node --import tsx --input-type=commonjs <<'NODE'
+# A temporary file is used because some hosts have /proc/self/fd but no /dev/fd,
+# and bash process substitution requires /dev/fd.
+catalog_capture="$(mktemp)"
+cleanup_catalog() { rm -f "$catalog_capture"; }
+trap cleanup_catalog EXIT
+if ! (cd "${repo_root}" && node --import tsx --input-type=commonjs <<'NODE'
 const { createHash } = require("node:crypto")
 const { scalingTransformationCatalog } = require("./src/scaling/catalog.ts")
 const { SCALE_SCHEMA_VERSION } = require("./src/scaling/postgres.ts")
@@ -18,11 +23,17 @@ if (!/^[0-9]{4}$/.test(SCALE_SCHEMA_VERSION) || identities.length === 0 || ident
 process.stdout.write(SCALE_SCHEMA_VERSION+"\n"+createHash("sha256").update(JSON.stringify(identities)).digest("hex")+"\n"
   +identities.map(({id,version}) => "('"+id+"','"+version+"')").join(",")+"\n"+SCALE_SCHEMA_TABLES.map(name => "('"+name+"')").join(",")+"\n")
 NODE
-)
+) >"$catalog_capture"; then
+  printf 'Cannot bind restore validation to the current catalog.\n' >&2
+  exit 1
+fi
+mapfile -t catalog_binding < "$catalog_capture"
 if [[ "${#catalog_binding[@]}" -ne 4 || ! "${catalog_binding[0]}" =~ ^[0-9]{4}$ || ! "${catalog_binding[1]}" =~ ^[0-9a-f]{64}$ || -z "${catalog_binding[2]}" || -z "${catalog_binding[3]}" ]]; then
   printf 'Cannot bind restore validation to the current catalog.\n' >&2
   exit 1
 fi
+rm -f "$catalog_capture"
+trap - EXIT
 
 validation_sql() {
   cat <<SQL
