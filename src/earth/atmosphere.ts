@@ -23,9 +23,11 @@ const FRAG = /* glsl */ `
     // back-face shell: glow strongest at the limb
     float rim = pow(0.68 - dot(vViewNormal, vec3(0.0, 0.0, 1.0)), 2.4);
     float sunSide = clamp(dot(normalize(vWorldNormal), normalize(uSunDir)) * 0.5 + 0.5, 0.0, 1.0);
+    float twilight = smoothstep(0.42, 0.5, sunSide) * (1.0 - smoothstep(0.5, 0.62, sunSide));
     vec3 dayColor = vec3(0.22, 0.50, 0.95);
     vec3 nightColor = vec3(0.05, 0.09, 0.22);
     vec3 col = mix(nightColor, dayColor, sunSide) * rim;
+    col += vec3(0.42, 0.16, 0.05) * twilight * rim;
     gl_FragColor = vec4(col, 1.0);
   }
 `;

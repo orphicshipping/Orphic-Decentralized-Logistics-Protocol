@@ -58,6 +58,16 @@ export interface CountryInfo {
   byMode: Record<string, number>; // route counts per mode
 }
 
+export interface TransportSandboxView {
+  anchorName: string | null;
+  vertical: 'unspecified' | null;
+  routes: number;
+  noted: number;
+  checkpoint: string | null;
+  loadFit: string;
+  statement: string;
+}
+
 export interface Suggestion {
   text: string; // what gets filled into the bar
   label: string; // display line
@@ -79,6 +89,7 @@ export interface AppEvents extends Record<string, unknown> {
   flowMode: { enabled: boolean };
   demo: { active: boolean; step?: number; totalSteps?: number; caption?: string; title?: string };
   toast: { title: string; body?: string; tone?: 'info' | 'warn' | 'alert' };
+  transport: TransportSandboxView;
   status: {
     fps: number;
     altitudeKm: number;
@@ -149,4 +160,5 @@ export interface AppApi {
   isDemoActive(): boolean;
   /** Record a local view checkpoint for one already-loaded route. It grants nothing. */
   noteTransportLeg(routeId: EntityId, sequence: number): void;
+  transportView(): TransportSandboxView;
 }

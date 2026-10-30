@@ -10,6 +10,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import type { Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { AdaptiveRenderBudget, type RenderQualityTier } from './renderBudget';
+import { renderThreadDecision, type RenderThreadDecision } from './renderThread';
 
 export type FrameCallback = (dt: number, elapsed: number) => void;
 
@@ -28,6 +29,7 @@ export class Engine {
   private frames = 0;
   private fpsAccum = 0;
   private readonly renderBudget = new AdaptiveRenderBudget();
+  readonly renderPlacement: RenderThreadDecision = renderThreadDecision();
   fps = 60;
 
   get qualityTier(): RenderQualityTier { return this.renderBudget.tier; }

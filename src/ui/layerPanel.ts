@@ -99,10 +99,35 @@ export function createLayerPanel(api: AppApi): { el: HTMLElement } {
     workspaces.appendChild(link);
   }
 
+  const sandbox = document.createElement('section');
+  sandbox.className = 'pe-lp-context';
+  sandbox.setAttribute('aria-label', 'Transport sandbox');
+  const sandboxTitle = document.createElement('span');
+  sandboxTitle.className = 'pe-lp-section-title';
+  sandboxTitle.textContent = 'TRANSPORT SANDBOX';
+  const sandboxAnchor = document.createElement('strong');
+  sandboxAnchor.className = 'pe-lp-provider';
+  const sandboxMeta = document.createElement('span');
+  sandboxMeta.className = 'pe-lp-reference';
+  const sandboxNote = document.createElement('span');
+  sandboxNote.className = 'pe-lp-reference';
+  const paintSandbox = (): void => {
+    const view = api.transportView();
+    sandboxAnchor.textContent = view.anchorName ?? 'No facility selected';
+    sandboxMeta.textContent = view.anchorName
+      ? `HEIGHT ${view.vertical?.toUpperCase()} · ${view.routes} ROUTES · ${view.noted} NOTED${view.checkpoint ? ` · ${view.checkpoint}` : ''}`
+      : 'Select a facility to open one session';
+    sandboxNote.textContent = `${view.statement} Load fit: ${view.loadFit}.`;
+  };
+  sandbox.append(sandboxTitle, sandboxAnchor, sandboxMeta, sandboxNote);
+  paintSandbox();
+  api.events.on('transport', paintSandbox);
+  api.events.on('select', paintSandbox);
+
   const layersTitle = document.createElement('div');
   layersTitle.className = 'pe-lp-section-title pe-lp-layers-title';
   layersTitle.textContent = 'VISUALIZATION LAYERS';
-  body.append(context, workspaces, layersTitle);
+  body.append(context, workspaces, sandbox, layersTitle);
   el.append(head, body, tab);
 
   const setCollapsed = (collapsed: boolean): void => {

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFile } from 'node:fs/promises';
+import { assessDeclaredLoad } from '../src/interaction/loadFit.ts';
+import { renderThreadDecision } from '../src/core/renderThread.ts';
+
+test('a declared load fits in order and never becomes stowage authority', () => {
+  assert.equal(assessDeclaredLoad(null, []).status, 'no-envelope');
+  const fit = assessDeclaredLoad({ lengthM: 10, widthM: 2, heightM: 2 }, [
+    { lengthM: 4, widthM: 2, heightM: 2 },
+    { lengthM: 4, widthM: 2, heightM: 2 },
+  ]);
+  assert.equal(fit.authority, 'none');
+  assert.equal(fit.status, 'fits');
+  assert.equal(fit.placed, 2);
+  assert.ok(Math.abs(fit.utilization - 0.8) < 1e-9);
+  const held = assessDeclaredLoad({ lengthM: 6, widthM: 2, heightM: 2 }, [
+    { lengthM: 4, widthM: 2, heightM: 2 },
+    { lengthM: 4, widthM: 1, heightM: 1 },
+  ]);
+  assert.equal(held.status, 'does-not-fit');
+  assert.equal(held.placed, 1);
+  assert.throws(() => assessDeclaredLoad({ lengthM: 1, widthM: 0, heightM: 1 }, []), /positive/);
+});
+
+test('the twin renderer stays on the main thread and the sandbox section is mounted', async () => {
+  assert.deepEqual(renderThreadDecision(), { adopted: false, mode: 'main-thread', reason: 'offscreen-transfer-not-qualified' });
+  const panel = await readFile(new URL('../src/ui/layerPanel.ts', import.meta.url), 'utf8');
+  assert.match(panel, /TRANSPORT SANDBOX/);
+  assert.match(panel, /body\.append\(context, workspaces, sandbox, layersTitle\)/);
+});

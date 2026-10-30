@@ -39,6 +39,7 @@ import { LabelsLayer } from '../layers/labelsLayer';
 import { SelectionInput, type Pick } from '../interaction/selection';
 import { FollowTheLoad } from '../interaction/followTheLoad';
 import { TransportSandbox, type TransportRouteInput } from '../interaction/transportSandbox';
+import { assessDeclaredLoad } from '../interaction/loadFit';
 
 function routeInput(route: Route): TransportRouteInput {
   return { id: route.id, mode: route.mode, geometryBasis: route.geometryBasis };
@@ -53,6 +54,7 @@ import type {
   LayerDef,
   LayerId,
   Suggestion,
+  TransportSandboxView,
   ViewPreset,
 } from './api';
 
@@ -561,6 +563,7 @@ export class App implements AppApi {
       this.transport.close();
       this.localFrame?.removeFromParent();
       this.localFrame = null;
+      this.emitTransport();
       return;
     }
     const node = this.store.node(nodeId);
@@ -572,6 +575,7 @@ export class App implements AppApi {
     this.engine.scene.add(this.localFrame);
     const generation = this.transport.begin(nodeId);
     this.transport.finish(generation, this.store.routesOfNode(nodeId).map(routeInput));
+    this.emitTransport();
   }
 
   noteTransportLeg(routeId: EntityId, sequence: number): void {
@@ -583,6 +587,26 @@ export class App implements AppApi {
       this.transport.finish(generation, this.store.routesOfNode(route.originId).map(routeInput));
     }
     this.transport.mark(routeId, sequence);
+    this.emitTransport();
+  }
+
+  transportView(): TransportSandboxView {
+    const session = this.transport.session;
+    const checkpoint = this.transport.checkpoint;
+    const route = checkpoint ? this.store.route(checkpoint.routeId) : undefined;
+    return {
+      anchorName: session ? this.store.node(session.anchorEntityId)?.name ?? session.anchorEntityId : null,
+      vertical: session?.vertical ?? null,
+      routes: session?.actors.length ?? 0,
+      noted: session?.actors.filter((actor) => actor.state === 'noted' || actor.state === 'inspected').length ?? 0,
+      checkpoint: checkpoint ? `${route?.name ?? checkpoint.routeId} · step ${checkpoint.sequence}` : null,
+      loadFit: assessDeclaredLoad(null, []).status,
+      statement: 'Local session from loaded routes. Not a movement record or a stowage plan.',
+    };
+  }
+
+  private emitTransport(): void {
+    this.events.emit('transport', this.transportView());
   }
 
   /**
