@@ -6,6 +6,7 @@ const COMMON = ["src/scaling/economic-source.ts", "src/logistics/economic-contra
 const GAME = ["src/logistics/finite-game.ts", "src/logistics/finite-game-validation.ts"]
 const FILES: Readonly<Record<string, readonly string[]>> = {
   "logistics.polymer-transfer": [...COMMON, "src/logistics/material-genealogy.ts", "src/logistics/domain-evidence.ts", "src/logistics/polymer-transfer.ts"],
+  "logistics.domain-freight-brokerage": [...COMMON, "src/logistics/material-genealogy.ts", "src/logistics/domain-evidence.ts", "src/logistics/domain-freight-brokerage.ts"],
   "logistics.oversize-dossier": [...COMMON, "src/logistics/material-genealogy.ts", "src/logistics/domain-evidence.ts", "src/logistics/oversize-dossier.ts"],
   "logistics.physical-economy": [...COMMON, "src/logistics/material-genealogy.ts", "src/logistics/domain-evidence.ts", "src/logistics/physical-economy.ts"],
 

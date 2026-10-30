@@ -55,6 +55,27 @@ export function oversizeDossierFixture(tenantId = "pilot-huron-south") {
     route: { id: binding.routeId, revision: binding.routeRevision, segmentIds: ["road-1", "bridge-1"], jurisdictionIds: ["Ontario"] }, movementStart: "2026-10-29T13:00:00.000Z", movementEnd: "2026-10-29T15:00:00.000Z", requirements, evidence } }
 }
 
+export function domainFreightBrokerageFixture(tenantId = "pilot-huron-south") {
+  const f = fixture("domain-freight-brokerage", tenantId)
+  const binding = { caseId: "resin-brokerage", commodityId: "resin-A", shipmentId: "shipment-1" }
+  const quote = `sha256:${"ab".repeat(32)}`
+  const matches = [{ ...f.stamp("match"), ...binding, carrierId: "carrier-A", equipmentClass: "DRY_VAN", commodityClass: "RESIN", originId: "node.alliston", destinationId: "node.windsor", corridorId: "corridor.alliston-gta-windsor", massCapacityKg: "20000" as string | null }]
+  const rates = [{ ...f.stamp("rate"), ...binding, currency: "CAD" as string | null, amountMinor: 250000 as number | null, quoteDigest: quote as string | null, rateUnit: "PER_SHIPMENT" }]
+  const bookings = [{ ...f.stamp("booking"), ...binding, requestStatus: "DRY_RUN_REQUEST", quoteDigest: quote as string | null, providerId: "provider-A" }]
+  const statuses = [{ ...f.stamp("status"), ...binding, milestone: "TENDERED", carrierId: "carrier-A" }]
+  const documents = [
+    { ...f.stamp("bol"), ...binding, kind: "BOL", documentId: "bol-1", holderId: "carrier-A", digest: `sha256:${"11".repeat(32)}` },
+    { ...f.stamp("coa"), ...binding, kind: "COA", documentId: "coa-1", holderId: "lab-A", digest: `sha256:${"22".repeat(32)}` },
+  ]
+  const agents = [{ ...f.stamp("agent"), ...binding, agentId: "agent-broker", role: "BROKER", qualificationId: "qualification-1" }]
+  return { ...f.base(), data: { provenanceClass: "DECLARED_OBSERVATION", caseId: binding.caseId, shipmentId: binding.shipmentId,
+    commodity: { class: "RESIN", commodityId: binding.commodityId },
+    lane: { originId: "node.alliston", destinationId: "node.windsor", corridorId: "corridor.alliston-gta-windsor" },
+    corridor: { id: "corridor.alliston-gta-windsor", revision: "corridor-r1", nodes: [{ id: "node.alliston", sequence: 0 }, { id: "node.gta", sequence: 1 }, { id: "node.windsor", sequence: 2 }] },
+    movementStart: "2026-10-29T08:00:00.000Z", movementEnd: "2026-10-29T11:00:00.000Z", load: { massKg: "400.1" as string | null, handlingClass: "DRY_VAN" },
+    matches, rates, bookings, statuses, documents, agents } }
+}
+
 export function physicalEconomyFixture(tenantId = "pilot-huron-south") {
   const f = fixture("physical-economy", tenantId), caseId = "molding-economy"
   const row = (id: string, side: string, mode: string, amount: number, count: string, unit: string) => ({ ...f.stamp(id), caseId, chargeId: `${mode}-${side}`, mode, category: "TRANSLOAD", side, responsiblePartyId: "client-A", recoverability: "RECOVERABLE",
@@ -68,9 +89,10 @@ export function physicalEconomyFixture(tenantId = "pilot-huron-south") {
   return { ...f.base(), data: { caseId, currency: "CAD", rounding: "HALF_AWAY_FROM_ZERO_THEN_LARGEST_REMAINDER_OBJECT_ID", objects: [{ id: "yard-A", kind: "LOCATION" }, { id: "yard-B", kind: "LOCATION" }, { id: "press-1", kind: "MACHINE" }, { id: "lot-A", kind: "LOT" }, { id: "order-A", kind: "ORDER" }], rows, flows, capacities, remedies } }
 }
 
-/** These fixtures are synthetic supplied claims, never permits or quality release. */
+/** These fixtures are synthetic supplied claims, never permits, bookings, or quality release. */
 export function domainExtensionsRehearsalCases(tenantId = "pilot-huron-south"): PilotRehearsalCase[] {
   return [{ transformationId: "logistics.polymer-transfer", outputKind: "artifact", payload: polymerTransferFixture(tenantId) },
+    { transformationId: "logistics.domain-freight-brokerage", outputKind: "artifact", payload: domainFreightBrokerageFixture(tenantId) },
     { transformationId: "logistics.oversize-dossier", outputKind: "artifact", payload: oversizeDossierFixture(tenantId) },
     { transformationId: "logistics.physical-economy", outputKind: "artifact", payload: physicalEconomyFixture(tenantId) }]
 }

@@ -6,7 +6,7 @@ Selected implementation and test paths were checked against each requirement fam
 
 ## Current source inventory
 
-The [generated source inventory](CURRENT-CAPABILITY-INVENTORY.json) is the current count owner: **117 capability definitions / 118 implementation bindings**, implemented by **114 Node, one Python, one Rust and two Julia bindings**. All 117 capabilities have explicit `capability.job.v1` semantic profiles, including 98 individually implemented legacy adapters with pinned method conventions. They retain their existing bounded legacy submission paths. The [local completion increment](LOCAL-COMPLETION-2026-10-29.md) covers current adapters, domain extensions, alerts, workload and recovery gates. Catalogue presence does not establish deployment, source rights, scientific validity, admission or physical authority.
+The [generated source inventory](CURRENT-CAPABILITY-INVENTORY.json) is the current count owner: **118 capability definitions / 119 implementation bindings**, implemented by **115 Node, one Python, one Rust and two Julia bindings**. All 118 capabilities have explicit `capability.job.v1` semantic profiles, including 98 individually implemented legacy adapters with pinned method conventions. They retain their existing bounded legacy submission paths. The [local completion increment](LOCAL-COMPLETION-2026-10-29.md) covers current adapters, domain extensions, alerts, workload and recovery gates. Domain freight brokerage is a later dry-run assessment on those same contracts; it does not add a second ledger or execution authority. Catalogue presence does not establish deployment, source rights, scientific validity, admission or physical authority.
 
 Regenerate or check it from `platform/industrial-data-platform` with Node 22:
 

@@ -1,6 +1,6 @@
 # Local completion increment — 29 October 2026
 
-This increment continues the documentation-led backlog inside the existing application. It adds no second authoritative database, plugin loader or unrestricted execution path. The generated catalogue contains 117 capabilities, 118 implementation bindings and zero unresolved semantic adapters across the seven existing capability bundles.
+This increment continues the documentation-led backlog inside the existing application. It adds no second authoritative database, plugin loader or unrestricted execution path. At this 29 October checkpoint the generated catalogue contained 117 capabilities, 118 implementation bindings and zero unresolved semantic adapters across the seven existing capability bundles. Later source counts, including domain freight brokerage, belong to [the generated inventory](CURRENT-CAPABILITY-INVENTORY.json).
 
 | Requested work | Implemented local boundary | Evidence and limits |
 | --- | --- | --- |
