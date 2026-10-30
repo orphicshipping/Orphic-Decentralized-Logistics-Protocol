@@ -17,6 +17,7 @@ export type PilotPrincipal = {
   serviceId: string | null
   assurance: "oidc-verified"
   workflowPlanId?: string
+  alertRuleId?: string
   acquisitionPlanId?: string
 }
 
@@ -58,6 +59,9 @@ export async function authenticatePilotRequest(
   } catch {
     throw new FoundationError("unauthenticated", "The bearer token could not be verified.", 401)
   }
+  if (Object.hasOwn(payload, "alert_rule") && (typeof payload.alert_rule !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(payload.alert_rule))) {
+    throw new FoundationError("identity-scope", "The verified alert rule scope is malformed.", 403)
+  }
   if (Object.hasOwn(payload, "acquisition_plan") && (typeof payload.acquisition_plan !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(payload.acquisition_plan))) {
     throw new FoundationError("identity-scope", "The verified acquisition plan scope is malformed.", 403)
   }
@@ -77,6 +81,7 @@ export async function authenticatePilotRequest(
     roles,
     serviceId: claimString(payload.client_id) || claimString(payload.azp) || null,
     assurance: "oidc-verified",
+    ...(typeof payload.alert_rule === "string" ? { alertRuleId: payload.alert_rule } : {}),
     ...(typeof payload.workflow_plan === "string" ? { workflowPlanId: payload.workflow_plan } : {}),
     ...(typeof payload.acquisition_plan === "string" ? { acquisitionPlanId: payload.acquisition_plan } : {}),
   }

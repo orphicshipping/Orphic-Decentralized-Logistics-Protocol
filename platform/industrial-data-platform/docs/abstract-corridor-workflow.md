@@ -1,5 +1,7 @@
 # Closed abstract corridor assessment
 
+> Current integration: this closed corridor workflow is installed under schema 0013 and exercised by the retained host acceptance series. The original branch-state and 100/99 counts below are historical. See the [current map](../../../docs/CURRENT-STATE.md); current physical images and correlated release recovery remain separate gates.
+
 `abstract-corridor-assessment.v1` extends the existing durable workflow authority. It does not install another queue, workflow store, DAG language or logistics implementation. The current 100 transformation implementations and 99 capability definitions are unchanged. The original `calibrated-mass.v1` request, two-stage ordering and resume behavior remain supported.
 
 The fixed stages are:

@@ -1,3 +1,4 @@
+import { domainExtensionsRehearsalCases } from "./domain-extensions-rehearsal"
 import type { BookingHandoffRequest } from "../logistics/booking-handoff"
 import type { SupplyChainRiskRequest } from "../logistics/donor-risk"
 import type { FleetDispatchRequest } from "../logistics/fleet-dispatch"
@@ -6,6 +7,10 @@ import { decisionExplanationModelDigest, type DecisionExplanationRequest } from 
 import type { PilotRehearsalCase } from "./rehearsal"
 import { scientificRehearsalCases } from "./scientific-rehearsal"
 import { economicScenariosRehearsalCases } from "./economic-scenarios-rehearsal"
+import { shipmentExceptionRehearsalCases } from "./shipment-exception-rehearsal"
+import { industrialEvidenceRehearsalCases } from "./industrial-evidence-rehearsal"
+import { actionReconciliationRehearsalCases } from "./action-reconciliation-rehearsal"
+import { calibratedWindowRehearsalCases } from "./calibrated-window-rehearsal"
 import { geospatialRehearsalCases } from "./geospatial-rehearsal"
 import { geospatialToolkitRehearsalCases } from "./geospatial-toolkit-rehearsal"
 import { measurementInstrumentationRehearsalCases } from "./measurement-instrumentation-rehearsal"
@@ -46,6 +51,11 @@ const AT = "2026-10-27T12:00:00.000Z"
 /** Synthetic planning-only inputs; fresh objects and content-bound deterministic payloads on every call. */
 export function operationsRehearsalCases(): PilotRehearsalCase[] {
   return [
+    ...domainExtensionsRehearsalCases(),
+    ...industrialEvidenceRehearsalCases(),
+    ...actionReconciliationRehearsalCases(),
+    ...calibratedWindowRehearsalCases(),
+    ...shipmentExceptionRehearsalCases(),
     ...economicScenariosRehearsalCases(),
     ...moldingReadinessRehearsalCases(),
     ...resinShipmentRehearsalCases(),

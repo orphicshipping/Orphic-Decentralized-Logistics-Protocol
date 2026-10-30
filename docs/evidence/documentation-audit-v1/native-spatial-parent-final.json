@@ -1,0 +1,15 @@
+{
+  "contract": "orphic.native-spatial-final-source-check.v1",
+  "scope": "Follow-up after test-helper environment type correction; no numerical change. Parent typecheck and targeted lint passed; native focused suite 24 passed, zero failures/skips. Full frozen-source verification remains separate.",
+  "files": {
+    "platform/industrial-data-platform/tests/native-spatial-support.ts": "1812777e27f379fe5bce8a5aa9d1b3a4378c7f415f076a1ba25f9d741db0e38b",
+    "platform/industrial-data-platform/scripts/verify-unified-platform.ts": "eab3a7a526cd163f4041d8d086754783ad2d281c9678de5999ca23c3be1133f0"
+  },
+  "tests": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "log": "native-spatial-parent-final.tap"
+  },
+  "priorBuildReceipt": "native-spatial-build-receipt.json"
+}

@@ -22,7 +22,7 @@ import { dropLocalRehearsalDatabase } from "../scripts/local-database-cleanup"
 
 /** Explicitly gated: requires the parent's exclusive DB slot and cached host native runtimes.
  * Object custody here is an immutable in-memory port; this is not an S3/image/signed HTTP qualification. */
-test("schema0013 shared owner enforces actual corridor retries/resume/deadline/source reservations and retains0012 attempts",{skip:process.env.ORPHIC_CORRIDOR_STORE_TEST!=="true",timeout:180000},async()=>{
+test("schema0014 shared owner enforces actual corridor retries/resume/deadline/source reservations and retains0012 attempts",{skip:process.env.ORPHIC_CORRIDOR_STORE_TEST!=="true",timeout:180000},async()=>{
  const ownerUrl=process.env.CLOSURE_PG_URL!;assert.equal(new URL(ownerUrl).hostname,"127.0.0.1")
  const suffix=randomBytes(6).toString("hex"),database=`orphic_workflow_store_${suffix}`,admin=new Pool({connectionString:ownerUrl}),dbUrl=new URL(ownerUrl);dbUrl.pathname=`/${database}`
  const apiUrl=new URL(dbUrl);apiUrl.username="pilot_api";apiUrl.password=process.env.CLOSURE_RUNTIME_ROLE_PASSWORD!
@@ -30,7 +30,7 @@ test("schema0013 shared owner enforces actual corridor retries/resume/deadline/s
  let owner:PostgresComputeStore|null=null,api:PostgresComputeStore|null=null
  try{
   await admin.query(`CREATE DATABASE ${database}`);owner=new PostgresComputeStore(dbUrl.href);await owner.install();api=new PostgresComputeStore(apiUrl.href)
-  assert.equal(SCALE_SCHEMA_VERSION,"0013");await owner.setQuota({tenantId:f.tenantId,maxQueued:16,maxActive:2,maxPayloadBytes:65536});await owner.setBudget(f.tenantId,1000000)
+  assert.equal(SCALE_SCHEMA_VERSION,"0014");await owner.setQuota({tenantId:f.tenantId,maxQueued:16,maxActive:2,maxPayloadBytes:65536});await owner.setBudget(f.tenantId,1000000)
   const registry=new TransformationRegistry();for(const spec of f.specs.filter(s=>["spatial.rtree","projection.corridor-delay.julia","routing.vehicle-routing"].includes(s.id))){registry.register(spec);await owner.registerTransformation(spec)}
   await owner.replaceWorkerContractBindings(registry.list())
   const sockets=new Map<RuntimeKind,string>();for(const runtime of ["rust","julia","node"]as const){const socketPath=path.join(directory,runtime+".sock");servers.push(await startKernelExecutor({socketPath,runtime,specs:registry.list().filter(s=>s.runtime===runtime)}));sockets.set(runtime,socketPath)}

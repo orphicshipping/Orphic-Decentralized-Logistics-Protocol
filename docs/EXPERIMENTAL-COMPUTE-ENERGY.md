@@ -1,6 +1,6 @@
 # Experimental native compute and energy prototype
 
-This preserves the native `rust/compute-energy` crate and its `src/pilot/compute-energy.ts` adapter. It remains **opt-in, UNADMITTED and unregistered**: neither CPU nor CUDA is included in the shared 97-method application catalog, API installer or deployed workers. No database, storage or execution authority was added.
+This preserves the native `rust/compute-energy` crate and its `src/pilot/compute-energy.ts` adapter. It remains **opt-in, UNADMITTED and unregistered**: neither CPU nor CUDA is included in the shared application catalog (97 methods at the original checkpoint), API installer or deployed workers. No database, storage or execution authority was added.
 
 The prototype applies bounded batches of declared affine-coordinate and inertial steps. Its existing adapter checks exact retained tenant/source/request bindings, a pinned local executable, program and numerical commitments, bounded subprocess output and retained-result custody. The CPU rehearsal uses the existing reference queue and worker with an in-memory retention port. It does not establish PostgreSQL/S3/HTTP integration for this prototype, scientific measurement validity or operational authority.
 

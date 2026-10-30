@@ -7,7 +7,11 @@ import { assertGuardianBuildOrder } from "../src/pilot/julia-guardian-build"
 const [command] = process.argv.slice(2)
 if (process.argv.length !== 3) throw new Error("Supply one bounded release build-plan operation.")
 if (command === "services") {
-  const services = BUILT_IMAGE_NAMES.map(role => BUILT_IMAGE_TARGETS[role].service)
+  // Build the largest remaining runtime before accumulating the smaller final
+  // images. Julia still requires the completed same-source Node guardian.
+  const peakFirst = ["app", "node", "julia"] as const
+  const order = [...peakFirst, ...BUILT_IMAGE_NAMES.filter(role => !(peakFirst as readonly string[]).includes(role))]
+  const services = order.map(role => BUILT_IMAGE_TARGETS[role].service)
   assertGuardianBuildOrder(services)
   process.stdout.write(services.join("\n"))
 }

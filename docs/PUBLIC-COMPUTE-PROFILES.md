@@ -1,17 +1,17 @@
 # Public compute request profiles
 
-All **99 current catalog identities** have public submission, status and retained-result read support. The catalog exposes a versioned `requestProfile` so the shared instrument workbench can prepare each existing payload format. This adds no plugin loader or arbitrary command execution.
+All **117 capability definitions / 118 current implementation identities** have public submission, status and retained-result read support. The catalog exposes a versioned `requestProfile` so the shared instrument workbench can prepare each existing payload format. This adds no plugin loader or arbitrary command execution.
 
 | Profile | Methods | Payload / custody |
 | --- | ---: | --- |
-| `OPERATIONAL` | 88 | Existing operation contract, authenticated tenant and exact input observation IDs; separately retained exact request required. |
+| `OPERATIONAL` | 103 | Existing operation contract, authenticated tenant and exact input observation IDs; separately retained exact request required. |
 | `CATALOG_INPUT` | 6 | Fixed wrapper below; complete source union and separately retained exact request required. |
-| `COVARIANCE` | 1 | Existing covariance request and its input source IDs. |
+| `COVARIANCE` | 2 | Existing covariance request and its input source IDs. |
 | `AFFINE` | 1 | Existing covariance/constraint request and complete source union. |
 | `GRAPH` | 2 | Existing graph/query or graph/kernel-binding payload and complete source union. |
 | `SETTLEMENT` | 1 | Existing tenant decision envelope and settlement source custody. |
 
-The previous 93 public request formats remain compatible. Existing native/CLI kernel inputs remain compatible. The five older public formats do not receive an unsupported separate `requestEvidence` field from the workbench.
+The existing public request formats remain compatible. All 117 capabilities accept the modern explicit semantic job format. The 98 legacy adapters pin reviewed convention metadata and retained input values; existing bounded public formats remain compatible. Existing native/CLI kernel inputs remain compatible. The five older public formats do not receive an unsupported separate `requestEvidence` field from the workbench.
 
 ## Six fixed kernel adapters
 

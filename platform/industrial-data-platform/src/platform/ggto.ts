@@ -39,12 +39,14 @@ export function parseGagpHeader(header: string, dtSeconds: number): GagpRecord {
   }
   const a0Text = header.slice(5, 22).trim()
   const a1Text = header.slice(22, 38).trim()
-  const tow = Number(header.slice(38, 45).trim())
-  const week = Number(header.slice(45, 50).trim())
+  const tow = referenceInteger(header.slice(38, 45), "reference time of week", 604799)
+  // This five-column RINEX field is a continuous week, not a 10-bit broadcast week.
+  const week = referenceInteger(header.slice(45, 50), "reference week", 99999)
   const a0 = scientific(a0Text)
   const a1 = scientific(a1Text)
-  if (!Number.isFinite(tow) || !Number.isInteger(week)) {
-    throw new FoundationError("ggto", "The reference time of week or week number is not an integer field.")
+  const correctionSeconds = a0 + a1 * dtSeconds
+  if (!Number.isFinite(correctionSeconds)) {
+    throw new FoundationError("ggto", "The historical correction is not finite for the supplied time offset.")
   }
   return {
     direction: "GAL-minus-GPS",
@@ -54,7 +56,7 @@ export function parseGagpHeader(header: string, dtSeconds: number): GagpRecord {
     a1Text,
     referenceTow: tow,
     referenceWeek: week,
-    correctionSeconds: a0 + a1 * dtSeconds,
+    correctionSeconds,
     operational: false,
     validityInterval: null,
     sourceDay: "2024-03-24",
@@ -167,6 +169,18 @@ export function loadE27Archive(repoRoot: string): E27Record {
     serviceMetricIsRecordUncertainty: false,
     fileDay: "2026-10-24",
   }
+}
+
+function referenceInteger(field: string, label: string, maximum: number): number {
+  const text = field.trim()
+  if (!/^[+-]?\d+$/.test(text)) {
+    throw new FoundationError("ggto", `The ${label} must be a present fixed-width integer field.`)
+  }
+  const value = Number(text)
+  if (!Number.isSafeInteger(value) || value < 0 || value > maximum) {
+    throw new FoundationError("ggto", `The ${label} is outside its supported nonnegative range.`)
+  }
+  return value
 }
 
 function scientific(text: string): number {

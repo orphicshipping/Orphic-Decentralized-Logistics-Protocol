@@ -77,3 +77,22 @@ export function verifyRehearsalSource(custody: RehearsalSourceCustody): void {
   }
   for (const kind of Object.keys(applicationModules) as ModuleKind[]) assert.equal(hash(moduleFile(custody.application, kind)), custody.applicationInputs[kind].sha256);
 }
+
+/** Compare complete catalog identities without collapsing duplicates. Expected
+ * rows must come from the selected application input, never an API reply. */
+export function assertExactCatalogRows(actual: unknown, expected: readonly Record<string, unknown>[], fields: readonly string[], label: string): void {
+  assert.ok(Array.isArray(actual) && Array.isArray(expected) && actual.length <= 10_000 && expected.length > 0 && expected.length <= 10_000, `${label}: bounded catalog rows required.`);
+  assert.ok(fields.length >= 2 && fields[0] === 'id' && fields[1] === 'version');
+  const tuples = (rows: readonly unknown[]) => {
+    const identities = new Set<string>();
+    return rows.map(value => {
+      assert.ok(value && typeof value === 'object' && !Array.isArray(value), `${label}: catalog object required.`);
+      const row = value as Record<string, unknown>;
+      const tuple = fields.map(field => { assert.ok(typeof row[field] === 'string' && row[field].length > 0 && row[field].length <= 512, `${label}: missing bounded ${field}.`); return row[field]; });
+      const identity = JSON.stringify(tuple.slice(0, 2));
+      assert.ok(!identities.has(identity), `${label}: duplicate catalog identity.`); identities.add(identity);
+      return JSON.stringify(tuple);
+    }).sort();
+  };
+  assert.deepEqual(tuples(actual), tuples(expected), `${label}: catalog differs from the selected application.`);
+}

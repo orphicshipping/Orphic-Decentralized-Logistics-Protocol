@@ -1,0 +1,31 @@
+# Host-local template only. API and receiver must share this host loopback.
+[Unit]
+Description=Orphic bounded local alert controller
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=orphic
+Group=orphic
+WorkingDirectory=/opt/orphic/platform/industrial-data-platform
+EnvironmentFile=/etc/orphic/alerts.env
+Environment="PATH=/opt/orphic/.tools/node-22.23.4/bin:/usr/bin:/bin"
+ExecStart=/usr/bin/env node --import tsx scripts/run-alert-controller.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/orphic /var/lib/orphic/alert-feed
+MemoryMax=256M
+TasksMax=32
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

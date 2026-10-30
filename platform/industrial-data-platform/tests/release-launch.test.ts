@@ -66,7 +66,7 @@ test("sealed launch checks every inactive service and overrides inherited image/
   } finally { f.close() }
 })
 
-test("all service images and build:null overlays are required in effective configuration", () => {
+test("all service images and absent builds are required in effective configuration", () => {
   const f = fixture()
   try {
     f.activate()

@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../src/scaling/schema-inventory"
 /** Real, isolated local recovery of current-schema PostgreSQL, objects and journal.
  * Only loopback services and freshly generated databases/buckets are accepted.
  * This is not live R2, geographic disaster recovery or production acceptance.
@@ -23,7 +24,7 @@ import { ComputeWorker } from "../src/scaling/worker"
 import { operationsRehearsalCases } from "../src/pilot/operations-rehearsal"
 import { executeNodeTransformationIsolated } from "../src/pilot/node-kernel-process"
 import { validateTransformationResult } from "../src/pilot/runtime-handlers"
-import { computeResultObjectKey, createOperationsRequestObservation, createRetainedObservationEnvelope, loadRetainedComputeResult, prepareGovernedComputeSubmission, retainedComputeResultDigest, verifyRetainedSourceEvidence } from "../src/pilot/governed-compute"
+import { computeResultObjectKey, createOperationsRequestObservation, createRetainedObservationEnvelope, loadRetainedComputeResult, prepareGovernedComputeSubmission, retainedComputeResultDigest, retainedObservationReferences, validateRetainedObservationEnvelope, verifyRetainedSourceEvidence } from "../src/pilot/governed-compute"
 import { exportObjectSnapshot, importObjectSnapshot, type SnapshotConfig, type SnapshotManifest } from "./pilot-object-snapshot"
 import { exportJournalSnapshot, verifyJournalSnapshot } from "./pilot-journal-snapshot"
 import { encrypt, decrypt } from "./pilot-crypt"
@@ -33,6 +34,8 @@ import { PILOT_APPROVALS } from "../src/pilot/approval"
 import { assemblePackageBundle, packageSourceLoader, preparePackageDraft, resolvePackageDraft, verifyPackageEvidence } from "../src/products/package-custody"
 import { POST as readSurface } from "../src/app/api/pilot/read/route"
 import { POST as readReviewerSurface } from "../src/app/api/pilot/review/read/route"
+import { POST as alertSurface } from "../src/app/api/pilot/alerts/route"
+import { POST as observationSurface } from "../src/app/api/pilot/observations/route"
 
 export type RecoveryReadRow = {
   tenant_id: string; subject: string; surface: string; purpose: string; resource: string; decision: string;
@@ -111,7 +114,7 @@ async function seedProjectedReads(input: { tenant: string; jobId: string; packag
       PILOT_OBJECT_ENCRYPTION_KEY: input.objectConfig.encryptionKey.toString("base64"), PILOT_OBJECT_ENCRYPTION_KEY_FILE: "",
       PILOT_OBJECT_RETENTION_MODE: "bucket-lock", PILOT_OBJECT_RETENTION_POLICY_ID: "synthetic-local-rehearsal", PILOT_RETENTION_DAYS: "1", PILOT_OBJECT_FORCE_PATH_STYLE: "true",
     })
-    const sign = (subject: string, roles: string[]) => new SignJWT({ tenant_id: input.tenant, roles }).setProtectedHeader({ alg: "RS256", kid })
+    const sign = (subject: string, roles: string[], scope: Record<string, string> = {}) => new SignJWT({ ...scope, tenant_id: input.tenant, roles }).setProtectedHeader({ alg: "RS256", kid })
       .setIssuer(issuer).setAudience("orphic-recovery").setSubject(subject).setIssuedAt().setExpirationTime("5m").sign(privateKey)
     const reader = await sign("recovery-reader", ["pilot:compute-read", "pilot:export", "pilot:agent-read", "pilot:package-write"])
     const reviewer = await sign("recovery-reviewer", ["pilot:review"])
@@ -134,6 +137,28 @@ async function seedProjectedReads(input: { tenant: string; jobId: string; packag
       assert.equal(response.headers.get("cache-control"), "no-store")
       witnesses.push({ sourceReadReceiptHash: sourceReadReceiptHash!, receiptHash: receiptHash!, surface, serviceId: process.env.PILOT_SERVICE_ID })
     }
+    // Retain a real alert declaration/sample and independently signed ACK, so
+    // recovery proves nonempty delivery/cursor history, not just four empty tables.
+    process.env.PILOT_SERVICE_ID = "pilot-api"
+    const manager = await sign("recovery-alert-manager", ["pilot:alerts-manage", "pilot:observation-retain"])
+    const rule = { contract: "pilot.alert-rule.v1", ruleId: "recovery-temperature", sourceId: "recovery-logger", metric: "temperature", unit: "Celsius", comparison: "ABOVE", threshold: 8,
+      maxAgeMs: 60_000, deliveryDeadlineMs: 60_000, maxAttempts: 3, backoffMs: 100, retentionMs: 60_000, controllerServiceId: "recovery-alert-controller", receiverServiceId: "recovery-alert-receiver", enabled: false }
+    const controller = await sign(rule.controllerServiceId, ["pilot:alerts-run", "pilot:alerts-ingest", "pilot:observation-read"], { client_id: rule.controllerServiceId, alert_rule: rule.ruleId })
+    const receiver = await sign(rule.receiverServiceId, ["pilot:alerts-ack"], { client_id: rule.receiverServiceId, alert_rule: rule.ruleId })
+    const call = async (token: string, body: Record<string, unknown>, observation = false) => {
+      const response = await (observation ? observationSurface : alertSurface)(new Request(`http://local.test/api/pilot/${observation ? "observations" : "alerts"}`, {
+        method: "POST", headers: { authorization: `Bearer ${token}`, "x-tenant-id": input.tenant, "content-type": "application/json" }, body: JSON.stringify(body),
+      }))
+      const value = await response.json(); assert.ok(response.ok, `Recovery alert seed failed: ${JSON.stringify(value)}`); return value
+    }
+    await call(manager, { operation: "configure", ruleId: rule.ruleId, expectedRevision: 0, rule })
+    rule.enabled = true
+    await call(manager, { operation: "configure", ruleId: rule.ruleId, expectedRevision: 1, rule })
+    const now = new Date().toISOString()
+    const saved = await call(manager, { observation: { contract: "pilot.telemetry-sample.v1", id: "recovery-alert-sample", tenantId: input.tenant, sourceId: rule.sourceId, sequence: 0, metric: rule.metric, unit: rule.unit, value: 9, observedAt: now, receivedAt: now, partial: false, conflictsWith: [] } }, true)
+    assert.equal((await call(controller, { operation: "ingest", ruleId: rule.ruleId, revision: 2, observation: { observationId: saved.observationId, observationDigest: saved.observationDigest } })).finding, "ALERT")
+    const lease = await call(controller, { operation: "claim", ruleId: rule.ruleId }); assert.equal(lease.claimed, true)
+    assert.equal((await call(receiver, { operation: "ack", ruleId: rule.ruleId, occurrenceId: lease.occurrenceId, attempt: lease.attempt, leaseToken: lease.leaseToken, messageDigest: lease.messageDigest })).acknowledged, true)
     return witnesses
   } finally {
     for (const name of Object.keys(process.env)) if (!(name in previous)) delete process.env[name]
@@ -278,6 +303,9 @@ async function main() {
     assert.equal(closedBefore.notificationClosure.closed, true); assert.equal(openBefore.notificationClosure.closed, false)
     const projectedReads = await seedProjectedReads({ tenant, jobId: sourceJob.id, packageId: productDraft.id, actionDigest: grant.action.actionDigest,
       apiUrl: runtimeConnection(sourceDb, "pilot_api"), reviewerUrl: runtimeConnection(sourceDb, "pilot_reviewer"), objectConfig })
+    const alertsBefore = await readAlertState(source, tenant)
+    assert.equal(alertsBefore.alert_rule_revision.length, 2); assert.equal(alertsBefore.alert_occurrence.length, 1)
+    assert.equal(alertsBefore.alert_delivery.length, 1); assert.equal(alertsBefore.alert_delivery[0]!.state, "ACKNOWLEDGED"); assert.equal(alertsBefore.alert_delivery_event.length, 2)
     const custodyBefore = await readAuditState(source, tenant)
     const chainsBefore = verifyRecoveryReadAuditChains(custodyBefore.reads, custodyBefore.audits, projectedReads)
     const sourceBoundary = await validateRestoreBoundary(source, boundarySql)
@@ -307,7 +335,7 @@ async function main() {
     const restoredBoundary = await validateRestoreBoundary(target, boundarySql)
     assert.deepEqual(restoredBoundary, sourceBoundary)
     assert.deepEqual((await target.pool.query("SELECT contract_id,contract_version,spec_digest FROM scale_runtime.transformation_contract ORDER BY contract_id,contract_version")).rows, sourceCatalog)
-    assert.equal(after.contracts, catalog.length); assert.ok(after.tables >= 35); assert.ok(after.auditRecords >= 1)
+    assert.equal(after.contracts, catalog.length); assert.equal(after.tables, SCALE_SCHEMA_TABLE_COUNT); assert.ok(after.auditRecords >= 1)
     const restoreConfig = { ...config, bucket: targetBucket }
     const imported = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
     const repeated = await importObjectSnapshot(client, restoreConfig, path.join(restore, "objects"))
@@ -322,6 +350,10 @@ async function main() {
     await assert.rejects(target.tenantJob("foreign-tenant", sourceJob.id), /tenant-bound compute job does not exist/)
     const restoredResult = await loadRetainedComputeResult(restoredJob, (objectKey) => restoredObjects.getJson(tenant, objectKey))
     assert.deepEqual(restoredResult, sourceResult)
+    const alertsAfter = await readAlertState(target, tenant)
+    assert.deepEqual(alertsAfter, alertsBefore, "Recovered alert cursor, revisions, lease history or ACK changed.")
+    const alertReferences = [...alertsAfter.alert_rule_revision.map(row => row.declaration), ...alertsAfter.alert_occurrence.map(row => row.observation_ref)]
+    for (const ref of retainedObservationReferences(alertReferences)) validateRetainedObservationEnvelope(await restoredObjects.getJson(tenant, ref.objectKey), tenant, ref)
     const custodyAfter = await readAuditState(target, tenant)
     assert.deepEqual(custodyAfter, custodyBefore); assert.ok(custodyAfter.reads.some((entry) => entry.receipt_hash === read.receiptHash))
     const chainsAfter = verifyRecoveryReadAuditChains(custodyAfter.reads, custodyAfter.audits, projectedReads)
@@ -349,7 +381,7 @@ async function main() {
     await assert.rejects(importObjectSnapshot(client, restoreConfig, path.join(restore, "objects")), /digest/i)
     fs.writeFileSync(firstFile, saved)
     const receipt = { contract: "pilot.local-recovery-rehearsal.v1", sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), sourceDirty: Boolean(execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim()),
-      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/verify-pilot-postgres-restore.sh", "scripts/local-database-cleanup.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/catalog.ts", "src/scaling/postgres.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "src/state/temporal-schema.ts", "src/state/temporal-draft.ts", "src/state/bitemporal.ts", "src/products/schema.ts", "src/products/delivery.ts", "src/products/package-custody.ts", "src/products/corrections.ts", "src/pilot/review-state-sql.ts", "src/governance/surface-schema.ts", "src/pilot/surface-read.ts", "src/pilot/read-policy.ts", "src/app/api/pilot/read/route.ts", "src/app/api/pilot/review/read/route.ts", "src/app/api/pilot/compute/route.ts", "src/app/api/pilot/packages/route.ts", "src/app/api/pilot/review/route.ts"]
+      implementationFiles: Object.fromEntries(["scripts/rehearse-local-recovery.ts", "scripts/verify-pilot-postgres-restore.sh", "scripts/local-database-cleanup.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/scaling/catalog.ts", "src/scaling/postgres.ts", "src/scaling/schema-inventory.ts", "src/pilot/alert-schema.ts", "src/pilot/alert-contract.ts", "src/pilot/alert-broker.ts", "src/app/api/pilot/alerts/route.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "src/state/temporal-schema.ts", "src/state/temporal-draft.ts", "src/state/bitemporal.ts", "src/products/schema.ts", "src/products/delivery.ts", "src/products/package-custody.ts", "src/products/corrections.ts", "src/pilot/review-state-sql.ts", "src/governance/surface-schema.ts", "src/pilot/surface-read.ts", "src/pilot/read-policy.ts", "src/app/api/pilot/read/route.ts", "src/app/api/pilot/review/read/route.ts", "src/app/api/pilot/compute/route.ts", "src/app/api/pilot/packages/route.ts", "src/app/api/pilot/review/route.ts"]
         .map((file) => [file, sha256(fs.readFileSync(file))])),
       generatedAt: new Date().toISOString(), result: "passed", schema: after, objectSnapshot: exported, objectRestore: imported,
       repeatedRestore: repeated, journalHeadPreserved: true, encryptedArchiveSha256: sha256(fs.readFileSync(encrypted)),
@@ -360,11 +392,12 @@ async function main() {
       projectedReadWitnesses: projectedReads,
       temporalHistoryRestored: true, previousKnowledgePreserved: true,
       packageMembershipRestored: true, revokedGrantDeniedAfterRestore: true, correctionAcknowledgementsRestored: true, independentCorrectionClosurePreserved: true,
+      alertStateRestored: { revisions: alertsAfter.alert_rule_revision.length, occurrences: alertsAfter.alert_occurrence.length, deliveryEvents: alertsAfter.alert_delivery_event.length, acknowledged: true, cursorAndFenceHistoryPreserved: true, retainedReferencesVerified: alertReferences.length, stateDigest: hashCanonical(alertsAfter) },
       generatedResourcesRemoved: true,
       syntheticImageBindings: true,
       syntheticReviewRecords: true,
       durationMs: Date.now() - started, productionQualified: false,
-      limitations: ["Synthetic quiescent catalog, isolated Node job, encrypted sources/results, temporal history, reviewed product custody, per-correction acknowledgements and signed in-process API/reviewer reads with actual PostgreSQL principals and local JWKS/object services. UI/export/object/MCP/dossier receipt projections are exercised; this is not a browser, compiled HTTP or graph-source fixture. Review records are synthetic protocol fixtures, not commercial approvals. This is not live R2, hosted IAM/bucket-lock proof, a production container topology, cross-region failure, PITR or operational RPO/RTO acceptance."] }
+      limitations: ["Synthetic quiescent catalog, isolated Node job, encrypted sources/results, temporal history, reviewed product custody, nonempty alert revisions/retained sample/fenced acknowledgement, per-correction acknowledgements and signed in-process API/reviewer reads with actual PostgreSQL principals and local JWKS/object services. UI/export/object/MCP/dossier receipt projections are exercised; this is not a browser, compiled HTTP or graph-source fixture. Review records are synthetic protocol fixtures, not commercial approvals. This is not live R2, hosted IAM/bucket-lock proof, a production container topology, cross-region failure, PITR or operational RPO/RTO acceptance."] }
     const output = path.resolve(process.argv[2] || path.join(work, "receipt.json"))
     // Publish a passing receipt only after successful resource cleanup below.
     publishReceipt = () => {
@@ -394,6 +427,16 @@ async function main() {
     else console.error(`Recovery scratch retained: ${work}`)
   }
   publishReceipt?.()
+}
+
+async function readAlertState(store: PostgresComputeStore, tenant: string) {
+  const tables = ["alert_rule_revision", "alert_occurrence", "alert_delivery", "alert_delivery_event"] as const
+  const result = {} as Record<typeof tables[number], Array<Record<string, unknown>>>
+  for (const table of tables) {
+    const rows = (await store.pool.query(`SELECT * FROM scale_runtime.${table} WHERE tenant_id=$1 ORDER BY to_jsonb(${table})::text`, [tenant])).rows
+    result[table] = JSON.parse(JSON.stringify(rows)) as Array<Record<string, unknown>>
+  }
+  return result
 }
 
 async function state(store: PostgresComputeStore) {

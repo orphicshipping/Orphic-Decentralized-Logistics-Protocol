@@ -1,5 +1,7 @@
 # Sequential local completion
 
+> Current overlay, 29 October: use the [generated inventory](CURRENT-CAPABILITY-INVENTORY.json) and [documentation implementation/gaps](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) for current source. Acquisition scheduling, two closed durable workflows and continuous local alerts are implemented with bounded scope. The [current completion increment](LOCAL-COMPLETION-2026-10-29.md) also registers three domain extensions and all 98 legacy semantic adapters. The counts, pending statements and receipts below retain their named historical checkpoints; they do not qualify current images or generic workflow/telemetry completion.
+
 Local completion precedes deployment work. Work on one implementation objective, resolve its failing checks, retain the evidence and then advance the queue. External credentials and commercial approvals are deferred. A local pass does not grant production or operational authority.
 
 The macro architecture remains retained observations → versioned transformations → governed jobs and results → evidence/state projections → the shared twin/workbench → exact-action review → outcomes and corrections. The ledger, intake and execution services retain their existing authority boundaries.
@@ -10,7 +12,7 @@ The [coupled materials/tooling/machinery model](COUPLED-MOLDING-OPERATING-MODEL.
 
 The final affected backend regression passed **172 tests with zero failures/skips**, including all 91 operational fixtures. Both new molding and existing resin compiled HTTP/PostgreSQL/encrypted-object tests passed, **2 tests with zero failures/skips**. The root build passed 376 tests plus TypeScript/Vite; backend types, lint, handoff inspection and host Next build passed. Both complete dependency audits reported zero vulnerabilities. [Exact source hashes, logs and scope](evidence/molding-readiness-v1/README.md) distinguish these overlapping checks from full-system/image or independent process qualification.
 
-Current source has **102 definitions / 103 bindings**, 99 Node methods, four enabled capability-job semantic profiles and 98 unresolved adapters. This method uses the existing operational submission path. No physical production, equipment movement, grade substitution, valuation, profitability or external action authority is established. The next release work must bind the current 103-binding source; older images, receipts and restore baselines below retain their original counts. Current immutable-image/recovery completion remains a local engineering task; no new external access is requested.
+That 28 October checkpoint had **102 definitions / 103 bindings**, 99 Node methods, four enabled capability-job semantic profiles and 98 unresolved adapters. This method uses the existing operational submission path. No physical production, equipment movement, grade substitution, valuation, profitability or external action authority is established. The next release work must bind the current 103-binding source; older images, receipts and restore baselines below retain their original counts. Current immutable-image/recovery completion remains a local engineering task; no new external access is requested.
 
 ## Resin shipment assessment — 28 October 2026
 

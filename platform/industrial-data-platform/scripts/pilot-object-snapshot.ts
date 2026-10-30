@@ -371,7 +371,7 @@ function normalizedMetadata(metadata: Record<string, string>, key: string): Reco
   return Object.fromEntries(Object.entries(result).sort(([left], [right]) => left.localeCompare(right)))
 }
 
-function restoreMetadata(entry: SnapshotEntry, config: SnapshotConfig): Record<string, string> {
+export function restoreMetadata(entry: SnapshotEntry, config: SnapshotConfig): Record<string, string> {
   return normalizedMetadata({
     ...entry.metadata,
     "snapshot-ciphertext-sha256": entry.ciphertextSha256,
@@ -380,7 +380,7 @@ function restoreMetadata(entry: SnapshotEntry, config: SnapshotConfig): Record<s
   }, entry.key)
 }
 
-function assertRestoredHead(
+export function assertRestoredHead(
   head: HeadObjectCommandOutput,
   entry: SnapshotEntry,
   config: SnapshotConfig,
@@ -438,8 +438,34 @@ function digest(bytes: Uint8Array): string {
 }
 
 async function main(): Promise<void> {
-  const [operation, directoryArg] = process.argv.slice(2)
-  if ((operation !== "export" && operation !== "import") || !directoryArg) throw new Error("Usage: pilot-object-snapshot.ts <export|import> DIRECTORY")
+  const [operation, directoryArg, ...extra] = process.argv.slice(2)
+  if (!directoryArg) throw new Error("An object snapshot directory is required.")
+  if (operation === "verify-compute-results" && extra.length === 2) {
+    const [{ verifyRestoredComputeResults }, { validateBackupManifest }, { loadObjectStoreConfig }] = await Promise.all([
+      import("./pilot-compute-result-evidence"), import("./pilot-backup-manifest"), import("../src/pilot/config"),
+    ])
+    const read = (file: string) => { requireRegularFile(file, "compute-result recovery input"); if (fs.statSync(file).size > 64 * 1024 * 1024) throw new Error("Compute-result recovery input exceeds its byte bound."); return fs.readFileSync(file) }
+    const manifestBytes = read(path.join(path.resolve(directoryArg), "manifest.json")), objectManifestSha256 = digest(manifestBytes)
+    const backup = validateBackupManifest(JSON.parse(read(path.resolve(extra[0])).toString("utf8")))
+    if (objectManifestSha256 !== backup.objects.manifestSha256) throw new Error("Compute-result evidence snapshot differs from the verified backup manifest.")
+    const report = await verifyRestoredComputeResults({ bindings: JSON.parse(read(path.resolve(extra[1])).toString("utf8")), succeededJobs: backup.quiescence.checkpoint.succeededJobs,
+      checkpointDigest: backup.quiescence.checkpointDigest, objectManifest: JSON.parse(manifestBytes.toString("utf8")), objectManifestSha256, config: loadObjectStoreConfig() })
+    console.log(JSON.stringify(report)); return
+  }
+  if (operation === "verify-alert-evidence" && extra.length === 3) {
+    const [{ verifyRestoredAlertEvidence }, { validateBackupManifest }, { loadObjectStoreConfig }] = await Promise.all([
+      import("./pilot-alert-evidence"), import("./pilot-backup-manifest"), import("../src/pilot/config"),
+    ])
+    const read = (file: string) => { requireRegularFile(file, "alert recovery input"); if (fs.statSync(file).size > 64 * 1024 * 1024) throw new Error("Alert recovery input exceeds its byte bound."); return fs.readFileSync(file) }
+    const manifestBytes = read(path.join(path.resolve(directoryArg), "manifest.json")), objectManifestSha256 = digest(manifestBytes)
+    const backup = validateBackupManifest(JSON.parse(read(path.resolve(extra[0])).toString("utf8")))
+    if (objectManifestSha256 !== backup.objects.manifestSha256) throw new Error("Alert evidence snapshot differs from the verified backup manifest.")
+    const report = await verifyRestoredAlertEvidence({ checkpoint: backup.quiescence.checkpoint, checkpointDigest: backup.quiescence.checkpointDigest,
+      restored: JSON.parse(read(path.resolve(extra[1])).toString("utf8")), references: JSON.parse(read(path.resolve(extra[2])).toString("utf8")),
+      objectManifest: JSON.parse(manifestBytes.toString("utf8")), objectManifestSha256, config: loadObjectStoreConfig() })
+    console.log(JSON.stringify(report)); return
+  }
+  if ((operation !== "export" && operation !== "import") || extra.length !== 0) throw new Error("Usage: pilot-object-snapshot.ts <export|import> DIRECTORY | verify-alert-evidence DIRECTORY BACKUP_MANIFEST RESTORED_ALERTS ALERT_REFERENCES | verify-compute-results DIRECTORY BACKUP_MANIFEST RESTORED_COMPUTE_BINDINGS")
   const config = objectConfig(process.env)
   const directory = path.resolve(directoryArg)
   const client = new S3Client({

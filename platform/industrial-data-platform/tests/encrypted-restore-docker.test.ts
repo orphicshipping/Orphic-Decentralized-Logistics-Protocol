@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../src/scaling/schema-inventory"
 import assert from "node:assert/strict"
 import { execFileSync, spawnSync } from "node:child_process"
 import { randomBytes, randomUUID } from "node:crypto"
@@ -10,7 +11,7 @@ import { CreateBucketCommand, DeleteBucketCommand, DeleteObjectsCommand, ListObj
 import { hashCanonical, sha256 } from "../src/foundation/canonical"
 import { Journal } from "../src/foundation/journal"
 import { PilotObjectStore } from "../src/pilot/object-store"
-import { computeResultObjectKey } from "../src/pilot/governed-compute"
+import { computeResultObjectKey, retainedComputeResultDigest } from "../src/pilot/governed-compute"
 import { calculateDockerFixtureCapacity, checkoutCurrentDockerRelease, currentBackupCheckpointSql, loadCurrentDockerRelease, loopbackObjectEndpoint, preflightDockerFixtureCapacity } from "./current-release-docker-fixture"
 import { scalingTransformationCatalog } from "../src/scaling/catalog"
 import { registerTransformation } from "../src/scaling/contracts"
@@ -24,7 +25,7 @@ const DOCKER_SOCKET = "unix:///var/run/docker.sock"
 const enabled = process.env.PILOT_ENCRYPTED_RESTORE_DOCKER === "true"
 const dockerEnvironment = { ...process.env }
 for (const key of ["DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH"]) delete dockerEnvironment[key]
-const BOUND_FILES = ["scripts/bind-restore-release.ts", "src/pilot/restore-release-custody.ts", "scripts/pilot-backup.sh", "scripts/pilot-compose.ts", "scripts/pilot-compose-common.sh", "src/pilot/release-lock-file.ts", "src/pilot/release-launch.ts", "src/pilot/release-inventory.ts", "src/pilot/release-image-map.ts", "src/pilot/release-source.ts", "src/pilot/release-readiness.ts", "src/pilot/local-docker.ts", "tests/current-release-docker-fixture.ts", "scripts/pilot-restore-rehearsal.sh", "scripts/verify-pilot-postgres-restore.sh", "scripts/pilot-backup-manifest.ts", "scripts/pilot-recovery-receipt.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/foundation/canonical.ts", "src/scaling/catalog.ts", "src/scaling/postgres.ts", "src/scaling/attempt-schema.ts", "src/scaling/attempt-history.ts", "src/governance/surface-schema.ts", "src/governance/observation-read-schema.ts", "src/governance/read-denial-schema.ts", "src/pilot/review-state-sql.ts", "src/products/schema.ts", "src/state/temporal-schema.ts", "tests/encrypted-restore-gate.test.ts", "tests/encrypted-restore-docker.test.ts"]
+const BOUND_FILES = ["scripts/pilot-compute-result-evidence.ts", "src/pilot/compute-result-recovery.ts", "src/pilot/object-store.ts", "src/pilot/governed-compute.ts", "scripts/pilot-alert-evidence.ts", "src/pilot/alert-evidence-recovery.ts", "src/pilot/alert-recovery.ts", "tests/alert-recovery.test.ts", "scripts/bind-restore-release.ts", "src/pilot/restore-release-custody.ts", "scripts/pilot-backup.sh", "scripts/pilot-compose.ts", "scripts/pilot-compose-common.sh", "src/pilot/release-lock-file.ts", "src/pilot/release-launch.ts", "src/pilot/release-inventory.ts", "src/pilot/release-image-map.ts", "src/pilot/release-source.ts", "src/pilot/release-readiness.ts", "src/pilot/local-docker.ts", "tests/current-release-docker-fixture.ts", "scripts/pilot-restore-rehearsal.sh", "scripts/verify-pilot-postgres-restore.sh", "scripts/pilot-backup-manifest.ts", "scripts/pilot-recovery-receipt.ts", "scripts/pilot-crypt.ts", "scripts/pilot-object-snapshot.ts", "scripts/pilot-journal-snapshot.ts", "src/foundation/canonical.ts", "src/scaling/catalog.ts", "src/scaling/postgres.ts", "src/scaling/schema-inventory.ts", "src/pilot/alert-schema.ts", "src/scaling/attempt-schema.ts", "src/scaling/attempt-history.ts", "src/governance/surface-schema.ts", "src/governance/observation-read-schema.ts", "src/governance/read-denial-schema.ts", "src/pilot/review-state-sql.ts", "src/products/schema.ts", "src/state/temporal-schema.ts", "tests/encrypted-restore-gate.test.ts", "tests/encrypted-restore-docker.test.ts"]
 
 function docker(args: string[], input?: string | Buffer): string {
   return execFileSync("docker", ["--host", DOCKER_SOCKET, ...args], { env: dockerEnvironment, input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], maxBuffer: 16 * 1024 * 1024 })
@@ -122,7 +123,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
   const mirror = checkoutCurrentDockerRelease(release, path.join(work, "project")), project = `restore-fixture-${nonce}`
   const network = `${prefix}-net`, sourceContainer = `${prefix}-source`, objectContainer = `${prefix}-objects`
   const sourceBucket = `restore-source-${nonce}`, targetBucket = `restore-target-${nonce}`
-  const accessKeyId = `synthetic-${nonce}`, secretAccessKey = randomBytes(32).toString("hex"), encryptionKey = randomBytes(32)
+  const accessKeyId = `synthetic-${nonce}`, secretAccessKey = randomBytes(32).toString("hex"), encryptionKey = randomBytes(32), backupEncryptionKey = randomBytes(32)
   const createdContainers: string[] = [], createdBuckets: string[] = [], outcomes: Record<string, unknown>[] = []
   const implementationFiles = Object.fromEntries(BOUND_FILES.map((file) => [file, sha256(fs.readFileSync(path.join(repo, file)))]))
   let client: S3Client | null = null, networkCreated = false, projectPrepared = false, objectConnected = false, passed = false
@@ -145,8 +146,12 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     // loopback socket published for host SDKs. The real restore script creates
     // its PostgreSQL server on a separate internal network with no host ports.
     docker(["network", "create", network]); networkCreated = true
-    docker(["run", "--detach", "--rm", "--name", sourceContainer, "--network", network, "--env", "POSTGRES_HOST_AUTH_METHOD=trust", "--tmpfs", "/var/lib/postgresql", POSTGRES_IMAGE,
+    docker(["run", "--detach", "--rm", "--name", sourceContainer, "--network", network, "--env", "POSTGRES_HOST_AUTH_METHOD=trust", "--mount", "type=tmpfs,destination=/var/lib/postgresql/data", POSTGRES_IMAGE,
       "postgres", "-c", "autovacuum=off", "-c", "checkpoint_timeout=1h"]); createdContainers.push(sourceContainer)
+    const sourceStorage = JSON.parse(docker(["inspect", sourceContainer]))[0] as { Config: { Env: string[] }; HostConfig: { Mounts: { Type: string; Target: string }[] }; Mounts: { Type: string }[] }
+    assert.equal(sourceStorage.Config.Env.find(value => value.startsWith("PGDATA=")), "PGDATA=/var/lib/postgresql/data")
+    assert.deepEqual(sourceStorage.HostConfig.Mounts.filter(mount => mount.Target === "/var/lib/postgresql/data").map(mount => mount.Type), ["tmpfs"], "Owned PostgreSQL data must use the exact tmpfs mount.")
+    assert.equal(sourceStorage.Mounts.some(mount => mount.Type === "volume"), false, "Owned PostgreSQL must not create anonymous data volumes.")
     let ready = false
     for (let attempt = 0; attempt < 100; attempt++) {
       try { docker(["exec", sourceContainer, "pg_isready", "--host", "127.0.0.1", "--username", "postgres"]); ready = true; break } catch { await delay(100) }
@@ -191,7 +196,8 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     // This is a retained completed-job fixture, not a claim that a worker ran.
     const completed = catalog.find(spec => spec.runtime === "node")!, jobId = `recovery-job-${nonce}`
     const retainedResult = { jobId, contractId: completed.id, contractVersion: completed.version, imageDigest: NODE_IMAGE, admission: "UNADMITTED", value: retainedValue }
-    const resultDigest = hashCanonical(retainedResult), resultKey = computeResultObjectKey(jobId, resultDigest)
+    // Result custody binds the retained canonical JSON bytes, including its newline.
+    const resultDigest = retainedComputeResultDigest(retainedResult), resultKey = computeResultObjectKey(jobId, resultDigest)
     assert.equal((await objects.putJson(tenant, resultKey, retainedResult)).digest, resultDigest)
     sourceSql(`INSERT INTO scale_runtime.compute_job(id,tenant_id,contract_id,contract_version,idempotency_key,input_digest,parameter_digest,input_observation_ids,payload,payload_bytes,state,attempt,max_attempts,available_at,created_at,updated_at)
       VALUES(${literal(jobId)},${literal(tenant)},${literal(completed.id)},${literal(completed.version)},'synthetic-recovery',${literal("a".repeat(64))},${literal("b".repeat(64))},ARRAY['recovery-synthetic-input'],'{"synthetic":true}'::jsonb,18,'queued',0,1,${literal(auditAt)},${literal(auditAt)},${literal(auditAt)});
@@ -207,7 +213,8 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     fs.writeFileSync(path.join(deployment, "compose.images.yml"), renderReleaseOverlay(release.lock.images), { mode: 0o600 })
     fs.copyFileSync(path.join(deployment, ".env.pilot.example"), path.join(deployment, ".env.pilot"))
     fs.chmodSync(path.join(deployment, ".env.pilot"), 0o600)
-    fs.writeFileSync(path.join(deployment, "secrets/backup_encryption_key"), `${encryptionKey.toString("base64")}\n`, { mode: 0o600 })
+    fs.writeFileSync(path.join(deployment, "secrets/backup_encryption_key"), `${backupEncryptionKey.toString("base64")}\n`, { mode: 0o600 })
+    fs.writeFileSync(path.join(deployment, "secrets/object_encryption_key"), `${encryptionKey.toString("base64")}\n`, { mode: 0o600 })
     fs.writeFileSync(path.join(deployment, "secrets/restore_object_access_key"), accessKeyId, { mode: 0o600 })
     fs.writeFileSync(path.join(deployment, "secrets/restore_object_secret_key"), secretAccessKey, { mode: 0o600 })
     // Generated configuration stays ignored; every tracked source/configuration
@@ -228,7 +235,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       dumpSource()
       sourceSql("CHECKPOINT;")
       const checkpoints = [JSON.parse(sourceSql(checkpointSql))]
-      assert.equal(checkpoints[0].contract, "pilot.backup-checkpoint.v4")
+      assert.equal(checkpoints[0].contract, "pilot.backup-checkpoint.v5")
       assert.equal(checkpoints[0].schemaVersion, SCALE_SCHEMA_VERSION)
       assert.equal(checkpoints[0].succeededJobs, 1); assert.equal(checkpoints[0].attemptEventCount, 2)
       fs.writeFileSync(path.join(root, "postgres.dump"), dumpSource())
@@ -247,7 +254,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       fs.writeFileSync(path.join(root, "backup-manifest.json"), JSON.stringify(manifest))
       const tar = path.join(work, `${label}.tar`), encrypted = `${tar}.enc`
       execFileSync("tar", ["-C", root, "-cf", tar, "backup-manifest.json", "postgres.dump", "objects", "journal"])
-      await encrypt(tar, encrypted, encryptionKey)
+      await encrypt(tar, encrypted, backupEncryptionKey)
       return encrypted
     }
     const runRestore = (backup: string) => spawnSync("bash", [path.join(mirror, "scripts/pilot-restore-rehearsal.sh"), backup], {
@@ -271,11 +278,33 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       assert.equal(receipt.databaseValidation.apiReviewerAclPreflight, "passed"); assert.equal(receipt.databaseValidation.metricsAclPreflight, "passed")
       assert.equal(receipt.objectFiles, 2); assert.equal(receipt.journalEntries, 1)
       assert.equal(receipt.computeResults, 1); assert.equal(receipt.computeResultObjectsVerified, true)
-      assert.equal(receipt.postgresTables, 35, "The current schema has exactly 35 retained tables.")
+      assert.equal(receipt.computeRecovery.contract, "pilot.compute-result-recovery.v1")
+      assert.equal(receipt.computeRecovery.recoveryBucket, targetBucket)
+      assert.equal(receipt.computeRecovery.checkpointDigest, receipt.checkpointDigest)
+      assert.equal(receipt.computeRecovery.objectManifestSha256, receipt.objectManifestSha256)
+      assert.deepEqual(receipt.computeRecovery.bindings, [{ tenantId: tenant, jobId, outputDigest: resultDigest,
+        contractId: completed.id, contractVersion: completed.version, payloadDigest: hashCanonical({ synthetic: true }) }])
+      assert.equal(receipt.computeRecovery.objects.length, 1)
+      assert.equal(receipt.computeRecovery.objects[0].authenticatedDecryption, true)
+      assert.equal(receipt.computeRecovery.objects[0].objectKey, resultKey)
+      assert.equal(receipt.postgresTables, SCALE_SCHEMA_TABLE_COUNT, "The restored schema must contain every exact current table.")
       const recovered = new PilotObjectStore({ ...config, provider: "r2", bucket: targetBucket, encryptionKey, kmsKeyId: null })
       assert.deepEqual(await recovered.getJson(tenant, "observations/synthetic.json"), retainedValue)
       assert.deepEqual(await recovered.getJson(tenant, resultKey), retainedResult)
       outcomes.push({ case: "valid", result: "passed", receipt })
+    })
+    await t.test("authenticated archive refuses an incorrect object decryption key before publishing a receipt", async () => {
+      const objectKeyFile = path.join(deployment, "secrets/object_encryption_key")
+      fs.writeFileSync(objectKeyFile, `${randomBytes(32).toString("base64")}\n`, { mode: 0o600 })
+      try {
+        const restored = runRestore(await archive("wrong-object-decryption-key"))
+        assert.notEqual(restored.status, 0, "A readable backup with unreadable retained results must not pass recovery.")
+        assert.match(restored.stderr, /authenticated decryption|compute.*result/i)
+        assert.equal(restored.stdout.trim(), "", "Unreadable results must not produce a passing restore receipt.")
+        outcomes.push({ case: "wrong-object-decryption-key", result: "refused-before-receipt" })
+      } finally {
+        fs.writeFileSync(objectKeyFile, `${encryptionKey.toString("base64")}\n`, { mode: 0o600 })
+      }
     })
     const native = catalog.find((spec) => spec.id === "projection.corridor-delay.julia")!
     const nativeInsert = `INSERT INTO scale_runtime.transformation_contract(contract_id,contract_version,spec_digest,spec,runtime,deterministic,cacheable,max_concurrency) VALUES(${literal(native.id)},${literal(native.version)},${literal(native.specDigest)},${literal(JSON.stringify(native))}::jsonb,${literal(native.runtime)},${native.deterministic},${native.cacheable},${native.resources.maxConcurrency})`
@@ -299,7 +328,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     })
     assert.equal(docker(["ps", "--all", "--filter", "name=^/idp-pilot-restore-pg-", "--format", "{{.Names}}"]).trim(), beforeRestores)
     assert.equal(fs.readdirSync(path.join(mirror, "deploy/pilot/backups")).length, 0)
-    assert.equal(outcomes.length, 8, "Every required success/refusal witness must exist before evidence publication.")
+    assert.equal(outcomes.length, 9, "Every required success/refusal witness must exist before evidence publication.")
     release.validate()
     passed = true
   } finally {
@@ -326,7 +355,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       } catch (error) { cleanupErrors.push(error) }
       try { compose("down", "--volumes", "--remove-orphans") } catch (error) { cleanupErrors.push(error) }
     }
-    for (const container of createdContainers.reverse()) { try { docker(["rm", "--force", container]) } catch (error) { cleanupErrors.push(error) } }
+    for (const container of createdContainers.reverse()) { try { docker(["rm", "--force", "--volumes", container]) } catch (error) { cleanupErrors.push(error) } }
     if (networkCreated) { try { docker(["network", "rm", network]) } catch (error) { cleanupErrors.push(error) } }
     try { fs.rmSync(work, { recursive: true, force: true }) } catch (error) { cleanupErrors.push(error) }
     if (cleanupErrors.length) throw new AggregateError(cleanupErrors, "Isolated encrypted restore fixture cleanup failed; no evidence was published.")

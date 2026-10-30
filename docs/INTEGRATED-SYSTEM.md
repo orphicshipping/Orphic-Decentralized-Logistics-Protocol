@@ -1,5 +1,7 @@
 # Orphic integrated real-time system
 
+> Component clarification, 29 October: the geographic renderer is read-only. The integrated control panel can submit exact compute/review/workflow requests; server-side roles and existing services remain the authority. See [current operating map](CURRENT-STATE.md).
+
 This repository now preserves both original Git histories and mounts the governed Industrial Data Platform at `platform/industrial-data-platform`. The root application is the read-only system twin and control panel. The mounted platform remains the evidence, computation, storage, review, and delivery boundary.
 
 ```mermaid

@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   // Host verification uses installed dependencies. Container builds retain the
   // default standalone dependency bundle required by the existing Dockerfile.
   output: hostBuild ? undefined : "standalone",
+  // App images contain the backend build context. Host acceptance/benchmark
+  // tools import the outer repository and stay in the separate full tsc gate.
+  // This config still checks every application source and the bundle producer.
+  typescript: { tsconfigPath: "tsconfig.app.json" },
   outputFileTracingIncludes: {
     "/api/pilot/instruments": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl", "./julia/covariance/**/*"],
     "/api/pilot/replay": ["./src/**/*", "./python/stac_observation.py", "./rust/spatial-index/src/main.rs", "./julia/corridor_delay.jl", "./julia/covariance/**/*"],

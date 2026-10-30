@@ -1,0 +1,2699 @@
+{
+  "contract": "orphic.source-capability-inventory.v1",
+  "scope": "SOURCE_DECLARATIONS_NOT_EXECUTION_OR_RELEASE_QUALIFICATION",
+  "authority": false,
+  "sourceOwners": [
+    {
+      "path": "platform/industrial-data-platform/src/capabilities/catalog.ts",
+      "sha256": "670253d83cb2fe70d31297db778e7baf381c3f84e56bb47fae4eaba33612b028"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/capabilities/profiles.ts",
+      "sha256": "0019efde75bf6fce5ac0471ac5315a111c6467c611eb5837517bd5a2399c7a30"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/capabilities/documented-profiles.ts",
+      "sha256": "05c244017de2641e0dc39d6d5b722636eed88c5b13e9f54a5215722e67988fe4"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/catalog.ts",
+      "sha256": "7438ace939aae655786f204a47511c14ccef875a7826ccb8752f19fc4692c80c"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/economic-source.ts",
+      "sha256": "a43ab5b6b33d2f25b11c8f5d21a65f49ee8515b64fa30832fae8e987d64c3d50"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/operations-compute.ts",
+      "sha256": "49da93ec9d80ed529e758d4874b40d64afbc8daf2a3c4c0259157a6437ef6fa4"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/pilot/release-image-map.ts",
+      "sha256": "8730b9cbc8601a8a190c23d91de6201d4bbd4399cb13df9916372f874aa69f19"
+    },
+    {
+      "path": "platform/industrial-data-platform/src/scaling/postgres.ts",
+      "sha256": "b061717836682c5b3efc90b4d8244af0cf80ecf629ec7748b73c2085e262b79d"
+    }
+  ],
+  "counts": {
+    "definitions": 117,
+    "implementationBindings": 118,
+    "semanticProfiles": 117,
+    "unresolvedSemanticProfiles": 0,
+    "byRuntime": {
+      "node": 114,
+      "python": 1,
+      "rust": 1,
+      "julia": 2
+    },
+    "byBundle": {
+      "acquisition": 7,
+      "spatial-foundation": 13,
+      "analysis": 36,
+      "simulation-design": 15,
+      "logistics": 33,
+      "presentation": 3,
+      "shared-infrastructure": 10
+    }
+  },
+  "releaseRequirements": {
+    "schemaVersion": "0014",
+    "imageRoles": [
+      "app",
+      "node",
+      "python",
+      "rust",
+      "julia",
+      "twin",
+      "gateway",
+      "object",
+      "metrics",
+      "postgres",
+      "redis"
+    ],
+    "serviceBindings": {
+      "app": "app",
+      "reviewer": "app",
+      "worker-node": "node",
+      "kernel-node": "node",
+      "worker-python": "node",
+      "kernel-python": "python",
+      "worker-rust": "node",
+      "kernel-rust": "rust",
+      "worker-julia": "node",
+      "kernel-julia": "julia",
+      "twin": "twin",
+      "twin-auth": "gateway",
+      "outbox": "node",
+      "install": "node",
+      "workflow-controller": "node",
+      "acquisition-controller": "node",
+      "minio-init": "node",
+      "kernel-socket-init": "node",
+      "journal-init": "node",
+      "object-backup": "node",
+      "journal-backup": "node",
+      "object-restore": "node",
+      "r2-verify": "node",
+      "minio": "object",
+      "prometheus": "metrics",
+      "postgres": "postgres",
+      "postgres-role-reconcile": "postgres",
+      "twin-auth-session": "redis"
+    },
+    "qualification": "SEPARATE_EXECUTION_EVIDENCE_REQUIRED"
+  },
+  "definitions": [
+    {
+      "id": "acquisition.checkpoint-transition",
+      "version": "acquisition.checkpoint-transition.v1",
+      "bundle": "acquisition",
+      "inputSchema": "acquisition.checkpoint-transition.request.v1",
+      "outputSchema": "acquisition.checkpoint-transition.receipt.v1",
+      "definitionDigest": "74eebf312d6383b1f33fa2b537df7c9c23014389f61823a1706de3aeecb1049a",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "acquisition.extract-noaa",
+      "version": "acquisition.extract-noaa.v1",
+      "bundle": "acquisition",
+      "inputSchema": "acquisition.extract-noaa.request.v1",
+      "outputSchema": "acquisition.extract-noaa.receipt.v1",
+      "definitionDigest": "d78a5f59be86b905c82f5f6dd1e9b4bd04603b685a85fc2f14d40434e89f301e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "acquisition.extract-usgs",
+      "version": "acquisition.extract-usgs.v1",
+      "bundle": "acquisition",
+      "inputSchema": "acquisition.extract-usgs.request.v1",
+      "outputSchema": "acquisition.extract-usgs.receipt.v1",
+      "definitionDigest": "6c4bd3b5a90cc6a0c6baa113c26bcc67c92a1fdebf958cd32c672e49b88b1748",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "acquisition.instrument-batch",
+      "version": "acquisition.instrument-batch.v1",
+      "bundle": "acquisition",
+      "inputSchema": "acquisition.instrument-batch.request.v1",
+      "outputSchema": "acquisition.instrument-batch.receipt.v1",
+      "definitionDigest": "ba594de24007e46f1cdddfd7106f9b8b9d020be561f043c18d81477614d95aa6",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "acquisition.intent-match",
+      "version": "acquisition.intent-match.v1",
+      "bundle": "acquisition",
+      "inputSchema": "acquisition.intent-match.request.v1",
+      "outputSchema": "acquisition.intent-match.receipt.v1",
+      "definitionDigest": "fd35b90e2cd06edb1b8e61bccf85aea349d337c8de794ff07cdc40b65bf5d565",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "acquisition.plan-assess",
+      "version": "acquisition.plan-assess.v1",
+      "bundle": "acquisition",
+      "inputSchema": "acquisition.plan-assess.request.v1",
+      "outputSchema": "acquisition.plan-assess.receipt.v1",
+      "definitionDigest": "d428c38f38be28fa6c32ec0155b3f4c5058cbfdc32bd61f2a019da3fcc191fe3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "acquisition.stac-normalize",
+      "version": "1.0.0",
+      "bundle": "acquisition",
+      "inputSchema": "stac.feature.v1",
+      "outputSchema": "decision.observation.v2",
+      "definitionDigest": "d9fb9ad2fe722a910ef8b3e01023712c300371df2a40c93a3cfdf7a649e18372",
+      "submission": "STAC_METADATA_RETENTION_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "booking.intent-check",
+      "version": "booking.intent-check.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.booking-handoff.request.v1",
+      "outputSchema": "logistics.booking-handoff.receipt.v1",
+      "definitionDigest": "88160cd352d768ec3d427cad4947db680f4173a7aaf2e8f1319cedd719d93563",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "carrier.safer-extract",
+      "version": "carrier.safer-extract.v1",
+      "bundle": "logistics",
+      "inputSchema": "carrier.safer-extract.request.v1",
+      "outputSchema": "carrier.safer-extract.receipt.v1",
+      "definitionDigest": "73b8a0d4b8fbac2ca5c6a955176fa1c62c6ebe91c1bbd728e7104a076a23d5ad",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "control.lyapunov-verdict",
+      "version": "1.0.0",
+      "bundle": "simulation-design",
+      "inputSchema": "control.lyapunov-verdict.request.v1",
+      "outputSchema": "control.lyapunov-verdict.receipt.v1",
+      "definitionDigest": "a22b046556ef97a590f6c67a4eca1d9681601e46a814561072060d1404ddb9a8",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "cost.volume-breakpoint",
+      "version": "cost.volume-breakpoint.v1",
+      "bundle": "logistics",
+      "inputSchema": "cost.volume-breakpoint.request.v1",
+      "outputSchema": "cost.volume-breakpoint.v1",
+      "definitionDigest": "b55618acf86bbdcdd763f55ed203f6b9521de212de5ccee30731d50196624370",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "decision.explain-additive",
+      "version": "decision.explain-additive.v1",
+      "bundle": "presentation",
+      "inputSchema": "governed-decision-explanation.request.v1",
+      "outputSchema": "governed-decision-explanation.receipt.v1",
+      "definitionDigest": "6fdc267a6f425f8f5f202ce5e99238d3fefe6bf0ade52bda8f3c9d5da563d2f2",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "decision.settlement-capture",
+      "version": "decision.settlement-capture.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "decision.operational-settlement.capture-request.v1",
+      "outputSchema": "decision.operational-settlement.v1",
+      "definitionDigest": "eb6863080e8f1046264e70bb0e124a7cac085969a5f367dfd9466b45844afa63",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "environmental.corridor-exposure",
+      "version": "environmental.corridor-exposure.v1",
+      "bundle": "analysis",
+      "inputSchema": "environmental.corridor-exposure.request.v1",
+      "outputSchema": "environmental.corridor-exposure.receipt.v1",
+      "definitionDigest": "3dfec03038ec82353882dbfde4b1f925d7012046f6d94a7b739f3af6f0ace7f3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "estimation.linear-fit",
+      "version": "estimation.linear-fit.v1",
+      "bundle": "analysis",
+      "inputSchema": "estimation.linear-fit.request.v1",
+      "outputSchema": "estimation.linear-fit.receipt.v1",
+      "definitionDigest": "248064e3f94330fc33cd8142aa8be617191451506d1bf732fc29af7e00358e62",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "estimation.linear-gaussian",
+      "version": "estimation.linear-gaussian.v1",
+      "bundle": "analysis",
+      "inputSchema": "estimation.linear-gaussian.request.v1",
+      "outputSchema": "estimation.linear-gaussian.receipt.v1",
+      "definitionDigest": "622d7a53dc3479f64dcb4d924e46f1849f81c10f4248514feb27dc5568861caa",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "estimation.observability",
+      "version": "estimation.observability.v1",
+      "bundle": "analysis",
+      "inputSchema": "estimation.observability.request.v1",
+      "outputSchema": "estimation.observability.receipt.v1",
+      "definitionDigest": "7763a52acb30866966766572292bc94b72f6e5869acb850dae6a3c98a1823feb",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "estimation.residual-replay",
+      "version": "estimation.residual-replay.v1",
+      "bundle": "analysis",
+      "inputSchema": "estimation.residual-replay.request.v1",
+      "outputSchema": "estimation.residual-replay.receipt.v1",
+      "definitionDigest": "530c3c6cc2efe39143e46f9cba1d5be91325650ab6d7be377e5bb352357bde4d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "evidence.correction-impact",
+      "version": "evidence.correction-impact.v1",
+      "bundle": "analysis",
+      "inputSchema": "evidence.correction-impact.request.v1",
+      "outputSchema": "evidence.correction-impact.receipt.v1",
+      "definitionDigest": "514cb345974a558b5d14a0de6d14313fdb118483c5edf46c74063a732e96f8c0",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "evidence.source-corroboration",
+      "version": "evidence.source-corroboration.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "evidence.source-corroboration.request.v1",
+      "outputSchema": "evidence.source-corroboration.receipt.v1",
+      "definitionDigest": "09ea118a9a8580935f7d885c79fa4ef7dbee599b3a941b46ff32a40aad393c78",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "exchange.inspect-artifact",
+      "version": "exchange.inspect-artifact.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "exchange.inspect-artifact.request.v1",
+      "outputSchema": "exchange.inspect-artifact.receipt.v1",
+      "definitionDigest": "0eef25984208cb2ac475e595154afa3027fd3eb5a3c302c822a914db7b8ff02b",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "exchange.map-measurement",
+      "version": "exchange.map-measurement.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "exchange.map-measurement.request.v1",
+      "outputSchema": "exchange.map-measurement.receipt.v1",
+      "definitionDigest": "50869066db66413df47469ffa3d1996d6381feed1a615fd8e391ea614f19bd14",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "facility.bim-disposition",
+      "version": "1.0.0",
+      "bundle": "simulation-design",
+      "inputSchema": "facility.bim-disposition.request.v1",
+      "outputSchema": "facility.bim-disposition.receipt.v1",
+      "definitionDigest": "e4a64398a35490c2311c9c6bef4da0dd4a5172e6352f80d2a6c76119047c14e0",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "facility.obj-profile",
+      "version": "facility.obj-profile.v1",
+      "bundle": "presentation",
+      "inputSchema": "facility.obj-profile.request.v1",
+      "outputSchema": "facility.obj-profile.receipt.v1",
+      "definitionDigest": "8944a77b014c64f315cc08be215c39bb0c6e99e5438e488810b48943c40cf631",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "facility.render-brief",
+      "version": "facility.render-brief.v1",
+      "bundle": "presentation",
+      "inputSchema": "facility.render-brief.request.v1",
+      "outputSchema": "facility.render-brief.receipt.v1",
+      "definitionDigest": "79640eb621f0f3b761df0e1b669ee7e4d72d7c949d85875e8717ea06500ddca5",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "fleet.cooperative-allocation",
+      "version": "fleet.cooperative-allocation.v1",
+      "bundle": "logistics",
+      "inputSchema": "fleet.cooperative-allocation.request.v1",
+      "outputSchema": "fleet.cooperative-allocation.receipt.v1",
+      "definitionDigest": "b927ab8bfdebaa0bbf3059af22ac973984fe329e34bb301164ce40a6440a6431",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "fleet.dispatch-feasibility",
+      "version": "fleet.dispatch-feasibility.v1",
+      "bundle": "logistics",
+      "inputSchema": "fleet.dispatch.request.v1",
+      "outputSchema": "fleet.dispatch.receipt.v1",
+      "definitionDigest": "ecb0072871152f197ee6f04ad878ff75e50cee79ab67bd357f00d8de8d3080ff",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "fleet.separation-assessment",
+      "version": "fleet.separation-assessment.v1",
+      "bundle": "logistics",
+      "inputSchema": "fleet.separation-assessment.request.v1",
+      "outputSchema": "fleet.separation-assessment.receipt.v1",
+      "definitionDigest": "1ebc6ae4a21abd04068bf0658efdc6688775cdba8d104ac2e9fe289a50a0919c",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.circle-tangent",
+      "version": "geometry.circle-tangent.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "geometry.circle-tangent.request.v1",
+      "outputSchema": "geometry.circle-tangent.receipt.v1",
+      "definitionDigest": "b48b195d83bf6a950b53fb7ea5681318776a66c03799a6659d44a92fea66eafb",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.curvature-transfer",
+      "version": "geometry.curvature-transfer.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "geometry.curvature-transfer.request.v1",
+      "outputSchema": "geometry.curvature-transfer.receipt.v1",
+      "definitionDigest": "80681732b7417d349e7534135812845967830bde2dce0b6bab5001fe2e3b0487",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.flat-torus",
+      "version": "geometry.flat-torus.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "geometry.flat-torus.request.v1",
+      "outputSchema": "geometry.flat-torus.receipt.v1",
+      "definitionDigest": "95c2622d182119e12472c0b984be9c3e7cff791b0fb17d71f62be49ba10d00ef",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.mesh-differential",
+      "version": "geometry.mesh-differential.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "geometry.mesh-differential.request.v1",
+      "outputSchema": "geometry.mesh-differential.receipt.v1",
+      "definitionDigest": "139058a69fd75ef590b785b82f42ca976dae3e7b5e4706847555981f593933a7",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.mesh-edge-path",
+      "version": "geometry.mesh-edge-path.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "geometry.mesh-edge-path.request.v1",
+      "outputSchema": "geometry.mesh-edge-path.receipt.v1",
+      "definitionDigest": "7f65217328a1d89f8a6b7c115e136dea1ca84b33bf8f919efcd07d6d7b9d314d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.spd-affine-invariant",
+      "version": "geometry.spd-affine-invariant.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "geometry.spd-affine-invariant.request.v1",
+      "outputSchema": "geometry.spd-affine-invariant.receipt.v1",
+      "definitionDigest": "afcbfe47be15748689a3dc2240ce7d6098f078757342814ddc6961812f0050c9",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.sphere-geodesic",
+      "version": "geometry.sphere-geodesic.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "geometry.sphere-geodesic.request.v1",
+      "outputSchema": "geometry.sphere-geodesic.receipt.v1",
+      "definitionDigest": "b2e4f3dce118a4bbf6498da6f7054a7dc14cc108953d3eb6ab4eea0c9724afa3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "geometry.square-tile-flow",
+      "version": "geometry.square-tile-flow.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "geometry.square-tile-flow.request.v1",
+      "outputSchema": "geometry.square-tile-flow.receipt.v1",
+      "definitionDigest": "8bca8968dc03afaa8fc31a6ed142462d53204ef4c879e7d8b46eb457bf9cde42",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "graph.import-graphify",
+      "version": "graph.import-graphify.v1",
+      "bundle": "analysis",
+      "inputSchema": "graphify.import.request.v1",
+      "outputSchema": "graphify.import.receipt.v1",
+      "definitionDigest": "78722140d997bf1cd7100122acaf16ef14b9832552dd3d6fccae8de63a095b2a",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "graph.kernel-eligibility",
+      "version": "graph.kernel-eligibility.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "governed-kernel-eligibility.request.v1",
+      "outputSchema": "governed-kernel-eligibility.v1",
+      "definitionDigest": "5ec96cd24ac0b318aae82049ff4b7d1768c37f0bfcf34c99998b41847984d0c4",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "graph.retrieve-bounded",
+      "version": "graph.retrieve-bounded.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "governed-system-graph.retrieval-request.v1",
+      "outputSchema": "governed-system-graph.retrieval.v1",
+      "definitionDigest": "0a447fdc2bcb63bbb58e258c9baca15313e3ed2be4dd687258f64cc0cc0806fa",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "imagery.qualify-candidates",
+      "version": "imagery.qualify-candidates.v1",
+      "bundle": "logistics",
+      "inputSchema": "imagery.qualification.request.v1",
+      "outputSchema": "imagery.qualification.receipt.v1",
+      "definitionDigest": "25b82b105dae26ed4eb1c7aded5af71650fcdcc8f21e9bbf9ec6ff865a0ceaae",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "industrial.recorded-machine",
+      "version": "industrial.recorded-machine.v1",
+      "bundle": "analysis",
+      "inputSchema": "industrial.recorded-machine.request.v1",
+      "outputSchema": "industrial.recorded-machine.receipt.v1",
+      "definitionDigest": "a35e99b1f8371c337af9e185db5edbe05f89dfaee62c75070c15a75ee2519b23",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "industrial.segmented-ewma",
+      "version": "industrial.segmented-ewma.v1",
+      "bundle": "analysis",
+      "inputSchema": "industrial.segmented-ewma.request.v1",
+      "outputSchema": "industrial.segmented-ewma.receipt.v1",
+      "definitionDigest": "bfd2bdd0cdffe8fdccef4d2767aa9f87cf67e013834382be3a6fc556b0ea3d80",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "industrial.thermal-support",
+      "version": "industrial.thermal-support.v1",
+      "bundle": "analysis",
+      "inputSchema": "industrial.thermal-support.request.v1",
+      "outputSchema": "industrial.thermal-support.receipt.v1",
+      "definitionDigest": "d4f4515929f59503a5f71f776cbffcda24211f15b9411247551549a7d53a8883",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "inference.clock-heading",
+      "version": "inference.clock-heading.v1",
+      "bundle": "analysis",
+      "inputSchema": "inference.clock-heading.request.v1",
+      "outputSchema": "inference.clock-heading.receipt.v1",
+      "definitionDigest": "2fa5f65b2965a587be56a9ef2e62fc17527bba7ba5cc609cd57fed98a8ad5e68",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "inference.trajectory-prefix",
+      "version": "inference.trajectory-prefix.v1",
+      "bundle": "analysis",
+      "inputSchema": "geometry.square-tile-flow.request.v1",
+      "outputSchema": "inference.trajectory-prefix.receipt.v1",
+      "definitionDigest": "c441e9888cb3ab37a03c579da0e6530ec54c2f0a94896adfc93f02f6f0e36258",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "instrumentation.calibrated-process",
+      "version": "instrumentation.calibrated-process.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "instrumentation.calibrated-process.request.v1",
+      "outputSchema": "instrumentation.calibrated-process.receipt.v1",
+      "definitionDigest": "0b50f0de40bed06cb8c2e9786139e1ed31c8e6d936edc080c62edc9728bb6986",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "instrumentation.identified-design",
+      "version": "instrumentation.identified-design.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "instrumentation.identified-design.request.v1",
+      "outputSchema": "instrumentation.identified-design.receipt.v1",
+      "definitionDigest": "0806b96afa2be3c4ce17faa2abc7fbf955d5df81f8b0b2a6c87db901a4a775c9",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "instrumentation.innovation-monitor",
+      "version": "instrumentation.innovation-monitor.v1",
+      "bundle": "analysis",
+      "inputSchema": "instrumentation.innovation-monitor.request.v1",
+      "outputSchema": "instrumentation.innovation-monitor.receipt.v1",
+      "definitionDigest": "e4cebb776e1790b6597910fed0046650b1f7955771a81f59ecf8d14b116dc36d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "instrumentation.investigate",
+      "version": "instrumentation.investigate.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "instrumentation.investigate.request.v1",
+      "outputSchema": "instrumentation.investigate.receipt.v1",
+      "definitionDigest": "04557f7ab67b81f8a8e6dc88781da7f9f43246c1e4ee06fae6d388a6f33aef4f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "instrumentation.replay-check",
+      "version": "instrumentation.replay-check.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "instrumentation.replay-check.request.v1",
+      "outputSchema": "instrumentation.replay-check.receipt.v1",
+      "definitionDigest": "036af9e494b8e1d55b0bb3226452f7e2538b059b3df9f768e93df28713da7d81",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "instrumentation.sensor-information",
+      "version": "instrumentation.sensor-information.v1",
+      "bundle": "analysis",
+      "inputSchema": "instrumentation.sensor-information.request.v1",
+      "outputSchema": "instrumentation.sensor-information.receipt.v1",
+      "definitionDigest": "6f44400073043707c2ece4df61944d6910e419acca3a7cee9fba8c1ed2e465bb",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.action-reconciliation",
+      "version": "logistics.action-reconciliation.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.action-reconciliation.request.v1",
+      "outputSchema": "logistics.action-reconciliation.receipt.v1",
+      "definitionDigest": "77e102351da26000e857153a3bde76894292bbe7aad2c2d7a20e51da7f5a22b9",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.economic-scenario",
+      "version": "logistics.economic-scenario.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.economic-scenario.request.v1",
+      "outputSchema": "logistics.economic-scenario.receipt.v1",
+      "definitionDigest": "fb90a723f9674ac818321ea430323910635d7f51bd7bc97ce1cf105b42d4a1e3",
+      "submission": "DECLARED_ECONOMIC_SCENARIO_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.equipment-review",
+      "version": "logistics.equipment-review.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.equipment-review.request.v1",
+      "outputSchema": "logistics.equipment-review.receipt.v1",
+      "definitionDigest": "43a12c9faab484015146e25ef6ebf0853083b91e43b246fe99e434c2fbd2fd83",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.eta-window",
+      "version": "logistics.eta-window.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.eta-window.request.v1",
+      "outputSchema": "logistics.eta-window.receipt.v1",
+      "definitionDigest": "b6f68fc91ca4196a81910845ea95c482e7c2d2e61d8321e8b666379e7b87b609",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.financial-reconciliation",
+      "version": "logistics.financial-reconciliation.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.financial-reconciliation.request.v1",
+      "outputSchema": "logistics.financial-reconciliation.receipt.v1",
+      "definitionDigest": "608462c775eb34b0e62ba600fb17d4cf7103546f7aab557727f29f301d6c2126",
+      "submission": "RETAINED_OPERATIONAL_CLAIMS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.geofence-transitions",
+      "version": "logistics.geofence-transitions.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.geofence-transitions.request.v1",
+      "outputSchema": "logistics.geofence-transitions.receipt.v1",
+      "definitionDigest": "a35f1bc3d5bd80e1a2509a0e1c0e0da80a184c77fe81e141cb5c436a15d17e95",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.material-genealogy",
+      "version": "logistics.material-genealogy.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.material-genealogy.request.v1",
+      "outputSchema": "logistics.material-genealogy.receipt.v1",
+      "definitionDigest": "b273fc950cf2818d0c919a7f906d773f6c64d73faae504b4d001357522487c17",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.molding-readiness",
+      "version": "logistics.molding-readiness.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.molding-readiness.request.v1",
+      "outputSchema": "logistics.molding-readiness.receipt.v1",
+      "definitionDigest": "ac9bc87d77d532f99e10b480034dc877467c8984611fe07847f5f741e8f3b92e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.movement-evidence",
+      "version": "logistics.movement-evidence.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.movement-evidence.request.v1",
+      "outputSchema": "logistics.movement-evidence.receipt.v1",
+      "definitionDigest": "d92972f101b6b6d574aa3d8d94a48988b3bfdd60e3967c26f2f172aabc14b8f3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.oversize-dossier",
+      "version": "logistics.oversize-dossier.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.oversize-dossier.request.v1",
+      "outputSchema": "logistics.oversize-dossier.receipt.v1",
+      "definitionDigest": "2c55efa773cec0186fe2dba7b4452c421bba58fa1da6dc810fa0d0cb9b9978e4",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.physical-economy",
+      "version": "logistics.physical-economy.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.physical-economy.request.v1",
+      "outputSchema": "logistics.physical-economy.receipt.v1",
+      "definitionDigest": "dbbcb7a2769df103f524859f95e7cb27a7cc5054ab2fa330fd9d309295b81c48",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.polymer-transfer",
+      "version": "logistics.polymer-transfer.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.polymer-transfer.request.v1",
+      "outputSchema": "logistics.polymer-transfer.receipt.v1",
+      "definitionDigest": "82aea5d1582d42c5db533a106197cc51964362cdd88f7cc5b6821e003e5f1ca8",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.resin-shipment-assessment",
+      "version": "logistics.resin-shipment-assessment.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.resin-shipment-assessment.request.v1",
+      "outputSchema": "logistics.resin-shipment-assessment.receipt.v1",
+      "definitionDigest": "e41361251e8217dad3c90bfc76f11e7c1d487e019a28ad10d042890d4ab010b3",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.satellite-activity",
+      "version": "logistics.satellite-activity.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.satellite-activity.request.v1",
+      "outputSchema": "logistics.satellite-activity.receipt.v1",
+      "definitionDigest": "907431f021a32c2232baaa5dec613ab6618b4553ee28881fd82c1519e10f5c76",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.shipment-exception",
+      "version": "logistics.shipment-exception.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.shipment-exception.request.v1",
+      "outputSchema": "logistics.shipment-exception.receipt.v1",
+      "definitionDigest": "25dfe3d2db43377de8730530de345beb3fbb76bf5bb42eca3c8a736ef467924a",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.shipment-exception-evaluation",
+      "version": "logistics.shipment-exception-evaluation.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.shipment-exception-evaluation.request.v1",
+      "outputSchema": "logistics.shipment-exception-evaluation.receipt.v1",
+      "definitionDigest": "04061ec83b46fe26126b2bbc2ef682066518829026d3bf8b0bbc948a94716eea",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.shipment-state",
+      "version": "logistics.shipment-state.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.shipment-state.request.v1",
+      "outputSchema": "logistics.shipment-state.receipt.v1",
+      "definitionDigest": "9132c3664e5c6eb525a27a8debd34e3d34fe36783ac8e79d3f56ed3a8724dd26",
+      "submission": "RETAINED_OPERATIONAL_CLAIMS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.supplier-dossier",
+      "version": "logistics.supplier-dossier.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.supplier-dossier.request.v1",
+      "outputSchema": "logistics.supplier-dossier.receipt.v1",
+      "definitionDigest": "f1b1673c5bace7ad7735246f533cf621a6c0866c5195c1411643fa825230eb5f",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.supply-chain-risk",
+      "version": "logistics.supply-chain-risk.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.supply-chain-risk.request.v1",
+      "outputSchema": "logistics.supply-chain-risk.v1",
+      "definitionDigest": "be77be22720b08cfe1d61d35d49c2a3e5fdb62e538efa838ec619e9b4fde7c74",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.terminal-allocation",
+      "version": "logistics.terminal-allocation.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.terminal-allocation.request.v1",
+      "outputSchema": "logistics.terminal-allocation.receipt.v1",
+      "definitionDigest": "33bb77c495df8f04f8df77f18efde3e8a2fafbc8a1fbb4d29e0afd637e168882",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.terminal-events",
+      "version": "logistics.terminal-events.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "logistics.terminal-events.request.v1",
+      "outputSchema": "logistics.terminal-events.receipt.v1",
+      "definitionDigest": "5b3b6354474cd9899c069f27e659f83b6057bf710256da2adfa5c14d9873fd4e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.terminal-readiness",
+      "version": "logistics.terminal-readiness.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.terminal-readiness.request.v1",
+      "outputSchema": "logistics.terminal-readiness.receipt.v1",
+      "definitionDigest": "daa897d13cfa18f7a17044665a0a1ee7b3e096dbe1221fba7d241afd7517ed67",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "logistics.wind-route",
+      "version": "logistics.wind-route.v1",
+      "bundle": "logistics",
+      "inputSchema": "logistics.wind-route.request.v1",
+      "outputSchema": "logistics.wind-route.receipt.v1",
+      "definitionDigest": "fa36a1e484d142c87933616fc4525bd82160ae5349415f723f15b9b1a7bdd75f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "maritime.domain-encounters",
+      "version": "maritime.domain-encounters.v1",
+      "bundle": "logistics",
+      "inputSchema": "maritime.domain-encounters.request.v1",
+      "outputSchema": "maritime.domain-encounters.receipt.v1",
+      "definitionDigest": "f5e3a37596a64a453f6199b93452f80c2acc3a8f9ce558893ecac410b6317be5",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "maritime.replay-window",
+      "version": "maritime.replay-window.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "maritime.replay-window.request.v1",
+      "outputSchema": "maritime.replay-window.receipt.v1",
+      "definitionDigest": "fc2f933c1e259b96da8efefd5ea43daed831dc3262547b2225612b388deda902",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "maritime.ship-domain",
+      "version": "maritime.ship-domain.v1",
+      "bundle": "logistics",
+      "inputSchema": "maritime.ship-domain.request.v1",
+      "outputSchema": "maritime.ship-domain.receipt.v1",
+      "definitionDigest": "54e538c36823eae1fa9785fe8d1cbf7656efce7f913da2d80b0658ad2c6f85b6",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "measurement.calibrated-window",
+      "version": "measurement.calibrated-window.v1",
+      "bundle": "analysis",
+      "inputSchema": "measurement.calibrated-window.request.v1",
+      "outputSchema": "measurement.calibrated-window.receipt.v1",
+      "definitionDigest": "cb7c07ff5062937929415b00d8c824e6b8b2c6d5317db4ca61c2edb220163de2",
+      "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "measurement.calibration-affine",
+      "version": "measurement.calibration-affine.v1",
+      "bundle": "analysis",
+      "inputSchema": "measurement.calibration-affine.request.v1",
+      "outputSchema": "measurement.calibration-affine.receipt.v1",
+      "definitionDigest": "b084c7991a7178ffff0ad312417efd2f30d3576974b9c30c4f1ac140915675f1",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "measurement.clock-affine",
+      "version": "measurement.clock-affine.v1",
+      "bundle": "analysis",
+      "inputSchema": "measurement.clock-affine.request.v1",
+      "outputSchema": "measurement.clock-affine.receipt.v1",
+      "definitionDigest": "8feb0270a9f6445e94c557f93511b7f551df91cf40e55e04992fce6de9b10314",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "measurement.reservoir-linear",
+      "version": "measurement.reservoir-linear.v1",
+      "bundle": "analysis",
+      "inputSchema": "measurement.reservoir-linear.request.v1",
+      "outputSchema": "measurement.reservoir-linear.receipt.v1",
+      "definitionDigest": "8dd486ea018dd34a498d8e93944b79810cc04754c15217b31d88e1c391303ac4",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "measurement.streaming-linear",
+      "version": "measurement.streaming-linear.v1",
+      "bundle": "analysis",
+      "inputSchema": "measurement.streaming-linear.request.v1",
+      "outputSchema": "measurement.streaming-linear.receipt.v1",
+      "definitionDigest": "8d083e7eb000a4bec7f9fd8ed37aa9c856723c99ae088c6a083137f626fb4065",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "physical-ai.clip-custody",
+      "version": "physical-ai.clip-custody.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "physical-ai.clip-custody.request.v1",
+      "outputSchema": "physical-ai.clip-custody.receipt.v1",
+      "definitionDigest": "523ba5ed09b9c4f575f397ee897cc7b080f14effb435553b2fad67ed9bd35513",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "projection.corridor-delay",
+      "version": "1.0.0",
+      "bundle": "simulation-design",
+      "inputSchema": "corridor-delay.request.v1",
+      "outputSchema": "decision.observation.v2",
+      "definitionDigest": "67d7eb44b083cfb2aa9b411390db90d5fc690f52e6076f683cdee0f74e61e912",
+      "submission": "DECLARED_SAMPLED_CORRIDOR_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "reconciliation.affine-exact",
+      "version": "reconciliation.affine-exact.v1",
+      "bundle": "analysis",
+      "inputSchema": "governed-affine-reconciliation.request.v1",
+      "outputSchema": "governed-affine-reconciliation.receipt.v1",
+      "definitionDigest": "72f8fe3bcadc66d7ea04d91bd7b246568577880b780017c143cb4a2a6bd8614c",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "reconciliation.rational-constraints",
+      "version": "reconciliation.rational-constraints.v1",
+      "bundle": "analysis",
+      "inputSchema": "reconciliation.rational-constraints.request.v1",
+      "outputSchema": "reconciliation.rational-constraints.receipt.v1",
+      "definitionDigest": "719b7e9117d920abbfb3729e786d47ce9708a508f2d5a8d29dc16370d0c7872f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "registration.rigid-correlated",
+      "version": "registration.rigid-correlated.v1",
+      "bundle": "analysis",
+      "inputSchema": "registration.rigid-correlated.request.v1",
+      "outputSchema": "registration.rigid-correlated.v1",
+      "definitionDigest": "3955cb33d7f40bca9c2d522c5c8336b63891f47c23b255dfe5029d2b6437b7cd",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "replay.recorded-multimodal",
+      "version": "replay.recorded-multimodal.v1",
+      "bundle": "analysis",
+      "inputSchema": "replay.recorded-multimodal.request.v1",
+      "outputSchema": "replay.recorded-multimodal.v1",
+      "definitionDigest": "57a6f862ca3a8c03ea4eea81b700d6b48f5a7879ff2dfaeaa600af9f1f27af01",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "retrieval.retained-candidate-rank",
+      "version": "1.0.0",
+      "bundle": "simulation-design",
+      "inputSchema": "retrieval.retained-candidate-rank.request.v1",
+      "outputSchema": "retrieval.retained-candidate-rank.receipt.v1",
+      "definitionDigest": "cd9d81bac479b16c05e004788389f07581cb4246aff3db4c76edbd5e17ac37fd",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "routing.route-search",
+      "version": "routing.route-search.v1",
+      "bundle": "logistics",
+      "inputSchema": "routing.route-search.request.v1",
+      "outputSchema": "routing.route-search.receipt.v1",
+      "definitionDigest": "9b969de896d9996b1db518b68d7b6b26cd7ebcfddc337ac4854bc23673fda963",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "routing.vehicle-routing",
+      "version": "routing.vehicle-routing.v1",
+      "bundle": "logistics",
+      "inputSchema": "routing.vehicle-routing.request.v1",
+      "outputSchema": "routing.vehicle-routing.receipt.v1",
+      "definitionDigest": "f983c7f9c65d2f981ed1d3a2aec2e0e5c6789b209d6b46695c1152eae6d2809e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "science.align-observations",
+      "version": "science.align-observations.v1",
+      "bundle": "analysis",
+      "inputSchema": "science.align-observations.request.v1",
+      "outputSchema": "science.align-observations.receipt.v1",
+      "definitionDigest": "1ba8c1b9c454e8d5c1809c54b801919967181d1dd6762e737ccfe2bcfe39ff6f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "science.graph-attention-project",
+      "version": "science.graph-attention-project.v1",
+      "bundle": "analysis",
+      "inputSchema": "science.graph-attention-project.request.v1",
+      "outputSchema": "science.graph-attention-project.receipt.v1",
+      "definitionDigest": "3e1487b3217fa36cb9b3b2b3bf764ae78e7a050443405c361d916ae9ebf31fe1",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "science.manifold-graph-features",
+      "version": "science.manifold-graph-features.v1",
+      "bundle": "analysis",
+      "inputSchema": "science.manifold-graph-features.request.v1",
+      "outputSchema": "science.manifold-graph-features.receipt.v1",
+      "definitionDigest": "74aad2bf63f4dc38c5db408f630440a5ad4266859d52462c256c9a8e3335de44",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "science.replicate-covariance",
+      "version": "science.replicate-covariance.v1",
+      "bundle": "analysis",
+      "inputSchema": "science.replicate-covariance.request.v1",
+      "outputSchema": "science.replicate-covariance.receipt.v1",
+      "definitionDigest": "1c00a778431df4aa1fe894047d57cf028538d0795b3c5419426fa48e56c31660",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "sensing.camera-ground",
+      "version": "sensing.camera-ground.v1",
+      "bundle": "analysis",
+      "inputSchema": "sensing.camera-ground.request.v1",
+      "outputSchema": "sensing.camera-ground.receipt.v1",
+      "definitionDigest": "97eb9eb4275fb0e3d58765dbdb6afc1a1117dcfd7e18b47f4f61099a0b3b54ce",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "sensing.gnss-solution",
+      "version": "sensing.gnss-solution.v1",
+      "bundle": "analysis",
+      "inputSchema": "sensing.gnss-solution.request.v1",
+      "outputSchema": "sensing.gnss-solution.receipt.v1",
+      "definitionDigest": "bdf2f2b4c8cc3b72fdd6a3924b0cc1c1f3106692a051b2bf3aafb3e231bb38ec",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "sensing.spectral-indices",
+      "version": "sensing.spectral-indices.v1",
+      "bundle": "analysis",
+      "inputSchema": "sensing.spectral-indices.request.v1",
+      "outputSchema": "sensing.spectral-indices.receipt.v1",
+      "definitionDigest": "a6fb83b6433191213d43733655ef2c7905cb10c0b6a68a7610322d9ee448371f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "simulation.finite-game",
+      "version": "simulation.finite-game.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "simulation.finite-game.request.v1",
+      "outputSchema": "simulation.finite-game.receipt.v1",
+      "definitionDigest": "0adc056df71a2feb994bedc6b5f62b362ea90e413911c1da233226425d52516b",
+      "submission": "DECLARED_ECONOMIC_SCENARIO_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "simulation.oscillator",
+      "version": "simulation.oscillator.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "simulation.oscillator.request.v1",
+      "outputSchema": "simulation.oscillator.receipt.v1",
+      "definitionDigest": "c44654dd66d315073e7efeeaf03710b875cc8a7c2a497bb34fb30453b7214179",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "simulation.policy-replay",
+      "version": "simulation.policy-replay.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "simulation.policy-replay.request.v1",
+      "outputSchema": "simulation.policy-replay.receipt.v1",
+      "definitionDigest": "294be5ed4b71a577e0d27c781f4ea940661e7314710ef8a11b089257d40c2d7a",
+      "submission": "DECLARED_ECONOMIC_SCENARIO_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "simulation.ship-step",
+      "version": "simulation.ship-step.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "simulation.ship-step.request.v1",
+      "outputSchema": "simulation.ship-step.receipt.v1",
+      "definitionDigest": "4742482127ca6920de14bb561f483fdc833703902bb80d4ae9392b18904331a8",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "simulation.truck-replay",
+      "version": "simulation.truck-replay.v1",
+      "bundle": "simulation-design",
+      "inputSchema": "simulation.truck-replay.request.v1",
+      "outputSchema": "simulation.truck-replay.receipt.v1",
+      "definitionDigest": "cffb99502468f281c20830ff3f04eab2023d678d280ba3545d5c435f4622574f",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "spatial.aabb-query",
+      "version": "1.0.0",
+      "bundle": "spatial-foundation",
+      "inputSchema": "spatial.rtree.request.v1",
+      "outputSchema": "spatial.rtree.v1",
+      "definitionDigest": "46a149e918eae0c1eda4adfac3cc1a879d17ca7317658051ae3c35f609fbc52b",
+      "submission": "ABSTRACT_2D_AABB_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "spatial.crs-project",
+      "version": "spatial.crs-project.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "spatial.crs-project.request.v1",
+      "outputSchema": "spatial.crs-project.receipt.v1",
+      "definitionDigest": "93898e17a049606825260c4b3c20657440e19d6ac07640f64cfd6c9511b83e3d",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "spatial.frame-transform",
+      "version": "spatial.frame-transform.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "spatial.frame-transform.request.v1",
+      "outputSchema": "spatial.frame-transform.receipt.v1",
+      "definitionDigest": "573466cd727af3e4ead4902392d07d860118e3783654f547d40461fbc4e8de42",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "spatial.geodetic-coordinates",
+      "version": "spatial.geodetic-coordinates.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "spatial.geodetic-coordinates.request.v1",
+      "outputSchema": "spatial.geodetic-coordinates.receipt.v1",
+      "definitionDigest": "09fc75f32ba4cfa5fa26dc19009efbefd07813fe52197237fdbd30e8ce52a607",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "spatial.geofence-evidence",
+      "version": "spatial.geofence-evidence.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "spatial.geofence-evidence.request.v1",
+      "outputSchema": "spatial.geofence-evidence.receipt.v1",
+      "definitionDigest": "df3c9f871b6afb41010b30a2e02b0c7dd0a4a7150d4c62f53febefdd9e71356e",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "spatial.kriging-ordinary",
+      "version": "spatial.kriging-ordinary.v1",
+      "bundle": "analysis",
+      "inputSchema": "spatial.ordinary-kriging.request.v1",
+      "outputSchema": "spatial.ordinary-kriging.receipt.v1",
+      "definitionDigest": "f465a9f0e75dd85f59022b4552c170af15be656b01267a694fcb2a0e352b8a93",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "telemetry.normalize-events",
+      "version": "telemetry.normalize-events.v1",
+      "bundle": "analysis",
+      "inputSchema": "telemetry.normalize-events.request.v1",
+      "outputSchema": "telemetry.normalize-events.receipt.v1",
+      "definitionDigest": "f44e83b24f3da3c93d2827da6aef3e015f3edb014131d77444bf91bf68106bb5",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "telemetry.window-assess",
+      "version": "telemetry.window-assess.v1",
+      "bundle": "analysis",
+      "inputSchema": "telemetry.window-assess.request.v1",
+      "outputSchema": "telemetry.window-assess.receipt.v1",
+      "definitionDigest": "15dd72db0a2fdcdf3e02d4b1239b062be5eb9601ad13920312202440770b3bd4",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "topology.descent-basins",
+      "version": "topology.descent-basins.v1",
+      "bundle": "analysis",
+      "inputSchema": "topology.descent-basins.request.v1",
+      "outputSchema": "topology.descent-basins.receipt.v1",
+      "definitionDigest": "6210bc3c12a7d738709a1b2825bc609bc4ca628dc881df74e4f3e0fe9cfed258",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "topology.graph-persistence",
+      "version": "topology.graph-persistence.v1",
+      "bundle": "analysis",
+      "inputSchema": "topology.graph-persistence.request.v1",
+      "outputSchema": "topology.graph-persistence.receipt.v1",
+      "definitionDigest": "d32e9f249e4b2a8a08fd8f7e85a2ead3b244cef8eb7e7c2a92ffb6dda139031b",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "transformation.evidence-table-join",
+      "version": "transformation.evidence-table-join.v1",
+      "bundle": "shared-infrastructure",
+      "inputSchema": "transformation.evidence-table.join-request.v1",
+      "outputSchema": "transformation.evidence-table.join-receipt.v1",
+      "definitionDigest": "a815b4c98c07aca998ad8c6a6e0b9d42fe8a304a3339d65863c4a23ffdddfe28",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "twin.spatial-neighborhood",
+      "version": "twin.spatial-neighborhood.v1",
+      "bundle": "spatial-foundation",
+      "inputSchema": "twin.spatial-neighborhood.request.v1",
+      "outputSchema": "twin.spatial-neighborhood.receipt.v1",
+      "definitionDigest": "12be274854ae61da0f2cf6c3672dae495958385cd56426007d7c55afb049f881",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "uncertainty.covariance-propagate",
+      "version": "uncertainty.covariance-propagate.v1",
+      "bundle": "analysis",
+      "inputSchema": "governed-covariance-propagation.request.v1",
+      "outputSchema": "governed-covariance-propagation.receipt.v1",
+      "definitionDigest": "2f0fe779c5654079611e4ddda344e654b3b97e0abaa6150a9f2d3ae1162a9321",
+      "submission": "ABSTRACT_NUMERICAL_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "workload.yield-budget",
+      "version": "1.0.0",
+      "bundle": "simulation-design",
+      "inputSchema": "workload.yield-budget.request.v1",
+      "outputSchema": "workload.yield-budget.receipt.v1",
+      "definitionDigest": "e94a560cbf791c21bd0e3215bfa85fde7fd0824deb3e2cf11ec9e027c0d68f41",
+      "submission": "PINNED_METHOD_CONVENTIONS_ONLY",
+      "qualification": {
+        "engineering": "BOUNDED_SCHEMA_ADAPTER",
+        "domain": "UNRESOLVED",
+        "field": "UNRESOLVED"
+      }
+    }
+  ],
+  "implementations": [
+    {
+      "id": "acquisition.checkpoint-transition:node",
+      "version": "acquisition.checkpoint-transition.v1",
+      "capabilityId": "acquisition.checkpoint-transition",
+      "runtime": "node",
+      "entrypoint": "src/pilot/acquisition-plans.ts",
+      "sourceDigest": "74837bb5d5dcadc0e9fbad5e19cb4df9b4bb4559ad88dc571888fab27649197f"
+    },
+    {
+      "id": "acquisition.extract-noaa:node",
+      "version": "acquisition.extract-noaa.v1",
+      "capabilityId": "acquisition.extract-noaa",
+      "runtime": "node",
+      "entrypoint": "src/scientific/acquisition-extractors.ts",
+      "sourceDigest": "203031e21a8a564df8299902d62584ffa5356026ce8e789cbbea316ccb93fcc8"
+    },
+    {
+      "id": "acquisition.extract-usgs:node",
+      "version": "acquisition.extract-usgs.v1",
+      "capabilityId": "acquisition.extract-usgs",
+      "runtime": "node",
+      "entrypoint": "src/scientific/acquisition-extractors.ts",
+      "sourceDigest": "203031e21a8a564df8299902d62584ffa5356026ce8e789cbbea316ccb93fcc8"
+    },
+    {
+      "id": "acquisition.instrument-batch:node",
+      "version": "acquisition.instrument-batch.v1",
+      "capabilityId": "acquisition.instrument-batch",
+      "runtime": "node",
+      "entrypoint": "src/scientific/acquisition-bridge.ts",
+      "sourceDigest": "53596ba0aa33d4201519a790936af13504f1eeaf3fd3e3c498f70fc469ec4ac5"
+    },
+    {
+      "id": "acquisition.intent-match:node",
+      "version": "acquisition.intent-match.v1",
+      "capabilityId": "acquisition.intent-match",
+      "runtime": "node",
+      "entrypoint": "src/scientific/acquisition-bridge.ts",
+      "sourceDigest": "53596ba0aa33d4201519a790936af13504f1eeaf3fd3e3c498f70fc469ec4ac5"
+    },
+    {
+      "id": "acquisition.plan-assess:node",
+      "version": "acquisition.plan-assess.v1",
+      "capabilityId": "acquisition.plan-assess",
+      "runtime": "node",
+      "entrypoint": "src/pilot/acquisition-plans.ts",
+      "sourceDigest": "74837bb5d5dcadc0e9fbad5e19cb4df9b4bb4559ad88dc571888fab27649197f"
+    },
+    {
+      "id": "adapter.stac.pydantic:python",
+      "version": "1.0.0",
+      "capabilityId": "acquisition.stac-normalize",
+      "runtime": "python",
+      "entrypoint": "python/stac_observation.py",
+      "sourceDigest": "9c3304a6a2f86d65c1ab536494ff6897343790ce8766dc0b08b63cfcc2fc3361"
+    },
+    {
+      "id": "booking.intent-check:node",
+      "version": "booking.intent-check.v1",
+      "capabilityId": "booking.intent-check",
+      "runtime": "node",
+      "entrypoint": "src/logistics/booking-handoff.ts",
+      "sourceDigest": "f833d99f41a5e74af225e6a8fd12b3ec5fd2ba84569a49c1602979d70cc167f4"
+    },
+    {
+      "id": "carrier.safer-extract:node",
+      "version": "carrier.safer-extract.v1",
+      "capabilityId": "carrier.safer-extract",
+      "runtime": "node",
+      "entrypoint": "src/logistics/carrier-safer.ts",
+      "sourceDigest": "40c6ebc5e61ac90d2c101d46f901b6417123fb3b85686d0f297e7e8842184596"
+    },
+    {
+      "id": "control.lyapunov-verdict:node",
+      "version": "1.0.0",
+      "capabilityId": "control.lyapunov-verdict",
+      "runtime": "node",
+      "entrypoint": "src/scientific/domain-instrumentation.ts",
+      "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+    },
+    {
+      "id": "cost.volume-breakpoint:node",
+      "version": "cost.volume-breakpoint.v1",
+      "capabilityId": "cost.volume-breakpoint",
+      "runtime": "node",
+      "entrypoint": "src/decision/nonlinear-cost.ts",
+      "sourceDigest": "dca02acc2e25b0a28d469c1f7504e3ce346ccb9cafcb336e50931841ecf80be9"
+    },
+    {
+      "id": "decision.explain-additive:node",
+      "version": "decision.explain-additive.v1",
+      "capabilityId": "decision.explain-additive",
+      "runtime": "node",
+      "entrypoint": "src/scientific/decision-explanation.ts",
+      "sourceDigest": "b86012860d37a3d7e23cbe1e66d6d9f63ca4830b3dab78c4305d0c493fe9addf"
+    },
+    {
+      "id": "decision.settlement-capture:node",
+      "version": "decision.settlement-capture.v1",
+      "capabilityId": "decision.settlement-capture",
+      "runtime": "node",
+      "entrypoint": "src/decision/settlement.ts",
+      "sourceDigest": "6189b6c877f69253f960cd7fdc490574ab3077937162fcacd1425125eb569193"
+    },
+    {
+      "id": "environmental.corridor-exposure:node",
+      "version": "environmental.corridor-exposure.v1",
+      "capabilityId": "environmental.corridor-exposure",
+      "runtime": "node",
+      "entrypoint": "src/scientific/environmental-exposure.ts",
+      "sourceDigest": "ad9c77773605e4ec4000356a5ad031eea28eaadedb33a42cf67eec2dff9ed519"
+    },
+    {
+      "id": "estimation.linear-fit:node",
+      "version": "estimation.linear-fit.v1",
+      "capabilityId": "estimation.linear-fit",
+      "runtime": "node",
+      "entrypoint": "src/scientific/estimation-instrumentation.ts",
+      "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+    },
+    {
+      "id": "estimation.linear-gaussian:node",
+      "version": "estimation.linear-gaussian.v1",
+      "capabilityId": "estimation.linear-gaussian",
+      "runtime": "node",
+      "entrypoint": "src/scientific/estimation-instrumentation.ts",
+      "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+    },
+    {
+      "id": "estimation.observability:node",
+      "version": "estimation.observability.v1",
+      "capabilityId": "estimation.observability",
+      "runtime": "node",
+      "entrypoint": "src/scientific/estimation-instrumentation.ts",
+      "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+    },
+    {
+      "id": "estimation.residual-replay:node",
+      "version": "estimation.residual-replay.v1",
+      "capabilityId": "estimation.residual-replay",
+      "runtime": "node",
+      "entrypoint": "src/scientific/estimation-instrumentation.ts",
+      "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+    },
+    {
+      "id": "evidence.correction-impact:node",
+      "version": "evidence.correction-impact.v1",
+      "capabilityId": "evidence.correction-impact",
+      "runtime": "node",
+      "entrypoint": "src/scientific/correction-impact.ts",
+      "sourceDigest": "5e2491dd10a42d86c893149362971553620151d6b5d4f131453fc15c42bcb2d7"
+    },
+    {
+      "id": "evidence.source-corroboration:node",
+      "version": "evidence.source-corroboration.v1",
+      "capabilityId": "evidence.source-corroboration",
+      "runtime": "node",
+      "entrypoint": "src/logistics/source-corroboration.ts",
+      "sourceDigest": "f1afa6902aa5e52f6f41c5c4bf64dcb242c384216cd18788b44383e9b051e560"
+    },
+    {
+      "id": "exchange.inspect-artifact:node",
+      "version": "exchange.inspect-artifact.v1",
+      "capabilityId": "exchange.inspect-artifact",
+      "runtime": "node",
+      "entrypoint": "src/scientific/instrument-exchange.ts",
+      "sourceDigest": "895c86b7be3949aabde8636a8fd8d3860e642d84b5db96e05454f2804f59e9d1"
+    },
+    {
+      "id": "exchange.map-measurement:node",
+      "version": "exchange.map-measurement.v1",
+      "capabilityId": "exchange.map-measurement",
+      "runtime": "node",
+      "entrypoint": "src/scientific/instrument-exchange.ts",
+      "sourceDigest": "895c86b7be3949aabde8636a8fd8d3860e642d84b5db96e05454f2804f59e9d1"
+    },
+    {
+      "id": "facility.bim-disposition:node",
+      "version": "1.0.0",
+      "capabilityId": "facility.bim-disposition",
+      "runtime": "node",
+      "entrypoint": "src/scientific/domain-instrumentation.ts",
+      "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+    },
+    {
+      "id": "facility.obj-profile:node",
+      "version": "facility.obj-profile.v1",
+      "capabilityId": "facility.obj-profile",
+      "runtime": "node",
+      "entrypoint": "src/scientific/facility-render.ts",
+      "sourceDigest": "5d90cdd7beda1cef47e381ef7f0421bc69f24dea426f24ff21911c9742c51dc6"
+    },
+    {
+      "id": "facility.render-brief:node",
+      "version": "facility.render-brief.v1",
+      "capabilityId": "facility.render-brief",
+      "runtime": "node",
+      "entrypoint": "src/scientific/facility-render.ts",
+      "sourceDigest": "5d90cdd7beda1cef47e381ef7f0421bc69f24dea426f24ff21911c9742c51dc6"
+    },
+    {
+      "id": "fleet.cooperative-allocation:node",
+      "version": "fleet.cooperative-allocation.v1",
+      "capabilityId": "fleet.cooperative-allocation",
+      "runtime": "node",
+      "entrypoint": "src/logistics/cooperative-fleet.ts",
+      "sourceDigest": "892ad72055ae211d24fa4ee4c4674217eb9ea9582db278af424c1fde8844b632"
+    },
+    {
+      "id": "fleet.dispatch-feasibility:node",
+      "version": "fleet.dispatch-feasibility.v1",
+      "capabilityId": "fleet.dispatch-feasibility",
+      "runtime": "node",
+      "entrypoint": "src/logistics/fleet-dispatch.ts",
+      "sourceDigest": "99589aaaee5331a80164f02af20cf5c3b6bdf508cca88c867efb34cd5b748cc3"
+    },
+    {
+      "id": "fleet.separation-assessment:node",
+      "version": "fleet.separation-assessment.v1",
+      "capabilityId": "fleet.separation-assessment",
+      "runtime": "node",
+      "entrypoint": "src/logistics/cooperative-fleet.ts",
+      "sourceDigest": "892ad72055ae211d24fa4ee4c4674217eb9ea9582db278af424c1fde8844b632"
+    },
+    {
+      "id": "geometry.circle-tangent:node",
+      "version": "geometry.circle-tangent.v1",
+      "capabilityId": "geometry.circle-tangent",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geometry-instrumentation.ts",
+      "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+    },
+    {
+      "id": "geometry.curvature-transfer:node",
+      "version": "geometry.curvature-transfer.v1",
+      "capabilityId": "geometry.curvature-transfer",
+      "runtime": "node",
+      "entrypoint": "src/scientific/dynamics-reference.ts",
+      "sourceDigest": "bc8a4f307663c3712ec586e310e2419daba3f872831d1844721498d5d388c69b"
+    },
+    {
+      "id": "geometry.flat-torus:node",
+      "version": "geometry.flat-torus.v1",
+      "capabilityId": "geometry.flat-torus",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geometry-instrumentation.ts",
+      "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+    },
+    {
+      "id": "geometry.mesh-differential:node",
+      "version": "geometry.mesh-differential.v1",
+      "capabilityId": "geometry.mesh-differential",
+      "runtime": "node",
+      "entrypoint": "src/scientific/manifold-geometry.ts",
+      "sourceDigest": "55e3bbbaf765a07c0291e1588729644b9d1bdae0fd744500b2ef3803371499cb"
+    },
+    {
+      "id": "geometry.mesh-edge-path:node",
+      "version": "geometry.mesh-edge-path.v1",
+      "capabilityId": "geometry.mesh-edge-path",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geometry-instrumentation.ts",
+      "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+    },
+    {
+      "id": "geometry.spd-affine-invariant:node",
+      "version": "geometry.spd-affine-invariant.v1",
+      "capabilityId": "geometry.spd-affine-invariant",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geometry-instrumentation.ts",
+      "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+    },
+    {
+      "id": "geometry.sphere-geodesic:node",
+      "version": "geometry.sphere-geodesic.v1",
+      "capabilityId": "geometry.sphere-geodesic",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geometry-instrumentation.ts",
+      "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+    },
+    {
+      "id": "geometry.square-tile-flow:node",
+      "version": "geometry.square-tile-flow.v1",
+      "capabilityId": "geometry.square-tile-flow",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geometry-instrumentation.ts",
+      "sourceDigest": "6b16fa2892bfcfd36c706ae894a50590e0bfaa9738dc11caedfc457dad9fc5b3"
+    },
+    {
+      "id": "graph.import-graphify:node",
+      "version": "graph.import-graphify.v1",
+      "capabilityId": "graph.import-graphify",
+      "runtime": "node",
+      "entrypoint": "src/scientific/graphify-import.ts",
+      "sourceDigest": "2ecf588b90686da0939713aab7abec81ccd16d27b6633181d11adf4bd16b9698"
+    },
+    {
+      "id": "graph.kernel-eligibility:node",
+      "version": "graph.kernel-eligibility.v1",
+      "capabilityId": "graph.kernel-eligibility",
+      "runtime": "node",
+      "entrypoint": "src/scientific/system-graph.ts",
+      "sourceDigest": "819c0c8f4e19cdba5603d43d31b065010cd31de3cba0765f4a9a38a92cb55bd6"
+    },
+    {
+      "id": "graph.retrieve-bounded:node",
+      "version": "graph.retrieve-bounded.v1",
+      "capabilityId": "graph.retrieve-bounded",
+      "runtime": "node",
+      "entrypoint": "src/scientific/system-graph.ts",
+      "sourceDigest": "819c0c8f4e19cdba5603d43d31b065010cd31de3cba0765f4a9a38a92cb55bd6"
+    },
+    {
+      "id": "imagery.qualify-candidates:node",
+      "version": "imagery.qualify-candidates.v1",
+      "capabilityId": "imagery.qualify-candidates",
+      "runtime": "node",
+      "entrypoint": "src/logistics/imagery-qualification.ts",
+      "sourceDigest": "4ad97422fed5c25b7340af7c10e2a749927c8bd1d25a7005945c3b0861956aa1"
+    },
+    {
+      "id": "industrial.recorded-machine:node",
+      "version": "industrial.recorded-machine.v1",
+      "capabilityId": "industrial.recorded-machine",
+      "runtime": "node",
+      "entrypoint": "src/scientific/industrial-observations.ts",
+      "sourceDigest": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583"
+    },
+    {
+      "id": "industrial.segmented-ewma:node",
+      "version": "industrial.segmented-ewma.v1",
+      "capabilityId": "industrial.segmented-ewma",
+      "runtime": "node",
+      "entrypoint": "src/scientific/industrial-observations.ts",
+      "sourceDigest": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583"
+    },
+    {
+      "id": "industrial.thermal-support:node",
+      "version": "industrial.thermal-support.v1",
+      "capabilityId": "industrial.thermal-support",
+      "runtime": "node",
+      "entrypoint": "src/scientific/industrial-observations.ts",
+      "sourceDigest": "0361a89407f95e80d076b779db2f02a39eb9fca67329ced7917415d6cba70583"
+    },
+    {
+      "id": "inference.clock-heading:node",
+      "version": "inference.clock-heading.v1",
+      "capabilityId": "inference.clock-heading",
+      "runtime": "node",
+      "entrypoint": "src/scientific/inference-time-integration.ts",
+      "sourceDigest": "1a2133dd45ff55514e8404e682aee620e18120ac2a725d80b6033089e27a0a18"
+    },
+    {
+      "id": "inference.trajectory-prefix:node",
+      "version": "inference.trajectory-prefix.v1",
+      "capabilityId": "inference.trajectory-prefix",
+      "runtime": "node",
+      "entrypoint": "src/scientific/inference-time-integration.ts",
+      "sourceDigest": "1a2133dd45ff55514e8404e682aee620e18120ac2a725d80b6033089e27a0a18"
+    },
+    {
+      "id": "instrumentation.calibrated-process:node",
+      "version": "instrumentation.calibrated-process.v1",
+      "capabilityId": "instrumentation.calibrated-process",
+      "runtime": "node",
+      "entrypoint": "src/pilot/instrument-workflows.ts",
+      "sourceDigest": "c6aa0f9bbe89224db32fe09d2da1e994a2812b28775c7b6e4d38b3fcf437b750"
+    },
+    {
+      "id": "instrumentation.identified-design:node",
+      "version": "instrumentation.identified-design.v1",
+      "capabilityId": "instrumentation.identified-design",
+      "runtime": "node",
+      "entrypoint": "src/pilot/instrument-workflows.ts",
+      "sourceDigest": "c6aa0f9bbe89224db32fe09d2da1e994a2812b28775c7b6e4d38b3fcf437b750"
+    },
+    {
+      "id": "instrumentation.innovation-monitor:node",
+      "version": "instrumentation.innovation-monitor.v1",
+      "capabilityId": "instrumentation.innovation-monitor",
+      "runtime": "node",
+      "entrypoint": "src/scientific/estimation-instrumentation.ts",
+      "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+    },
+    {
+      "id": "instrumentation.investigate:node",
+      "version": "instrumentation.investigate.v1",
+      "capabilityId": "instrumentation.investigate",
+      "runtime": "node",
+      "entrypoint": "src/pilot/instrumentation-investigation.ts",
+      "sourceDigest": "2557f6c74ef875a51739d8f4ce6ae8d486571b213614ce24c95a01b5e0ae422c"
+    },
+    {
+      "id": "instrumentation.replay-check:node",
+      "version": "instrumentation.replay-check.v1",
+      "capabilityId": "instrumentation.replay-check",
+      "runtime": "node",
+      "entrypoint": "src/pilot/instrument-replay.ts",
+      "sourceDigest": "009cfcb9a88bd8c591ae37700693eec90fc9f575e07a3936ac5c1adb7cbc5d9a"
+    },
+    {
+      "id": "instrumentation.sensor-information:node",
+      "version": "instrumentation.sensor-information.v1",
+      "capabilityId": "instrumentation.sensor-information",
+      "runtime": "node",
+      "entrypoint": "src/scientific/estimation-instrumentation.ts",
+      "sourceDigest": "50fa38c5a090b3d1032eb3248a88bbc0e078f7b5c783ed53d02cd471a30ad8c5"
+    },
+    {
+      "id": "logistics.action-reconciliation:node",
+      "version": "logistics.action-reconciliation.v1",
+      "capabilityId": "logistics.action-reconciliation",
+      "runtime": "node",
+      "entrypoint": "src/logistics/action-reconciliation.ts",
+      "sourceDigest": "f6b8c8146e75b8ba07acd7019b8bb958e7caefaf1d3d60145118a51c6a4bcda5"
+    },
+    {
+      "id": "logistics.economic-scenario:node",
+      "version": "logistics.economic-scenario.v1",
+      "capabilityId": "logistics.economic-scenario",
+      "runtime": "node",
+      "entrypoint": "src/logistics/economic-scenario.ts",
+      "sourceDigest": "f0e8563661c9bb1db9d4b1963c550e5412f70d849dfa8f67461b56102f880f71"
+    },
+    {
+      "id": "logistics.equipment-review:node",
+      "version": "logistics.equipment-review.v1",
+      "capabilityId": "logistics.equipment-review",
+      "runtime": "node",
+      "entrypoint": "src/logistics/equipment-review.ts",
+      "sourceDigest": "0761a3d08f091fd37d6e9609819dc298584bdd5201b9f2f7c5cf46ca0f1d77a3"
+    },
+    {
+      "id": "logistics.eta-window:node",
+      "version": "logistics.eta-window.v1",
+      "capabilityId": "logistics.eta-window",
+      "runtime": "node",
+      "entrypoint": "src/logistics/freight-eta.ts",
+      "sourceDigest": "ea85a0d46c1328842ca2e8c8d00de8e406adb64df44157427b936d17284f3528"
+    },
+    {
+      "id": "logistics.financial-reconciliation:node",
+      "version": "logistics.financial-reconciliation.v1",
+      "capabilityId": "logistics.financial-reconciliation",
+      "runtime": "node",
+      "entrypoint": "src/logistics/operational-records.ts",
+      "sourceDigest": "1ff98fc86108f6af3f05f09654b1e58a7eaf9f48e46f69df8a67a2e46894f4cc"
+    },
+    {
+      "id": "logistics.geofence-transitions:node",
+      "version": "logistics.geofence-transitions.v1",
+      "capabilityId": "logistics.geofence-transitions",
+      "runtime": "node",
+      "entrypoint": "src/logistics/freight-eta.ts",
+      "sourceDigest": "ea85a0d46c1328842ca2e8c8d00de8e406adb64df44157427b936d17284f3528"
+    },
+    {
+      "id": "logistics.material-genealogy:node",
+      "version": "logistics.material-genealogy.v1",
+      "capabilityId": "logistics.material-genealogy",
+      "runtime": "node",
+      "entrypoint": "src/logistics/material-genealogy.ts",
+      "sourceDigest": "79b7302a8570905a7fc43cae52dd176c19bde77eee3c82e1ccb045a722d162a6"
+    },
+    {
+      "id": "logistics.molding-readiness:node",
+      "version": "logistics.molding-readiness.v1",
+      "capabilityId": "logistics.molding-readiness",
+      "runtime": "node",
+      "entrypoint": "src/logistics/molding-readiness.ts",
+      "sourceDigest": "0fb275ecd7810c0fb834ecd1dec53710344c50fdf4e4c74e327123117bfe46e3"
+    },
+    {
+      "id": "logistics.movement-evidence:node",
+      "version": "logistics.movement-evidence.v1",
+      "capabilityId": "logistics.movement-evidence",
+      "runtime": "node",
+      "entrypoint": "src/logistics/movement-evidence.ts",
+      "sourceDigest": "a6f4d4888caf7ae34bead70ca8a2881165bacdbc51b015c01d95105d2319d1b6"
+    },
+    {
+      "id": "logistics.oversize-dossier:node",
+      "version": "logistics.oversize-dossier.v1",
+      "capabilityId": "logistics.oversize-dossier",
+      "runtime": "node",
+      "entrypoint": "src/logistics/oversize-dossier.ts",
+      "sourceDigest": "d33ee4f6d894d812d4935e33867ff001973772ad5bc9814a3bb7e1687e9cf18b"
+    },
+    {
+      "id": "logistics.physical-economy:node",
+      "version": "logistics.physical-economy.v1",
+      "capabilityId": "logistics.physical-economy",
+      "runtime": "node",
+      "entrypoint": "src/logistics/physical-economy.ts",
+      "sourceDigest": "2401a7bdd89d44535d399349f175076abfe8d54d9ec748b99b94b841f63518e9"
+    },
+    {
+      "id": "logistics.polymer-transfer:node",
+      "version": "logistics.polymer-transfer.v1",
+      "capabilityId": "logistics.polymer-transfer",
+      "runtime": "node",
+      "entrypoint": "src/logistics/polymer-transfer.ts",
+      "sourceDigest": "6d1eddf649cb27b34dbe3889151661a98e4cef16d25e32c0b0ab5fe1fcd4c173"
+    },
+    {
+      "id": "logistics.resin-shipment-assessment:node",
+      "version": "logistics.resin-shipment-assessment.v1",
+      "capabilityId": "logistics.resin-shipment-assessment",
+      "runtime": "node",
+      "entrypoint": "src/logistics/resin-shipment.ts",
+      "sourceDigest": "10058ed0eb70f722ab978939f83eccc92ac8c224c9c497b8988751931da73923"
+    },
+    {
+      "id": "logistics.satellite-activity:node",
+      "version": "logistics.satellite-activity.v1",
+      "capabilityId": "logistics.satellite-activity",
+      "runtime": "node",
+      "entrypoint": "src/logistics/freight-portfolio.ts",
+      "sourceDigest": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412"
+    },
+    {
+      "id": "logistics.shipment-exception-evaluation:node",
+      "version": "logistics.shipment-exception-evaluation.v1",
+      "capabilityId": "logistics.shipment-exception-evaluation",
+      "runtime": "node",
+      "entrypoint": "src/logistics/shipment-exception-evaluation.ts",
+      "sourceDigest": "82abcc6dab79551f15231d968a16e505fc84455fbafb0e5f0124debcca062f6a"
+    },
+    {
+      "id": "logistics.shipment-exception:node",
+      "version": "logistics.shipment-exception.v1",
+      "capabilityId": "logistics.shipment-exception",
+      "runtime": "node",
+      "entrypoint": "src/logistics/shipment-exception.ts",
+      "sourceDigest": "62920319e530188feed7d7d022b7deef3acaee291911be52597c9dc98e167b25"
+    },
+    {
+      "id": "logistics.shipment-state:node",
+      "version": "logistics.shipment-state.v1",
+      "capabilityId": "logistics.shipment-state",
+      "runtime": "node",
+      "entrypoint": "src/logistics/operational-records.ts",
+      "sourceDigest": "1ff98fc86108f6af3f05f09654b1e58a7eaf9f48e46f69df8a67a2e46894f4cc"
+    },
+    {
+      "id": "logistics.supplier-dossier:node",
+      "version": "logistics.supplier-dossier.v1",
+      "capabilityId": "logistics.supplier-dossier",
+      "runtime": "node",
+      "entrypoint": "src/logistics/supplier-dossier.ts",
+      "sourceDigest": "c0a24e73369fe09738a44766db65944a55c2819af4453cd76ab17afed5aa2c04"
+    },
+    {
+      "id": "logistics.supply-chain-risk:node",
+      "version": "logistics.supply-chain-risk.v1",
+      "capabilityId": "logistics.supply-chain-risk",
+      "runtime": "node",
+      "entrypoint": "src/logistics/donor-risk.ts",
+      "sourceDigest": "b6a0c0b688d02909748b7a3a0ebf00616794341441df3f2995a1711504fe7bdc"
+    },
+    {
+      "id": "logistics.terminal-allocation:node",
+      "version": "logistics.terminal-allocation.v1",
+      "capabilityId": "logistics.terminal-allocation",
+      "runtime": "node",
+      "entrypoint": "src/logistics/freight-portfolio.ts",
+      "sourceDigest": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412"
+    },
+    {
+      "id": "logistics.terminal-events:node",
+      "version": "logistics.terminal-events.v1",
+      "capabilityId": "logistics.terminal-events",
+      "runtime": "node",
+      "entrypoint": "src/logistics/terminal-event-simulation.ts",
+      "sourceDigest": "ab7bcbd5aa7f75712c3f242ed7158ac8191446d4ba61bb0e571889ad7cf9d0fb"
+    },
+    {
+      "id": "logistics.terminal-readiness:node",
+      "version": "logistics.terminal-readiness.v1",
+      "capabilityId": "logistics.terminal-readiness",
+      "runtime": "node",
+      "entrypoint": "src/logistics/freight-portfolio.ts",
+      "sourceDigest": "9c382d2235cf286ba859a9480a8ebf72cfef5a97be1fca2a6778c2859326c412"
+    },
+    {
+      "id": "logistics.wind-route:node",
+      "version": "logistics.wind-route.v1",
+      "capabilityId": "logistics.wind-route",
+      "runtime": "node",
+      "entrypoint": "src/logistics/wind-route.ts",
+      "sourceDigest": "1c64987e9427e549d3c8458ebe2a039162020d569033ae7dcb4d04c9da40498b"
+    },
+    {
+      "id": "maritime.domain-encounters:node",
+      "version": "maritime.domain-encounters.v1",
+      "capabilityId": "maritime.domain-encounters",
+      "runtime": "node",
+      "entrypoint": "src/logistics/vessel-domain.ts",
+      "sourceDigest": "e27740b8bb374846ff6dfb71c16e80688b23552ce061bc334b00182443913fd9"
+    },
+    {
+      "id": "maritime.replay-window:node",
+      "version": "maritime.replay-window.v1",
+      "capabilityId": "maritime.replay-window",
+      "runtime": "node",
+      "entrypoint": "src/scientific/ship-replay.ts",
+      "sourceDigest": "fed649aa07fc744da958c6b7502b717c308e71c22e5def033f089bb8e4332e58"
+    },
+    {
+      "id": "maritime.ship-domain:node",
+      "version": "maritime.ship-domain.v1",
+      "capabilityId": "maritime.ship-domain",
+      "runtime": "node",
+      "entrypoint": "src/logistics/vessel-domain.ts",
+      "sourceDigest": "e27740b8bb374846ff6dfb71c16e80688b23552ce061bc334b00182443913fd9"
+    },
+    {
+      "id": "measurement.calibrated-window:node",
+      "version": "measurement.calibrated-window.v1",
+      "capabilityId": "measurement.calibrated-window",
+      "runtime": "node",
+      "entrypoint": "src/scientific/calibrated-window.ts",
+      "sourceDigest": "3e8c633847485e06d440d149cf9b475a41b098489d230eaa207c253a25e9e3ec"
+    },
+    {
+      "id": "measurement.calibration-affine:node",
+      "version": "measurement.calibration-affine.v1",
+      "capabilityId": "measurement.calibration-affine",
+      "runtime": "node",
+      "entrypoint": "src/scientific/measurement-instrumentation.ts",
+      "sourceDigest": "f62a08b2dea6f6f045600f1f82bebdebcba26c5503bf0c39bcce65af4ec52ace"
+    },
+    {
+      "id": "measurement.clock-affine:node",
+      "version": "measurement.clock-affine.v1",
+      "capabilityId": "measurement.clock-affine",
+      "runtime": "node",
+      "entrypoint": "src/scientific/measurement-instrumentation.ts",
+      "sourceDigest": "f62a08b2dea6f6f045600f1f82bebdebcba26c5503bf0c39bcce65af4ec52ace"
+    },
+    {
+      "id": "measurement.reservoir-linear:node",
+      "version": "measurement.reservoir-linear.v1",
+      "capabilityId": "measurement.reservoir-linear",
+      "runtime": "node",
+      "entrypoint": "src/scientific/measurement-instrumentation.ts",
+      "sourceDigest": "f62a08b2dea6f6f045600f1f82bebdebcba26c5503bf0c39bcce65af4ec52ace"
+    },
+    {
+      "id": "measurement.streaming-linear:node",
+      "version": "measurement.streaming-linear.v1",
+      "capabilityId": "measurement.streaming-linear",
+      "runtime": "node",
+      "entrypoint": "src/scientific/measurement-instrumentation.ts",
+      "sourceDigest": "f62a08b2dea6f6f045600f1f82bebdebcba26c5503bf0c39bcce65af4ec52ace"
+    },
+    {
+      "id": "physical-ai.clip-custody:node",
+      "version": "physical-ai.clip-custody.v1",
+      "capabilityId": "physical-ai.clip-custody",
+      "runtime": "node",
+      "entrypoint": "src/scientific/physical-ai-custody.ts",
+      "sourceDigest": "825e9e85837ccc8db464ae2a690a1d70dbfe1db748b2b405b43e6909d6fb06ac"
+    },
+    {
+      "id": "projection.corridor-delay.julia:julia",
+      "version": "projection.corridor-delay.julia.v1",
+      "capabilityId": "projection.corridor-delay",
+      "runtime": "julia",
+      "entrypoint": "julia/corridor_delay.jl",
+      "sourceDigest": "20db38441651865cb613a367393524e06e14ae8350d0a394f0d730d101256e75"
+    },
+    {
+      "id": "reconciliation.affine-exact:node",
+      "version": "reconciliation.affine-exact.v1",
+      "capabilityId": "reconciliation.affine-exact",
+      "runtime": "node",
+      "entrypoint": "src/scientific/affine-reconciliation.ts",
+      "sourceDigest": "73ef5a42a42709536a18198f23962607ceb414a6a5877ca58b91e02972bf96bc"
+    },
+    {
+      "id": "reconciliation.rational-constraints:node",
+      "version": "reconciliation.rational-constraints.v1",
+      "capabilityId": "reconciliation.rational-constraints",
+      "runtime": "node",
+      "entrypoint": "src/scientific/rational-reconciliation.ts",
+      "sourceDigest": "cabd7a7347d79bd4c5e6de67f00db12e08a4e34dfecdf3375c197657759f63ab"
+    },
+    {
+      "id": "registration.rigid-correlated:node",
+      "version": "registration.rigid-correlated.v1",
+      "capabilityId": "registration.rigid-correlated",
+      "runtime": "node",
+      "entrypoint": "src/scientific/correlated-registration.ts",
+      "sourceDigest": "f775b08c4e9c1a19d5799494a5a80032ecf7cb10cccc78a1b464e4e162c0a7a8"
+    },
+    {
+      "id": "replay.recorded-multimodal:node",
+      "version": "replay.recorded-multimodal.v1",
+      "capabilityId": "replay.recorded-multimodal",
+      "runtime": "node",
+      "entrypoint": "src/scientific/recorded-replay.ts",
+      "sourceDigest": "b3e54d44ad6157f069fa077caa225ac8c0cd8f4a7ca853a4eb68c278c860bdcb"
+    },
+    {
+      "id": "retrieval.retained-candidate-rank:node",
+      "version": "1.0.0",
+      "capabilityId": "retrieval.retained-candidate-rank",
+      "runtime": "node",
+      "entrypoint": "src/scientific/domain-instrumentation.ts",
+      "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+    },
+    {
+      "id": "routing.route-search:node",
+      "version": "routing.route-search.v1",
+      "capabilityId": "routing.route-search",
+      "runtime": "node",
+      "entrypoint": "src/logistics/route-search.ts",
+      "sourceDigest": "5b1ca0a9e68bed0e20968d46943c37c06f5bf1a00030f7d83849473e791b68a8"
+    },
+    {
+      "id": "routing.vehicle-routing:node",
+      "version": "routing.vehicle-routing.v1",
+      "capabilityId": "routing.vehicle-routing",
+      "runtime": "node",
+      "entrypoint": "src/logistics/vehicle-routing.ts",
+      "sourceDigest": "b194acacf668c46ad35812bf4f1426955be93cd2de5c115dca3ba0d08551ffe6"
+    },
+    {
+      "id": "science.align-observations:node",
+      "version": "science.align-observations.v1",
+      "capabilityId": "science.align-observations",
+      "runtime": "node",
+      "entrypoint": "src/scientific/acquisition-science.ts",
+      "sourceDigest": "023c35db96b968495310c1bccbd9bbbeaba9c3d8e5a3ffea3a614cc6d51ff1cd"
+    },
+    {
+      "id": "science.graph-attention-project:node",
+      "version": "science.graph-attention-project.v1",
+      "capabilityId": "science.graph-attention-project",
+      "runtime": "node",
+      "entrypoint": "src/scientific/graph-dynamics.ts",
+      "sourceDigest": "2471ae88a9ab57739da40126f7de0664cf69307e81e28d5a390cf295f5720f77"
+    },
+    {
+      "id": "science.manifold-graph-features:node",
+      "version": "science.manifold-graph-features.v1",
+      "capabilityId": "science.manifold-graph-features",
+      "runtime": "node",
+      "entrypoint": "src/scientific/graph-dynamics.ts",
+      "sourceDigest": "2471ae88a9ab57739da40126f7de0664cf69307e81e28d5a390cf295f5720f77"
+    },
+    {
+      "id": "science.replicate-covariance:node",
+      "version": "science.replicate-covariance.v1",
+      "capabilityId": "science.replicate-covariance",
+      "runtime": "node",
+      "entrypoint": "src/scientific/acquisition-science.ts",
+      "sourceDigest": "023c35db96b968495310c1bccbd9bbbeaba9c3d8e5a3ffea3a614cc6d51ff1cd"
+    },
+    {
+      "id": "sensing.camera-ground:node",
+      "version": "sensing.camera-ground.v1",
+      "capabilityId": "sensing.camera-ground",
+      "runtime": "node",
+      "entrypoint": "src/scientific/bev-projection.ts",
+      "sourceDigest": "6bf468d70e4e66f974d4e361b5a7ddcf327603562f7c3569629e38c23c6a9e2c"
+    },
+    {
+      "id": "sensing.gnss-solution:node",
+      "version": "sensing.gnss-solution.v1",
+      "capabilityId": "sensing.gnss-solution",
+      "runtime": "node",
+      "entrypoint": "src/scientific/gnss-solution.ts",
+      "sourceDigest": "53498f8fa09da28a7459bb511c011ea332b4157134aed68018d7e97dee4fe420"
+    },
+    {
+      "id": "sensing.spectral-indices:node",
+      "version": "sensing.spectral-indices.v1",
+      "capabilityId": "sensing.spectral-indices",
+      "runtime": "node",
+      "entrypoint": "src/scientific/spectral-indices.ts",
+      "sourceDigest": "d4332bcecd11c0517228aa4e3c85fcb13a0b96712912d2a9e3fbae77991a0e58"
+    },
+    {
+      "id": "simulation.finite-game:node",
+      "version": "simulation.finite-game.v1",
+      "capabilityId": "simulation.finite-game",
+      "runtime": "node",
+      "entrypoint": "src/logistics/finite-game.ts",
+      "sourceDigest": "ca300175bf8688f185e8ccf9829204616b6f11777b179e77a1871ffdfa63cc5b"
+    },
+    {
+      "id": "simulation.oscillator:node",
+      "version": "simulation.oscillator.v1",
+      "capabilityId": "simulation.oscillator",
+      "runtime": "node",
+      "entrypoint": "src/scientific/dynamics-reference.ts",
+      "sourceDigest": "bc8a4f307663c3712ec586e310e2419daba3f872831d1844721498d5d388c69b"
+    },
+    {
+      "id": "simulation.policy-replay:node",
+      "version": "simulation.policy-replay.v1",
+      "capabilityId": "simulation.policy-replay",
+      "runtime": "node",
+      "entrypoint": "src/logistics/policy-replay.ts",
+      "sourceDigest": "845086b013afe7fc27b9340b904365a3c93039745fea5778f2b900d7b20c28f0"
+    },
+    {
+      "id": "simulation.ship-step:node",
+      "version": "simulation.ship-step.v1",
+      "capabilityId": "simulation.ship-step",
+      "runtime": "node",
+      "entrypoint": "src/scientific/ship-replay.ts",
+      "sourceDigest": "fed649aa07fc744da958c6b7502b717c308e71c22e5def033f089bb8e4332e58"
+    },
+    {
+      "id": "simulation.truck-replay:node",
+      "version": "simulation.truck-replay.v1",
+      "capabilityId": "simulation.truck-replay",
+      "runtime": "node",
+      "entrypoint": "src/logistics/truck-replay.ts",
+      "sourceDigest": "c791faac2024499b92f1ee747889e78ae55b1f15150a7f0793425a38a5b9409d"
+    },
+    {
+      "id": "spatial.crs-project:node",
+      "version": "spatial.crs-project.v1",
+      "capabilityId": "spatial.crs-project",
+      "runtime": "node",
+      "entrypoint": "src/scientific/crs-projection.ts",
+      "sourceDigest": "eb2f1afb49a9319a866be80246c0512d1dd357bd84285d6dd61f92d9419361cd"
+    },
+    {
+      "id": "spatial.frame-transform:node",
+      "version": "spatial.frame-transform.v1",
+      "capabilityId": "spatial.frame-transform",
+      "runtime": "node",
+      "entrypoint": "src/scientific/frame-transform.ts",
+      "sourceDigest": "da5aab07edbcdca09414e0ef895e48c7acfa297342f6b713e78058554a9d7e14"
+    },
+    {
+      "id": "spatial.geodetic-coordinates:node",
+      "version": "spatial.geodetic-coordinates.v1",
+      "capabilityId": "spatial.geodetic-coordinates",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geodetic-coordinates.ts",
+      "sourceDigest": "638f5f90a3f69ac085cb7e315b0d7c832752e40c5c206da603ca347214b5da4d"
+    },
+    {
+      "id": "spatial.geofence-evidence:node",
+      "version": "spatial.geofence-evidence.v1",
+      "capabilityId": "spatial.geofence-evidence",
+      "runtime": "node",
+      "entrypoint": "src/scientific/geofence-evidence.ts",
+      "sourceDigest": "87f6d0ab9e77f05b401323ef8abf2a564e5cd93890bfe421f1dd464d8ce3bc82"
+    },
+    {
+      "id": "spatial.kriging-ordinary:node",
+      "version": "spatial.kriging-ordinary.v1",
+      "capabilityId": "spatial.kriging-ordinary",
+      "runtime": "node",
+      "entrypoint": "src/scientific/spatial-estimation.ts",
+      "sourceDigest": "02a2a16f928accf231707c8526b04a6d413f658ab1dacce7ad6e8e768feeeca5"
+    },
+    {
+      "id": "spatial.rtree:rust",
+      "version": "spatial.rtree.v1",
+      "capabilityId": "spatial.aabb-query",
+      "runtime": "rust",
+      "entrypoint": "rust/spatial-index/src/main.rs",
+      "sourceDigest": "c1be91917afabcc8c45d57a8b357ac2378e3e5628f156ce9c246845239cc3275"
+    },
+    {
+      "id": "telemetry.normalize-events:node",
+      "version": "telemetry.normalize-events.v1",
+      "capabilityId": "telemetry.normalize-events",
+      "runtime": "node",
+      "entrypoint": "src/pilot/telemetry-analysis.ts",
+      "sourceDigest": "abb70c2bf6d317c4b0cc31a6493e0441e19d7ab487b51067165b46ff7a2e5ebe"
+    },
+    {
+      "id": "telemetry.window-assess:node",
+      "version": "telemetry.window-assess.v1",
+      "capabilityId": "telemetry.window-assess",
+      "runtime": "node",
+      "entrypoint": "src/pilot/telemetry-analysis.ts",
+      "sourceDigest": "abb70c2bf6d317c4b0cc31a6493e0441e19d7ab487b51067165b46ff7a2e5ebe"
+    },
+    {
+      "id": "topology.descent-basins:node",
+      "version": "topology.descent-basins.v1",
+      "capabilityId": "topology.descent-basins",
+      "runtime": "node",
+      "entrypoint": "src/scientific/topology-analysis.ts",
+      "sourceDigest": "fce6bf1cd134eec241dc84132c8d3db3e4d0f02a050a70d5a381896677903504"
+    },
+    {
+      "id": "topology.graph-persistence:node",
+      "version": "topology.graph-persistence.v1",
+      "capabilityId": "topology.graph-persistence",
+      "runtime": "node",
+      "entrypoint": "src/scientific/topology-analysis.ts",
+      "sourceDigest": "fce6bf1cd134eec241dc84132c8d3db3e4d0f02a050a70d5a381896677903504"
+    },
+    {
+      "id": "transformation.evidence-table-join:node",
+      "version": "transformation.evidence-table-join.v1",
+      "capabilityId": "transformation.evidence-table-join",
+      "runtime": "node",
+      "entrypoint": "src/scientific/evidence-table.ts",
+      "sourceDigest": "77ab44aba4d2056bfae0151e919dac0afac776bcf3ef1277fdb3eebc7ad4d7d0"
+    },
+    {
+      "id": "twin.spatial-neighborhood:node",
+      "version": "twin.spatial-neighborhood.v1",
+      "capabilityId": "twin.spatial-neighborhood",
+      "runtime": "node",
+      "entrypoint": "src/scientific/twin-spatial-index.ts",
+      "sourceDigest": "28a31912cf3c494d80582cf781f4bdc2860a66f692be86bef9837fdd93a7adaf"
+    },
+    {
+      "id": "uncertainty.covariance-propagate:node",
+      "version": "uncertainty.covariance-propagate.v1",
+      "capabilityId": "uncertainty.covariance-propagate",
+      "runtime": "node",
+      "entrypoint": "src/scientific/covariance-propagation.ts",
+      "sourceDigest": "9f9465521fec7254fe213730152bbb73cf46d3c91904b876f2c9dd4dd5c605fe"
+    },
+    {
+      "id": "uncertainty.covariance-propagate.julia:julia",
+      "version": "uncertainty.covariance-propagate.julia.v1",
+      "capabilityId": "uncertainty.covariance-propagate",
+      "runtime": "julia",
+      "entrypoint": "julia/covariance/pushforward.jl",
+      "sourceDigest": "96f3483c55140716ad64a2f0396342b52d928e25597bd04c04bf3a14e8b97cf9"
+    },
+    {
+      "id": "workload.yield-budget:node",
+      "version": "1.0.0",
+      "capabilityId": "workload.yield-budget",
+      "runtime": "node",
+      "entrypoint": "src/scientific/domain-instrumentation.ts",
+      "sourceDigest": "7af9cdc97133f0780001b556cb9a51260e24c45a07ac058fe495c6a348ba3ef4"
+    }
+  ],
+  "limits": [
+    "Legacy method support is distinct from a qualified capability.job.v1 semantic adapter.",
+    "Source digests retain their declared entrypoint/dependency scope; this inventory is not a full build SBOM.",
+    "Admission, independent validation, commercial rights, field performance and physical action remain separate decisions."
+  ],
+  "inventoryDigest": "e5476b02e58d36c4b9c1d15ce08566b5d00ce3e8063dd3960ce064246687347c"
+}

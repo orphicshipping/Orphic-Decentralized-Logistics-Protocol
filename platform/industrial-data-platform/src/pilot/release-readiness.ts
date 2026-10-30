@@ -3,10 +3,12 @@ import { RELEASE_IMAGE_ENV, RELEASE_IMAGE_NAMES, RELEASE_LOCK_CONTRACT, RELEASE_
 import { validateCompleteReleaseLock } from "./release-inventory"
 export * from "./release-image-map"
 
-/** One producer for every default and inactive-profile image binding. */
+/** One producer for every default and inactive-profile image binding.
+ * Compose resets remove inherited build definitions; plain null is invalid for
+ * vendor-only services and cannot substitute for an explicit reset tag. */
 export function renderReleaseOverlay(value: unknown): string {
   const images = immutableReleaseImageIds(value)
-  return `services:\n${Object.entries(RELEASE_SERVICES).map(([service, role]) => `  ${service}: { image: "${images[role]}", build: null }`).join("\n")}\n`
+  return `services:\n${Object.entries(RELEASE_SERVICES).map(([service, role]) => `  ${service}: { image: "${images[role]}", build: !reset null }`).join("\n")}\n`
 }
 
 export function renderReleaseImageEnvironment(value: unknown): string {
@@ -32,7 +34,7 @@ export function parseReleaseOverlay(source: string): Record<string, string> {
   if (lines.shift() !== "services:") throw new Error("Release overlay requires its services header.")
   const images: Record<string, string> = {}
   for (const line of lines) {
-    const match = /^  ([a-z][a-z0-9-]+): \{ image: "(sha256:[a-f0-9]{64})"(?:, build: null)? \}$/.exec(line)
+    const match = /^  ([a-z][a-z0-9-]+): \{ image: "(sha256:[a-f0-9]{64})", build: !reset null \}$/.exec(line)
     if (!match || !Object.hasOwn(RELEASE_SERVICES, match[1]) || Object.hasOwn(images, match[1])) throw new Error("Invalid or duplicate release overlay service.")
     images[match[1]] = match[2]
   }

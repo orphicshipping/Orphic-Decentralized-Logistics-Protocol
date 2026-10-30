@@ -1,0 +1,2392 @@
+{
+  "contract": "orphic.documentation-audit-inventory.v1",
+  "sourceCommit": "7a24724c5913a767562f273d509e27e701cbe526",
+  "sourceDirty": true,
+  "scope": "ALL_TRACKED_MARKDOWN_RST_ADOC",
+  "counts": {
+    "files": 237,
+    "bytes": 11572829,
+    "requirementCandidates": 1035,
+    "missingRepositoryLinks": 0
+  },
+  "limits": [
+    "Candidate text includes explicit future scope and historical statements; it is not an implementation backlog without contextual review.",
+    "Link existence checks files, not heading validity, remote URLs, semantic adequacy or actual execution.",
+    "SourceDirty is explicit; content hashes bind the scanned bytes."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "58034cea19e77d95b1af64e1203c494049cfcab4c78ef6f1de13ac05ccd712c6",
+      "bytes": 730,
+      "lines": 11,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "c70496d53894e281dd448a9687ba124010954bd0d6a37ea02aa60cea6171e041",
+      "bytes": 2347,
+      "lines": 14,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "README.md",
+      "sha256": "dcf4e12c246349f7575d8484e4f2cf738c04441ae6831aaaaccb5817b7188f9c",
+      "bytes": 18549,
+      "lines": 278,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "c670c69409daf368930d794564be0b27b924ae604aba71ba38c198cdd7dc4820",
+      "bytes": 1775,
+      "lines": 12,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/3D-GEOSPATIAL-REFERENCE-STUDY.md",
+      "sha256": "7ee1feda3849312ad409c283cd24894b83b3f93fa22c72b149a28814cca25bbd",
+      "bytes": 6734,
+      "lines": 132,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "9533572e81b16f95bebdee51cac9a40006036df907aa347f2991af2c13dd9ad3",
+      "bytes": 17040,
+      "lines": 309,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/ATTACHED-INTAKE-INTEGRATION-REGISTER.md",
+      "sha256": "2b239db7da2aa08fb2b74ba01f774667abc55b33dfd442d2030e83ab8f6c3daa",
+      "bytes": 16114,
+      "lines": 98,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/AUTHENTICATED_LOCAL_REVIEW.md",
+      "sha256": "bd7ebd49846fc293293d333f01af0ffb97f1fdfece43ea9279bb888fa3ac7be9",
+      "bytes": 1204,
+      "lines": 21,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/CONTROL-PANEL-GATEWAY.md",
+      "sha256": "c0ef3fa6335d34cb1682ea550ff19247e42b6d9e9c82a4e1979ecaeda335f98c",
+      "bytes": 6767,
+      "lines": 68,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/CONTROL-PROTOCOL-INTEGRATION-REGISTER.md",
+      "sha256": "90b2d222e558bb72b8718f10a528fe551598124c702c4ef126cdb80ac731b01d",
+      "bytes": 47943,
+      "lines": 201,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 39,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/CONTROL-PROTOCOL-INTEGRATION.md",
+      "sha256": "b502d90f7256ea9efd2381493257cf382f496b74a9fb77d161cd368b22d15077",
+      "bytes": 10705,
+      "lines": 147,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/COUPLED-MOLDING-OPERATING-MODEL.md",
+      "sha256": "1e754036efe49f8f70d4a5cbd0ef162f39f8da6b4683d5ed8880fef2e170b0b9",
+      "bytes": 12241,
+      "lines": 85,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/CURRENT-STATE.md",
+      "sha256": "09e8fe746516fb3c9a27c0520d11946d9dca63a8d27f20f454407015dba436ca",
+      "bytes": 7683,
+      "lines": 58,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/DONOR-ARCHIVE-PROVENANCE.md",
+      "sha256": "7d025f58b773ec0d65b79e54dc435daee927fea3995f96f35ab0417df3cf1032",
+      "bytes": 7249,
+      "lines": 53,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/DONOR-WAVE2-PROVENANCE.md",
+      "sha256": "54e686518483101ba127971c0af91751d36b3f3760bf8ccc78a8ceaa1b1093c1",
+      "bytes": 8300,
+      "lines": 57,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/DONOR-WAVE3-PROVENANCE.md",
+      "sha256": "cda5dd1f87cf3b1816491581a6692d1692a3839e801846cb7d0595f1acb71cbd",
+      "bytes": 7247,
+      "lines": 47,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/DONOR-WAVE4-PROVENANCE.md",
+      "sha256": "d6d5130cfc87273fb7f194c4364269e5ef42892c590dfbece89a96e4816bd423",
+      "bytes": 6663,
+      "lines": 43,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/DURABLE-PRODUCT-CUSTODY.md",
+      "sha256": "b311733756e304a6a854b976b79c3b926624e391420d1e2526966dac62f234f7",
+      "bytes": 6192,
+      "lines": 42,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/DURABLE-TEMPORAL-STATE.md",
+      "sha256": "b56a1e01c72b29f6ed4bad50ade88738a02f17dede0144e55dec15b78866b06b",
+      "bytes": 6135,
+      "lines": 83,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/ENCRYPTED-RESTORE-QUALIFICATION.md",
+      "sha256": "a28102891633033500205de7801bd0c78277a8dddd50ccb3c1c13cd4b380200d",
+      "bytes": 4381,
+      "lines": 32,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/EXHIBITION.md",
+      "sha256": "a03526b7e6583ff38d5cd85325364ed0c35dcdcca6e2342407098757202226c5",
+      "bytes": 1493,
+      "lines": 26,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/EXPERIMENTAL-COMPUTE-ENERGY.md",
+      "sha256": "fb2ef420f5f1e64289afd1c3529826050c33199d704eb72e1c87fc398e103cac",
+      "bytes": 6055,
+      "lines": 65,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/FREIGHT-MARITIME-INTEGRATION.md",
+      "sha256": "ef86bafbb8d90d1ce869a6d2ee6f87102bd493a0fca2592cc6016104c56b63f7",
+      "bytes": 12345,
+      "lines": 165,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/GEOSPATIAL-ROUTING-INTEGRATION.md",
+      "sha256": "b85aeb263ae3176e5ebf5adacd3fa1af209dffe7fe4fbf1f94add7ac3b96652e",
+      "bytes": 9168,
+      "lines": 44,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/GOVERNED-COMPUTATIONAL-PLATFORM.md",
+      "sha256": "a519fbf52874aaebabb0afa9cff2e42a4bcf2ca4c4674b5188d88acfc79bddb0",
+      "bytes": 12399,
+      "lines": 78,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/GOVERNED-ECONOMIC-SCENARIOS.md",
+      "sha256": "cfbf175e9a71ae292364c45f092a5b03783ececba93a738409023560ae971292",
+      "bytes": 12508,
+      "lines": 95,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/IMAGERY-GNSS-SPATIAL-TOOLKIT.md",
+      "sha256": "76759b59acfdbf33bf201b5db8bd6689fb9aee5e972d071f94c7953219c09ee8",
+      "bytes": 8631,
+      "lines": 43,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/INDUSTRIAL_SOURCE_REVIEW.md",
+      "sha256": "d48c3a8ba8a30b5321d4f15ba264a858a26a9b5a3bd522e139170c933c4a7b5e",
+      "bytes": 3144,
+      "lines": 62,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/INTEGRATED-SYSTEM.md",
+      "sha256": "80e99ccc38f4d20d657c00e0aed709d326c9c1f06045ae9ea2640d2e820d4f75",
+      "bytes": 9179,
+      "lines": 107,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/LOCAL-ACQUISITION-INTEGRATION.md",
+      "sha256": "10644f6dab09767a04ad1d8a84a40e0f3be98aa9f2714f312e8c5f34e01d134b",
+      "bytes": 10962,
+      "lines": 170,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/LOCAL-COMPLETION.md",
+      "sha256": "fef574d04753aac0070b80c0df235f3e5321c24a01ed179dbbf9223723ddaee3",
+      "bytes": 28154,
+      "lines": 144,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 15,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/LOCAL-DURABLE-ACQUISITION.md",
+      "sha256": "5263a358daaaf33a13d5043721fca334ba8d9b659c705111a33dbb82ce853f6a",
+      "bytes": 8711,
+      "lines": 58,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/LOCAL-DURABLE-WORKFLOWS.md",
+      "sha256": "a266d16b20817c62233636348d180c00c51d7c3f42d720c9da72335fc73bf18e",
+      "bytes": 10433,
+      "lines": 72,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/LOCAL-IMAGE-QUALIFICATION.md",
+      "sha256": "1c8c44e43b9c216f3d250504fe6474173977ee2b5bcd89b5f7d1fd908ee6ad91",
+      "bytes": 18246,
+      "lines": 86,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 16,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/MACRO-SYSTEM-MODEL.md",
+      "sha256": "8b4e42cae117e5ffd29404d76ddd3ff90054f5e9209cd826be2ed2f68cd59cc4",
+      "bytes": 6428,
+      "lines": 164,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/NATIVE-DOMAIN-INTEGRATION.md",
+      "sha256": "d170c0d417e2df62f3ed02b3d253fba01b444f610ebc77a90430b42d68ebaf9c",
+      "bytes": 11863,
+      "lines": 149,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/NCP-ADOPTION.md",
+      "sha256": "ff8a831990e7434721709f2df0db3bf02849ef5f000728652e0a60d7ceaf559f",
+      "bytes": 19284,
+      "lines": 71,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 15,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/NCP-IMPLEMENTATION-STATUS.md",
+      "sha256": "77734912ae8302cd26e9b9d659a0c78beb2fdc5a0d60b51733fa1a16e64d8384",
+      "bytes": 3228,
+      "lines": 22,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/NEXT-GEN-UX-STUDY.md",
+      "sha256": "72085714a0675b2b640fe5b16ca515fea5250ea9aed215c101f30cb9bf253858",
+      "bytes": 6362,
+      "lines": 102,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/OMNIMODAL-AUTONOMY-RESEARCH-APPLICATION.md",
+      "sha256": "fb028d2fe9c7f80e0e81313ce1c8042d878a241314bb7e9e81f9d01620e37a39",
+      "bytes": 14126,
+      "lines": 130,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 12,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/OPERATIONS-DONOR-INTEGRATION.md",
+      "sha256": "9cdb9300f4d45a7368ef51d2bc503485a86547db77f00c89f51297ba706ddf15",
+      "bytes": 7967,
+      "lines": 58,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/PROJECT-INTEGRATION-AUDIT-2026-10-27.md",
+      "sha256": "e41efb1349cdd3795139301c9866655cf034af8e25d5da8d86b659921e582f6c",
+      "bytes": 9045,
+      "lines": 83,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/PROVIDER_BOUNDARY.md",
+      "sha256": "b9716f4c2cd24a610852703fb0b7b68216fea660157439e934a8ed4ed09f9ee1",
+      "bytes": 6896,
+      "lines": 122,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/PUBLIC-COMPUTE-PROFILES.md",
+      "sha256": "fe8ca897b1a94a3203b94607dcbaaf84394b4405ba6b80483ee5ca0aa604d958",
+      "bytes": 4264,
+      "lines": 60,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/PUBLIC-INTELLIGENCE-SOURCES.md",
+      "sha256": "fb17c222bb8f058910a36a83c7b3d8a1d3491e691dd8e7111809780724c38095",
+      "bytes": 10933,
+      "lines": 73,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/READ-SURFACE-COVERAGE.md",
+      "sha256": "8d31e01249fa5f298939a15fca2fbb303d94953bf8a47780b17575baae8335e4",
+      "bytes": 36752,
+      "lines": 212,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 16,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/RECHECKABLE_REVIEW.md",
+      "sha256": "b33be032baf35ab259129ad69c4450373c626639414262a1da1bea2e3da8ec87",
+      "bytes": 4557,
+      "lines": 76,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/RESIN-SHIPMENT-ASSESSMENT.md",
+      "sha256": "fc75ea5ab4ae3d7e4ed2f26e48fc5bf74d21443b57d0bf9bd02b57d1a799c08b",
+      "bytes": 11854,
+      "lines": 64,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 10,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/RETAINED-INSTRUMENT-WORKBENCH.md",
+      "sha256": "a3a28ad495ca3c311d73e818b2c0c6b4b4efd73da1be25fcb18bb221a8a2804d",
+      "bytes": 10415,
+      "lines": 156,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SCENE_WORKSPACE.md",
+      "sha256": "d916ea5275d51af8a269a405297a940e0272f44bd6fb40f8789d3a0c5efbc20f",
+      "bytes": 7991,
+      "lines": 131,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SCIENTIFIC-SIMULATION-INTEGRATION.md",
+      "sha256": "7a5269386da975b40b618726ca2b0147d991a36dac51c926c9fbb7131813b0e4",
+      "bytes": 9100,
+      "lines": 50,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SECURITY-AUDIT-2026-10-27.md",
+      "sha256": "e784c47b28fa60e9e94aad706fafd964be2ce46f8b78908ead3997c083d5ee4e",
+      "bytes": 19109,
+      "lines": 174,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SPECIALTY-FREIGHT-ENTRY.md",
+      "sha256": "5a0154f17a8b36cf803ef36459c50772f50c2790a2602cd27927f982b0e69f58",
+      "bytes": 15484,
+      "lines": 93,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 12,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/STACK_ROLE.md",
+      "sha256": "31985ecda9e0a0904859f1075626c8ed7466f7e6a357483e5082bcab33b31b5f",
+      "bytes": 2780,
+      "lines": 32,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SUPPLIED-AUDIT-REMEDIATION-2026-10-28.md",
+      "sha256": "4b9929aef07db29a8beeed11765a57b67902c4c91548dd27ebe9a1b2d4943f2c",
+      "bytes": 14907,
+      "lines": 73,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SUPPLY-CHAIN-OPERATING-LOOP.md",
+      "sha256": "8a86222e989551ab5ed0628285bcfa503a738998da1f3fe21ea129716911615f",
+      "bytes": 14276,
+      "lines": 95,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 10,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SYSTEM-AUDIT-TASKS-2026-10-27.md",
+      "sha256": "ff94c620bf9762fa231b3f0020510ed6d4e74ccf87e23166ab5919db64e3a494",
+      "bytes": 27074,
+      "lines": 160,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 32,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/SYSTEM-CAPABILITY-REGISTER.md",
+      "sha256": "46dabbc67b57c31cf9733f9ac26e790dcad756df686d46135f02d3976fe320f7",
+      "bytes": 90723,
+      "lines": 381,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 40,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/THREE-GEOSPATIAL-STUDY.md",
+      "sha256": "a263c660a86f204d10f4f0e41ad61193e02f40b6b1612be029f0be354c587f91",
+      "bytes": 4037,
+      "lines": 82,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/UNIFIED-OPERATING-WORKSPACE.md",
+      "sha256": "6f5977b4de32a4f443c82afbf090c111bfb595c8e5e382ba60a8863a80bb136a",
+      "bytes": 12057,
+      "lines": 130,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/UNIFIED-PLATFORM-ACCEPTANCE.md",
+      "sha256": "2aab45ddb06eeaef76473df3187230ea7c8d77cc545d00084fb76029196209d0",
+      "bytes": 11420,
+      "lines": 80,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 14,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/UPLOADED-SYSTEM-COMPARISON.md",
+      "sha256": "5d35bd16005cd6795b488d906d7827c372cf294e0a13a6a7150170f728e9b7f5",
+      "bytes": 15002,
+      "lines": 127,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 11,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/designs/POLYMER-RESIN-LOGISTICS.md",
+      "sha256": "5dcee4794e7fdefbd01d801c0ce876cc0617385a70fa497f899293c9c82c5eb5",
+      "bytes": 15547,
+      "lines": 79,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 13,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/designs/SHIPMENT-EXCEPTION-SHADOW.md",
+      "sha256": "9c73599c75aeca5146d4aad91bf25305ce1393c1174db1ef822c5704bfa81d73",
+      "bytes": 9238,
+      "lines": 78,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 12,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/COVARIANCE-SCALE-FIX.md",
+      "sha256": "7f8c2ac7688a3dcc002f9a7c2579cf8be7bfc8d43b4939d5b2908b4604fcf905",
+      "bytes": 6735,
+      "lines": 62,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/bounded-build-post-success-reclaim-v1/README.md",
+      "sha256": "df32250ebcafcb5b9ad3b98de79d2be3fad0f5f4ee8ae1d914baad2346d6e3a1",
+      "bytes": 1126,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/build-tenant-default-v1/README.md",
+      "sha256": "2d78cfc9c986843aaaa7b7039618e2b8d97db67a46b900941891cfd7ededad46",
+      "bytes": 621,
+      "lines": 4,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/economic-platform-ten-runs-v1/README.md",
+      "sha256": "4ae0f030391f845841ffb19b002b5925b467e2920817aed6081a4364cff41dac",
+      "bytes": 3049,
+      "lines": 21,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/frozen-15be755-regression/README.md",
+      "sha256": "0053b9a766e852dd5613c0310487dd8639804740370b325ee3c79c9cf286249c",
+      "bytes": 847,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/frozen-b50ae22-regression/README.md",
+      "sha256": "a101a449269629538d12b7f7005f87b828c108c6d0d8267ffc0f3b939c46ed0f",
+      "bytes": 703,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/julia-build-transient-trust-independent-v1/README.md",
+      "sha256": "8d8c8d3cb87fcf08295f88cdda0ede30002ab0fd57e9efe03a1f09499a12594a",
+      "bytes": 801,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/julia-build-transient-trust-v1/README.md",
+      "sha256": "d20d4e54c71945f1db462fa9dee589c5b05e72c6a8a5384bd70aed885147f814",
+      "bytes": 1604,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/julia-guardian-reuse-independent-v1/README.md",
+      "sha256": "a4f4d0a9f8d3152d31fe33ce6c7e19dbf19c1b241465e1b1cfaa2e08e0d99475",
+      "bytes": 724,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-build-resource-recovery-15be755/README.md",
+      "sha256": "6d77174210efac3f07d62ec066fcb28aa72cc27e755b459244680a0af91bbd23",
+      "bytes": 1547,
+      "lines": 10,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-observation-browser-2026-10-27.md",
+      "sha256": "4106a7c30170f4429a2f1abbb02b4bceedb19c6c207d08e6b738191040b4de6c",
+      "bytes": 4835,
+      "lines": 33,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-read-browser-2026-10-27.md",
+      "sha256": "aa0a87ea2967af909a0eec18718c233a14bce6898b5fd3d6ec207b7366453d2c",
+      "bytes": 3652,
+      "lines": 30,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-read-frontend-image-2026-10-27.md",
+      "sha256": "91f81ba9f366c69d2c08e86eaf8ba64e1d4f691c504e78c812d8856319d05db3",
+      "bytes": 2803,
+      "lines": 46,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-read-gateway-2026-10-27.md",
+      "sha256": "97d2aca71be4545f47a9a3348b6546426c9ed8a19ebd64f5b0cd55850748d3a3",
+      "bytes": 2822,
+      "lines": 51,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-security-observation-gateway-2026-10-27.md",
+      "sha256": "1a895d393800209fde9260aedbdcae043a84bea30c5a0351cac6abc7edb0d7d6",
+      "bytes": 3235,
+      "lines": 60,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-vfs-build-controller-15be755/README.md",
+      "sha256": "60c142b7ed3428c84eb81ea69b48cd4a4c70ea4fbe125912da94bf7f4cbce4f9",
+      "bytes": 640,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/local-vfs-build-controller-v1/README.md",
+      "sha256": "43aede467e12ffef96eb8d4fb4c7b4b47ca88fc78535cf9f1bf8cb7369db6256",
+      "bytes": 1455,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/merged-platform-boundaries-v1/README.md",
+      "sha256": "0cfadba3feae212ed8015f69b34a87cefbebdba92d9a5038bf8eed1c1601db29",
+      "bytes": 590,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/molding-readiness-v1/README.md",
+      "sha256": "79e950a6e820ea4bcc1d14acb021887b935eba25ab75a0a5715036de6625a550",
+      "bytes": 5605,
+      "lines": 35,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/ncp-adoption-independent-v1/README.md",
+      "sha256": "18f2b9ae78c3e1f9460dbedff6c705c094b7eb9cd802ab18a927061f664516c3",
+      "bytes": 1097,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/ncp-local-build-resource-checkpoint/README.md",
+      "sha256": "811f600c50574082bc6a566e64f7c95b1a70e5480f98f95a7d16bde74923da8c",
+      "bytes": 1620,
+      "lines": 10,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/node-supervisor-boundary-independent-v1/README.md",
+      "sha256": "11db0b898136bddbfebf3ab5a928751d46184f8b69c72012cc9ae7945ecf6352",
+      "bytes": 790,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/optimized-qualification-mode-independent-v1/README.md",
+      "sha256": "77f603d4329a216fa9122c9d444be1e3a6401f570a7198287c7fff98e7f43460",
+      "bytes": 651,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/optimized-qualification-mode-v1/README.md",
+      "sha256": "f36bb15b5dbe3f405577df20bbc19501c289d492ce5379775094b4d922dded45",
+      "bytes": 1126,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/producer-command-lifecycle-20261028/README.md",
+      "sha256": "cec1c0d22673864a1a26ce064fd024de0624b72404fdc54485e57e24c531b9b2",
+      "bytes": 3085,
+      "lines": 14,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/producer-command-lifecycle-independent-v1/README.md",
+      "sha256": "93e8f62ce1ea5714748b9a0e7a909cc5a9fcb5c4a2e9a792291ad810dab42c90",
+      "bytes": 1115,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/public-intelligence-sources-v1/README.md",
+      "sha256": "436830d58d917283e6366eea9aa3f5c47152d01abaa8f56067399c4c006c87a2",
+      "bytes": 3883,
+      "lines": 26,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/public-intelligence-sources-v1/ice-radar-research/orphic-ice-radar-official-research.md",
+      "sha256": "317e06344072a856f57b81b30ec2c00c09def12d371625c5aa176ceb2b11b26d",
+      "bytes": 6233,
+      "lines": 35,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/public-intelligence-sources-v1/public-source-research/orphic-public-sources-official-research.md",
+      "sha256": "ea9ce51593081cadfee09bdc3ff708d9afe13c75d8df3f2fdb5174370e718342",
+      "bytes": 8874,
+      "lines": 46,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/public-intelligence-sources-v1/swpc-initial-independent/swpc-review-report.md",
+      "sha256": "dba4a01368aacb5669dda1c18fef21e402a074829c0c17ce1cd6638d52e0b1f8",
+      "bytes": 5092,
+      "lines": 29,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/public-intelligence-sources-v1/swpc-object-independent/swpc-object-review-addendum.md",
+      "sha256": "c40808abd10e83e09a287aa57456a49a0ca1c913a4d463fec02f4158729d5a20",
+      "bytes": 2898,
+      "lines": 19,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/resin-shipment-assessment-v1/README.md",
+      "sha256": "a1eefb90110ed7b05aea3d73145a31c654644800f11ef2e1e271e8661f10d08e",
+      "bytes": 4600,
+      "lines": 28,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/retained-compute-attempts/README.md",
+      "sha256": "4c04d253b4182e92e387600dee63dc564d39c4a610afda356fb7874270060b6f",
+      "bytes": 1493,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/retained-compute-attempts/scaling-fixture-followup/README.md",
+      "sha256": "2036a864c07cf3a21faf72bc37587570069d7cc03e67f75770fc90fd1b37b583",
+      "bytes": 1519,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/source-7b9a836-build-epoch-selection/README.md",
+      "sha256": "628432cc86de8f1120d9df48df7737f286dbff295d9373c29f47eb10ea5561a9",
+      "bytes": 725,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/source-7b9a836-build-failure/README.md",
+      "sha256": "26e66dd1362eaf6512b4250945e8f74cddb88f6a79737e354ef2e29371d4036a",
+      "bytes": 939,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/source-fbd99ec-build-epoch-selection/README.md",
+      "sha256": "cca44a22bd2b416d17d800fa1e13e4b92964097c72a8c8acc2e0b738a89dec30",
+      "bytes": 814,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/specialty-freight-entry-v1/README.md",
+      "sha256": "cf804fe3570a47792685a7da1455cb7575d2df4e0436f2ef73bbecd725721f81",
+      "bytes": 1199,
+      "lines": 10,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/supplied-audit-remediation-v1/README.md",
+      "sha256": "22c3a8af3dca8688149bc19dba4be688ecb08bb13bbc0914645af8af029f75cb",
+      "bytes": 2367,
+      "lines": 16,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/supplied-audit-remediation-v1/independent/orphic-fixture-final-review.md",
+      "sha256": "7bf19a1839d9d734f3124524f2004b6016c648b5080aceb05267ad2baa87657e",
+      "bytes": 6064,
+      "lines": 44,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/unified-platform-ten-runs-v1/README.md",
+      "sha256": "7a7d3ae54f52f7478ca83f0ff4b9e743ef593814208c7e5fbf16960883955d91",
+      "bytes": 9619,
+      "lines": 53,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/evidence/unified-stack-source-v1/README.md",
+      "sha256": "1d3f712633242d824504be34415868661924ac3cb691e91bc1c41009d5f4d827",
+      "bytes": 790,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/responsive-exhibit.md",
+      "sha256": "4ef0402a9f6c0113c8532161b2bd560999bb6d8a550055e20fd49226a9a13162",
+      "bytes": 1237,
+      "lines": 22,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/ADDITIONAL-GEOSPATIAL-SOURCE-INTAKE.md",
+      "sha256": "689b7ab011182219a25acf2993f355c1811359db2e28526a8deb8ac497fb6d20",
+      "bytes": 10445,
+      "lines": 55,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 9,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/FREIGHT-ENTERPRISE-DESIGN.md",
+      "sha256": "5c7120737e9815e26fea20997106a250e92a4a625241c89b971d2ca87d5d8360",
+      "bytes": 37118,
+      "lines": 246,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 25,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/JULIA-PROFILE-ARCHITECTURE.md",
+      "sha256": "100a18f8cee95b4f0ffbb7bf1dd67172d9c32c207973a8b41353952167e95a22",
+      "bytes": 11484,
+      "lines": 98,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 14,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/LOGISTICS-SIMULATION-INTAKE.md",
+      "sha256": "f97f21bc9196dcea3f20a17adc08f450405f77a11942ee89065526896022bf6a",
+      "bytes": 12616,
+      "lines": 113,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/NATIVE-MODULE-COHERENCE.md",
+      "sha256": "d4f649bad22eb8286fb7f1942c06aad4ef3168ef950b4dc187dfd6dfea15dc22",
+      "bytes": 6882,
+      "lines": 45,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/PHYSICAL-AI-SOURCE-AUDIT.md",
+      "sha256": "8215e28f76622f6f67f480cae162b011dbff1bdec7c2a8e9729a32251cbde89d",
+      "bytes": 19205,
+      "lines": 134,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 10,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/ROUTING-SOLVER-INTAKE.md",
+      "sha256": "99625d684860417219fe5865241a926252d7fd7c6a80fefeb38e8c8c57b1b00d",
+      "bytes": 22407,
+      "lines": 194,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 10,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/RUST-SPATIAL-TWIN-SOURCE-INTAKE.md",
+      "sha256": "61e8037c23c22230f36c464972b56b66b4ec10fab70c6e356e9aa5ee5a198b5d",
+      "bytes": 14179,
+      "lines": 82,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "docs/studies/SURFACE-RUNTIME-ENTERPRISE.md",
+      "sha256": "c3ce56e988e7fc0e65d62d21279e4f8bbba86a595f7bc77b2098ec3f7d93a26c",
+      "bytes": 26912,
+      "lines": 231,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 17,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/AGENTS.md",
+      "sha256": "5db5b778eb47671a804bd6c389982c6179d81d72dd88efabb6ba6f6e9995a1f0",
+      "bytes": 551,
+      "lines": 10,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/E27-GGTO-20261024-ASSET.md",
+      "sha256": "77d00c02301436b2c838d58660565918f2fd52715887794e078b11cfd96483b2",
+      "bytes": 2455083,
+      "lines": 24344,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/README.md",
+      "sha256": "4c0e47ec089c4dbb6b05e59eae0d2e5d6430180c39557704913437c5ff545097",
+      "bytes": 10875,
+      "lines": 113,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/SCALING.md",
+      "sha256": "393f6c5d8d19ec7c6f6d32a0d82c41b13b9bbcbcc5621a7a9255e25d5afbc391",
+      "bytes": 12386,
+      "lines": 116,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/SECURITY.md",
+      "sha256": "642a33f2949b171aba2305d6724073fef886e909920b37b999af9403d0491805",
+      "bytes": 972,
+      "lines": 10,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/SYSTEM-GRAPH.md",
+      "sha256": "8d4a63fc518a344147fd6d59287e2b611c87387ed16840af71d518c615eaaf8a",
+      "bytes": 32442,
+      "lines": 432,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 19,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/assets-08-parts/WLS-ASSETS-08-00-START-HERE.md",
+      "sha256": "61133b36d20c2d5e9aabcdd97c94a5c896c311799427f016c595828100cc78bd",
+      "bytes": 5396,
+      "lines": 94,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/assets-08-parts/WLS-ASSETS-08-PAYLOAD-01-OF-03.md",
+      "sha256": "5acf97568bda6e52b6ab40b16922ce9473c9221642e4d368d34dd77d7fb650fc",
+      "bytes": 2693821,
+      "lines": 26680,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/assets-08-parts/WLS-ASSETS-08-PAYLOAD-02-OF-03.md",
+      "sha256": "1e551b26d559806b5595f67043ad5ba86712a67b0972468f7dc1005ce0f86579",
+      "bytes": 2693821,
+      "lines": 26680,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/assets-08-parts/WLS-ASSETS-08-PAYLOAD-03-OF-03.md",
+      "sha256": "2d0c6530ca3b1a8835f7b598a16d307a4ecb1e94275cfa14802d2a82bab5d15e",
+      "bytes": 1892734,
+      "lines": 18749,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/README.md",
+      "sha256": "ee004dad34126e4a051b0590bf893d6994253bdcb667ca7af5b5bf5affd12d7c",
+      "bytes": 15395,
+      "lines": 129,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/README.md",
+      "sha256": "3729b0a3999267124ba437f692ad4f66cda96969e6c182f92556339feac8ab58",
+      "bytes": 4703,
+      "lines": 81,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/evidence/README.md",
+      "sha256": "bb9abffc3bbefbb0315bfacfc720093dea938738b9fa02574cef9b45f43114b7",
+      "bytes": 1505,
+      "lines": 23,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/gateway/retained/share/licenses/oauth2-proxy/dependencies/github.com/google/s2a-go@v0.1.10/LICENSE.md",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "lines": 203,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 9,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/README.md",
+      "sha256": "ee6026d34f935122ba3f068e7f6b5279d07b3a06c04f509dadc919155937d0f4",
+      "bytes": 7713,
+      "lines": 130,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/evidence/auth-followup/README.md",
+      "sha256": "7888f3a5b0e6fc118d14391f2a235d209a8c5f843ffb36b7ad9b9c8135c0dcd1",
+      "bytes": 1289,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/metrics/modules/github.com/fatih/color@v1.19.0/LICENSE.md",
+      "sha256": "de95ed802d2f90e3c72cb3c9a927cca5f2aec234a3ef1250232db0f8178b2d93",
+      "bytes": 1079,
+      "lines": 21,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/metrics/modules/github.com/google/s2a-go@v0.1.9/LICENSE.md",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "lines": 203,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 9,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/metrics/modules/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0/internal/casing/LICENSE.md",
+      "sha256": "20873bd48d04a4e4075ee881ec2a5f3a3b14bf4920018b1131a7c52ec9b4a318",
+      "bytes": 1486,
+      "lines": 29,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/metrics/modules/github.com/mdlayher/socket@v0.6.0/LICENSE.md",
+      "sha256": "7ac20f598f63dfd35c7c6c3844073af0bebfa436cfe58b91af9ac17cd727ea42",
+      "bytes": 1070,
+      "lines": 10,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/metrics/modules/github.com/mdlayher/vsock@v1.3.0/LICENSE.md",
+      "sha256": "5d24a7ca6850e288a5b7c596a0d5f03d71c862393c7b808286f57b27b79cac23",
+      "bytes": 1075,
+      "lines": 10,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/metrics/modules/github.com/oklog/ulid/v2@v2.1.2/AUTHORS.md",
+      "sha256": "8c80e6a135c273f6f5abf9e9a02e16677dd70a3ee846e4b3283217549c3c17de",
+      "bytes": 59,
+      "lines": 3,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/metrics/modules/github.com/stackitcloud/stackit-sdk-go/core@v0.27.0/LICENSE.md",
+      "sha256": "218ab5890224ca9cb477661eb9ad73c61a18809410104e9c881103fef7169a53",
+      "bytes": 10940,
+      "lines": 202,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 9,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/object/modules/github.com/fatih/color@v1.19.0/LICENSE.md",
+      "sha256": "de95ed802d2f90e3c72cb3c9a927cca5f2aec234a3ef1250232db0f8178b2d93",
+      "bytes": 1079,
+      "lines": 21,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/object/modules/github.com/google/s2a-go@v0.1.9/LICENSE.md",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "lines": 203,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 9,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/object/modules/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0/internal/casing/LICENSE.md",
+      "sha256": "20873bd48d04a4e4075ee881ec2a5f3a3b14bf4920018b1131a7c52ec9b4a318",
+      "bytes": 1486,
+      "lines": 29,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/object/modules/github.com/oklog/ulid@v1.3.1/AUTHORS.md",
+      "sha256": "8c80e6a135c273f6f5abf9e9a02e16677dd70a3ee846e4b3283217549c3c17de",
+      "bytes": 59,
+      "lines": 3,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/deploy/pilot/services/licenses/object/modules/github.com/philhofer/fwd@v1.2.0/LICENSE.md",
+      "sha256": "430da36bd967b28fc662f05e9245306da10941e93911052114a20ef10e4410f8",
+      "bytes": 1061,
+      "lines": 7,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/CL-20261025-ASSETS-08.md",
+      "sha256": "fa5dbb8f6de94f81e13650b9c1adabff265ed3dd3c644718ce3f3d3aff70c78c",
+      "bytes": 11595,
+      "lines": 126,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 10,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/CONTROL-PROTOCOL-SOURCE-DELTA.md",
+      "sha256": "c7e1d9b09ca1bae65fa656285e877fb093ef67c789cb24daffecaa2021f8095f",
+      "bytes": 10408,
+      "lines": 63,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/RETAINED-INSTRUMENT-WORKBENCH-REGISTER.md",
+      "sha256": "5d51e74e478df1e18371a6f1e349b4d3a0e6f2df5f2b51d5f8e4168c8b01bc7f",
+      "bytes": 17726,
+      "lines": 118,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/abstract-corridor-workflow.md",
+      "sha256": "c5a9b1d1b3d600367c0407b5c3cab299c7f649847c30a1de464ee2001fafef53",
+      "bytes": 10030,
+      "lines": 49,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-bridge-audit.md",
+      "sha256": "cd80bcb10e88e1b171b3b1ed5f1f0c15cb52c14cb1218467a1f931b7bbe9275d",
+      "bytes": 8084,
+      "lines": 51,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-extractors-audit.md",
+      "sha256": "8b9efec0cd032346884daddc8faa4757744b8db4e5871eeef42383df739b266e",
+      "bytes": 12665,
+      "lines": 76,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-plans-audit.md",
+      "sha256": "b72fcc40c2c3049e15e39820259d2530319c2a3cd143eb47a06e1966fdea80c7",
+      "bytes": 8182,
+      "lines": 55,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/acquisition-science-audit.md",
+      "sha256": "674ab98800a46d89cc9b562aab549428b44027d5cbc43a89832161a583ccdce5",
+      "bytes": 11024,
+      "lines": 56,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/capability-architecture.md",
+      "sha256": "a8e49dacec5da1f045f4d509690d90fef889fc6ae0fa04b5e69ba8c2f7812d31",
+      "bytes": 24754,
+      "lines": 122,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 14,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/carrier-safer-audit.md",
+      "sha256": "644857b9eca0c55e68bce80d34557e335a9d678d3d6ccddbb909ee46c4916012",
+      "bytes": 7992,
+      "lines": 131,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/compute-attempt-custody.md",
+      "sha256": "6f29985dda3cd958d61f7c41d3249960e68113bbc9f2bb84feb0de31d79bd5b0",
+      "bytes": 4245,
+      "lines": 34,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/cooperative-fleet-audit.md",
+      "sha256": "236c02ac0633617e0d6e1d25a9c56e3e0e44ec967ce62f8b9084d3192a1b29a5",
+      "bytes": 8568,
+      "lines": 118,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/coordinate-transforms-audit.md",
+      "sha256": "60d428021f199fdb697ef65e158eb75cf80f1e326b2d13f8e15535202bb36fbd",
+      "bytes": 8124,
+      "lines": 45,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/correction-impact-audit.md",
+      "sha256": "365af23111d9d735759e66ea5a4fcbefb7683caa6ce7c38f35fb2681f1fd9cad",
+      "bytes": 6207,
+      "lines": 34,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/dataframes-audit.md",
+      "sha256": "a0cb9f067c4758d2b4e682d6adc0cc0a52d679938fa57e3e9aefa61bccad49f8",
+      "bytes": 9244,
+      "lines": 56,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/domain-instrumentation-audit.md",
+      "sha256": "19e1fca03353f7170e45a9136fab98949d8239357e503fa42405883d56ec0a7c",
+      "bytes": 8738,
+      "lines": 40,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/donor-risk-audit.md",
+      "sha256": "2d394acb6413ee8f7db4ba2742d97c5c33f9a3ef81604d0a5d1d54b8392562c2",
+      "bytes": 8055,
+      "lines": 53,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/dynamics-reference-audit.md",
+      "sha256": "2cdd28aa076f2c45f073d44df7c27e53c5d5b35d13c9f439a093e5fff80dd9a0",
+      "bytes": 10321,
+      "lines": 52,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/environmental-models-audit.md",
+      "sha256": "9c80ab8cc8c04eda5ba54790f78ce87122459dae2b70dee39af2f537a5a53df2",
+      "bytes": 10624,
+      "lines": 68,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 11,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/estimation-instrumentation-audit.md",
+      "sha256": "4e925f91b3395c31c23ce4d8289b266aad62eef64e3ae34ae6b6e3bb992486cc",
+      "bytes": 10435,
+      "lines": 49,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/eu-canada-apis.md",
+      "sha256": "e754328730f59a76b8c907df95956ee057bceb5f9b58ee4f51c7e3db9900c52c",
+      "bytes": 46812,
+      "lines": 389,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 23,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/abstract-corridor-v1/README.md",
+      "sha256": "1a523610216cd6c3381f287c671a9b579e5c0441c713284f32284806600cf310",
+      "bytes": 4321,
+      "lines": 16,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/acquisition-stack-helper-v1/review/README.md",
+      "sha256": "7b9baf573b5b8dffb1867ae60f039af47345b95a97bda66f398c9bee513de2d7",
+      "bytes": 1238,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/corridor-stack-helper-v1/author/README.md",
+      "sha256": "f1c220986a69579859ab9bc2469c102008944fa08fb77d7cdd4420a8dc90b593",
+      "bytes": 1506,
+      "lines": 10,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/covariance-interchange-v1/README.md",
+      "sha256": "02933e60d7cd01001a70a6cfb037565601a5c6f9e6152428a138ee4e202515e0",
+      "bytes": 1953,
+      "lines": 12,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/current-test-fixtures-v1/README.md",
+      "sha256": "d07d74e92cdcfd5c57d52fd3f445b80e14280c1d6ba8377bc1ff97136de5fa61",
+      "bytes": 1103,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/julia-guardian-compatibility-v1/README.md",
+      "sha256": "952339e58500295d6347a0668be316e77c8a8f24abe484b12540f260e65e12c0",
+      "bytes": 1279,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/julia-guardian-reuse-v1/README.md",
+      "sha256": "b37200ad2e9840d34678a90f28c3eb2ed46cd942bfb35c75b6bc3e3bce9a4913",
+      "bytes": 1398,
+      "lines": 8,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/local-release-attestation/README.md",
+      "sha256": "83ab04efce4afc1153020a8d8399da120597635b2ed5b3b1bceab8b755763e1c",
+      "bytes": 1955,
+      "lines": 32,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/evidence/pure-api-runtime-boundary-v1/review/README.md",
+      "sha256": "435c7374488d367ab702d0cc41ecb3b54523862e0ec020ec3cc4adbc971d419f",
+      "bytes": 836,
+      "lines": 6,
+      "category": "RETAINED_EVIDENCE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/facility-render-audit.md",
+      "sha256": "8e8d89c58b858e88475f1d998e9371321701fb0c2bf4ed782781a0521d8ef3e9",
+      "bytes": 7105,
+      "lines": 114,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/fleetbase-audit.md",
+      "sha256": "247fb131c3d14749555bea5967832e1dd52009af445bd74a05d529bbf65eee1c",
+      "bytes": 8966,
+      "lines": 54,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 9,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/freight-eta-audit.md",
+      "sha256": "e86d0310b9ad0ad9714429c67e9455de770b9f1a2148fee3589fd00d7d7e64a1",
+      "bytes": 6751,
+      "lines": 114,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/geodesy-gis-audit.md",
+      "sha256": "229b473c61620a801b0c2eb76ddc910c0d042b09177583bdf6cc445eccacef2d",
+      "bytes": 7595,
+      "lines": 43,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/geometry-instrumentation-audit.md",
+      "sha256": "978822421de72d81a87c0d92ee12fafb552003197e4b1d7485c8a234114deb17",
+      "bytes": 8385,
+      "lines": 40,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/geostats-audit.md",
+      "sha256": "9dc50c130e6ebca9bc3935a5e950b0936fcfbe45da1c187dbd503439cad74ad8",
+      "bytes": 7560,
+      "lines": 44,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/graph-dynamics-audit.md",
+      "sha256": "969cfd1ffff0870e13a29e01e8bbc7c2c9b003ccd62a14b128aaaae0467353db",
+      "bytes": 9093,
+      "lines": 50,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/graphify-audit.md",
+      "sha256": "1d2f1792c2510c51d9d5198b26d9707c76ce6b2dfb5961419fd38b463b5245bf",
+      "bytes": 9532,
+      "lines": 47,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/imagery-datasets-audit.md",
+      "sha256": "e5e0a703b966dabae50f698ec7b8fb20160a58cc695f3c5e68fe7f230a821ddc",
+      "bytes": 7074,
+      "lines": 40,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/instrument-exchange-audit.md",
+      "sha256": "149390201b4fdc604153b7e878c21a8184fcfabbfb489ddbd6942a88aab6681b",
+      "bytes": 10762,
+      "lines": 61,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/instrument-replay-audit.md",
+      "sha256": "929962dfc1fded4ea452e846acae34433c7913c651448929db7de69583609635",
+      "bytes": 7334,
+      "lines": 59,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/instrument-workflows-audit.md",
+      "sha256": "151f208f504950b2143f4682bd93e447543594e3b82293e6bfa95ddec77f44cf",
+      "bytes": 13512,
+      "lines": 86,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 9,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/julia-tooling-audit.md",
+      "sha256": "07f1a6c039caabf7ba9d369a258884cd09d801ef223fe5935bbdc97224a8b889",
+      "bytes": 5703,
+      "lines": 37,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/local-release-attestation.md",
+      "sha256": "226ee7705e9e988e6eaa8421fefa07fd61a36de8e8204dc8ef904633e730aa9a",
+      "bytes": 6900,
+      "lines": 115,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/manifold-geometry-audit.md",
+      "sha256": "291238e829ca4e45bf96a6a38df1e25c1331cb24e50b86f8eec39ab06304a3d8",
+      "bytes": 6543,
+      "lines": 114,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/measurement-instrumentation-audit.md",
+      "sha256": "82eabdac7a2f7d4cfedd65501e99940351c1f2cecc013ef07c36198fbe460b3a",
+      "bytes": 12204,
+      "lines": 53,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/moveet-audit.md",
+      "sha256": "9bf5885d08b1305f6a5f8f4a1068477cb5739504910d6ab908fceb7514895566",
+      "bytes": 10612,
+      "lines": 54,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/ownership.md",
+      "sha256": "79980644c9fcb60bab3bacafa5d55ff1175ca50dbb39c9f76b16e6679fdb4a5a",
+      "bytes": 804,
+      "lines": 16,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/CLOUDFLARE-R2.md",
+      "sha256": "8ff303095e32f45846b804cf215a0e47b4d70cc84451c91355b2879f658c483e",
+      "bytes": 3577,
+      "lines": 75,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/COMMERCIAL-GATES.md",
+      "sha256": "b4750bc75e4287716966b645f3c5e6779eefbd14f58342156ab21067806e2369",
+      "bytes": 2894,
+      "lines": 16,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/NOTATIONS-STATE-LEDGER-REVIEW.md",
+      "sha256": "5159ffba694870e3c60cef7896b509c52d4195a1445fd5c3066c75371613f926",
+      "bytes": 6401,
+      "lines": 42,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/OPERATIONS.md",
+      "sha256": "7c852079654c9def416a6104996ce01d1a687e7fbd9942b6059898b107a226e2",
+      "bytes": 4168,
+      "lines": 67,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 6,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/RECOVERY.md",
+      "sha256": "4625dabcc24bbe6738eb3250e62bc927cfed6af33c6d87f4aae64499622f02bc",
+      "bytes": 1741,
+      "lines": 21,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/SECURITY-REVIEW.md",
+      "sha256": "0f468c60c2a24c2d8382a54fe8d6a38c6afd00572c7c6bd9b1ce4fdbf38508a0",
+      "bytes": 9076,
+      "lines": 50,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/STATE-LEDGER-INTEGRATION-REGISTER.md",
+      "sha256": "baad103780d1b0c82626e87680a079b4c21009016bec62a7d1e778439c5bb5c6",
+      "bytes": 8652,
+      "lines": 84,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/pilot/THREAT-MODEL.md",
+      "sha256": "ca65bceefe539ea6e21b001a9e07dc642f165c6591da78ddfe4d41731a7c1b92",
+      "bytes": 4201,
+      "lines": 30,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/prabandh-audit.md",
+      "sha256": "8bd4bf5fef24d77e08b7390807d9348935110543af6e30e25babc186472be0d5",
+      "bytes": 7967,
+      "lines": 46,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/product-scope.md",
+      "sha256": "eae2fe21620fb1a3c2ffbf05cae0b10eb521ab89f9fe5d35c1567d117d684510",
+      "bytes": 888,
+      "lines": 10,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/proj4-audit.md",
+      "sha256": "52b464acb77e103c1b21578cb3fa6b93ed4f78ed617a5e5fbec61557a01eb011",
+      "bytes": 7942,
+      "lines": 38,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/routee-audit.md",
+      "sha256": "6402589047f72025870ae845965ebc7ffb0ef3ad252482d469f2558753949b06",
+      "bytes": 8654,
+      "lines": 53,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/rtklib-audit.md",
+      "sha256": "79db0c2d8c76e5f3fa56cf0020251e7443869351e7cc46956daf9bad896f6561",
+      "bytes": 8534,
+      "lines": 45,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/schnellxai-audit.md",
+      "sha256": "d48ff0475455c85303e79bbf74e00a595b30349e96b5919b9187f5bba51e7ef1",
+      "bytes": 8126,
+      "lines": 42,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/sensing-donor-audit.md",
+      "sha256": "9cc5a49686c144bbe1d7c594e4feafb5662f661f2588ec7c27a2df901c4bb835",
+      "bytes": 8924,
+      "lines": 58,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/ship-replay-audit.md",
+      "sha256": "110cb03b4610e8033a80a3e1cce46fe39a4776d413e901199ec052769a4f4830",
+      "bytes": 8967,
+      "lines": 131,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/spectral-indices-audit.md",
+      "sha256": "0b9f95eb6f23b9f2f834e6d061bbd36552d05e817be33779f439a8847075ae50",
+      "bytes": 8405,
+      "lines": 49,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 5,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/supervisor-kernel-images.md",
+      "sha256": "d688620c63c117185087f5fa6208b1d224532e133816c628b7e75b260a110dc1",
+      "bytes": 2624,
+      "lines": 14,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/telemetry-analysis-audit.md",
+      "sha256": "9580645db5b1ce7febc900883242afc0831929731f4cec31abb6d87014b79508",
+      "bytes": 8804,
+      "lines": 50,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/topology-analysis-audit.md",
+      "sha256": "c4b807cdd044970dc1d7a43e5a4c92b16e496382c9aa6362c1ebd1ed60327d53",
+      "bytes": 7990,
+      "lines": 46,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/truck-simulation-audit.md",
+      "sha256": "f260355f1fd5416b1c355403d46a328e1e55dc288f83a62e0a545a78aa7c7f9b",
+      "bytes": 10594,
+      "lines": 50,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/turf-audit.md",
+      "sha256": "18ef6f1069d08c991f89c188ee67f544adaf07bab6543f601b799e33009f7f74",
+      "bytes": 7228,
+      "lines": 50,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/vessel-domain-audit.md",
+      "sha256": "855bc88cced8289eb19d84b96d21cfa849eeae8c1d111e165d73f16a502fd436",
+      "bytes": 7651,
+      "lines": 127,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/wind-route-audit.md",
+      "sha256": "df4a8aab439c4d25d0bdab113b1c495808c4fc36717abb2b7f07e6d4b4fcdbe6",
+      "bytes": 7988,
+      "lines": 135,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 8,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/docs/workflows/freight-enquiry.md",
+      "sha256": "27a6854109fb318fd68ab8a176e922e406fea1b30d862468960bfc84fa1474b9",
+      "bytes": 1407,
+      "lines": 19,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-001-custody.md",
+      "sha256": "e2e3b227b5beaf5ff99402417ef3f60edfebaa0232ed3229386578772ede3537",
+      "bytes": 566,
+      "lines": 8,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-002-execution-authority.md",
+      "sha256": "a95590ccfb3c90fa2e218e6d7ea6176985d0653a6150e715598d780be3faedfc",
+      "bytes": 652,
+      "lines": 8,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-003-uncertainty-and-fail-closed.md",
+      "sha256": "c35f759dc495835f62531c2fbc8763023344a251e8585ebc8421997dffaf6467",
+      "bytes": 443,
+      "lines": 6,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-004-projections.md",
+      "sha256": "3b534024e658be93b48815a51f4fbab73a94030cd2d1105cb6d2372474f9b873",
+      "bytes": 703,
+      "lines": 8,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-005-identity-and-restore.md",
+      "sha256": "195e99026ee0f45abeb85703b8ad7426500bc7569c732580bd960f4d20f1e353",
+      "bytes": 627,
+      "lines": 6,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-006-production-release.md",
+      "sha256": "e285fa4abe0d9164c0ec17198765a8aa7f14aeb64fb286a54c9935ff069d1b6f",
+      "bytes": 561,
+      "lines": 8,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-007-correction-and-revocation.md",
+      "sha256": "3288f7fc2f1771faea41a56b1bf4a36bf195da998e257bc21cbd08d3bfaae057",
+      "bytes": 458,
+      "lines": 6,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-008-adapter-holds.md",
+      "sha256": "73c6afd518cc71ed2d8346a51aa57388a27116adc597de758e82887427c5c61b",
+      "bytes": 804,
+      "lines": 6,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/governance/GOV-009-evidence-count.md",
+      "sha256": "3b3e227ce85029b425575c9a8546cfaa103e64810896971184b578243d051c0b",
+      "bytes": 473,
+      "lines": 6,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/rust/compute-energy/README.md",
+      "sha256": "8c8dc85e7b2df7f5a7d708e6e36499e594037e049d82b5f0cb403861d710427f",
+      "bytes": 8906,
+      "lines": 173,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/scripts/optional-julia/README.md",
+      "sha256": "87ef0d819c0f60b486156e426b9622cc470cf6d6e643797438d856a8f902d14e",
+      "bytes": 4949,
+      "lines": 59,
+      "category": "PROJECT_DOCUMENT",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 3,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/oauth2-proxy/pkg/authentication/hmacauth/LICENSE.md",
+      "sha256": "9881c50acbc5316498c639b04ad5f1392822703a27b92a23ad446b121cddb273",
+      "bytes": 743,
+      "lines": 6,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/shadcn/LICENSE.md",
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "bytes": 1063,
+      "lines": 22,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/vendor/shadcn/README.md",
+      "sha256": "985620df1453c6571ceabc142540f0d17a779e2dbf15a94649998ac4cda42939",
+      "bytes": 349,
+      "lines": 4,
+      "category": "THIRD_PARTY_NOTICE",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/wls-scientific-assets-08/CL-20261025-ASSETS-08.md",
+      "sha256": "fa5dbb8f6de94f81e13650b9c1adabff265ed3dd3c644718ce3f3d3aff70c78c",
+      "bytes": 11595,
+      "lines": 126,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 10,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/wls-scientific-assets-08/CURSOR-SPATIAL-DEPENDENCIES.md",
+      "sha256": "7ba07815bb802d2b1f3b76363dccada947129502a083f2fbd4504f7677667388",
+      "bytes": 12600,
+      "lines": 250,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 2,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/wls-scientific-assets-08/PACKAGED-VERIFICATION.md",
+      "sha256": "0980e298d13b8fa54924902e2a692506aec1f0f34d9fed43357bfa543bc0352f",
+      "bytes": 463,
+      "lines": 15,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 0,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/wls-scientific-assets-08/eop/README.md",
+      "sha256": "3f2842f55381ee2be154217a32864e7c63fc80e399ed1439564a00ceb48e0005",
+      "bytes": 5805,
+      "lines": 60,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 7,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/wls-scientific-assets-08/ggto/README.md",
+      "sha256": "6fd390f2fc23ce1674f21be6c8e53b0032aa01cc487c0ca2e4af7187a2b7be09",
+      "bytes": 2442,
+      "lines": 24,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 1,
+      "missingRepositoryLinks": []
+    },
+    {
+      "path": "platform/industrial-data-platform/wls-scientific-assets-08/sofa/README.md",
+      "sha256": "b5b244abbbf9c42ad53af2ea338564626e7779e0db9466ed251957575e6110dc",
+      "bytes": 4595,
+      "lines": 90,
+      "category": "ARCHIVED_SOURCE_PAYLOAD",
+      "review": "FULL_TEXT_MECHANICAL_SCAN_NOT_SEMANTIC_QUALIFICATION",
+      "requirementCandidateCount": 4,
+      "missingRepositoryLinks": []
+    }
+  ],
+  "fullMechanicalReportSha256": "94c0b581110adcd5a435a05d2232427332f75a58674a0fe48b7d2863a1341382",
+  "fullReportRetention": "/workspace/orphic-local-audits/docs-gap-20261029/document-inventory-baseline.json",
+  "note": "Compact repository copy omits candidate prose and valid links; exact full-report hash retained. This does not claim semantic review of all archive payloads."
+}

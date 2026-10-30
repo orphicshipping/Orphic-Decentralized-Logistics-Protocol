@@ -125,29 +125,61 @@ $restore_owner_guard$;
 SQL
 postgres_validation="${control}/postgres-validation.json"
 docker exec -i "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 < "${postgres_validation_sql}" > "${postgres_validation}"
-read -r table_count schema_version < <(node --import tsx --input-type=commonjs - "${postgres_validation}" "${repo_root}/src/scaling/postgres.ts" <<'NODE'
+read -r table_count schema_version < <(node --import tsx --input-type=commonjs - "${postgres_validation}" "${repo_root}/src/scaling/postgres.ts" "${repo_root}/src/scaling/schema-inventory.ts" <<'NODE'
 const fs = require("node:fs"), receipt = JSON.parse(fs.readFileSync(process.argv[2],"utf8"))
 const { SCALE_SCHEMA_VERSION } = require(process.argv[3])
+const { SCALE_SCHEMA_TABLE_COUNT } = require(process.argv[4])
 if (receipt.result!=="passed" || receipt.exactCatalogIdentities!=="passed" || receipt.apiReviewerAclPreflight!=="passed" || receipt.metricsAclPreflight!=="passed"
- || !Number.isSafeInteger(receipt.scaleRuntimeTables) || receipt.scaleRuntimeTables<35 || receipt.schemaVersion!==SCALE_SCHEMA_VERSION) throw new Error("Restored database qualification is incomplete.")
+ || !Number.isSafeInteger(receipt.scaleRuntimeTables) || receipt.scaleRuntimeTables!==SCALE_SCHEMA_TABLE_COUNT || receipt.schemaVersion!==SCALE_SCHEMA_VERSION) throw new Error("Restored database qualification is incomplete.")
 process.stdout.write(receipt.scaleRuntimeTables+" "+receipt.schemaVersion+"\n")
 NODE
 )
+alert_validation_sql="${control}/alert-validation.sql"
+restored_alerts="${control}/restored-alerts.json"
+alert_reference_sql="${control}/alert-references.sql"
+alert_references="${control}/alert-references.json"
+node --import tsx --input-type=commonjs - "${repo_root}/scripts/pilot-backup.sh" "${repo_root}/src/pilot/alert-recovery.ts" > "${alert_validation_sql}" <<'NODE'
+const fs = require("node:fs"), { restoredAlertInventorySql } = require(process.argv[3])
+process.stdout.write(restoredAlertInventorySql(fs.readFileSync(process.argv[2], "utf8")) + "\n")
+NODE
+docker exec -i "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 < "${alert_validation_sql}" > "${restored_alerts}"
+node --import tsx --input-type=commonjs - "${repo_root}/scripts/pilot-backup.sh" "${repo_root}/src/pilot/alert-recovery.ts" > "${alert_reference_sql}" <<'NODE'
+const fs = require("node:fs"), { restoredAlertReferencesSql } = require(process.argv[3])
+process.stdout.write(restoredAlertReferencesSql(fs.readFileSync(process.argv[2], "utf8")) + "\n")
+NODE
+docker exec -i "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 < "${alert_reference_sql}" > "${alert_references}"
+# Compare actual restored rows before object import or any passing receipt.
+node --import tsx --input-type=commonjs - "${restored_alerts}" "${work}/backup-manifest.json" "${repo_root}/scripts/pilot-backup-manifest.ts" "${repo_root}/src/pilot/alert-recovery.ts" <<'NODE'
+const fs = require("node:fs"), { validateBackupManifest } = require(process.argv[4]), { assertAlertRecoveryRows } = require(process.argv[5])
+const backup = validateBackupManifest(JSON.parse(fs.readFileSync(process.argv[3], "utf8")))
+assertAlertRecoveryRows(backup.quiescence.checkpoint, JSON.parse(fs.readFileSync(process.argv[2], "utf8")), backup.quiescence.checkpointDigest)
+NODE
 object_count="$(find "${work}/objects" -type f -name '*.bin' | wc -l | tr -d ' ')"
 compute_results="${control}/compute-results.json"
 docker exec "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command \
   "SELECT COALESCE(json_agg(json_build_object('tenantId', tenant_id, 'jobId', id, 'outputDigest', output_digest) ORDER BY id), '[]'::json)::text FROM scale_runtime.compute_job WHERE state = 'succeeded'" \
   > "${compute_results}"
+compute_bindings="${control}/compute-bindings.json"
+docker exec "${postgres_container}" psql --username pilot_admin --dbname pilot_restore --quiet --tuples-only --no-align --set ON_ERROR_STOP=1 --command \
+  "SELECT COALESCE(json_agg(json_build_object('tenantId', tenant_id, 'jobId', id, 'outputDigest', output_digest, 'contractId', contract_id, 'contractVersion', contract_version, 'payload', payload) ORDER BY tenant_id, id), '[]'::json)::text FROM scale_runtime.compute_job WHERE state = 'succeeded'" \
+  > "${compute_bindings}"
 relative_work="${work#${repo_root}/deploy/pilot/backups/}"
 object_report="${control}/object-report.json"
 pilot_compose --profile recovery run --rm --no-deps -T \
   object-restore import "/backups/${relative_work}/objects" > "${object_report}"
+alert_evidence="${control}/alert-evidence.json"
+relative_control="${control#${repo_root}/deploy/pilot/backups/}"
+pilot_compose --profile recovery run --rm --no-deps -T \
+  object-restore verify-alert-evidence "/backups/${relative_work}/objects" "/backups/${relative_work}/backup-manifest.json" "/backups/${relative_control}/restored-alerts.json" "/backups/${relative_control}/alert-references.json" > "${alert_evidence}"
+compute_evidence="${control}/compute-evidence.json"
+pilot_compose --profile recovery run --rm --no-deps -T \
+  object-restore verify-compute-results "/backups/${relative_work}/objects" "/backups/${relative_work}/backup-manifest.json" "/backups/${relative_control}/compute-bindings.json" > "${compute_evidence}"
 component_receipt="${control}/component-receipt.json"
 node --import tsx "${repo_root}/scripts/pilot-recovery-receipt.ts" \
   "${table_count}" "${schema_version}" "${object_count}" "${PILOT_RESTORE_OBJECT_BUCKET}" \
   "${object_report}" "${journal_report}" "${compute_results}" "${work}/objects/manifest.json" \
   "${work}/backup-manifest.json" "${backup_verification}" "${encrypted_backup}.json" \
-  "${encrypted_backup}" "${control}/backup.tar" > "${component_receipt}"
+  "${encrypted_backup}" "${control}/backup.tar" "${restored_alerts}" "${alert_evidence}" "${compute_evidence}" "${compute_bindings}" > "${component_receipt}"
 final_receipt="$(cd "${repo_root}"; node --import tsx scripts/bind-restore-release.ts create "${component_receipt}" "${postgres_validation}" "${compute_results}" "${control}/release-binding.json")"
 # Nothing can print a passing full-restore receipt until every component and
 # the shared database gate pass and our own container/network/scratch are gone.

@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../src/scaling/schema-inventory"
 import { SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
@@ -7,10 +8,10 @@ import { fileURLToPath } from "node:url"
 import type { JournalSnapshotReport } from "./pilot-journal-snapshot"
 import { validateSnapshotManifest, type SnapshotReport } from "./pilot-object-snapshot"
 import { computeResultObjectKey } from "../src/pilot/governed-compute"
-import { hashCanonical } from "../src/foundation/canonical"
+import { validateRestoredComputeIdentities, validateComputeRecoverySources, validateComputeResultRecovery, type ComputeResultRecovery } from "../src/pilot/compute-result-recovery"
+import { canonical, hashCanonical } from "../src/foundation/canonical"
+import { buildAlertRecoveryProof, type AlertRecoveryProof } from "../src/pilot/alert-recovery"
 import { validateBackupManifest, validateBackupVerification } from "./pilot-backup-manifest"
-
-type RestoredComputeResult = { tenantId: string; jobId: string; outputDigest: string }
 
 export type RecoveryReceipt = {
   contract: "pilot.restore-rehearsal.v4"
@@ -20,6 +21,7 @@ export type RecoveryReceipt = {
   backupManifestSha256: string
   checkpointWalLsn: string
   checkpointDigest: string
+  alertRecovery: AlertRecoveryProof
   postgresDumpSha256: string
   objectManifestSha256: string
   objectCorpusSha256: string
@@ -38,6 +40,7 @@ export type RecoveryReceipt = {
   journalBlobs: number
   computeResults: number
   computeResultObjectsVerified: true
+  computeRecovery: ComputeResultRecovery
   liveVolumesModified: false
   result: "passed"
 }
@@ -50,6 +53,10 @@ export function buildRecoveryReceipt(input: {
   objectReport: unknown
   journalReport: unknown
   computeResults: unknown
+  restoredAlerts: unknown
+  alertEvidence: unknown
+  computeEvidence: unknown
+  computeBindings: unknown
   objectManifest: unknown
   backupManifest: unknown
   backupVerification: unknown
@@ -57,7 +64,7 @@ export function buildRecoveryReceipt(input: {
   archivePlaintextSha256: unknown
   archiveCiphertextSha256: unknown
 }): RecoveryReceipt {
-  if (!positiveInteger(input.postgresTables) || input.postgresTables < 35 || input.schemaVersion !== SCALE_SCHEMA_VERSION
+  if (!positiveInteger(input.postgresTables) || input.postgresTables !== SCALE_SCHEMA_TABLE_COUNT || input.schemaVersion !== SCALE_SCHEMA_VERSION
     || !nonnegativeInteger(input.objectFiles) || !bounded(input.recoveryBucket, 255)) {
     throw new Error("Recovery receipt inputs are invalid.")
   }
@@ -81,8 +88,13 @@ export function buildRecoveryReceipt(input: {
     || verification.journalCorpusSha256 !== backup.journal.digest) {
     throw new Error("Backup verification is not bound to the retained backup manifest.")
   }
-  const computeResults = validateComputeResults(input.computeResults)
+  const alertRecovery = buildAlertRecoveryProof(backup.quiescence.checkpoint, input.restoredAlerts, backup.quiescence.checkpointDigest, input.alertEvidence, backup.objects.manifestSha256, input.recoveryBucket)
+  const computeResults = validateRestoredComputeIdentities(input.computeResults)
   const objectByKey = new Map(manifest.objects.map((entry) => [entry.key, entry]))
+  for (const evidence of alertRecovery.evidence.objects) {
+    const retained = objectByKey.get(`tenants/${evidence.tenantId}/${evidence.objectKey}`)
+    if (!retained || retained.metadata.tenant !== evidence.tenantId || retained.metadata.sha256 !== evidence.envelopeSha256 || retained.ciphertextSha256 !== evidence.ciphertextSha256 || retained.bytes !== evidence.bytes) throw new Error("Verified alert evidence differs from the retained snapshot object.")
+  }
   for (const result of computeResults) {
     const currentKey = `tenants/${result.tenantId}/${computeResultObjectKey(result.jobId, result.outputDigest)}`
     const legacyKey = `tenants/${result.tenantId}/compute/${result.jobId}/result.json`
@@ -90,6 +102,16 @@ export function buildRecoveryReceipt(input: {
     if (!object || object.metadata.sha256 !== result.outputDigest) {
       throw new Error(`Succeeded compute result ${result.jobId} is missing or digest-mismatched in the object snapshot.`)
     }
+  }
+  const computeRecovery = validateComputeResultRecovery(input.computeEvidence, { identities: computeResults, checkpointDigest: backup.quiescence.checkpointDigest,
+    objectManifestSha256: backup.objects.manifestSha256, recoveryBucket: input.recoveryBucket, succeededJobs: backup.quiescence.checkpoint.succeededJobs })
+  const restoredBindings = validateComputeRecoverySources(input.computeBindings).map(({ payload, ...binding }) => ({ ...binding, payloadDigest: hashCanonical(payload) }))
+  if (canonical(computeRecovery.bindings) !== canonical(restoredBindings)) throw new Error("Verified compute-result bindings differ from the actual restored database jobs.")
+  for (const evidence of computeRecovery.objects) {
+    const currentKey = `tenants/${evidence.tenantId}/${computeResultObjectKey(evidence.jobId, evidence.outputDigest)}`
+    const expected = objectByKey.get(currentKey) ?? objectByKey.get(`tenants/${evidence.tenantId}/compute/${evidence.jobId}/result.json`)
+    if (!expected || expected.key !== `tenants/${evidence.tenantId}/${evidence.objectKey}` || expected.metadata.tenant !== evidence.tenantId
+      || expected.metadata.encryption !== "aes-256-gcm" || expected.metadata.sha256 !== evidence.outputDigest || expected.ciphertextSha256 !== evidence.ciphertextSha256 || expected.bytes !== evidence.bytes) throw new Error("Verified compute-result evidence differs from the retained current-first snapshot object.")
   }
   const object = input.objectReport as Partial<Extract<SnapshotReport, { operation: "import" }>>
   if (
@@ -119,6 +141,7 @@ export function buildRecoveryReceipt(input: {
     backupManifestSha256: verification.backupManifestSha256,
     checkpointWalLsn: backup.quiescence.checkpoint.walLsn,
     checkpointDigest: backup.quiescence.checkpointDigest,
+    alertRecovery,
     postgresDumpSha256: verification.postgresDumpSha256,
     objectManifestSha256: verification.objectManifestSha256,
     objectCorpusSha256: verification.objectCorpusSha256,
@@ -137,6 +160,7 @@ export function buildRecoveryReceipt(input: {
     journalBlobs: journal.blobs,
     computeResults: computeResults.length,
     computeResultObjectsVerified: true,
+    computeRecovery,
     liveVolumesModified: false,
     result: "passed",
   }
@@ -165,21 +189,6 @@ function validateEncryptionManifest(value: unknown): EncryptionManifest {
 function base64Bytes(value: unknown, length: number): boolean {
   if (typeof value !== "string" || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return false
   try { return Buffer.from(value, "base64").length === length } catch { return false }
-}
-
-function validateComputeResults(value: unknown): RestoredComputeResult[] {
-  if (!Array.isArray(value) || value.length > 100_000) throw new Error("Restored compute result inventory is invalid.")
-  const seen = new Set<string>()
-  return value.map((item) => {
-    if (!plain(item) || !bounded(item.tenantId, 63) || !bounded(item.jobId, 256)
-      || typeof item.outputDigest !== "string" || !/^[a-f0-9]{64}$/.test(item.outputDigest)) {
-      throw new Error("Restored compute result inventory is invalid.")
-    }
-    const identity = `${item.tenantId}\u0000${item.jobId}`
-    if (seen.has(identity)) throw new Error("Restored compute result inventory contains a duplicate job.")
-    seen.add(identity)
-    return { tenantId: item.tenantId, jobId: item.jobId, outputDigest: item.outputDigest }
-  })
 }
 
 function readJson(file: string): unknown {
@@ -220,8 +229,8 @@ async function digestFile(file: string): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const [postgresTables, schemaVersion, objectFiles, recoveryBucket, objectReportFile, journalReportFile, computeResultsFile, objectManifestFile, backupManifestFile, backupVerificationFile, encryptionManifestFile, encryptedArchiveFile, plaintextArchiveFile] = process.argv.slice(2)
-  if (!encryptedArchiveFile || !plaintextArchiveFile) throw new Error("Recovery receipt requires the encrypted and plaintext archive paths.")
+  const [postgresTables, schemaVersion, objectFiles, recoveryBucket, objectReportFile, journalReportFile, computeResultsFile, objectManifestFile, backupManifestFile, backupVerificationFile, encryptionManifestFile, encryptedArchiveFile, plaintextArchiveFile, restoredAlertsFile, alertEvidenceFile, computeEvidenceFile, computeBindingsFile] = process.argv.slice(2)
+  if (!encryptedArchiveFile || !plaintextArchiveFile || !restoredAlertsFile || !alertEvidenceFile || !computeEvidenceFile || !computeBindingsFile) throw new Error("Recovery receipt requires archive paths, restored inventories and verified alert/compute target evidence.")
   const [archiveCiphertextSha256, archivePlaintextSha256] = await Promise.all([
     digestFile(encryptedArchiveFile),
     digestFile(plaintextArchiveFile),
@@ -234,6 +243,10 @@ async function main(): Promise<void> {
     objectReport: readJson(objectReportFile ?? ""),
     journalReport: readJson(journalReportFile ?? ""),
     computeResults: readJson(computeResultsFile ?? ""),
+    restoredAlerts: readJson(restoredAlertsFile),
+    alertEvidence: readJson(alertEvidenceFile),
+    computeEvidence: readJson(computeEvidenceFile),
+    computeBindings: readJson(computeBindingsFile),
     objectManifest: readJson(objectManifestFile ?? ""),
     backupManifest: readJson(backupManifestFile ?? ""),
     backupVerification: readJson(backupVerificationFile ?? ""),

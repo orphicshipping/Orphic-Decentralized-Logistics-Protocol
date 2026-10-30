@@ -1,0 +1,7 @@
+{
+  "cmakeVersion": "3.31.6",
+  "cmakeExecutableSha256": "57452fa01ed0f69552c06d3e25edd0d9375347b982dfb709393526cb45396d6b",
+  "sofaGoldenSourceSha256": "87ec88eac0be306a7060f984af2f1506ade2148332ea9ec70922eb3bf39b382d",
+  "systemTiffLibrarySha256": "7f2309b13404f98171b54c07f75ad7c54673cec26ecaa874ac5273feda916c6f",
+  "dependencyReceipt": "native-spatial-tools/dependency-receipt.json"
+}

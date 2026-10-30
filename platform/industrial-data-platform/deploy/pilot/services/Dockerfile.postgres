@@ -29,12 +29,16 @@ RUN --mount=type=bind,source=deploy/pilot/services,target=/services,readonly \
     binary_sha="$(sha256sum /out/gosu | cut -d ' ' -f 1)"; \
     printf '{"contract":"orphic.gosu-build.v1","version":"1.19","goVersion":"go1.26.10","cgoEnabled":false,"sourceManifestSha256":"%s","binarySha256":"%s","sdkArchiveSha256":"ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5","sdkFileManifestSha256":"432550818391e1c9c5a0635c965855550047c98d4a63f14aade3220532ffbf12"}\n' "$source_sha" "$binary_sha" > /out/share/orphic/gosu-build.json; \
     chmod -R a=rX /out; chmod 0755 /out/gosu; \
+    mkdir -p /out/rootfs/usr/local/bin /out/rootfs/usr/local/share/licenses; \
+    mv /out/gosu /out/rootfs/usr/local/bin/gosu; \
+    mv /out/share/orphic /out/rootfs/usr/local/share/orphic; \
+    mv /out/share/licenses/gosu /out/rootfs/usr/local/share/licenses/gosu; \
+    chmod 0755 /out/rootfs/usr/local/share/orphic /out/rootfs/usr/local/share/licenses/gosu; \
     rm -rf /root/go/pkg/mod /root/.cache/go-build /tmp/orphic-build-ca.pem
 
 FROM vendor
-COPY --from=builder --chmod=0755 /out/gosu /usr/local/bin/gosu
-COPY --from=builder /out/share/orphic /usr/local/share/orphic
-COPY --from=builder /out/share/licenses/gosu /usr/local/share/licenses/gosu
+# One overlay preserves the complete vendor filesystem and its entrypoint.
+COPY --from=builder /out/rootfs/ /
 LABEL io.orphic.service.role="postgres" \
       io.orphic.gosu.version="1.19" \
       io.orphic.gosu.go-version="go1.26.10" \

@@ -1,5 +1,7 @@
 # NotationsOS system graph
 
+> Historical foundation and scaling snapshot. Counts, schema and image inventories below describe their original checkpoints. Use [current platform state](../../docs/CURRENT-STATE.md) and the [documentation implementation register](../../docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) for current scope. Fixture governance remains scoped to the original desk.
+
 **Snapshot:** 27 October 2026
 **Repository state:** initialized Git repository on `main`
 **Release state:** 🔒 **Production NO-GO**

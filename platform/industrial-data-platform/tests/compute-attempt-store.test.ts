@@ -179,7 +179,7 @@ test("actual PostgreSQL leases retain immutable failures, real expiry, timeout, 
       assert.deepEqual((await restored.pool.query("SELECT * FROM scale_runtime.compute_attempt_event ORDER BY job_id,generation,phase")).rows, (await owner.pool.query("SELECT * FROM scale_runtime.compute_attempt_event ORDER BY job_id,generation,phase")).rows)
       await restored.pool.query(validationSql)
       await assert.rejects(restored.pool.query("DELETE FROM scale_runtime.compute_attempt_event"), forbidden)
-      console.log(JSON.stringify({ case: "compute-attempt-native-populated-restore", result: "passed", tables: 35, retainedEvents: 10, aclPreserved: true, exactTenantJobPolicyVerified: true, immutableTriggersVerified: true }))
+      console.log(JSON.stringify({ case: "compute-attempt-native-populated-restore", result: "passed", tables: Number((await restored.pool.query("SELECT count(*) FROM information_schema.tables WHERE table_schema='scale_runtime'")).rows[0].count), retainedEvents: 10, aclPreserved: true, exactTenantJobPolicyVerified: true, immutableTriggersVerified: true }))
     }
     console.log(JSON.stringify({ case: "compute-attempt-native-custody", result: "passed", actualLeaseGenerations: 5, terminalOutcomes: ["failed", "lease-expired", "succeeded", "cancelled", "timeout"], realExpiryWaitMs: expiryWaitMs, forgedFenceRefused: true, wrongTenantRefused: true, custodyWriteFailureRolledBackLeaseAndReservation: true, failedAuditRolledBackTerminal: true, admission: "UNADMITTED" }))
   } finally {

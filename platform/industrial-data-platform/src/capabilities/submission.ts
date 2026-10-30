@@ -1,8 +1,9 @@
 import { FoundationError, hashCanonical } from "../foundation/canonical"
 import type { RegisteredTransformation } from "../scaling/contracts"
-import { prepareGovernedComputeSubmission, validateRetainedObservationEnvelope, type GovernedComputeSubmission } from "../pilot/governed-compute"
+import { assertRetainedDecisionMatch, prepareGovernedComputeSubmission, validateRetainedObservationEnvelope, type GovernedComputeSubmission } from "../pilot/governed-compute"
 import { CAPABILITY_MARKER, object, parseCapabilityJobRequest, validateCapabilitySelection, validateCapabilitySemantics } from "./execution"
 import { computeRequestProfile } from "../pilot/catalog-request-profile"
+import { prepareCapabilitySettlement } from "./legacy-settlement"
 
 /** Resolves only existing immutable object custody and produces the existing governed submission. */
 export async function prepareCapabilitySubmission(input: {
@@ -27,13 +28,18 @@ export async function prepareCapabilitySubmission(input: {
   if (Object.hasOwn(payload, CAPABILITY_MARKER) || payload.tenantId !== input.tenantId) throw new FoundationError("capability-tenant", "Retained capability input has an invalid tenant or reserved binding.", 403)
   validateCapabilitySemantics(request, payload)
   const requiresRequestEvidence = computeRequestProfile(spec.id, spec.inputSchema).requiresRequestEvidence
-  const submission = prepareGovernedComputeSubmission({
+  const settlement = spec.id === "decision.settlement-capture"
+  const submission = settlement ? prepareCapabilitySettlement(payload, input.tenantId, request.idempotencyKey) : prepareGovernedComputeSubmission({
     tenantId: input.tenantId,
     contractId: spec.id, contractVersion: spec.version, idempotencyKey: request.idempotencyKey,
     sourceEvidence: request.sourceEvidence.map(({ observationId, observationDigest }) => ({ observationId, observationDigest })),
     ...(requiresRequestEvidence ? { requestEvidence: { observationId: request.requestEvidence.observationId, observationDigest: request.requestEvidence.observationDigest } } : {}),
     payload,
   })
+  if (settlement) {
+    const envelope = object(payload.decisionEnvelope)
+    assertRetainedDecisionMatch(envelope, await input.load(String(envelope.objectKey)), input.tenantId)
+  }
   submission.payload = { ...submission.payload, [CAPABILITY_MARKER]: { contract: "capability.job-binding.v1", request, requestDigest: hashCanonical(request) } }
   submission.inputDigest = hashCanonical({ payload: submission.payload, sourceEvidence: submission.parameters.sourceEvidence,
     ...(submission.parameters.requestEvidence ? { requestEvidence: submission.parameters.requestEvidence } : {}) })

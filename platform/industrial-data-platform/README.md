@@ -1,5 +1,7 @@
 # NotationsOS
 
+> Historical foundation and scaling snapshot. Counts, schema and image inventories below describe their original checkpoints. Use [current platform state](../../docs/CURRENT-STATE.md) and the [documentation implementation register](../../docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) for current scope. Fixture governance remains scoped to the original desk.
+
 The current architecture, completion key, capability inventory, and release gates are documented in [`SYSTEM-GRAPH.md`](SYSTEM-GRAPH.md). The durable compute queue, transformation registry, worker lifecycle, and deployment requirements are documented in [`SCALING.md`](SCALING.md).
 
 The bounded commercial-pilot deployment package is documented in [`deploy/pilot/README.md`](deploy/pilot/README.md). It includes OIDC and tenant boundaries, PostgreSQL service roles, encrypted object storage, runtime workers, an outbox publisher, Prometheus rules, cost limits, encrypted backup tooling, and a held synthetic shadow workflow. It does not grant source rights or production authority.

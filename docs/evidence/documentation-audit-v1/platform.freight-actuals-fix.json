@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-29T05:30:13.089505+00:00",
+  "finding": "Quoted costs and revenue were reused as actuals after a reconciled boolean, exposing600USD realized without actual evidence.",
+  "redEvidence": {
+    "command": "node22 --import tsx --test tests/logistics.test.ts",
+    "exitCode": 1,
+    "passed": 2,
+    "failed": 4,
+    "originalGap": "expected null, actual '600' at logistics.test.ts51"
+  },
+  "change": "Optional SettlementField actual revenue/charges/reconciliation, preserved observed/absent/source vocabulary and decimalMoney; complete actual charge inventory required; legacyreconciled flag cannotpromotequoted values; priorquote/forecast anddryrunauthority unchanged.",
+  "greenEvidence": {
+    "command": "node22 --import tsx --test --test-concurrency=1 tests/logistics.test.ts tests/flow.test.ts tests/http.test.ts tests/settlement-integration.test.ts",
+    "exitCode": 0,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "postReviewEvidence": {
+    "command": "node22 --import tsx --test tests/logistics.test.ts",
+    "exitCode": 0,
+    "passed": 6,
+    "note": "includes extra accessor/schema refusal assertions afterbroader13run"
+  },
+  "static": {
+    "tsc": "--noEmit --incremental false passed",
+    "eslint": "bothchangedfiles passed"
+  },
+  "limits": [
+    "Only supplied claim source IDs are checked locally; retained object/source authentication remains with existingintake owner",
+    "No production/readiness/physical authority orcashsettlement grant",
+    "No existing settlement observations aremutated; no binary64 money conversion"
+  ],
+  "files": [
+    {
+      "path": "src/logistics/workflow.ts",
+      "sha256": "fa99793d5cc39f4e1fb482f01c07b041524fd95a911f15cf6d197895b3e0e70f",
+      "bytes": 14041
+    },
+    {
+      "path": "tests/logistics.test.ts",
+      "sha256": "1e69930c9b97e357b35e55a7f7f42cd7507bacfb707a73426481e0f8970b1a90",
+      "bytes": 8537
+    }
+  ]
+}

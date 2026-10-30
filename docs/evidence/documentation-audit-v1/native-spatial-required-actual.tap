@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: an optional missing native case reports an explicit skip
+ok 1 - an optional missing native case reports an explicit skip
+  ---
+  duration_ms: 4.79301
+  type: 'test'
+  ...
+# Subtest: required native execution fails when artifacts are absent instead of skipping
+ok 2 - required native execution fails when artifacts are absent instead of skipping
+  ---
+  duration_ms: 0.820962
+  type: 'test'
+  ...
+# Subtest: the configured native root cannot silently fall back to another checkout
+ok 3 - the configured native root cannot silently fall back to another checkout
+  ---
+  duration_ms: 0.343445
+  type: 'test'
+  ...
+# Subtest: an invalid native requirement flag fails instead of quietly weakening acceptance
+ok 4 - an invalid native requirement flag fails instead of quietly weakening acceptance
+  ---
+  duration_ms: 0.207383
+  type: 'test'
+  ...
+# Subtest: iauDtdb refuses invalid declared TT inputs before native execution
+ok 5 - iauDtdb refuses invalid declared TT inputs before native execution
+  ---
+  duration_ms: 2.164108
+  type: 'test'
+  ...
+# Subtest: native iauDtdb executes the geocentric model and independent SOFA reference
+ok 6 - native iauDtdb executes the geocentric model and independent SOFA reference
+  ---
+  duration_ms: 14.378136
+  type: 'test'
+  ...
+# Subtest: Earth-orientation selection keeps blanks, predictions and Bulletin B apart
+ok 7 - Earth-orientation selection keeps blanks, predictions and Bulletin B apart
+  ---
+  duration_ms: 404.926571
+  type: 'test'
+  ...
+# Subtest: the quoted Galileo header is historical and is not a current GPS conversion
+ok 8 - the quoted Galileo header is historical and is not a current GPS conversion
+  ---
+  duration_ms: 128.932162
+  type: 'test'
+  ...
+# Subtest: the journal blob protocol detects orphans, missing bytes and repeated publication
+ok 9 - the journal blob protocol detects orphans, missing bytes and repeated publication
+  ---
+  duration_ms: 4.035292
+  type: 'test'
+  ...
+# Subtest: a corrected celestial profile and a name merge do not rewrite history
+ok 10 - a corrected celestial profile and a name merge do not rewrite history
+  ---
+  duration_ms: 1.157861
+  type: 'test'
+  ...
+# Subtest: native basic C2t06a matches the pinned SOFA reference separately from profile refusal
+ok 11 - native basic C2t06a matches the pinned SOFA reference separately from profile refusal
+  ---
+  duration_ms: 6.670753
+  type: 'test'
+  ...
+# Subtest: Galileo parsing keeps D exponents and refuses an inverse by negation
+ok 12 - Galileo parsing keeps D exponents and refuses an inverse by negation
+  ---
+  duration_ms: 1.388638
+  type: 'test'
+  ...
+# Subtest: the closure map keeps the four siblings outside this tree
+ok 13 - the closure map keeps the four siblings outside this tree
+  ---
+  duration_ms: 74.887712
+  type: 'test'
+  ...
+# Subtest: a production profile refuses fixture tokens and a draft does not admit a real source
+ok 14 - a production profile refuses fixture tokens and a draft does not admit a real source
+  ---
+  duration_ms: 0.353629
+  type: 'test'
+  ...
+# Subtest: the fifteen criteria keep null thresholds after a local sample
+ok 15 - the fifteen criteria keep null thresholds after a local sample
+  ---
+  duration_ms: 22.024292
+  type: 'test'
+  ...
+# Subtest: recorded public observations keep GPS time and do not treat a header position as control
+ok 16 - recorded public observations keep GPS time and do not treat a header position as control
+  ---
+  duration_ms: 246.229286
+  type: 'test'
+  ...
+# Subtest: the native basic celestial matrix stays unqualified without an independent checkpoint
+ok 17 - the native basic celestial matrix stays unqualified without an independent checkpoint
+  ---
+  duration_ms: 7.287437
+  type: 'test'
+  ...
+# Subtest: journal migration keeps native lines and does not cut over
+ok 18 - journal migration keeps native lines and does not cut over
+  ---
+  duration_ms: 1.943231
+  type: 'test'
+  ...
+# Subtest: a local restore is labeled local and remote custody stays open
+ok 19 - a local restore is labeled local and remote custody stays open
+  ---
+  duration_ms: 26.062271
+  type: 'test'
+  ...
+# Subtest: a blank Earth-orientation field stays blank and a filled row keeps its flag
+ok 20 - a blank Earth-orientation field stays blank and a filled row keeps its flag
+  ---
+  duration_ms: 2.412481
+  type: 'test'
+  ...
+# Subtest: the verified finals snapshot keeps the announced UT1 coverage
+ok 21 - the verified finals snapshot keeps the announced UT1 coverage
+  ---
+  duration_ms: 187.262372
+  type: 'test'
+  ...
+# Subtest: pinned grids are not executed and incompatible versions are refused
+ok 22 - pinned grids are not executed and incompatible versions are refused
+  ---
+  duration_ms: 0.65897
+  type: 'test'
+  ...
+# Subtest: a local SOFA build returns unqualified iauDtdb and PROJ reports 9.9.0
+ok 23 - a local SOFA build returns unqualified iauDtdb and PROJ reports 9.9.0
+  ---
+  duration_ms: 14.808054
+  type: 'test'
+  ...
+# Subtest: source policy drafts do not appoint a reviewer or grant permission
+ok 24 - source policy drafts do not appoint a reviewer or grant permission
+  ---
+  duration_ms: 0.436773
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1001.075747

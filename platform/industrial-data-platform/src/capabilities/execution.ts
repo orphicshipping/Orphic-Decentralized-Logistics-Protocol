@@ -5,6 +5,9 @@ import { validateCovarianceArtifact, type CovarianceArtifact } from "../scientif
 import { CAPABILITY_JOB_CONTRACT, capabilityDefinition, capabilityImplementation, COVARIANCE_CAPABILITY, registeredCapabilitySpec } from "./catalog"
 import { capabilityProfile, nativeTransformationForCapability, parseCapabilitySemantics, validateNativeCapabilitySemantics, type CapabilitySemantics } from "./profiles"
 import { computeRequestProfile } from "../pilot/catalog-request-profile"
+import { validateDocumentedSemantics } from "./documented-profiles"
+import { validateLegacyCapabilitySemantics } from "./legacy-profiles"
+import { prepareCapabilitySettlement } from "./legacy-settlement"
 
 export const CAPABILITY_MARKER = "_capability"
 export const MAX_CAPABILITY_REQUEST_BYTES = 16 * 1024
@@ -40,7 +43,8 @@ export function parseCapabilityJobRequest(value: unknown, tenantId: string): Cap
   identity(implementation.id); identity(implementation.version); digest(implementation.bindingDigest); digest(implementation.specDigest)
   if (!["node", "python", "rust", "julia"].includes(String(implementation.runtime))) fail("implementation", "The runtime must be an existing approved runtime kind.")
   reference(request.requestEvidence)
-  if (!Array.isArray(request.sourceEvidence) || request.sourceEvidence.length < 1 || request.sourceEvidence.length > 64) fail("references", "Capability source references must be a bounded nonempty set.")
+  const settlement = capability.id === "decision.settlement-capture"
+  if (!Array.isArray(request.sourceEvidence) || (settlement ? request.sourceEvidence.length !== 0 : request.sourceEvidence.length < 1 || request.sourceEvidence.length > 64)) fail("references", "Capability sources require a bounded nonempty set, except settlement whose sources are exclusively retained inside its decision envelope.")
   const sources = request.sourceEvidence.map(reference)
   if (new Set(sources.map(s => s.observationId)).size !== sources.length || sources.some(s => s.observationId === object(request.requestEvidence).observationId)) fail("references", "Request and source custody must use distinct nonrepeating identities.")
   parseCapabilitySemantics(request.semantics)
@@ -70,6 +74,8 @@ export function validateCapabilitySelection(request: CapabilityJobRequest, spec:
 }
 
 export function validateCapabilitySemantics(request: CapabilityJobRequest, payload: Record<string, unknown>): void {
+  if (validateDocumentedSemantics(request.capability.id, request.semantics, payload, request.tenantId)) return
+  if (validateLegacyCapabilitySemantics(request.capability.id, request.semantics, payload, request.tenantId)) return
   if (request.capability.id === "logistics.shipment-state" || request.capability.id === "logistics.financial-reconciliation") {
     const s = request.semantics, shipment = request.capability.id === "logistics.shipment-state", data = object(payload.data)
     if (s.scope !== (shipment ? "DECLARED_SHIPMENT_EVENTS" : "DECLARED_FINANCIAL_CLAIMS") || payload.contract !== `${request.capability.id}.request.v1` || payload.tenantId !== request.tenantId) fail("semantics", "Operational claim scope, schema and tenant must match the retained request.")
@@ -114,11 +120,14 @@ export function capabilityAttemptTimeout(job: ComputeJob, spec: RegisteredTransf
   void ignored
   const retainedObservationDigest = `sha256:${hashCanonical({ id: request.requestEvidence.observationId, contract: "pilot.capability-request.v1", tenantId: job.tenantId, request: payload })}`
   const sourceEvidence = [...request.sourceEvidence].sort((a, b) => a.observationId.localeCompare(b.observationId))
+  const inputObservationIds = spec.id === "decision.settlement-capture"
+    ? prepareCapabilitySettlement(payload, job.tenantId, request.idempotencyKey).inputObservationIds
+    : sourceEvidence.map(source => source.observationId)
   const requestEvidence = computeRequestProfile(spec.id, spec.inputSchema).requiresRequestEvidence ? { requestEvidence: request.requestEvidence } : {}
   if (request.requestEvidence.observationDigest !== retainedObservationDigest
     || hashCanonical({ payload: job.payload, sourceEvidence, ...requestEvidence }) !== job.inputDigest
     || hashCanonical({ tenantBound: true, sourceEvidence, ...requestEvidence }) !== job.parameterDigest
-    || canonical([...job.inputObservationIds].sort()) !== canonical(sourceEvidence.map(source => source.observationId).sort())) {
+    || canonical([...job.inputObservationIds].sort()) !== canonical([...inputObservationIds].sort())) {
     fail("binding", "Leased input, metadata, source custody or parameter digest changed from the immutable capability request.")
   }
   validateCapabilitySemantics(request, payload)

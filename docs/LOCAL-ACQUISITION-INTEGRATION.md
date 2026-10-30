@@ -1,5 +1,7 @@
 # Local acquisition and evidence integration
 
+> Subsequent integration: the pure checkpoint method below deliberately owns no scheduler. A separate [durable acquisition controller](../platform/industrial-data-platform/src/pilot/acquisition-controller.ts) now uses the existing database/leases/intake; its installed portfolio is synthetic USGS pages only. Product-specific public collectors remain separate from that implemented controller. See [durable acquisition](LOCAL-DURABLE-ACQUISITION.md).
+
 Nine additional local operations connect the supplied Data Intake mechanisms to
 Orphic's existing retention, computation and workbench services. At integration commit `3e1b074`, the catalogue
 contained **68 transformations: 65 Node and three other runtimes**, with

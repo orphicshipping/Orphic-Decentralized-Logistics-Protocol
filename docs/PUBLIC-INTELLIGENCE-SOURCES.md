@@ -1,5 +1,7 @@
 # Public intelligence sources and cross-checking
 
+> Inventory note, 29 October: counts and execution receipts below retain their original feature checkpoint. Use the [generated current inventory](CURRENT-CAPABILITY-INVENTORY.json); later code does not retroactively requalify earlier receipts.
+
 The existing authenticated instrument catalogue now includes 26 source entries covering position integrity, corridors, ice, elevation, weather radar and their comparison sources. These are descriptive source records, not 26 installed downloaders. One bounded SWPC capture adapter and one governed source-corroboration operation are implemented. No account was created, paid download started, SAR imagery acquired or physical action authorized.
 
 ## Implemented paths

@@ -162,16 +162,16 @@ test("worker contract authorization refuses local-rehearsal specifications", asy
 
 test("the scaling catalog pins every implemented compute runtime by source digest", () => {
   const catalog = scalingTransformationCatalog(repoRoot)
-  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "julia", ...Array<string>(104).fill("node"), "python", "rust"])
+  assert.deepEqual(catalog.map((item) => item.runtime).sort(), ["julia", "julia", ...Array<string>(114).fill("node"), "python", "rust"])
   assert.equal(catalog.every((item) => /^[a-f0-9]{64}$/.test(item.sourceDigest)), true)
   assert.equal(catalog.every((item) => item.outputAdmission === "UNADMITTED" && item.deployment === "local-rehearsal"), true)
   const registry = new TransformationRegistry()
   for (const spec of catalog) registry.register(spec)
-  assert.equal(registry.list().length, 108)
+  assert.equal(registry.list().length, 118)
 })
 
-test("schema 0013 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
-  assert.equal(SCALE_SCHEMA_VERSION, "0013")
+test("schema 0014 retains typed lineage, temporal history and governed product custody and keeps exact-action reviews in a tenant-scoped reviewer role", () => {
+  assert.equal(SCALE_SCHEMA_VERSION, "0014")
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_proposal/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review/)
   assert.match(SCALE_SCHEMA_SQL, /CREATE TABLE IF NOT EXISTS scale_runtime\.action_review_revocation/)

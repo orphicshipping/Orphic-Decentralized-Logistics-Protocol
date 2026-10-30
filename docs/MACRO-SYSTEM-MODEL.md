@@ -1,5 +1,7 @@
 # Orphic macro system model
 
+> Component clarification, 29 October: the geographic renderer is read-only. The integrated control panel can submit exact compute/review/workflow requests; server-side roles and existing services remain the authority. See [current operating map](CURRENT-STATE.md).
+
 ## System purpose
 
 Orphic is a governed evidence, state, computation, and operations platform with

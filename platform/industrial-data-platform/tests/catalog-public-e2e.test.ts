@@ -45,7 +45,11 @@ test(`six newly public methods execute via signed ${process.env.PILOT_CATALOG_PU
   try {
     for(const image of Object.values(release.lock.images)) assert.equal(docker(["image","inspect",image,"--format","{{.Id}}"]).trim(),image)
     docker(["network","create",network]);networkCreated=true
-    docker(["run","--detach","--rm","--name",pgName,"--network",network,"--publish","127.0.0.1::5432","--env",`POSTGRES_PASSWORD=${password}`,"--tmpfs","/var/lib/postgresql",postgresImage]);created.push(pgName)
+    docker(["run","--detach","--rm","--name",pgName,"--network",network,"--publish","127.0.0.1::5432","--env",`POSTGRES_PASSWORD=${password}`,"--mount","type=tmpfs,destination=/var/lib/postgresql/data",postgresImage]);created.push(pgName)
+    const pgStorage=JSON.parse(docker(["inspect",pgName]))[0] as {Config:{Env:string[]};HostConfig:{Mounts:{Type:string;Target:string}[]};Mounts:{Type:string}[]}
+    assert.equal(pgStorage.Config.Env.find(value=>value.startsWith("PGDATA=")),"PGDATA=/var/lib/postgresql/data")
+    assert.deepEqual(pgStorage.HostConfig.Mounts.filter(mount=>mount.Target==="/var/lib/postgresql/data").map(mount=>mount.Type),["tmpfs"],"Owned PostgreSQL data must use the exact tmpfs mount.")
+    assert.equal(pgStorage.Mounts.some(mount=>mount.Type==="volume"),false,"Owned PostgreSQL must not create anonymous data volumes.")
     let ready=false
     for(let attempt=0;attempt<100;attempt++) {try {docker(["exec",pgName,"pg_isready","--host","127.0.0.1","--username","postgres"]);ready=true;break}catch{await delay(100)}}
     assert.equal(ready,true,"Owned disposable PostgreSQL must become ready.")
@@ -78,7 +82,7 @@ test(`six newly public methods execute via signed ${process.env.PILOT_CATALOG_PU
       await f.owner.replaceWorkerContractBindings(specs)
       const catalogResponse=await readCatalog(new Request("http://local.test/api/pilot/instruments",{headers:{...headers,"x-read-purpose":"instrumentation-catalog-inspection"}}))
       assert.equal(catalogResponse.status,200)
-      const manifest=await catalogResponse.json();assert.equal(manifest.transformations.length,108)
+      const manifest=await catalogResponse.json();assert.equal(manifest.transformations.length,118)
       assert.ok(manifest.transformations.every((spec:{requestProfile?:unknown})=>spec.requestProfile))
       for(const [spec,zeroVolume] of [...specs.map(spec=>[spec,false] as const),[specs.find(spec=>spec.id==="cost.volume-breakpoint")!,true] as const]) await t.test(`${spec.id}${zeroVolume?":zero-volume":""}`,async()=>{
         const base=setup(spec.id),payload={...base.payload,tenantId:"tenant-a"},sourceReferences=[]
@@ -140,7 +144,7 @@ test(`six newly public methods execute via signed ${process.env.PILOT_CATALOG_PU
   } finally {
     for(const key of Object.keys(process.env)) if(!(key in priorEnv)) delete process.env[key]
     Object.assign(process.env,priorEnv)
-    for(const name of created.reverse()) {const result=spawnSync("docker",["--host=unix:///var/run/docker.sock","rm","--force",name],{env:dockerEnv,encoding:"utf8"});assert.equal(result.status,0,result.stderr)}
+    for(const name of created.reverse()) {const result=spawnSync("docker",["--host=unix:///var/run/docker.sock","rm","--force","--volumes",name],{env:dockerEnv,encoding:"utf8"});assert.equal(result.status,0,result.stderr)}
     if(networkCreated) docker(["network","rm",network])
     fs.rmSync(work,{recursive:true,force:true})
   }

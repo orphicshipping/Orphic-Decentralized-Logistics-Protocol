@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../../platform/industrial-data-platform/src/scaling/schema-inventory"
 import { SCALE_SCHEMA_VERSION } from "../../platform/industrial-data-platform/src/scaling/postgres"
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -7,6 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { actualRecoveryJobIdentities, correlateImageJobRestore, readNestedRestoreOwnership, reconcileRecoveryResources, recoveryObjectIdentity, selectedBackupCheckpointSql, waitForRecoveryObjectReady } from './backup-recovery';
 import { OwnedCommandRunner } from './owned-command';
+import { alertRecoveryFixture } from '../../platform/industrial-data-platform/tests/fixtures/alert-recovery';
 
 const digest = (byte: string) => byte.repeat(64);
 const images = { app: `sha256:${digest('1')}`, node: `sha256:${digest('2')}`, python: `sha256:${digest('3')}`, rust: `sha256:${digest('4')}`, julia: `sha256:${digest('5')}`, twin: `sha256:${digest('6')}`, gateway: `sha256:${digest('7')}`, object: `sha256:${digest('8')}`, metrics: `sha256:${digest('9')}`, postgres: `sha256:${digest('a')}`, redis: `sha256:${digest('b')}` };
@@ -31,13 +33,14 @@ test('recovery waits for successful readiness and exhausts bounded failures befo
 });
 
 function fixtures() {
+  const alerts = alertRecoveryFixture();
   const proof = (jobId: string, outputDigest: string, attempt: number) => ({ contract: 'orphic.local-stack-storage-proof.v1', tenantId: 'pilot-huron-south', jobId, outputDigest, attempt, state: 'succeeded', imageDigest: images.node, encryptedMagic: 'IDPOBJ01', authenticatedDecryption: true, outboxPublications: 1, journalPublications: 1, admission: 'UNADMITTED' });
   const first = proof('first-real-job', digest('d'), 1), recovered = proof('recovered-real-job', digest('e'), 2);
   const jobs = actualRecoveryJobIdentities(first, recovered, images);
   const encryption = { contract: 'pilot.encrypted-backup.v1', algorithm: 'aes-256-gcm', ciphertextSha256: digest('f'), plaintextSha256: digest('0') };
   const receipt = { contract: 'pilot.restore-rehearsal.v6', generatedAt: '2026-10-28T00:00:00.000Z', result: 'passed', sourceCommit: lock.source.commit, imageLockSha256: lockHash, images, sourceDirty: false, sourceUnchangedAtCompletion: true,
-    schemaVersion: SCALE_SCHEMA_VERSION, postgresTables: 35, databaseOwner: 'pilot_admin', databaseAclsPreserved: true, sourceRoleCredentialsRestored: false,
-    databaseValidation: { contract: 'pilot.postgres-restore.v4', result: 'passed', schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: 35, exactCatalogIdentities: 'passed', apiReviewerAclPreflight: 'passed', metricsAclPreflight: 'passed' },
+    schemaVersion: SCALE_SCHEMA_VERSION, postgresTables: SCALE_SCHEMA_TABLE_COUNT, databaseOwner: 'pilot_admin', databaseAclsPreserved: true, sourceRoleCredentialsRestored: false, checkpointDigest: alerts.checkpointDigest, alertRecovery: alerts.alertRecovery, objectManifestSha256: alerts.objectManifestSha256, recoveryBucket: alerts.recoveryBucket,
+    databaseValidation: { contract: 'pilot.postgres-restore.v4', result: 'passed', schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: SCALE_SCHEMA_TABLE_COUNT, exactCatalogIdentities: 'passed', apiReviewerAclPreflight: 'passed', metricsAclPreflight: 'passed' },
     computeResultObjectsVerified: true, journalReplayed: true, liveVolumesModified: false, generatedResourcesRemoved: true, admission: 'UNADMITTED', productionAuthorized: false, physicalActionAuthorized: false,
     executionProvenance: 'CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT', archiveCiphertextSha256: encryption.ciphertextSha256, archivePlaintextSha256: encryption.plaintextSha256,
     restoredComputeResults: [...jobs, { tenantId: 'pilot-huron-south', jobId: 'another-completed-job', outputDigest: digest('1') }], computeResults: 3 };
@@ -80,6 +83,19 @@ test('checkpoint SQL comes from the selected backup producer and preserves shell
   const expected = execFileSync('bash', ['-c', `${script.slice(start, end)}\nprintf '%s' "$checkpoint_sql"`], { encoding: 'utf8' });
   assert.equal(selectedBackupCheckpointSql(script).trim(), expected.trim());
   assert.throws(() => selectedBackupCheckpointSql('checkpoint_sql="\n$(unexpected-command)"\n\ncapture_checkpoint()'), /literal/);
+});
+
+test('recovery correlation rejects missing, changed or retargeted alert history even with both worker results intact', () => {
+  const f = fixtures();
+  assert.throws(() => correlateImageJobRestore({ ...f.receipt, alertRecovery: undefined }, f.jobs, lock, lockHash, f.encryption));
+  for (const field of ['alertStateDigest', 'alertDeliveryEventCount'] as const) {
+    const changed = structuredClone(f.receipt);
+    if (field === 'alertStateDigest') changed.alertRecovery.restored.alertStateDigest = digest('f');
+    else changed.alertRecovery.restored.alertDeliveryEventCount--;
+    assert.throws(() => correlateImageJobRestore(changed, f.jobs, lock, lockHash, f.encryption), /Restored alert state differs/);
+  }
+  const retargeted = structuredClone(f.receipt); retargeted.alertRecovery.checkpoint.walLsn = '0/123';
+  assert.throws(() => correlateImageJobRestore(retargeted, f.jobs, lock, lockHash, f.encryption), /not bound/);
 });
 
 test('recovery cleanup drains creators, reconciles exact nested ownership, and leaves unrelated resources intact', async () => {

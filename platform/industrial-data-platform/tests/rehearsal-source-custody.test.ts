@@ -4,7 +4,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { captureRehearsalSource, importApplicationInput, verifyRehearsalSource } from '../../../scripts/local-stack-rehearsal/source-custody'
+import { catalog, capabilityCatalog } from './catalog-public-fixture'
+import { assertExactCatalogRows, captureRehearsalSource, importApplicationInput, verifyRehearsalSource } from '../../../scripts/local-stack-rehearsal/source-custody'
 
 function fixture() {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rehearsal-source-custody-'))
@@ -133,4 +134,37 @@ test('committed blob checks catch changed bytes even when Git trusts unchanged s
     assert.throws(() => captureRehearsalSource(f.harness, f.application, f.lock), /committed Git blobs/)
     assert.throws(() => verifyRehearsalSource(captured), /committed Git blobs/)
   } finally { f.close() }
+})
+
+
+test('the current selected catalog qualifies without fixed method/definition counts or input ordering', () => {
+  const imageByRuntime = Object.fromEntries(['node', 'python', 'rust', 'julia'].map((runtime, index) => [runtime, `sha256:${String(index + 1).repeat(64)}`]))
+  const installed = catalog.map(spec => ({ id: spec.id, version: spec.version, runtime: spec.runtime, imageDigest: imageByRuntime[spec.runtime] }))
+  assertExactCatalogRows([...installed].reverse(), installed, ['id', 'version', 'runtime', 'imageDigest'], 'Installed worker catalog')
+  assertExactCatalogRows([...catalog].reverse(), catalog, ['id', 'version', 'runtime', 'sourceDigest'], 'Presented method catalog')
+  const definitions = capabilityCatalog(catalog).definitions
+  assertExactCatalogRows([...definitions].reverse(), definitions, ['id', 'version', 'definitionDigest'], 'Presented capability catalog')
+})
+
+test('same-count substitutions, duplicate identities, omissions and extras cannot qualify a catalog', () => {
+  const expected: Record<string, string>[] = catalog.map(spec => ({ id: spec.id, version: spec.version, runtime: spec.runtime, sourceDigest: spec.sourceDigest }))
+  const fields = ['id', 'version', 'runtime', 'sourceDigest']
+  for (const field of fields) {
+    const changed = structuredClone(expected); changed[0][field as keyof typeof changed[number]] = 'changed'
+    assert.throws(() => assertExactCatalogRows(changed, expected, fields, 'Presented method catalog'), /differs/)
+  }
+  assert.throws(() => assertExactCatalogRows(expected.slice(1), expected, fields, 'Presented method catalog'), /differs/)
+  assert.throws(() => assertExactCatalogRows([...expected, { ...expected[0], id: 'unexpected.method' }], expected, fields, 'Presented method catalog'), /differs/)
+  const duplicate = structuredClone(expected); duplicate[0] = duplicate[1]
+  assert.throws(() => assertExactCatalogRows(duplicate, expected, fields, 'Presented method catalog'), /duplicate/)
+  assert.throws(() => assertExactCatalogRows([{ id: 'missing-fields' }], expected, fields, 'Presented method catalog'), /missing bounded/)
+})
+
+test('installed runtime images and presented capability definition digests bind exact source identities', () => {
+  const expectedInstalled = catalog.map(spec => ({ id: spec.id, version: spec.version, runtime: spec.runtime, imageDigest: `sha256:${'a'.repeat(64)}` }))
+  const wrongImage = structuredClone(expectedInstalled); wrongImage[0].imageDigest = `sha256:${'b'.repeat(64)}`
+  assert.throws(() => assertExactCatalogRows(wrongImage, expectedInstalled, ['id', 'version', 'runtime', 'imageDigest'], 'Installed worker catalog'), /differs/)
+  const definitions = capabilityCatalog(catalog).definitions, changed = structuredClone(definitions)
+  changed[0].definitionDigest = 'f'.repeat(64)
+  assert.throws(() => assertExactCatalogRows(changed, definitions, ['id', 'version', 'definitionDigest'], 'Presented capability catalog'), /differs/)
 })

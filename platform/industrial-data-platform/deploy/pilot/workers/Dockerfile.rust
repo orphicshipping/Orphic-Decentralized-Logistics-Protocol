@@ -35,13 +35,15 @@ RUN --mount=type=bind,source=.,target=/context,ro \
     cp /context/scripts/rehearse-pilot-runtime.ts /context/scripts/run-kernel-executor.ts /context/scripts/run-node-kernel.ts /context/scripts/run-pilot-worker.ts /payload/app/scripts/; \
     cp /kernel/evidence-spatial-index /payload/app/bin/evidence-spatial-index; \
     cp /kernel/guardian/* /payload/app/bin/; \
-    chown -R 10001:10001 /payload; chmod -R a=rX /payload
+    chown -R 10001:10001 /payload; chmod -R a=rX /payload; \
+    mkdir -p /payload/usr/local/bin /payload/usr/local/share/licenses/node; \
+    cp -a /usr/local/bin/node /payload/usr/local/bin/node; \
+    cp -a /usr/local/LICENSE /payload/usr/local/share/licenses/node/LICENSE
 
 FROM ${RUNTIME_IMAGE}
 WORKDIR /app
 ENV TSX_DISABLE_CACHE=1 HOME=/tmp NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PILOT_WORKER_RUNTIME=rust PILOT_RUST_BIN=/app/bin/evidence-spatial-index
-COPY --from=payload /usr/local/LICENSE /usr/local/share/licenses/node/LICENSE
-COPY --from=payload /usr/local/bin/node /usr/local/bin/node
-COPY --from=payload /payload /
+# Node, its notice and the guarded kernel share one prepared runtime tree.
+COPY --from=payload /payload/ /
 USER 10001:10001
 CMD ["node", "--import", "tsx", "scripts/run-pilot-worker.ts"]

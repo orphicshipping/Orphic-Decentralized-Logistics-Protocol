@@ -15,6 +15,6 @@ To verify PostgreSQL recovery independently of the object provider, run:
 npm run pilot:verify-postgres-restore
 ```
 
-This creates a fresh dump, restores it with ownership and ACL recreation disabled, verifies control-plane tables, transformations, tenant state, and audit records, and destroys the isolated database. The full restore remains required because this narrower check does not exercise object recovery.
+This creates a fresh dump, restores it with ownership recreation disabled while restoring and verifying ACLs, verifies control-plane tables, transformations, tenant state, and audit records, and destroys the isolated database. The full restore remains required because this narrower check does not exercise object recovery.
 
 For a hosted pilot, replace local volumes with encrypted managed volumes, continuous PostgreSQL backups, point-in-time recovery, and a separate-region object replica. Exercise restore at least once before the pilot and monthly thereafter. Retain the command output, backup manifest digest, image lock, operator, start/end times, achieved RPO/RTO, and discrepancies.

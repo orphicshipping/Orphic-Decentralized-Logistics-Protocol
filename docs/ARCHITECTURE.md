@@ -1,5 +1,7 @@
 # Geospatial State Visualization — Architecture
 
+> Scope correction, 29 October: this describes the inherited geographic visualization component. The repository now includes a backend, retained authenticated provider, shared workbench and governed API/MCP surfaces. Read the [current platform architecture](GOVERNED-COMPUTATIONAL-PLATFORM.md) and [system map](CURRENT-STATE.md) for the integrated application. Component-level read-only rendering is distinct from authenticated panel submissions.
+
 For the current public component inventory and integration boundaries, see the
 [Notation Systems stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) and [this component's role](STACK_ROLE.md).
 The [diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md) collects the system views.

@@ -6,6 +6,7 @@ FROM ${VENDOR_IMAGE} AS vendor
 FROM scratch AS health-source
 COPY deploy/pilot/services/health.c deploy/pilot/services/health-compiler.json deploy/pilot/services/health-compiler.sha256 /services/
 COPY deploy/pilot/services/licenses/health/ /services/licenses/health/
+COPY deploy/pilot/services/licenses/metrics/ /services/licenses/metrics/
 FROM postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab AS health-builder
 RUN --mount=from=health-source,source=/services,target=/services,readonly \
     --mount=from=health_compiler,source=/,target=/compiler,readonly \
@@ -14,12 +15,13 @@ RUN --mount=from=health-source,source=/services,target=/services,readonly \
     apk add --no-cache --no-network --virtual .orphic-health-build-deps /compiler/*.apk; \
     test "$(gcc -dumpfullversion)" = '15.2.0'; \
     printf '%s  %s\n' 'c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f' '/services/health.c' | sha256sum -c -; \
-    mkdir -p /out/bin /out/share/orphic /out/share/licenses/health /out/data; \
+    mkdir -p /out/bin /out/share/orphic /out/share/licenses/health /out/share/licenses/metrics /out/data; \
     gcc -std=c11 -Os -static -fno-ident -fno-asynchronous-unwind-tables \
       -Wall -Wextra -Werror -Wl,--build-id=none -s /services/health.c -o /out/bin/orphic-http-health; \
     binary_sha="$(sha256sum /out/bin/orphic-http-health | cut -d ' ' -f 1)"; \
     printf '{"contract":"orphic.http-health-build.v1","sourceSha256":"c4c74cc9c40f02ab49baa976b7beaaee243b9b4cf41555de94938064a22e810f","compilerProfileSha256":"5ab766ccc254aef189f43e7f61f67053407f46e15bfd5415bea421b4521ab18d","compilerVersion":"15.2.0","muslVersion":"1.2.6-r3","static":true,"binarySha256":"%s"}\n' "$binary_sha" > /out/share/orphic/health-build.json; \
     cp -R /services/licenses/health/. /out/share/licenses/health/; \
+    cp -R /services/licenses/metrics/. /out/share/licenses/metrics/; \
     apk del --no-cache --no-network .orphic-health-build-deps; \
     chmod -R a=rX /out; chmod 0555 /out/bin/orphic-http-health; chmod 0755 /out/data
 FROM ${RUNTIME_IMAGE} AS runtime
@@ -30,7 +32,8 @@ COPY --from=health-builder /out/share/licenses/health /usr/local/share/licenses/
 COPY --from=vendor /etc/prometheus/prometheus.yml /etc/prometheus/prometheus.yml
 COPY --from=vendor /LICENSE /LICENSE
 COPY --from=vendor /NOTICE /NOTICE
-COPY deploy/pilot/services/licenses/metrics/ /usr/local/share/licenses/metrics/
+# Normalize notice permissions in the builder even under a restrictive host umask.
+COPY --from=health-builder /out/share/licenses/metrics/ /usr/local/share/licenses/metrics/
 COPY --from=health-builder --chown=65534:65534 /out/data /prometheus
 WORKDIR /prometheus
 COPY --from=vendor --chmod=0555 /bin/prometheus /bin/promtool /bin/

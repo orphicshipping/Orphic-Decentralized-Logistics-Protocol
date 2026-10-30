@@ -328,9 +328,10 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(dockerfile, /USER 10001:10001/)
   assert.doesNotMatch(pythonDockerfile, /pip install[^\n]+&& npm ci/, "A failed pip install must not be masked by an AND-list followed by cleanup.")
   assert.doesNotMatch(dockerfile, /apt-get/, "The Node application image must not depend on a live OS package index for CA handling.")
-  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile, juliaDockerfile]) {
+  for (const source of [dockerfile, nodeDockerfile, pythonDockerfile, rustDockerfile]) {
     assert.doesNotMatch(source, /^# syntax=/m, "Pilot builds must use the bundled BuildKit frontend instead of pulling one at build time.")
   }
+  assert.match(juliaDockerfile, /^# syntax=docker\/dockerfile:1\.19\.0@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6\n/, "The Julia-only COPY exclusion frontend must retain its reviewed immutable pin.")
   const runtimePin = /^ARG RUNTIME_IMAGE=(gcr\.io\/distroless\/cc-debian13:nonroot@sha256:[a-f0-9]{64})$/m.exec(dockerfile)
   assert.ok(runtimePin, "The minimal runtime must have a complete immutable reference.")
   assert.ok(compose.includes(`RUNTIME_IMAGE: \${PILOT_RUNTIME_BASE_IMAGE:-${runtimePin[1]}}`), "Compose must preserve the exact shared runtime base pin.")
@@ -394,7 +395,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(juliaDockerfile, /USER 10001:10001/, "Julia must execute as the numeric non-root service identity.")
   assert.match(juliaProject, /Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"/, "Every Julia package imported by the runtime must be declared and precompiled into the immutable depot.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")
-  assert.match(imageScanner, /\["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"/, "The image scanner must pass configured proxy settings to the isolated scanner.")
+  // Scanner launch isolation, enterprise CA and Docker-configured proxy custody
+  // are exercised by scanner-launch-boundary.test.ts against the actual CLI.
   assert.match(compose, /PILOT_NPM_REGISTRY:-https:\/\/registry\.npmjs\.org\//, "Pilot builds need an explicit default npm registry.")
   assert.match(compose, /PILOT_NPM_REPLACE_REGISTRY_HOST:-never/, "Registry failover must remain opt-in.")
   for (const [name, source] of [["NODE", dockerfile], ["PYTHON", pythonDockerfile], ["RUST", rustDockerfile], ["JULIA", juliaDockerfile]]) {

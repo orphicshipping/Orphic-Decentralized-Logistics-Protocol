@@ -15,7 +15,7 @@ const service = (name) => {
   return match[1];
 };
 
-for (const path of ['/api/pilot/read', '/api/pilot/review/read', '/api/pilot/mcp']) {
+for (const path of ['/api/pilot/read', '/api/pilot/review/read', '/api/pilot/mcp', '/api/pilot/alerts']) {
   test(`${path} is an exact POST-only authenticated gateway route`, () => {
     const escaped = path.replaceAll('/', '\\/');
     assert.match(gateway, new RegExp(`location = ${escaped} \\{\\s*limit_except POST \\{ deny all; \\}\\s*include /etc/nginx/instrument-api.inc;\\s*\\}`));

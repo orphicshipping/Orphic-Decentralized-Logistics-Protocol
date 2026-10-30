@@ -1,5 +1,7 @@
 # Retained instrument workbench
 
+> Current inventory: the counts below describe this document’s earlier workbench checkpoint. Use the [generated source catalogue](CURRENT-CAPABILITY-INVENTORY.json) and [current implementation register](DOCUMENTATION-IMPLEMENTATION-2026-10-29.md). Existing fixture/replay evidence retains its original scope.
+
 The pasted CIW specification now has seven additional built-in operations and a
 browser workbench over the existing Orphic evidence, computation and storage
 services. The oscillator belongs to CIW; it is not counted as another repository.

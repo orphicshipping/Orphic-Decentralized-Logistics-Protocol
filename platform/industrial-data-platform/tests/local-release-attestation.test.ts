@@ -1,3 +1,4 @@
+import { SCALE_SCHEMA_TABLE_COUNT } from "../src/scaling/schema-inventory"
 import { SCALE_SCHEMA_VERSION } from "../src/scaling/postgres"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
@@ -13,6 +14,9 @@ import { generateLocalReleaseKey, localReleasePublicKeyFingerprint, readLocalRel
 import { CORRIDOR_STEPS } from "../src/pilot/corridor-workflow"
 import { corridorReleaseFixture } from "./fixtures/corridor-release"
 import { acquisitionReleaseFixture } from "./fixtures/acquisition-release"
+import { computeRecoveryFixture } from "./fixtures/compute-result-recovery"
+import { alertRecoveryFixture } from "./fixtures/alert-recovery"
+import { JULIA_DEPOT_OMISSIONS, JULIA_DOCKERFILE_FRONTEND, JULIA_RUNTIME_SOURCE, JULIA_VENDOR_OMISSIONS } from "../scripts/julia-runtime-package.mjs"
 
 const sha = (value: string) => createHash("sha256").update(value).digest("hex")
 const now = new Date("2026-10-28T12:00:00.000Z")
@@ -25,7 +29,7 @@ function fixture(distinctCounts = false) {
   const configFiles: Record<string, string> = {}
   for (const file of RELEASE_CONFIGURATION_FILES) { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), `unit fixture ${file}\n`); configFiles[file] = sha(`unit fixture ${file}\n`) }
   fs.writeFileSync(path.join(root, "method.txt"), "unit-source")
-  const producerFiles = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/owned-command.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts"]
+  const producerFiles = ["scripts/rehearse-local-image-stack.ts", "scripts/local-stack-rehearsal/identity-and-tls.mjs", "scripts/local-stack-rehearsal/inspect-storage.mjs", "scripts/local-stack-rehearsal/tsconfig.json", "scripts/local-stack-rehearsal/advanced-methods.ts", "scripts/local-stack-rehearsal/browser-response-capture.ts", "scripts/local-stack-rehearsal/browser-fetch-observer.js", "scripts/local-stack-rehearsal/source-custody.ts", "platform/industrial-data-platform/src/pilot/release-source.ts", "platform/industrial-data-platform/src/pilot/release-artifacts.ts", "platform/industrial-data-platform/src/pilot/local-docker.ts", "scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/owned-command.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts", "scripts/local-stack-rehearsal/image-alerts.ts", "scripts/local-stack-rehearsal/image-alert-client.mjs"]
   const applicationModules = { operations: "src/pilot/operations-rehearsal.ts", custody: "src/pilot/governed-compute.ts", approvals: "src/pilot/approval.ts", rehearsal: "src/pilot/rehearsal.ts", fixtures: "tests/catalog-public-fixture.ts", corridorFixture: "tests/fixtures/corridor-workflow.ts", acquisitionControl: "src/pilot/acquisition-control.ts", acquisitionPlans: "src/pilot/acquisition-plans.ts", releaseImages: "src/pilot/release-readiness.ts", releaseInventory: "src/pilot/release-inventory.ts", releaseLock: "src/pilot/release-lock-file.ts" }
   const dependencies = ["platform/industrial-data-platform/package.json", "platform/industrial-data-platform/package-lock.json"]
   for (const file of [...producerFiles, ...Object.values(applicationModules).map(file => `platform/industrial-data-platform/${file}`), ...dependencies]) { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), "unit producer") }
@@ -55,7 +59,8 @@ function fixture(distinctCounts = false) {
     if (role === "gateway") return { ...row, gateway: { contract: "orphic/oauth2-proxy-image-content/v1", imageId: row.image, result: "passed", binarySha256: sha("x"), sourceManifestSha256: sha("x"), buildManifestSha256: sha("x"), cleanup: { verificationContainersRemoved: true, temporaryDirectoryRemoved: true } } }
     if (["object", "metrics", "postgres"].includes(role)) return { ...row, runtime: { contract: "orphic.auxiliary-runtime-image.v1", role, imageId: row.image, result: "passed", sourceProvenanceSha256: sha("x"), cleanup: { ownedContainersRemoved: true, privateDirectoryRemoved: true } } }
     if (role === "redis") return { ...row, version: "Redis server v=7.4.12 unit", sourceReference: lock.artifacts.redis.registryReference }
-    return { ...row, forbiddenPathsAbsent: true, requiredFiles: ["unit"], topLevelDigest: sha("unit"), runtimePackageManagersAbsent: true, runtimeShellAbsent: true, sourceBindings: { exactSourceBytes: true, result: "passed", catalogMethods: profile.catalog.filter(item => role === "app" || item.runtime === role).length }, kernelUidReadable: 10002, processGuardian: { sourceBound: true, nativeProbe: "passed" } }
+    return { ...row, forbiddenPathsAbsent: true, requiredFiles: ["unit"], topLevelDigest: sha("unit"), runtimePackageManagersAbsent: true, runtimeShellAbsent: true, sourceBindings: { exactSourceBytes: true, result: "passed", catalogMethods: profile.catalog.filter(item => role === "app" || item.runtime === role).length }, kernelUidReadable: 10002, processGuardian: { sourceBound: true, nativeProbe: "passed" },
+      ...(role === "julia" ? { juliaRuntimeBundle: { contract: "pilot.julia-runtime-package.v1", sourceImage: JULIA_RUNTIME_SOURCE, dockerfileFrontend: JULIA_DOCKERFILE_FRONTEND, retainedEntries: 24, retainedLicenses: 4, omittedTrees: [...JULIA_VENDOR_OMISSIONS, ...JULIA_DEPOT_OMISSIONS], runtimeBytesAndLicensesVerified: true } } : {}) }
   }) }
   const runtime = { ...base, contract: "pilot.multi-runtime-image-rehearsal.v1", admission: "UNADMITTED", controls: { network: "none", readOnly: true, noNewPrivileges: true, capabilitiesDropped: "ALL", uid: 10002, supervisorUid: 10001 }, runtimes: (["node", "python", "rust", "julia"] as const).map(role => ({ contract: "pilot.runtime-image-rehearsal.v2", image: lock.images[role], runtime: role, result: "passed", admission: "UNADMITTED", authoritative: false, network: "none", transformationCount: profile.catalog.filter(item => item.runtime === role).length, transformations: profile.catalog.filter(item => item.runtime === role).map(item => ({ transformation: { id: item.id, version: item.version, sourceDigest: item.sourceDigest }, result: "passed", outputDigest: sha("unit") })) })) }
   const job = { contract: "orphic.local-stack-storage-proof.v1", tenantId: "unit-tenant", jobId: "unit-first", attempt: 1, state: "succeeded", imageDigest: lock.images.node, authenticatedDecryption: true, admission: "UNADMITTED", outboxPublications: 1, journalPublications: 1, outputDigest: sha("unit") }
@@ -80,6 +85,54 @@ function cleanup(value: ReturnType<typeof fixture>) { fs.rmSync(value.root, { re
 
 test("real Ed25519 seal verifies retained unit stubs and preserves limited authority/scope", () => {
   const f = fixture(); try { f.seal(); const manifest = f.verify(); assert.equal(manifest.authority, "local-engineering-only"); assert.equal(manifest.productionAuthorized, false); assert.equal(manifest.physicalActionAuthorized, false); assert.equal(manifest.admission, "UNADMITTED"); assert.equal(manifest.profile.recoveryScope, "synthetic-seed"); assert.ok(manifest.files.length > 30) } finally { cleanup(f) }
+})
+
+const juliaBundleAttacks: Array<[string, (bundle: Record<string, unknown>) => unknown]> = [
+  ["missing bundle", () => undefined], ["null bundle", () => null], ["array bundle", () => []],
+  ["wrong contract", value => ({ ...value, contract: "pilot.julia-runtime-package.v2" })],
+  ["wrong source", value => ({ ...value, sourceImage: "julia:1.13.2-trixie" })],
+  ["wrong frontend", value => ({ ...value, dockerfileFrontend: "docker/dockerfile:1.19.0" })],
+  ["missing omissions", value => ({ ...value, omittedTrees: undefined })],
+  ["partial omissions", value => ({ ...value, omittedTrees: (value.omittedTrees as string[]).slice(1) })],
+  ["expanded omissions", value => ({ ...value, omittedTrees: [...value.omittedTrees as string[], "lib"] })],
+  ["widened tree", value => ({ ...value, omittedTrees: ["share/julia", ...(value.omittedTrees as string[]).slice(1)] })],
+  ["individual manifest exclusion", value => ({ ...value, omittedTrees: ["share/julia/base/JuliaSyntax/docs/Manifest.toml", ...(value.omittedTrees as string[]).slice(1)] })],
+  ["duplicate tree", value => ({ ...value, omittedTrees: Array(4).fill("share/julia/test") })],
+  ["unreached verification", value => ({ ...value, runtimeBytesAndLicensesVerified: false })],
+  ["truthy verification", value => ({ ...value, runtimeBytesAndLicensesVerified: "true" })],
+  ["extra approval claim", value => ({ ...value, productionAuthorized: true })],
+  ...[undefined, 0, -1, 0.5, "24", 60_001, Number.MAX_SAFE_INTEGER + 1].map(count => [
+    `invalid entry count ${String(count)}`, (value: Record<string, unknown>) => ({ ...value, retainedEntries: count }),
+  ] as [string, (bundle: Record<string, unknown>) => unknown]),
+  ...[undefined, 0, -1, 0.5, "4", 25, 60_001].map(count => [
+    `invalid license count ${String(count)}`, (value: Record<string, unknown>) => ({ ...value, retainedLicenses: count }),
+  ] as [string, (bundle: Record<string, unknown>) => unknown]),
+]
+for (const [name, attack] of juliaBundleAttacks) test(`Julia packaging ${name} cannot receive a release seal`, () => {
+  const f = fixture()
+  try {
+    f.mutate("content.json", value => {
+      const row = value.images.find((image: { name: string }) => image.name === "julia")
+      row.juliaRuntimeBundle = attack(row.juliaRuntimeBundle)
+    })
+    assert.throws(f.seal, name)
+    assert.equal(fs.existsSync(f.output), false, "Invalid Julia evidence must fail before signature publication.")
+  } finally { cleanup(f) }
+})
+
+test("a valid signature and refreshed content digest cannot bypass Julia packaging validation", () => {
+  const f = fixture()
+  try {
+    f.seal()
+    f.mutate("content.json", value => { value.images.find((row: { name: string }) => row.name === "julia").juliaRuntimeBundle.runtimeBytesAndLicensesVerified = false })
+    const bytes = fs.readFileSync(path.join(f.roots.evidenceRoot, f.inputs.receipts.content))
+    f.mutate("signed.json", value => {
+      const reference = value.manifest.files.find((row: { space: string; file: string }) => row.space === "evidence" && row.file === f.inputs.receipts.content)
+      reference.sha256 = createHash("sha256").update(bytes).digest("hex"); reference.bytes = bytes.length
+      value.signature = sign(null, Buffer.from(canonical(value.manifest)), fs.readFileSync(f.privateKey)).toString("base64")
+    })
+    assert.throws(f.verify, /Julia runtime bytes and license verification was not reached/)
+  } finally { cleanup(f) }
 })
 
 test("signature, document bytes, missing files and caller trust anchors fail closed", () => {
@@ -136,11 +189,16 @@ test("verification uses the current clock and exact frozen source", () => {
 })
 
 function fullRecovery(f: ReturnType<typeof fixture>) {
+  const alerts = alertRecoveryFixture({ tenantId: f.composed.firstJob.tenantId, ruleId: "image-temperature", repeatDeclaration: false, succeededJobs: 8 })
   f.mutate("profile.json", value => { value.recoveryScope = "actual-locked-workers" })
   const corridor = corridorReleaseFixture({ sourceCommit: f.composed.sourceCommit, tenantId: f.composed.firstJob.tenantId, images: f.composed.imageLock.images, catalog: f.profile.catalog })
   const acquisition = acquisitionReleaseFixture({ sourceCommit: f.composed.sourceCommit, tenantId: f.composed.firstJob.tenantId, image: f.composed.imageLock.images.node, sourceDigest: sha("unit-source"), applicationModules: Object.fromEntries(["src/pilot/acquisition-control.ts", "src/pilot/acquisition-plans.ts"].map(file => [path.join(f.root, "platform/industrial-data-platform", file), sha("unit producer")])) })
   f.mutate("composed.json", value => {
     value.acquisitionWorkflow = acquisition
+    value.alertWorkflow = { contract: "orphic.image-alert-rehearsal.v1", sourceCommit: f.composed.sourceCommit, tenantId: f.composed.firstJob.tenantId, ruleId: "image-temperature", apiImage: f.composed.imageLock.images.app,
+      ruleRevisions: 2, retainedReferences: alerts.references.map(row => row.reference), occurrences: ["ALERT", "HELD"].map((finding, i) => ({ occurrenceId: `occ-${i}`, messageDigest: `sha256:${sha(`message-${i}`)}`, finding, attempt: 1, state: "ACKNOWLEDGED" })), cursor: 2, activeDeliveries: 0,
+      duplicateIngestDeduplicated: true, duplicateAckDeduplicated: true, wrongActorAndForeignAcksRefused: true, changedMessageAckRefused: true, cookieControlsVerified: true, partialHeld: true, physicalActionAuthorized: false }
+    value.checks.push({ case: "Cookie-governed image alerts retain exact evidence, require distinct authenticated receiver ACKs and drain ALERT plus HELD custody before recovery", result: "passed" }); value.checkCount++
     value.corridorWorkflow = corridor
     value.configurationScope.executionProfiles = ["local-object-storage", "local-inspection", "workflow-local", "acquisition-local"]
     for (const controller of ["workflow-controller", "acquisition-controller"]) value.serviceIdentities[controller] = { imageId: f.composed.imageLock.images.node, running: true, networkMode: "unit" }
@@ -149,27 +207,53 @@ function fullRecovery(f: ReturnType<typeof fixture>) {
   f.write("recovery.json", {
     contract: "pilot.restore-rehearsal.v6", generatedAt: now.toISOString(), result: "passed", sourceCommit: f.composed.sourceCommit, sourceDirty: false, sourceUnchangedAtCompletion: true,
     imageLockSha256: f.composed.imageLockSha256, images: f.composed.imageLock.images,
-    archivePlaintextSha256: sha("unit-archive"), archiveCiphertextSha256: sha("unit-ciphertext"), backupManifestSha256: sha("unit-backup"), checkpointDigest: sha("unit-checkpoint"), postgresDumpSha256: sha("unit-db"), objectManifestSha256: sha("unit-object"), objectCorpusSha256: sha("unit-corpus"), journalFileSha256: sha("unit-journal"), journalCorpusSha256: sha("unit-journal-corpus"),
+    archivePlaintextSha256: sha("unit-archive"), archiveCiphertextSha256: sha("unit-ciphertext"), backupManifestSha256: sha("unit-backup"), checkpointDigest: alerts.checkpointDigest, alertRecovery: alerts.alertRecovery, postgresDumpSha256: sha("unit-db"), objectManifestSha256: alerts.objectManifestSha256, recoveryBucket: alerts.recoveryBucket, objectCorpusSha256: sha("unit-corpus"), journalFileSha256: sha("unit-journal"), journalCorpusSha256: sha("unit-journal-corpus"),
     backupId: "unit-backup", checkpointWalLsn: "0/ABCDEF", journalEntries: 2, journalHeadSeq: 2, journalBlobs: 2, journalHeadHash: sha("unit-head"),
     componentCustodyContract: "pilot.restore-rehearsal.v4", executionProvenance: "CORRELATE_WITH_SEPARATE_LOCKED_WORKER_EXECUTION_RECEIPT", databaseOwner: "pilot_admin", databaseAclsPreserved: true, sourceRoleCredentialsRestored: false, generatedResourcesRemoved: true,
-    databaseValidation: { contract: "pilot.postgres-restore.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: 35, exactCatalogIdentities: "passed", apiReviewerAclPreflight: "passed", metricsAclPreflight: "passed", liveVolumeModified: false },
+    databaseValidation: { contract: "pilot.postgres-restore.v4", result: "passed", schemaVersion: SCALE_SCHEMA_VERSION, scaleRuntimeTables: SCALE_SCHEMA_TABLE_COUNT, exactCatalogIdentities: "passed", apiReviewerAclPreflight: "passed", metricsAclPreflight: "passed", liveVolumeModified: false },
     journalReplayed: true, computeResultObjectsVerified: true, liveVolumesModified: false,
-    postgresTables: 35, schemaVersion: SCALE_SCHEMA_VERSION, objectFiles: 2, restoredObjectFiles: 2, duplicateObjectFiles: 0,
-    computeResults: restored.length, restoredComputeResults: restored,
+    postgresTables: SCALE_SCHEMA_TABLE_COUNT, schemaVersion: SCALE_SCHEMA_VERSION, objectFiles: 2, restoredObjectFiles: 2, duplicateObjectFiles: 0,
+    computeResults: restored.length, restoredComputeResults: restored, computeRecovery: computeRecoveryFixture(restored, alerts),
   })
 }
+
+test("a fresh signature and refreshed restore digest cannot bypass authenticated compute-result evidence", () => {
+  const f = fixture()
+  try {
+    fullRecovery(f); f.seal()
+    f.mutate("recovery.json", value => { delete value.computeRecovery })
+    const bytes = fs.readFileSync(path.join(f.roots.evidenceRoot, f.inputs.receipts.recovery))
+    f.mutate("signed.json", value => {
+      const reference = value.manifest.files.find((row: { space: string; file: string }) => row.space === "evidence" && row.file === f.inputs.receipts.recovery)
+      reference.sha256 = createHash("sha256").update(bytes).digest("hex"); reference.bytes = bytes.length
+      value.signature = sign(null, Buffer.from(canonical(value.manifest)), fs.readFileSync(f.privateKey)).toString("base64")
+    })
+    assert.throws(f.verify, /compute-result recovery/)
+  } finally { cleanup(f) }
+})
 
 test("full unit contract closes only when operational, acquisition and corridor result identities survive restore", () => {
   const f = fixture(); try {
     fullRecovery(f); f.seal(); const manifest = f.verify(); assert.equal(manifest.status, "LOCAL_ENGINEERING_CLOSURE"); assert.equal(manifest.productionAuthorized, false)
   } finally { cleanup(f) }
-  for (const attack of ["absent", "digest", "tenant", "duplicate", "old-contract", "image", "cleanup", "unreached", "source-custody", "database"] as const) {
+  for (const attack of ["absent", "digest", "tenant", "duplicate", "old-contract", "image", "cleanup", "unreached", "source-custody", "database", "alert-missing", "alert-corrupt", "alert-row-loss", "alert-checkpoint", "image-alert-missing", "image-alert-reference", "image-alert-ack", "compute-witness-missing", "compute-witness-empty", "compute-witness-unauthenticated", "compute-witness-checkpoint"] as const) {
     const value = fixture(); try {
       fullRecovery(value)
       if (attack === "absent") value.mutate("recovery.json", row => { row.restoredComputeResults.pop(); row.computeResults-- })
       if (attack === "digest") value.mutate("recovery.json", row => { row.restoredComputeResults[1].outputDigest = sha("different-result") })
       if (attack === "tenant") value.mutate("recovery.json", row => { row.restoredComputeResults[1].tenantId = "foreign-tenant" })
+      if (attack === "compute-witness-missing") value.mutate("recovery.json", row => { delete row.computeRecovery })
+      if (attack === "compute-witness-empty") value.mutate("recovery.json", row => { row.computeRecovery.objects = [] })
+      if (attack === "compute-witness-unauthenticated") value.mutate("recovery.json", row => { row.computeRecovery.objects[0].authenticatedDecryption = false })
+      if (attack === "compute-witness-checkpoint") value.mutate("recovery.json", row => { row.computeRecovery.checkpointDigest = sha("another-checkpoint") })
       if (attack === "database") value.mutate("recovery.json", row => { delete row.databaseValidation.apiReviewerAclPreflight })
+      if (attack === "image-alert-missing") value.mutate("composed.json", row => { delete row.alertWorkflow })
+      if (attack === "image-alert-reference") value.mutate("composed.json", row => { row.alertWorkflow.retainedReferences[0].observationDigest = `sha256:${sha("changed-reference")}` })
+      if (attack === "image-alert-ack") value.mutate("composed.json", row => { row.alertWorkflow.occurrences[0].state = "PENDING" })
+      if (attack === "alert-missing") value.mutate("recovery.json", row => { delete row.alertRecovery })
+      if (attack === "alert-corrupt") value.mutate("recovery.json", row => { row.alertRecovery.restored.alertStateDigest = sha("changed-ack") })
+      if (attack === "alert-row-loss") value.mutate("recovery.json", row => { row.alertRecovery.restored.alertDeliveryEventCount-- })
+      if (attack === "alert-checkpoint") value.mutate("recovery.json", row => { row.alertRecovery.checkpoint.walLsn = "0/123" })
       if (attack === "duplicate") value.mutate("recovery.json", row => { row.restoredComputeResults.push(row.restoredComputeResults[0]); row.computeResults++ })
       if (attack === "old-contract") value.mutate("recovery.json", row => { row.contract = "pilot.restore-rehearsal.v5" })
       if (attack === "image") value.mutate("recovery.json", row => { row.images.node = `sha256:${sha("other-image")}` })
@@ -207,7 +291,7 @@ test("composed implementation count and capability definition count remain disti
 
 
 test("composed source census requires the retained backup/recovery helper", () => {
-  for (const helper of ["scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/owned-command.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts"]) {
+  for (const helper of ["scripts/local-stack-rehearsal/backup-recovery.ts", "scripts/local-stack-rehearsal/owned-command.ts", "scripts/local-stack-rehearsal/corridor.ts", "scripts/local-stack-rehearsal/acquisition.ts", "scripts/local-stack-rehearsal/image-alerts.ts", "scripts/local-stack-rehearsal/image-alert-client.mjs"]) {
     const value = fixture()
     try { value.mutate("composed.json", row => { delete row.sourceHashes[helper] }); assert.throws(value.seal, /Unexpected or missing contract fields/) }
     finally { cleanup(value) }

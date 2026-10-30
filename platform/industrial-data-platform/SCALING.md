@@ -1,5 +1,7 @@
 # Scaling control plane
 
+> Historical foundation and scaling snapshot. Counts, schema and image inventories below describe their original checkpoints. Use [current platform state](../../docs/CURRENT-STATE.md) and the [documentation implementation register](../../docs/DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) for current scope. Fixture governance remains scoped to the original desk.
+
 The first scalable slice is implemented as a durable computation control plane. It coordinates transformations while the append-only journal remains the only evidence and admission authority.
 
 ## Implemented

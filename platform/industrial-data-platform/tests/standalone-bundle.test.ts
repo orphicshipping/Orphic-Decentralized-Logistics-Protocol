@@ -44,7 +44,7 @@ test("generated-root and runtime-source symlinks cannot redirect packaging into 
     const alias = path.join(outside, "alias"); fs.symlinkSync(directory, alias, "dir")
     assert.throws(() => prepareStandaloneBundle(alias, [source]), /real generated directory/)
     fs.unlinkSync(path.join(directory, source.entrypoint)); fs.symlinkSync(file, path.join(directory, source.entrypoint))
-    assert.throws(() => prepareStandaloneBundle(directory, [source]), /escapes/)
+    assert.throws(() => prepareStandaloneBundle(directory, [source]), /escapes|redirect through symlinks/)
     assert.equal(fs.readFileSync(file, "utf8"), "outside source")
   } finally { fs.rmSync(outside, { recursive: true, force: true }) }
 }))
@@ -53,3 +53,22 @@ test("unsafe source selectors and an unbound catalog are refused", () => fixture
   assert.throws(() => prepareStandaloneBundle(directory, []), /nonempty/)
   for (const entrypoint of ["../kernel.ts", "src/../package.json", "/tmp/kernel.ts"]) assert.throws(() => prepareStandaloneBundle(directory, [{ ...source, entrypoint }]), /Invalid/)
 }))
+
+test("linked manifest destinations are refused before pruning without creating or changing outside files", () => {
+  for (const attack of ["dangling-symlink", "symlink", "hardlink", "directory"] as const) fixture((directory, source) => {
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), "orphic-outside-manifest-"))
+    try {
+      const target = path.join(outside, "protected.json"), destination = path.join(directory, "runtime-bundle.json")
+      fs.mkdirSync(path.join(directory, "docs"))
+      if (attack !== "dangling-symlink") fs.writeFileSync(target, "outside bytes")
+      if (attack === "hardlink") fs.linkSync(target, destination)
+      else if (attack === "directory") fs.mkdirSync(destination)
+      else fs.symlinkSync(target, destination)
+      assert.throws(() => prepareStandaloneBundle(directory, [source]), /ordinary unshared file/)
+      assert.equal(fs.existsSync(path.join(directory, "docs")), true)
+      if (attack === "dangling-symlink") assert.equal(fs.existsSync(target), false)
+      else assert.equal(fs.readFileSync(target, "utf8"), "outside bytes")
+      assert.equal(fs.readdirSync(directory).some(name => name.startsWith(".runtime-bundle-")), false)
+    } finally { fs.rmSync(outside, { recursive: true, force: true }) }
+  })
+})

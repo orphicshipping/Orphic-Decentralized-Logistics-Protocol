@@ -1,5 +1,7 @@
 # Proposed shipment-exception advisory increment
 
+> 29 October implementation update: the bounded timing/evaluation kernels, governed worker profiles and authenticated disposition/correction path are now implemented. See the [current increment](../DOCUMENTATION-IMPLEMENTATION-2026-10-29.md) for exact contracts and fresh verification status. The design-only statements and frozen counts below describe the original 28 October proposal, not the current catalogue. The no-external-action and no-field-validation boundaries remain.
+
 Design only, 28 October 2026. No source mutation, execution, registration or external action is claimed. The currently frozen 100-binding release remains unchanged. This is the smallest new local vertical slice suggested by the provided NCP audit.
 
 ## Observable outcome

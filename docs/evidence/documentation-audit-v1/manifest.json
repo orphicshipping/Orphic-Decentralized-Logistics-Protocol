@@ -1,0 +1,90 @@
+{
+  "contract": "orphic.audit-evidence-file-index.v1",
+  "files": {
+    "final-specialist-docs.ggto-fix-verification.json": {
+      "sha256": "e06a05782067ddfec42f0e5a6531902ea3d3783463a73069468304f8f5708517",
+      "bytes": 1915
+    },
+    "native-spatial-qualification.json": {
+      "sha256": "27011ec4b4f2021cee5e7744c223c7d7575ba1135924adf028c580e9f4b2a712",
+      "bytes": 2608
+    },
+    "documentation-full-review-index.json": {
+      "sha256": "23e9d9dc18d286024fa3f498320cff107aeb1ba166fdf6970d99c5c30eb44d54",
+      "bytes": 112652
+    },
+    "operations.md": {
+      "sha256": "0992a05b13d3c15236bde3714c9894ee3e19f4ec003a3d9118f1d65b63e210a0",
+      "bytes": 11133
+    },
+    "README.md": {
+      "sha256": "4e7bb6dbb1ef11347ede29fd0d8681886611d79d1f788cfcd72c2f583ea1c4f5",
+      "bytes": 1803
+    },
+    "native-spatial-optional-missing.tap": {
+      "sha256": "b3ead3d15f1659e69ec762ff37e4c5f294a26c297d6bd7f7617ccb67069156d1",
+      "bytes": 5664
+    },
+    "native-spatial-required-missing.tap": {
+      "sha256": "769c7568248b9d69ab5ee9270d683832da01096073ca0351c5f69a4d72cf7a58",
+      "bytes": 9004
+    },
+    "native-spatial-required-actual.tap": {
+      "sha256": "168f31a2d68c069cb510c6afd97c7cf5ed9cf6539eb8ae9ee152dcbca46654e6",
+      "bytes": 5277
+    },
+    "final-parent-doc-review.json": {
+      "sha256": "164d8e59c35c1528d2a6aa62c727c672348f25a59d268634266c5a8fa0385a8a",
+      "bytes": 4847
+    },
+    "native-spatial-parent-final.tap": {
+      "sha256": "97f1ea178d347a8cf4f7a886bdbb01e5152d4d76a13ecdd0d3a3626089d6de22",
+      "bytes": 5275
+    },
+    "mechanical-inventory.json": {
+      "sha256": "579340c8fe1cb182eadcc6ee19994b05bc319dff9ab16467ddff7bf083401a6e",
+      "bytes": 95296
+    },
+    "donor-docs.md": {
+      "sha256": "e76f514b5f92c9eb3fc2e2e244286a51d4f593c6d69bfc49b39a61c8cd987cec",
+      "bytes": 16398
+    },
+    "platform.md": {
+      "sha256": "3e7cdc9bb8ab4c9dc1fc4e46d57e7d08150716a3b68d99b9b34828aa0deac730",
+      "bytes": 7765
+    },
+    "domain.md": {
+      "sha256": "34491571334b3a0c9ffaed626f38f9284d41ef3033abae06bfa7ee0ed6c4ff50",
+      "bytes": 8272
+    },
+    "final-specialist-docs.md": {
+      "sha256": "50167a966a3daa7506cc6efb494f48c8ce15a439b146ac090ea11096e0082407",
+      "bytes": 10345
+    },
+    "native-spatial-host-build.json": {
+      "sha256": "551844ad1da6d587fcbec592a9ff45321b15e80d5886fcd53143b9a1b418a91a",
+      "bytes": 4985
+    },
+    "native-spatial-build-inputs.json": {
+      "sha256": "7fc04d62d58854def114f8735d7d06f79c67421007b39f68f49023ef2a82123f",
+      "bytes": 390
+    },
+    "platform.freight-actuals-fix.json": {
+      "sha256": "159e1a2bc6949f154bea9d0c3ff8ffddc684d30e058ab66d556cfc682b9051a2",
+      "bytes": 1923
+    },
+    "native-spatial-build-receipt.json": {
+      "sha256": "a5e1cb0c179748f7a95ac0ee3218e009dfa9983d6760f7b8608166f4b73c66f3",
+      "bytes": 4506
+    },
+    "ops-final-findings.md": {
+      "sha256": "9e2c1a002cd1784135c7586aa989b22983a3548271187445f5a18b31d3bf101f",
+      "bytes": 10958
+    },
+    "native-spatial-parent-final.json": {
+      "sha256": "805c6627e125cf1c56faa54fcb2405ce2cb4ae1b39218ad324185d0193e4bf06",
+      "bytes": 780
+    }
+  },
+  "scope": "Exact retained audit/native-check file bytes; not a signature or source release attestation."
+}

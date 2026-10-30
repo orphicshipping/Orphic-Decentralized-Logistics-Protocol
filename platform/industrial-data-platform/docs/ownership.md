@@ -1,5 +1,7 @@
 # Ownership
 
+> Current database scope: PostgreSQL owns durable coordination for jobs, attempts, claims, packages, custody and closed workflows (schema owner: `src/scaling/postgres.ts`). Disposable PostgreSQL rehearsals test those mechanisms; persistence is not a future cutover and does not create a second canonical authority.
+
 This tree is the operator workflow. It does not replace the services that already own records, execution, or acquisition.
 
 | Concern | Owner |

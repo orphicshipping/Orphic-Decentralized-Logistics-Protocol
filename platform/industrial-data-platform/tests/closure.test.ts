@@ -16,6 +16,7 @@ import { isFoundationError } from "../src/foundation/canonical"
 import { loadE27Archive } from "../src/platform/ggto"
 import { loadPinnedRecords, parseCrinexHeader } from "../src/platform/recorded-observation"
 import { basicC2t06a } from "../src/platform/spatial-build"
+import { nativeSpatialTestRoot } from "./native-spatial-support"
 import { repoRoot } from "./support"
 
 test("the closure map keeps the four siblings outside this tree", () => {
@@ -124,28 +125,26 @@ test("recorded public observations keep GPS time and do not treat a header posit
   assert.equal(e27.validityInterval, null)
 })
 
-test("the basic celestial matrix stays unqualified without an independent checkpoint", () => {
-  try {
-    const matrix = basicC2t06a(repoRoot, {
-      profile: "basic",
-      frame: "GCRS",
-      ttJd1: 2451545,
-      ttJd2: 0,
-      ut1Jd1: 2451545,
-      ut1Jd2: 0,
-      xpArcsec: 0.151351,
-      ypArcsec: 0.318689,
-      dxMas: null,
-      dyMas: null,
-    })
-    assert.equal(matrix.qualified, false)
-    assert.equal(matrix.teme, false)
-    assert.equal(matrix.navigational, false)
-    assert.equal(matrix.matrix.length, 3)
-    assert.ok(matrix.matrix.every((row) => row.every((value) => Number.isFinite(value))))
-  } catch (error) {
-    assert.equal(isFoundationError(error) && error.code === "time-scale", true)
-  }
+test("the native basic celestial matrix stays unqualified without an independent checkpoint", (context) => {
+  const nativeRoot = nativeSpatialTestRoot(context, repoRoot, { c2t: true })
+  if (!nativeRoot) return
+  const matrix = basicC2t06a(nativeRoot, {
+    profile: "basic",
+    frame: "GCRS",
+    ttJd1: 2451545,
+    ttJd2: 0,
+    ut1Jd1: 2451545,
+    ut1Jd2: 0,
+    xpArcsec: 0.151351,
+    ypArcsec: 0.318689,
+    dxMas: null,
+    dyMas: null,
+  })
+  assert.equal(matrix.qualified, false)
+  assert.equal(matrix.teme, false)
+  assert.equal(matrix.navigational, false)
+  assert.equal(matrix.matrix.length, 3)
+  assert.ok(matrix.matrix.every((row) => row.every((value) => Number.isFinite(value))))
 })
 
 test("journal migration keeps native lines and does not cut over", () => {

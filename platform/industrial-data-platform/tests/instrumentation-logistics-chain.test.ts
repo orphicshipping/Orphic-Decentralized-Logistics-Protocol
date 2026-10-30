@@ -28,5 +28,17 @@ test("missing physical calibration inputs stop the downstream mass estimate with
   const request = logisticsInstrumentationExample()
   const first = request.steps[0]!.payload
   first.jointValues = [null, 2, 1]; first.rawValue = null
-  assert.throws(() => executeOperationsTransformation("instrumentation.investigate", request, request.tenantId))
+  const result = executeOperationsTransformation("instrumentation.investigate", request, request.tenantId) as {
+    steps: { id: string; output: { result: Record<string, unknown> } }[]
+    incomplete: { status: string; stepId: string; remainingStepIds: string[] }
+    executionAuthorized: boolean; standing: string
+  }
+  assert.deepEqual(result.steps.map(step => step.id), ["calibrate"])
+  assert.equal(result.steps[0]!.output.result.correctedValue, null)
+  assert.equal(result.steps[0]!.output.result.correctedCovariance, null)
+  assert.equal(result.incomplete.status, "REFUSED")
+  assert.equal(result.incomplete.stepId, "estimate")
+  assert.deepEqual(result.incomplete.remainingStepIds, ["monitor"])
+  assert.equal(result.executionAuthorized, false)
+  assert.equal(result.standing, "UNADMITTED")
 })

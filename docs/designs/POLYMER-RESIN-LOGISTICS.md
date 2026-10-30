@@ -1,5 +1,7 @@
 # Polymer and resin logistics profile
 
+> 29 October implementation update: bounded full-batch material genealogy, supplier/part-revision dossiers and equipment review epochs now exist through the shared governed worker path. See the [current increment](../DOCUMENTATION-IMPLEMENTATION-2026-10-29.md). This implements part of the proposed profile: moisture, cleaning/carryover, measurement support, partial unloading and facility/WMS authority remain open. The original proposal below retains its broader acceptance requirements.
+
 The subsequent [coupled materials/tooling/machinery model](../COUPLED-MOLDING-OPERATING-MODEL.md) adds a bounded executable readiness graph over the existing resin assessment. It links one process case's declared material, mold and installed machine while preserving this broader lot/transfer/quality design's open boundaries.
 
 28 October 2026. Proposed specialist profile for the shared Orphic platform, based on the user's operating-domain description and the source seams below. This document adds no executable profile, warehouse inventory ledger, transloading control or quality-release authority. Customer demand, facility capabilities, commercial rights and unit economics have not been independently qualified here.

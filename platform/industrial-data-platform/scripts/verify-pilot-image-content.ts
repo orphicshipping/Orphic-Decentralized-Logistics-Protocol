@@ -11,6 +11,8 @@ import { runLocalDocker, localDockerEnvironment, assertLocalReleaseImages } from
 import { parseStrictJson } from "../src/pilot/strict-json"
 import { readCompleteReleaseLock } from "../src/pilot/release-lock-file"
 import { REDIS_SOURCE } from "../src/pilot/release-inventory"
+import { catalogSourceBindings, catalogSourceImageProbe } from "../src/pilot/catalog-source-binding"
+import { juliaRuntimeVerificationProgram } from "./julia-runtime-package.mjs"
 
 
 const forbidden = new Set([
@@ -45,6 +47,7 @@ function main(): void {
     const required = name === "app" ? appFiles() : name === "twin" ? twinFiles() : workerFiles(name)
     if (name !== "twin") required.push("/usr/local/share/licenses/node/LICENSE")
     if (name === "python") required.push("/usr/local/share/orphic/python-runtime.json", "/usr/local/bin/python3.12", "/usr/local/bin/python3")
+    if (name === "julia") required.push("/usr/local/share/orphic/julia-runtime.json", "/usr/local/julia/LICENSE.md", "/usr/local/julia/bin/julia")
     const requiredProbe = `const fs=require("node:fs"); for(const file of ${JSON.stringify(required)}) fs.accessSync(file,fs.constants.R_OK|(fs.statSync(file).isDirectory()?fs.constants.X_OK:0));`
     if (name === "twin") runTwin(image, required.map((file) => `test -r ${shellPath(file)}`).join(" && "))
     else runNode(image, requiredProbe)
@@ -62,10 +65,11 @@ function main(): void {
     const guardian = workerImage
       ? JSON.parse(runNode(image, 'import { processGuardianCommand } from "./src/pilot/process-guardian.ts"; const command=processGuardianCommand(); console.log(JSON.stringify({sourceBound:true,nativeProbe:"passed",file:command.file}));', "10002:10002", true)) as { sourceBound: boolean; nativeProbe: string; file: string }
       : null
-    const sourceBindings = name === "twin" ? null : verifyCatalogSources(image,
+    const sourceBindings = name === "twin" ? null : verifyCatalogSources(root, image,
       scalingTransformationCatalog(root).filter(spec => name === "app" || spec.runtime === name), name === "app")
     const packageInventory = name === "twin" ? null : verifyPackageInventory(image)
     const pythonRuntimeBundle = name === "python" ? verifyPythonRuntimeBundle(image) : null
+    const juliaRuntimeBundle = name === "julia" ? JSON.parse(runNode(image, juliaRuntimeVerificationProgram(), "10002:10002")) : null
     return {
       name,
       image,
@@ -78,6 +82,7 @@ function main(): void {
       runtimeShellAbsent: name === "twin" ? null : true,
       packageInventory,
       pythonRuntimeBundle,
+      juliaRuntimeBundle,
       kernelUidReadable: workerImage ? 10002 : null,
       processGuardian: guardian,
       sourceBindings,
@@ -133,8 +138,11 @@ function workerFiles(name: "node" | "python" | "rust" | "julia"): string[] {
   if (name === "node") files.push(
     "/app/scripts/run-acquisition-controller.ts",
     "/app/scripts/run-workflow-controller.ts",
+    "/app/scripts/run-alert-controller.ts",
     "/app/scripts/initialize-pilot-volumes.mjs",
     "/app/scripts/install-pilot.ts", "/app/scripts/pilot-journal-snapshot.ts", "/app/scripts/pilot-object-snapshot.ts",
+    "/app/scripts/pilot-compute-result-evidence.ts", "/app/src/pilot/compute-result-recovery.ts",
+    "/app/scripts/pilot-alert-evidence.ts", "/app/scripts/pilot-backup-manifest.ts", "/app/src/pilot/alert-recovery.ts", "/app/src/pilot/alert-evidence-recovery.ts",
     "/app/scripts/run-outbox-publisher.ts", "/app/scripts/verify-r2-storage.ts",
   )
   if (name === "rust") files.push("/app/bin/evidence-spatial-index")
@@ -210,14 +218,8 @@ console.log(JSON.stringify({contract:manifest.contract,verifiedFiles:seen.size,s
   return JSON.parse(runNode(image, program, "10002:10002"))
 }
 
-function verifyCatalogSources(image: string, sources: Array<{ id: string; version: string; entrypoint: string; sourceDigest: string }>, manifest: boolean): unknown {
-  const bindings = sources.map(({ id, version, entrypoint, sourceDigest }) => ({ id, version, entrypoint, sourceDigest }))
-  const encoded = Buffer.from(JSON.stringify(bindings)).toString("base64")
-  const program = `const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
-const expected=JSON.parse(Buffer.from("${encoded}","base64").toString("utf8"));
-${manifest ? 'const manifest=JSON.parse(fs.readFileSync("/app/runtime-bundle.json","utf8"));if(manifest.contract!=="pilot.standalone-bundle.v1"||manifest.developmentCorpusIncluded!==false||JSON.stringify(manifest.catalogSources)!==JSON.stringify(expected))throw Error("Runtime manifest differs from current catalog.");' : ""}
-for(const source of expected){const actual=crypto.createHash("sha256").update(fs.readFileSync(path.join("/app",source.entrypoint))).digest("hex");if(actual!==source.sourceDigest)throw Error("Runtime source identity differs: "+source.id);}
-console.log(JSON.stringify({catalogMethods:expected.length,exactSourceBytes:true,result:"passed"}));`
+function verifyCatalogSources(root: string, image: string, sources: Array<{ id: string; version: string; entrypoint: string; sourceDigest: string }>, manifest: boolean): unknown {
+  const program = catalogSourceImageProbe(catalogSourceBindings(root, sources), manifest)
   return JSON.parse(runNode(image, program, manifest ? undefined : "10002:10002"))
 }
 

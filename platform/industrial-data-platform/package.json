@@ -14,13 +14,14 @@
     "test:python": "python3 -m unittest discover -s python/tests -p 'test_*.py'",
     "test:rust": "node --import tsx scripts/check-native-runtime.ts rust",
     "test:julia": "julia --project=julia julia/test/runtests.jl",
-    "ci": "tsc --noEmit && npm test && npm run inspect && npm run build",
+    "ci": "npm run inventory:check && tsc --noEmit && npm test && npm run inspect && npm run build",
     "evidence": "node --import tsx scripts/write-handoff.ts",
     "inspect": "node --import tsx -e \"import { inspectHandoff } from './src/foundation/handoff.ts'; const r = inspectHandoff(process.cwd()); if (!r.ok) { console.log(r.problems.join('\\n')); process.exit(1) }\"",
     "portfolio": "node --import tsx scripts/qualify-portfolio.ts",
     "scale:install": "node --import tsx scripts/install-scaling.ts",
     "pilot:install": "node --import tsx scripts/install-pilot.ts",
     "pilot:benchmark": "node --import tsx scripts/benchmark-pilot.ts",
+    "pilot:benchmark:durable": "node --import tsx scripts/benchmark-pilot-durable.ts",
     "pilot:images": "bash scripts/build-pilot-images.sh",
     "pilot:compose": "node --import tsx scripts/pilot-compose.ts",
     "pilot:backup": "bash scripts/pilot-backup.sh",
@@ -37,11 +38,15 @@
     "pilot:release-check": "node --import tsx scripts/check-pilot-release.ts",
     "pilot:rehearse-recovery": "node --import tsx scripts/rehearse-local-recovery.ts",
     "test:gateway": "node --test deploy/pilot/gateway/gateway-source-build.test.mjs",
+    "pilot:alerts": "node --import tsx scripts/run-alert-controller.ts",
+    "test:alerts": "ORPHIC_ALERT_TEST=true node --import tsx --test --test-concurrency=1 tests/alert-contract.test.ts tests/alert-store.test.ts tests/alert-api-e2e.test.ts",
     "pilot:acquisition": "node --import tsx scripts/run-acquisition-controller.ts",
     "test:acquisition": "ORPHIC_ACQUISITION_TEST=true node --import tsx --test --test-concurrency=1 tests/acquisition-control.test.ts tests/acquisition-store.test.ts tests/acquisition-surfaces.test.ts tests/acquisition-control-e2e.test.ts",
     "pilot:workflow": "node --import tsx scripts/run-workflow-controller.ts",
     "pilot:acceptance": "node --import tsx scripts/verify-unified-platform.ts",
-    "test:workflows": "ORPHIC_WORKFLOW_TEST=true node --import tsx --test --test-concurrency=1 tests/durable-workflow.test.ts tests/workflow-controller.test.ts tests/workflow-surfaces.test.ts tests/workflow-store.test.ts tests/workflow-control-e2e.test.ts"
+    "test:workflows": "ORPHIC_WORKFLOW_TEST=true node --import tsx --test --test-concurrency=1 tests/durable-workflow.test.ts tests/workflow-controller.test.ts tests/workflow-surfaces.test.ts tests/workflow-store.test.ts tests/workflow-control-e2e.test.ts",
+    "inventory:check": "node --import tsx scripts/write-capability-inventory.ts --check",
+    "inventory:write": "node --import tsx scripts/write-capability-inventory.ts --write"
   },
   "engines": {
     "node": "22.x"

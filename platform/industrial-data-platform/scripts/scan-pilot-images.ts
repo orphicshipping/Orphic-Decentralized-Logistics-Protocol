@@ -88,10 +88,20 @@ async function main(): Promise<void> {
 }
 
 function runTrivy(scanner: string, cacheRoot: string, reportRoot: string, args: string[], online = false): void {
-  const networkArgs: string[] = online ? [] : ["--network", "none"]
-  for (const name of ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy"]) {
-    if (process.env[name]?.trim()) networkArgs.push("--env", name)
+  const uid = process.getuid?.(), gid = process.getgid?.()
+  if (typeof uid !== "number" || typeof gid !== "number" || !Number.isSafeInteger(uid) || !Number.isSafeInteger(gid) || uid < 0 || gid < 0 || uid > 4_294_967_294 || gid > 4_294_967_294) {
+    throw new Error("Image scanning requires a POSIX caller UID and GID; run it in the local Linux environment.")
   }
+  for (const directory of [cacheRoot, reportRoot]) {
+    const stat = fs.lstatSync(directory)
+    if (!stat.isDirectory() || stat.uid !== uid || (stat.mode & 0o7777) !== 0o700) throw new Error("Scanner cache and report directories must be caller-owned private directories with mode 0700.")
+  }
+  const socket = fs.statSync("/var/run/docker.sock")
+  if (!socket.isSocket() || !Number.isSafeInteger(socket.gid) || socket.gid < 0 || socket.gid > 4_294_967_294) throw new Error("Image scanning requires the managed local Docker socket and its POSIX group identity.")
+  const socketGroup = socket.uid !== uid && socket.gid !== gid && (socket.mode & 0o002) === 0
+    ? ["--group-add", String(socket.gid)] : []
+  // Preserve the Docker client's configured container proxies; host aliases may not resolve inside containers.
+  const networkArgs: string[] = online ? [] : ["--network", "none"]
   const caFile = (process.env.PILOT_SCAN_CA_FILE || process.env.PILOT_BUILD_CA_FILE)?.trim()
   if (caFile) {
     const absoluteCaFile = path.resolve(caFile)
@@ -103,12 +113,15 @@ function runTrivy(scanner: string, cacheRoot: string, reportRoot: string, args: 
   }
   runLocalDocker([
     "run", "--rm",
-    "--read-only", "--tmpfs", "/tmp:size=134217728", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
+    "--user", `${uid}:${gid}`, ...socketGroup, "--env", "HOME=/tmp",
+    // Docker exports the reviewed Julia image (>1.3 GB) into scratch before analysis; retain a fixed 4 GiB ceiling.
+    "--read-only", "--tmpfs", "/tmp:size=4294967296", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
     "--volume", "/var/run/docker.sock:/var/run/docker.sock",
-    "--volume", `${cacheRoot}:/root/.cache/trivy`,
+    "--volume", `${cacheRoot}:/cache`,
     "--volume", `${reportRoot}:/reports`,
     ...networkArgs,
     scanner,
+    "--cache-dir", "/cache",
     ...args,
   ], { stdio: "inherit" })
 }

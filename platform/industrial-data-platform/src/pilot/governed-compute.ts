@@ -400,7 +400,7 @@ export function governedComputeJobView(job: ComputeJob): GovernedComputeJobView 
   }
 }
 
-export function validateRetainedComputeResult(value: unknown, job: ComputeJob): RetainedComputeResult {
+export function validateRetainedComputeResult(value: unknown, job: Pick<ComputeJob, "id" | "contractId" | "contractVersion" | "outputDigest" | "payload">): RetainedComputeResult {
   const result = record(value, "retained compute result")
   if (
     result.jobId !== job.id

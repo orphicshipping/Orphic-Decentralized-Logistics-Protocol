@@ -1,3 +1,6 @@
+import { POLYMER_TRANSFER_TRANSFORMATIONS, assessPolymerTransfer } from "../logistics/polymer-transfer"
+import { OVERSIZE_DOSSIER_TRANSFORMATIONS, assessOversizeDossier } from "../logistics/oversize-dossier"
+import { PHYSICAL_ECONOMY_TRANSFORMATIONS, assessPhysicalEconomy } from "../logistics/physical-economy"
 import { canonical, FoundationError } from "../foundation/canonical"
 import { assessSupplyChainRisk } from "../logistics/donor-risk"
 import { assessFleetDispatch } from "../logistics/fleet-dispatch"
@@ -53,6 +56,13 @@ import { ECONOMIC_GAME_TRANSFORMATIONS, assessFiniteGame } from "../logistics/fi
 import { POLICY_REPLAY_TRANSFORMATIONS, replayPopulationPolicies } from "../logistics/policy-replay"
 import { ECONOMIC_SCENARIO_TRANSFORMATIONS, assessEconomicScenario } from "../logistics/economic-scenario"
 import { OPERATIONAL_RECORD_TRANSFORMATIONS, assessShipmentState, reconcileFinancialClaims } from "../logistics/operational-records"
+import { SHIPMENT_EXCEPTION_TRANSFORMATIONS, assessShipmentException } from "../logistics/shipment-exception"
+import { SHIPMENT_EXCEPTION_EVALUATION_TRANSFORMATIONS, evaluateShipmentExceptions } from "../logistics/shipment-exception-evaluation"
+import { MATERIAL_GENEALOGY_TRANSFORMATIONS, assessMaterialGenealogy } from "../logistics/material-genealogy"
+import { SUPPLIER_DOSSIER_TRANSFORMATIONS, assessSupplierDossier } from "../logistics/supplier-dossier"
+import { EQUIPMENT_REVIEW_TRANSFORMATIONS, assessEquipmentReview } from "../logistics/equipment-review"
+import { ACTION_RECONCILIATION_TRANSFORMATIONS, assessActionReconciliation } from "../logistics/action-reconciliation"
+import { CALIBRATED_WINDOW_TRANSFORMATIONS, executeCalibratedWindow } from "../scientific/calibrated-window"
 
 import { FREIGHT_PORTFOLIO_TRANSFORMATIONS, assessSatelliteActivity, assessTerminalReadiness, allocateTerminalLoads } from "../logistics/freight-portfolio"
 import { INFERENCE_TIME_TRANSFORMATIONS, executeClockAlignedHeading, executeTrajectoryPrefix } from "../scientific/inference-time-integration"
@@ -62,6 +72,17 @@ import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientif
 
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
+  ...POLYMER_TRANSFER_TRANSFORMATIONS,
+  ...OVERSIZE_DOSSIER_TRANSFORMATIONS,
+  ...PHYSICAL_ECONOMY_TRANSFORMATIONS,
+
+  ...MATERIAL_GENEALOGY_TRANSFORMATIONS,
+  ...SUPPLIER_DOSSIER_TRANSFORMATIONS,
+  ...EQUIPMENT_REVIEW_TRANSFORMATIONS,
+  ...ACTION_RECONCILIATION_TRANSFORMATIONS,
+  ...CALIBRATED_WINDOW_TRANSFORMATIONS,
+  ...SHIPMENT_EXCEPTION_TRANSFORMATIONS,
+  ...SHIPMENT_EXCEPTION_EVALUATION_TRANSFORMATIONS,
   ...ECONOMIC_GAME_TRANSFORMATIONS,
   ...POLICY_REPLAY_TRANSFORMATIONS,
   ...ECONOMIC_SCENARIO_TRANSFORMATIONS,
@@ -214,7 +235,17 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
     throw new FoundationError("compute-tenant", "The operational request must match the authenticated or leased tenant.", 403)
   }
   let value: unknown
-  if (id === "simulation.finite-game") value = assessFiniteGame(payload)
+  if (id === "logistics.polymer-transfer") value = assessPolymerTransfer(payload)
+  else if (id === "logistics.oversize-dossier") value = assessOversizeDossier(payload)
+  else if (id === "logistics.physical-economy") value = assessPhysicalEconomy(payload)
+  else if (id === "logistics.shipment-exception") value = assessShipmentException(payload)
+  else if (id === "logistics.material-genealogy") value = assessMaterialGenealogy(payload)
+  else if (id === "logistics.supplier-dossier") value = assessSupplierDossier(payload)
+  else if (id === "logistics.equipment-review") value = assessEquipmentReview(payload)
+  else if (id === "logistics.action-reconciliation") value = assessActionReconciliation(payload)
+  else if (id === "measurement.calibrated-window") value = executeCalibratedWindow(payload)
+  else if (id === "logistics.shipment-exception-evaluation") value = evaluateShipmentExceptions(payload)
+  else if (id === "simulation.finite-game") value = assessFiniteGame(payload)
   else if (id === "logistics.shipment-state") value = assessShipmentState(payload)
   else if (id === "logistics.financial-reconciliation") value = reconcileFinancialClaims(payload)
   else if (id === "logistics.economic-scenario") value = assessEconomicScenario(payload)
