@@ -26,6 +26,22 @@ const RATE_UNITS = ["PER_SHIPMENT", "PER_CHARGEABLE_KG", "PER_M3"] as const
 const BINDING = ["caseId", "commodityId", "shipmentId"] as const
 const NOTICE_MILESTONES = { TENDERED: "TENDERED", ACCEPTED: "ACCEPTED_CLAIM", PICKED_UP: "IN_TRANSIT_CLAIM", DELIVERED: "DELIVERED_CLAIM", EXCEPTION: "EXCEPTION_CLAIM" } as const
 
+/** Translate one declared waybill or bill notice into an unbound custody fragment.
+ * It does not fetch bytes, admit the document, book, or dispatch. */
+export function translateDomainFreightDocumentNotice(value: unknown) {
+  inspectEconomicJson(value)
+  const r = object(value)
+  exact(r, ["contract", "noticeId", "holderId", "shipmentRef", "kind", "documentId", "digest", "occurredAt", "receivedAt"])
+  if (r.contract !== "logistics.domain-freight-document-notice.v1") invalid("wrong contract")
+  const kind = oneOf(r.kind, DOCUMENTS, "document kind")
+  const declared = digest(r.digest)
+  if (declared === null) invalid("document custody requires a digest")
+  const occurredAt = instant(r.occurredAt), receivedAt = instant(r.receivedAt)
+  if (occurredAt > receivedAt) invalid("notice follows receipt")
+  return { contract: "logistics.domain-freight-document-notice.translation.v1" as const, noticeId: identity(r.noticeId), holderId: identity(r.holderId), shipmentRef: identity(r.shipmentRef),
+    kind, documentId: identity(r.documentId), digest: declared, custody: "DECLARED_DIGEST_ONLY" as const, occurredAt, receivedAt,
+    admitted: false as const, executionAuthorized: false as const, observationBound: false as const, documentBytesAccepted: false as const }
+}
 /** Translate one bounded carrier notice into a status claim fragment.
  * It does not fetch, admit, book, or dispatch. */
 export function translateDomainFreightNotice(value: unknown) {
@@ -41,7 +57,7 @@ export function translateDomainFreightNotice(value: unknown) {
 }
 
 /** Assess declared land, air, and sea brokerage claims for residual-shop freight.
- * No payment, dispatch, flight plan, stowage, customs filing, or release. */
+ * A complete clock projects a UTC day count only. No invoice, payment, dispatch, flight plan, stowage, customs filing, or release. */
 export function assessDomainFreightBrokerage(value: unknown) {
   const base = economicBase(value, "logistics.domain-freight-brokerage.request.v1"), d = base.data
   exact(d, ["provenanceClass", "caseId", "shipmentId", "commodity", "lane", "corridor", "movementStart", "movementEnd", "load", "legs", "matches", "rates", "bookings", "statuses", "documents", "agents", "dangerousGoods", "filings", "schedules", "clocks"])
@@ -178,9 +194,29 @@ export function assessDomainFreightBrokerage(value: unknown) {
     return { ...assessed, reasons: evidenceReasons(assessed, movementStart, movementEnd) }
   })
   const clocks = list(d.clocks, 0, 4).map(v => {
-    const row = stamped(v, ["legId", "kind", "startedAt"])
-    const assessed = { ...row.stamp, legId: knownLeg(identity(row.r.legId)), kind: oneOf(row.r.kind, ["DEMURRAGE", "DETENTION"] as const, "clock kind"), startedAt: nullableInstant(row.r.startedAt) }
-    return { ...assessed, reasons: evidenceReasons(assessed, movementStart, movementEnd) }
+    const row = stamped(v, ["legId", "kind", "startedAt", "freeDays", "tariffMinorPerDay"])
+    const kind = oneOf(row.r.kind, ["DEMURRAGE", "DETENTION"] as const, "clock kind")
+    const startedAt = nullableInstant(row.r.startedAt)
+    const freeDays = row.r.freeDays === null ? null : integer(row.r.freeDays, 0, 3660)
+    const tariffMinorPerDay = row.r.tariffMinorPerDay === null ? null : integer(row.r.tariffMinorPerDay, 0, 1_000_000_000_000)
+    const prefix = kind === "DEMURRAGE" ? "DEMURRAGE" : "DETENTION"
+    const reasons = evidenceReasons(row.stamp, movementStart, movementEnd)
+    let elapsedDays: number | null = null, billableDays: number | null = null, accruedMinor: number | null = null
+    let dayCount: "UNDECLARED" | "INCOMPLETE" | "AFTER_AS_OF" | "COMPLETE_DECLARED_UTC_DAYS" = "UNDECLARED"
+    if (startedAt !== null && startedAt > base.asOf) {
+      dayCount = "AFTER_AS_OF"
+      reasons.push(`${prefix}_CLOCK_AFTER_AS_OF`)
+      if ((freeDays === null) !== (tariffMinorPerDay === null)) reasons.push(`${prefix}_ACCRUAL_INCOMPLETE`)
+    } else if (freeDays === null && tariffMinorPerDay === null) dayCount = "UNDECLARED"
+    else if (startedAt === null || freeDays === null || tariffMinorPerDay === null) {
+      dayCount = "INCOMPLETE"
+      reasons.push(`${prefix}_ACCRUAL_INCOMPLETE`)
+    } else {
+      const projected = projectDeclaredDays(startedAt, base.asOf, freeDays, tariffMinorPerDay)
+      elapsedDays = projected.elapsedDays; billableDays = projected.billableDays; accruedMinor = projected.accruedMinor
+      dayCount = "COMPLETE_DECLARED_UTC_DAYS"
+    }
+    return { ...row.stamp, legId: knownLeg(identity(row.r.legId)), kind, startedAt, freeDays, tariffMinorPerDay, elapsedDays, billableDays, accruedMinor, dayCount, reasons }
   })
   const current = <T extends DomainStamp>(rows: T[], group: (row: T) => string) => correctionHeads(rows, group)
   const matchHeads = current(matches, r => r.legId), rateHeads = current(rates, () => shipmentId), bookingHeads = current(bookings, () => shipmentId)
@@ -262,8 +298,8 @@ export function assessDomainFreightBrokerage(value: unknown) {
     if (leg.mode !== "sea") continue
     const clock = clockHeads.filter(r => r.legId === leg.id && r.kind === "DEMURRAGE")
     if (clock.length !== 1 || clock[0]!.startedAt === null) holds.push("DEMURRAGE_CLOCK_UNKNOWN")
-    else holds.push(...clock[0]!.reasons)
   }
+  for (const row of clockHeads) holds.push(...row.reasons)
   const uniqueHolds = [...new Set(holds)].sort()
   const listed = legs.every(l => DECLARED_CORRIDORS[l.corridorId])
   const vocabulary = !listed ? "UNLISTED" : legs.every(l => l.mode === "land") && corridorId === "corridor.alliston-gta-windsor" ? "DECLARED_SOUTHERN_ONTARIO_POLYMER_CORRIDOR" : "DECLARED_AIR_SEA_GATEWAY_VOCABULARY"
@@ -278,7 +314,7 @@ export function assessDomainFreightBrokerage(value: unknown) {
     bookingStatus: "dry-run" as const, executionAuthorized: false as const, paymentAuthorized: false as const, dispatchAuthorized: false as const, documentBytesAccepted: false as const,
     agentAuthorityEstablished: false as const, observedShipmentEstablished: false as const, physicalMovementEstablished: false as const, quoteAccepted: false as const,
     airspaceChecked: false as const, flightPlanAuthorized: false as const, vesselStabilityEstablished: false as const, stowageAuthorized: false as const,
-    customsFilingEstablished: false as const, demurrageAccrualEstablished: false as const,
+    customsFilingEstablished: false as const, demurrageAccrualEstablished: false as const, invoiceEstablished: false as const,
   }, uniqueHolds.length > 0, evidenceMode)
 }
 
@@ -300,6 +336,14 @@ function exactMinor(quantity: string, unitRateMinor: number): number | null {
   const minor = product / BigInt(1_000_000)
   if (minor < BigInt(0) || minor > BigInt(1_000_000_000_000)) invalid("money arithmetic bound")
   return Number(minor)
+}
+function projectDeclaredDays(startedAt: string, asOf: string, freeDays: number, tariffMinorPerDay: number) {
+  const elapsed = Math.floor((Date.parse(asOf) - Date.parse(startedAt)) / 86_400_000)
+  if (!Number.isSafeInteger(elapsed) || elapsed < 0 || elapsed > 20_000) invalid("clock day bound")
+  const billable = Math.max(0, elapsed - freeDays)
+  const accrued = BigInt(billable) * BigInt(tariffMinorPerDay)
+  if (accrued > BigInt(1_000_000_000_000)) invalid("money arithmetic bound")
+  return { elapsedDays: elapsed, billableDays: billable, accruedMinor: Number(accrued) }
 }
 function volumetricMicro(lengthCm: number, widthCm: number, heightCm: number, divisor: number): bigint | null {
   const volume = BigInt(lengthCm) * BigInt(widthCm) * BigInt(heightCm) * BigInt(1_000_000)

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { hashCanonical } from "../src/foundation/canonical"
-import { assessDomainFreightBrokerage, translateDomainFreightNotice } from "../src/logistics/domain-freight-brokerage"
-import { domainFreightAirFixture, domainFreightBrokerageFixture, domainFreightSeaFixture } from "../src/pilot/domain-extensions-rehearsal"
+import { assessDomainFreightBrokerage, translateDomainFreightDocumentNotice, translateDomainFreightNotice } from "../src/logistics/domain-freight-brokerage"
+import { domainFreightAirFixture, domainFreightBrokerageFixture, domainFreightInlandResinFixture, domainFreightSeaFixture } from "../src/pilot/domain-extensions-rehearsal"
 import { executeOperationsTransformation } from "../src/pilot/operations-compute"
 
 test("a complete declared resin brokerage stays a dry run with no geographic or agent authority", () => {
@@ -25,6 +25,8 @@ test("a complete declared resin brokerage stays a dry run with no geographic or 
   assert.equal(receipt.result.agentAuthorityEstablished, false)
   assert.equal(receipt.result.observedShipmentEstablished, false)
   assert.equal(receipt.result.physicalMovementEstablished, false)
+  assert.equal(receipt.result.invoiceEstablished, false)
+  assert.equal(receipt.result.demurrageAccrualEstablished, false)
   assert.equal(receipt.result.corridor.postgisInstalled, false)
   assert.equal(receipt.result.corridor.surveyedGeographyEstablished, false)
   assert.equal(receipt.result.corridor.spatialSqlAuthorized, false)
@@ -200,10 +202,16 @@ test("a declared sea machinery leg stays a dry run and does not accrue demurrage
   assert.equal(receipt.result.vesselStabilityEstablished, false)
   assert.equal(receipt.result.stowageAuthorized, false)
   assert.equal(receipt.result.demurrageAccrualEstablished, false)
+  assert.equal(receipt.result.invoiceEstablished, false)
   assert.equal(receipt.result.customsFilingEstablished, false)
   assert.equal(receipt.executionAuthorized, false)
   assert.equal(receipt.result.bookingStatus, "dry-run")
   assert.equal(receipt.result.documents.some(row => row.kind === "BOL"), false)
+  assert.equal(receipt.result.clocks[0]!.dayCount, "UNDECLARED")
+  assert.equal(receipt.result.clocks[0]!.accruedMinor, null)
+  assert.equal(receipt.result.clocks[0]!.freeDays, null)
+  assert.equal(receipt.result.clocks[0]!.tariffMinorPerDay, null)
+  assert.equal(receipt.result.rates[0]!.amountMinor, 850000)
 
   let held = domainFreightSeaFixture()
   held.data.documents = []
@@ -228,4 +236,128 @@ test("a declared sea machinery leg stays a dry run and does not accrue demurrage
   held.data.matches[0]!.equipmentClass = "FCL"
   assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DOCUMENT_REQUIRED_MISSING:CONTAINER_SEAL"))
   assert.equal(assessDomainFreightBrokerage(held).result.demurrageAccrualEstablished, false)
+  assert.equal(assessDomainFreightBrokerage(held).result.invoiceEstablished, false)
+})
+
+test("a complete clock projects UTC days and does not invoice, pay, or change the rate", () => {
+  const input = domainFreightSeaFixture()
+  input.data.clocks[0]!.startedAt = "2026-10-27T12:00:00.000Z"
+  input.data.clocks[0]!.freeDays = 1
+  input.data.clocks[0]!.tariffMinorPerDay = 2500
+  const projected = assessDomainFreightBrokerage(input)
+  assert.equal(projected.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(projected.result.holds, [])
+  assert.equal(projected.result.clocks[0]!.dayCount, "COMPLETE_DECLARED_UTC_DAYS")
+  assert.equal(projected.result.clocks[0]!.elapsedDays, 2)
+  assert.equal(projected.result.clocks[0]!.billableDays, 1)
+  assert.equal(projected.result.clocks[0]!.accruedMinor, 2500)
+  assert.equal(projected.result.demurrageAccrualEstablished, false)
+  assert.equal(projected.result.invoiceEstablished, false)
+  assert.equal(projected.result.paymentAuthorized, false)
+  assert.equal(projected.result.rates[0]!.amountMinor, 850000)
+
+  const inside = domainFreightSeaFixture()
+  inside.data.clocks[0]!.startedAt = "2026-10-27T18:00:00.000Z"
+  inside.data.clocks[0]!.freeDays = 1
+  inside.data.clocks[0]!.tariffMinorPerDay = 2500
+  const partialDay = assessDomainFreightBrokerage(inside)
+  assert.equal(partialDay.result.clocks[0]!.elapsedDays, 1)
+  assert.equal(partialDay.result.clocks[0]!.billableDays, 0)
+  assert.equal(partialDay.result.clocks[0]!.accruedMinor, 0)
+  assert.equal(partialDay.result.invoiceEstablished, false)
+
+  let held = domainFreightSeaFixture()
+  held.data.clocks[0]!.freeDays = 1
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DEMURRAGE_ACCRUAL_INCOMPLETE"))
+  assert.equal(assessDomainFreightBrokerage(held).result.clocks[0]!.accruedMinor, null)
+  assert.equal(assessDomainFreightBrokerage(held).result.demurrageAccrualEstablished, false)
+
+  held = domainFreightSeaFixture()
+  held.data.clocks[0]!.startedAt = "2026-10-29T13:00:00.000Z"
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DEMURRAGE_CLOCK_AFTER_AS_OF"))
+  assert.equal(assessDomainFreightBrokerage(held).result.clocks[0]!.accruedMinor, null)
+
+  held = domainFreightSeaFixture()
+  held.data.clocks.push({ ...held.data.clocks[0]!, id: "detention", occurrenceId: "occurrence-detention", kind: "DETENTION", freeDays: 2, tariffMinorPerDay: null })
+  assert.ok(assessDomainFreightBrokerage(held).result.holds.includes("DETENTION_ACCRUAL_INCOMPLETE"))
+  assert.equal(assessDomainFreightBrokerage(held).result.invoiceEstablished, false)
+})
+
+test("a house bill or a per-cubic-metre extension can be reviewable without becoming authority", () => {
+  const air = domainFreightAirFixture()
+  air.data.documents = air.data.documents.map(row => row.kind === "MAWB" ? { ...row, kind: "HAWB", documentId: "hawb-1" } : row)
+  const hawb = assessDomainFreightBrokerage(air)
+  assert.equal(hawb.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(hawb.result.holds, [])
+  assert.equal(hawb.result.documents.some(row => row.kind === "HAWB"), true)
+  assert.equal(hawb.result.flightPlanAuthorized, false)
+
+  const sea = domainFreightSeaFixture()
+  sea.data.documents[0]!.kind = "HBL"
+  sea.data.documents[0]!.documentId = "hbl-1"
+  const hbl = assessDomainFreightBrokerage(sea)
+  assert.equal(hbl.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(hbl.result.holds, [])
+  assert.equal(hbl.result.documents.some(row => row.kind === "HBL"), true)
+  assert.equal(hbl.result.stowageAuthorized, false)
+
+  const lcl = domainFreightSeaFixture()
+  lcl.data.legs[0]!.handlingClass = "LCL"
+  lcl.data.matches[0]!.equipmentClass = "LCL"
+  lcl.data.load.volumeM3 = "12.5"
+  lcl.data.rates[0]!.rateUnit = "PER_M3"
+  lcl.data.rates[0]!.unitRateMinor = 4000
+  lcl.data.rates[0]!.basisQuantity = "12.5"
+  lcl.data.rates[0]!.amountMinor = 50000
+  const priced = assessDomainFreightBrokerage(lcl)
+  assert.equal(priced.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(priced.result.holds, [])
+  assert.equal(priced.result.rates[0]!.amountMinor, 50000)
+  assert.equal(priced.result.paymentAuthorized, false)
+
+  lcl.data.rates[0]!.basisQuantity = "10"
+  lcl.data.rates[0]!.amountMinor = 40000
+  assert.ok(assessDomainFreightBrokerage(lcl).result.holds.includes("RATE_BASIS_MISMATCH"))
+})
+
+test("a document notice stays an unbound digest and a Halifax resin move can continue inland", () => {
+  const digest = `sha256:${"77".repeat(32)}`
+  const notice = translateDomainFreightDocumentNotice({ contract: "logistics.domain-freight-document-notice.v1", noticeId: "doc-notice-1", holderId: "carrier-air", shipmentRef: "shipment-air", kind: "HAWB", documentId: "hawb-9", digest, occurredAt: "2026-10-29T11:00:00.000Z", receivedAt: "2026-10-29T11:01:00.000Z" })
+  assert.equal(notice.contract, "logistics.domain-freight-document-notice.translation.v1")
+  assert.equal(notice.kind, "HAWB")
+  assert.equal(notice.digest, digest)
+  assert.equal(notice.custody, "DECLARED_DIGEST_ONLY")
+  assert.equal(notice.admitted, false)
+  assert.equal(notice.executionAuthorized, false)
+  assert.equal(notice.observationBound, false)
+  assert.equal(notice.documentBytesAccepted, false)
+  assert.throws(() => translateDomainFreightDocumentNotice({ contract: "logistics.domain-freight-document-notice.v1", noticeId: "doc-notice-2", holderId: "carrier-air", shipmentRef: "shipment-air", kind: "RELEASE", documentId: "hawb-9", digest, occurredAt: "2026-10-29T11:00:00.000Z", receivedAt: "2026-10-29T11:01:00.000Z" }), /document kind/)
+  assert.throws(() => translateDomainFreightDocumentNotice({ contract: "logistics.domain-freight-document-notice.v1", noticeId: "doc-notice-3", holderId: "carrier-air", shipmentRef: "shipment-air", kind: "BOL", documentId: "bol-9", digest: null, occurredAt: "2026-10-29T11:00:00.000Z", receivedAt: "2026-10-29T11:01:00.000Z" }), /digest/)
+  assert.throws(() => assessDomainFreightBrokerage(notice), /wrong contract|object required|unknown or missing fields/)
+
+  const input = domainFreightInlandResinFixture(), prior = structuredClone(input)
+  const receipt = assessDomainFreightBrokerage(input)
+  assert.equal(receipt.result.status, "REVIEWABLE_DECLARATION")
+  assert.deepEqual(receipt.result.holds, [])
+  assert.deepEqual(receipt.result.modes, ["sea", "land"])
+  assert.deepEqual(receipt.result.corridor.nodeIds, ["node.port-halifax", "node.port-montreal", "node.gta", "node.alliston"])
+  assert.equal(receipt.result.corridor.vocabulary, "DECLARED_AIR_SEA_GATEWAY_VOCABULARY")
+  assert.equal(receipt.result.corridor.postgisInstalled, false)
+  assert.equal(receipt.result.documents.some(row => row.kind === "BOL"), true)
+  assert.equal(receipt.result.documents.some(row => row.kind === "COA"), true)
+  assert.equal(receipt.result.documents.some(row => row.kind === "MBL"), true)
+  assert.equal(receipt.result.documents.some(row => row.kind === "CONTAINER_SEAL"), true)
+  assert.equal(receipt.result.clocks[0]!.dayCount, "COMPLETE_DECLARED_UTC_DAYS")
+  assert.equal(receipt.result.clocks[0]!.elapsedDays, 2)
+  assert.equal(receipt.result.clocks[0]!.billableDays, 1)
+  assert.equal(receipt.result.clocks[0]!.accruedMinor, 2500)
+  assert.equal(receipt.result.rates[0]!.amountMinor, 640000)
+  assert.equal(receipt.result.demurrageAccrualEstablished, false)
+  assert.equal(receipt.result.invoiceEstablished, false)
+  assert.equal(receipt.result.paymentAuthorized, false)
+  assert.equal(receipt.result.customsFilingEstablished, false)
+  assert.equal(receipt.result.dispatchAuthorized, false)
+  assert.equal(receipt.result.stowageAuthorized, false)
+  assert.equal(receipt.executionAuthorized, false)
+  assert.deepEqual(input, prior)
 })

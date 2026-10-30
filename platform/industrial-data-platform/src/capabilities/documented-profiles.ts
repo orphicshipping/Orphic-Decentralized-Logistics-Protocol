@@ -2,7 +2,7 @@ import { canonical, FoundationError } from "../foundation/canonical"
 
 const FIXED = {
   "logistics.polymer-transfer": { scope: "DECLARED_POLYMER_TRANSFER", units: "exact-decimal-kg-and-declared-mass-ppm-basis", time: "EVENT_RECEIPT_VALIDITY_AND_KNOWN_AT" },
-  "logistics.domain-freight-brokerage": { scope: "DECLARED_DOMAIN_FREIGHT_BROKERAGE", units: "exact-decimal-kg-m3-chargeable-kg-and-declared-currency-minor-units", time: "EVENT_RECEIPT_VALIDITY_AND_KNOWN_AT" },
+  "logistics.domain-freight-brokerage": { scope: "DECLARED_DOMAIN_FREIGHT_BROKERAGE", units: "exact-decimal-kg-m3-chargeable-kg-declared-currency-minor-units-and-utc-day-counts", time: "EVENT_RECEIPT_VALIDITY_AND_KNOWN_AT" },
   "logistics.oversize-dossier": { scope: "DECLARED_OVERSIZE_DOSSIER", units: "exact-decimal-kg-and-local-free-passage-metres", time: "MOVE_INTERVAL_RECEIPT_VALIDITY_AND_KNOWN_AT" },
   "logistics.physical-economy": { scope: "DECLARED_PHYSICAL_ECONOMY", units: "typed-kg-item-hour-km-and-declared-currency-minor-units", time: "UNIFORM_FLOW_WINDOWS_EVENT_RECEIPT_AND_KNOWN_AT" },
   "logistics.shipment-exception": { scope: "DECLARED_SHIPMENT_TIMING", units: "UTC-millisecond-intervals", time: "EVENT_INTERVAL_AND_RECEIPT_AS_OF" },

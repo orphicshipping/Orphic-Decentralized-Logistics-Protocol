@@ -13,7 +13,7 @@
     },
     {
       "path": "platform/industrial-data-platform/src/capabilities/documented-profiles.ts",
-      "sha256": "bfdef496522f04c1181a4000dc9384a43aa1d221d30dfedaab5d08fb9b4bd100"
+      "sha256": "47f93cdc497005df4247e826a8d6fc1e41607044474565f7b1740e1fb3a1fd63"
     },
     {
       "path": "platform/industrial-data-platform/src/scaling/catalog.ts",
@@ -839,7 +839,7 @@
       "bundle": "logistics",
       "inputSchema": "logistics.domain-freight-brokerage.request.v1",
       "outputSchema": "logistics.domain-freight-brokerage.receipt.v1",
-      "definitionDigest": "f6bceff2d90fa292f091646e77ff8e894808daf5356a47a795697b4bab02b04d",
+      "definitionDigest": "a7f689418d69746251413039fd80dbbc9ce831c2c7cd28f135106292f1b76b97",
       "submission": "EXPLICIT_DOCUMENTED_CONTRACT_ONLY",
       "qualification": {
         "engineering": "BOUNDED_SCHEMA_ADAPTER",
@@ -2181,7 +2181,7 @@
       "capabilityId": "logistics.domain-freight-brokerage",
       "runtime": "node",
       "entrypoint": "src/logistics/domain-freight-brokerage.ts",
-      "sourceDigest": "9a5002b32a2aece737de400e06e532fba6a39cec808cd53ac8a449c986353acc"
+      "sourceDigest": "40176e641c8bfe9efe1e789fa129429158193054931d22d90149615e5a26790b"
     },
     {
       "id": "logistics.economic-scenario:node",
@@ -2717,5 +2717,5 @@
     "Source digests retain their declared entrypoint/dependency scope; this inventory is not a full build SBOM.",
     "Admission, independent validation, commercial rights, field performance and physical action remain separate decisions."
   ],
-  "inventoryDigest": "99889d7662fb4d239ba71b46afb5d955a6a2abb4d47df3c544fd4f20ee78c944"
+  "inventoryDigest": "a1addff336f8081e3ce541a07241e51d6ef028c9ec7babf39d2fbb4b42761a73"
 }

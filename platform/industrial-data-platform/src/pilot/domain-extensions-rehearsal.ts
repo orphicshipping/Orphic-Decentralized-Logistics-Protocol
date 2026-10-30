@@ -123,7 +123,7 @@ export function domainFreightSeaFixture(tenantId = "pilot-huron-south") {
   const agents = [{ ...f.stamp("agent"), ...binding, agentId: "agent-broker", role: "BROKER", qualificationId: "qualification-sea" }]
   const filings = [{ ...f.stamp("filing"), ...binding, regime: "ACI", status: "DECLARED_FILED" }]
   const schedules = [{ ...f.stamp("schedule"), ...binding, legId: "leg-sea", cutoffAt: "2026-10-29T10:30:00.000Z" as string | null, eventAt: "2026-10-29T09:00:00.000Z" as string | null }]
-  const clocks = [{ ...f.stamp("clock"), ...binding, legId: "leg-sea", kind: "DEMURRAGE", startedAt: "2026-10-29T09:00:00.000Z" as string | null }]
+  const clocks = [{ ...f.stamp("clock"), ...binding, legId: "leg-sea", kind: "DEMURRAGE", startedAt: "2026-10-29T09:00:00.000Z" as string | null, freeDays: null as number | null, tariffMinorPerDay: null as number | null }]
   return { ...f.base(), data: { provenanceClass: "DECLARED_OBSERVATION", caseId: binding.caseId, shipmentId: binding.shipmentId,
     commodity: { class: "RESIDUAL_MACHINERY", commodityId: binding.commodityId },
     lane: { originId: "node.port-halifax", destinationId: "node.port-montreal", corridorId: "corridor.halifax-montreal" },
@@ -131,6 +131,40 @@ export function domainFreightSeaFixture(tenantId = "pilot-huron-south") {
     movementStart: "2026-10-29T08:00:00.000Z", movementEnd: "2026-10-29T11:00:00.000Z",
     load: { massKg: "18000" as string | null, pieces: null as number | null, volumeM3: null as string | null, lengthCm: null as number | null, widthCm: null as number | null, heightCm: null as number | null, volumetricDivisorCm3PerKg: null as number | null },
     legs: [{ id: "leg-sea", sequence: 0, mode: "sea", originId: "node.port-halifax", destinationId: "node.port-montreal", handlingClass: "RORO", corridorId: "corridor.halifax-montreal" }],
+    matches, rates, bookings, statuses, documents, agents, dangerousGoods: [] as unknown[], filings, schedules, clocks } }
+}
+
+export function domainFreightInlandResinFixture(tenantId = "pilot-huron-south") {
+  const f = fixture("domain-freight-brokerage", tenantId)
+  const binding = { caseId: "resin-inland", commodityId: "resin-sea", shipmentId: "shipment-inland" }
+  const quote = `sha256:${"a1".repeat(32)}`
+  const lane = { originId: "node.port-halifax", destinationId: "node.alliston", corridorId: "corridor.halifax-alliston" }
+  const matches = [
+    { ...f.stamp("match-sea"), ...binding, legId: "leg-sea", carrierId: "carrier-sea", equipmentClass: "FCL", commodityClass: "RESIN", originId: "node.port-halifax", destinationId: "node.port-montreal", corridorId: "corridor.halifax-montreal", massCapacityKg: "40000" as string | null },
+    { ...f.stamp("match-land"), ...binding, legId: "leg-land", carrierId: "carrier-A", equipmentClass: "DRY_VAN", commodityClass: "RESIN", originId: "node.port-montreal", destinationId: "node.alliston", corridorId: "corridor.montreal-gta-alliston", massCapacityKg: "20000" as string | null },
+  ]
+  const rates = [{ ...f.stamp("rate"), ...binding, currency: "CAD" as string | null, amountMinor: 640000 as number | null, quoteDigest: quote as string | null, rateUnit: "PER_SHIPMENT", unitRateMinor: null as number | null, basisQuantity: null as string | null }]
+  const bookings = [{ ...f.stamp("booking"), ...binding, requestStatus: "DRY_RUN_REQUEST", quoteDigest: quote as string | null, providerId: "provider-inland" }]
+  const statuses = [{ ...f.stamp("status"), ...binding, milestone: "TENDERED", carrierId: "carrier-sea" }]
+  const documents = [
+    { ...f.stamp("bol"), ...binding, kind: "BOL", documentId: "bol-inland", holderId: "carrier-A", digest: `sha256:${"55".repeat(32)}` },
+    { ...f.stamp("coa"), ...binding, kind: "COA", documentId: "coa-inland", holderId: "lab-A", digest: `sha256:${"56".repeat(32)}` },
+    { ...f.stamp("mbl"), ...binding, kind: "MBL", documentId: "mbl-inland", holderId: "carrier-sea", digest: `sha256:${"57".repeat(32)}` },
+    { ...f.stamp("seal"), ...binding, kind: "CONTAINER_SEAL", documentId: "seal-inland", holderId: "carrier-sea", digest: `sha256:${"58".repeat(32)}` },
+  ]
+  const agents = [{ ...f.stamp("agent"), ...binding, agentId: "agent-broker", role: "BROKER", qualificationId: "qualification-inland" }]
+  const filings = [{ ...f.stamp("filing"), ...binding, regime: "ACI", status: "DECLARED_FILED" }]
+  const schedules = [{ ...f.stamp("schedule"), ...binding, legId: "leg-sea", cutoffAt: "2026-10-29T10:30:00.000Z" as string | null, eventAt: "2026-10-29T09:00:00.000Z" as string | null }]
+  const clocks = [{ ...f.stamp("clock"), ...binding, legId: "leg-sea", kind: "DEMURRAGE", startedAt: "2026-10-27T12:00:00.000Z" as string | null, freeDays: 1 as number | null, tariffMinorPerDay: 2500 as number | null }]
+  return { ...f.base(), data: { provenanceClass: "DECLARED_OBSERVATION", caseId: binding.caseId, shipmentId: binding.shipmentId,
+    commodity: { class: "RESIN", commodityId: binding.commodityId }, lane,
+    corridor: { id: lane.corridorId, revision: "inland-r1", nodes: [{ id: "node.port-halifax", sequence: 0 }, { id: "node.port-montreal", sequence: 1 }, { id: "node.gta", sequence: 2 }, { id: "node.alliston", sequence: 3 }] },
+    movementStart: "2026-10-29T08:00:00.000Z", movementEnd: "2026-10-29T11:00:00.000Z",
+    load: { massKg: "12000" as string | null, pieces: null as number | null, volumeM3: null as string | null, lengthCm: null as number | null, widthCm: null as number | null, heightCm: null as number | null, volumetricDivisorCm3PerKg: null as number | null },
+    legs: [
+      { id: "leg-sea", sequence: 0, mode: "sea", originId: "node.port-halifax", destinationId: "node.port-montreal", handlingClass: "FCL", corridorId: "corridor.halifax-montreal" },
+      { id: "leg-land", sequence: 1, mode: "land", originId: "node.port-montreal", destinationId: "node.alliston", handlingClass: "DRY_VAN", corridorId: "corridor.montreal-gta-alliston" },
+    ],
     matches, rates, bookings, statuses, documents, agents, dangerousGoods: [] as unknown[], filings, schedules, clocks } }
 }
 
