@@ -210,11 +210,12 @@
     },
     {
       "id": "SPATIAL-BYTES",
-      "status": "REQUIRES_INITIATION",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
       "category": "LOCAL_REMAINING",
       "requirement": "Selected COG/LAS/IFC/geoid-grid consumers",
-      "ownerPath": "docs/NCP-ADOPTION.md",
-      "closureEvidenceRequired": "Choose applicable format; strict byte/decompression/resource/CRS/height/axis/epoch validation, original artifact retention and malformed/partial fixtures."
+      "ownerPath": "platform/industrial-data-platform/src/platform/spatial-bytes.ts",
+      "closureEvidenceRequired": "Choose applicable format; strict byte/decompression/resource/CRS/height/axis/epoch validation, original artifact retention and malformed/partial fixtures.",
+      "currentIncrement": "Declared COG, LAS, IFC and pinned-geoid headers are reviewed for magic, length, CRS, height, axis and epoch. Truncation, compression, an unbound orthometric height and a v6-geoid/v7-velocity chain are holds. Bytes are digested and not retained. No decompression, grid transformation, or geodetic qualification is executed."
     },
     {
       "id": "ANALYSIS-DERIVATIVE",
@@ -248,24 +249,27 @@
       "status": "CONDITIONAL_FUTURE_SCOPE",
       "category": "CONDITIONAL",
       "requirement": "Arrow byte consumers, warm workers, jlrs and selected native parity",
-      "ownerPath": "platform/industrial-data-platform/src/capabilities/artifacts.ts",
-      "closureEvidenceRequired": "Measured workload benefit, bounded byte/layout/lifetime transfer, isolation/deadline parity and relevant pinned environments before adoption."
+      "ownerPath": "platform/industrial-data-platform/src/capabilities/arrow-bytes.ts",
+      "closureEvidenceRequired": "Measured workload benefit, bounded byte/layout/lifetime transfer, isolation/deadline parity and relevant pinned environments before adoption.",
+      "currentIncrement": "One pinned little-endian float64 schema is copied and the source buffer is not retained. Any other Arrow schema is refused. Warm-worker, jlrs and runtime-decoder adoption stay false, and the catalogue interchange claim is unchanged. Adoption still requires a measured benefit and pinned environments."
     },
     {
       "id": "PRESENTATION-INTERCHANGE",
-      "status": "CONDITIONAL_FUTURE_SCOPE",
+      "status": "IMPLEMENTED_PENDING_FROZEN_INTEGRATED_CHECK",
       "category": "CONDITIONAL",
       "requirement": "Governed operational view sharing, bounded foreign numerical/surface transfer and optional Julia reports",
-      "ownerPath": "docs/NEXT-GEN-UX-STUDY.md",
-      "closureEvidenceRequired": "Exact retained producer/schema/frame/units/time identity, tenant/recipient/purpose/digest checks and revision/correction fixtures; optional Makie/JETLS pinned resolved environment plus actual rendering/diagnostic evidence without untrusted-code execution claims."
+      "ownerPath": "platform/industrial-data-platform/src/products/presentation-interchange.ts",
+      "closureEvidenceRequired": "Exact retained producer/schema/frame/units/time identity, tenant/recipient/purpose/digest checks and revision/correction fixtures; optional Makie/JETLS pinned resolved environment plus actual rendering/diagnostic evidence without untrusted-code execution claims.",
+      "currentIncrement": "A view package binds tenant, recipient, purpose, producer, schema, frame, units, time and digests, and a correction must name the previous revision. Makie and JETLS stay unrendered because no pinned environment is present. The package is unadmitted."
     },
     {
       "id": "FIELD-EXTERNAL",
       "status": "SEPARATE_EXTERNAL_EVIDENCE",
       "category": "EXTERNAL",
       "requirement": "Hosted controls, commercial rights, domain/field/hardware and live action authority",
-      "ownerPath": "docs/GOVERNED-COMPUTATIONAL-PLATFORM.md",
-      "closureEvidenceRequired": "Evidence from actual service/source/customer/field and responsible authority; local fixtures cannot manufacture it."
+      "ownerPath": "platform/industrial-data-platform/src/industrial/external-evidence.ts",
+      "closureEvidenceRequired": "Evidence from actual service/source/customer/field and responsible authority; local fixtures cannot manufacture it.",
+      "currentIncrement": "The industrial report now carries hosted-control, commercial-rights, field/hardware and live-action claims. Fixture, absent and declared-external evidence all stay unresolved. Production authentication still throws if marked implemented, and no physical action is authorized."
     }
   ],
   "limits": [

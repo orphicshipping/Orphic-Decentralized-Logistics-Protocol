@@ -1,4 +1,5 @@
 import { assertAuthorityDesign, AUTHORITY_DESIGN } from "./authority-design"
+import { assessExternalEvidence } from "./external-evidence"
 import { engineeringBaseline } from "./baseline"
 import { assertOperatingContract, operatingContract } from "./operating-contract"
 import { assertStorageDesign, STORAGE_DESIGN } from "./storage-design"
@@ -41,5 +42,23 @@ export function industrialReport(repoRoot: string) {
     artifacts: baseline.artifacts,
     storage: STORAGE_DESIGN,
     authority: AUTHORITY_DESIGN,
+    externalEvidence: assessExternalEvidence({
+      tenantId: "local-development",
+      claims: [
+        { kind: "HOSTED_CONTROLS", evidence: "ABSENT", reference: null },
+        { kind: "COMMERCIAL_RIGHTS", evidence: "ABSENT", reference: null },
+        { kind: "FIELD_OR_HARDWARE", evidence: "ABSENT", reference: null },
+        { kind: "LIVE_ACTION", evidence: "ABSENT", reference: null },
+      ],
+    }),
+    openBoundaries: {
+      spatialBytes: "platform/spatial-bytes.ts",
+      arrowPinnedSchema: "capabilities/arrow-bytes.ts",
+      presentationInterchange: "products/presentation-interchange.ts",
+      warmWorkerAdopted: false,
+      jlrsAdopted: false,
+      makieRendered: false,
+      productionAuthentication: false,
+    },
   }
 }
