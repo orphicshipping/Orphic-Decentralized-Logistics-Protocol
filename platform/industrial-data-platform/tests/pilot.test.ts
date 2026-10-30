@@ -395,7 +395,8 @@ test("pilot deployment metadata blocks external fonts and defines hardened servi
   assert.match(juliaDockerfile, /USER 10001:10001/, "Julia must execute as the numeric non-root service identity.")
   assert.match(juliaProject, /Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"/, "Every Julia package imported by the runtime must be declared and precompiled into the immutable depot.")
   assert.match(imageScanner, /PILOT_SCAN_CA_FILE/, "The image scanner must support an explicit enterprise proxy CA.")
-  assert.match(imageScanner, /\["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"/, "The image scanner must pass configured proxy settings to the isolated scanner.")
+  // Scanner launch isolation, enterprise CA and Docker-configured proxy custody
+  // are exercised by scanner-launch-boundary.test.ts against the actual CLI.
   assert.match(compose, /PILOT_NPM_REGISTRY:-https:\/\/registry\.npmjs\.org\//, "Pilot builds need an explicit default npm registry.")
   assert.match(compose, /PILOT_NPM_REPLACE_REGISTRY_HOST:-never/, "Registry failover must remain opt-in.")
   for (const [name, source] of [["NODE", dockerfile], ["PYTHON", pythonDockerfile], ["RUST", rustDockerfile], ["JULIA", juliaDockerfile]]) {
