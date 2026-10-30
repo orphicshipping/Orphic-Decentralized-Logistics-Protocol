@@ -3,6 +3,7 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { assessDeclaredLoad } from '../src/interaction/loadFit.ts';
 import { renderThreadDecision } from '../src/core/renderThread.ts';
+import { assertConfigurable, capabilityEnabled, sharedConfigurationSummary } from '../src/core/sharedIntegration.ts';
 
 test('a declared load fits in order and never becomes stowage authority', () => {
   assert.equal(assessDeclaredLoad(null, []).status, 'no-envelope');
@@ -28,4 +29,17 @@ test('the twin renderer stays on the main thread and the sandbox section is moun
   const panel = await readFile(new URL('../src/ui/layerPanel.ts', import.meta.url), 'utf8');
   assert.match(panel, /TRANSPORT SANDBOX/);
   assert.match(panel, /body\.append\(context, workspaces, sandbox, layersTitle\)/);
+});
+
+test('shared projects configure adopted boundaries and refuse held ones', () => {
+  assert.equal(capabilityEnabled('twilight-tint'), true);
+  assert.equal(capabilityEnabled('declared-load-fit'), true);
+  assert.equal(capabilityEnabled('transport-sandbox'), true);
+  assert.equal(capabilityEnabled('worker-render'), false);
+  assert.equal(capabilityEnabled('donor-packer'), false);
+  assert.equal(capabilityEnabled('osm-facility-query'), false);
+  assert.equal(capabilityEnabled('remote-earth-textures'), false);
+  assert.throws(() => assertConfigurable('worker-render'), /held/);
+  assert.throws(() => renderThreadDecision('worker'), /held/);
+  assert.deepEqual(sharedConfigurationSummary(), { adopted: 5, held: 4 });
 });

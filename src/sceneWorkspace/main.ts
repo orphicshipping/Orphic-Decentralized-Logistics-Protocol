@@ -7,6 +7,7 @@ import {Countries} from '../geo/countries';
 import {generateEarthTextures} from '../geo/texture';
 import {Globe,sunDirectionAt} from '../earth/globe';
 import {Atmosphere} from '../earth/atmosphere';
+import {capabilityEnabled} from '../core/sharedIntegration';
 import {createStars} from '../earth/stars';
 import {buildWorldSnapshot} from '../data/synthetic/world';
 import {demoProjection} from './demo.ts';
@@ -17,6 +18,7 @@ async function start(){
   const baseline=buildWorldSnapshot();
   const [countries,textures]=await Promise.all([Countries.load('data/countries-110m.json'),generateEarthTextures('data/land-50m.json',baseline.cityLights)]);
   const engine=new Engine(canvas),globe=new Globe(textures),atmosphere=new Atmosphere();
+  atmosphere.setTwilight(capabilityEnabled('twilight-tint'));
   engine.scene.add(globe.mesh,atmosphere.mesh,countries.buildBorders(),createStars());
   const {projection,binding}=demoProjection();
   const workbench=new SceneWorkspace({engine,setCameraOverride:()=>{}},projection,binding,hud);

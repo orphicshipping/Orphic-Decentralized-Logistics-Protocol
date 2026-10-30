@@ -17,6 +17,7 @@ const VERT = /* glsl */ `
 
 const FRAG = /* glsl */ `
   uniform vec3 uSunDir;
+  uniform float uTwilight;
   varying vec3 vViewNormal;
   varying vec3 vWorldNormal;
   void main() {
@@ -27,7 +28,7 @@ const FRAG = /* glsl */ `
     vec3 dayColor = vec3(0.22, 0.50, 0.95);
     vec3 nightColor = vec3(0.05, 0.09, 0.22);
     vec3 col = mix(nightColor, dayColor, sunSide) * rim;
-    col += vec3(0.42, 0.16, 0.05) * twilight * rim;
+    col += vec3(0.42, 0.16, 0.05) * twilight * rim * uTwilight;
     gl_FragColor = vec4(col, 1.0);
   }
 `;
@@ -40,7 +41,7 @@ export class Atmosphere {
     this.material = new THREE.ShaderMaterial({
       vertexShader: VERT,
       fragmentShader: FRAG,
-      uniforms: { uSunDir: { value: new THREE.Vector3(1, 0, 0) } },
+      uniforms: { uSunDir: { value: new THREE.Vector3(1, 0, 0) }, uTwilight: { value: 0 } },
       side: THREE.BackSide,
       blending: THREE.AdditiveBlending,
       transparent: true,
@@ -52,5 +53,9 @@ export class Atmosphere {
 
   setSunDirection(dir: THREE.Vector3): void {
     (this.material.uniforms.uSunDir.value as THREE.Vector3).copy(dir);
+  }
+
+  setTwilight(enabled: boolean): void {
+    this.material.uniforms.uTwilight.value = enabled ? 1 : 0;
   }
 }

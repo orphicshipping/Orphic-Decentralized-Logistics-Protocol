@@ -40,6 +40,7 @@ import { SelectionInput, type Pick } from '../interaction/selection';
 import { FollowTheLoad } from '../interaction/followTheLoad';
 import { TransportSandbox, type TransportRouteInput } from '../interaction/transportSandbox';
 import { assessDeclaredLoad } from '../interaction/loadFit';
+import { capabilityEnabled, sharedConfigurationSummary } from '../core/sharedIntegration';
 
 function routeInput(route: Route): TransportRouteInput {
   return { id: route.id, mode: route.mode, geometryBasis: route.geometryBasis };
@@ -125,6 +126,7 @@ export class App implements AppApi {
     const scene = this.engine.scene;
     this.globe = new Globe(textures);
     this.atmosphere = new Atmosphere();
+    this.atmosphere.setTwilight(capabilityEnabled('twilight-tint'));
     scene.add(this.globe.mesh, this.atmosphere.mesh);
     if (presentation !== 'exhibit') scene.add(createStars());
     this.graticule = createGraticule();
@@ -600,8 +602,8 @@ export class App implements AppApi {
       routes: session?.actors.length ?? 0,
       noted: session?.actors.filter((actor) => actor.state === 'noted' || actor.state === 'inspected').length ?? 0,
       checkpoint: checkpoint ? `${route?.name ?? checkpoint.routeId} · step ${checkpoint.sequence}` : null,
-      loadFit: assessDeclaredLoad(null, []).status,
-      statement: 'Local session from loaded routes. Not a movement record or a stowage plan.',
+      loadFit: capabilityEnabled('declared-load-fit') ? assessDeclaredLoad(null, []).status : 'held',
+      statement: `Local session from loaded routes. ${sharedConfigurationSummary().adopted} shared capabilities configured, ${sharedConfigurationSummary().held} held.`,
     };
   }
 
