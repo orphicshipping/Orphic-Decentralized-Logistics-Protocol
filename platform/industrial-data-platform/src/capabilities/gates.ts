@@ -71,6 +71,39 @@ export function denyCapabilityPhysicalAction(): never {
   fail("physical-authority", "Capability execution and validation cannot authorize a booking, dispatch, actuator, GPU workload or other physical action; the existing external authority must decide.")
 }
 
+const STAGES = ["INTAKE", "VALIDATION", "REVIEW"] as const
+const STAGE_OWNER = { INTAKE: "intake", VALIDATION: "validation", REVIEW: "review" } as const
+export type EvidenceStageName = typeof STAGES[number]
+export type EvidenceStageLink = { stage: EvidenceStageName; ownerRole: typeof STAGE_OWNER[EvidenceStageName]; ownerId: string; sourceObservationId: string; artifactDigest: string; at: string; scopeId: string }
+
+/** Bind intake, validation and review owners for one named workflow. A pure gate remains unresolved and historical receipts are not relabeled. */
+export function linkEvidenceStages(input: { workflowId: string; bindingDigest: string; stages: EvidenceStageLink[]; historicalReceiptDigest: string | null }) {
+  digest(input.bindingDigest)
+  if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(input.workflowId)) fail("evidence", "Evidence linkage requires a named workflow.")
+  if (input.historicalReceiptDigest !== null) digest(input.historicalReceiptDigest)
+  if (!Array.isArray(input.stages) || input.stages.length > STAGES.length) fail("evidence", "Evidence stages must be the bounded intake, validation and review set.")
+  const seen = new Set<string>()
+  for (const stage of input.stages) {
+    if (!STAGES.includes(stage.stage) || stage.ownerRole !== STAGE_OWNER[stage.stage] || seen.has(stage.stage)) fail("evidence", "Each evidence stage must be unique and bound to its own owner.")
+    if (![stage.ownerId, stage.sourceObservationId, stage.scopeId].every(value => /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(value))) fail("evidence", "Evidence owners, sources and scopes require bounded identities.")
+    digest(stage.artifactDigest)
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(stage.at) || new Date(stage.at).toISOString() !== stage.at) fail("evidence", "Evidence stage time must be a canonical UTC instant.")
+    seen.add(stage.stage)
+  }
+  const unresolvedStages = STAGES.filter(stage => !seen.has(stage))
+  return {
+    contract: "capability.evidence-stage-linkage.v1" as const,
+    workflowId: input.workflowId,
+    bindingDigest: input.bindingDigest,
+    stages: input.stages.map(stage => ({ ...stage })),
+    unresolvedStages,
+    linkageComplete: unresolvedStages.length === 0,
+    admission: "UNADMITTED" as const,
+    approvalAuthority: false as const,
+    historicalReceiptRelabeled: false as const,
+  }
+}
+
 function digest(value: unknown): void {
   if (typeof value !== "string" || !/^[a-f0-9]{64}$/.test(value)) fail("evidence", "Gate evidence requires an exact SHA-256 identity; a label cannot establish qualification.")
 }

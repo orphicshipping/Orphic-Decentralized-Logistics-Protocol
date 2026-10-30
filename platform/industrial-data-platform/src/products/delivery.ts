@@ -166,3 +166,74 @@ export function productTime(value: unknown): number {
   if (!match || !Number.isFinite(parsed) || !Number((value as string).slice(0, 4)) || new Date(parsed).toISOString() !== `${match[1]}.${(match[2] ?? "").padEnd(3, "0")}Z`) throw new FoundationError("delivery-time", "Product dates must be valid UTC ISO timestamps.")
   return parsed
 }
+
+export type DeliveryAttempt = {
+  contract: "product.delivery-attempt.v1"
+  id: string
+  attempt: number
+  packageVersion: string
+  receipt: DeliveryReceipt
+  acceptanceEstablished: false
+  digest: string
+}
+export type DeliveryAcknowledgement = {
+  contract: "product.delivery-ack.v1"
+  attemptId: string
+  receiptId: string
+  recipientId: string
+  packageId: string
+  packageVersion: string
+  acknowledgedAt: string
+  downstreamAccepted: false
+  digest: string
+}
+
+/** Record one exact recipient/version attempt. Delivery is not downstream acceptance. */
+export function recordDeliveryAttempt(input: { id: string; attempt: number; package: DeliveryPackage; grant: DeliveryGrant; purpose: string; at: string }): DeliveryAttempt {
+  productRecord(input, ["id", "attempt", "package", "grant", "purpose", "at"])
+  if (!Number.isSafeInteger(input.attempt) || input.attempt < 1 || input.attempt > 16) throw new FoundationError("delivery-attempt", "A delivery attempt number must be 1..16.")
+  const receipt = deliverPackage({ id: input.id, package: input.package, grant: input.grant, purpose: input.purpose, at: input.at })
+  const unsigned = { contract: "product.delivery-attempt.v1" as const, id: input.id, attempt: input.attempt, packageVersion: input.package.version, receipt, acceptanceEstablished: false as const }
+  return { ...unsigned, digest: hashCanonical(unsigned) }
+}
+
+export function acknowledgeDeliveryAttempt(attempt: DeliveryAttempt, at: string): DeliveryAcknowledgement {
+  const { digest, ...unsigned } = attempt
+  if (attempt.contract !== "product.delivery-attempt.v1" || digest !== hashCanonical(unsigned)) throw new FoundationError("delivery-attempt", "The delivery attempt failed digest verification.")
+  productTime(at)
+  if (productTime(at) < productTime(attempt.receipt.deliveredAt)) throw new FoundationError("delivery-ack", "Acknowledgement cannot precede the attempt.")
+  const body = { contract: "product.delivery-ack.v1" as const, attemptId: attempt.id, receiptId: attempt.receipt.id, recipientId: attempt.receipt.recipientId, packageId: attempt.receipt.packageId, packageVersion: attempt.packageVersion, acknowledgedAt: at, downstreamAccepted: false as const }
+  return { ...body, digest: hashCanonical(body) }
+}
+
+export function pageDeliveryHistory(attempts: DeliveryAttempt[], cursor: string | null, limit: number) {
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 50) throw new FoundationError("delivery-history", "Delivery history pages are limited to 1..50 attempts.")
+  const ordered = [...attempts].sort(compareAttempts)
+  const start = cursor === null ? 0 : ordered.findIndex(attempt => attempt.id === cursor) + 1
+  if (cursor !== null && start === 0) throw new FoundationError("delivery-history", "The history cursor does not identify a supplied attempt.")
+  const page = ordered.slice(start, start + limit)
+  return { contract: "product.delivery-history-page.v1" as const, attempts: page, nextCursor: start + page.length < ordered.length ? page.at(-1)!.id : null }
+}
+
+export function reconstructDeliveryHistory(pages: { attempts: DeliveryAttempt[] }[]) {
+  const attempts = pages.flatMap(page => page.attempts)
+  const seen = new Set<string>()
+  for (const attempt of attempts) {
+    const { digest, ...unsigned } = attempt
+    if (digest !== hashCanonical(unsigned) || seen.has(attempt.id)) throw new FoundationError("delivery-history", "History reconstruction requires exact, unique attempts.")
+    seen.add(attempt.id)
+  }
+  const ordered = [...attempts].sort(compareAttempts)
+  const groups = new Map<string, number>()
+  for (const attempt of ordered) {
+    const key = `${attempt.receipt.tenantId}:${attempt.receipt.packageId}:${attempt.packageVersion}:${attempt.receipt.recipientId}`
+    const expected = (groups.get(key) ?? 0) + 1
+    if (attempt.attempt !== expected) throw new FoundationError("delivery-history", "History reconstruction refuses a missing or reordered attempt.")
+    groups.set(key, expected)
+  }
+  return { contract: "product.delivery-history.v1" as const, attempts: ordered, downstreamAccepted: false as const }
+}
+
+function compareAttempts(left: DeliveryAttempt, right: DeliveryAttempt) {
+  return left.receipt.packageId.localeCompare(right.receipt.packageId) || left.packageVersion.localeCompare(right.packageVersion) || left.receipt.recipientId.localeCompare(right.receipt.recipientId) || left.attempt - right.attempt || left.id.localeCompare(right.id)
+}
