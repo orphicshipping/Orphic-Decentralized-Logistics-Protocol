@@ -1,4 +1,5 @@
 import { POLYMER_TRANSFER_TRANSFORMATIONS, assessPolymerTransfer } from "../logistics/polymer-transfer"
+import { DOMAIN_FREIGHT_BROKERAGE_TRANSFORMATIONS, assessDomainFreightBrokerage } from "../logistics/domain-freight-brokerage"
 import { OVERSIZE_DOSSIER_TRANSFORMATIONS, assessOversizeDossier } from "../logistics/oversize-dossier"
 import { PHYSICAL_ECONOMY_TRANSFORMATIONS, assessPhysicalEconomy } from "../logistics/physical-economy"
 import { canonical, FoundationError } from "../foundation/canonical"
@@ -73,6 +74,7 @@ import { TWIN_SPATIAL_TRANSFORMATIONS, queryTwinNeighborhood } from "../scientif
 /** Original implementations of useful donor concepts, within the existing control plane. */
 export const OPERATIONS_TRANSFORMATIONS = {
   ...POLYMER_TRANSFER_TRANSFORMATIONS,
+  ...DOMAIN_FREIGHT_BROKERAGE_TRANSFORMATIONS,
   ...OVERSIZE_DOSSIER_TRANSFORMATIONS,
   ...PHYSICAL_ECONOMY_TRANSFORMATIONS,
 
@@ -236,6 +238,7 @@ function executeLocalOperation(id: OperationsTransformationId, payload: unknown,
   }
   let value: unknown
   if (id === "logistics.polymer-transfer") value = assessPolymerTransfer(payload)
+  else if (id === "logistics.domain-freight-brokerage") value = assessDomainFreightBrokerage(payload)
   else if (id === "logistics.oversize-dossier") value = assessOversizeDossier(payload)
   else if (id === "logistics.physical-economy") value = assessPhysicalEconomy(payload)
   else if (id === "logistics.shipment-exception") value = assessShipmentException(payload)

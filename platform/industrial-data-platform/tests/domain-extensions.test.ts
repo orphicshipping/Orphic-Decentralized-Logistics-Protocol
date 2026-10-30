@@ -4,7 +4,8 @@ import { hashCanonical } from "../src/foundation/canonical"
 import { assessPolymerTransfer } from "../src/logistics/polymer-transfer"
 import { assessOversizeDossier } from "../src/logistics/oversize-dossier"
 import { assessPhysicalEconomy } from "../src/logistics/physical-economy"
-import { domainExtensionsRehearsalCases, oversizeDossierFixture, physicalEconomyFixture, polymerTransferFixture } from "../src/pilot/domain-extensions-rehearsal"
+import { assessDomainFreightBrokerage } from "../src/logistics/domain-freight-brokerage"
+import { domainExtensionsRehearsalCases, domainFreightBrokerageFixture, oversizeDossierFixture, physicalEconomyFixture, polymerTransferFixture } from "../src/pilot/domain-extensions-rehearsal"
 
 function addRef(input: { inputObservationIds: string[]; support: { sourceObservationIds: string[] } }, name: string) {
   const ref = `obs-pilot-${name}`; input.inputObservationIds.push(ref); input.support.sourceObservationIds.push(ref); return [ref]
@@ -326,7 +327,7 @@ test("same-basis corrections cannot turn plans into observations", () => {
 })
 
 test("all new domain methods reject accessors/authority fields and bind canonical receipts without input mutation", () => {
-  const entries = [[assessPolymerTransfer, polymerTransferFixture()], [assessOversizeDossier, oversizeDossierFixture()], [assessPhysicalEconomy, physicalEconomyFixture()]] as const
+  const entries = [[assessPolymerTransfer, polymerTransferFixture()], [assessDomainFreightBrokerage, domainFreightBrokerageFixture()], [assessOversizeDossier, oversizeDossierFixture()], [assessPhysicalEconomy, physicalEconomyFixture()]] as const
   for (const [fn, input] of entries) {
     const before = structuredClone(input), receipt = fn(input), { contentDigest, ...body } = receipt
     assert.equal(contentDigest, `sha256:${hashCanonical(body)}`)
@@ -341,7 +342,7 @@ test("all new domain methods reject accessors/authority fields and bind canonica
 })
 test("rehearsal payloads bind caller tenant and retain all source references", () => {
   const cases = domainExtensionsRehearsalCases("tenant-custom")
-  assert.equal(cases.length, 3)
+  assert.equal(cases.length, 4)
   for (const c of cases) {
     const payload = c.payload as { tenantId: string; inputObservationIds: string[] }
     assert.equal(payload.tenantId, "tenant-custom")

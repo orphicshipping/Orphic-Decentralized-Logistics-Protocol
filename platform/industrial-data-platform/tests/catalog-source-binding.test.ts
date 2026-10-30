@@ -35,9 +35,9 @@ function probe(root: string, manifest = true) {
   return JSON.parse(execFileSync(process.execPath, ["--eval", catalogSourceImageProbe(bindings, manifest, root)], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 10_000 }))
 }
 
-test("the current 118-binding catalog reproduces all 15 source-owner composite digests without changing their algorithm", () => {
-  assert.equal(catalog.length, 118)
-  assert.equal(bindings.filter(binding => binding.algorithm === "sha256-sorted-path-inventory.v1").length, 15)
+test("the current 119-binding catalog reproduces all 16 source-owner composite digests without changing their algorithm", () => {
+  assert.equal(catalog.length, 119)
+  assert.equal(bindings.filter(binding => binding.algorithm === "sha256-sorted-path-inventory.v1").length, 16)
   for (const binding of bindings) {
     const declared = economicCalculationSourceFiles(binding.id)
     if (declared) {
@@ -51,18 +51,18 @@ test("the current 118-binding catalog reproduces all 15 source-owner composite d
   }
 })
 
-test("actual current-catalog packaging copies every declared calculation input and the exact image probe validates all 118 bindings", () => temporary(root => {
+test("actual current-catalog packaging copies every declared calculation input and the exact image probe validates all 119 bindings", () => temporary(root => {
   bundle(root)
   // A Next trace containing only entrypoints omits economic-contract.ts; the
   // packaging stage must copy the full retained declaration, not waive its hash.
   for (const spec of catalog) copy(spec.entrypoint, backend, root)
   assert.equal(fs.existsSync(path.join(root, "src/logistics/economic-contract.ts")), false)
   const result = prepareStandaloneBundle(root, catalog, backend)
-  assert.equal(result.catalogMethods, 118); assert.equal(result.contract, "pilot.standalone-bundle.v2")
+  assert.equal(result.catalogMethods, 119); assert.equal(result.contract, "pilot.standalone-bundle.v2")
   assert.equal(fs.existsSync(path.join(root, "docs")), false)
   for (const binding of bindings) for (const file of binding.files) assert.equal(sha(fs.readFileSync(path.join(root, file.path))), file.sha256)
-  assert.equal(probe(root).catalogMethods, 118)
-  assert.equal(probe(root, false).catalogMethods, 118, "Worker images use the same byte verifier without an app bundle manifest")
+  assert.equal(probe(root).catalogMethods, 119)
+  assert.equal(probe(root, false).catalogMethods, 119, "Worker images use the same byte verifier without an app bundle manifest")
 }))
 
 test("packaging refuses changed traced bytes before pruning or overwriting", () => temporary(root => {
@@ -101,7 +101,7 @@ test("source-owner substitution cannot be legitimized by recomputing a caller-su
 
 test("requirements v2 independently qualify the full current catalog, all four runtimes and all retained resolver inputs", () => {
   const { profile, files } = qualifyLocalEngineeringProfile(derived.profile, localCatalogQualifierRoot, localCatalogQualifierRoot)
-  assert.equal(profile.catalog.length, 118); assert.equal(profile.catalogDefinitions, 117)
+  assert.equal(profile.catalog.length, 119); assert.equal(profile.catalogDefinitions, 118)
   assert.deepEqual([...new Set(profile.catalog.map(row => row.runtime))].sort(), ["julia", "node", "python", "rust"])
   for (const file of ["src/scaling/catalog.ts", "src/scaling/economic-source.ts", "src/pilot/operations-compute.ts", "src/logistics/economic-contract.ts", "src/logistics/finite-game-validation.ts", "src/capabilities/catalog.ts", "package-lock.json", "julia/covariance/Manifest.toml"]) {
     assert.ok(files.some(row => row.file === `platform/industrial-data-platform/${file}`), file)

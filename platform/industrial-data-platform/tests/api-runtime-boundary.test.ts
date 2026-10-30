@@ -69,12 +69,12 @@ test("actual catalog and corridor imports succeed when loading every native exec
     };
     const { scalingTransformationCatalog } = require('./src/scaling/catalog.ts');
     const catalog = scalingTransformationCatalog(process.cwd());
-    assert.equal(catalog.length, 118); assert.equal(new Set(catalog.map(item => item.id)).size, 118);
-    assert.equal(require('./src/capabilities/catalog.ts').capabilityCatalog(catalog).definitions.length, 117);
+    assert.equal(catalog.length, 119); assert.equal(new Set(catalog.map(item => item.id)).size, 119);
+    assert.equal(require('./src/capabilities/catalog.ts').capabilityCatalog(catalog).definitions.length, 118);
     require('./src/pilot/corridor-workflow-broker.ts'); require('./src/pilot/runtime-output.ts');
     for (const file of blocked) assert.equal(Object.hasOwn(require.cache, file), false);
-    console.log('pure-api-imports:118-implementations/117-capabilities');
+    console.log('pure-api-imports:119-implementations/118-capabilities');
   `
   const stdout = execFileSync(process.execPath, ["--import", "tsx", "-e", probe], { cwd: repoRoot, encoding: "utf8", timeout: 20_000 })
-  assert.equal(stdout.trim(), "pure-api-imports:118-implementations/117-capabilities")
+  assert.equal(stdout.trim(), "pure-api-imports:119-implementations/118-capabilities")
 })
