@@ -146,8 +146,12 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
     // loopback socket published for host SDKs. The real restore script creates
     // its PostgreSQL server on a separate internal network with no host ports.
     docker(["network", "create", network]); networkCreated = true
-    docker(["run", "--detach", "--rm", "--name", sourceContainer, "--network", network, "--env", "POSTGRES_HOST_AUTH_METHOD=trust", "--tmpfs", "/var/lib/postgresql", POSTGRES_IMAGE,
+    docker(["run", "--detach", "--rm", "--name", sourceContainer, "--network", network, "--env", "POSTGRES_HOST_AUTH_METHOD=trust", "--mount", "type=tmpfs,destination=/var/lib/postgresql/data", POSTGRES_IMAGE,
       "postgres", "-c", "autovacuum=off", "-c", "checkpoint_timeout=1h"]); createdContainers.push(sourceContainer)
+    const sourceStorage = JSON.parse(docker(["inspect", sourceContainer]))[0] as { Config: { Env: string[] }; HostConfig: { Mounts: { Type: string; Target: string }[] }; Mounts: { Type: string }[] }
+    assert.equal(sourceStorage.Config.Env.find(value => value.startsWith("PGDATA=")), "PGDATA=/var/lib/postgresql/data")
+    assert.deepEqual(sourceStorage.HostConfig.Mounts.filter(mount => mount.Target === "/var/lib/postgresql/data").map(mount => mount.Type), ["tmpfs"], "Owned PostgreSQL data must use the exact tmpfs mount.")
+    assert.equal(sourceStorage.Mounts.some(mount => mount.Type === "volume"), false, "Owned PostgreSQL must not create anonymous data volumes.")
     let ready = false
     for (let attempt = 0; attempt < 100; attempt++) {
       try { docker(["exec", sourceContainer, "pg_isready", "--host", "127.0.0.1", "--username", "postgres"]); ready = true; break } catch { await delay(100) }
@@ -351,7 +355,7 @@ test("actual sealed encrypted restore of synthetic recovery seeds qualifies exac
       } catch (error) { cleanupErrors.push(error) }
       try { compose("down", "--volumes", "--remove-orphans") } catch (error) { cleanupErrors.push(error) }
     }
-    for (const container of createdContainers.reverse()) { try { docker(["rm", "--force", container]) } catch (error) { cleanupErrors.push(error) } }
+    for (const container of createdContainers.reverse()) { try { docker(["rm", "--force", "--volumes", container]) } catch (error) { cleanupErrors.push(error) } }
     if (networkCreated) { try { docker(["network", "rm", network]) } catch (error) { cleanupErrors.push(error) } }
     try { fs.rmSync(work, { recursive: true, force: true }) } catch (error) { cleanupErrors.push(error) }
     if (cleanupErrors.length) throw new AggregateError(cleanupErrors, "Isolated encrypted restore fixture cleanup failed; no evidence was published.")
