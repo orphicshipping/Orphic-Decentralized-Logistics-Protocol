@@ -73,6 +73,58 @@ export function localEnuToEcef(localM: Vec3Tuple, frame: EastNorthUpFrame): Vec3
     + frame.up[index] * upM) as unknown as Vec3Tuple;
 }
 
+/** One-step Bowring inverse. Heights remain ellipsoidal; this is not a geoid. */
+export function ecefToGeodetic(ecefM: Vec3Tuple): GeodeticPosition {
+  finiteTuple(ecefM, 'ECEF');
+  const [x, y, z] = ecefM;
+  const secondary = (SEMI_MAJOR_M ** 2 - SEMI_MINOR_M ** 2) / SEMI_MINOR_M ** 2;
+  const planar = Math.hypot(x, y);
+  const theta = Math.atan2(z * SEMI_MAJOR_M, planar * SEMI_MINOR_M);
+  const latitude = Math.atan2(
+    z + secondary * SEMI_MINOR_M * Math.sin(theta) ** 3,
+    planar - ECCENTRICITY_SQUARED * SEMI_MAJOR_M * Math.cos(theta) ** 3,
+  );
+  const radius = SEMI_MAJOR_M / Math.sqrt(1 - ECCENTRICITY_SQUARED * Math.sin(latitude) ** 2);
+  const height = Math.abs(Math.cos(latitude)) < 1e-12 ? Math.abs(z) - SEMI_MINOR_M : planar / Math.cos(latitude) - radius;
+  return { longitudeDeg: degrees(Math.atan2(y, x)), latitudeDeg: degrees(latitude), ellipsoidalHeightM: height };
+}
+
+export type LocalMeshContract = {
+  contract: 'twin.local-mesh.v1';
+  horizontalCrs: 'OGC:CRS84';
+  verticalDatum: 'WGS84_ELLIPSOID';
+  epoch: string;
+  rights: 'declared-display' | 'retained-evidence';
+  origin: GeodeticPosition;
+  boundsM: { east: readonly [number, number]; north: readonly [number, number]; up: readonly [number, number] };
+};
+
+/** Keep mesh vertices as local metres. ECEF magnitudes stay in the double-precision origin. */
+export function localMeshOffsets(contract: LocalMeshContract, verticesEnuM: readonly Vec3Tuple[]): { originEcefM: Vec3Tuple; offsetsM: Float32Array } {
+  if (contract.contract !== 'twin.local-mesh.v1' || contract.horizontalCrs !== 'OGC:CRS84' || contract.verticalDatum !== 'WGS84_ELLIPSOID') {
+    throw new Error('A local mesh requires the declared WGS84 ellipsoidal contract.');
+  }
+  if (contract.rights !== 'declared-display' && contract.rights !== 'retained-evidence') throw new Error('Local mesh display rights are not declared.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(contract.epoch)) throw new Error('Local mesh epoch must be a calendar date.');
+  for (const axis of ['east', 'north', 'up'] as const) {
+    const bounds = contract.boundsM[axis];
+    if (bounds.length !== 2 || !Number.isFinite(bounds[0]) || !Number.isFinite(bounds[1]) || bounds[0] > bounds[1]) throw new Error('Local mesh bounds are not a finite interval.');
+  }
+  const frame = eastNorthUpFrame(contract.origin);
+  const offsetsM = new Float32Array(verticesEnuM.length * 3);
+  verticesEnuM.forEach((vertex, index) => {
+    finiteTuple(vertex, 'mesh vertex');
+    const [east, north, up] = vertex;
+    if (east < contract.boundsM.east[0] || east > contract.boundsM.east[1]
+      || north < contract.boundsM.north[0] || north > contract.boundsM.north[1]
+      || up < contract.boundsM.up[0] || up > contract.boundsM.up[1]) throw new Error('Mesh vertex is outside the declared local bounds.');
+    offsetsM[index * 3] = east;
+    offsetsM[index * 3 + 1] = north;
+    offsetsM[index * 3 + 2] = up;
+  });
+  return { originEcefM: frame.originEcefM, offsetsM };
+}
+
 function validateGeodetic(position: GeodeticPosition): void {
   if (!Number.isFinite(position.longitudeDeg) || position.longitudeDeg < -180 || position.longitudeDeg > 180) {
     throw new Error('Longitude must be a finite OGC:CRS84 value between -180 and 180 degrees.');
@@ -88,3 +140,4 @@ function finiteTuple(value: Vec3Tuple, name: string): void {
 }
 
 function radians(degrees: number): number { return degrees * Math.PI / 180; }
+function degrees(radiansValue: number): number { return radiansValue * 180 / Math.PI; }

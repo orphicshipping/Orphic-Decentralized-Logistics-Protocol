@@ -81,6 +81,11 @@ export class Engine {
     this.clock.elapsedTime = elapsed;
   }
 
+  private applyPresentation(): void {
+    this.bloom.strength = this.renderBudget.bloomStrength();
+    this.resize();
+  }
+
   private resize(): void {
     const viewport = this.drawableViewport();
     if (!viewport) return;
@@ -128,7 +133,7 @@ export class Engine {
         this.fps = this.frames / this.fpsAccum;
         this.frames = 0;
         this.fpsAccum = 0;
-        if (this.renderBudget.observe(this.fps, sampleSeconds)) this.resize();
+        if (this.renderBudget.observe(this.fps, sampleSeconds)) this.applyPresentation();
       }
     };
     requestAnimationFrame(loop);

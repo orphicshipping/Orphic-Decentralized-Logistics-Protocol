@@ -4,6 +4,7 @@
  */
 
 import type { AppApi, AppEvents } from '../app/api';
+import { detailHorizon } from '../core/renderBudget';
 
 const THROTTLE_MS = 250;
 
@@ -59,7 +60,7 @@ export function createStatusBar(api: AppApi): { el: HTMLElement } {
     nodesSeg.textContent = fmt(s.visibleNodes);
     routesSeg.textContent = fmt(s.visibleRoutes);
     particlesSeg.textContent = fmt(s.particles);
-    qualitySeg.textContent = `${s.quality.toUpperCase()} · ${s.pixelRatio.toFixed(1)}×`;
+    qualitySeg.textContent = `${s.quality.toUpperCase()} · ${s.pixelRatio.toFixed(1)}× · ${detailHorizon(s.altitudeKm).toUpperCase()}`;
   };
 
   render({ fps: 0, altitudeKm: 0, visibleNodes: 0, visibleRoutes: 0, particles: 0, quality: 'quality', pixelRatio: 1 });
