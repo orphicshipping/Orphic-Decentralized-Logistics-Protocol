@@ -25,6 +25,8 @@ import { CameraController } from '../core/cameraController';
 import { Countries, type Country } from '../geo/countries';
 import { generateEarthTextures } from '../geo/texture';
 import { latLonToVec3, slerpSurface, vec3ToLatLon } from '../geo/projection';
+import { BoundedLocationPublisher, displayOrigin } from '../geo/boundedLocation';
+import { localFrameGlyph } from '../earth/localFrame';
 import { Globe, sunDirectionAt } from '../earth/globe';
 import { Atmosphere } from '../earth/atmosphere';
 import { createStars } from '../earth/stars';
@@ -71,6 +73,8 @@ export class App implements AppApi {
   private anomaliesMat!: THREE.PointsMaterial;
   private depOverlay = new THREE.Group();
   private demo!: FollowTheLoad;
+  private readonly locationPublisher = new BoundedLocationPublisher();
+  private localFrame: THREE.Group | null = null;
 
   private preset: ViewPreset = 'world';
   private selection: EntityId | null = null;
@@ -535,12 +539,30 @@ export class App implements AppApi {
     this.nodesLayer.clearStates(selectedNode);
     this.flowsLayer.setSelectedFlow(selectedFlow);
     this.labelsLayer.setSelected(selectedNode ?? null);
+    this.publishLocalFrame(selectedNode);
     this.rebuildDependencyOverlay();
     this.events.emit('select', { id, source });
   }
 
   getSelection(): EntityId | null {
     return this.selection;
+  }
+
+  /** The selected node gets one display frame. The next selection disposes it. */
+  private publishLocalFrame(nodeId: EntityId | undefined): void {
+    if (!nodeId || !this.engine) {
+      this.locationPublisher.dispose();
+      this.localFrame?.removeFromParent();
+      this.localFrame = null;
+      return;
+    }
+    const node = this.store.node(nodeId);
+    if (!node) return;
+    const [longitudeDeg, latitudeDeg] = node.geometry.coordinates;
+    const { published } = this.locationPublisher.publish(displayOrigin(nodeId, longitudeDeg, latitudeDeg));
+    this.localFrame?.removeFromParent();
+    this.localFrame = localFrameGlyph(longitudeDeg, latitudeDeg, published);
+    this.engine.scene.add(this.localFrame);
   }
 
   /**
