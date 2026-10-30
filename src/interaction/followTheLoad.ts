@@ -100,7 +100,8 @@ export class FollowTheLoad {
         const seg = segments[k];
         const route = this.api.store.route(seg.routeId);
 
-        this.emitDemo(k + 1, totalSteps, this.legCaption(seg, k, totalSteps));
+        this.api.noteTransportLeg(seg.routeId, seg.sequence);
+        this.emitDemo(k + 1, totalSteps, `${this.legCaption(seg, k, totalSteps)} · LOCAL CHECKPOINT`);
         this.api.select(seg.routeId, 'demo');
 
         if (route) {

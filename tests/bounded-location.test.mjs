@@ -10,6 +10,7 @@ test('a new bounded location disposes the previous one and does not mint an enti
   assert.equal(second.disposed?.anchorEntityId, 'port-a');
   assert.equal(second.published.anchorEntityId, 'port-b');
   assert.equal(second.published.provenance.kind, 'display-origin');
+  assert.equal(second.published.vertical.status, 'unspecified');
   assert.equal(publisher.pick(1).anchorEntityId, 'port-b');
   assert.equal(publisher.pick(1).northM, 12);
   assert.ok(Math.hypot(...publisher.pick(0).originEcefM) > 6_000_000);

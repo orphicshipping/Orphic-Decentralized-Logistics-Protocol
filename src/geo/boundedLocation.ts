@@ -14,6 +14,8 @@ export type PublishedLocation = {
   anchorEntityId: string;
   provenance: LocationProvenance;
   epoch: string;
+  /** A display origin has no measured height. Ellipsoid surface is not a surveyed zero. */
+  vertical: { status: 'unspecified'; reference: 'wgs84-ellipsoid-surface' } | { status: 'ellipsoidal'; heightM: number };
   originEcefM: Vec3Tuple;
   offsetsM: Float32Array;
 };
@@ -45,6 +47,9 @@ export class BoundedLocationPublisher {
       anchorEntityId: request.anchorEntityId,
       provenance: request.provenance,
       epoch: request.contract.epoch,
+      vertical: request.provenance.kind === 'display-origin'
+        ? { status: 'unspecified', reference: 'wgs84-ellipsoid-surface' }
+        : { status: 'ellipsoidal', heightM: request.contract.origin.ellipsoidalHeightM },
       originEcefM: placed.originEcefM,
       offsetsM: placed.offsetsM,
     };
@@ -73,6 +78,7 @@ export class BoundedLocationPublisher {
   }
 }
 
+/** The zero height is the ellipsoid surface used to place the glyph, not a measured facility height. */
 export function displayOrigin(anchorEntityId: string, longitudeDeg: number, latitudeDeg: number, epoch = '2026-10-30'): BoundedLocationRequest {
   const origin: GeodeticPosition = { longitudeDeg, latitudeDeg, ellipsoidalHeightM: 0 };
   return {

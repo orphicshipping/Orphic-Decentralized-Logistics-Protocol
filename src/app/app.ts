@@ -38,6 +38,11 @@ import { FlowsLayer } from '../layers/flowsLayer';
 import { LabelsLayer } from '../layers/labelsLayer';
 import { SelectionInput, type Pick } from '../interaction/selection';
 import { FollowTheLoad } from '../interaction/followTheLoad';
+import { TransportSandbox, type TransportRouteInput } from '../interaction/transportSandbox';
+
+function routeInput(route: Route): TransportRouteInput {
+  return { id: route.id, mode: route.mode, geometryBasis: route.geometryBasis };
+}
 import { executeCommand, suggestCommands } from './commands';
 import type {
   AppApi,
@@ -74,6 +79,7 @@ export class App implements AppApi {
   private depOverlay = new THREE.Group();
   private demo!: FollowTheLoad;
   private readonly locationPublisher = new BoundedLocationPublisher();
+  private readonly transport = new TransportSandbox();
   private localFrame: THREE.Group | null = null;
 
   private preset: ViewPreset = 'world';
@@ -539,7 +545,7 @@ export class App implements AppApi {
     this.nodesLayer.clearStates(selectedNode);
     this.flowsLayer.setSelectedFlow(selectedFlow);
     this.labelsLayer.setSelected(selectedNode ?? null);
-    this.publishLocalFrame(selectedNode);
+    if (selectedNode || !id) this.publishLocalFrame(selectedNode);
     this.rebuildDependencyOverlay();
     this.events.emit('select', { id, source });
   }
@@ -552,6 +558,7 @@ export class App implements AppApi {
   private publishLocalFrame(nodeId: EntityId | undefined): void {
     if (!nodeId || !this.engine) {
       this.locationPublisher.dispose();
+      this.transport.close();
       this.localFrame?.removeFromParent();
       this.localFrame = null;
       return;
@@ -563,6 +570,19 @@ export class App implements AppApi {
     this.localFrame?.removeFromParent();
     this.localFrame = localFrameGlyph(longitudeDeg, latitudeDeg, published);
     this.engine.scene.add(this.localFrame);
+    const generation = this.transport.begin(nodeId);
+    this.transport.finish(generation, this.store.routesOfNode(nodeId).map(routeInput));
+  }
+
+  noteTransportLeg(routeId: EntityId, sequence: number): void {
+    const route = this.store.route(routeId);
+    if (!route) return;
+    const anchor = this.transport.session?.anchorEntityId;
+    if (anchor !== route.originId && anchor !== route.destinationId) {
+      const generation = this.transport.begin(route.originId);
+      this.transport.finish(generation, this.store.routesOfNode(route.originId).map(routeInput));
+    }
+    this.transport.mark(routeId, sequence);
   }
 
   /**

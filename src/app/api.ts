@@ -147,4 +147,6 @@ export interface AppApi {
   startFollowTheLoad(): void;
   stopFollowTheLoad(): void;
   isDemoActive(): boolean;
+  /** Record a local view checkpoint for one already-loaded route. It grants nothing. */
+  noteTransportLeg(routeId: EntityId, sequence: number): void;
 }
