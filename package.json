@@ -29,11 +29,11 @@
     "stack:check": "npm --prefix platform/industrial-data-platform run pilot:release-check"
   },
   "dependencies": {
-    "three": "^0.180.0",
+    "three": "^0.187.0",
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {
-    "@types/three": "^0.180.0",
+    "@types/three": "^0.187.0",
     "@types/topojson-client": "^3.1.5",
     "playwright": "1.64.1",
     "typescript": "^5.6.3",
