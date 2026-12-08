@@ -68,7 +68,7 @@ jobs:
           cache-dependency-path: platform/industrial-data-platform/python/requirements.txt
       - name: Refuse optimized Python qualification before side effects
         run: python3 -m unittest discover -s ../../scripts/tests -p test_qualification_execution_mode.py -v
-      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9
+      - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687
         with:
           version: "1.13.2"
           arch: x64
