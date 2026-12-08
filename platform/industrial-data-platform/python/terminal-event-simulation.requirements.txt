@@ -1,4 +1,4 @@
 # Optional independent native reference profile; not the shared Python worker environment.
 # Uploaded core SHA-256: e1ce74c5330fae3826eb6dd406a39d3d3d64bacb1e54e8d2c4dd11ef8a816272
 # The helper refuses a different core source even when the version string matches.
-salabim==26.0.6
+salabim==26.0.9
